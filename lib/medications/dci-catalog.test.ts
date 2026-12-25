@@ -8,19 +8,31 @@ import { readFileSync } from "node:fs";
 import { describe, it } from "node:test";
 import { commercialBrandNames, visibleMedicationName } from "./dci";
 
-function seedRows(): Array<{ commercialName: string; activeIngredient: string; searchAliases: string[] }> {
+function seedRows(): Array<{
+  commercialName: string;
+  activeIngredient: string;
+  dosageForm: string;
+  searchAliases: string[];
+}> {
   const text = readFileSync("scripts/seed-medications.ts", "utf8");
-  const rows: Array<{ commercialName: string; activeIngredient: string; searchAliases: string[] }> = [];
+  const rows: Array<{
+    commercialName: string;
+    activeIngredient: string;
+    dosageForm: string;
+    searchAliases: string[];
+  }> = [];
   const blocks = text.split(/\n  \{/);
   for (const block of blocks) {
     const commercial = block.match(/commercialName:\s*"([^"]+)"/);
     const ingredient = block.match(/activeIngredient:\s*"([^"]+)"/);
+    const dosageForm = block.match(/dosageForm:\s*"([^"]+)"/);
     const aliases = block.match(/searchAliases:\s*\[([^\]]*)\]/);
-    if (!commercial || !ingredient || !aliases) continue;
+    if (!commercial || !ingredient || !dosageForm || !aliases) continue;
     const searchAliases = [...aliases[1].matchAll(/"([^"]+)"/g)].map((match) => match[1]);
     rows.push({
       commercialName: commercial[1],
       activeIngredient: ingredient[1],
+      dosageForm: dosageForm[1],
       searchAliases,
     });
   }
@@ -58,5 +70,28 @@ describe("catalogo DCI del ricettario", () => {
     const augmentin = seedRows().find((row) => row.searchAliases.includes("Augmentin"));
     assert.ok(augmentin);
     assert.equal(augmentin?.activeIngredient, "Amoxicillina/Acido clavulanico");
+    assert.equal(visibleMedicationName("Soluzione Fisiologica 0.9%", ""), "Sodio cloruro 0,9%");
+    assert.equal(visibleMedicationName("Glucosata 5%", "Glucosio"), "Glucosio 5%");
+    assert.equal(visibleMedicationName("Actrapid", "Insulina umana"), "Insulina umana regolare");
+  });
+
+  it("espone concentrazione e tipo di insulina, senza duplicare la stessa confezione OS/EV", () => {
+    const rows = seedRows();
+    const labels = rows.map((row) => row.activeIngredient);
+    assert.ok(labels.includes("Sodio cloruro 0,9%"));
+    assert.ok(labels.includes("Glucosio 5%"));
+    assert.ok(labels.includes("Insulina umana regolare"));
+    assert.equal(labels.includes("Sodio cloruro"), false);
+    assert.equal(labels.includes("Glucosio"), false);
+    assert.equal(labels.includes("Insulina umana"), false);
+
+    const keys = rows.map((row) => `${row.commercialName.toLowerCase()}|${row.dosageForm.toLowerCase()}`);
+    assert.equal(new Set(keys).size, keys.length);
+
+    const formsOf = (name: string) =>
+      rows.filter((row) => row.activeIngredient === name).map((row) => row.dosageForm);
+    assert.deepEqual(formsOf("Furosemide").sort(), ["compresse 25mg", "fiale 20mg"]);
+    assert.deepEqual(formsOf("Amiodarone").sort(), ["compresse 200mg", "fiale 150mg"]);
+    assert.deepEqual(formsOf("Paracetamolo").sort(), ["compresse 1000mg", "flacone 1000mg/100ml"]);
   });
 });
