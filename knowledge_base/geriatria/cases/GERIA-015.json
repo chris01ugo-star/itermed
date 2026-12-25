@@ -2,7 +2,7 @@
   "id": "GERIA-015",
   "code": "GERIA-015",
   "title": "Delirium e emiparesi nuova",
-  "description": "Ida Colombo, 85 anni, è inattenta e da un'ora non muove il braccio destro. Bellelli indica il neuroimaging se si sospetta un evento cerebrovascolare o se la coscienza è ridotta con segni focali. La TC encefalo qui è l'esame corretto, una volta. Il sodio lievemente basso è un fattore concomitante, non il motivo per saltare la TC. Non si inizia Donepezil 5 mg, non si seda con Aloperidolo 2 mg/ml gocce prima di aver protetto la diagnosi, e non si ripete la TC a distanza di poche ore se la prima ha già risposto e il quadro neurologico non cambia.",
+  "description": "I.C., 85 anni, è inattenta e da un'ora non muove il braccio destro. Bellelli indica il neuroimaging se si sospetta un evento cerebrovascolare o se la coscienza è ridotta con segni focali. La TC encefalo qui è l'esame corretto, una volta. Il sodio lievemente basso è un fattore concomitante, non il motivo per saltare la TC. Non si inizia Donepezil 5 mg, non si seda con Aloperidolo 2 mg/ml gocce prima di aver protetto la diagnosi, e non si ripete la TC a distanza di poche ore se la prima ha già risposto e il quadro neurologico non cambia.",
   "difficulty": "HARD",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 40,
   "patientDeteriorationThreshold": 25,
-  "patientPrompt": "ROLEPLAY. Sei Ida Colombo, 85 anni. Parli male, non muovi il braccio destro, sei confusa. Tua figlia spiega che stamattina andava e veniva e poi il braccio è caduto. Se propongono la TAC, lei annuisce spaventata. Se propongono gocce per tenerla ferma o una pastiglia della memoria, scuote la testa. Non nominare ictus in termini tecnici.",
+  "patientPrompt": "ROLEPLAY. Sei I.C., 85 anni. Parli male, non muovi il braccio destro, sei confusa. Tua figlia spiega che stamattina andava e veniva e poi il braccio è caduto. Se propongono la TAC, lei annuisce spaventata. Se propongono gocce per tenerla ferma o una pastiglia della memoria, scuote la testa. Non nominare ictus in termini tecnici.",
   "correctSolution": "Riconoscere delirium più segno focale. Una TC Encefalo senza m.d.c. Elettroliti nel percorso, non al posto della TC. VMD appena possibile e MMSE solo a risoluzione. Niente Donepezil 5 mg, niente Aloperidolo 2 mg/ml gocce per immobilizzarla, niente seconda TC se il deficit non cambia.",
   "goldStandardPath": [
     "anamnesi-focale",
@@ -159,7 +159,7 @@
     "demographics": {
       "age": 85,
       "sex": "F",
-      "name": "Ida Colombo"
+      "name": "I.C."
     },
     "clinicalSigns": [
       {

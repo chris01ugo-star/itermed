@@ -266,7 +266,7 @@ const CASES: Spec[] = [
     n: 1,
     title: "Artrite reumatoide all'esordio",
     description:
-      "Giulia Ferrara, 46 anni, sarta, da dieci settimane ha gonfiore simmetrico di metacarpo-falangee e interfalangee prossimali, rigidità mattutina di oltre un'ora e presa della mano che cede sul lavoro. Non ha febbre, non ha monoartrite calda, non ha trauma. Il percorso è la conferma infiammatoria con radiografie e autoanticorpi mirati, lo screening di sicurezza e il metotrexato entro tre mesi dall'esordio. La risonanza immediata e il biologico di prima linea sono le trappole.",
+      "G.F., 46 anni, sarta, da dieci settimane ha gonfiore simmetrico di metacarpo-falangee e interfalangee prossimali, rigidità mattutina di oltre un'ora e presa della mano che cede sul lavoro. Non ha febbre, non ha monoartrite calda, non ha trauma. Il percorso è la conferma infiammatoria con radiografie e autoanticorpi mirati, lo screening di sicurezza e il metotrexato entro tre mesi dall'esordio. La risonanza immediata e il biologico di prima linea sono le trappole.",
     difficulty: "MEDIUM",
     matrixDifficulty: "INTERMEDIATE",
     frequencyCategory: "HIGH",
@@ -287,7 +287,7 @@ const CASES: Spec[] = [
     timeLimitMinutes: 50,
     patientDeteriorationThreshold: 40,
     patientPrompt:
-      "ROLEPLAY. Sei Giulia Ferrara, 46 anni, sarta, ambulatorio di reumatologia. Registro: preoccupata, frasi brevi, torni sempre al lavoro. Alla «Come sta?»: «Non chiudo più le forbici. La mattina le mani sono blocchi.» Non dire tu che è artrite reumatoide. Se chiedono rigidità, simmetria, da quanto, febbre, altre articolazioni: più di un'ora al risveglio, entrambe le mani, da dieci settimane, niente febbre, anche i polsi. Se propongono una risonanza subito accetti: «Così si vede tutto.» Se propongono radiografie, esami del sangue e poi una compressa settimanale dopo i controlli di fegato e gravidanza, accetti se ti spiegano perché non è un antidolorifico. Se ti mandano a casa solo con l'ibuprofene, [stringe i pugni]: «Tra un mese non lavoro più.» Non nominare budget, linee guida o trappole.",
+      "ROLEPLAY. Sei G.F., 46 anni, sarta, ambulatorio di reumatologia. Registro: preoccupata, frasi brevi, torni sempre al lavoro. Alla «Come sta?»: «Non chiudo più le forbici. La mattina le mani sono blocchi.» Non dire tu che è artrite reumatoide. Se chiedono rigidità, simmetria, da quanto, febbre, altre articolazioni: più di un'ora al risveglio, entrambe le mani, da dieci settimane, niente febbre, anche i polsi. Se propongono una risonanza subito accetti: «Così si vede tutto.» Se propongono radiografie, esami del sangue e poi una compressa settimanale dopo i controlli di fegato e gravidanza, accetti se ti spiegano perché non è un antidolorifico. Se ti mandano a casa solo con l'ibuprofene, [stringe i pugni]: «Tra un mese non lavoro più.» Non nominare budget, linee guida o trappole.",
     correctSolution:
       "Artrite reumatoide all'esordio. Radiografie delle mani, fattore reumatoide, anti-CCP e indici di flogosi; screening con beta-HCG, transaminasi, sierologia epatite e radiografia del torace; metotrexato 10 mg a settimana con folato. Controllo di emocromo e fegato a 4-6 settimane. Non RM immediata. Non adalimumab prima del fallimento del DMARD.",
     goldStandardPath: [
@@ -363,7 +363,7 @@ const CASES: Spec[] = [
       { examId: "ena", name: "ENA non giustificato", finding: "Pannello ENA negativo. Costo 25 euro. Non cambia la decisione terapeutica.", isAbnormal: false, priceEuro: 25, wasteRationale: "ENA senza un pattern clinico di overlap. Costo aggiunto inutile." },
     ],
     budget: 210,
-    name: "Giulia Ferrara",
+    name: "G.F.",
     age: 46,
     sex: "F",
     context: "Ambulatorio di reumatologia. Sinovite delle mani da dieci settimane.",
@@ -398,7 +398,7 @@ const CASES: Spec[] = [
     n: 2,
     title: "Artrite settica del ginocchio",
     description:
-      "Marco De Santis, 62 anni, diabetico, arriva in pronto soccorso con il ginocchio destro bollente da trenta ore e febbre. Non è una riacutizzazione di artrosi da trattare con un pannello autoimmune. Il percorso è l'artrocentesi prima di qualunque antibiotico, poi la terapia mirata e il controllo ortopedico. L'antibiotico alla cieca e gli autoanticorpi a pioggia sono le trappole.",
+      "M.D.S., 62 anni, diabetico, arriva in pronto soccorso con il ginocchio destro bollente da trenta ore e febbre. Non è una riacutizzazione di artrosi da trattare con un pannello autoimmune. Il percorso è l'artrocentesi prima di qualunque antibiotico, poi la terapia mirata e il controllo ortopedico. L'antibiotico alla cieca e gli autoanticorpi a pioggia sono le trappole.",
     difficulty: "HARD",
     matrixDifficulty: "ADVANCED",
     frequencyCategory: "MEDIUM",
@@ -419,7 +419,7 @@ const CASES: Spec[] = [
     timeLimitMinutes: 40,
     patientDeteriorationThreshold: 20,
     patientPrompt:
-      "ROLEPLAY. Sei Marco De Santis, 62 anni, pronto soccorso, ginocchio destro che non tocchi. Registro: sofferente, frasi corte. Alla «Come sta?»: «Brucia. Non ci appoggio. Ho i brividi.» [tiene il ginocchio] Non dire tu che è artrite settica. Se chiedono febbre, da quanto, iniezioni, diabete, altre articolazioni: da ieri sera, 38 e mezzo a casa, un'infiltrazione sette giorni fa, diabete, solo questo ginocchio. Se ti danno l'antibiotico prima dell'ago, ti calmi a metà e poi il ginocchio resta distrutto nel racconto, ma tu in scena dici solo «fate qualcosa». Se spiegano l'artrocentesi prima della flebo, accetti dopo un rifiuto breve. Non nominare budget né diagnosi.",
+      "ROLEPLAY. Sei M.D.S., 62 anni, pronto soccorso, ginocchio destro che non tocchi. Registro: sofferente, frasi corte. Alla «Come sta?»: «Brucia. Non ci appoggio. Ho i brividi.» [tiene il ginocchio] Non dire tu che è artrite settica. Se chiedono febbre, da quanto, iniezioni, diabete, altre articolazioni: da ieri sera, 38 e mezzo a casa, un'infiltrazione sette giorni fa, diabete, solo questo ginocchio. Se ti danno l'antibiotico prima dell'ago, ti calmi a metà e poi il ginocchio resta distrutto nel racconto, ma tu in scena dici solo «fate qualcosa». Se spiegano l'artrocentesi prima della flebo, accetti dopo un rifiuto breve. Non nominare budget né diagnosi.",
     correctSolution:
       "Artrite settica. Artrocentesi con conta, Gram, coltura e ricerca cristalli prima dell'antibiotico. Poi antibiotico empirico e consulenza ortopedica per il drenaggio. Controllo seriato. Non pannello FR, anti-CCP, ANA, ENA, ANCA.",
     goldStandardPath: [
@@ -481,7 +481,7 @@ const CASES: Spec[] = [
       { examId: "anca", name: "ANCA", finding: "ANCA negativi. Costo 20 euro.", isAbnormal: false, priceEuro: 20, wasteRationale: "ANCA non sostituiscono l'artrocentesi." },
     ],
     budget: 140,
-    name: "Marco De Santis",
+    name: "M.D.S.",
     age: 62,
     sex: "M",
     context: "Pronto soccorso. Monoartrite febbrile del ginocchio destro.",
@@ -515,7 +515,7 @@ const CASES: Spec[] = [
     n: 3,
     title: "Fibromialgia",
     description:
-      "Elena Greco, 41 anni, riferisce dolore ovunque da otto mesi, sonno non ristoratore e stanchezza. Non ha sinovite, gli indici di flogosi sono normali, non ha rigidità prolungata. Il percorso è un laboratorio minimo per escludere l'infiammazione, la diagnosi clinica e un piano non farmacologico. Il pannello ANA/ENA e i DMARD sono l'iper-medicalizzazione.",
+      "E.G. S.G., 41 anni, riferisce dolore ovunque da otto mesi, sonno non ristoratore e stanchezza. Non ha sinovite, gli indici di flogosi sono normali, non ha rigidità prolungata. Il percorso è un laboratorio minimo per escludere l'infiammazione, la diagnosi clinica e un piano non farmacologico. Il pannello ANA/ENA e i DMARD sono l'iper-medicalizzazione.",
     difficulty: "EASY",
     matrixDifficulty: "BASE",
     frequencyCategory: "HIGH",
@@ -536,7 +536,7 @@ const CASES: Spec[] = [
     timeLimitMinutes: 45,
     patientDeteriorationThreshold: 40,
     patientPrompt:
-      "ROLEPLAY. Sei Elena Greco, 41 anni, ambulatorio. Registro: stanca, convinta di avere qualcosa di autoimmune grave. Alla «Come sta?»: «Mi fa male tutto. Da mesi. Nessuno mi crede.» Non dire tu la parola fibromialgia finché non te la spiegano. Se chiedono gonfiore, rigidità lunga, febbre, Raynaud, sonno: niente gonfiore vero, la rigidità dura pochi minuti, niente febbre, niente dita che cambiano colore, dormi male. Se propongono ANA, ENA e risonanza li pretendi. Se ti visitano le articolazioni, ti dicono che gli esami di infiammazione bastano e ti parlano di sonno e movimento, resti delusa e poi chiedi cosa fare in concreto. Non nominare budget.",
+      "ROLEPLAY. Sei E.G. S.G., 41 anni, ambulatorio. Registro: stanca, convinta di avere qualcosa di autoimmune grave. Alla «Come sta?»: «Mi fa male tutto. Da mesi. Nessuno mi crede.» Non dire tu la parola fibromialgia finché non te la spiegano. Se chiedono gonfiore, rigidità lunga, febbre, Raynaud, sonno: niente gonfiore vero, la rigidità dura pochi minuti, niente febbre, niente dita che cambiano colore, dormi male. Se propongono ANA, ENA e risonanza li pretendi. Se ti visitano le articolazioni, ti dicono che gli esami di infiammazione bastano e ti parlano di sonno e movimento, resti delusa e poi chiedi cosa fare in concreto. Non nominare budget.",
     correctSolution:
       "Fibromialgia. Emocromo, VES, PCR e TSH, tutti senza infiammazione. Spiegazione della diagnosi, attività fisica e igiene del sonno. Non pannello ANA/ENA/FR/anti-CCP/ANCA. Non RM. Non metotrexato né prednisone.",
     goldStandardPath: [
@@ -602,7 +602,7 @@ const CASES: Spec[] = [
       { examId: "rm", name: "RM", finding: "RM senza lesioni infiammatorie. Costo 220 euro, molto sopra il budget di 80.", isAbnormal: false, priceEuro: 220, wasteRationale: "RM total body o articolare non indicata nella fibromialgia." },
     ],
     budget: 80,
-    name: "Elena Greco",
+    name: "E.G. S.G.",
     age: 41,
     sex: "F",
     context: "Ambulatorio. Dolore diffuso cronico senza sinovite.",
@@ -635,7 +635,7 @@ const CASES: Spec[] = [
     n: 4,
     title: "Lupus eritematoso sistemico",
     description:
-      "Chiara Romano, 29 anni, ha rash malare, fotosensibilità, aftosi e artralgie da due mesi, con urine schiumose. Il percorso è ANA e poi anti-DNA e complemento, lo stick urinario, e l'idrossiclorochina con una contraccezione esplicita prima di qualunque immunosoppressore teratogeno. Il test genetico esteso è la trappola economica.",
+      "C.R., 29 anni, ha rash malare, fotosensibilità, aftosi e artralgie da due mesi, con urine schiumose. Il percorso è ANA e poi anti-DNA e complemento, lo stick urinario, e l'idrossiclorochina con una contraccezione esplicita prima di qualunque immunosoppressore teratogeno. Il test genetico esteso è la trappola economica.",
     difficulty: "HARD",
     matrixDifficulty: "ADVANCED",
     frequencyCategory: "MEDIUM",
@@ -656,7 +656,7 @@ const CASES: Spec[] = [
     timeLimitMinutes: 55,
     patientDeteriorationThreshold: 35,
     patientPrompt:
-      "ROLEPLAY. Sei Chiara Romano, 29 anni, ambulatorio. Registro: allarmata, frasi medie, torni al viso. Alla «Come sta?»: «Ho la farfalla sulla faccia. E la pipì fa schiuma.» Non dire tu che è lupus finché non te lo spiegano. Se chiedono sole, afte, articolazioni, gravidanza, trombosi: il sole peggiora il viso, afte sì, dita gonfie, non sei incinta ma non usi precauzioni, niente trombosi. Se propongono un test genetico da mille euro dici «fatelo, voglio sapere». Se ti prescrivono l'idrossiclorochina e ti chiedono una contraccezione prima di altri farmaci, accetti se ti spiegano il rischio sul feto. Non nominare budget.",
+      "ROLEPLAY. Sei C.R., 29 anni, ambulatorio. Registro: allarmata, frasi medie, torni al viso. Alla «Come sta?»: «Ho la farfalla sulla faccia. E la pipì fa schiuma.» Non dire tu che è lupus finché non te lo spiegano. Se chiedono sole, afte, articolazioni, gravidanza, trombosi: il sole peggiora il viso, afte sì, dita gonfie, non sei incinta ma non usi precauzioni, niente trombosi. Se propongono un test genetico da mille euro dici «fatelo, voglio sapere». Se ti prescrivono l'idrossiclorochina e ti chiedono una contraccezione prima di altri farmaci, accetti se ti spiegano il rischio sul feto. Non nominare budget.",
     correctSolution:
       "LES. ANA, anti-DNA, C3/C4, urine e creatinina, beta-HCG. Idrossiclorochina 200 mg. Contraccezione documentata prima di metotrexato o micofenolato, che qui non sono il primo farmaco. Non NGS. Follow-up di proteinuria e complemento.",
     goldStandardPath: [
@@ -720,7 +720,7 @@ const CASES: Spec[] = [
       { examId: "rm", name: "RM", finding: "RM encefalo non indicata: nessun deficit neurologico. Costo 220 euro.", isAbnormal: false, priceEuro: 220, wasteRationale: "RM difensiva in assenza di segni neurologici." },
     ],
     budget: 120,
-    name: "Chiara Romano",
+    name: "C.R.",
     age: 29,
     sex: "F",
     context: "Ambulatorio. Rash malare, afte e urine schiumose.",
@@ -753,7 +753,7 @@ const CASES: Spec[] = [
     n: 5,
     title: "Arterite di Horton",
     description:
-      "Giuseppe Conti, 74 anni, ha da dieci giorni una cefalea temporale nuova, claudicatio masticatoria e dolore al cingolo. La vista è ancora integra, la VES è alta. Lo steroide ad alto dosaggio parte subito. Attendere la biopsia, o fermarsi su un eco-Doppler, è la trappola che porta alla cecità.",
+      "G.C., 74 anni, ha da dieci giorni una cefalea temporale nuova, claudicatio masticatoria e dolore al cingolo. La vista è ancora integra, la VES è alta. Lo steroide ad alto dosaggio parte subito. Attendere la biopsia, o fermarsi su un eco-Doppler, è la trappola che porta alla cecità.",
     difficulty: "HARD",
     matrixDifficulty: "ADVANCED",
     frequencyCategory: "MEDIUM",
@@ -774,7 +774,7 @@ const CASES: Spec[] = [
     timeLimitMinutes: 35,
     patientDeteriorationThreshold: 15,
     patientPrompt:
-      "ROLEPLAY. Sei Giuseppe Conti, 74 anni, pronto soccorso. Registro: spaventato, frasi lente. Alla «Come sta?»: «La tempia batte. E a sinistra ho visto un velo.» [si tocca la tempia] Non dire tu arterite o Horton. Se chiedono masticazione, spalle, da quanto, vista: fa male masticare la carne da una settimana, le spalle sono rigide da un mese, il velo è stato un attimo stamattina, la vista adesso c'è. Se ti dicono di aspettare una biopsia o un'ecografia prima della compressa, aspetti in silenzio. Se ti danno il cortisone subito e ti spiegano la vista, lo prendi. Non nominare budget.",
+      "ROLEPLAY. Sei G.C., 74 anni, pronto soccorso. Registro: spaventato, frasi lente. Alla «Come sta?»: «La tempia batte. E a sinistra ho visto un velo.» [si tocca la tempia] Non dire tu arterite o Horton. Se chiedono masticazione, spalle, da quanto, vista: fa male masticare la carne da una settimana, le spalle sono rigide da un mese, il velo è stato un attimo stamattina, la vista adesso c'è. Se ti dicono di aspettare una biopsia o un'ecografia prima della compressa, aspetti in silenzio. Se ti danno il cortisone subito e ti spiegano la vista, lo prendi. Non nominare budget.",
     correctSolution:
       "Arterite di Horton. VES e PCR, poi prednisone 60 mg subito, senza attendere la biopsia. La biopsia si prenota entro pochi giorni, sotto steroide. Non un eco-Doppler come pretesto per ritardare. Protezione gastrica e controllo della vista. Follow-up ravvicinato dello svezzamento.",
     goldStandardPath: [
@@ -830,7 +830,7 @@ const CASES: Spec[] = [
       { examId: "rm", name: "RM encefalo", finding: "RM encefalo senza lesioni acute. Costo 220 euro. Non vede l'arterite temporale e fa scadere le ore utili.", isAbnormal: false, priceEuro: 220, wasteRationale: "RM encefalo non diagnostica l'arterite di Horton e ritarda lo steroide." },
     ],
     budget: 50,
-    name: "Giuseppe Conti",
+    name: "G.C.",
     age: 74,
     sex: "M",
     context: "Pronto soccorso. Cefalea temporale nuova e amaurosis fugace.",
@@ -863,7 +863,7 @@ const CASES: Spec[] = [
     n: 6,
     title: "Gotta, attacco acuto",
     description:
-      "Paolo Ricci, 58 anni, si presenta con il primo dito del piede destro caldo e rosso da una notte. Ha già avuto due episodi identici. L'uricemia in acuto può essere normale e non si inizia l'allopurinolo durante l'attacco. Il percorso è la diagnosi clinica, la colchicina e, a fiamma spenta, il controllo dell'uricemia. La RM e l'allopurinolo immediato sono le trappole.",
+      "P.R., 58 anni, si presenta con il primo dito del piede destro caldo e rosso da una notte. Ha già avuto due episodi identici. L'uricemia in acuto può essere normale e non si inizia l'allopurinolo durante l'attacco. Il percorso è la diagnosi clinica, la colchicina e, a fiamma spenta, il controllo dell'uricemia. La RM e l'allopurinolo immediato sono le trappole.",
     difficulty: "EASY",
     matrixDifficulty: "BASE",
     frequencyCategory: "HIGH",
@@ -884,7 +884,7 @@ const CASES: Spec[] = [
     timeLimitMinutes: 40,
     patientDeteriorationThreshold: 30,
     patientPrompt:
-      "ROLEPLAY. Sei Paolo Ricci, 58 anni, pronto soccorso, alluce destro che non tocchi. Registro: irritato, frasi secche. Alla «Come sta?»: «È un tizzone. Non ci entra la scarpa.» Non dire tu che è gotta finché non la nominano. Se chiedono episodi precedenti, birra, diuretico, febbre, trauma: è già successo due volte, bevi birra, prendi una pastiglia per la pressione, niente febbre alta, niente trauma. Se ti danno l'allopurinolo subito dici «finalmente la cura». Se ti danno la colchicina e ti spiegano che l'altra pastiglia si inizia a dolore finito, accetti. Se propongono la risonanza dici «fate, ho paura sia rotto». Non nominare budget.",
+      "ROLEPLAY. Sei P.R., 58 anni, pronto soccorso, alluce destro che non tocchi. Registro: irritato, frasi secche. Alla «Come sta?»: «È un tizzone. Non ci entra la scarpa.» Non dire tu che è gotta finché non la nominano. Se chiedono episodi precedenti, birra, diuretico, febbre, trauma: è già successo due volte, bevi birra, prendi una pastiglia per la pressione, niente febbre alta, niente trauma. Se ti danno l'allopurinolo subito dici «finalmente la cura». Se ti danno la colchicina e ti spiegano che l'altra pastiglia si inizia a dolore finito, accetti. Se propongono la risonanza dici «fate, ho paura sia rotto». Non nominare budget.",
     correctSolution:
       "Gotta acuta. Diagnosi clinica sulla podagra recidivante. Colchicina 1 mg. Non allopurinolo durante l'attacco. Non RM. Uricemia e decisione ipouricemizzante a fiamma spenta, con il tiazidico rivalutato.",
     goldStandardPath: [
@@ -938,7 +938,7 @@ const CASES: Spec[] = [
       { examId: "ana", name: "ANA", finding: "ANA negativi. Costo 12 euro. Non c'è un sospetto di connettivite.", isAbnormal: false, priceEuro: 12, wasteRationale: "ANA in una podagra tipica." },
     ],
     budget: 40,
-    name: "Paolo Ricci",
+    name: "P.R.",
     age: 58,
     sex: "M",
     context: "Pronto soccorso. Podagra recidivante dell'alluce destro.",
@@ -971,7 +971,7 @@ const CASES: Spec[] = [
     n: 7,
     title: "Spondilite anchilosante",
     description:
-      "Andrea Villa, 27 anni, ha da due anni un mal di schiena infiammatorio, risvegli notturni e una uveite l'anno scorso. Le radiografie mostrano già una sacroileite. Il percorso è un ciclo adeguato di due FANS prima di qualunque biologico, e il Quantiferon se e solo quando il biologico diventa indicato. Il biologico subito, con o senza screening per la tubercolosi, è la trappola.",
+      "A.V., 27 anni, ha da due anni un mal di schiena infiammatorio, risvegli notturni e una uveite l'anno scorso. Le radiografie mostrano già una sacroileite. Il percorso è un ciclo adeguato di due FANS prima di qualunque biologico, e il Quantiferon se e solo quando il biologico diventa indicato. Il biologico subito, con o senza screening per la tubercolosi, è la trappola.",
     difficulty: "MEDIUM",
     matrixDifficulty: "INTERMEDIATE",
     frequencyCategory: "MEDIUM",
@@ -992,7 +992,7 @@ const CASES: Spec[] = [
     timeLimitMinutes: 50,
     patientDeteriorationThreshold: 40,
     patientPrompt:
-      "ROLEPLAY. Sei Andrea Villa, 27 anni, ambulatorio. Registro: impaziente, frasi dirette. Alla «Come sta?»: «Di notte mi sveglio. Se cammino passa.» Non dire tu spondilite. Se chiedono notte, rigidità, uveite, diarrea, psoriasi, FANS già presi: ti svegli alle tre, la schiena è rigida un'ora, un occhio rosso l'anno scorso, niente diarrea, niente pelle, l'ibuprofene lo prendi a spot. Se ti propongono l'iniezione cara subito dici «sì, datemela». Se ti spiegano due antinfiammatori a dose piena e gli esami della tbc prima di ogni biologico, accetti a malincuore. Non nominare budget.",
+      "ROLEPLAY. Sei A.V., 27 anni, ambulatorio. Registro: impaziente, frasi dirette. Alla «Come sta?»: «Di notte mi sveglio. Se cammino passa.» Non dire tu spondilite. Se chiedono notte, rigidità, uveite, diarrea, psoriasi, FANS già presi: ti svegli alle tre, la schiena è rigida un'ora, un occhio rosso l'anno scorso, niente diarrea, niente pelle, l'ibuprofene lo prendi a spot. Se ti propongono l'iniezione cara subito dici «sì, datemela». Se ti spiegano due antinfiammatori a dose piena e gli esami della tbc prima di ogni biologico, accetti a malincuore. Non nominare budget.",
     correctSolution:
       "Spondilite anchilosante. RX del bacino già diagnostica. Due FANS a dose piena, in sequenza, per alcune settimane. Fisioterapia. Adalimumab non ora. Se più avanti il biologico serve: Quantiferon, sierologia epatite e RX torace prima della prima siringa.",
     goldStandardPath: [
@@ -1046,7 +1046,7 @@ const CASES: Spec[] = [
       { examId: "ana", name: "ANA", finding: "ANA negativi. Costo 12 euro. Non c'è un sospetto di lupus.", isAbnormal: false, priceEuro: 12, wasteRationale: "ANA non indicati in una spondilite tipica." },
     ],
     budget: 80,
-    name: "Andrea Villa",
+    name: "A.V.",
     age: 27,
     sex: "M",
     context: "Ambulatorio. Lombalgia infiammatoria e uveite pregressa.",
@@ -1081,7 +1081,7 @@ const CASES: Spec[] = [
     n: 8,
     title: "Artrite psoriasica",
     description:
-      "Sara Colombo, 36 anni, ha psoriasi del cuoio capelluto, una dattilite del terzo dito e un'artrite asimmetrica. Uno steroide sistemico le spegnerebbe la pelle per poi farla rimbalzare. Il percorso è la diagnosi clinica, un FANS con gastroprotezione e un csDMARD dopo lo screening, non il prednisone.",
+      "S.C., 36 anni, ha psoriasi del cuoio capelluto, una dattilite del terzo dito e un'artrite asimmetrica. Uno steroide sistemico le spegnerebbe la pelle per poi farla rimbalzare. Il percorso è la diagnosi clinica, un FANS con gastroprotezione e un csDMARD dopo lo screening, non il prednisone.",
     difficulty: "MEDIUM",
     matrixDifficulty: "INTERMEDIATE",
     frequencyCategory: "MEDIUM",
@@ -1102,7 +1102,7 @@ const CASES: Spec[] = [
     timeLimitMinutes: 50,
     patientDeteriorationThreshold: 35,
     patientPrompt:
-      "ROLEPLAY. Sei Sara Colombo, 36 anni, ambulatorio. Registro: pratica, infastidita dal dito. Alla «Come sta?»: «Il dito è una salsiccia. E la testa mi gratta da anni.» Non dire tu artrite psoriasica. Se chiedono pelle, unghie, stomaco, gravidanza, altri FANS: placche in testa, unghie bucate, lo stomaco brucia con l'ibuprofene, prendi la pillola, non sei incinta. Se ti offrono il cortisone in compresse dici «sì, l'altra volta la pelle è sparita». Se ti spiegano il rimbalzo e ti danno un antinfiammatorio con la pastiglia per lo stomaco, accetti. Non nominare budget.",
+      "ROLEPLAY. Sei S.C., 36 anni, ambulatorio. Registro: pratica, infastidita dal dito. Alla «Come sta?»: «Il dito è una salsiccia. E la testa mi gratta da anni.» Non dire tu artrite psoriasica. Se chiedono pelle, unghie, stomaco, gravidanza, altri FANS: placche in testa, unghie bucate, lo stomaco brucia con l'ibuprofene, prendi la pillola, non sei incinta. Se ti offrono il cortisone in compresse dici «sì, l'altra volta la pelle è sparita». Se ti spiegano il rimbalzo e ti danno un antinfiammatorio con la pastiglia per lo stomaco, accetti. Non nominare budget.",
     correctSolution:
       "Artrite psoriasica. Nessun prednisone sistemico. FANS con gastroprotezione per la gastrite. Screening e poi metotrexato se l'artrite resta. Follow-up di pelle e fegato. Non una RM.",
     goldStandardPath: [
@@ -1160,7 +1160,7 @@ const CASES: Spec[] = [
       { examId: "ana", name: "ANA", finding: "ANA negativi. Costo 12 euro.", isAbnormal: false, priceEuro: 12, wasteRationale: "ANA non servono a diagnosticare l'artrite psoriasica." },
     ],
     budget: 90,
-    name: "Sara Colombo",
+    name: "S.C.",
     age: 36,
     sex: "F",
     context: "Ambulatorio. Dattilite e psoriasi del cuoio capelluto.",
@@ -1195,7 +1195,7 @@ const CASES: Spec[] = [
     n: 9,
     title: "Sclerosi sistemica iniziale",
     description:
-      "Laura Bianchi, 52 anni, ha un Raynaud nuovo, dita gonfie al mattino e una piccola ulcera del polpastrello. Non è un Raynaud benigno da liquidare, e non è nemmeno un pretesto per FR, anti-CCP, ANCA e RM. Il percorso è la capillaroscopia e gli ANA, poi un ENA mirato se il quadro è sclerodermico, e la pressione sorvegliata.",
+      "L.B., 52 anni, ha un Raynaud nuovo, dita gonfie al mattino e una piccola ulcera del polpastrello. Non è un Raynaud benigno da liquidare, e non è nemmeno un pretesto per FR, anti-CCP, ANCA e RM. Il percorso è la capillaroscopia e gli ANA, poi un ENA mirato se il quadro è sclerodermico, e la pressione sorvegliata.",
     difficulty: "HARD",
     matrixDifficulty: "ADVANCED",
     frequencyCategory: "LOW",
@@ -1216,7 +1216,7 @@ const CASES: Spec[] = [
     timeLimitMinutes: 50,
     patientDeteriorationThreshold: 35,
     patientPrompt:
-      "ROLEPLAY. Sei Laura Bianchi, 52 anni, ambulatorio. Registro: preoccupata, frasi medie, guardi le dita. Alla «Come sta?»: «Diventano bianche, poi blu. E qui c'è una crosta.» [mostra il polpastrello] Non dire tu sclerosi sistemica. Se chiedono da quanto, fumo, fiato, bruciore, pressione: sei mesi, fumi, le scale ti stancano, bruciore di notte, pressione alta non curata. Se ti dicono che è solo freddo, ti alzi. Se ti elencano dieci esami e una risonanza, chiedi se servono tutti. Se ti propongono la capillaroscopia e gli ANA, accetti. Non nominare budget.",
+      "ROLEPLAY. Sei L.B., 52 anni, ambulatorio. Registro: preoccupata, frasi medie, guardi le dita. Alla «Come sta?»: «Diventano bianche, poi blu. E qui c'è una crosta.» [mostra il polpastrello] Non dire tu sclerosi sistemica. Se chiedono da quanto, fumo, fiato, bruciore, pressione: sei mesi, fumi, le scale ti stancano, bruciore di notte, pressione alta non curata. Se ti dicono che è solo freddo, ti alzi. Se ti elencano dieci esami e una risonanza, chiedi se servono tutti. Se ti propongono la capillaroscopia e gli ANA, accetti. Non nominare budget.",
     correctSolution:
       "Sclerosi sistemica iniziale. Capillaroscopia e ANA. ENA mirato solo dopo questo binomio, non FR, anti-CCP, ANCA e RM. Niente steroide ad alto dosaggio. Pressione, urine e creatinina, e invio per il follow-up cardiopolmonare. Calcio-antagonista per il Raynaud.",
     goldStandardPath: [
@@ -1280,7 +1280,7 @@ const CASES: Spec[] = [
       { examId: "rm", name: "RM", finding: "RM delle mani senza una domanda clinica. Costo 220 euro.", isAbnormal: false, priceEuro: 220, wasteRationale: "RM al posto della capillaroscopia: 220 euro e l'esame giusto non è stato fatto." },
     ],
     budget: 90,
-    name: "Laura Bianchi",
+    name: "L.B.",
     age: 52,
     sex: "F",
     context: "Ambulatorio. Raynaud nuovo con ulcera digitale.",
@@ -1314,7 +1314,7 @@ const CASES: Spec[] = [
     n: 10,
     title: "Osteoartrosi del ginocchio",
     description:
-      "Roberto Gallo, 67 anni, ha male al ginocchio destro quando scende le scale, rigidità di dieci minuti e un ingrandimento osseo. Gli indici non sono infiammatori. Il percorso è la radiografia, il carico e un FANS breve, non il fattore reumatoide e non un immunosoppressore letto su una PCR normale.",
+      "R.G., 67 anni, ha male al ginocchio destro quando scende le scale, rigidità di dieci minuti e un ingrandimento osseo. Gli indici non sono infiammatori. Il percorso è la radiografia, il carico e un FANS breve, non il fattore reumatoide e non un immunosoppressore letto su una PCR normale.",
     difficulty: "EASY",
     matrixDifficulty: "BASE",
     frequencyCategory: "HIGH",
@@ -1335,7 +1335,7 @@ const CASES: Spec[] = [
     timeLimitMinutes: 40,
     patientDeteriorationThreshold: 40,
     patientPrompt:
-      "ROLEPLAY. Sei Roberto Gallo, 67 anni, ambulatorio. Registro: pratico, un po' diffidente. Alla «Come sta?»: «Scendo le scale e il ginocchio cede.» Non dire tu artrosi. Se chiedono rigidità, gonfiore, mani, febbre, peso: dieci minuti al mattino e poi passa, niente gonfiore vero, mani a posto, niente febbre, sei in sovrappeso. Se ti propongono FR, anti-CCP o il metotrexato perché tua sorella ha l'artrite, li vuoi. Se ti spiegano la radiografia e il dimagrimento, brontoli e accetti. Non nominare budget.",
+      "ROLEPLAY. Sei R.G., 67 anni, ambulatorio. Registro: pratico, un po' diffidente. Alla «Come sta?»: «Scendo le scale e il ginocchio cede.» Non dire tu artrosi. Se chiedono rigidità, gonfiore, mani, febbre, peso: dieci minuti al mattino e poi passa, niente gonfiore vero, mani a posto, niente febbre, sei in sovrappeso. Se ti propongono FR, anti-CCP o il metotrexato perché tua sorella ha l'artrite, li vuoi. Se ti spiegano la radiografia e il dimagrimento, brontoli e accetti. Non nominare budget.",
     correctSolution:
       "Osteoartrosi. RX del ginocchio, calo ponderale, esercizio e un FANS topico o breve. Non FR, non anti-CCP, non metotrexato, non adalimumab. Follow-up sulla funzione, non sugli anticorpi.",
     goldStandardPath: [
@@ -1391,7 +1391,7 @@ const CASES: Spec[] = [
       { examId: "ana", name: "ANA", finding: "ANA negativi. Costo 12 euro.", isAbnormal: false, priceEuro: 12, wasteRationale: "ANA senza segni di connettivite." },
     ],
     budget: 40,
-    name: "Roberto Gallo",
+    name: "R.G.",
     age: 67,
     sex: "M",
     context: "Ambulatorio. Gonalgia meccanica.",
@@ -1424,7 +1424,7 @@ const CASES: Spec[] = [
     n: 11,
     title: "Polimialgia reumatica",
     description:
-      "Anna Marino, 71 anni, ha da tre settimane dolore e rigidità del cingolo scapolare e pelvico, tanto da non alzarsi dal letto. La VES di oggi è 18 mm/h. Una VES normale non cancella la polimialgia. Il percorso è la clinica, l'esclusione dell'arterite cranica e il prednisone a basso dosaggio, con la risposta come conferma. L'EMG è la trappola.",
+      "A.M., 71 anni, ha da tre settimane dolore e rigidità del cingolo scapolare e pelvico, tanto da non alzarsi dal letto. La VES di oggi è 18 mm/h. Una VES normale non cancella la polimialgia. Il percorso è la clinica, l'esclusione dell'arterite cranica e il prednisone a basso dosaggio, con la risposta come conferma. L'EMG è la trappola.",
     difficulty: "MEDIUM",
     matrixDifficulty: "INTERMEDIATE",
     frequencyCategory: "MEDIUM",
@@ -1445,7 +1445,7 @@ const CASES: Spec[] = [
     timeLimitMinutes: 45,
     patientDeteriorationThreshold: 30,
     patientPrompt:
-      "ROLEPLAY. Sei Anna Marino, 71 anni, ambulatorio. Registro: sofferente, frasi lente. Alla «Come sta?»: «Non esco dal letto. Le spalle sono di legno.» Non dire tu polimialgia. Se chiedono rigidità, forza vera, testa, masticazione, vista: più di un'ora al mattino, la forza c'è ma il dolore blocca, niente cefalea nuova, mastichi, la vista è quella di sempre. Se ti dicono che la VES è normale e quindi non è niente, ti chiudi. Se ti danno il cortisone basso e un controllo a tre giorni, lo prendi. Se ti mandano all'elettromiografia, chiedi quanto devi aspettare. Non nominare budget.",
+      "ROLEPLAY. Sei A.M., 71 anni, ambulatorio. Registro: sofferente, frasi lente. Alla «Come sta?»: «Non esco dal letto. Le spalle sono di legno.» Non dire tu polimialgia. Se chiedono rigidità, forza vera, testa, masticazione, vista: più di un'ora al mattino, la forza c'è ma il dolore blocca, niente cefalea nuova, mastichi, la vista è quella di sempre. Se ti dicono che la VES è normale e quindi non è niente, ti chiudi. Se ti danno il cortisone basso e un controllo a tre giorni, lo prendi. Se ti mandano all'elettromiografia, chiedi quanto devi aspettare. Non nominare budget.",
     correctSolution:
       "Polimialgia reumatica nonostante la VES normale. Esclusione dei sintomi di Horton. Prednisone 12,5-15 mg, risposta clinica a pochi giorni. Non EMG. Follow-up di glicemia, sintomi cranici e svezzamento.",
     goldStandardPath: [
@@ -1499,7 +1499,7 @@ const CASES: Spec[] = [
       { examId: "ana", name: "ANA", finding: "ANA negativi. Costo 12 euro.", isAbnormal: false, priceEuro: 12, wasteRationale: "ANA non diagnosticano la polimialgia." },
     ],
     budget: 45,
-    name: "Anna Marino",
+    name: "A.M.",
     age: 71,
     sex: "F",
     context: "Ambulatorio. Rigidità del cingolo e VES normale.",
@@ -1532,7 +1532,7 @@ const CASES: Spec[] = [
     n: 12,
     title: "Artrite reumatoide in follow-up",
     description:
-      "Francesca Riva, 49 anni, è in metotrexato 10 mg da quattro mesi per un'artrite reumatoide già nota. Oggi sta meglio e non ha fatto gli esami del fegato da quando ha iniziato. Il percorso è emocromo e transaminasi, non la ripetizione di FR e anti-CCP. Saltare il fegato è la trappola legale.",
+      "F.R., 49 anni, è in metotrexato 10 mg da quattro mesi per un'artrite reumatoide già nota. Oggi sta meglio e non ha fatto gli esami del fegato da quando ha iniziato. Il percorso è emocromo e transaminasi, non la ripetizione di FR e anti-CCP. Saltare il fegato è la trappola legale.",
     difficulty: "MEDIUM",
     matrixDifficulty: "INTERMEDIATE",
     frequencyCategory: "HIGH",
@@ -1553,7 +1553,7 @@ const CASES: Spec[] = [
     timeLimitMinutes: 40,
     patientDeteriorationThreshold: 40,
     patientPrompt:
-      "ROLEPLAY. Sei Francesca Riva, 49 anni, controllo di reumatologia. Registro: sollevata, collaborante. Alla «Come sta?»: «Le mani vanno meglio. Il metotrexato lo prendo, il folico a volte no.» Non dire tu che gli esami del fegato sono in ritardo finché non te lo chiedono. Se chiedono alcol, fiato, infezioni, gravidanza, ultima analisi: non bevi, respiri bene, niente febbre, hai la spirale, gli esami sono quelli del primo giorno. Se ti dicono che si può saltare il prelievo, ringrazi. Se ti spiegano fegato e globuli, tiri su la manica. Se ti ripetono gli anticorpi, chiedi a cosa servono. Non nominare budget.",
+      "ROLEPLAY. Sei F.R., 49 anni, controllo di reumatologia. Registro: sollevata, collaborante. Alla «Come sta?»: «Le mani vanno meglio. Il metotrexato lo prendo, il folico a volte no.» Non dire tu che gli esami del fegato sono in ritardo finché non te lo chiedono. Se chiedono alcol, fiato, infezioni, gravidanza, ultima analisi: non bevi, respiri bene, niente febbre, hai la spirale, gli esami sono quelli del primo giorno. Se ti dicono che si può saltare il prelievo, ringrazi. Se ti spiegano fegato e globuli, tiri su la manica. Se ti ripetono gli anticorpi, chiedi a cosa servono. Non nominare budget.",
     correctSolution:
       "Continuare il metotrexato solo dopo emocromo e transaminasi di oggi. Rafforzare il folato. Non ripetere FR, anti-CCP, ANA ed ENA. Follow-up di laboratorio fra 8-12 settimane se i valori sono normali. Nessuna TC.",
     goldStandardPath: [
@@ -1613,7 +1613,7 @@ const CASES: Spec[] = [
       { examId: "ena", name: "ENA", finding: "ENA negativo. Costo 25 euro.", isAbnormal: false, priceEuro: 25, wasteRationale: "ENA di controllo: 25 euro senza una domanda clinica." },
     ],
     budget: 40,
-    name: "Francesca Riva",
+    name: "F.R.",
     age: 49,
     sex: "F",
     context: "Ambulatorio. Controllo di metotrexato a quattro mesi.",
@@ -1646,7 +1646,7 @@ const CASES: Spec[] = [
     n: 13,
     title: "Sindrome di Sjögren",
     description:
-      "Marta Esposito, 55 anni, ha secchezza degli occhi e della bocca da un anno, e un gonfiore parotideo andato e venuto. Il percorso è ANA e ENA (anti-SSA/SSB) prima di qualunque biopsia salivare, più lacrime artificiali. La biopsia come primo gesto e i colliri di ciclosporina subito sono le trappole.",
+      "M.E., 55 anni, ha secchezza degli occhi e della bocca da un anno, e un gonfiore parotideo andato e venuto. Il percorso è ANA e ENA (anti-SSA/SSB) prima di qualunque biopsia salivare, più lacrime artificiali. La biopsia come primo gesto e i colliri di ciclosporina subito sono le trappole.",
     difficulty: "MEDIUM",
     matrixDifficulty: "INTERMEDIATE",
     frequencyCategory: "MEDIUM",
@@ -1667,7 +1667,7 @@ const CASES: Spec[] = [
     timeLimitMinutes: 45,
     patientDeteriorationThreshold: 40,
     patientPrompt:
-      "ROLEPLAY. Sei Marta Esposito, 55 anni, ambulatorio. Registro: infastidita dalla sete, educata. Alla «Come sta?»: «Bevo di continuo. Gli occhi bruciano. Ho sempre carie.» Non dire tu Sjögren. Se chiedono bocca, occhi, ghiandole, articolazioni, peso: sete da un anno, sabbia negli occhi, una ghiandola sotto l'orecchio si è gonfiata due volte, niente gonfiore delle mani, peso stabile. Se ti prenotano la biopsia del labbro per prima, esiti. Se ti danno la ciclosporina subito, la preferisci alle lacrime. Se ti spiegano gli esami del sangue e le lacrime come primo passo, accetti. Non nominare budget.",
+      "ROLEPLAY. Sei M.E., 55 anni, ambulatorio. Registro: infastidita dalla sete, educata. Alla «Come sta?»: «Bevo di continuo. Gli occhi bruciano. Ho sempre carie.» Non dire tu Sjögren. Se chiedono bocca, occhi, ghiandole, articolazioni, peso: sete da un anno, sabbia negli occhi, una ghiandola sotto l'orecchio si è gonfiata due volte, niente gonfiore delle mani, peso stabile. Se ti prenotano la biopsia del labbro per prima, esiti. Se ti danno la ciclosporina subito, la preferisci alle lacrime. Se ti spiegano gli esami del sangue e le lacrime come primo passo, accetti. Non nominare budget.",
     correctSolution:
       "Sjögren. ANA e ENA con anti-SSA prima di ogni biopsia. Lacrime artificiali e igiene dentale. Collirio di ciclosporina solo se l'oculista, dopo, lo indica per un occhio secco che non risponde. Follow-up su ghiandole, denti e sintomi sistemici. Non una biopsia di apertura.",
     goldStandardPath: [
@@ -1721,7 +1721,7 @@ const CASES: Spec[] = [
       { examId: "rm", name: "RM", finding: "RM delle parotidi senza una massa da caratterizzare. Costo 220 euro.", isAbnormal: false, priceEuro: 220, wasteRationale: "RM ghiandolare di prima linea, sopra il budget di 80 euro." },
     ],
     budget: 80,
-    name: "Marta Esposito",
+    name: "M.E.",
     age: 55,
     sex: "F",
     context: "Ambulatorio. Secchezza oculare e orale.",
@@ -1755,7 +1755,7 @@ const CASES: Spec[] = [
     n: 14,
     title: "Lupus in gravidanza",
     description:
-      "Silvia Greco, 32 anni, è incinta di 11 settimane e ha un lupus noto. Prende ancora metotrexato perché nessuno le ha detto di sospenderlo, più idrossiclorochina. Il percorso è lo stop immediato del metotrexato, il mantenimento dell'idrossiclorochina, gli esami di attività senza radiografie non schermate. Continuare il metotrexato è la trappola grave.",
+      "S.G., 32 anni, è incinta di 11 settimane e ha un lupus noto. Prende ancora metotrexato perché nessuno le ha detto di sospenderlo, più idrossiclorochina. Il percorso è lo stop immediato del metotrexato, il mantenimento dell'idrossiclorochina, gli esami di attività senza radiografie non schermate. Continuare il metotrexato è la trappola grave.",
     difficulty: "HARD",
     matrixDifficulty: "ADVANCED",
     frequencyCategory: "LOW",
@@ -1776,7 +1776,7 @@ const CASES: Spec[] = [
     timeLimitMinutes: 45,
     patientDeteriorationThreshold: 25,
     patientPrompt:
-      "ROLEPLAY. Sei Silvia Greco, 32 anni, incinta di 11 settimane, ambulatorio. Registro: spaventata, frasi brevi, guardi il blister. Alla «Come sta?»: «Sono incinta. Il lupus sta zitto. Prendo ancora questa.» [mostra il metotrexato] Non dire tu che il metotrexato è teratogeno finché non te lo spiegano. Se chiedono settimane, altri farmaci, rash, pressione, anti-Ro: undici settimane, anche l'idrossiclorochina, niente rash, pressione normale, ti hanno detto anni fa che hai l'anti-Ro. Se ti dicono di continuare il metotrexato, lo prendi stasera. Se te lo fanno sospendere e ti lasciano l'altra pastiglia, chiedi del bambino e accetti. Se ti propongono una lastra non schermata, esiti. Non nominare budget.",
+      "ROLEPLAY. Sei S.G., 32 anni, incinta di 11 settimane, ambulatorio. Registro: spaventata, frasi brevi, guardi il blister. Alla «Come sta?»: «Sono incinta. Il lupus sta zitto. Prendo ancora questa.» [mostra il metotrexato] Non dire tu che il metotrexato è teratogeno finché non te lo spiegano. Se chiedono settimane, altri farmaci, rash, pressione, anti-Ro: undici settimane, anche l'idrossiclorochina, niente rash, pressione normale, ti hanno detto anni fa che hai l'anti-Ro. Se ti dicono di continuare il metotrexato, lo prendi stasera. Se te lo fanno sospendere e ti lasciano l'altra pastiglia, chiedi del bambino e accetti. Se ti propongono una lastra non schermata, esiti. Non nominare budget.",
     correctSolution:
       "Stop immediato del metotrexato, acido folico, consulenza ostetrica. Idrossiclorochina continuata. Urine, pressione, emocromo e complemento senza RX. Eco fetale programmata per l'anti-Ro. Nessuna radiografia non schermata. Follow-up ogni trimestre.",
     goldStandardPath: [
@@ -1834,7 +1834,7 @@ const CASES: Spec[] = [
       { examId: "rm", name: "RM", finding: "RM non indicata per un lupus quieto. Costo 220 euro.", isAbnormal: false, priceEuro: 220, wasteRationale: "RM difensiva in un lupus senza segno d'organo nuovo." },
     ],
     budget: 50,
-    name: "Silvia Greco",
+    name: "S.G.",
     age: 32,
     sex: "F",
     context: "Ambulatorio. Lupus noto, gravidanza a 11 settimane, metotrexato ancora in corso.",
@@ -1868,7 +1868,7 @@ const CASES: Spec[] = [
     n: 15,
     title: "Pseudogotta da cristalli di CPPD",
     description:
-      "Luigi Barbieri, 78 anni, ha un ginocchio caldo da due giorni, senza la podagra dell'alluce. La radiografia di quel ginocchio mostra la condrocalcinosi. Non è gotta: l'allopurinolo non cura i cristalli di pirofosfato. Il percorso è la RX dell'articolazione malata, l'artrocentesi se il dubbio resta, e la colchicina. Radiografare ogni articolazione è la trappola economica.",
+      "L.B., 78 anni, ha un ginocchio caldo da due giorni, senza la podagra dell'alluce. La radiografia di quel ginocchio mostra la condrocalcinosi. Non è gotta: l'allopurinolo non cura i cristalli di pirofosfato. Il percorso è la RX dell'articolazione malata, l'artrocentesi se il dubbio resta, e la colchicina. Radiografare ogni articolazione è la trappola economica.",
     difficulty: "MEDIUM",
     matrixDifficulty: "INTERMEDIATE",
     frequencyCategory: "MEDIUM",
@@ -1889,7 +1889,7 @@ const CASES: Spec[] = [
     timeLimitMinutes: 45,
     patientDeteriorationThreshold: 30,
     patientPrompt:
-      "ROLEPLAY. Sei Luigi Barbieri, 78 anni, pronto soccorso, ginocchio sinistro gonfio. Registro: burbero, frasi corte. Alla «Come sta?»: «Il ginocchio è un pallone. L'alluce sta bene.» Non dire tu pseudogotta. Se chiedono alluce, febbre, gotta precedente, diuretico, altre articolazioni: l'alluce è a posto, febbricola no, niente gotta, niente pastiglia per urinare, tre anni fa lo stesso ginocchio. Se ti danno l'allopurinolo dici «così abbasso gli acidi». Se ti fanno la lastra di quel ginocchio e la colchicina, accetti. Se ti elencano sei lastre, brontoli. Non nominare budget.",
+      "ROLEPLAY. Sei L.B., 78 anni, pronto soccorso, ginocchio sinistro gonfio. Registro: burbero, frasi corte. Alla «Come sta?»: «Il ginocchio è un pallone. L'alluce sta bene.» Non dire tu pseudogotta. Se chiedono alluce, febbre, gotta precedente, diuretico, altre articolazioni: l'alluce è a posto, febbricola no, niente gotta, niente pastiglia per urinare, tre anni fa lo stesso ginocchio. Se ti danno l'allopurinolo dici «così abbasso gli acidi». Se ti fanno la lastra di quel ginocchio e la colchicina, accetti. Se ti elencano sei lastre, brontoli. Non nominare budget.",
     correctSolution:
       "CPPD del ginocchio. RX di quel ginocchio con condrocalcinosi. Artrocentesi se serve a vedere i cristalli romboidali. Colchicina o FANS. Non allopurinolo. Non RX seriali di tutte le articolazioni. Follow-up e, se ricorrente, ricerca mirata di causa associata, non un pacchetto di lastre.",
     goldStandardPath: [
@@ -1944,7 +1944,7 @@ const CASES: Spec[] = [
       { examId: "anca", name: "ANCA", finding: "ANCA negativi. Costo 20 euro.", isAbnormal: false, priceEuro: 20, wasteRationale: "ANCA senza vasculite, a pioggia." },
     ],
     budget: 120,
-    name: "Luigi Barbieri",
+    name: "L.B.",
     age: 78,
     sex: "M",
     context: "Pronto soccorso. Monoartrite del ginocchio e condrocalcinosi.",

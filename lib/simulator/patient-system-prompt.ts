@@ -1,3 +1,8 @@
+import {
+  anonymizePatientText,
+  patientInitials,
+  patientNameForAnonymity,
+} from "@/lib/cases/patient-anonymity";
 import { usablePatientPrompt } from "@/lib/cases/case-payload";
 import { patientLivedProse, patientSafeAnamnesisFact, patientSafeProse, sanitizeCluesForPatient } from "@/lib/cases/resolve-patient-profile";
 import { buildPatientOpeningMessage, scrubPatientBrackets } from "@/lib/simulator/patient-opening";
@@ -275,16 +280,24 @@ function splitCopione(script: string): { symptoms: string; reactions: string } {
  * guideline recitation, and prompt injection.
  */
 export function buildPatientSystemPrompt(ctx: PatientSimulatorCaseInput): string {
-  const script = patientLivedProse(usablePatientPrompt(ctx.roleplayScript));
-  const story = spokenFact(
-    patientLivedProse(ctx.clinicalStory?.trim() || ctx.chiefComplaint),
-    "usa il copione",
+  const rawScript = patientLivedProse(usablePatientPrompt(ctx.roleplayScript));
+  const rawStory = patientLivedProse(ctx.clinicalStory?.trim() || ctx.chiefComplaint);
+  const sourceName = patientNameForAnonymity(
+    ctx.patientName,
+    rawScript,
+    rawStory,
+    ctx.presentation,
+    ctx.pastMedicalHistory,
+    ctx.sourceDescription,
+    ctx.chiefComplaint,
+    ctx.physicalExamSummary,
   );
+  const script = anonymizePatientText(rawScript, sourceName);
+  const story = spokenFact(anonymizePatientText(rawStory, sourceName), "usa il copione");
   const persona = resolvePatientPersona({
     explicitSex: ctx.patientSex,
-    explicitName:
-      ctx.patientName && ctx.patientName !== "(non indicato)" ? ctx.patientName : null,
-    texts: [script, story],
+    explicitName: patientInitials(ctx.patientName) || (sourceName ? patientInitials(sourceName) : null),
+    texts: [rawScript, rawStory],
   });
   const sex = persona.gender;
   const clean = (value: string | null | undefined) =>
@@ -295,14 +308,22 @@ export function buildPatientSystemPrompt(ctx: PatientSimulatorCaseInput): string
   const agreement = sex === "F" ? "femminile" : sex === "M" ? "maschile" : "il tuo sesso";
   const place = settingLabel(ctx.setting);
   const symptoms = [
-    spokenFact(clean(ctx.physicalExamSummary), ""),
-    spokenFact(clean(ctx.abnormalExams), ""),
-    ctx.clinicalSignsJson && ctx.clinicalSignsJson !== "[]" ? clean(ctx.clinicalSignsJson) : "",
+    spokenFact(clean(anonymizePatientText(ctx.physicalExamSummary, sourceName)), ""),
+    spokenFact(clean(anonymizePatientText(ctx.abnormalExams, sourceName)), ""),
+    ctx.clinicalSignsJson && ctx.clinicalSignsJson !== "[]"
+      ? clean(anonymizePatientText(ctx.clinicalSignsJson, sourceName))
+      : "",
   ]
     .filter(Boolean)
     .join("\n");
-  const history = spokenFact(clean(patientSafeAnamnesisFact(ctx.pastMedicalHistory)), "");
-  const presentation = spokenFact(clean(patientLivedProse(ctx.presentation)), "");
+  const history = spokenFact(
+    clean(anonymizePatientText(patientSafeAnamnesisFact(ctx.pastMedicalHistory), sourceName)),
+    "",
+  );
+  const presentation = spokenFact(
+    clean(anonymizePatientText(patientLivedProse(ctx.presentation), sourceName)),
+    "",
+  );
   const herrings = (ctx.redHerrings ?? [])
     .map((item) => patientSafeProse(clean(item)).trim())
     .filter(Boolean);
@@ -355,21 +376,25 @@ Non inventare interventi, malattie o allergie che non sono nella scheda.
       /"spo2":\s*(8\d|9[0-3])/.test(ctx.vitalSigns));
 
   const copione = scriptClean ? splitCopione(scriptClean) : { symptoms: "", reactions: "" };
-  const opening = buildPatientOpeningMessage({
-    chiefComplaint: ctx.chiefComplaint,
-    presentation: ctx.presentation,
-    patientPrompt: ctx.roleplayScript,
-    clinicalStory: ctx.clinicalStory,
-    physicalExamSummary: ctx.physicalExamSummary,
-    patientName: persona.name,
-    patientSex: sex ?? ctx.patientSex,
-  });
+  const opening = anonymizePatientText(
+    buildPatientOpeningMessage({
+      chiefComplaint: anonymizePatientText(ctx.chiefComplaint, sourceName),
+      presentation: anonymizePatientText(ctx.presentation, sourceName),
+      patientPrompt: anonymizePatientText(ctx.roleplayScript, sourceName),
+      clinicalStory: anonymizePatientText(ctx.clinicalStory, sourceName),
+      physicalExamSummary: anonymizePatientText(ctx.physicalExamSummary, sourceName),
+      patientName: persona.name,
+      patientSex: sex ?? ctx.patientSex,
+    }),
+    sourceName,
+  );
   const turn = Number(ctx.currentTurn);
   const turnKnown = Number.isFinite(turn) && turn >= 1;
   const therapies = (ctx.proposedTherapies ?? []).map((item) => item.trim()).filter(Boolean);
   const personaBlock = `SCHEDA PERSONA & VOCE DEL PAZIENTE
 Questa scheda è stabile per tutto il caso. Lo stato in coda cambia a ogni turno.
 - Nome: ${persona.name}
+- Se il medico chiede come ti chiami, rispondi solo con queste iniziali. Non dire un nome o un cognome completo.
 - Età: ${ageKnown ? `${ageNumber} anni` : "non indicata nel caso"}
 - Sesso: ${sexLabel}. Accordo grammaticale ${agreement}, naturale, senza esempi meccanici ripetuti.
 - Luogo: ${place || "quello della scheda. Non cambiarlo."}

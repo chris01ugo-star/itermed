@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "Sono Marco. Ho tanti globuli bianchi. Non iniziate una pastiglia prima di aver visto se c'e' il cromosoma Philadelphia.",
+  "patientPrompt": "Sono M. Ho tanti globuli bianchi. Non iniziate una pastiglia prima di aver visto se c'e' il cromosoma Philadelphia.",
   "correctSolution": "Dimostrare BCR::ABL1 con citogenetica o FISH o RT-PCR, morfologia e cariotipo sul midollo. Poi imatinib 400 mg al giorno, non l'associazione di routine con interferone, non la PET.",
   "goldStandardPath": [
     "emocromo",

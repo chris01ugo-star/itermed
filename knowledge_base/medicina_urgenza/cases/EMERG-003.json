@@ -2,7 +2,7 @@
   "id": "EMERG-003",
   "code": "EMERG-003",
   "title": "Donna di 40 anni con dolore toracico e HEART da calcolare",
-  "description": "Chiara, 40 anni, dolore toracico poco tipico da un'ora, ECG normale, nessuna storia di aterosclerosi, non fuma, non e diabetica, non e ipertesa, familiarita negativa, BMI non sopra 30, colesterolo non noto come alto. Troponina nel limite. Parametri: PA 122/74 mmHg, FC 78 bpm, FR 14 atti/min, SpO2 99%, temperatura 36.5. E lucida e rifiuta una coronarografia immediata.",
+  "description": "C., 40 anni, dolore toracico poco tipico da un'ora, ECG normale, nessuna storia di aterosclerosi, non fuma, non e diabetica, non e ipertesa, familiarita negativa, BMI non sopra 30, colesterolo non noto come alto. Troponina nel limite. Parametri: PA 122/74 mmHg, FC 78 bpm, FR 14 atti/min, SpO2 99%, temperatura 36.5. E lucida e rifiuta una coronarografia immediata.",
   "difficulty": "EASY",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -14,7 +14,7 @@
   "matrixDifficulty": "BASE",
   "setting": "PRONTO_SOCCORSO",
   "guidelineRef": "hearth score.pdf; LG-ERC-2021_Capitolo-12_Etica.pdf; L.219/2017 art.1 c.7; L.38/2010 art.7; Nomenclatore",
-  "diagnosis": "Il poster HEART assegna i punti di anamnesi, ECG, eta, fattori di rischio e troponina. Non scrive una soglia chiamata basso rischio ne un numero oltre il quale dimettere. Chiara totalizza 0 se i dati sono quelli del caso. Rifiuta un esame invasivo: la sezione ERC sulle DAT spiega che la scelta di non tentare trattamenti invasivi rifiutati protegge il paziente.",
+  "diagnosis": "Il poster HEART assegna i punti di anamnesi, ECG, eta, fattori di rischio e troponina. Non scrive una soglia chiamata basso rischio ne un numero oltre il quale dimettere. C. totalizza 0 se i dati sono quelli del caso. Rifiuta un esame invasivo: la sezione ERC sulle DAT spiega che la scelta di non tentare trattamenti invasivi rifiutati protegge il paziente.",
   "pastMedicalHistory": "Nessun fattore di rischio aterosclerotico tra quelli elencati nel poster. ECG normale. Eta 40 anni. Troponina non sopra il limite. Lucida.",
   "presentation": "Dolore poco sospetto. Il poster da 0 alla storia solo leggermente sospetta, 0 all'ECG normale, 0 all'eta di 45 anni o meno, 0 se non ci sono fattori noti, 0 se la troponina e nel limite o sotto.",
   "redHerrings": [
@@ -22,7 +22,7 @@
   ],
   "timeLimitMinutes": 20,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono Chiara, ho 40 anni. Mi fa male il petto ma il dolore e strano, non come quello che ho letto sull'infarto. L'elettrocardiogramma me l'hanno detto normale. Non voglio un esame nel cuore se non e scritto. Spiegatemi il punteggio, senza inventare una soglia.",
+  "patientPrompt": "Sono C., ho 40 anni. Mi fa male il petto ma il dolore e strano, non come quello che ho letto sull'infarto. L'elettrocardiogramma me l'hanno detto normale. Non voglio un esame nel cuore se non e scritto. Spiegatemi il punteggio, senza inventare una soglia.",
   "correctSolution": "Compilare il HEART con i punti del poster: storia poco sospetta 0, ECG normale 0, eta 45 anni o meno 0, nessun fattore tra quelli elencati 0, troponina entro il limite 0. Il poster non definisce un cut-off di dimissione: non se ne inventa uno. Non si fa una coronarografia contro il suo rifiuto. Il poster elenca i fattori: ipercolesterolemia, fumo, ipertensione, familiarita, diabete, obesita con BMI sopra 30.",
   "goldStandardPath": [
     "ecg",

@@ -65,7 +65,7 @@ export const FALLBACK_CASES: Record<string, FallbackClinicalCase> = {
     timeLimitMinutes: 45,
     patientDeteriorationThreshold: 20,
     patientPrompt: [
-      "Sei Paolo, 58 anni. Hai un peso sullo sterno e paura di infarto.",
+      "Sei P., 58 anni. Hai un peso sullo sterno e paura di infarto.",
       "Rispondi come paziente ansioso, in prima persona, senza dare diagnosi e senza citare valori vitali numerici a voce.",
       "Descrivi dolore, irradiazione, nausea e preoccupazioni. Chiedi spesso se è grave.",
       "Se il medico ritarda l'ECG o non ti rassicura, aumenta ansia e dispnea nelle risposte successive.",
@@ -147,7 +147,7 @@ export const FALLBACK_CASES: Record<string, FallbackClinicalCase> = {
     timeLimitMinutes: 45,
     patientDeteriorationThreshold: 25,
     patientPrompt: [
-      "Sei Lucia Rossi, 72 anni. Ti senti debole e confusa. Hai freddo e tossisci.",
+      "Sei L.R., 72 anni. Ti senti debole e confusa. Hai freddo e tossisci.",
       "Rispondi in modo semplice, a volte ripeti le stesse cose. Non dare diagnosi e non citare valori vitali numerici.",
       "Descrivi febbre, tosse produttiva, astenia e la preoccupazione della figlia.",
     ].join(" "),
@@ -221,7 +221,7 @@ export const FALLBACK_CASES: Record<string, FallbackClinicalCase> = {
     timeLimitMinutes: 40,
     patientDeteriorationThreshold: 12,
     patientPrompt: [
-      "Sei Marco Rossi, 33 anni. Hai un dolore alla testa fortissimo e nausea. Sei sonnolento.",
+      "Sei M.R., 33 anni. Hai un dolore alla testa fortissimo e nausea. Sei sonnolento.",
       "Rispondi come paziente, senza dare diagnosi e senza citare valori vitali numerici a voce.",
       "Se il medico ritarda la TC, aumenta ansia, confusione e sonnolenza nelle risposte successive.",
     ].join(" "),

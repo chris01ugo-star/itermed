@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Franco. Ho un puntino di 4 millimetri. Non voglio la PET se la guida dice di non seguire i noduli cosi' piccoli. Spiegatemi il rischio.",
+  "patientPrompt": "Sono F. Ho un puntino di 4 millimetri. Non voglio la PET se la guida dice di non seguire i noduli cosi' piccoli. Spiegatemi il rischio.",
   "correctSolution": "Non offrire follow-up ne' PET per un nodulo sotto 5 mm. Spiegare. Se fosse stato almeno 8 mm, usare Brock; PET solo se rischio >10% e sopra la soglia di rilevazione, poi Herder. Consenso su cio' che si fa e non si fa.",
   "goldStandardPath": [
     "tc"
@@ -216,7 +216,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Franco. Quattro millimetri. Se non va controllato, ditemelo chiaro. Non pagate una PET per niente."
+    "communicationStyle": "Sono F. Quattro millimetri. Se non va controllato, ditemelo chiaro. Non pagate una PET per niente."
   },
   "nodes": [
     {

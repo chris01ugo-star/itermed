@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Marta. Fate l'eco prima del trastuzumab. Se il cuore e al limite, ditemi i controlli. Scrivete il dolore. Rifiuto la scintigrafia.",
+  "patientPrompt": "Sono M. Fate l'eco prima del trastuzumab. Se il cuore e al limite, ditemi i controlli. Scrivete il dolore. Rifiuto la scintigrafia.",
   "correctSolution": "Frazione di eiezione prima di iniziare. Se 50-55%: controllo prima, ogni 6 settimane per 3 mesi, ogni 3 mesi in terapia, poi a 18 e 24 mesi. Niente SPET al posto dell'eco. Consenso e dolore.",
   "goldStandardPath": [
     "her2",
@@ -162,7 +162,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Marta. Fate l'eco prima del trastuzumab. Se il cuore e al limite, ditemi i controlli. Scrivete il dolore. Rifiuto la scintigrafia."
+    "communicationStyle": "Sono M. Fate l'eco prima del trastuzumab. Se il cuore e al limite, ditemi i controlli. Scrivete il dolore. Rifiuto la scintigrafia."
   },
   "nodes": [
     {

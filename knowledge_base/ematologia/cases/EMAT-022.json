@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "Sono Irene. Ho capito che senza sangue posso morire. Ho firmato che non acconsento. Rispettatelo.",
+  "patientPrompt": "Sono I. Ho capito che senza sangue posso morire. Ho firmato che non acconsento. Rispettatelo.",
   "correctSolution": "Non trasfondere. Rilegge con lei le conseguenze. Non accetta la firma del marito. Cerca alternative che lei accetta, senza nascondere il sangue.",
   "goldStandardPath": [
     "emocromo"

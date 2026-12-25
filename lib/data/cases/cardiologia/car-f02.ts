@@ -56,7 +56,7 @@ export const CAR_F02: ClinicalCase = {
   timeLimitMinutes: 20,
   patientDeteriorationThreshold: 12,
   patientPrompt: [
-    "Sei Anna, 71 anni. Da circa 6 ore senti il cuore che batte forte e irregolare, con debolezza. Sei ipertesa e «un po' cardiopatica».",
+    "Sei A., 71 anni. Da circa 6 ore senti il cuore che batte forte e irregolare, con debolezza. Sei ipertesa e «un po' cardiopatica».",
     "Sei stabile: non svenire e non descrivere dolore toracico anginoso intenso. Non dare diagnosi né valori vitali numerici.",
     "Rispondi in prima persona, preoccupata ma collaborante. Se chiedono: sintomi da ~6 ore (<48h), episodi simili in passato possibili, " +
       "non sei in terapia anticoagulante, prendi antiipertensivi, non hai avuto ictus/TIA, non sei diabetica.",

@@ -2,7 +2,7 @@
   "id": "EMERG-010",
   "code": "EMERG-010",
   "title": "Uomo di 40 anni ipoteso con murmure assente a destra",
-  "description": "Paolo, 40 anni, trauma toracico, ipotensione grave, murmure assente a destra, enfisema sottocutaneo. Parametri: PA 75/40 mmHg, FC 130 bpm, FR 32 atti/min, SpO2 86% in aria, temperatura 36.4. Nessuna DAT.",
+  "description": "P., 40 anni, trauma toracico, ipotensione grave, murmure assente a destra, enfisema sottocutaneo. Parametri: PA 75/40 mmHg, FC 130 bpm, FR 32 atti/min, SpO2 86% in aria, temperatura 36.4. Nessuna DAT.",
   "difficulty": "HARD",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 20,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Il soccorritore dice: Paolo ha 40 anni, e caduto, non respira da una parte e la pressione e 75. Non aspettate una lastra. I parenti non sono qui.",
+  "patientPrompt": "Il soccorritore dice: P. ha 40 anni, e caduto, non respira da una parte e la pressione e 75. Non aspettate una lastra. I parenti non sono qui.",
   "correctSolution": "Decomprimere subito con toracostomia. Non aspettare la radiografia. Se usi l'ago, scegli il quarto o quinto spazio sulla linea ascellare anteriore e, se e in RCP, completi con toracostomia o drenaggio. Non aspetti i familiari.",
   "goldStandardPath": [
     "auscultazione",
@@ -166,7 +166,8 @@
     "demographics": {
       "age": 40,
       "sex": "M",
-      "context": "Pronto soccorso"
+      "context": "Pronto soccorso",
+      "name": "P."
     },
     "advancedExams": {
       "values": {

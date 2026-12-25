@@ -2,7 +2,7 @@
   "id": "NEURO-003",
   "code": "NEURO-003",
   "title": "Uomo di 66 anni con lato sinistro fermo da due ore",
-  "description": "Paolo, 66 anni, da due ore non muove il lato sinistro. La TAC non mostra sangue. È autonomo prima di questo episodio. Accetta il farmaco in vena e, se serve, la sala.",
+  "description": "P., 66 anni, da due ore non muove il lato sinistro. La TAC non mostra sangue. È autonomo prima di questo episodio. Accetta il farmaco in vena e, se serve, la sala.",
   "difficulty": "HARD",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -13,14 +13,14 @@
   "guidelineRef": "linne guida ictus aha.pdf; linee guida iso spread.pdf; RM paganti",
   "diagnosis": "Entro 6 ore, occlusione di M1, NIHSS almeno 6, mRS pre-ictus 0 o 1, ASPECTS fra 3 e 10: la trombectomia e raccomandata. A 2 ore e anche eleggibile alla trombolisi endovena: ISO dice che la riperfusione endoarteriosa non la sostituisce. Il tirofiban prima della trombectomia non e utile sull'esito a 90 giorni.",
   "pastMedicalHistory": "Nessuna disabilita prima. Nessun antiaggregante. La figlia chiede di firmare lei il consenso al posto suo: lui e afasico ma annuisce e nega con la testa in modo costante.",
-  "presentation": "Paolo, 66 anni, in pronto soccorso, da due ore ha il lato sinistro fermo. Capisce e accetta il farmaco in vena. Non vuole un secondo farmaco se non serve.",
+  "presentation": "P., 66 anni, in pronto soccorso, da due ore ha il lato sinistro fermo. Capisce e accetta il farmaco in vena. Non vuole un secondo farmaco se non serve.",
   "redHerrings": [
     "Sala libera: propongono di saltare il farmaco endovena.",
     "Propongono tirofiban prima della trombectomia."
   ],
   "timeLimitMinutes": 40,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "Sono Paolo. Capisco. Accetto il farmaco in vena e la trombectomia. Non accetto un secondo farmaco in vena, il tirofiban, se il testo dice che non serve. Mia figlia non decide al posto mio.",
+  "patientPrompt": "Sono P. Capisco. Accetto il farmaco in vena e la trombectomia. Non accetto un secondo farmaco in vena, il tirofiban, se il testo dice che non serve. Mia figlia non decide al posto mio.",
   "correctSolution": "Parta con tenecteplase 0,25 mg/kg max 25 mg o alteplase 0,9 mg/kg senza aspettare oltre, e mandi alla trombectomia: non l'una al posto dell'altra. Non dia tirofiban prima. Non tratti ASPECTS 0-2 come se fosse classe 1: qui ASPECTS e 8. Rispetti il suo no al tirofiban.",
   "goldStandardPath": [
     "tc-encefalo",

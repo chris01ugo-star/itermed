@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "Sono Nora. Non sanguino. Non datemi plasma solo perche' i numeri sono brutti.",
+  "patientPrompt": "Sono N. Non sanguino. Non datemi plasma solo perche' i numeri sono brutti.",
   "correctSolution": "Score ISTH. Nessun supporto in assenza di emorragia. Se compare un'emorragia importante, allora supporto, e per le piastrine SIMTI indica un ordine di grandezza intorno a 50.000.",
   "goldStandardPath": [
     "emocromo",

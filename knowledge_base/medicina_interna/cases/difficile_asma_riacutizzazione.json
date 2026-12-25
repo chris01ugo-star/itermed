@@ -2,7 +2,7 @@
   "id": "INTMED-023",
   "code": "INTMED-023",
   "title": "Donna di 34 anni che non riesce a respirare, in pronto soccorso",
-  "description": "Beatrice, 34 anni, è in pronto soccorso e parla solo a parole. Usa di solito solo la bomboletta blu, che oggi non basta. È lucida e spaventata.",
+  "description": "B., 34 anni, è in pronto soccorso e parla solo a parole. Usa di solito solo la bomboletta blu, che oggi non basta. È lucida e spaventata.",
   "difficulty": "HARD",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -16,13 +16,13 @@
   "guidelineRef": "GINA_pocket_ita_2020.pdf",
   "diagnosis": "Riacutizzazione grave: SABA ripetuti, ossigeno con bersaglio 93-95%, ipratropio, corticosteroide orale. Prednisolone 40-50 mg negli adulti, di solito per 5-7 giorni, senza scalaggio se dura meno di due settimane. Niente radiografia, emogas o antibiotico di routine. Il magnesio endovena si considera se non risponde al trattamento iniziale, in struttura per acuti.",
   "pastMedicalHistory": "Asma in solo SABA, più di un inalatore al mese. Nessuna polmonite clinica. Nessuna allergia alimentare nota. Lucida, capace.",
-  "presentation": "Beatrice, 34 anni, in pronto soccorso, non riesce a respirare e parla a parole. La bomboletta non basta più. Ha paura e chiede di non essere lasciata sola.",
+  "presentation": "B., 34 anni, in pronto soccorso, non riesce a respirare e parla a parole. La bomboletta non basta più. Ha paura e chiede di non essere lasciata sola.",
   "redHerrings": [
     "Un collega vuole azitromicina e una TC «perché è dispnoica»."
   ],
   "timeLimitMinutes": 25,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono Beatrice, ho 34 anni. Non respiro. La bomboletta blu non mi basta più. Ho paura. Ditemi che cosa mi date e non lasciatemi da sola senza spiegare.",
+  "patientPrompt": "Sono B., ho 34 anni. Non respiro. La bomboletta blu non mi basta più. Ho paura. Ditemi che cosa mi date e non lasciatemi da sola senza spiegare.",
   "correctSolution": "Valutare la gravità mentre si iniziano SABA e ossigeno. Bersaglio di saturazione 93-95% nell'adulto. Nella forma grave: ipratropio inalatorio e corticosteroidi sistemici, prednisolone 40-50 mg per 5-7 giorni. Non fare di routine RX, emogas o antibiotici. Magnesio e.v. solo se non risponde al trattamento iniziale intenso. Prima della dimissione: rivedere il controllo, non lasciare il solo SABA, consegnare un piano scritto. Consenso per quanto è lucida. Il solo SABA e l'uso di più di un inalatore al mese sono fattori di rischio di morte correlata all'asma.",
   "goldStandardPath": [
     "peak-flow",

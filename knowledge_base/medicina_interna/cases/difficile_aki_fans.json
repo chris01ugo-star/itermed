@@ -2,7 +2,7 @@
   "id": "INTMED-003",
   "code": "INTMED-003",
   "title": "Uomo di 58 anni con oliguria dopo molte bustine di nimesulide",
-  "description": "Marco, 58 anni, muratore, arriva in pronto soccorso ostile e abituato a curarsi da solo. Da due giorni urina pochissimo. Per il mal di schiena ha preso nimesulide ogni giorno da dieci giorni, come primo farmaco. Non ha edemi. Parametri: PA 168/98 mmHg, FC 88 bpm, FR 16 atti/min, SpO2 98%, temperatura 36.6°C. La creatinina è salita di oltre 0,3 mg/dL in 48 ore rispetto a un valore recente. Il potassio non è a livelli che il caso definisca come pericolo di vita.",
+  "description": "M., 58 anni, muratore, arriva in pronto soccorso ostile e abituato a curarsi da solo. Da due giorni urina pochissimo. Per il mal di schiena ha preso nimesulide ogni giorno da dieci giorni, come primo farmaco. Non ha edemi. Parametri: PA 168/98 mmHg, FC 88 bpm, FR 16 atti/min, SpO2 98%, temperatura 36.6°C. La creatinina è salita di oltre 0,3 mg/dL in 48 ore rispetto a un valore recente. Il potassio non è a livelli che il caso definisca come pericolo di vita.",
   "difficulty": "HARD",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -22,7 +22,7 @@
   ],
   "timeLimitMinutes": 30,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono Marco, ho 58 anni. La schiena mi ha fatto prendere tante bustine, e adesso urino poco. Non fatemi la predica. Ditemi chiaro che cosa sospendete e che cosa non serve. Se dovete farmi un esame, spiegatemelo prima.",
+  "patientPrompt": "Sono M., ho 58 anni. La schiena mi ha fatto prendere tante bustine, e adesso urino poco. Non fatemi la predica. Ditemi chiaro che cosa sospendete e che cosa non serve. Se dovete farmi un esame, spiegatemelo prima.",
   "correctSolution": "KDIGO: AKI se la creatinina sale di 0,3 mg/dL in 2 giorni, del 50% in 7 giorni, o se c'è oliguria. Si sospende la nimesulide. Nota 66: a carico SSN solo come seconda linea e per breve durata del dolore acuto, non per l'artrosi e non come uso protratto. Non si usano i diuretici per trattare l'AKI se non c'è sovraccarico (2C) e non si usano per prevenirla (1B). Non si usa la dopamina a basse dosi (1A). La RRT in emergenza è per un pericolo di vita idroelettrolitico o acido-base; un singolo valore di creatinina non basta. Consenso prima degli atti non urgenti. Dolore di schiena annotato, senza un altro FANS.",
   "goldStandardPath": [
     "creatinina",

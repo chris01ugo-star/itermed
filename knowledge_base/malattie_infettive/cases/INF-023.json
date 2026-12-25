@@ -2,7 +2,7 @@
   "id": "INF-023",
   "code": "INF-023",
   "title": "Febbre e neutrofili a quattrocento",
-  "description": "Lucia F., 54 anni, dopo chemioterapia. Neutrofili 400/mmc. Temperatura ascellare 38,6 in una sola misurazione. Pressione tenuta, nessun catetere sospetto, nessuna colonizzazione MRSA.",
+  "description": "L.F., 54 anni, dopo chemioterapia. Neutrofili 400/mmc. Temperatura ascellare 38,6 in una sola misurazione. Pressione tenuta, nessun catetere sospetto, nessuna colonizzazione MRSA.",
   "difficulty": "HARD",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
-  "patientPrompt": "Sei Lucia, 54 anni. Hai la febbre dopo la chemioterapia. Chiedi se devono aspettare le colture prima della flebo e se serve un'altra medicina per i globuli bianchi.",
+  "patientPrompt": "Sei L.F., 54 anni. Hai la febbre dopo la chemioterapia. Chiedi se devono aspettare le colture prima della flebo e se serve un'altra medicina per i globuli bianchi.",
   "correctSolution": "Prelievi e subito una terapia battericida ad ampio spettro che non sia il carbapenemico di apertura. Niente vancomicina senza i criteri. Niente G-CSF di routine. Non modificare prima di quattro giorni se è stabile e febbrile soltanto.",
   "goldStandardPath": [
     "emocolture",
@@ -116,7 +116,7 @@
     "demographics": {
       "age": 54,
       "sex": "F",
-      "name": "Lucia F.",
+      "name": "L.F.",
       "context": "REPARTO"
     },
     "clinicalSigns": [

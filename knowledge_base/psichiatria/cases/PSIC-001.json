@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Giulia. Ho le voci e ho perso il lavoro. Spiegatemi il farmaco e non aggiungetene un secondo se il foglio dice di non farlo di routine. Non voglio la PET.",
+  "patientPrompt": "Sono G. Ho le voci e ho perso il lavoro. Spiegatemi il farmaco e non aggiungetene un secondo se il foglio dice di non farlo di routine. Non voglio la PET.",
   "correctSolution": "Confermare la durata DSM. Discutere benefici e rischi e tenere la preferenza. Un solo antipsicotico alla dose piu' bassa efficace. Niente associazione di routine. Niente PET. Consenso.",
   "goldStandardPath": [
     "ecg",
@@ -180,7 +180,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Giulia. Una medicina, spiegata. Non due insieme e non la PET. Ditemi rischi e alternative."
+    "communicationStyle": "Sono G. Una medicina, spiegata. Non due insieme e non la PET. Ditemi rischi e alternative."
   },
   "nodes": [
     {

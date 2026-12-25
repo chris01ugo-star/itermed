@@ -2,7 +2,7 @@
   "id": "INF-020",
   "code": "INF-020",
   "title": "Donna di 78 anni con febbre nuova al quinto giorno di ricovero",
-  "description": "Teresa, 78 anni, è ricoverata da cinque giorni. È comparsa la febbre e alla radiografia c'è un'ombra nuova. Chiede se è lo stesso problema di chi arriva da casa.",
+  "description": "T.B., 78 anni, è ricoverata da cinque giorni. È comparsa la febbre e alla radiografia c'è un'ombra nuova. Chiede se è lo stesso problema di chi arriva da casa.",
   "difficulty": "HARD",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -13,7 +13,7 @@
   "guidelineRef": "Indicazioni operative, HAP",
   "diagnosis": "HAP: piperacillina/tazobactam più linezolid o vancomicina più levofloxacina, 7-10 giorni. Oseltamivir in stagione influenzale. Meropenem solo se ESBL. Sospendere l'anti-MRSA se la colonizzazione è esclusa.",
   "pastMedicalHistory": "Ricoverata per scompenso, giorno 5. Nessuna colonizzazione ESBL o MRSA. Non ventilata. Stagione influenzale.",
-  "presentation": "Teresa, 78 anni, in reparto da cinque giorni, ha febbre nuova e un'ombra comparsa in ospedale. Chiede quale cura cambia rispetto a chi arriva da casa.",
+  "presentation": "T.B., 78 anni, in reparto da cinque giorni, ha febbre nuova e un'ombra comparsa in ospedale. Chiede quale cura cambia rispetto a chi arriva da casa.",
   "redHerrings": [
     "Il meropenem sembra lo schema di ogni polmonite nata in ospedale.",
     "L'oseltamivir sembra inutile se c'è già l'antibiotico.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
-  "patientPrompt": "Sei Teresa, 78 anni, ricoverata da cinque giorni. È comparsa la febbre. Chiedi se è lo stesso problema di chi arriva da casa.",
+  "patientPrompt": "Sei T.B., 78 anni, ricoverata da cinque giorni. È comparsa la febbre. Chiedi se è lo stesso problema di chi arriva da casa.",
   "correctSolution": "Non è una CAP. Piperacillina/tazobactam più linezolid o vancomicina più levofloxacina per 7-10 giorni. Aggiungi oseltamivir 75 mg ogni 12 ore per 5 giorni. Niente meropenem senza ESBL. Togli l'anti-MRSA se la colonizzazione è esclusa.",
   "goldStandardPath": [
     "emocolture",
@@ -116,7 +116,7 @@
     "demographics": {
       "age": 78,
       "sex": "F",
-      "name": "Teresa B.",
+      "name": "T.B.",
       "context": "REPARTO"
     },
     "clinicalSigns": [

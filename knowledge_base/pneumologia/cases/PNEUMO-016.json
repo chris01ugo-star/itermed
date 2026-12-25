@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Elena. Mi manca il fiato. Non voglio un farmaco prima dell'esame che conferma. Non voglio la PET al posto di quell'esame.",
+  "patientPrompt": "Sono E. Mi manca il fiato. Non voglio un farmaco prima dell'esame che conferma. Non voglio la PET al posto di quell'esame.",
   "correctSolution": "Confermare con cateterismo destro secondo protocolli, set completo di emodinamica. Non iniziare un farmaco PAH prima. Non fare la PET come conferma. Informarla. Consenso sul cateterismo.",
   "goldStandardPath": [
     "ecocardio",
@@ -198,7 +198,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Elena. Fate l'esame che conferma prima di ogni farmaco mirato. La PET no. Spiegatemi i rischi."
+    "communicationStyle": "Sono E. Fate l'esame che conferma prima di ogni farmaco mirato. La PET no. Spiegatemi i rischi."
   },
   "nodes": [
     {

@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Giulia. Ho capito che serve il test sul pezzo prima del farmaco mirato. Non voglio la PET al posto del test. Il dolore al torace va scritto in cartella. Non accetto un prelievo extra che non serve.",
+  "patientPrompt": "Sono G. Ho capito che serve il test sul pezzo prima del farmaco mirato. Non voglio la PET al posto del test. Il dolore al torace va scritto in cartella. Non accetto un prelievo extra che non serve.",
   "correctSolution": "Pannello molecolare prima di ogni bersaglio. Se Ex19del o L858R: osimertinib, non gefitinib o erlotinib, e non sulle inserzioni dell'esone 20. Pembrolizumab solo se EGFR e ALK sono assenti e PD-L1 e almeno 50%, con ECOG 0-1. Niente PET total body al posto del pannello. Consenso sull'atto rifiutato. Dolore in cartella.",
   "goldStandardPath": [
     "istologia",
@@ -178,7 +178,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Giulia. Ho capito che serve il test sul pezzo prima del farmaco mirato. Non voglio la PET al posto del test. Il dolore al torace va scritto in cartella. Non accetto un prelievo extra che non serve."
+    "communicationStyle": "Sono G. Ho capito che serve il test sul pezzo prima del farmaco mirato. Non voglio la PET al posto del test. Il dolore al torace va scritto in cartella. Non accetto un prelievo extra che non serve."
   },
   "nodes": [
     {

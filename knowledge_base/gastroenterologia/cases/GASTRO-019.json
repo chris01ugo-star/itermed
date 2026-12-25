@@ -1,6 +1,6 @@
 {
   "title": "Paziente ascitico con febbre e dolore addominale",
-  "description": "Assunta si presenta con confusione, febbre e tachicardia, segni che possono indicare un'infezione grave. È ansiosa e ha difficoltà a comprendere la gravità della sua condizione. La figlia chiede chiarimenti sulla situazione.",
+  "description": "A. si presenta con confusione, febbre e tachicardia, segni che possono indicare un'infezione grave. È ansiosa e ha difficoltà a comprendere la gravità della sua condizione. La figlia chiede chiarimenti sulla situazione.",
   "difficulty": "HARD",
   "goldStandardPath": [
     "liquidi",
@@ -53,7 +53,7 @@
     "demographics": {
       "age": 70,
       "sex": "F",
-      "context": "Assunta è una donna di 70 anni, con una storia di cirrosi epatica e ascite. Attualmente è ricoverata in reparto di gastroenterologia a causa di un quadro clinico preoccupante. Si presenta confusa e febbrile, con una temperatura di 38.6 grad"
+      "context": "A. è una donna di 70 anni, con una storia di cirrosi epatica e ascite. Attualmente è ricoverata in reparto di gastroenterologia a causa di un quadro clinico preoccupante. Si presenta confusa e febbrile, con una temperatura di 38.6 grad"
     },
     "physicalExam": {
       "finding": "Confusione, febbre, tachicardia, ipotensione, segni di ascite."
@@ -80,7 +80,7 @@
     }
   },
   "correctSolution": "SBP: paracentesi, neutrofili sopra 250, coltura al letto. Antibiotico endovena subito. In comunità, con resistenze basse, cefalosporina di terza generazione. Albumina 1,5 g/kg alla diagnosi e 1 g/kg al giorno 3. Seconda paracentesi a 48 ore. Durata almeno 5-7 giorni.",
-  "patientPrompt": "Mi chiamo Assunta e ho 70 anni. Sono molto confusa e ho caldo. Sento il cuore che batte forte e ho paura di non capire cosa mi sta succedendo. Ho sentito che potrei avere un'infezione, ma non so cosa significhi. Ho bisogno di aiuto, ma mi sento anche molto ansiosa. La mia famiglia è preoccupata e non so come spiegare loro quello che sento.",
+  "patientPrompt": "Mi chiamo A. e ho 70 anni. Sono molto confusa e ho caldo. Sento il cuore che batte forte e ho paura di non capire cosa mi sta succedendo. Ho sentito che potrei avere un'infezione, ma non so cosa significhi. Ho bisogno di aiuto, ma mi sento anche molto ansiosa. La mia famiglia è preoccupata e non so come spiegare loro quello che sento.",
   "id": "GASTRO-019",
   "code": "GASTRO-019",
   "specialty": "gastroenterologia",
@@ -92,11 +92,11 @@
   "guidelineRef": "EASL_2018_Decompensated_Cirrhosis.pdf",
   "diagnosis": "Peritonite batterica spontanea",
   "pastMedicalHistory": "Cirrosi epatica con ascite, ipertensione portale, diabete di tipo 2.",
-  "presentation": "Assunta è confusa e febbrile, con un battito cardiaco accelerato e bassa pressione arteriosa. Mostra segni di ansia e ha difficoltà a seguire le spiegazioni. La figlia chiede se si tratta di peritonite, evidenziando la preoccupazione per la salute di Assunta.",
+  "presentation": "A. è confusa e febbrile, con un battito cardiaco accelerato e bassa pressione arteriosa. Mostra segni di ansia e ha difficoltà a seguire le spiegazioni. La figlia chiede se si tratta di peritonite, evidenziando la preoccupazione per la salute di A.",
   "redHerrings": [
-    "Assunta ha recentemente avuto un episodio di diarrea, che potrebbe essere interpretato come causa della febbre.",
+    "A. ha recentemente avuto un episodio di diarrea, che potrebbe essere interpretato come causa della febbre.",
     "È stata in contatto con un familiare che ha avuto un'infezione respiratoria, aumentando la preoccupazione per una possibile infezione virale.",
-    "Assunta ha riferito di aver mangiato cibi poco freschi nei giorni precedenti, il che potrebbe suggerire un'intossicazione alimentare."
+    "A. ha riferito di aver mangiato cibi poco freschi nei giorni precedenti, il che potrebbe suggerire un'intossicazione alimentare."
   ],
   "timeLimitMinutes": 30,
   "patientDeteriorationThreshold": 12,

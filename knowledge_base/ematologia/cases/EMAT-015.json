@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "Sono Renato. Sto bene. Non iniziate una cura se le linee guida dicono di aspettare.",
+  "patientPrompt": "Sono R. Sto bene. Non iniziate una cura se le linee guida dicono di aspettare.",
   "correctSolution": "Watch and wait. Emocromo e visita. Niente imaging di routine. Niente del(17p)/TP53/IGHV finche' non si tratta.",
   "goldStandardPath": [
     "emocromo"

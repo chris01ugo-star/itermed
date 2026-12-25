@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Lucia. Il mio tumore non ha HER2. Non voglio un farmaco per chi ce l'ha. Fate lo schema scritto e l'eco del cuore. Scrivete il dolore.",
+  "patientPrompt": "Sono L. Il mio tumore non ha HER2. Non voglio un farmaco per chi ce l'ha. Fate lo schema scritto e l'eco del cuore. Scrivete il dolore.",
   "correctSolution": "Dose-dense con antracicline e taxani. Niente trastuzumab. Frazione di eiezione prima dell'antraciclina. Consenso e dolore. Niente PET al posto della scelta.",
   "goldStandardPath": [
     "istologia",
@@ -163,7 +163,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Lucia. Il mio tumore non ha HER2. Non voglio un farmaco per chi ce l'ha. Fate lo schema scritto e l'eco del cuore. Scrivete il dolore."
+    "communicationStyle": "Sono L. Il mio tumore non ha HER2. Non voglio un farmaco per chi ce l'ha. Fate lo schema scritto e l'eco del cuore. Scrivete il dolore."
   },
   "nodes": [
     {

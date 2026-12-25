@@ -2,7 +2,7 @@
   "id": "EMERG-021",
   "code": "EMERG-021",
   "title": "Donna di 75 anni con febbre, lattati 5 e pressione 80/40",
-  "description": "Teresa, 75 anni, febbre, confusa, lattati 5 mmol/L, pressione 80/40. Parametri: PA 80/40 mmHg, FC 120 bpm, FR 26 atti/min, SpO2 94% in aria, temperatura 38.8. Nessuna DAT. I familiari non sono in sala. Non e in arresto.",
+  "description": "T., 75 anni, febbre, confusa, lattati 5 mmol/L, pressione 80/40. Parametri: PA 80/40 mmHg, FC 120 bpm, FR 26 atti/min, SpO2 94% in aria, temperatura 38.8. Nessuna DAT. I familiari non sono in sala. Non e in arresto.",
   "difficulty": "HARD",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -163,7 +163,8 @@
     "demographics": {
       "age": 75,
       "sex": "F",
-      "context": "Pronto soccorso"
+      "context": "Pronto soccorso",
+      "name": "T."
     },
     "advancedExams": {
       "values": {

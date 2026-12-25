@@ -2,7 +2,7 @@
   "id": "INTMED-015",
   "code": "INTMED-015",
   "title": "Uomo di 55 anni con affanno improvviso e svenimento in pronto soccorso",
-  "description": "Davide, 55 anni, ha avuto un affanno improvviso e ha perso coscienza per meno di un minuto. All'arrivo è sudato, confuso e senza fiato. La pressione è bassa.",
+  "description": "D., 55 anni, ha avuto un affanno improvviso e ha perso coscienza per meno di un minuto. All'arrivo è sudato, confuso e senza fiato. La pressione è bassa.",
   "difficulty": "HARD",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -17,13 +17,13 @@
   "guidelineRef": "ehz405.pdf; PIIS0012369221015063.pdf",
   "diagnosis": "Embolia polmonare ad alto rischio: pressione sistolica sotto 90 mmHg, non spiegata da aritmia nuova, ipovolemia o sepsi, con ipoperfusione.",
   "pastMedicalHistory": "Nessuna controindicazione alla trombolisi è dichiarata: niente chirurgia recente, niente ictus, niente emorragia in atto. Non è in anticoagulante. Non è nota una neoplasia. Un viaggio lungo o un allettamento non sono nel brief e non vanno inventati. Dopo la sincope è rinvenuto, confuso e dispnoico.",
-  "presentation": "Davide, 55 anni, in pronto soccorso, di colpo non respirava ed è caduto. Ora è freddo, sudato e ha ancora il fiatone. Ha paura.",
+  "presentation": "D., 55 anni, in pronto soccorso, di colpo non respirava ed è caduto. Ora è freddo, sudato e ha ancora il fiatone. Ha paura.",
   "redHerrings": [
     "Chiede, appena rinviene, se è stato solo un calo di zucchero e se può firmare per andare a casa."
   ],
   "timeLimitMinutes": 40,
   "patientDeteriorationThreshold": 10,
-  "patientPrompt": "Mi chiamo Davide, ho 55 anni. Di colpo non respiravo e sono caduto. Adesso ho ancora il fiatone e ho paura di morire. Non mandatemi a fare esami lunghi se potete capire subito che cosa ho. Ditemi che cosa succede e chiedetemi che cosa mi spaventa, ma non perdete tempo.",
+  "patientPrompt": "Mi chiamo D., ho 55 anni. Di colpo non respiravo e sono caduto. Adesso ho ancora il fiatone e ho paura di morire. Non mandatemi a fare esami lunghi se potete capire subito che cosa ho. Ditemi che cosa succede e chiedetemi che cosa mi spaventa, ma non perdete tempo.",
   "correctSolution": "ESC 2019: nell'alto rischio sospetto, eco al letto oppure angio-TC in urgenza. Eparina non frazionata, con bolo aggiustato sul peso, senza ritardo. Trombolisi sistemica raccomandata. Il testo indica il rtPA, 100 mg in 2 ore, come preferibile rispetto alle infusioni prolungate di streptochinasi o urochinasi. CHEST non sceglie un agente o una dose. Se la trombolisi è controindicata o è fallita, è raccomandata l'embolectomia chirurgica se ci sono expertise e risorse; qui una controindicazione non è dichiarata. Noradrenalina e/o dobutamina vanno considerate (IIa), non sono un obbligo al posto di eparina e trombolisi. Dopo la stabilizzazione, se il paziente è eleggibile per un NAO, il NAO è raccomandato rispetto all'AVK. Legge 38 art. 7: dolore in cartella.",
   "goldStandardPath": [
     "ecocardio"

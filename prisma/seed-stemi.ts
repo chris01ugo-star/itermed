@@ -15,7 +15,7 @@ const SEED_USER_ID = "mock-dev-user-id";
 const CASE_TITLE = "Dolore toracico oppressivo in PS";
 
 const PATIENT_PROMPT =
-  "Interpreta un uomo di 55 anni di nome Marco. Hai un dolore terribile al petto, come un macigno, che ti toglie il respiro. Sei terrorizzato dall'idea di stare per morire. Se il medico non ti fa l'ECG o non ti rassicura entro poche domande, il tuo stress salirà a 90.";
+  "Interpreta un uomo di 55 anni di nome M. Hai un dolore terribile al petto, come un macigno, che ti toglie il respiro. Sei terrorizzato dall'idea di stare per morire. Se il medico non ti fa l'ECG o non ti rassicura entro poche domande, il tuo stress salirà a 90.";
 
 const ECG_FINDING =
   "Sopraslivellamento del tratto ST nelle derivazioni precordiali da V1 a V4 (STEMI anteriore). Frequenza cardiaca 102 bpm.";

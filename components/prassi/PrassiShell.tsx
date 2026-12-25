@@ -13,6 +13,7 @@ import {
 } from "@/lib/dashboard-case-utils";
 import { cn } from "@/app/utils/cn";
 import type { ClinicalCaseRow } from "@/components/dashboard/ClinicalCaseCard";
+import { anonymousPatientHeader } from "@/lib/cases/patient-anonymity";
 import { estimateAgeFromTitle, patientDisplayName } from "@/lib/prassi/demo-vitals";
 import {
   assignSpecialtyPastels,
@@ -397,11 +398,11 @@ export function PrassiShell({
                       <div className="flex min-h-0 min-w-0 flex-1 flex-col justify-between gap-1.5">
                         <p className="flex min-w-0 items-center gap-1.5 text-sm font-bold text-slate-800">
                           <span className="min-w-0 truncate">
-                            {patientName}
-                            <span className="font-medium text-slate-500">
-                              {" "}
-                              · {patientAge} anni
-                            </span>
+                            {anonymousPatientHeader({
+                              initials: patientName,
+                              sex: caseRow.sex,
+                              age: patientAge,
+                            })}
                           </span>
                           {caseRow.playStatus === "completed" ? <CompletedCheck /> : null}
                         </p>

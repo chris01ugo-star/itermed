@@ -59,8 +59,9 @@ describe("patient system prompt", () => {
         "ROLEPLAY. Sei Ettore Barbieri, 87 anni, lucido. Dici che sei a letto da giorni e ti fa male la schiena.",
     });
 
-    assert.match(prompt, /Nome: Ettore/);
-    assert.match(prompt, /Ettore Barbieri, 87 anni/);
+    assert.match(prompt, /Nome: E\.B\./);
+    assert.match(prompt, /E\.B\., 87 anni/);
+    assert.doesNotMatch(prompt, /Ettore|Barbieri/);
     assert.match(prompt, /UOMO\/MASCHIO/);
     assert.match(prompt, /Dici che sei a letto da giorni/);
     assert.match(prompt, /in reparto da cinque giorni/);
@@ -132,7 +133,8 @@ describe("patient system prompt", () => {
 
     assert.match(prompt, /Reparto di degenza/);
     assert.match(prompt, /SCHEDA PERSONA & VOCE DEL PAZIENTE/);
-    assert.match(prompt, /Nome: Sara/);
+    assert.match(prompt, /Nome: S\./);
+    assert.doesNotMatch(prompt, /\bSara\b/);
     assert.match(prompt, /Pallida, niente sanguinamento maggiore/);
     assert.match(prompt, /in ansia/);
     assert.match(prompt, /ti manca il fiato/);

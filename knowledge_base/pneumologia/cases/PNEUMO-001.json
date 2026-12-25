@@ -13,7 +13,7 @@
   "guidelineRef": "GOLD_2024_COPD_Guidelines.pdf; nomenclatore 14-10-2026; L.219/2017; L.38/2010",
   "diagnosis": "Riacutizzazione di BPCO. I tre sintomi cardinali autorizzano l'antibiotico. L'ossigeno si titola a saturazione 88-92%. Il prednisone-equivalente e' 40 mg al giorno per 5 giorni. Le metilxantine endovena non sono raccomandate.",
   "pastMedicalHistory": "BPCO gia' diagnosticata, fumatore fino a due anni fa. Nessuna DAT. Vive con la figlia. Riferisce dolore toracico muscolare.",
-  "presentation": "Da tre giorni Marco ha più fame d'aria, tossisce e produce catarro più abbondante e giallastro. È affaticato, parla a frasi corte e riferisce un dolore al torace quando tossisce. Vive con la figlia.",
+  "presentation": "Da tre giorni M. ha più fame d'aria, tossisce e produce catarro più abbondante e giallastro. È affaticato, parla a frasi corte e riferisce un dolore al torace quando tossisce. Vive con la figlia.",
   "redHerrings": [
     "La figlia attribuisce tutto a un'ansia e chiede un sedativo.",
     "Un collega propone teofillina endovena perche' 'apre i bronchi'.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Marco, ho 70 anni. Ho più fiato corto da tre giorni, più catarro e il catarro è giallo. Parlo a frasi corte. Se mi chiedete del torace, fa male quando tossisco. Ho la bronchite da anni.",
+  "patientPrompt": "Sono M., ho 70 anni. Ho più fiato corto da tre giorni, più catarro e il catarro è giallo. Parlo a frasi corte. Se mi chiedete del torace, fa male quando tossisco. Ho la bronchite da anni.",
   "correctSolution": "Inquadrare la riacutizzazione sui tre sintomi cardinali. EGA e radiografia, non PET. Ossigeno con bersaglio 88-92% e controllo dei gas. Broncodilatatore a breve durata, non teofillina. Prednisone-equivalente 40 mg per 5 giorni. Antibiotico perche' ci sono dispnea, volume e purulenza, durata 5-7 giorni. Consenso. Dolore in cartella.",
   "goldStandardPath": [
     "ega",
@@ -164,7 +164,7 @@
     },
     "examBudgetEuro": 80,
     "demographics": {
-      "name": "Marco",
+      "name": "M.",
       "age": 70,
       "sex": "M",
       "context": "Pronto Soccorso"
@@ -241,7 +241,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Marco. Il catarro e' aumentato ed e' giallo, e mi manca il fiato. Non voglio la PET che chiede mia figlia. L'ossigeno non deve arrivare a 98. Scrivete il dolore al torace."
+    "communicationStyle": "Sono M. Il catarro e' aumentato ed e' giallo, e mi manca il fiato. Non voglio la PET che chiede mia figlia. L'ossigeno non deve arrivare a 98. Scrivete il dolore al torace."
   },
   "nodes": [
     {

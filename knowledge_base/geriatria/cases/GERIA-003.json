@@ -2,7 +2,7 @@
   "id": "GERIA-003",
   "code": "GERIA-003",
   "title": "Sincope ortostatica da antipertensivi",
-  "description": "Mario Lenti, 84 anni, è svenuto alzandosi dal letto. Nessun deficit focale, è già lucido, la TC dopo il trauma cranico lieve è negativa. Assume clonidina, doxazosina e nifedipina. I criteri integrati segnalano ipotensione posturale con questi farmaci. La prevenzione delle cadute è revisione dei farmaci e ambiente, non contenzione e non un sedativo. Una seconda TC non è indicata.",
+  "description": "M.L., 84 anni, è svenuto alzandosi dal letto. Nessun deficit focale, è già lucido, la TC dopo il trauma cranico lieve è negativa. Assume clonidina, doxazosina e nifedipina. I criteri integrati segnalano ipotensione posturale con questi farmaci. La prevenzione delle cadute è revisione dei farmaci e ambiente, non contenzione e non un sedativo. Una seconda TC non è indicata.",
   "difficulty": "MEDIUM",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "ROLEPLAY. Sei Mario Lenti, 84 anni, in pronto soccorso dopo uno svenimento. Sei lucido e spaventato. Se chiedono come è successo: «Mi sono alzato e è diventato nero». Se chiedono i farmaci: clonidina, doxazosina, nifedipina, la pastiglia dell'acqua. Se ti misurano in piedi, di' che ti gira di nuovo. Se propongono di legarti o l'Aloperidolo 2 mg/ml gocce, rifiuta. Se propongono di alleggerire le pastiglie della pressione, accetta. Non nominare budget.",
+  "patientPrompt": "ROLEPLAY. Sei M.L., 84 anni, in pronto soccorso dopo uno svenimento. Sei lucido e spaventato. Se chiedono come è successo: «Mi sono alzato e è diventato nero». Se chiedono i farmaci: clonidina, doxazosina, nifedipina, la pastiglia dell'acqua. Se ti misurano in piedi, di' che ti gira di nuovo. Se propongono di legarti o l'Aloperidolo 2 mg/ml gocce, rifiuta. Se propongono di alleggerire le pastiglie della pressione, accetta. Non nominare budget.",
   "correctSolution": "Ipotensione ortostatica. VMD e MMSE. Sospensione o riduzione di clonidina, doxazosina e nifedipina. Piano cadute. Nessuna contenzione, niente Aloperidolo 2 mg/ml gocce, nessuna seconda TC encefalo.",
   "goldStandardPath": [
     "anamnesi-sincope",
@@ -161,7 +161,7 @@
     "demographics": {
       "age": 84,
       "sex": "M",
-      "name": "Mario Lenti"
+      "name": "M.L."
     },
     "clinicalSigns": [
       {

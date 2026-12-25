@@ -2,7 +2,7 @@
   "id": "GERIA-006",
   "code": "GERIA-006",
   "title": "Mild Cognitive Impairment, non Alzheimer",
-  "description": "Elena Costa, 74 anni, riferisce smemoratezza. Vive sola, guida, gestisce i conti, ADL e IADL conservate. L'MMSE è 27/30 e i test mostrano un disturbo isolato di memoria. La LG ISS, raccomandazione 84, è forte e negativa: non offrire inibitori dell'acetilcolinesterasi né memantina nel Mild Cognitive Impairment. La Nota 85 rimborsa quei farmaci solo nell'Alzheimer con piano del CDCD. Va monitorata, non trattata con Donepezil 5 mg o Memantina 10 mg.",
+  "description": "E.C., 74 anni, riferisce smemoratezza. Vive sola, guida, gestisce i conti, ADL e IADL conservate. L'MMSE è 27/30 e i test mostrano un disturbo isolato di memoria. La LG ISS, raccomandazione 84, è forte e negativa: non offrire inibitori dell'acetilcolinesterasi né memantina nel Mild Cognitive Impairment. La Nota 85 rimborsa quei farmaci solo nell'Alzheimer con piano del CDCD. Va monitorata, non trattata con Donepezil 5 mg o Memantina 10 mg.",
   "difficulty": "MEDIUM",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "ROLEPLAY. Sei Elena Costa, 74 anni. Sei precisa e un po' ansiosa. Dimentichi i nomi, non gli appuntamenti. Guidi e paghi le bollette. Se propongono Donepezil 5 mg o Memantina 10 mg, chiedi se servono davvero. Se ti dicono di tornare a controllo senza quelle pastiglie, accetti sollevata. Se propongono una benzodiazepina per l'ansia della memoria, esita. Non nominare linee guida.",
+  "patientPrompt": "ROLEPLAY. Sei E.C., 74 anni. Sei precisa e un po' ansiosa. Dimentichi i nomi, non gli appuntamenti. Guidi e paghi le bollette. Se propongono Donepezil 5 mg o Memantina 10 mg, chiedi se servono davvero. Se ti dicono di tornare a controllo senza quelle pastiglie, accetti sollevata. Se propongono una benzodiazepina per l'ansia della memoria, esita. Non nominare linee guida.",
   "correctSolution": "VMD e MMSE, conferma dell'autonomia, niente Donepezil 5 mg e niente Memantina 10 mg, follow-up, niente TC seriale se il primo imaging strutturale utile è già stato valutato nel percorso e il quadro è MCI clinico senza segno focale nuovo.",
   "goldStandardPath": [
     "anamnesi-mci",
@@ -154,7 +154,7 @@
     "demographics": {
       "age": 74,
       "sex": "F",
-      "name": "Elena Costa"
+      "name": "E.C."
     },
     "clinicalSigns": [
       {

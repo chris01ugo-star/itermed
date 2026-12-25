@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Anna. Ho sete e mal di ossa. Scrivete il dolore. Non voglio 8 mg se la dose scritta e 4. Rifiuto la PET.",
+  "patientPrompt": "Sono A. Ho sete e mal di ossa. Scrivete il dolore. Non voglio 8 mg se la dose scritta e 4. Rifiuto la PET.",
   "correctSolution": "Zoledronato come prima opzione, 4 mg, dose aggiustata sulla clearance, con l'idratazione degli studi. Furosemide solo se compare ritenzione durante l'idratazione, non a 20-40 mg come cura. Niente PET. Consenso e dolore in cartella.",
   "goldStandardPath": [
     "calcio",
@@ -168,7 +168,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Anna. Ho sete e mal di ossa. Scrivete il dolore. Non voglio 8 mg se la dose scritta e 4. Rifiuto la PET."
+    "communicationStyle": "Sono A. Ho sete e mal di ossa. Scrivete il dolore. Non voglio 8 mg se la dose scritta e 4. Rifiuto la PET."
   },
   "nodes": [
     {

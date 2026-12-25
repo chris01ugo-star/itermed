@@ -39,7 +39,7 @@ describe("patient grammatical gender", () => {
       explicitSex: "",
       texts: ["Sei Federica, 44 anni. Sono molto stanca e preoccupata."],
     });
-    assert.equal(fromNarrative.name, "Federica");
+    assert.equal(fromNarrative.name, "F.");
     assert.equal(fromNarrative.gender, "F");
     assert.equal(fromNarrative.sexLabel, "DONNA/FEMMINA");
 
@@ -48,7 +48,7 @@ describe("patient grammatical gender", () => {
       texts: ["Donna, 71 anni. Sei Anna, sei ipertesa."],
     });
     assert.equal(explicitWins.gender, "M");
-    assert.equal(explicitWins.name, "Anna");
+    assert.equal(explicitWins.name, "A.");
   });
 
   it("infers female sex from case wording when the name is absent", () => {

@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Giorgio. Se la tripletta e quella scritta per il mio volume, ditemelo. Il dolore va in cartella. Rifiuto la PET di stadiazione al posto della scelta.",
+  "patientPrompt": "Sono G. Se la tripletta e quella scritta per il mio volume, ditemelo. Il dolore va in cartella. Rifiuto la PET di stadiazione al posto della scelta.",
   "correctSolution": "Alto volume: tripletta abiraterone o darolutamide piu docetaxel piu ADT, non la sola coppia docetaxel-ADT. Darolutamide rimborsata da AIFA, abiraterone in legge 648, come scrive la linea guida. Consenso e dolore.",
   "goldStandardPath": [
     "volume",
@@ -158,7 +158,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Giorgio. Se la tripletta e quella scritta per il mio volume, ditemelo. Il dolore va in cartella. Rifiuto la PET di stadiazione al posto della scelta."
+    "communicationStyle": "Sono G. Se la tripletta e quella scritta per il mio volume, ditemelo. Il dolore va in cartella. Rifiuto la PET di stadiazione al posto della scelta."
   },
   "nodes": [
     {

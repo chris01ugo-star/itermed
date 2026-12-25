@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "Sono Enrico. Il gene FLT3 e' mutato. Datemi i giorni scritti, non una dose che non c'e'.",
+  "patientPrompt": "Sono E. Il gene FLT3 e' mutato. Datemi i giorni scritti, non una dose che non c'e'.",
   "correctSolution": "Daunorubicina 60 o idarubicina 12, giorni 1-3, citarabina 100-200 giorni 1-7, midostaurin 50 mg ogni 12 ore giorni 8-21.",
   "goldStandardPath": [
     "emocromo",

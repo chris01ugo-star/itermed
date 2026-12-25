@@ -2,7 +2,7 @@
   "id": "ONCO-019",
   "code": "ONCO-019",
   "title": "Uomo di 28 anni con sete, poca urina e masse dolenti, prima della chemio",
-  "description": "Matteo, 28 anni, è in reparto. Ha sete, poca urina e dolore dalle masse. L'acido urico è già alto. Domani inizia la chemioterapia. Propongono solo una compressa.",
+  "description": "M., 28 anni, è in reparto. Ha sete, poca urina e dolore dalle masse. L'acido urico è già alto. Domani inizia la chemioterapia. Propongono solo una compressa.",
   "difficulty": "HARD",
   "specialty": "oncologia",
   "specialtyLabel": "Oncologia",
@@ -13,14 +13,14 @@
   "guidelineRef": "emergenze ed urgenze in oncologia.pdf; legge 22-17.pdf; Legge 38/2010; Fasdac 2025",
   "diagnosis": "Linfoma, alto indice proliferativo e alto carico predicono la lisi. Se il rischio e alto servono fluidi endovena e una diuresi adeguata. La rasburicase puo essere considerata per prevenire la lisi, in aggiunta ai fluidi, prima della chemioterapia. L'allopurinolo non riduce un acido urico gia alto. La raccomandazione non fissa i milligrammi della rasburicase.",
   "pastMedicalHistory": "Linfoma appena diagnosticato, masse voluminose. Non ha iniziato la chemio. Capace.",
-  "presentation": "Matteo, 28 anni, in reparto, ha sete e male. Prima della chemio chiede quello che è scritto per il rischio alto. Non vuole una dose inventata.",
+  "presentation": "M., 28 anni, in reparto, ha sete e male. Prima della chemio chiede quello che è scritto per il rischio alto. Non vuole una dose inventata.",
   "redHerrings": [
     "Solo allopurinolo, senza fluidi.",
     "Rasburicase a una dose inventata."
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Matteo. Ho sete e male. Prima della chemio fate quello che e scritto per il rischio alto. Non inventate la dose. Scrivete il dolore.",
+  "patientPrompt": "Sono M. Ho sete e male. Prima della chemio fate quello che e scritto per il rischio alto. Non inventate la dose. Scrivete il dolore.",
   "correctSolution": "Fluidi e diuresi. Rasburicase da considerare prima della chemio perche il rischio e alto e l'acido urico e gia alto, senza milligrammi inventati. Non solo allopurinolo. Consenso e dolore.",
   "goldStandardPath": [
     "uricemia",
@@ -163,7 +163,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Matteo. Ho sete e male. Prima della chemio fate quello che e scritto per il rischio alto. Non inventate la dose. Scrivete il dolore."
+    "communicationStyle": "Sono M. Ho sete e male. Prima della chemio fate quello che e scritto per il rischio alto. Non inventate la dose. Scrivete il dolore."
   },
   "nodes": [
     {

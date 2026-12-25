@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "Sono Omar. Non sanguino e non ho febbre. Se dovete pungermi la schiena, ditemi prima se le piastrine bastano.",
+  "patientPrompt": "Sono O. Non sanguino e non ho febbre. Se dovete pungermi la schiena, ditemi prima se le piastrine bastano.",
   "correctSolution": "Non trasfondere oggi. Non fare la rachicentesi a 40.000. Trasfondere solo per portarle sopra 50.000 se la manovra e' indicata.",
   "goldStandardPath": [
     "emocromo"

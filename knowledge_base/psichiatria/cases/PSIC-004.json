@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Enrico. Mia madre ha il QT lungo e prendo un antibiotico. Non datemi due farmaci che lo allungano. Niente pompelmo se il foglio lo dice.",
+  "patientPrompt": "Sono E. Mia madre ha il QT lungo e prendo un antibiotico. Non datemi due farmaci che lo allungano. Niente pompelmo se il foglio lo dice.",
   "correctSolution": "ECG. Non associare due farmaci che allungano il QT. Sospendere il pompelmo. Cautela su aloperidolo, droperidolo e pimozide. Se il QT e' il problema, il testo dice che aripiprazolo e paliperidone non sono risultati associati all'allungamento. Consenso.",
   "goldStandardPath": [
     "ecg",
@@ -175,7 +175,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Enrico. Il cuore di famiglia va scritto. Non due farmaci sul QT e non il pompelmo."
+    "communicationStyle": "Sono E. Il cuore di famiglia va scritto. Non due farmaci sul QT e non il pompelmo."
   },
   "nodes": [
     {

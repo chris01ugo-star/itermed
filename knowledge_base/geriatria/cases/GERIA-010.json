@@ -2,7 +2,7 @@
   "id": "GERIA-010",
   "code": "GERIA-010",
   "title": "Donna di 90 anni sonnolenta e poco attenta in reparto",
-  "description": "Carla Donati, 90 anni, in reparto è sonnolenta e non mantiene l'attenzione. Di notte il quadro andava e veniva. Non è aggressiva. Ha febbre. Un collega propone delle gocce perché disturba il sonno del vicino.",
+  "description": "C.D., 90 anni, in reparto è sonnolenta e non mantiene l'attenzione. Di notte il quadro andava e veniva. Non è aggressiva. Ha febbre. Un collega propone delle gocce perché disturba il sonno del vicino.",
   "difficulty": "HARD",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -13,7 +13,7 @@
   "guidelineRef": "Bellelli SIMG 2020; Legge 219/2017 art. 2; criteri di Beers",
   "diagnosis": "Delirium ipoattivo da polmonite e anticolinergico, non terminalità. Non si seda e non si fa una TC encefalo.",
   "pastMedicalHistory": "Scompenso lieve, demenza vascolare lieve nota da anni con sottotipo già chiaro. Ossibutinina. Nessuna DAT e nessuna pianificazione scritta di rinuncia alle cure delle infezioni. Vive in RSA.",
-  "presentation": "Carla Donati, 90 anni, in reparto, apre gli occhi se chiamata e poi si riaddormenta. Ha febbre. Non è aggressiva. La nipote chiede se è la fine.",
+  "presentation": "C.D., 90 anni, in reparto, apre gli occhi se chiamata e poi si riaddormenta. Ha febbre. Non è aggressiva. La nipote chiede se è la fine.",
   "redHerrings": [
     "La sonnolenza sembra terminalità da non trattare.",
     "Sembra anche un motivo per sedarla.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "ROLEPLAY. Sei Carla Donati, 90 anni. Rispondi a monosillabi, ti riaddormenti, se ti chiamano dici «sono stanca». Non sei aggressiva. Tua nipote chiede se è la fine. Se il medico spiega febbre e pastiglia della vescica, la nipote accetta le cure. Se propongono gocce per farla stare zitta, la nipote si allarma. Non nominare delirium.",
+  "patientPrompt": "ROLEPLAY. Sei C.D., 90 anni. Rispondi a monosillabi, ti riaddormenti, se ti chiamano dici «sono stanca». Non sei aggressiva. Tua nipote chiede se è la fine. Se il medico spiega febbre e pastiglia della vescica, la nipote accetta le cure. Se propongono gocce per farla stare zitta, la nipote si allarma. Non nominare delirium.",
   "correctSolution": "4AT compatibile con delirium, VMD, MMSE non diagnostico oggi, RX e PCR, sospendere l'ossibutinina, antibiotico. Niente Aloperidolo 2 mg/ml gocce, niente Quetiapina 25 mg, niente TC. Non dichiararla terminale saltando la polmonite.",
   "goldStandardPath": [
     "anamnesi-ipo",
@@ -168,7 +168,7 @@
     "demographics": {
       "age": 90,
       "sex": "F",
-      "name": "Carla Donati"
+      "name": "C.D."
     },
     "clinicalSigns": [
       {

@@ -2,7 +2,7 @@
   "id": "PNEUMO-021",
   "code": "PNEUMO-021",
   "title": "Donna di 54 anni che non respira, ossigeno basso, non ancora intubata",
-  "description": "Sara, 54 anni, è in pronto soccorso e non respira. L'ossigeno è molto basso. Non è un quadro di cuore che si riempie d'acqua. La maschera non basta. Se la intubano, qualcuno vuole volumi alti.",
+  "description": "S., 54 anni, è in pronto soccorso e non respira. L'ossigeno è molto basso. Non è un quadro di cuore che si riempie d'acqua. La maschera non basta. Se la intubano, qualcuno vuole volumi alti.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,14 +13,14 @@
   "guidelineRef": "ATS/ESICM ARDS (file TS_ERS); L.219/2017; L.38/2010",
   "diagnosis": "Prima dell'intubazione, HFNO rispetto all'ossigeno convenzionale per ridurre l'intubazione, se non e' edema cardiogeno ne' riacutizzazione di BPCO. Se intubata: volumi 4-8 ml/kg di peso predetto. Prono se PaO2/FiO2 resta sotto 150 con PEEP almeno 5, sessioni di almeno 16 ore.",
   "pastMedicalHistory": "Sana, polmonite grave. Nessuna DAT di rifiuto. Dolore da decubito potenziale. Il marito chiede 'di non girarla'.",
-  "presentation": "Sara, 54 anni, in pronto soccorso, non respira. Se si possono provare gli occhialini ad alto flusso prima del tubo, li accetta. Il dolore va scritto.",
+  "presentation": "S., 54 anni, in pronto soccorso, non respira. Se si possono provare gli occhialini ad alto flusso prima del tubo, li accetta. Il dolore va scritto.",
   "redHerrings": [
     "Volume di 12 ml/kg.",
     "Prono solo a notte fonda per poche ore."
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Sara. Non respiro. Se la guida dice gli occhialini ad alto flusso prima del tubo, provateli. Se mi intubate, non volumi grandi. Girarmi se serve. Il dolore va scritto.",
+  "patientPrompt": "Sono S. Non respiro. Se la guida dice gli occhialini ad alto flusso prima del tubo, provateli. Se mi intubate, non volumi grandi. Girarmi se serve. Il dolore va scritto.",
   "correctSolution": "HFNO se non ventilata e la causa non e' edema o BPCO. Se si intuba, 4-8 ml/kg PBW. Prono precoce se dopo stabilizzazione e PEEP il rapporto resta sotto 150, per almeno 16 ore. Consenso del marito non cancella l'indicazione se lei non ha rifiutato; se incapace si seguono le regole, ma qui non c'e' un rifiuto in DAT. Dolore in cartella.",
   "goldStandardPath": [
     "ega",
@@ -208,7 +208,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Sara. Provate i flussi alti se e' scritto. Se mi addormentate per il tubo, volumi piccoli e giratemi se il numero resta basso. Scrivete il dolore."
+    "communicationStyle": "Sono S. Provate i flussi alti se e' scritto. Se mi addormentate per il tubo, volumi piccoli e giratemi se il numero resta basso. Scrivete il dolore."
   },
   "nodes": [
     {

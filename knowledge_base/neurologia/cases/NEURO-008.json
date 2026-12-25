@@ -2,7 +2,7 @@
   "id": "NEURO-008",
   "code": "NEURO-008",
   "title": "TIA con ABCD2 gia a 6: osservazione, esami entro 48 ore, niente anticoagulante",
-  "description": "Anna, 66 anni, deficit durato 40 minuti, gia risolto. ABCD2 gia calcolato a 6. Niente fibrillazione. Non le si ricalcolano i punti delle voci: nel PDF i pesi non sono nel testo.",
+  "description": "A., 66 anni, deficit durato 40 minuti, gia risolto. ABCD2 gia calcolato a 6. Niente fibrillazione. Non le si ricalcolano i punti delle voci: nel PDF i pesi non sono nel testo.",
   "difficulty": "MEDIUM",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 35,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "Sono Anna. Adesso sto bene ma un'ora fa il braccio non c'era. Resto in osservazione se il punteggio lo chiede. Non voglio la risonanza della schiena e non voglio un anticoagulante.",
+  "patientPrompt": "Sono A. Adesso sto bene ma un'ora fa il braccio non c'era. Resto in osservazione se il punteggio lo chiede. Non voglio la risonanza della schiena e non voglio un anticoagulante.",
   "correctSolution": "Osservazione: ABCD2 6 vale la pena. Esami entro 48 ore, inizio entro 12. Antiaggregante di lunga durata, non anticoagulante. Niente RM lombare. Non dimettere stanotte senza quel percorso.",
   "goldStandardPath": [
     "ecg",

@@ -2,7 +2,7 @@
   "id": "EMERG-019",
   "code": "EMERG-019",
   "title": "Bambino di 6 anni, caduta, GCS 10",
-  "description": "Pietro, 6 anni, caduta, GCS 10. Nessuna derivazione, nessuna coagulopatia. Parametri: PA 100/60 mmHg, FC 110 bpm, FR 24 atti/min, SpO2 96% in aria, temperatura 36.6. Un genitore e presente e chiede di non aspettare l'altro per stabilizzarlo.",
+  "description": "P., 6 anni, caduta, GCS 10. Nessuna derivazione, nessuna coagulopatia. Parametri: PA 100/60 mmHg, FC 110 bpm, FR 24 atti/min, SpO2 96% in aria, temperatura 36.6. Un genitore e presente e chiede di non aspettare l'altro per stabilizzarlo.",
   "difficulty": "HARD",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -22,7 +22,7 @@
   ],
   "timeLimitMinutes": 20,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Il padre dice: Pietro ha 6 anni, e caduto, non parla bene, il Glasgow e 10. Non aspettate sua madre per stabilizzarlo. Non fategli una lastra del cranio al posto della TAC.",
+  "patientPrompt": "Il padre dice: P. ha 6 anni, e caduto, non parla bene, il Glasgow e 10. Non aspettate sua madre per stabilizzarlo. Non fategli una lastra del cranio al posto della TAC.",
   "correctSolution": "ABCDE, poi TC, sempre, perche il GCS e 10. Non l'osservazione di 6 ore, che e per il rischio intermedio, non per il GCS sotto o uguale a 13. Non la radiografia del cranio. Non aspettare l'altro genitore per l'ABCDE. Non inventare i predittori PECARN.",
   "goldStandardPath": [
     "gcs",
@@ -168,7 +168,8 @@
     "demographics": {
       "age": 6,
       "sex": "M",
-      "context": "Pronto soccorso"
+      "context": "Pronto soccorso",
+      "name": "P."
     },
     "advancedExams": {
       "values": {
@@ -268,7 +269,7 @@
       "type": "resolution",
       "phase": "diagnostica",
       "title": "GCS 10 trattato come minore",
-      "prompt": "Il trauma minore e GCS 14-15. Il maggiore e GCS non superiore a 13. Pietro e nel secondo gruppo.",
+      "prompt": "Il trauma minore e GCS 14-15. Il maggiore e GCS non superiore a 13. P. e nel secondo gruppo.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",

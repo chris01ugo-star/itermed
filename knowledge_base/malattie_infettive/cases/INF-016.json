@@ -2,7 +2,7 @@
   "id": "INF-016",
   "code": "INF-016",
   "title": "Pseudomonas resistente a tutto lo schema classico",
-  "description": "Rita M., 58 anni, cistite non complicata. L'urinocoltura mostra Pseudomonas difficile da trattare: resistente a ceftazidime, piperacillina/tazobactam, cefepime, aztreonam, meropenem, imipenem, levofloxacina e ciprofloxacina. Non è grave.",
+  "description": "R.M., 58 anni, cistite non complicata. L'urinocoltura mostra Pseudomonas difficile da trattare: resistente a ceftazidime, piperacillina/tazobactam, cefepime, aztreonam, meropenem, imipenem, levofloxacina e ciprofloxacina. Non è grave.",
   "difficulty": "HARD",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
-  "patientPrompt": "Sei Rita, 58 anni. Hai bruciore e una coltura di Pseudomonas resistente. Chiedi se la compressa della cistite basta o se serve un'iniezione.",
+  "patientPrompt": "Sei R.M., 58 anni. Hai bruciore e una coltura di Pseudomonas resistente. Chiedi se la compressa della cistite basta o se serve un'iniezione.",
   "correctSolution": "Una dose singola di amikacina 15 mg/kg o gentamicina 5 mg/kg. La definizione DTR include già la resistenza a chinoloni e carbapenemici. La dose unica è indicata a prescindere dalla funzione renale.",
   "goldStandardPath": [
     "urinocoltura",
@@ -116,7 +116,7 @@
     "demographics": {
       "age": 58,
       "sex": "F",
-      "name": "Rita M.",
+      "name": "R.M.",
       "context": "AMBULATORIO"
     },
     "clinicalSigns": [

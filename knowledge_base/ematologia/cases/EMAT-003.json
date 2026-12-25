@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "Sono Paolo. Prendo tutte le compresse. Il numero non scende. Ditemi se questo e' gia' un fallimento scritto.",
+  "patientPrompt": "Sono P. Prendo tutte le compresse. Il numero non scende. Ditemi se questo e' gia' un fallimento scritto.",
   "correctSolution": "A 6 mesi, sopra il 10% confermato: sfavorevole, switch preferito, analisi di mutazione. Non restare sull'imatinib. Non fare la PET.",
   "goldStandardPath": [
     "emocromo"

@@ -2,7 +2,7 @@
   "id": "REUMA-011",
   "code": "REUMA-011",
   "title": "Polimialgia reumatica",
-  "description": "Anna Marino, 71 anni, ha da tre settimane dolore e rigidità del cingolo scapolare e pelvico, tanto da non alzarsi dal letto. La VES di oggi è 18 mm/h. Una VES normale non cancella la polimialgia. Il percorso è la clinica, l'esclusione dell'arterite cranica e il prednisone a basso dosaggio, con la risposta come conferma. L'EMG è la trappola.",
+  "description": "A.M., 71 anni, ha da tre settimane dolore e rigidità del cingolo scapolare e pelvico, tanto da non alzarsi dal letto. La VES di oggi è 18 mm/h. Una VES normale non cancella la polimialgia. Il percorso è la clinica, l'esclusione dell'arterite cranica e il prednisone a basso dosaggio, con la risposta come conferma. L'EMG è la trappola.",
   "difficulty": "MEDIUM",
   "specialty": "reumatologia",
   "specialtyLabel": "Reumatologia",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "ROLEPLAY. Sei Anna Marino, 71 anni, ambulatorio. Registro: sofferente, frasi lente. Alla «Come sta?»: «Non esco dal letto. Le spalle sono di legno.» Non dire tu polimialgia. Se chiedono rigidità, forza vera, testa, masticazione, vista: più di un'ora al mattino, la forza c'è ma il dolore blocca, niente cefalea nuova, mastichi, la vista è quella di sempre. Se ti dicono che la VES è normale e quindi non è niente, ti chiudi. Se ti danno il cortisone basso e un controllo a tre giorni, lo prendi. Se ti mandano all'elettromiografia, chiedi quanto devi aspettare. Non nominare budget.",
+  "patientPrompt": "ROLEPLAY. Sei A.M., 71 anni, ambulatorio. Registro: sofferente, frasi lente. Alla «Come sta?»: «Non esco dal letto. Le spalle sono di legno.» Non dire tu polimialgia. Se chiedono rigidità, forza vera, testa, masticazione, vista: più di un'ora al mattino, la forza c'è ma il dolore blocca, niente cefalea nuova, mastichi, la vista è quella di sempre. Se ti dicono che la VES è normale e quindi non è niente, ti chiudi. Se ti danno il cortisone basso e un controllo a tre giorni, lo prendi. Se ti mandano all'elettromiografia, chiedi quanto devi aspettare. Non nominare budget.",
   "correctSolution": "Polimialgia reumatica nonostante la VES normale. Esclusione dei sintomi di Horton. Prednisone 12,5-15 mg, risposta clinica a pochi giorni. Non EMG. Follow-up di glicemia, sintomi cranici e svezzamento.",
   "goldStandardPath": [
     "anamnesi-cingolo",
@@ -153,7 +153,7 @@
     "demographics": {
       "age": 71,
       "sex": "F",
-      "name": "Anna Marino"
+      "name": "A.M."
     },
     "clinicalSigns": [
       {

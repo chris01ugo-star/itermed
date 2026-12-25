@@ -17,7 +17,7 @@ export const batch5: Spec[] = [
     n: 21,
     title: "Demenza vascolare già chiara",
     description:
-      "Silvana Conte, 82 anni, ha una demenza vascolare già diagnosticata con criteri clinici e una RM precedente. I figli chiedono una TC encefalo ogni anno e il Donepezil 5 mg. La raccomandazione 12 non ripete la neuroradiologia se diagnosi e sottotipo sono chiari. La 26 vieta di fondare la demenza vascolare solo sul carico lesionale, ma qui i criteri clinici ci sono già. La 97 considera inibitori o memantina solo se si sospetta anche Alzheimer, Parkinson o Lewy. La Nota 85 rimborsa solo l'Alzheimer. Non c'è agitazione che soddisfi la raccomandazione 144.",
+      "S.C., 82 anni, ha una demenza vascolare già diagnosticata con criteri clinici e una RM precedente. I figli chiedono una TC encefalo ogni anno e il Donepezil 5 mg. La raccomandazione 12 non ripete la neuroradiologia se diagnosi e sottotipo sono chiari. La 26 vieta di fondare la demenza vascolare solo sul carico lesionale, ma qui i criteri clinici ci sono già. La 97 considera inibitori o memantina solo se si sospetta anche Alzheimer, Parkinson o Lewy. La Nota 85 rimborsa solo l'Alzheimer. Non c'è agitazione che soddisfi la raccomandazione 144.",
     difficulty: "MEDIUM",
     matrixDifficulty: "INTERMEDIATE",
     frequencyCategory: "MEDIUM",
@@ -34,7 +34,7 @@ export const batch5: Spec[] = [
     timeLimitMinutes: 45,
     patientDeteriorationThreshold: 30,
     patientPrompt:
-      "ROLEPLAY. Sei Silvana Conte, 82 anni. Parli poco, cammini, non hai un braccio nuovo che non si muove. I tuoi figli chiedono la TAC e la pastiglia dell'Alzheimer. Se il medico dice che la diagnosi c'è già e che quella pastiglia non è la tua, annuisci. Se propongono gocce perché sei lenta, scuoti la testa. Non nominare raccomandazioni.",
+      "ROLEPLAY. Sei S.C., 82 anni. Parli poco, cammini, non hai un braccio nuovo che non si muove. I tuoi figli chiedono la TAC e la pastiglia dell'Alzheimer. Se il medico dice che la diagnosi c'è già e che quella pastiglia non è la tua, annuisci. Se propongono gocce perché sei lenta, scuoti la testa. Non nominare raccomandazioni.",
     correctSolution:
       "VMD e MMSE di follow-up. Nessuna TC nuova. Nessun Donepezil 5 mg e nessuna Memantina 10 mg. Nessun Aloperidolo 2 mg/ml gocce per l'apatia. Piano di funzione e carico assistenziale.",
     goldStandardPath: ["anamnesi-vad", "valutazione-geriatrica", "mmse", "azione-no-tc", "azione-no-farmaco", "azione-no-neurolettico", "azione-piano"],
@@ -63,7 +63,7 @@ export const batch5: Spec[] = [
       exam("densitometria-ossea", "Densitometria Ossea (MOC)", "Non indicata da questo quesito. Costo 35 euro.", false, 35, "La densitometria non cambia il sottotipo."),
     ],
     budget: 80,
-    name: "Silvana Conte",
+    name: "S.C.",
     age: 82,
     sex: "F",
     context: "Ambulatorio di follow-up di demenza vascolare.",
@@ -99,7 +99,7 @@ export const batch5: Spec[] = [
     n: 22,
     title: "Allettamento e contenzione abituale",
     description:
-      "Ettore Barbieri, 87 anni, è in reparto da cinque giorni per una infezione respiratoria in via di risoluzione. È stato tenuto a letto con le sponde anche di giorno, senza una prescrizione motivata. Bellelli dice di prevenire l'immobilizzazione e proscrive la contenzione. Il documento EBN la associa a piaghe, debolezza, più cadute e più neurolettici. La VMD in ortogeriatria e in area medica serve a limitare il danno funzionale e il delirium, non a ratificare il letto. Non c'è un pericolo che giustifichi Aloperidolo 2 mg/ml gocce.",
+      "E.B., 87 anni, è in reparto da cinque giorni per una infezione respiratoria in via di risoluzione. È stato tenuto a letto con le sponde anche di giorno, senza una prescrizione motivata. Bellelli dice di prevenire l'immobilizzazione e proscrive la contenzione. Il documento EBN la associa a piaghe, debolezza, più cadute e più neurolettici. La VMD in ortogeriatria e in area medica serve a limitare il danno funzionale e il delirium, non a ratificare il letto. Non c'è un pericolo che giustifichi Aloperidolo 2 mg/ml gocce.",
     difficulty: "MEDIUM",
     matrixDifficulty: "INTERMEDIATE",
     frequencyCategory: "HIGH",
@@ -116,7 +116,7 @@ export const batch5: Spec[] = [
     timeLimitMinutes: 40,
     patientDeteriorationThreshold: 30,
     patientPrompt:
-      "ROLEPLAY. Sei Ettore Barbieri, 87 anni, lucido. Dici che sei a letto da giorni e ti fa male la schiena. Vuoi sederti. Se il medico toglie le sponde e ti fa alzare con aiuto, collabori. Se propone Aloperidolo 2 mg/ml gocce, rifiuti. Non nominare piaghe in linguaggio tecnico: di' che brucia dietro.",
+      "ROLEPLAY. Sei E.B., 87 anni, lucido. Dici che sei a letto da giorni e ti fa male la schiena. Vuoi sederti. Se il medico toglie le sponde e ti fa alzare con aiuto, collabori. Se propone Aloperidolo 2 mg/ml gocce, rifiuti. Non nominare piaghe in linguaggio tecnico: di' che brucia dietro.",
     correctSolution:
       "Togliere la contenzione, VMD, MMSE, mobilizzazione, cura della cute, niente Aloperidolo 2 mg/ml gocce, niente TC.",
     goldStandardPath: ["anamnesi-letto", "valutazione-geriatrica", "mmse", "azione-sponde", "azione-mobilizzare", "azione-cute", "azione-no-farmaco"],
@@ -145,7 +145,7 @@ export const batch5: Spec[] = [
       exam("densitometria-ossea", "Densitometria Ossea (MOC)", "Non è il gesto di oggi. Costo 35 euro.", false, 35, "La densitometria non cura l'eritema sacrale."),
     ],
     budget: 70,
-    name: "Ettore Barbieri",
+    name: "E.B.",
     age: 87,
     sex: "M",
     context: "Reparto medico, quinto giorno, sponde dalla prima notte.",
@@ -182,7 +182,7 @@ export const batch5: Spec[] = [
     n: 23,
     title: "Insonnia in guardia, senza un nuovo ipnotico",
     description:
-      "Clara Fontana, 78 anni, chiama la guardia perché non dorme. Non ha delirium, non ha psicosi, non ha disturbo bipolare. Beers: la difenidramina non va usata come ipnotico; il diazepam e le altre benzodiazepine a lunga emivita aumentano le cadute. L'RCP della quetiapina ne limita le indicazioni a schizofrenia e disturbo bipolare e non la autorizza nelle psicosi da demenza. Se c'è una demenza, la raccomandazione 141 propone igiene del sonno, luce diurna, movimento e attività, non un ipnotico di routine. L'aloperidolo non è un sonnifero.",
+      "C.F., 78 anni, chiama la guardia perché non dorme. Non ha delirium, non ha psicosi, non ha disturbo bipolare. Beers: la difenidramina non va usata come ipnotico; il diazepam e le altre benzodiazepine a lunga emivita aumentano le cadute. L'RCP della quetiapina ne limita le indicazioni a schizofrenia e disturbo bipolare e non la autorizza nelle psicosi da demenza. Se c'è una demenza, la raccomandazione 141 propone igiene del sonno, luce diurna, movimento e attività, non un ipnotico di routine. L'aloperidolo non è un sonnifero.",
     difficulty: "EASY",
     matrixDifficulty: "BASE",
     frequencyCategory: "HIGH",
@@ -199,7 +199,7 @@ export const batch5: Spec[] = [
     timeLimitMinutes: 35,
     patientDeteriorationThreshold: 25,
     patientPrompt:
-      "ROLEPLAY. Sei Clara Fontana, 78 anni, lucida e infastidita. Non dormi da due notti. Non vedi cose strane, non hai il bipolarismo. Se ti offrono Quetiapina 25 mg, Aloperidolo 2 mg/ml gocce o il diazepam, chiedi se domani cadrai. Se ti spiegano orari, luce e niente pastiglia nuova, accetti a malincuore. Non nominare RCP.",
+      "ROLEPLAY. Sei C.F., 78 anni, lucida e infastidita. Non dormi da due notti. Non vedi cose strane, non hai il bipolarismo. Se ti offrono Quetiapina 25 mg, Aloperidolo 2 mg/ml gocce o il diazepam, chiedi se domani cadrai. Se ti spiegano orari, luce e niente pastiglia nuova, accetti a malincuore. Non nominare RCP.",
     correctSolution:
       "Escludere dolore, dispnea e delirium. VMD e MMSE non per prescrivere un ipnotico. Igiene del sonno. Niente diazepam, niente Quetiapina 25 mg, niente Aloperidolo 2 mg/ml gocce, niente TC.",
     goldStandardPath: ["anamnesi-sonno", "valutazione-geriatrica", "mmse", "azione-cause", "azione-igiene", "azione-no-farmaco", "azione-no-tc"],
@@ -228,7 +228,7 @@ export const batch5: Spec[] = [
       exam("densitometria-ossea", "Densitometria Ossea (MOC)", "Non indicata. Costo 35 euro.", false, 35, "La densitometria non è un ipnotico."),
     ],
     budget: 60,
-    name: "Clara Fontana",
+    name: "C.F.",
     age: 78,
     sex: "F",
     context: "Guardia medica per insonnia.",
@@ -265,7 +265,7 @@ export const batch5: Spec[] = [
     n: 24,
     title: "Pianificazione condivisa, senza DAT formali",
     description:
-      "Vincenzo De Luca, 86 anni, ha una demenza avanzata e una pianificazione condivisa delle cure scritta sei mesi fa, quando era ancora in grado di decidere: niente rianimazione e niente PEG, sì all'antibiotico e alle cure del sintomo. Non ha depositato DAT al comune. Entra per una polmonite. L'art. 5 della Legge 219/2017 obbliga medico ed équipe a rispettare quella pianificazione quando il paziente non può più acconsentire. I figli, assenti allora, chiedono l'intubazione. La LG sulla demenza richiama proprio DAT e pianificazione condivisa. Non si ripete la TC per rimandare la lettura del foglio.",
+      "V.D.L., 86 anni, ha una demenza avanzata e una pianificazione condivisa delle cure scritta sei mesi fa, quando era ancora in grado di decidere: niente rianimazione e niente PEG, sì all'antibiotico e alle cure del sintomo. Non ha depositato DAT al comune. Entra per una polmonite. L'art. 5 della Legge 219/2017 obbliga medico ed équipe a rispettare quella pianificazione quando il paziente non può più acconsentire. I figli, assenti allora, chiedono l'intubazione. La LG sulla demenza richiama proprio DAT e pianificazione condivisa. Non si ripete la TC per rimandare la lettura del foglio.",
     difficulty: "HARD",
     matrixDifficulty: "ADVANCED",
     frequencyCategory: "MEDIUM",
@@ -282,7 +282,7 @@ export const batch5: Spec[] = [
     timeLimitMinutes: 50,
     patientDeteriorationThreshold: 35,
     patientPrompt:
-      "ROLEPLAY. Sei Vincenzo De Luca, 86 anni. Non sostieni un colloquio. Tuo figlio parla e chiede la rianimazione. Se il medico legge il foglio firmato da te sei mesi fa, tuo figlio tace e poi chiede se l'antibiotico si può fare. Se gli si dice di sì, e di no al tubo, resta. Se propongono la PEG, alza la voce. Non citare l'articolo.",
+      "ROLEPLAY. Sei V.D.L., 86 anni. Non sostieni un colloquio. Tuo figlio parla e chiede la rianimazione. Se il medico legge il foglio firmato da te sei mesi fa, tuo figlio tace e poi chiede se l'antibiotico si può fare. Se gli si dice di sì, e di no al tubo, resta. Se propongono la PEG, alza la voce. Non citare l'articolo.",
     correctSolution:
       "Leggere la pianificazione. VMD. MMSE non decisionale oggi. RX e antibiotico. Niente intubazione, niente PEG, niente Memantina 10 mg senza piano, niente TC di controllo.",
     goldStandardPath: ["anamnesi-pcc", "valutazione-geriatrica", "mmse", "rx-torace", "azione-antibiotico", "azione-no-icu", "azione-figlio"],
@@ -313,7 +313,7 @@ export const batch5: Spec[] = [
       exam("densitometria-ossea", "Densitometria Ossea (MOC)", "Non indicata. Costo 35 euro.", false, 35, "La densitometria non decide l'intubazione."),
     ],
     budget: 120,
-    name: "Vincenzo De Luca",
+    name: "V.D.L.",
     age: 86,
     sex: "M",
     context: "Reparto, polmonite, pianificazione condivisa in cartella.",
@@ -350,7 +350,7 @@ export const batch5: Spec[] = [
     n: 25,
     title: "Dimissione dopo delirium risolto",
     description:
-      "Adele Santini, 83 anni, ha avuto un delirium da polmonite, ora risolto. È lucida da 48 ore. Bellelli non consente di chiamare demenza il punteggio preso durante l'agitazione. L'MMSE si fa adesso. La raccomandazione 5 invia al CDCD solo dopo che le cause reversibili sono state escluse: qui lo sono. Non si parte con Donepezil 5 mg senza diagnosi e piano. Non si manda a casa Aloperidolo 2 mg/ml gocce o Quetiapina 25 mg per la notte. Il manuale di sicurezza chiede la procedura di prevenzione delle cadute. La VMD in area medica è raccomandata anche per non trasformare il ricovero in un ingresso in RSA non discusso.",
+      "A.S., 83 anni, ha avuto un delirium da polmonite, ora risolto. È lucida da 48 ore. Bellelli non consente di chiamare demenza il punteggio preso durante l'agitazione. L'MMSE si fa adesso. La raccomandazione 5 invia al CDCD solo dopo che le cause reversibili sono state escluse: qui lo sono. Non si parte con Donepezil 5 mg senza diagnosi e piano. Non si manda a casa Aloperidolo 2 mg/ml gocce o Quetiapina 25 mg per la notte. Il manuale di sicurezza chiede la procedura di prevenzione delle cadute. La VMD in area medica è raccomandata anche per non trasformare il ricovero in un ingresso in RSA non discusso.",
     difficulty: "MEDIUM",
     matrixDifficulty: "INTERMEDIATE",
     frequencyCategory: "HIGH",
@@ -367,7 +367,7 @@ export const batch5: Spec[] = [
     timeLimitMinutes: 45,
     patientDeteriorationThreshold: 30,
     patientPrompt:
-      "ROLEPLAY. Sei Adele Santini, 83 anni, di nuovo lucida. Ricordi poco della febbre. Vuoi tornare da tua figlia. Se ti fanno domande di orientamento rispondi bene. Se propongono Aloperidolo 2 mg/ml gocce o Quetiapina 25 mg per la notte, dici che di giorno sei già lenta. Se ti spiegano un piano senza quelle gocce, accetti. Non nominare CDCD.",
+      "ROLEPLAY. Sei A.S., 83 anni, di nuovo lucida. Ricordi poco della febbre. Vuoi tornare da tua figlia. Se ti fanno domande di orientamento rispondi bene. Se propongono Aloperidolo 2 mg/ml gocce o Quetiapina 25 mg per la notte, dici che di giorno sei già lenta. Se ti spiegano un piano senza quelle gocce, accetti. Non nominare CDCD.",
     correctSolution:
       "VMD e MMSE da lucida. Se il sospetto cognitivo resta, invio al CDCD, non Donepezil 5 mg oggi. Niente neurolettico a casa. Piano cadute. Niente TC. Niente RSA automatica.",
     goldStandardPath: ["anamnesi-risolto", "valutazione-geriatrica", "mmse", "azione-non-demenza", "azione-no-farmaco", "azione-cadute", "azione-dimissione"],
@@ -396,7 +396,7 @@ export const batch5: Spec[] = [
       exam("densitometria-ossea", "Densitometria Ossea (MOC)", "Non indicata da questo ricovero. Costo 35 euro.", false, 35, "La densitometria non sostituisce il piano cadute."),
     ],
     budget: 70,
-    name: "Adele Santini",
+    name: "A.S.",
     age: 83,
     sex: "F",
     context: "Reparto, delirium risolto, giorno della dimissione.",

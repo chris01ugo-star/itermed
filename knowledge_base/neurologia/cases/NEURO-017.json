@@ -2,7 +2,7 @@
   "id": "NEURO-017",
   "code": "NEURO-017",
   "title": "Prima crisi non provocata: non e gia epilessia, e la patente aspetta sei mesi",
-  "description": "Matteo, 27 anni, una crisi tonico-clonica unica, non provocata, ieri sera. Oggi sta bene. Guida l'auto. Nessuna crisi precedente.",
+  "description": "M., 27 anni, una crisi tonico-clonica unica, non provocata, ieri sera. Oggi sta bene. Guida l'auto. Nessuna crisi precedente.",
   "difficulty": "MEDIUM",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 35,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "Sono Matteo. Ieri sera sono caduto e ho avuto una crisi. Oggi sto bene e domani devo guidare. Se il testo dice di no, non firmatemi l'idoneita. Non voglio una risonanza solo per la patente.",
+  "patientPrompt": "Sono M. Ieri sera sono caduto e ho avuto una crisi. Oggi sto bene e domani devo guidare. Se il testo dice di no, non firmatemi l'idoneita. Non voglio una risonanza solo per la patente.",
   "correctSolution": "Non la chiami epilessia per una sola crisi, se l'epilettologo non calcola un rischio di almeno il 60%. Non lo dichiari idoneo domani: servono 6 mesi senza crisi e la valutazione specialistica. Non gli metta oggetti in bocca in una crisi. Non faccia la RM encefalo come se fosse il requisito della patente.",
   "goldStandardPath": [
     "anamnesi-crisi",

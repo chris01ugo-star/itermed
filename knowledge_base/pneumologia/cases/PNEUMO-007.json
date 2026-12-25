@@ -2,7 +2,7 @@
   "id": "PNEUMO-007",
   "code": "PNEUMO-007",
   "title": "Uomo di 41 anni con affanno, già intubato due anni fa",
-  "description": "Davide, 41 anni, è in pronto soccorso con affanno da stamattina. Due anni fa lo hanno intubato. Finisce in fretta il salbutamolo e non usa lo spray di fondo. Non vuole essere sedato.",
+  "description": "D., 41 anni, è in pronto soccorso con affanno da stamattina. Due anni fa lo hanno intubato. Finisce in fretta il salbutamolo e non usa lo spray di fondo. Non vuole essere sedato.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,14 +13,14 @@
   "guidelineRef": "GINA summary; L.219/2017; L.38/2010",
   "diagnosis": "Asma ad alto rischio. Dodici confezioni di SABA in un anno si associano a morte. Manca l'ICS. Non va sedato. Va portato in Track 1 e seguito da vicino.",
   "pastMedicalHistory": "Intubazione per asma due anni fa. Nessuna DAT. Dolore toracico post-tosse. Vive solo.",
-  "presentation": "Davide, 41 anni, in pronto soccorso, ha affanno da stamattina e parla a frasi corte. Ha in tasca il salbutamolo. Non vuole essere sedato né fare la PET prima della cura.",
+  "presentation": "D., 41 anni, in pronto soccorso, ha affanno da stamattina e parla a frasi corte. Ha in tasca il salbutamolo. Non vuole essere sedato né fare la PET prima della cura.",
   "redHerrings": [
     "Chiede morfina per il fiato.",
     "Il collega vuole una PET per escludere un tumore prima dell'ICS."
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Davide. Due anni fa mi hanno intubato. Finisco il salbutamolo in fretta e non prendo il cortisone spray. Non sedatemi. Non voglio la PET prima della cura.",
+  "patientPrompt": "Sono D. Due anni fa mi hanno intubato. Finisco il salbutamolo in fretta e non prendo il cortisone spray. Non sedatemi. Non voglio la PET prima della cura.",
   "correctSolution": "Riconoscere il rischio (episodio quasi fatale, dodici o piu' confezioni). Trattare la riacutizzazione senza sedativi. Non fare la PET. Avviare ICS, preferibilmente Track 1, e informarlo del rischio di morte legato alle confezioni. Consenso. Dolore in cartella.",
   "goldStandardPath": [
     "spirometria",
@@ -208,7 +208,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ISOLATED"
     },
-    "communicationStyle": "Sono Davide. Il salbutamolo lo finisco. Niente morfina per il fiato e niente PET. Datemi la cura con il cortisone inalato e scrivetemi il dolore."
+    "communicationStyle": "Sono D. Il salbutamolo lo finisco. Niente morfina per il fiato e niente PET. Datemi la cura con il cortisone inalato e scrivetemi il dolore."
   },
   "nodes": [
     {

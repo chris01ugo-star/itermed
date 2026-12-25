@@ -1,6 +1,6 @@
 {
   "title": "Paziente con epatotossicità grave in degenza",
-  "description": "Nadia presenta ittero e una forte ansia riguardo alla sua condizione epatica. È preoccupata per la possibilità di un trapianto di fegato e chiede informazioni sulle percentuali di successo. Ha una buona literacy medica, ma la sua ansia la porta a cercare continuamente informazioni online, il che aumenta il suo stress. La sua rete di supporto è forte, ma la qualità del sonno è scarsa a causa delle preoccupazioni.",
+  "description": "N. presenta ittero e una forte ansia riguardo alla sua condizione epatica. È preoccupata per la possibilità di un trapianto di fegato e chiede informazioni sulle percentuali di successo. Ha una buona literacy medica, ma la sua ansia la porta a cercare continuamente informazioni online, il che aumenta il suo stress. La sua rete di supporto è forte, ma la qualità del sonno è scarsa a causa delle preoccupazioni.",
   "difficulty": "HARD",
   "goldStandardPath": [
     "enzimi-epatici",
@@ -60,7 +60,8 @@
     "demographics": {
       "age": 42,
       "sex": "F",
-      "context": "Reparto di Gastroenterologia"
+      "context": "Reparto di Gastroenterologia",
+      "name": "N."
     },
     "physicalExam": {
       "finding": "Ittero evidente, ansia marcata, segni vitali stabili."
@@ -91,7 +92,7 @@
     }
   },
   "correctSolution": "DILI grave: sospendere subito l'agente, classificare la gravità, ricoverare se ci sono encefalopatia o coagulopatia, sorvegliare l'ittero. Non dimettere un'insufficienza epatica. Non una TC prima della sospensione.",
-  "patientPrompt": "Ho 42 anni e mi chiamo Nadia. Recentemente ho notato che la mia pelle e i miei occhi sono ingialliti. Sono molto ansiosa riguardo alla mia salute e ho paura di dover affrontare un trapianto di fegato. Vorrei sapere quali sono le percentuali di successo e cosa posso aspettarmi. Ho cercato informazioni online, ma questo mi ha solo fatto sentire più stressata. Ho una buona rete di supporto, ma non riesco a dormire bene per via delle mie preoccupazioni.",
+  "patientPrompt": "Ho 42 anni e mi chiamo N. Recentemente ho notato che la mia pelle e i miei occhi sono ingialliti. Sono molto ansiosa riguardo alla mia salute e ho paura di dover affrontare un trapianto di fegato. Vorrei sapere quali sono le percentuali di successo e cosa posso aspettarmi. Ho cercato informazioni online, ma questo mi ha solo fatto sentire più stressata. Ho una buona rete di supporto, ma non riesco a dormire bene per via delle mie preoccupazioni.",
   "id": "GASTRO-028",
   "code": "GASTRO-028",
   "specialty": "gastroenterologia",
@@ -102,10 +103,10 @@
   "setting": "REPARTO",
   "guidelineRef": "EASL_DILI_Guidelines.pdf",
   "diagnosis": "DILI grave con ittero",
-  "pastMedicalHistory": "Nadia non ha patologie pregresse significative. Non ha mai avuto epatiti virali note e non ha una storia di malattie epatiche nella sua famiglia.",
-  "presentation": "Nadia si presenta in reparto con ittero evidente e sintomi di ansia. Riferisce di aver notato un ingiallimento della pelle e degli occhi negli ultimi giorni. È molto preoccupata per la sua salute e per le possibili conseguenze della sua condizione. Ha una buona aderenza alle indicazioni mediche e cerca di informarsi il più possibile, ma la sua ansia la porta a sentirsi sopraffatta.",
+  "pastMedicalHistory": "N. non ha patologie pregresse significative. Non ha mai avuto epatiti virali note e non ha una storia di malattie epatiche nella sua famiglia.",
+  "presentation": "N. si presenta in reparto con ittero evidente e sintomi di ansia. Riferisce di aver notato un ingiallimento della pelle e degli occhi negli ultimi giorni. È molto preoccupata per la sua salute e per le possibili conseguenze della sua condizione. Ha una buona aderenza alle indicazioni mediche e cerca di informarsi il più possibile, ma la sua ansia la porta a sentirsi sopraffatta.",
   "redHerrings": [
-    "Nadia ha una storia di uso occasionale di farmaci da banco per il dolore, che ha letto possano causare danni al fegato.",
+    "N. ha una storia di uso occasionale di farmaci da banco per il dolore, che ha letto possano causare danni al fegato.",
     "Ha anche avuto un episodio di gastroenterite acuta due settimane fa, che l'ha portata a pensare che i suoi sintomi possano essere legati a quell'episodio.",
     "Inoltre, ha recentemente smesso di bere alcolici, ma teme che questo possa aver peggiorato la sua situazione epatica."
   ],

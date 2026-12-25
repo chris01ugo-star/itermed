@@ -1,6 +1,6 @@
 {
   "title": "Donna 38 anni con dolore addominale funzionale",
-  "description": "Federica si presenta con sintomi di dolore addominale ricorrente e alterazioni nella frequenza e forma delle feci. Ha una storia di ansia e cybercondria, che la portano a temere che i suoi sintomi possano nascondere condizioni gravi come un tumore. Nonostante le rassicurazioni, esprime il desiderio di esami invasivi come RM e colonscopia.",
+  "description": "F. si presenta con sintomi di dolore addominale ricorrente e alterazioni nella frequenza e forma delle feci. Ha una storia di ansia e cybercondria, che la portano a temere che i suoi sintomi possano nascondere condizioni gravi come un tumore. Nonostante le rassicurazioni, esprime il desiderio di esami invasivi come RM e colonscopia.",
   "difficulty": "EASY",
   "goldStandardPath": [
     "emocromo",
@@ -46,7 +46,8 @@
     "demographics": {
       "age": 38,
       "sex": "F",
-      "context": "Ambulatorio di Gastroenterologia"
+      "context": "Ambulatorio di Gastroenterologia",
+      "name": "F."
     },
     "physicalExam": {
       "finding": "Esame obiettivo addominale con dolore localizzato, ma senza segni di difesa o rigidità. Nessun segno di anemia o disidratazione evidente."
@@ -81,7 +82,7 @@
   "guidelineRef": "Rome_IV_IBS_Guidelines.pdf",
   "diagnosis": "Sindrome dell'intestino irritabile (IBS) secondo i criteri Roma IV.",
   "pastMedicalHistory": "Nessuna patologia medica significativa nota. Storia di ansia e stress elevato.",
-  "presentation": "Federica, una donna di 38 anni, si presenta in ambulatorio lamentando dolore addominale ricorrente associato a cambiamenti nelle abitudini intestinali. Ha difficoltà a gestire l'ansia legata ai suoi sintomi e ricerca costantemente informazioni online, il che alimenta la sua preoccupazione. Nonostante le rassicurazioni ricevute in precedenti consulti, è convinta che i suoi sintomi possano nascondere una patologia grave e richiede esami invasivi.",
+  "presentation": "F., una donna di 38 anni, si presenta in ambulatorio lamentando dolore addominale ricorrente associato a cambiamenti nelle abitudini intestinali. Ha difficoltà a gestire l'ansia legata ai suoi sintomi e ricerca costantemente informazioni online, il che alimenta la sua preoccupazione. Nonostante le rassicurazioni ricevute in precedenti consulti, è convinta che i suoi sintomi possano nascondere una patologia grave e richiede esami invasivi.",
   "redHerrings": [
     "Dolore addominale acuto che si è risolto spontaneamente.",
     "Storia di intolleranze alimentari non confermate.",

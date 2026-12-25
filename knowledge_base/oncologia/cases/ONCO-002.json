@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Paolo. Non iniziate cetuximab se non sapete il RAS. Il dolore alla pancia va scritto. Rifiuto un esame che non cambia la scelta di oggi.",
+  "patientPrompt": "Sono P. Non iniziate cetuximab se non sapete il RAS. Il dolore alla pancia va scritto. Rifiuto un esame che non cambia la scelta di oggi.",
   "correctSolution": "MSI/MMR, KRAS, NRAS e BRAF prima del trattamento. Codoni 12, 13, 59, 61, 117 e 146. Cetuximab o panitumumab solo se RAS wild-type. Se dMMR/MSI, pembrolizumab in prima linea. Niente PET al posto del test. Consenso e dolore in cartella.",
   "goldStandardPath": [
     "istologia",
@@ -178,7 +178,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Paolo. Non iniziate cetuximab se non sapete il RAS. Il dolore alla pancia va scritto. Rifiuto un esame che non cambia la scelta di oggi."
+    "communicationStyle": "Sono P. Non iniziate cetuximab se non sapete il RAS. Il dolore alla pancia va scritto. Rifiuto un esame che non cambia la scelta di oggi."
   },
   "nodes": [
     {

@@ -2,7 +2,7 @@
   "id": "GERIA-016",
   "code": "GERIA-016",
   "title": "Alzheimer moderato: aggiungere memantina",
-  "description": "Paolo Serra, 81 anni, Alzheimer già in Donepezil 5 mg con piano del CDCD. L'MMSE è sceso a 16, fascia moderata. Tollera il donepezil e il giudizio clinico non è di peggioramento tale da sospenderlo. La raccomandazione 87 dice di considerare l'aggiunta di memantina nell'Alzheimer moderata già in inibitore. La Nota 85 rimborsa la memantina tra MMSE 10 e 20, con piano aggiornato. La raccomandazione 89 vieta di interrompere solo per la gravità. Se compaiono fattori di rischio cardiaci, la Nota 85 consiglia l'ECG del QTc. Non si sostituisce il piano con Quetiapina 25 mg.",
+  "description": "P.S., 81 anni, Alzheimer già in Donepezil 5 mg con piano del CDCD. L'MMSE è sceso a 16, fascia moderata. Tollera il donepezil e il giudizio clinico non è di peggioramento tale da sospenderlo. La raccomandazione 87 dice di considerare l'aggiunta di memantina nell'Alzheimer moderata già in inibitore. La Nota 85 rimborsa la memantina tra MMSE 10 e 20, con piano aggiornato. La raccomandazione 89 vieta di interrompere solo per la gravità. Se compaiono fattori di rischio cardiaci, la Nota 85 consiglia l'ECG del QTc. Non si sostituisce il piano con Quetiapina 25 mg.",
   "difficulty": "MEDIUM",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "ROLEPLAY. Sei Paolo Serra, 81 anni. Ripeti le stesse domande, sei cortese, non vedi cose strane. Tua figlia dice che le pastiglie non servono più. Se il medico spiega che il donepezil si tiene e che la memantina si valuta col centro, annuisci. Se propongono di togliere tutto o una pastiglia per dormire, tua figlia insiste e tu dici che di giorno sei già lento. Non nominare la Nota.",
+  "patientPrompt": "ROLEPLAY. Sei P.S., 81 anni. Ripeti le stesse domande, sei cortese, non vedi cose strane. Tua figlia dice che le pastiglie non servono più. Se il medico spiega che il donepezil si tiene e che la memantina si valuta col centro, annuisci. Se propongono di togliere tutto o una pastiglia per dormire, tua figlia insiste e tu dici che di giorno sei già lento. Non nominare la Nota.",
   "correctSolution": "VMD e MMSE 16. Mantenere Donepezil 5 mg. Considerare Memantina 10 mg solo con piano del CDCD aggiornato. ECG del QTc se compaiono i fattori della Nota 85. Niente Quetiapina 25 mg. Niente TC di controllo.",
   "goldStandardPath": [
     "anamnesi-piano",
@@ -161,7 +161,7 @@
     "demographics": {
       "age": 81,
       "sex": "M",
-      "name": "Paolo Serra"
+      "name": "P.S."
     },
     "clinicalSigns": [
       {

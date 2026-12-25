@@ -2,7 +2,7 @@
   "id": "INF-001",
   "code": "INF-001",
   "title": "Bruciore senza perdite — cistite non complicata",
-  "description": "Marta L., 32 anni, da due giorni disuria e urgenza. Non ha perdite né prurito vaginale. Non è in gravidanza e la funzione renale è normale.",
+  "description": "M.L., 32 anni, da due giorni disuria e urgenza. Non ha perdite né prurito vaginale. Non è in gravidanza e la funzione renale è normale.",
   "difficulty": "EASY",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
-  "patientPrompt": "Sei Marta, 32 anni. Dici bruciore e urgenza da due giorni, niente perdite, niente febbre. Se ti propongono un antibiotico lungo o un chinolone, chiedi perché non basta la cura breve.",
+  "patientPrompt": "Sei M.L., 32 anni. Dici bruciore e urgenza da due giorni, niente perdite, niente febbre. Se ti propongono un antibiotico lungo o un chinolone, chiedi perché non basta la cura breve.",
   "correctSolution": "Due sintomi tipici, niente perdite vaginali: nitrofurantoina 100 mg ogni 6 ore per 5 giorni, senza urinocoltura e senza fluorochinoloni. Niente alcalinizzanti insieme alla nitrofurantoina.",
   "goldStandardPath": [
     "stick-urine",
@@ -116,7 +116,7 @@
     "demographics": {
       "age": 32,
       "sex": "F",
-      "name": "Marta L.",
+      "name": "M.L.",
       "context": "AMBULATORIO"
     },
     "clinicalSigns": [

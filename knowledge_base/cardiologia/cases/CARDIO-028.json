@@ -1,6 +1,6 @@
 {
   "title": "Donna di 29 anni in gravidanza con affanno e palpitazioni in ambulatorio",
-  "description": "Chiara, 29 anni, è alla 24esima settimana di gravidanza e ha una protesi valvolare. In ambulatorio riferisce affanno sotto sforzo, stanchezza e palpitazioni. Negli ultimi giorni ha le caviglie gonfie ed è preoccupata per sé e per il bambino.",
+  "description": "C., 29 anni, è alla 24esima settimana di gravidanza e ha una protesi valvolare. In ambulatorio riferisce affanno sotto sforzo, stanchezza e palpitazioni. Negli ultimi giorni ha le caviglie gonfie ed è preoccupata per sé e per il bambino.",
   "difficulty": "HARD",
   "goldStandardPath": [
     "ecg",
@@ -70,7 +70,7 @@
       "context": "Ambulatorio di Cardiologia"
     },
     "physicalExam": {
-      "finding": "All'esame obiettivo, Chiara presenta tachicardia, ipotensione e saturazione di ossigeno ridotta. L'auscultazione cardiaca rivela un soffio sistolico e un ritmo irregolare. La palpazione dell'addome mostra un leggero ingrossamento uterino. Edema bilaterale alle caviglie.",
+      "finding": "All'esame obiettivo, C. presenta tachicardia, ipotensione e saturazione di ossigeno ridotta. L'auscultazione cardiaca rivela un soffio sistolico e un ritmo irregolare. La palpazione dell'addome mostra un leggero ingrossamento uterino. Edema bilaterale alle caviglie.",
       "killipClass": "III"
     },
     "ecg": {
@@ -103,7 +103,7 @@
     }
   },
   "correctSolution": "Protesi meccanica in gravidanza: ECG, eco, INR ed emocromo. Non sospendere l'anticoagulante di propria iniziativa. Ogni cambio di terapia si informa e si documenta. Non TC di routine.",
-  "patientPrompt": "Mi chiamo Chiara e Ho 29 anni. Sono incinta di 24 settimane e ho una protesi valvolare meccanica. Ultimamente ho avuto difficoltà a respirare e mi sento molto stanca. Ho anche notato che le mie caviglie si gonfiano. Sono preoccupata per la mia salute e quella del mio bambino.",
+  "patientPrompt": "Mi chiamo C. e Ho 29 anni. Sono incinta di 24 settimane e ho una protesi valvolare meccanica. Ultimamente ho avuto difficoltà a respirare e mi sento molto stanca. Ho anche notato che le mie caviglie si gonfiano. Sono preoccupata per la mia salute e quella del mio bambino.",
   "id": "CARDIO-028",
   "code": "CARDIO-028",
   "specialty": "cardiologia",
@@ -114,12 +114,12 @@
   "setting": "AMBULATORIO",
   "guidelineRef": "ESC_2018_Pregnancy_Cardiovascular_Guidelines.pdf",
   "diagnosis": "Cardiopatia valvolare meccanica in gravidanza con rischio di complicanze",
-  "pastMedicalHistory": "Chiara ha una storia di stenosi aortica che ha richiesto la sostituzione valvolare meccanica cinque anni fa. Non ha altre patologie note e non ha mai subito interventi chirurgici oltre a quello cardiaco. Non fuma e consuma alcol occasionalmente.",
-  "presentation": "Chiara, 29 anni, alla 24esima settimana, in ambulatorio, riferisce affanno, stanchezza, palpitazioni e caviglie gonfie. È ansiosa e in terapia con anticoagulante e un farmaco per il cuore.",
+  "pastMedicalHistory": "C. ha una storia di stenosi aortica che ha richiesto la sostituzione valvolare meccanica cinque anni fa. Non ha altre patologie note e non ha mai subito interventi chirurgici oltre a quello cardiaco. Non fuma e consuma alcol occasionalmente.",
+  "presentation": "C., 29 anni, alla 24esima settimana, in ambulatorio, riferisce affanno, stanchezza, palpitazioni e caviglie gonfie. È ansiosa e in terapia con anticoagulante e un farmaco per il cuore.",
   "redHerrings": [
-    "Chiara ha anche riferito di avere un po' di reflusso gastroesofageo, ma non sembra correlato ai suoi sintomi attuali.",
+    "C. ha anche riferito di avere un po' di reflusso gastroesofageo, ma non sembra correlato ai suoi sintomi attuali.",
     "Ha avuto un'infezione virale leggera qualche settimana fa e ha paura che possa influenzare la gravidanza.",
-    "Chiara ha recentemente iniziato a seguire una dieta vegetariana, ma non ha notato cambiamenti significativi nel suo stato di salute."
+    "C. ha recentemente iniziato a seguire una dieta vegetariana, ma non ha notato cambiamenti significativi nel suo stato di salute."
   ],
   "timeLimitMinutes": 30,
   "patientDeteriorationThreshold": 12,
@@ -212,7 +212,7 @@
   ],
   "physicalExam": {
     "killipClass": "III",
-    "summary": "All'esame obiettivo, Chiara presenta tachicardia, ipotensione e saturazione di ossigeno ridotta. L'auscultazione cardiaca rivela un soffio sistolico e un ritmo irregolare. La palpazione dell'addome mostra un leggero ingrossamento uterino. Edema bilaterale alle caviglie."
+    "summary": "All'esame obiettivo, C. presenta tachicardia, ipotensione e saturazione di ossigeno ridotta. L'auscultazione cardiaca rivela un soffio sistolico e un ritmo irregolare. La palpazione dell'addome mostra un leggero ingrossamento uterino. Edema bilaterale alle caviglie."
   },
   "goldPathNarrative": "1) Gravidanza e protesi. 2) Quale anticoagulante prende. 3) Eco e INR. 4) Non stop empirico. 5) Informazione su benefici e rischi di ogni cambio. 6) Non TC. 7) Follow-up ostetrico e cardiologico.",
   "escCitations": [

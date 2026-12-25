@@ -2,6 +2,12 @@
  * Upsert gold-standard registry cases into Prisma so CaseSession FK + play routes work.
  */
 
+import {
+  anonymizePatientText,
+  anonymizeUnknownStrings,
+  patientInitials,
+  patientNameForAnonymity,
+} from "@/lib/cases/patient-anonymity";
 import { prisma } from "@/lib/prisma";
 import { getCaseById, knowledgeBaseIdCandidates } from "@/lib/data/cases/registry";
 import { isKnowledgeBaseCaseIdShape } from "@/lib/data/cases/registry-store";
@@ -35,14 +41,39 @@ export async function ensureRegisteredCaseInDb(
     select: { id: true },
   });
   const id = existing?.id ?? registered.id;
+  const baseline = registered.baselineExamFindings;
+  const storedName =
+    baseline && typeof baseline === "object" && !Array.isArray(baseline)
+      ? String(
+          ((baseline as { demographics?: { name?: unknown } }).demographics?.name as string | undefined) ?? "",
+        )
+      : "";
+  const rawName =
+    patientNameForAnonymity(
+      storedName,
+      registered.patientPrompt,
+      registered.presentation,
+      registered.description,
+      registered.pastMedicalHistory,
+      registered.title,
+    ) || storedName;
+  const safeTitle = anonymizePatientText(registered.title, rawName);
+  const safeDescription = anonymizePatientText(registered.description, rawName);
+  const safeHistory = anonymizePatientText(registered.pastMedicalHistory, rawName);
+  const safePrompt = anonymizePatientText(registered.patientPrompt, rawName);
+  const safeBaseline = anonymizeUnknownStrings(baseline, rawName);
+  if (safeBaseline && typeof safeBaseline === "object" && !Array.isArray(safeBaseline)) {
+    const demo = (safeBaseline as { demographics?: Record<string, unknown> }).demographics;
+    if (demo && typeof demo.name === "string") demo.name = patientInitials(demo.name) || demo.name;
+  }
 
   try {
     const row = await prisma.clinicalCase.upsert({
       where: { id },
       create: {
         id,
-        title: registered.title,
-        description: registered.description,
+        title: safeTitle,
+        description: safeDescription,
         specialty: registered.specialtyLabel,
         secondarySpecialties: registered.secondarySpecialties ?? [],
         difficulty: registered.difficulty,
@@ -51,9 +82,9 @@ export async function ensureRegisteredCaseInDb(
         estimatedDurationMinutes: registered.estimatedTimeMinutes,
         timeLimitMinutes: registered.timeLimitMinutes,
         patientDeteriorationThreshold: registered.patientDeteriorationThreshold,
-        pastMedicalHistory: registered.pastMedicalHistory,
+        pastMedicalHistory: safeHistory,
         correctSolution: registered.correctSolution,
-        baselineExamFindings: registered.baselineExamFindings as object,
+        baselineExamFindings: safeBaseline as object,
         goldStandardPath: registered.goldStandardPath,
         examLatencies: registered.examLatencies,
         createdById,
@@ -62,7 +93,7 @@ export async function ensureRegisteredCaseInDb(
             {
               order: 0,
               type: "HISTORY",
-              content: { casePrompt: registered.patientPrompt },
+              content: { casePrompt: safePrompt },
             },
           ],
         },
@@ -70,8 +101,8 @@ export async function ensureRegisteredCaseInDb(
       update: {
         // Catalog JSON/TS is the source of truth. Rewritten opening titles
         // replace any spoiler title still stored on the ClinicalCase row.
-        title: registered.title,
-        description: registered.description,
+        title: safeTitle,
+        description: safeDescription,
         specialty: registered.specialtyLabel,
         secondarySpecialties: registered.secondarySpecialties ?? [],
         difficulty: registered.difficulty,
@@ -79,9 +110,9 @@ export async function ensureRegisteredCaseInDb(
         estimatedDurationMinutes: registered.estimatedTimeMinutes,
         timeLimitMinutes: registered.timeLimitMinutes,
         patientDeteriorationThreshold: registered.patientDeteriorationThreshold,
-        pastMedicalHistory: registered.pastMedicalHistory,
+        pastMedicalHistory: safeHistory,
         correctSolution: registered.correctSolution,
-        baselineExamFindings: registered.baselineExamFindings as object,
+        baselineExamFindings: safeBaseline as object,
         goldStandardPath: registered.goldStandardPath,
         examLatencies: registered.examLatencies,
       },
@@ -102,7 +133,7 @@ export async function ensureRegisteredCaseInDb(
           caseId: row.id,
           order: 0,
           type: "HISTORY",
-          content: { casePrompt: registered.patientPrompt },
+          content: { casePrompt: safePrompt },
         },
       });
     } else {
@@ -112,7 +143,7 @@ export async function ensureRegisteredCaseInDb(
           : {};
       await prisma.caseNode.update({
         where: { id: historyNode.id },
-        data: { content: { ...previous, casePrompt: registered.patientPrompt } },
+        data: { content: { ...previous, casePrompt: safePrompt } },
       });
     }
 

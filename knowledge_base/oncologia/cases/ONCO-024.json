@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Renzo. Se posso controllare senza operare, ditemi vantaggi e svantaggi. Non voglio la PET. Se rifiuto l'intervento, rispettate la scelta.",
+  "patientPrompt": "Sono R. Se posso controllare senza operare, ditemi vantaggi e svantaggi. Non voglio la PET. Se rifiuto l'intervento, rispettate la scelta.",
   "correctSolution": "Offra la sorveglianza attiva, con informazione e protocollo rigoroso in centro esperto. Non la PET del rischio alto. Se rifiuta l'intervento, non lo operi. Il dolore, se compare in un ricovero, va in cartella: oggi va comunque chiesto e, se c'e, scritto.",
   "goldStandardPath": [
     "rischio",
@@ -163,7 +163,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Renzo. Se posso controllare senza operare, ditemi vantaggi e svantaggi. Non voglio la PET. Se rifiuto l'intervento, rispettate la scelta."
+    "communicationStyle": "Sono R. Se posso controllare senza operare, ditemi vantaggi e svantaggi. Non voglio la PET. Se rifiuto l'intervento, rispettate la scelta."
   },
   "nodes": [
     {

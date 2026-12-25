@@ -2,7 +2,7 @@
   "id": "EMERG-011",
   "code": "EMERG-011",
   "title": "Ragazza di 25 anni che non finisce la frase, SpO2 88%",
-  "description": "Giulia, 25 anni, asma noto, non finisce la frase, FR 32, FC 120, SpO2 88% in aria. Parametri: PA 130/80 mmHg, FC 120 bpm, FR 32 atti/min, SpO2 88%, temperatura 36.7. Nessun pneumotorace clinico. Nessuna sedazione in corso.",
+  "description": "G., 25 anni, asma noto, non finisce la frase, FR 32, FC 120, SpO2 88% in aria. Parametri: PA 130/80 mmHg, FC 120 bpm, FR 32 atti/min, SpO2 88%, temperatura 36.7. Nessun pneumotorace clinico. Nessuna sedazione in corso.",
   "difficulty": "HARD",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -22,7 +22,7 @@
   ],
   "timeLimitMinutes": 20,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono Giulia, ho 25 anni. Non riesco a finire la frase. Non sedatemi. Non mandatemi a fare la lastra prima di farmi respirare.",
+  "patientPrompt": "Sono G., ho 25 anni. Non riesco a finire la frase. Non sedatemi. Non mandatemi a fare la lastra prima di farmi respirare.",
   "correctSolution": "Trattamento immediato senza aspettare altri esami: ossigeno 94-98%, salbutamolo 5 mg, ipratropio 0,5 mg, steroide alle dosi scritte, niente sedazione. Emogas perche ci sono segni di rischio vita. Magnesio 1,2-2 g in 20 minuti se non migliora e non e gia stato dato. Niente radiografia: non c'e sospetto di pneumotorace, di consolidamento, ne indicazione immediata alla ventilazione meccanica.",
   "goldStandardPath": [
     "saturazione",

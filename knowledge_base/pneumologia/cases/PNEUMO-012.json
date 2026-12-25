@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Marta. La macchina di notte non la metto. Non operatemi al posto della CPAP se il foglio parla di CPAP. Il dolore alla mascella va scritto.",
+  "patientPrompt": "Sono M. La macchina di notte non la metto. Non operatemi al posto della CPAP se il foglio parla di CPAP. Il dolore alla mascella va scritto.",
   "correctSolution": "Rimettere in discussione aderenza e maschera della CPAP. Il testo indica CPAP nell'obeso con apnee e CPAP/BiPAP in riabilitazione secondo il quadro. La chirurgia non precede la diagnosi, che qui c'e' gia', ma non cancella la CPAP nel testo letto. Non ripetere il laboratorio senza un dubbio. Consenso. Dolore in cartella se ricoverata.",
   "goldStandardPath": [
     "polisonnografia",
@@ -202,7 +202,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Marta. La maschera mi fa male e non la metto. Non voglio l'intervento al posto del tentativo con la CPAP. Non ripetete l'esame grosso senza motivo."
+    "communicationStyle": "Sono M. La maschera mi fa male e non la metto. Non voglio l'intervento al posto del tentativo con la CPAP. Non ripetete l'esame grosso senza motivo."
   },
   "nodes": [
     {

@@ -2,7 +2,7 @@
   "id": "INTMED-021",
   "code": "INTMED-021",
   "title": "Donna di 74 anni diabetica prima di una TC con contrasto",
-  "description": "Silvia, 74 anni, diabete e filtrato ridotto, deve fare una TC con mezzo di contrasto iodato per un dubbio non rinviabile, ma non è un'emergenza di minuti. Prende ibuprofene da una settimana. È lucida. Parametri: PA 142/78 mmHg, FC 80 bpm, FR 16 atti/min, SpO2 97%, temperatura 36.5°C.",
+  "description": "S., 74 anni, diabete e filtrato ridotto, deve fare una TC con mezzo di contrasto iodato per un dubbio non rinviabile, ma non è un'emergenza di minuti. Prende ibuprofene da una settimana. È lucida. Parametri: PA 142/78 mmHg, FC 80 bpm, FR 16 atti/min, SpO2 97%, temperatura 36.5°C.",
   "difficulty": "HARD",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -22,7 +22,7 @@
   ],
   "timeLimitMinutes": 25,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono Silvia, ho 74 anni. Mi devono fare la TAC con il liquido. I reni già non sono perfetti e prendo una pastiglia per le ginocchia. Spiegatemi se si può fare in modo più sicuro. Senza spiegazione non firmo.",
+  "patientPrompt": "Sono S., ho 74 anni. Mi devono fare la TAC con il liquido. I reni già non sono perfetti e prendo una pastiglia per le ginocchia. Spiegatemi se si può fare in modo più sicuro. Senza spiegazione non firmo.",
   "correctSolution": "Dose minima di mezzo di contrasto. Mezzo iodato iso-osmolare o a bassa osmolarità, non ad alta osmolarità (1B). Espansione parenterale del volume. Sospensione di FANS e di alte dosi di diuretico dell'ansa. Niente dopamina a basse dosi (1A) e niente diuretici per prevenire l'AKI (1B). Consenso all'esame. Se la creatinina sale dopo, niente secondo contrasto finché non torna al basale. Dolore articolare annotato senza riprendere il FANS prima dell'esame.",
   "goldStandardPath": [
     "creatinina",

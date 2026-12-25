@@ -1,6 +1,6 @@
 {
   "title": "Uomo 68 anni con extrasistolia ventricolare in cardiopatia nota",
-  "description": "Giovanni è un uomo di 68 anni con una storia di cardiopatia ischemica. Si presenta in reparto con palpitazioni e affaticamento. Riferisce che le palpitazioni sono iniziate improvvisamente mentre stava guardando la televisione. Negli ultimi giorni ha notato un aumento della fatica durante le attività quotidiane e ha avuto episodi di sudorazione eccessiva. Non ha avuto dolore toracico, ma ha una storia di angina stabile. Ha anche una storia di ipertensione e dislipidemia, trattata con farmaci.",
+  "description": "G. è un uomo di 68 anni con una storia di cardiopatia ischemica. Si presenta in reparto con palpitazioni e affaticamento. Riferisce che le palpitazioni sono iniziate improvvisamente mentre stava guardando la televisione. Negli ultimi giorni ha notato un aumento della fatica durante le attività quotidiane e ha avuto episodi di sudorazione eccessiva. Non ha avuto dolore toracico, ma ha una storia di angina stabile. Ha anche una storia di ipertensione e dislipidemia, trattata con farmaci.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "ecg",
@@ -92,7 +92,7 @@
     }
   },
   "correctSolution": "Tachicardia ventricolare non sostenuta su cardiopatia ischemica: ECG, elettroliti, troponina, eco. Non una PET. Non un defibrillatore impiantato senza informazione e senza l'indicazione documentata.",
-  "patientPrompt": "Mi chiamo Giovanni e Ho 68 anni. Sono venuto in ospedale perché ho avuto delle palpitazioni e mi sento molto affaticato. Le palpitazioni sono iniziate mentre stavo guardando la televisione e mi sono sentito sudato e ansioso. Ho una storia di cardiopatia ischemica, ma non ho avuto dolore toracico. Negli ultimi giorni ho notato che mi stanco facilmente.",
+  "patientPrompt": "Mi chiamo G. e Ho 68 anni. Sono venuto in ospedale perché ho avuto delle palpitazioni e mi sento molto affaticato. Le palpitazioni sono iniziate mentre stavo guardando la televisione e mi sono sentito sudato e ansioso. Ho una storia di cardiopatia ischemica, ma non ho avuto dolore toracico. Negli ultimi giorni ho notato che mi stanco facilmente.",
   "id": "CARDIO-021",
   "code": "CARDIO-021",
   "specialty": "cardiologia",
@@ -104,9 +104,9 @@
   "guidelineRef": "ESC_2022_Ventricular_Arrhythmias_Guidelines.pdf",
   "diagnosis": "Tachicardia ventricolare non sostenuta in cardiopatia ischemica.",
   "pastMedicalHistory": "Cardiopatia ischemica, ipertensione, dislipidemia, ansia.",
-  "presentation": "Giovanni si presenta in reparto con tachicardia e dispnea. Durante l'esame fisico, appare ansioso e ha una frequenza cardiaca elevata. I segni vitali mostrano una pressione sanguigna di 130/85 mmHg e una frequenza respiratoria di 22 atti al minuto. L'ossigenazione è compromessa, con SpO2 al 92%.",
+  "presentation": "G. si presenta in reparto con tachicardia e dispnea. Durante l'esame fisico, appare ansioso e ha una frequenza cardiaca elevata. I segni vitali mostrano una pressione sanguigna di 130/85 mmHg e una frequenza respiratoria di 22 atti al minuto. L'ossigenazione è compromessa, con SpO2 al 92%.",
   "redHerrings": [
-    "Giovanni ha riferito di aver avuto un episodio di reflusso gastroesofageo la sera precedente, ma non ha dolore toracico.",
+    "G. ha riferito di aver avuto un episodio di reflusso gastroesofageo la sera precedente, ma non ha dolore toracico.",
     "Ha anche una storia di ansia che ha portato a episodi di palpitazioni in passato.",
     "Recentemente ha iniziato a prendere un nuovo integratore vitaminico per migliorare la sua energia."
   ],

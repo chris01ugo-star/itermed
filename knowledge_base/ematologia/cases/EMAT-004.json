@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "Sono Luca. Mi hanno detto che c'e' una mutazione che non sente certi farmaci. Non datemi il nilotinib se la tabella non lo prevede.",
+  "patientPrompt": "Sono L. Mi hanno detto che c'e' una mutazione che non sente certi farmaci. Non datemi il nilotinib se la tabella non lo prevede.",
   "correctSolution": "Sulla T315I usare ponatinib o asciminib, come in tabella 5. Non nilotinib e non imatinib.",
   "goldStandardPath": [
     "emocromo"

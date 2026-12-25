@@ -2,7 +2,7 @@
   "id": "PNEUMO-008",
   "code": "PNEUMO-008",
   "title": "Uomo di 67 anni con tosse nuova, febbre e dolore al fianco",
-  "description": "Pietro, 67 anni, è in pronto soccorso. Da due giorni ha tosse, febbre, affanno e dolore al fianco. La radiografia mostra un'ombra nuova. Il figlio chiede la PET prima di ogni antibiotico.",
+  "description": "P., 67 anni, è in pronto soccorso. Da due giorni ha tosse, febbre, affanno e dolore al fianco. La radiografia mostra un'ombra nuova. Il figlio chiede la PET prima di ogni antibiotico.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,14 +13,14 @@
   "guidelineRef": "ATS/IDSA CAP 2019 (supplemento estratto); nomenclatore; L.219/2017; L.38/2010",
   "diagnosis": "Sindrome di CAP: infiltrato nuovo piu' almeno due tra tosse, espettorato, dispnea, dolore pleuritico, confusione, febbre, rantoli, leucocitosi. L'antibiotico empirico e' giustificato perche' la causa non si identifica in piu' della meta' dei casi. Non si inventa qui una molecola assente dal testo estratto.",
   "pastMedicalHistory": "Fumatore. Nessuna neutropenia da farmaci, nessun deficit immune congenito: la guida esclude quelli, non la comorbidita' dell'eta'. Dolore pleuritico.",
-  "presentation": "Pietro, 67 anni, in pronto soccorso, ha febbre, tosse e dolore al fianco. Non vuole la PET e non vuole aspettare il nome del germe se si può partire.",
+  "presentation": "P., 67 anni, in pronto soccorso, ha febbre, tosse e dolore al fianco. Non vuole la PET e non vuole aspettare il nome del germe se si può partire.",
   "redHerrings": [
     "Vuole sospendere tutto finche' l'emocoltura non cresce.",
     "Propone warfarin perche' 'potrebbe essere fibrosi'."
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Pietro. Ho febbre, tosse e un dolore al fianco. Non voglio la PET. Non aspettate il nome del germe se la guida dice di partire. Scrivete il dolore.",
+  "patientPrompt": "Sono P. Ho febbre, tosse e un dolore al fianco. Non voglio la PET. Non aspettate il nome del germe se la guida dice di partire. Scrivete il dolore.",
   "correctSolution": "Confermare infiltrato nuovo e almeno due sintomi. Iniziare l'antibiotico empirico senza attendere l'eziologia, che manca in piu' della meta' dei casi. Ricordare che in una casistica il 17% non aveva infezione. Non fare la PET al posto della radiografia. Non usare un anticoagulante dell'IPF. Consenso. Dolore pleuritico in cartella.",
   "goldStandardPath": [
     "rx-torace",
@@ -208,7 +208,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Pietro. Ho la febbre e il fianco mi fa male. Partite con l'antibiotico se e' quello scritto, ma non inventate un farmaco che non c'e' nel foglio. Niente PET."
+    "communicationStyle": "Sono P. Ho la febbre e il fianco mi fa male. Partite con l'antibiotico se e' quello scritto, ma non inventate un farmaco che non c'e' nel foglio. Niente PET."
   },
   "nodes": [
     {

@@ -2,7 +2,7 @@
   "id": "NEURO-004",
   "code": "NEURO-004",
   "title": "Donna di 72 anni con deficit da dieci ore",
-  "description": "Elena, 72 anni, ha un deficit da dieci ore. Prima stava bene ed era autonoma. Non è più nel tempo del farmaco in vena. Accetta la sala se i criteri ci sono.",
+  "description": "E., 72 anni, ha un deficit da dieci ore. Prima stava bene ed era autonoma. Non è più nel tempo del farmaco in vena. Accetta la sala se i criteri ci sono.",
   "difficulty": "HARD",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -13,14 +13,14 @@
   "guidelineRef": "linne guida ictus aha.pdf classe 1 finestra 6-24 ore; RM paganti",
   "diagnosis": "Fra 6 e 24 ore la trombectomia e raccomandata nei selezionati con eta sotto 80 anni, NIHSS almeno 6, mRS 0 o 1, ASPECTS da 3 a 5 e senza effetto massa. ASPECTS 0-2 entro 6 ore e solo classe 2a, e lei non e in quella finestra. Il tirofiban prima non e utile.",
   "pastMedicalHistory": "Autonoma prima dell'ictus. Nessuna malattia renale nota da usare come scusa per allargare la raccomandazione: la nota AHA limita la generalizzabilita sopra gli ottanta, nell'insufficienza renale e con pressione refrattaria.",
-  "presentation": "Elena, 72 anni, in pronto soccorso, ha un deficit da dieci ore. Accetta la sala se i criteri ci sono e non vuole un farmaco in più.",
+  "presentation": "E., 72 anni, in pronto soccorso, ha un deficit da dieci ore. Accetta la sala se i criteri ci sono e non vuole un farmaco in più.",
   "redHerrings": [
     "Propongono di trattarla come ASPECTS 0-2 in classe 1.",
     "Propongono una RM muscoloscheletrica del ginocchio per un dolore vecchio."
   ],
   "timeLimitMinutes": 40,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "Sono Elena. Sono passate dieci ore. Accetto la trombectomia se i criteri ci sono. Non accetto un farmaco in piu, il tirofiban, e non voglio una risonanza del ginocchio oggi.",
+  "patientPrompt": "Sono E. Sono passate dieci ore. Accetto la trombectomia se i criteri ci sono. Non accetto un farmaco in piu, il tirofiban, e non voglio una risonanza del ginocchio oggi.",
   "correctSolution": "Eta 72, NIHSS 14, mRS 0, ASPECTS 4, niente effetto massa, occlusione di carotide interna, 10 ore: trombectomia raccomandata. Non la classifichi come la classe 2a degli ASPECTS 0-2. Non dia tirofiban prima. Non faccia la RM del ginocchio.",
   "goldStandardPath": [
     "tc-encefalo",

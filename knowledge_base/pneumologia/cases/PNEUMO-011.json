@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Carlo. Russo e mia moglie dice che smetto di respirare. Faccio il camionista. Non voglio l'esame piu' caro se il testo dice di partire da un altro. Il collo mi fa male di giorno, scrivetelo se resto.",
+  "patientPrompt": "Sono C. Russo e mia moglie dice che smetto di respirare. Faccio il camionista. Non voglio l'esame piu' caro se il testo dice di partire da un altro. Il collo mi fa male di giorno, scrivetelo se resto.",
   "correctSolution": "Cercare russamento, pause, risvegli con soffocamento, BMI e collo. Priorita' alta per il lavoro a rischio. Monitoraggio cardiorespiratorio o polisonnografia portatile prima. Laboratorio solo se dubbio. Non TC. Consenso. Dolore cervicale annotato se c'e' ricovero; in ambulatorio si informa comunque.",
   "goldStandardPath": [
     "polisonnografia",
@@ -202,7 +202,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Carlo. Guido i camion. Russo e ho le pause. Fate l'esame giusto, non il piu' grosso. Se il primo e' dubbio, allora quello in laboratorio."
+    "communicationStyle": "Sono C. Guido i camion. Russo e ho le pause. Fate l'esame giusto, non il piu' grosso. Se il primo e' dubbio, allora quello in laboratorio."
   },
   "nodes": [
     {

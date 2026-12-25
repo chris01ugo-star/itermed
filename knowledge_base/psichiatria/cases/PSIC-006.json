@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Marco. Voglio ridurre, ma non buttare tutto domani se il foglio dice un farmaco alla volta. Prima ditemi il piano.",
+  "patientPrompt": "Sono M. Voglio ridurre, ma non buttare tutto domani se il foglio dice un farmaco alla volta. Prima ditemi il piano.",
   "correctSolution": "Non considerare l'interruzione dopo quattro mesi: il testo parla di uno-cinque anni di remissione. Rivedere anamnesi e preferenze, piano condiviso. Introdurre il psicosociale prima della riduzione. Un farmaco alla volta, lentamente, controlli. Non lo stop di entrambi.",
   "goldStandardPath": [
     "ecg",
@@ -175,7 +175,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Marco. Parliamo di ridurre. Non tutto domani e non fate finta di niente."
+    "communicationStyle": "Sono M. Parliamo di ridurre. Non tutto domani e non fate finta di niente."
   },
   "nodes": [
     {

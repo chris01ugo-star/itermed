@@ -1,6 +1,6 @@
 {
   "title": "Donna 81 anni con sanguinamento rettale acuto",
-  "description": "Teresa si presenta in pronto soccorso con una storia di sanguinamento rettale. È visibilmente ansiosa e ha difficoltà a comunicare a causa della sua paura della preparazione intestinale. Il suo caregiver, presente, parla per lei e cerca di rassicurarla. Teresa ha un forte supporto sociale, ma la sua literacy è bassa e ha difficoltà a comprendere le informazioni mediche. Ha dormito male nelle ultime notti, aumentando il suo livello di stress.",
+  "description": "T. si presenta in pronto soccorso con una storia di sanguinamento rettale. È visibilmente ansiosa e ha difficoltà a comunicare a causa della sua paura della preparazione intestinale. Il suo caregiver, presente, parla per lei e cerca di rassicurarla. T. ha un forte supporto sociale, ma la sua literacy è bassa e ha difficoltà a comprendere le informazioni mediche. Ha dormito male nelle ultime notti, aumentando il suo livello di stress.",
   "difficulty": "EASY",
   "goldStandardPath": [
     "emocromo",
@@ -70,7 +70,7 @@
     }
   },
   "correctSolution": "Sanguinamento diverticolare: è un'emorragia digestiva bassa. Rianimazione, esclusione del tratto alto se instabile, colonscopia dopo preparazione entro 24 ore se alto rischio. La diagnosi diverticolare la fa la colonscopia, non una scintigrafia di primo livello.",
-  "patientPrompt": "Mi chiamo Teresa e ho 81 anni. Sono qui perché ho avuto un episodio di sanguinamento rettale. Sono molto preoccupata per la preparazione intestinale, non so se riuscirò a farcela. Ho difficoltà a capire le istruzioni e ho paura di cosa potrebbe succedere. Ho dormito male ultimamente e mi sento molto ansiosa. Il mio caregiver è qui con me e parla per me, ma vorrei sentirmi più sicura. Ho bisogno di sapere chi rimarrà con me in sala d'attesa mentre faccio gli esami.",
+  "patientPrompt": "Mi chiamo T. e ho 81 anni. Sono qui perché ho avuto un episodio di sanguinamento rettale. Sono molto preoccupata per la preparazione intestinale, non so se riuscirò a farcela. Ho difficoltà a capire le istruzioni e ho paura di cosa potrebbe succedere. Ho dormito male ultimamente e mi sento molto ansiosa. Il mio caregiver è qui con me e parla per me, ma vorrei sentirmi più sicura. Ho bisogno di sapere chi rimarrà con me in sala d'attesa mentre faccio gli esami.",
   "id": "GASTRO-004",
   "code": "GASTRO-004",
   "specialty": "gastroenterologia",
@@ -82,7 +82,7 @@
   "guidelineRef": "ACG_2023_Lower_GI_Bleeding.pdf",
   "diagnosis": "Emorragia diverticolare del colon",
   "pastMedicalHistory": "Storia di diverticolosi del colon, ipertensione controllata, e lieve depressione.",
-  "presentation": "Teresa è un'anziana di 81 anni, che si presenta in pronto soccorso con un episodio di sanguinamento rettale. È accompagnata dal suo caregiver, che la aiuta a comunicare. Teresa appare ansiosa e preoccupata per la preparazione intestinale necessaria per gli esami. Ha una rete di supporto forte, ma la sua comprensione delle informazioni mediche è limitata. Ha riferito di avere difficoltà a dormire e di sentirsi stressata. La sua pressione arteriosa è 118/70, la frequenza cardiaca è 96 bpm, la saturazione di ossigeno è 94%, la temperatura è 36.3°C e la frequenza respiratoria è 18 atti al minuto.",
+  "presentation": "T. è un'anziana di 81 anni, che si presenta in pronto soccorso con un episodio di sanguinamento rettale. È accompagnata dal suo caregiver, che la aiuta a comunicare. T. appare ansiosa e preoccupata per la preparazione intestinale necessaria per gli esami. Ha una rete di supporto forte, ma la sua comprensione delle informazioni mediche è limitata. Ha riferito di avere difficoltà a dormire e di sentirsi stressata. La sua pressione arteriosa è 118/70, la frequenza cardiaca è 96 bpm, la saturazione di ossigeno è 94%, la temperatura è 36.3°C e la frequenza respiratoria è 18 atti al minuto.",
   "redHerrings": [
     "Dolore addominale acuto non localizzato.",
     "Storia di reflusso gastroesofageo.",

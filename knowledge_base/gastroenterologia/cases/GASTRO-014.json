@@ -1,6 +1,6 @@
 {
   "title": "Uomo di 55 anni con dolore al fianco destro e febbricola in pronto soccorso",
-  "description": "Carmine, 55 anni, arriva in pronto soccorso con un dolore forte e persistente nella parte alta destra dell'addome, da circa un giorno. Ha febbre e nausea ed è molto ansioso.",
+  "description": "C., 55 anni, arriva in pronto soccorso con un dolore forte e persistente nella parte alta destra dell'addome, da circa un giorno. Ha febbre e nausea ed è molto ansioso.",
   "difficulty": "EASY",
   "goldStandardPath": [
     "emocromo",
@@ -53,7 +53,8 @@
     "demographics": {
       "age": 55,
       "sex": "M",
-      "context": "Pronto Soccorso"
+      "context": "Pronto Soccorso",
+      "name": "C."
     },
     "physicalExam": {
       "finding": "Dolore palpatorio nell'ipocondrio destro, segno di Murphy positivo, lieve rigidità addominale."
@@ -92,9 +93,9 @@
   "guidelineRef": "Tokyo_Guidelines_TG18_Cholecystitis.pdf",
   "diagnosis": "Colecistite acuta",
   "pastMedicalHistory": "Nessuna patologia pregressa significativa, occasionali episodi di reflusso gastroesofageo.",
-  "presentation": "Carmine, 55 anni, in pronto soccorso, ha dolore acuto nella parte alta destra dell'addome da circa 24 ore, con febbre e nausea. È molto ansioso.",
+  "presentation": "C., 55 anni, in pronto soccorso, ha dolore acuto nella parte alta destra dell'addome da circa 24 ore, con febbre e nausea. È molto ansioso.",
   "redHerrings": [
-    "Carmine ha riferito di aver avuto un episodio di reflusso gastroesofageo qualche settimana fa, ma non sembra correlato ai sintomi attuali.",
+    "C. ha riferito di aver avuto un episodio di reflusso gastroesofageo qualche settimana fa, ma non sembra correlato ai sintomi attuali.",
     "Ha anche menzionato di aver avuto un lieve raffreddore recentemente, che ha portato a pensare che i sintomi potessero essere di origine virale.",
     "Inoltre, ha avuto un paio di notti insonni, ma non è chiaro se questo possa influenzare il dolore attuale."
   ],

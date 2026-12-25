@@ -2,7 +2,7 @@
   "id": "EMAT-016",
   "code": "EMAT-016",
   "title": "Donna in reparto con stanchezza e calo di peso",
-  "description": "Carla è in reparto. È stanca e ha perso peso, più del 10 per cento in sei mesi. L'emoglobina è scesa sotto 100 g/L. Chiede gli esami che servono a scegliere la cura, prima di iniziare.",
+  "description": "C. è in reparto. È stanca e ha perso peso, più del 10 per cento in sei mesi. L'emoglobina è scesa sotto 100 g/L. Chiede gli esami che servono a scegliere la cura, prima di iniziare.",
   "difficulty": "HARD",
   "specialty": "ematologia",
   "specialtyLabel": "Ematologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "ESMO LLC 2020",
   "diagnosis": "L'emoglobina sotto 100 g/L e il dimagramento documentano l'indicazione. Il farmaco si sceglie dopo del(17p), TP53 e IGHV. Non si parte prima. Non si fa una PET per 'confermare' l'indicazione.",
   "pastMedicalHistory": "Donna di 71 anni, Binet C, emoglobina 92 g/L in discesa, calo ponderale 12% in sei mesi, piastrine 130.",
-  "presentation": "Carla, in reparto, è stanca e dimagrita. L'emoglobina è sotto 100 g/L. Chiede gli esami utili a scegliere la cura prima di partire.",
+  "presentation": "C., in reparto, è stanca e dimagrita. L'emoglobina è sotto 100 g/L. Chiede gli esami utili a scegliere la cura prima di partire.",
   "redHerrings": [
     "Terapia senza TP53.",
     "PET per l'indicazione.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "Sono Carla. Sono stanca e sono dimagrita. Fate gli esami che servono a scegliere, poi la cura.",
+  "patientPrompt": "Sono C. Sono stanca e sono dimagrita. Fate gli esami che servono a scegliere, poi la cura.",
   "correctSolution": "Documentare i criteri. Poi del(17p), TP53 e IGHV. Solo dopo la terapia. Niente PET di routine.",
   "goldStandardPath": [
     "emocromo"

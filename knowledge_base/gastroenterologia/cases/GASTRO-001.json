@@ -1,6 +1,6 @@
 {
   "title": "Uomo di 58 anni che ha vomitato sangue in pronto soccorso",
-  "description": "Marco, 58 anni, arriva in pronto soccorso perché ha vomitato sangue. È molto ansioso e teme per la sua vita. Si sente debole.",
+  "description": "M., 58 anni, arriva in pronto soccorso perché ha vomitato sangue. È molto ansioso e teme per la sua vita. Si sente debole.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "emocromo",
@@ -64,7 +64,7 @@
       "context": "Pronto Soccorso"
     },
     "physicalExam": {
-      "finding": "Marco presenta segni di emorragia attiva, tachicardia, ipotensione e pallore."
+      "finding": "M. presenta segni di emorragia attiva, tachicardia, ipotensione e pallore."
     },
     "emocromo": {
       "finding": "Emocromo completo con formula nel contesto di Emorragia digestiva alta acuta (UGIB) — stratificazione e EGDS urgente ESGE (GASTRO-001). Tachicardia, ipotensione, pallore, segni di emorragia attiva.",
@@ -92,7 +92,7 @@
     }
   },
   "correctSolution": "Emorragia digestiva alta non varicosa: rianimazione con cristalloidi se instabile, trasfusione restrittiva con emoglobina tra 7 e 9 g/dL, Glasgow-Blatchford, IPP endovena ad alto dosaggio senza ritardare l'EGDS, endoscopia entro 24 ore e prima se l'instabilità persiste. Non lavanda nasogastrica di routine. In emergenza non si attende la firma dei familiari.",
-  "patientPrompt": "Mi chiamo Marco e ho 58 anni. Sono venuto qui perché ho vomitato sangue e ho una paura terribile. Non riesco a pensare ad altro che a cosa possa essere. Ho paura che sia un tumore. Mi sento debole e non riesco a respirare bene. Ho bisogno di aiuto e di sapere cosa sta succedendo.",
+  "patientPrompt": "Mi chiamo M. e ho 58 anni. Sono venuto qui perché ho vomitato sangue e ho una paura terribile. Non riesco a pensare ad altro che a cosa possa essere. Ho paura che sia un tumore. Mi sento debole e non riesco a respirare bene. Ho bisogno di aiuto e di sapere cosa sta succedendo.",
   "id": "GASTRO-001",
   "code": "GASTRO-001",
   "specialty": "gastroenterologia",
@@ -104,7 +104,7 @@
   "guidelineRef": "ESGE_2022_Upper_GI_Bleeding.pdf",
   "diagnosis": "Emorragia digestiva alta acuta",
   "pastMedicalHistory": "Nessuna storia medica significativa, ma ansia preesistente e sonno disturbato.",
-  "presentation": "Marco, 58 anni, in pronto soccorso, ha vomitato sangue, è debole e ha una paura terribile. Chiede aiuto e vuole capire cosa succede.",
+  "presentation": "M., 58 anni, in pronto soccorso, ha vomitato sangue, è debole e ha una paura terribile. Chiede aiuto e vuole capire cosa succede.",
   "redHerrings": [
     "Dolore addominale acuto, ma non è il problema principale.",
     "Storia di gastrite, che non spiega l'emorragia attuale.",
@@ -201,7 +201,7 @@
     }
   ],
   "physicalExam": {
-    "summary": "Marco presenta segni di emorragia attiva, tachicardia, ipotensione e pallore."
+    "summary": "M. presenta segni di emorragia attiva, tachicardia, ipotensione e pallore."
   },
   "goldPathNarrative": "1) Stato emodinamico e cristalloidi. 2) Trasfusione restrittiva. 3) Glasgow-Blatchford. 4) IPP endovena senza ritardare la sala. 5) EGDS entro 24 ore, prima se resta instabile. 6) Non la capsula da 863,75 euro. 7) Emostasi delle lesioni Forrest ad alto rischio e consenso d'emergenza.",
   "escCitations": [

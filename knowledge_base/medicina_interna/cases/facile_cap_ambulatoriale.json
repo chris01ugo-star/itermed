@@ -2,7 +2,7 @@
   "id": "INTMED-001",
   "code": "INTMED-001",
   "title": "Donna di 70 anni con tosse, febbre e saturazione 94%",
-  "description": "Elena, 70 anni, arriva in ambulatorio collaborante. Da quattro giorni ha tosse con espettorato giallastro, febbre 38.2°C e un dolore toracico che aumenta con la tosse. Non è confusa. Parametri: PA 128/76 mmHg, FC 96 bpm, FR 22 atti/min, SpO2 94% in aria, temperatura 38.2°C. Non ha scompenso, neoplasia, epatite cronica né insufficienza renale nota.",
+  "description": "E., 70 anni, arriva in ambulatorio collaborante. Da quattro giorni ha tosse con espettorato giallastro, febbre 38.2°C e un dolore toracico che aumenta con la tosse. Non è confusa. Parametri: PA 128/76 mmHg, FC 96 bpm, FR 22 atti/min, SpO2 94% in aria, temperatura 38.2°C. Non ha scompenso, neoplasia, epatite cronica né insufficienza renale nota.",
   "difficulty": "EASY",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -22,13 +22,13 @@
   ],
   "timeLimitMinutes": 25,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Mi chiamo Elena, ho 70 anni. Tossisco da quattro giorni, ho la febbre e mi fa male il petto quando tossisco. Vorrei capire se posso curarmi a casa. Spiegatemi che cosa prendiamo e perché, senza parole difficili.",
+  "patientPrompt": "Mi chiamo E., ho 70 anni. Tossisco da quattro giorni, ho la febbre e mi fa male il petto quando tossisco. Vorrei capire se posso curarmi a casa. Spiegatemi che cosa prendiamo e perché, senza parole difficili.",
   "correctSolution": "DS-CRB-65 = 1 (solo l'età): trattamento ambulatoriale. Nelle forme lievi la radiologia e la microbiologia non sono necessarie di routine. Terapia di prima scelta del protocollo ambulatoriale CURB 65 0-1: amoxicillina 1 g ogni 8 ore per 5-7 giorni più claritromicina 500 mg ogni 12 ore per 5-7 giorni, oppure azitromicina 500 mg il primo giorno poi 250 mg al giorno per 4 giorni. Non piperacillina-tazobactam. Consenso prima di iniziare. Il dolore toracico va nominato; se si ricovera, la legge 38 chiede di annotarlo in cartella.",
   "goldStandardPath": [
     "emocromo",
     "pcr"
   ],
-  "goldPathNarrative": "Inquadri la forma come lieve. Non chiedi una TC come primo esame. Prescrivi amoxicillina più macrolide alle dosi scritte nel protocollo ambulatoriale, non uno schema da germi MDR. Informi Elena e annoti il consenso.",
+  "goldPathNarrative": "Inquadri la forma come lieve. Non chiedi una TC come primo esame. Prescrivi amoxicillina più macrolide alle dosi scritte nel protocollo ambulatoriale, non uno schema da germi MDR. Informi E. e annoti il consenso.",
   "examLatencies": {
     "emocromo": 20,
     "pcr": 30,
@@ -226,7 +226,7 @@
       "type": "decision",
       "phase": "anamnesi",
       "title": "Severità della polmonite",
-      "prompt": "Elena ha 70 anni, non è confusa, FR 22, PA 128/76, SpO2 94%. Nessuna delle comorbidità del DS-CRB-65. Come la collochi?",
+      "prompt": "E. ha 70 anni, non è confusa, FR 22, PA 128/76, SpO2 94%. Nessuna delle comorbidità del DS-CRB-65. Come la collochi?",
       "cost": 0,
       "score": 14,
       "choices": [
@@ -322,7 +322,7 @@
       "type": "decision",
       "phase": "terapia",
       "title": "Levofloxacina senza allergia",
-      "prompt": "Un collega propone solo levofloxacina, senza betalattamina. Elena non è allergica. Che fai?",
+      "prompt": "Un collega propone solo levofloxacina, senza betalattamina. E. non è allergica. Che fai?",
       "cost": 0,
       "score": 14,
       "choices": [
@@ -354,7 +354,7 @@
       "type": "decision",
       "phase": "terapia",
       "title": "Consenso all'antibiotico",
-      "prompt": "Elena è capace di decidere e chiede che cosa sta per prendere. Come avvii la cura?",
+      "prompt": "E. è capace di decidere e chiede che cosa sta per prendere. Come avvii la cura?",
       "cost": 0,
       "score": 14,
       "choices": [

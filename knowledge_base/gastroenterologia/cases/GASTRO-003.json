@@ -1,6 +1,6 @@
 {
   "title": "Uomo 76 anni con rettorragia e anemizzazione",
-  "description": "Vincenzo è un uomo di 76 anni che si presenta al pronto soccorso con una storia recente di sanguinamento rettale. Si lamenta di aver notato sangue rosso vivo nelle feci, il che lo ha preoccupato molto. È ansioso e si sente vulnerabile, soprattutto perché teme di essere giudicato per il suo consumo di vino. Nonostante la sua ansia, si mostra disposto a seguire le indicazioni mediche, purché venga spiegato il procedimento della colonscopia e il consenso.",
+  "description": "V. è un uomo di 76 anni che si presenta al pronto soccorso con una storia recente di sanguinamento rettale. Si lamenta di aver notato sangue rosso vivo nelle feci, il che lo ha preoccupato molto. È ansioso e si sente vulnerabile, soprattutto perché teme di essere giudicato per il suo consumo di vino. Nonostante la sua ansia, si mostra disposto a seguire le indicazioni mediche, purché venga spiegato il procedimento della colonscopia e il consenso.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "emocromo",
@@ -81,7 +81,7 @@
     }
   },
   "correctSolution": "Emorragia digestiva bassa: rianimazione insieme all'inquadramento. Se l'ematochezia si accompagna a instabilità, va considerata una fonte alta e fatta un'EGDS. La colonscopia, dopo preparazione, entro 24 ore se il rischio è alto e il sanguinamento è in atto.",
-  "patientPrompt": "Mi chiamo Vincenzo, ho 76 anni e oggi sono venuto al pronto soccorso perché ho notato del sangue rosso vivo nelle feci. Questo mi preoccupa molto e mi sento ansioso. Ho anche una storia di gastrite e prendo farmaci per l'ipertensione. Ho paura di cosa possa significare e mi vergogno un po' di parlarne. Se mi spiegate bene cosa devo fare per la colonscopia, sono disposto a seguirvi.",
+  "patientPrompt": "Mi chiamo V., ho 76 anni e oggi sono venuto al pronto soccorso perché ho notato del sangue rosso vivo nelle feci. Questo mi preoccupa molto e mi sento ansioso. Ho anche una storia di gastrite e prendo farmaci per l'ipertensione. Ho paura di cosa possa significare e mi vergogno un po' di parlarne. Se mi spiegate bene cosa devo fare per la colonscopia, sono disposto a seguirvi.",
   "id": "GASTRO-003",
   "code": "GASTRO-003",
   "specialty": "gastroenterologia",
@@ -93,7 +93,7 @@
   "guidelineRef": "ACG_2023_Lower_GI_Bleeding.pdf",
   "diagnosis": "Emorragia gastrointestinale bassa acuta.",
   "pastMedicalHistory": "Ipertensione controllata con farmaci, storia di gastrite.",
-  "presentation": "Vincenzo è un uomo di 76 anni che si presenta al pronto soccorso con sanguinamento rettale. Riferisce di aver notato sangue rosso vivo nelle feci. È visibilmente ansioso e si vergogna di discutere del suo problema. Ha una rete sociale adeguata, ma il suo sonno è disturbato e la sua aderenza alle terapie è solo parziale. La sua literacy è media, il che significa che ha una comprensione sufficiente delle informazioni mediche, ma potrebbe avere bisogno di ulteriori spiegazioni.",
+  "presentation": "V. è un uomo di 76 anni che si presenta al pronto soccorso con sanguinamento rettale. Riferisce di aver notato sangue rosso vivo nelle feci. È visibilmente ansioso e si vergogna di discutere del suo problema. Ha una rete sociale adeguata, ma il suo sonno è disturbato e la sua aderenza alle terapie è solo parziale. La sua literacy è media, il che significa che ha una comprensione sufficiente delle informazioni mediche, ma potrebbe avere bisogno di ulteriori spiegazioni.",
   "redHerrings": [
     "Dolore addominale intermittente che non sembra correlato al sanguinamento.",
     "Storia di stipsi cronica.",

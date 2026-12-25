@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Paola. Ho le bronchiectasie, non l'asma. Tossisco sempre e il germe c'e' da mesi. Non voglio il cortisone spray se la guida dice di no. Voglio la fisioterapia.",
+  "patientPrompt": "Sono P. Ho le bronchiectasie, non l'asma. Tossisco sempre e il germe c'e' da mesi. Non voglio il cortisone spray se la guida dice di no. Voglio la fisioterapia.",
   "correctSolution": "Confermare TC e sintomi. Iniziare le tecniche di clearance. Non offrire ICS di routine. Non offrire DNasi ricombinante. Macrolide a lungo termine per l'alto rischio di riacutizzazioni. Antibiotico inalatorio a lungo termine per Pseudomonas cronico ad alto rischio. Valutare riabilitazione se la capacita' di esercizio e' ridotta. Consenso. Dolore in cartella se ricoverata.",
   "goldStandardPath": [
     "tc",
@@ -213,7 +213,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Paola. Fisioterapia si, cortisone spray no se non ho l'asma. Il germe c'e' da mesi e le bronchiti sono tante."
+    "communicationStyle": "Sono P. Fisioterapia si, cortisone spray no se non ho l'asma. Il germe c'e' da mesi e le bronchiti sono tante."
   },
   "nodes": [
     {

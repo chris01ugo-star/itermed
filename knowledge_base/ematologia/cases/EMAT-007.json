@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "Sono Sara. Mi hanno trovato tanti blasti. Non datemi un farmaco mirato se non avete ancora il gene.",
+  "patientPrompt": "Sono S. Mi hanno trovato tanti blasti. Non datemi un farmaco mirato se non avete ancora il gene.",
   "correctSolution": "Diagnosticare l'AML al 20%. Chiedere FLT3, IDH1, IDH2, NPM1 e i riarrangiamenti. Non iniziare midostaurin alla cieca. Non fare la PET come diagnosi.",
   "goldStandardPath": [
     "emocromo",

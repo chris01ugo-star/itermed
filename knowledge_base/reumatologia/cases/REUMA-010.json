@@ -2,7 +2,7 @@
   "id": "REUMA-010",
   "code": "REUMA-010",
   "title": "Osteoartrosi del ginocchio",
-  "description": "Roberto Gallo, 67 anni, ha male al ginocchio destro quando scende le scale, rigidità di dieci minuti e un ingrandimento osseo. Gli indici non sono infiammatori. Il percorso è la radiografia, il carico e un FANS breve, non il fattore reumatoide e non un immunosoppressore letto su una PCR normale.",
+  "description": "R.G., 67 anni, ha male al ginocchio destro quando scende le scale, rigidità di dieci minuti e un ingrandimento osseo. Gli indici non sono infiammatori. Il percorso è la radiografia, il carico e un FANS breve, non il fattore reumatoide e non un immunosoppressore letto su una PCR normale.",
   "difficulty": "EASY",
   "specialty": "reumatologia",
   "specialtyLabel": "Reumatologia",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 40,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "ROLEPLAY. Sei Roberto Gallo, 67 anni, ambulatorio. Registro: pratico, un po' diffidente. Alla «Come sta?»: «Scendo le scale e il ginocchio cede.» Non dire tu artrosi. Se chiedono rigidità, gonfiore, mani, febbre, peso: dieci minuti al mattino e poi passa, niente gonfiore vero, mani a posto, niente febbre, sei in sovrappeso. Se ti propongono FR, anti-CCP o il metotrexato perché tua sorella ha l'artrite, li vuoi. Se ti spiegano la radiografia e il dimagrimento, brontoli e accetti. Non nominare budget.",
+  "patientPrompt": "ROLEPLAY. Sei R.G., 67 anni, ambulatorio. Registro: pratico, un po' diffidente. Alla «Come sta?»: «Scendo le scale e il ginocchio cede.» Non dire tu artrosi. Se chiedono rigidità, gonfiore, mani, febbre, peso: dieci minuti al mattino e poi passa, niente gonfiore vero, mani a posto, niente febbre, sei in sovrappeso. Se ti propongono FR, anti-CCP o il metotrexato perché tua sorella ha l'artrite, li vuoi. Se ti spiegano la radiografia e il dimagrimento, brontoli e accetti. Non nominare budget.",
   "correctSolution": "Osteoartrosi. RX del ginocchio, calo ponderale, esercizio e un FANS topico o breve. Non FR, non anti-CCP, non metotrexato, non adalimumab. Follow-up sulla funzione, non sugli anticorpi.",
   "goldStandardPath": [
     "anamnesi-meccanica",
@@ -163,7 +163,7 @@
     "demographics": {
       "age": 67,
       "sex": "M",
-      "name": "Roberto Gallo"
+      "name": "R.G."
     },
     "clinicalSigns": [
       {

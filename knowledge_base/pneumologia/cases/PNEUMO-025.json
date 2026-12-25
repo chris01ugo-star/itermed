@@ -2,7 +2,7 @@
   "id": "PNEUMO-025",
   "code": "PNEUMO-025",
   "title": "Uomo di 44 anni, panettiere, con fischio solo nei giorni di forno",
-  "description": "Marco, 44 anni, panettiere, è in ambulatorio. Fischia solo nei giorni di forno, in ferie no. Gli lasciano solo il salbutamolo e una mascherina. Il datore vuole che continui così.",
+  "description": "M., 44 anni, panettiere, è in ambulatorio. Fischia solo nei giorni di forno, in ferie no. Gli lasciano solo il salbutamolo e una mascherina. Il datore vuole che continui così.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,14 +13,14 @@
   "guidelineRef": "ERS work-related asthma; GINA summary; L.219/2017",
   "diagnosis": "Asma da lavoro: asma occupazionale o aggravata dal lavoro. La diagnosi precoce serve a togliere l'agente. Togliere l'esposizione da' l'esito migliore; ridurre e' la seconda scelta; i respiratori valgono poco. Il solo SABA non e' un trattamento dell'asma secondo GINA.",
   "pastMedicalHistory": "Sibili da quando inforna. Migliora in ferie. Nessun ICS. Dolore alle spalle dal sollevamento dei sacchi.",
-  "presentation": "Marco, 44 anni, in ambulatorio, al lavoro fischia e in ferie no. Non vuole solo la mascherina e il salbutamolo. Chiede se deve stare lontano dalla farina.",
+  "presentation": "M., 44 anni, in ambulatorio, al lavoro fischia e in ferie no. Non vuole solo la mascherina e il salbutamolo. Chiede se deve stare lontano dalla farina.",
   "redHerrings": [
     "Mascherina come soluzione.",
     "Solo SABA."
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Marco il fornaio. Al lavoro fischio, in ferie no. Non voglio solo la mascherina e il salbutamolo. Ditemi se devo stare lontano dalla farina.",
+  "patientPrompt": "Sono M. il fornaio. Al lavoro fischio, in ferie no. Non voglio solo la mascherina e il salbutamolo. Ditemi se devo stare lontano dalla farina.",
   "correctSolution": "Diagnosi completa e precoce. Spirometria e variabilita'. Allontanare l'agente: e' l'esito migliore. La mascherina e' di valore limitato. Niente solo SABA: serve ICS, Track 1 se possibile. Se il test di provocazione specifico e' equivoco o impossibile, sfida supervisionata sul posto. Informarlo. Consenso.",
   "goldStandardPath": [
     "spirometria"
@@ -200,7 +200,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Marco. La farina mi chiude il petto. La mascherina non mi basta e il salbutamolo da solo nemmeno. Ditemi se devo cambiare lavoro o almeno allontanarmi dal forno."
+    "communicationStyle": "Sono M. La farina mi chiude il petto. La mascherina non mi basta e il salbutamolo da solo nemmeno. Ditemi se devo cambiare lavoro o almeno allontanarmi dal forno."
   },
   "nodes": [
     {

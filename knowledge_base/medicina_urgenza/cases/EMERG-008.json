@@ -2,7 +2,7 @@
   "id": "EMERG-008",
   "code": "EMERG-008",
   "title": "Uomo di 70 anni che non respira, dopo le prime medicine",
-  "description": "Luigi, 70 anni, è in pronto soccorso e non respira bene. Ha già fatto le medicine. Non è in arresto e la pressione tiene. Chiede la maschera prima del tubo.",
+  "description": "L., 70 anni, è in pronto soccorso e non respira bene. Ha già fatto le medicine. Non è in arresto e la pressione tiene. Chiede la maschera prima del tubo.",
   "difficulty": "MEDIUM",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -16,13 +16,13 @@
   "guidelineRef": "2016 Linea guida niv e IRA.pdf; L.219/2017 art.1 c.7; L.38/2010 art.7; Nomenclatore",
   "diagnosis": "ERS/ATS: NIV bilevel se l'insufficienza respiratoria porta ad acidosi acuta o acuta su cronica con pH non superiore a 7,35 da riacutizzazione di BPCO. Va considerata se pH non superiore a 7,35, PaCO2 sopra 45 mmHg e frequenza sopra 20-24 nonostante la terapia standard. Un tentativo e raccomandato se si pensa all'intubazione, salvo deterioramento immediato. Non usarla nell'ipercapnia senza acidosi.",
   "pastMedicalHistory": "BPCO nota. Terapia medica standard gia avviata. Non in arresto. Nessuna sedazione in corso.",
-  "presentation": "Luigi, 70 anni, in pronto soccorso, non respira. Ha già fatto le medicine. Se c'è la maschera prima del tubo, vuole che glielo dicano.",
+  "presentation": "L., 70 anni, in pronto soccorso, non respira. Ha già fatto le medicine. Se c'è la maschera prima del tubo, vuole che glielo dicano.",
   "redHerrings": [
     "Propongono l'intubazione subito, senza tentare la bilevel."
   ],
   "timeLimitMinutes": 25,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono Luigi, ho 70 anni. Ho i polmoni malati da anni e non respiro. Ho gia fatto le medicine. Se c'e la maschera prima del tubo, ditelo. Non voglio un tubo se il testo dice di provare la maschera.",
+  "patientPrompt": "Sono L., ho 70 anni. Ho i polmoni malati da anni e non respiro. Ho gia fatto le medicine. Se c'e la maschera prima del tubo, ditelo. Non voglio un tubo se il testo dice di provare la maschera.",
   "correctSolution": "NIV bilevel. Non intubare come primo atto: non sta deteriorando in modo immediato. Non usare la NIV se il pH fosse sopra 7,35 con sola ipercapnia. Tenere pronto l'accesso all'intubazione: piu il pH e basso, piu il fallimento e possibile. Il testo non da i cmH2O.",
   "goldStandardPath": [
     "emogas",

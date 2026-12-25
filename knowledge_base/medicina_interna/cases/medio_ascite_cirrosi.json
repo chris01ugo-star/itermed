@@ -2,7 +2,7 @@
   "id": "INTMED-008",
   "code": "INTMED-008",
   "title": "Uomo di 63 anni con ascite nuova e cirrosi",
-  "description": "Pietro, 63 anni, cirrosi nota, arriva in reparto con pancia aumentata da due settimane, prima ascite di grado 3. Non ha febbre. Ha male alla schiena e vorrebbe una bustina di nimesulide. Parametri: PA 104/64 mmHg, FC 92 bpm, FR 18 atti/min, SpO2 96% in aria, temperatura 36.7°C. È lucido. L'ascite è refrattaria e serve una paracentesi evacuativa di grosso volume.",
+  "description": "P., 63 anni, cirrosi nota, arriva in reparto con pancia aumentata da due settimane, prima ascite di grado 3. Non ha febbre. Ha male alla schiena e vorrebbe una bustina di nimesulide. Parametri: PA 104/64 mmHg, FC 92 bpm, FR 18 atti/min, SpO2 96% in aria, temperatura 36.7°C. È lucido. L'ascite è refrattaria e serve una paracentesi evacuativa di grosso volume.",
   "difficulty": "MEDIUM",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -22,7 +22,7 @@
   ],
   "timeLimitMinutes": 30,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono Pietro, ho 63 anni. La pancia è diventata dura in due settimane e la schiena mi fa male. Ho paura dell'ago. Spiegatemi che cosa cercate nel liquido e che cosa non devo prendere.",
+  "patientPrompt": "Sono P., ho 63 anni. La pancia è diventata dura in due settimane e la schiena mi fa male. Ho paura dell'ago. Spiegatemi che cosa cercate nel liquido e che cosa non devo prendere.",
   "correctSolution": "Paracentesi diagnostica con conta dei neutrofili e coltura in flaconi da emocoltura, 10 ml. Per l'ascite refrattaria, paracentesi evacuative ripetute più albumina 8 g per litro rimosso sono il primo trattamento. Dopo la evacuativa, la dose minima di diuretico per evitare che l'ascite torni. I FANS non si usano: possono dare insufficienza renale, iponatriemia e resistenza ai diuretici. La Nota 66 limita comunque la nimesulide. L'amido non è il sostituto dell'albumina. Consenso all'ago. Dolore annotato senza FANS.",
   "goldStandardPath": [
     "paracentesi",

@@ -2,7 +2,7 @@
   "id": "INF-022",
   "code": "INF-022",
   "title": "Diarrea dopo l'antibiotico — Clostridium",
-  "description": "Silvana P., 74 anni, diarrea acquosa, dolore e febbre dopo dieci giorni di antibiotico ad ampio spettro in ospedale. È incontinente.",
+  "description": "S.P., 74 anni, diarrea acquosa, dolore e febbre dopo dieci giorni di antibiotico ad ampio spettro in ospedale. È incontinente.",
   "difficulty": "MEDIUM",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
-  "patientPrompt": "Sei Silvana, 74 anni. Hai la diarrea dopo l'antibiotico. Tua figlia vuole darti una compressa per fermarla. Chiedi se puoi restare in camera con le altre.",
+  "patientPrompt": "Sei S.P., 74 anni. Hai la diarrea dopo l'antibiotico. Tua figlia vuole darti una compressa per fermarla. Chiedi se puoi restare in camera con le altre.",
   "correctSolution": "Sospesi l'antibiotico scatenante e gli antidiarroici. Cerchi le tossine A e B, non la coltura come esame di scelta. Camera singola perché è incontinente, mani con acqua e sapone, cloro sui servizi, niente visite dei bambini fino alla fine dell'isolamento.",
   "goldStandardPath": [
     "tossine-feci",
@@ -116,7 +116,7 @@
     "demographics": {
       "age": 74,
       "sex": "F",
-      "name": "Silvana P.",
+      "name": "S.P.",
       "context": "REPARTO"
     },
     "clinicalSigns": [

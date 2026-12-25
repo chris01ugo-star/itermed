@@ -1,6 +1,6 @@
 {
   "title": "Uomo 79 anni con dolore toracico inferiore e bradicardia",
-  "description": "Giovanni è un uomo di 79 anni che si presenta al pronto soccorso con dolore toracico acuto, irradiato al braccio sinistro, accompagnato da sudorazione profusa e nausea. Riferisce di sentirsi molto debole e di avere difficoltà a respirare. La sua storia medica include ipertensione e diabete mellito di tipo 2, entrambi mal controllati. Non ha mai subito interventi chirurgici e non ha allergie note. È un fumatore da molti anni.",
+  "description": "G. è un uomo di 79 anni che si presenta al pronto soccorso con dolore toracico acuto, irradiato al braccio sinistro, accompagnato da sudorazione profusa e nausea. Riferisce di sentirsi molto debole e di avere difficoltà a respirare. La sua storia medica include ipertensione e diabete mellito di tipo 2, entrambi mal controllati. Non ha mai subito interventi chirurgici e non ha allergie note. È un fumatore da molti anni.",
   "difficulty": "HARD",
   "goldStandardPath": [
     "ecg",
@@ -116,7 +116,7 @@
     }
   },
   "correctSolution": "STEMI inferiore con blocco di alto grado: ECG con derivazioni destre, riperfusione, pacing se serve, cure d'emergenza senza attendere i familiari.",
-  "patientPrompt": "Mi chiamo Giovanni e Ho 79 anni. Sono qui perché ho un dolore al petto che si irradia al braccio sinistro, è molto forte e mi sento debole. Ho anche sudore freddo e mi sembra di non riuscire a respirare bene. Ho una storia di pressione alta e diabete, ma non ho mai avuto problemi cardiaci prima d'ora.",
+  "patientPrompt": "Mi chiamo G. e Ho 79 anni. Sono qui perché ho un dolore al petto che si irradia al braccio sinistro, è molto forte e mi sento debole. Ho anche sudore freddo e mi sembra di non riuscire a respirare bene. Ho una storia di pressione alta e diabete, ma non ho mai avuto problemi cardiaci prima d'ora.",
   "id": "CARDIO-003",
   "code": "CARDIO-003",
   "specialty": "cardiologia",
@@ -128,10 +128,10 @@
   "guidelineRef": "ESC_2023_ACS_Guidelines.pdf",
   "diagnosis": "STEMI inferiore complicato da BAV di alto grado",
   "pastMedicalHistory": "Ipertensione, diabete mellito di tipo 2, fumatore.",
-  "presentation": "Giovanni si presenta al pronto soccorso con un forte dolore toracico, sudorazione e dispnea. I parametri vitali mostrano bradicardia e ipotensione. All'esame obiettivo, il paziente appare ansioso e in evidente difficoltà respiratoria. La sua saturazione di ossigeno è bassa e la frequenza respiratoria è elevata.",
+  "presentation": "G. si presenta al pronto soccorso con un forte dolore toracico, sudorazione e dispnea. I parametri vitali mostrano bradicardia e ipotensione. All'esame obiettivo, il paziente appare ansioso e in evidente difficoltà respiratoria. La sua saturazione di ossigeno è bassa e la frequenza respiratoria è elevata.",
   "redHerrings": [
     "Il paziente ha una storia di reflusso gastroesofageo, e inizialmente si sospetta un episodio di dispepsia.",
-    "Giovanni ha recentemente iniziato un nuovo farmaco per il controllo della pressione sanguigna, che potrebbe causare effetti collaterali.",
+    "G. ha recentemente iniziato un nuovo farmaco per il controllo della pressione sanguigna, che potrebbe causare effetti collaterali.",
     "Il paziente riferisce di avere avuto un episodio simile qualche mese fa, ma era stato attribuito a stress."
   ],
   "timeLimitMinutes": 30,

@@ -2,7 +2,7 @@
   "id": "NEURO-011",
   "code": "NEURO-011",
   "title": "Sospetta sclerosi multipla: non basta la risonanza, servono il neurologo e i McDonald 2017",
-  "description": "Chiara, 29 anni, due episodi sensitivi a distanza di mesi. La RM mostra lesioni. Nessuno ha ancora dosato la creatinina, la B12 e, il quadro assomiglia a una mielite, l'HIV.",
+  "description": "C., 29 anni, due episodi sensitivi a distanza di mesi. La RM mostra lesioni. Nessuno ha ancora dosato la creatinina, la B12 e, il quadro assomiglia a una mielite, l'HIV.",
   "difficulty": "HARD",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 40,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "Sono Chiara. Ho letto la risonanza e ho paura. Voglio la diagnosi da un neurologo, non da un referto. Accetto il contrasto solo dopo la creatinina. Non voglio la risonanza della schiena.",
+  "patientPrompt": "Sono C. Ho letto la risonanza e ho paura. Voglio la diagnosi da un neurologo, non da un referto. Accetto il contrasto solo dopo la creatinina. Non voglio la risonanza della schiena.",
   "correctSolution": "Non chiuda la diagnosi sulla RM. Invii al neurologo per i McDonald 2017. Creatinina prima del contrasto. B12. HIV perche il quadro puo essere una mielite. Non tutti gli autoanticorpi. Niente RM lombare.",
   "goldStandardPath": [
     "rm-contrasto",

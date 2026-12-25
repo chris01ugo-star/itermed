@@ -2,7 +2,7 @@
   "id": "EMERG-004",
   "code": "EMERG-004",
   "title": "Donna di 28 anni che cammina dopo una distorsione di caviglia",
-  "description": "Giulia, 28 anni, distorsione della caviglia destra. Fa quattro passi in pronto soccorso e li ha fatti anche subito dopo il trauma. Il dolore e sul legamento, non sull'osso dei 6 cm posteriori ne sulla punta dei malleoli. Non e intossicata, non e in gravidanza, non ha altre lesioni dolorose, non ha un trauma cranico, la sensibilita e integra. Parametri: PA 118/70 mmHg, FC 80 bpm, FR 14 atti/min, SpO2 99%, temperatura 36.5.",
+  "description": "G., 28 anni, distorsione della caviglia destra. Fa quattro passi in pronto soccorso e li ha fatti anche subito dopo il trauma. Il dolore e sul legamento, non sull'osso dei 6 cm posteriori ne sulla punta dei malleoli. Non e intossicata, non e in gravidanza, non ha altre lesioni dolorose, non ha un trauma cranico, la sensibilita e integra. Parametri: PA 118/70 mmHg, FC 80 bpm, FR 14 atti/min, SpO2 99%, temperatura 36.5.",
   "difficulty": "EASY",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -12,7 +12,7 @@
   "matrixDifficulty": "BASE",
   "setting": "PRONTO_SOCCORSO",
   "guidelineRef": "ottawa.pdf; L.219/2017 art.1 c.7; L.38/2010 art.7; Nomenclatore",
-  "diagnosis": "Le Ottawa Ankle Rules chiedono la radiografia della caviglia solo se c'e dolore in regione malleolare e almeno uno tra dolorabilita ossea sui 6 cm distali del bordo posteriore o sulla punta del malleolo, laterale o mediale, oppure incapacita a caricare per 4 passi subito e in pronto soccorso. Giulia non ha questi criteri. Ha piu di 18 anni e non e nelle esclusioni.",
+  "diagnosis": "Le Ottawa Ankle Rules chiedono la radiografia della caviglia solo se c'e dolore in regione malleolare e almeno uno tra dolorabilita ossea sui 6 cm distali del bordo posteriore o sulla punta del malleolo, laterale o mediale, oppure incapacita a caricare per 4 passi subito e in pronto soccorso. G. non ha questi criteri. Ha piu di 18 anni e non e nelle esclusioni.",
   "pastMedicalHistory": "Nessuna frattura nota. Nessuna gravidanza. Nessun deficit di sensibilita. E lucida.",
   "presentation": "Cammina quattro passi. I malleoli, premuti sull'osso, non fanno male. Il dolore e legamentoso.",
   "redHerrings": [
@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 15,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono Giulia, ho 28 anni. Ho storto la caviglia ma cammino. I malleoli, se li premete, non fanno male sull'osso. Non voglio una lastra se la regola dice che non serve.",
+  "patientPrompt": "Sono G., ho 28 anni. Ho storto la caviglia ma cammino. I malleoli, se li premete, non fanno male sull'osso. Non voglio una lastra se la regola dice che non serve.",
   "correctSolution": "Non richiedere la serie radiografica della caviglia. Manca il criterio: dolore malleolare piu dolorabilita ossea oppure incapacita ai 4 passi. Non richiedere la serie del piede: non c'e dolore al mesopiede, ne alla base del quinto metatarso, ne allo scafoide. Non applicare la regola se fosse minorenne, intossicata, con piu lesioni, in gravidanza, con trauma cranico o con sensibilita ridotta: lei non e in queste esclusioni.",
   "goldStandardPath": [
     "visita-caviglia"

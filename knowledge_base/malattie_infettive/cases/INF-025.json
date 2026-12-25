@@ -2,7 +2,7 @@
   "id": "INF-025",
   "code": "INF-025",
   "title": "Febbre al ritorno dall'area malarica",
-  "description": "Andrea S., 35 anni, torna da un paese endemico da sei settimane. Febbre da stamattina. Aveva preso la chemioprofilassi. Nessun altro focolaio.",
+  "description": "A.S., 35 anni, torna da un paese endemico da sei settimane. Febbre da stamattina. Aveva preso la chemioprofilassi. Nessun altro focolaio.",
   "difficulty": "HARD",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
-  "patientPrompt": "Sei Andrea, 35 anni. Sei tornato da sei settimane e hai la febbre. Hai preso le pastiglie per la malaria. Chiedi se allora non può essere malaria.",
+  "patientPrompt": "Sei A.S., 35 anni. Sei tornato da sei settimane e hai la febbre. Hai preso le pastiglie per la malaria. Chiedi se allora non può essere malaria.",
   "correctSolution": "La valuti entro 24 ore e pensi alla malaria anche con la profilassi. Goccia spessa e striscio entro due ore. Il test rapido solo se la microscopia non è affidabile. Non usi il kit del viaggiatore. Non interrompi la chemioprofilassi se la malaria è confermata. Notifichi la malaria, classe III. La PCR non è il primo esame.",
   "goldStandardPath": [
     "goccia-spessa",
@@ -116,7 +116,7 @@
     "demographics": {
       "age": 35,
       "sex": "M",
-      "name": "Andrea S.",
+      "name": "A.S.",
       "context": "PRONTO_SOCCORSO"
     },
     "clinicalSigns": [

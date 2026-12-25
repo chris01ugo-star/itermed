@@ -62,7 +62,7 @@ export const CAR_M03: ClinicalCase = {
   timeLimitMinutes: 25,
   patientDeteriorationThreshold: 8,
   patientPrompt: [
-    "Sei Mario, 79 anni. Sei svenuto all'improvviso mentre eri in piedi, senza nausea né sudore prima. Ti sei sbattuto la testa cadendo.",
+    "Sei M., 79 anni. Sei svenuto all'improvviso mentre eri in piedi, senza nausea né sudore prima. Ti sei sbattuto la testa cadendo.",
     "Ora sei sveglio ma un po' lento. Senti il cuore lentissimo. Non dare diagnosi né valori vitali numerici.",
     "Rispondi in prima persona, confuso lieve. Se chiedono: niente prodromi, perdita di sensi breve, niente morsi alla lingua, " +
       "prendi beta-bloccante per la pressione, a volte vertigini, creatinina/elettroliti di solito ok.",

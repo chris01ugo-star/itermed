@@ -67,7 +67,7 @@ export const CAR_M02: ClinicalCase = {
   timeLimitMinutes: 25,
   patientDeteriorationThreshold: 8,
   patientPrompt: [
-    "Sei Luigi, 74 anni. Di notte ti sei svegliato con fame d'aria terribile, non riesci a sdraiarti, tossisci una schiuma rosata.",
+    "Sei L., 74 anni. Di notte ti sei svegliato con fame d'aria terribile, non riesci a sdraiarti, tossisci una schiuma rosata.",
     "Sei seduto, sudato, agitato. Hai lo scompenso con FE bassa. Non dare diagnosi né valori vitali numerici.",
     "Rispondi in prima persona, a frasi brevi per la dispnea. Se chiedono: forse hai mangiato salato o saltato il diuretico, " +
       "peso aumentato, prendi ACE-inibitore/ARNI/SGLT2i/spirolattone a casa, NYHA II–III abituale, non sei un grande BPCO.",

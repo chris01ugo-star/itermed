@@ -2,7 +2,7 @@
   "id": "INF-007",
   "code": "INF-007",
   "title": "Febbre e catetere da dieci giorni",
-  "description": "Anna R., 80 anni, catetere a permanenza da dieci giorni. Da stamattina febbre e brividi. Ieri era asintomatica.",
+  "description": "A.R., 80 anni, catetere a permanenza da dieci giorni. Da stamattina febbre e brividi. Ieri era asintomatica.",
   "difficulty": "MEDIUM",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
-  "patientPrompt": "Sei Anna, 80 anni. Hai la febbre e il catetere da dieci giorni. Chiedi se devono toglierlo prima della flebo.",
+  "patientPrompt": "Sei A.R., 80 anni. Hai la febbre e il catetere da dieci giorni. Chiedi se devono toglierlo prima della flebo.",
   "correctSolution": "Con sintomi sistemici: urinocoltura, togli o sostituisci il catetere se è in sede da più di 7 giorni, due emocolture e antibiotico subito. Durata 10-14 giorni. Non tratti la batteriuria senza sintomi e non dai l'antibiotico al cambio.",
   "goldStandardPath": [
     "emocolture",
@@ -116,7 +116,7 @@
     "demographics": {
       "age": 80,
       "sex": "F",
-      "name": "Anna R.",
+      "name": "A.R.",
       "context": "REPARTO"
     },
     "clinicalSigns": [

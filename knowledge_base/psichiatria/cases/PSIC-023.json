@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono la figlia di Giorgio. La sera cammina. Non gli date una medicina se prima non avete provato il resto, e lui non fa male a nessuno.",
+  "patientPrompt": "Sono la figlia di G. La sera cammina. Non gli date una medicina se prima non avete provato il resto, e lui non fa male a nessuno.",
   "correctSolution": "Interventi non farmacologici, psicosociali e ambientali, individualizzati, anche se poi ci fosse un farmaco. Il farmaco solo con impatto rilevante e condotta pericolosa. Qui non c'e'. Niente TC di routine.",
   "goldStandardPath": [
     "glicemia",
@@ -160,6 +160,9 @@
           "price": 86.1
         }
       }
+    },
+    "demographics": {
+      "name": "G."
     }
   },
   "patientProfile": {
@@ -171,7 +174,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Parla la figlia. Giorgio cammina la sera. Prima l'ambiente, non la compressa."
+    "communicationStyle": "Parla la figlia. G. cammina la sera. Prima l'ambiente, non la compressa."
   },
   "nodes": [
     {

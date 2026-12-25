@@ -1,6 +1,6 @@
 {
   "title": "Uomo 59 anni con claudicatio intermittens",
-  "description": "Giovanni si presenta in ambulatorio lamentando dolore ai polpacci durante la camminata, che si allevia con il riposo. Ha notato che la distanza che riesce a percorrere prima che il dolore si manifesti è diminuita negli ultimi mesi. Non ha avuto episodi di dolore a riposo o ulcere agli arti. Ha una storia di ipertensione e dislipidemia, per cui è in trattamento.",
+  "description": "G. si presenta in ambulatorio lamentando dolore ai polpacci durante la camminata, che si allevia con il riposo. Ha notato che la distanza che riesce a percorrere prima che il dolore si manifesti è diminuita negli ultimi mesi. Non ha avuto episodi di dolore a riposo o ulcere agli arti. Ha una storia di ipertensione e dislipidemia, per cui è in trattamento.",
   "difficulty": "EASY",
   "goldStandardPath": [
     "ecocolordoppler",
@@ -60,7 +60,8 @@
     "demographics": {
       "age": 59,
       "sex": "M",
-      "context": "Ambulatorio di Cardiologia"
+      "context": "Ambulatorio di Cardiologia",
+      "name": "G."
     },
     "physicalExam": {
       "finding": "All'esame obiettivo, si notano pulsazioni ridotte a livello dei piedi e dei polpacci. Non ci sono segni di ulcere o lesioni cutanee. La pressione arteriosa è controllata e i segni vitali sono stabili. Non si evidenziano anomalie cardiache durante l'auscultazione.",
@@ -103,10 +104,10 @@
   "setting": "AMBULATORIO",
   "guidelineRef": "ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf",
   "diagnosis": "Arteriopatia obliterante periferica con claudicatio intermittens.",
-  "pastMedicalHistory": "Giovanni ha una storia di ipertensione e dislipidemia, per cui è in trattamento con farmaci. Non ha mai subito interventi chirurgici e non ha altre patologie note.",
-  "presentation": "Giovanni riferisce di avvertire un forte dolore ai polpacci durante la camminata, che lo costringe a fermarsi. Il dolore si attenua dopo pochi minuti di riposo. Ha notato che ultimamente il dolore si manifesta dopo aver camminato per brevi distanze. Si sente preoccupato per la sua condizione e chiede consigli su come migliorare.",
+  "pastMedicalHistory": "G. ha una storia di ipertensione e dislipidemia, per cui è in trattamento con farmaci. Non ha mai subito interventi chirurgici e non ha altre patologie note.",
+  "presentation": "G. riferisce di avvertire un forte dolore ai polpacci durante la camminata, che lo costringe a fermarsi. Il dolore si attenua dopo pochi minuti di riposo. Ha notato che ultimamente il dolore si manifesta dopo aver camminato per brevi distanze. Si sente preoccupato per la sua condizione e chiede consigli su come migliorare.",
   "redHerrings": [
-    "Giovanni ha recentemente iniziato a praticare jogging, ma non crede che sia la causa del suo dolore.",
+    "G. ha recentemente iniziato a praticare jogging, ma non crede che sia la causa del suo dolore.",
     "Ha anche avuto un episodio di raffreddore che lo ha costretto a rimanere a casa per alcuni giorni.",
     "Riferisce di aver avuto una leggera febbre qualche settimana fa, ma non ha avuto altri sintomi."
   ],

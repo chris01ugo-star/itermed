@@ -2,7 +2,7 @@
   "id": "REUMA-006",
   "code": "REUMA-006",
   "title": "Gotta, attacco acuto",
-  "description": "Paolo Ricci, 58 anni, si presenta con il primo dito del piede destro caldo e rosso da una notte. Ha già avuto due episodi identici. L'uricemia in acuto può essere normale e non si inizia l'allopurinolo durante l'attacco. Il percorso è la diagnosi clinica, la colchicina e, a fiamma spenta, il controllo dell'uricemia. La RM e l'allopurinolo immediato sono le trappole.",
+  "description": "P.R., 58 anni, si presenta con il primo dito del piede destro caldo e rosso da una notte. Ha già avuto due episodi identici. L'uricemia in acuto può essere normale e non si inizia l'allopurinolo durante l'attacco. Il percorso è la diagnosi clinica, la colchicina e, a fiamma spenta, il controllo dell'uricemia. La RM e l'allopurinolo immediato sono le trappole.",
   "difficulty": "EASY",
   "specialty": "reumatologia",
   "specialtyLabel": "Reumatologia",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 40,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "ROLEPLAY. Sei Paolo Ricci, 58 anni, pronto soccorso, alluce destro che non tocchi. Registro: irritato, frasi secche. Alla «Come sta?»: «È un tizzone. Non ci entra la scarpa.» Non dire tu che è gotta finché non la nominano. Se chiedono episodi precedenti, birra, diuretico, febbre, trauma: è già successo due volte, bevi birra, prendi una pastiglia per la pressione, niente febbre alta, niente trauma. Se ti danno l'allopurinolo subito dici «finalmente la cura». Se ti danno la colchicina e ti spiegano che l'altra pastiglia si inizia a dolore finito, accetti. Se propongono la risonanza dici «fate, ho paura sia rotto». Non nominare budget.",
+  "patientPrompt": "ROLEPLAY. Sei P.R., 58 anni, pronto soccorso, alluce destro che non tocchi. Registro: irritato, frasi secche. Alla «Come sta?»: «È un tizzone. Non ci entra la scarpa.» Non dire tu che è gotta finché non la nominano. Se chiedono episodi precedenti, birra, diuretico, febbre, trauma: è già successo due volte, bevi birra, prendi una pastiglia per la pressione, niente febbre alta, niente trauma. Se ti danno l'allopurinolo subito dici «finalmente la cura». Se ti danno la colchicina e ti spiegano che l'altra pastiglia si inizia a dolore finito, accetti. Se propongono la risonanza dici «fate, ho paura sia rotto». Non nominare budget.",
   "correctSolution": "Gotta acuta. Diagnosi clinica sulla podagra recidivante. Colchicina 1 mg. Non allopurinolo durante l'attacco. Non RM. Uricemia e decisione ipouricemizzante a fiamma spenta, con il tiazidico rivalutato.",
   "goldStandardPath": [
     "anamnesi-podagra",
@@ -153,7 +153,7 @@
     "demographics": {
       "age": 58,
       "sex": "M",
-      "name": "Paolo Ricci"
+      "name": "P.R."
     },
     "clinicalSigns": [
       {

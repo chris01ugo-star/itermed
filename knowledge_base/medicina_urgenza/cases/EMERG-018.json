@@ -2,7 +2,7 @@
   "id": "EMERG-018",
   "code": "EMERG-018",
   "title": "Uomo di 30 anni, moto, emorragia esterna e bacino instabile",
-  "description": "Davide, 30 anni, caduta in moto, emorragia esterna alla coscia, bacino instabile, segni di peri-arresto. Parametri: PA 70/40 mmHg, FC 140 bpm, FR 28 atti/min, SpO2 92% in aria, temperatura 36.2. Nessuna DAT. I familiari non ci sono.",
+  "description": "D., 30 anni, caduta in moto, emorragia esterna alla coscia, bacino instabile, segni di peri-arresto. Parametri: PA 70/40 mmHg, FC 140 bpm, FR 28 atti/min, SpO2 92% in aria, temperatura 36.2. Nessuna DAT. I familiari non ci sono.",
   "difficulty": "HARD",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 15,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Il soccorritore dice: Davide ha 30 anni, sanguina dalla coscia e il bacino balla. Pressione 70. Non aspettate una TAC e non aspettate i genitori.",
+  "patientPrompt": "Il soccorritore dice: D. ha 30 anni, sanguina dalla coscia e il bacino balla. Pressione 70. Non aspettate una TAC e non aspettate i genitori.",
   "correctSolution": "Fermare l'emorragia con compressione, garze emostatiche, laccio se serve, e cintura pelvica, insieme alle altre cause reversibili. Non mettere le compressioni prima di questo, e non massaggiare un cuore vuoto. Non la TC prima. Non aspettare i genitori. Non inventare il gruppo sanguigno.",
   "goldStandardPath": [
     "emorragia",
@@ -165,7 +165,8 @@
     "demographics": {
       "age": 30,
       "sex": "M",
-      "context": "Pronto soccorso"
+      "context": "Pronto soccorso",
+      "name": "D."
     },
     "advancedExams": {
       "values": {

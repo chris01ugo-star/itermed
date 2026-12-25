@@ -2,7 +2,7 @@
   "id": "REUMA-012",
   "code": "REUMA-012",
   "title": "Artrite reumatoide in follow-up",
-  "description": "Francesca Riva, 49 anni, è in metotrexato 10 mg da quattro mesi per un'artrite reumatoide già nota. Oggi sta meglio e non ha fatto gli esami del fegato da quando ha iniziato. Il percorso è emocromo e transaminasi, non la ripetizione di FR e anti-CCP. Saltare il fegato è la trappola legale.",
+  "description": "F.R., 49 anni, è in metotrexato 10 mg da quattro mesi per un'artrite reumatoide già nota. Oggi sta meglio e non ha fatto gli esami del fegato da quando ha iniziato. Il percorso è emocromo e transaminasi, non la ripetizione di FR e anti-CCP. Saltare il fegato è la trappola legale.",
   "difficulty": "MEDIUM",
   "specialty": "reumatologia",
   "specialtyLabel": "Reumatologia",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 40,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "ROLEPLAY. Sei Francesca Riva, 49 anni, controllo di reumatologia. Registro: sollevata, collaborante. Alla «Come sta?»: «Le mani vanno meglio. Il metotrexato lo prendo, il folico a volte no.» Non dire tu che gli esami del fegato sono in ritardo finché non te lo chiedono. Se chiedono alcol, fiato, infezioni, gravidanza, ultima analisi: non bevi, respiri bene, niente febbre, hai la spirale, gli esami sono quelli del primo giorno. Se ti dicono che si può saltare il prelievo, ringrazi. Se ti spiegano fegato e globuli, tiri su la manica. Se ti ripetono gli anticorpi, chiedi a cosa servono. Non nominare budget.",
+  "patientPrompt": "ROLEPLAY. Sei F.R., 49 anni, controllo di reumatologia. Registro: sollevata, collaborante. Alla «Come sta?»: «Le mani vanno meglio. Il metotrexato lo prendo, il folico a volte no.» Non dire tu che gli esami del fegato sono in ritardo finché non te lo chiedono. Se chiedono alcol, fiato, infezioni, gravidanza, ultima analisi: non bevi, respiri bene, niente febbre, hai la spirale, gli esami sono quelli del primo giorno. Se ti dicono che si può saltare il prelievo, ringrazi. Se ti spiegano fegato e globuli, tiri su la manica. Se ti ripetono gli anticorpi, chiedi a cosa servono. Non nominare budget.",
   "correctSolution": "Continuare il metotrexato solo dopo emocromo e transaminasi di oggi. Folato il giorno dopo la dose settimanale. Non ripetere FR, anti-CCP, ANA ed ENA. Prossimo prelievo fra 3 mesi se i valori sono normali. Nessuna TC.",
   "goldStandardPath": [
     "anamnesi-metotrexato",
@@ -182,7 +182,7 @@
     "demographics": {
       "age": 49,
       "sex": "F",
-      "name": "Francesca Riva"
+      "name": "F.R."
     },
     "clinicalSigns": [
       {

@@ -2,7 +2,7 @@
   "id": "PNEUMO-014",
   "code": "PNEUMO-014",
   "title": "Uomo di 60 anni con febbre che non cala e liquido nel torace",
-  "description": "Enzo, 60 anni, è in reparto. Ha febbre che non cala e liquido nel torace. L'aspirato è torbido ma non è pus franco. Vogliono un tubo grosso senza misurare il pH.",
+  "description": "E., 60 anni, è in reparto. Ha febbre che non cala e liquido nel torace. L'aspirato è torbido ma non è pus franco. Vogliono un tubo grosso senza misurare il pH.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,14 +13,14 @@
   "guidelineRef": "BTS pleural disease; nomenclatore; L.219/2017; L.38/2010",
   "diagnosis": "Se l'aspirato non e' pus franco serve il pH subito. pH uguale o sotto 7,2 implica drenaggio se il volume e' accessibile. Il primo drenaggio e' un tubo di calibro 14F o piu' piccolo. TPA piu' DNasi se il drenaggio si ferma e resta raccolta.",
   "pastMedicalHistory": "Polmonite in cura. Dolore pleuritico. Capace.",
-  "presentation": "Enzo, 60 anni, in reparto, ha male al fianco e la febbre resta. Chiede di misurare il pH prima di un tubo enorme e di non operarlo come primo gesto.",
+  "presentation": "E., 60 anni, in reparto, ha male al fianco e la febbre resta. Chiede di misurare il pH prima di un tubo enorme e di non operarlo come primo gesto.",
   "redHerrings": [
     "Tubo grosso.",
     "Chirurgia prima del pH."
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Enzo. Il fianco fa male e la febbre resta. Misurate il pH prima di un tubo enorme. Non operatemi come primo gesto.",
+  "patientPrompt": "Sono E. Il fianco fa male e la febbre resta. Misurate il pH prima di un tubo enorme. Non operatemi come primo gesto.",
   "correctSolution": "Ecografia e aspirato. Se non e' pus, pH immediato. Se pH <= 7,2, drenare con tubo piccolo se l'ecografia dice che e' sicuro. Non il grosso calibro di partenza. TPA e DNasi solo se il tubo si e' fermato e resta liquido. Consenso. Dolore in cartella.",
   "goldStandardPath": [
     "ecografia",
@@ -213,7 +213,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Enzo. Fate il pH. Non voglio il tubo grosso se ne basta uno piccolo. Il dolore al fianco scrivetelo."
+    "communicationStyle": "Sono E. Fate il pH. Non voglio il tubo grosso se ne basta uno piccolo. Il dolore al fianco scrivetelo."
   },
   "nodes": [
     {

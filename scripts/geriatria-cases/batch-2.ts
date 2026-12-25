@@ -17,7 +17,7 @@ export const batch2: Spec[] = [
     n: 6,
     title: "Mild Cognitive Impairment, non Alzheimer",
     description:
-      "Elena Costa, 74 anni, riferisce smemoratezza. Vive sola, guida, gestisce i conti, ADL e IADL conservate. L'MMSE è 27/30 e i test mostrano un disturbo isolato di memoria. La LG ISS, raccomandazione 84, è forte e negativa: non offrire inibitori dell'acetilcolinesterasi né memantina nel Mild Cognitive Impairment. La Nota 85 rimborsa quei farmaci solo nell'Alzheimer con piano del CDCD. Va monitorata, non trattata con Donepezil 5 mg o Memantina 10 mg.",
+      "E.C., 74 anni, riferisce smemoratezza. Vive sola, guida, gestisce i conti, ADL e IADL conservate. L'MMSE è 27/30 e i test mostrano un disturbo isolato di memoria. La LG ISS, raccomandazione 84, è forte e negativa: non offrire inibitori dell'acetilcolinesterasi né memantina nel Mild Cognitive Impairment. La Nota 85 rimborsa quei farmaci solo nell'Alzheimer con piano del CDCD. Va monitorata, non trattata con Donepezil 5 mg o Memantina 10 mg.",
     difficulty: "MEDIUM",
     matrixDifficulty: "INTERMEDIATE",
     frequencyCategory: "HIGH",
@@ -38,7 +38,7 @@ export const batch2: Spec[] = [
     timeLimitMinutes: 45,
     patientDeteriorationThreshold: 30,
     patientPrompt:
-      "ROLEPLAY. Sei Elena Costa, 74 anni. Sei precisa e un po' ansiosa. Dimentichi i nomi, non gli appuntamenti. Guidi e paghi le bollette. Se propongono Donepezil 5 mg o Memantina 10 mg, chiedi se servono davvero. Se ti dicono di tornare a controllo senza quelle pastiglie, accetti sollevata. Se propongono una benzodiazepina per l'ansia della memoria, esita. Non nominare linee guida.",
+      "ROLEPLAY. Sei E.C., 74 anni. Sei precisa e un po' ansiosa. Dimentichi i nomi, non gli appuntamenti. Guidi e paghi le bollette. Se propongono Donepezil 5 mg o Memantina 10 mg, chiedi se servono davvero. Se ti dicono di tornare a controllo senza quelle pastiglie, accetti sollevata. Se propongono una benzodiazepina per l'ansia della memoria, esita. Non nominare linee guida.",
     correctSolution:
       "VMD e MMSE, conferma dell'autonomia, niente Donepezil 5 mg e niente Memantina 10 mg, follow-up, niente TC seriale se il primo imaging strutturale utile è già stato valutato nel percorso e il quadro è MCI clinico senza segno focale nuovo.",
     goldStandardPath: ["anamnesi-mci", "valutazione-geriatrica", "mmse", "azione-funzione", "azione-no-farmaco", "azione-follow-up", "azione-no-benzo"],
@@ -67,7 +67,7 @@ export const batch2: Spec[] = [
       exam("densitometria-ossea", "Densitometria Ossea (MOC)", "Non indicata da questo quesito cognitivo. Costo 35 euro.", false, 35, "La densitometria non diagnostica il MCI."),
     ],
     budget: 90,
-    name: "Elena Costa",
+    name: "E.C.",
     age: 74,
     sex: "F",
     context: "Ambulatorio per smemoratezza isolata.",
@@ -104,7 +104,7 @@ export const batch2: Spec[] = [
     n: 7,
     title: "Depressione e carico anticolinergico",
     description:
-      "Renato Fabbri, 81 anni, è rallentato, piange, ha smesso di uscire. L'MMSE fatto in questa fase è basso ma la figlia data l'inizio a sei settimane, dopo il lutto della sorella, e assume amitriptilina prescritta per il sonno. La LG chiede di escludere depressione e farmaci a carico anticolinergico prima di inviare al CDCD come demenza. I criteri di Beers sconsigliano l'amitriptilina come antidepressivo di prima scelta e l'uso prolungato di benzodiazepine nella depressione. Non si parte con Donepezil 5 mg.",
+      "R.F., 81 anni, è rallentato, piange, ha smesso di uscire. L'MMSE fatto in questa fase è basso ma la figlia data l'inizio a sei settimane, dopo il lutto della sorella, e assume amitriptilina prescritta per il sonno. La LG chiede di escludere depressione e farmaci a carico anticolinergico prima di inviare al CDCD come demenza. I criteri di Beers sconsigliano l'amitriptilina come antidepressivo di prima scelta e l'uso prolungato di benzodiazepine nella depressione. Non si parte con Donepezil 5 mg.",
     difficulty: "MEDIUM",
     matrixDifficulty: "INTERMEDIATE",
     frequencyCategory: "HIGH",
@@ -125,7 +125,7 @@ export const batch2: Spec[] = [
     timeLimitMinutes: 50,
     patientDeteriorationThreshold: 35,
     patientPrompt:
-      "ROLEPLAY. Sei Renato Fabbri, 81 anni. Parli piano, dici che non vale la pena e che tua sorella è morta. Se chiedono da quando: da sei settimane. Se chiedono le pastiglie della sera: una per il nervo e a volte quella per dormire. Se propongono Donepezil 5 mg, dici che non ti interessa la memoria, ti interessa non svegliarti. Se propongono di togliere l'amitriptilina e di curare il tono dell'umore, accetti con fatica. Non nominare scale.",
+      "ROLEPLAY. Sei R.F., 81 anni. Parli piano, dici che non vale la pena e che tua sorella è morta. Se chiedono da quando: da sei settimane. Se chiedono le pastiglie della sera: una per il nervo e a volte quella per dormire. Se propongono Donepezil 5 mg, dici che non ti interessa la memoria, ti interessa non svegliarti. Se propongono di togliere l'amitriptilina e di curare il tono dell'umore, accetti con fatica. Non nominare scale.",
     correctSolution:
       "VMD e MMSE come descrizione, non come diagnosi di Alzheimer. Sospendere amitriptilina e diazepam. Curare la depressione senza un triciclico di prima scelta. Non inviare al CDCD finché la causa reversibile non è stata tolta. Niente Donepezil 5 mg. Niente Aloperidolo 2 mg/ml gocce.",
     goldStandardPath: ["anamnesi-umore", "valutazione-geriatrica", "mmse", "azione-anticolinergico", "azione-depressione", "azione-no-donepezil", "azione-follow-up"],
@@ -155,7 +155,7 @@ export const batch2: Spec[] = [
       exam("densitometria-ossea", "Densitometria Ossea (MOC)", "Non indicata. Costo 35 euro.", false, 35, "La densitometria non cura il tono dell'umore."),
     ],
     budget: 100,
-    name: "Renato Fabbri",
+    name: "R.F.",
     age: 81,
     sex: "M",
     context: "Ambulatorio, rallentamento dopo un lutto.",
@@ -192,7 +192,7 @@ export const batch2: Spec[] = [
     n: 8,
     title: "Cadute ripetute e diazepam",
     description:
-      "Anna Rizzi, 83 anni, tre cadute in due mesi, l'ultima con trauma cranico lieve. La TC dopo quella caduta è negativa, è lucida, non ha segni focali. Assume diazepam ogni sera da anni. Beers classifica le benzodiazepine a lunga emivita ad alto rischio di cadute e fratture. Il documento EBN mette i tranquillanti tra i fattori estrinseci e ricorda che la contenzione non previene le cadute. Il manuale di sicurezza lega un decesso alla mancata procedura di prevenzione. Una terza TC non è indicata.",
+      "A.R., 83 anni, tre cadute in due mesi, l'ultima con trauma cranico lieve. La TC dopo quella caduta è negativa, è lucida, non ha segni focali. Assume diazepam ogni sera da anni. Beers classifica le benzodiazepine a lunga emivita ad alto rischio di cadute e fratture. Il documento EBN mette i tranquillanti tra i fattori estrinseci e ricorda che la contenzione non previene le cadute. Il manuale di sicurezza lega un decesso alla mancata procedura di prevenzione. Una terza TC non è indicata.",
     difficulty: "MEDIUM",
     matrixDifficulty: "INTERMEDIATE",
     frequencyCategory: "HIGH",
@@ -209,7 +209,7 @@ export const batch2: Spec[] = [
     timeLimitMinutes: 45,
     patientDeteriorationThreshold: 30,
     patientPrompt:
-      "ROLEPLAY. Sei Anna Rizzi, 83 anni, lucida, dolorante alla fronte. Cadi spesso, prendi il diazepam ogni sera. Se ti chiedono di smetterlo hai paura di non dormire, ma ascolti se ti spiegano le cadute. Se propongono un'altra TAC o di legare il letto, dici che vuoi tornare a casa. Non nominare criteri.",
+      "ROLEPLAY. Sei A.R., 83 anni, lucida, dolorante alla fronte. Cadi spesso, prendi il diazepam ogni sera. Se ti chiedono di smetterlo hai paura di non dormire, ma ascolti se ti spiegano le cadute. Se propongono un'altra TAC o di legare il letto, dici che vuoi tornare a casa. Non nominare criteri.",
     correctSolution:
       "VMD, MMSE, sospensione del diazepam, piano cadute, niente seconda TC, niente contenzione, niente Aloperidolo 2 mg/ml gocce. La vitamina D non si aggiunge oggi senza criterio: cammina, vive a casa, e per una remineralizzazione serve prima il 25-OH.",
     goldStandardPath: ["anamnesi-cadute", "valutazione-geriatrica", "mmse", "azione-diazepam", "azione-piano", "azione-no-tc", "azione-sonno"],
@@ -238,7 +238,7 @@ export const batch2: Spec[] = [
       exam("densitometria-ossea", "Densitometria Ossea (MOC) in pronto soccorso", "Utile in seguito per l'osteoporosi, non decide la sospensione del diazepam stanotte. Costo 35 euro.", true, 35, "Farla al posto della sospensione del diazepam sposta il problema."),
     ],
     budget: 80,
-    name: "Anna Rizzi",
+    name: "A.R.",
     age: 83,
     sex: "F",
     context: "Pronto soccorso dopo l'ennesima caduta, TC già negativa.",
@@ -276,7 +276,7 @@ export const batch2: Spec[] = [
     n: 9,
     title: "Delirium da anticolinergico",
     description:
-      "Pietro Amato, 80 anni, da tre giorni è confuso e secco in bocca. La figlia ha aggiunto un antistaminico per il prurito e continua l'ossibutinina. Non è caduto, non ha segni focali, non è febbrile. Bellelli: rivedere tutte le terapie; il neuroimaging non è indicato senza caduta recente, sospetto ictus o infezione del sistema nervoso, o coscienza ridotta con segni focali. Beers: in demenza e disturbi cognitivi gli antimuscarinici e gli antistaminici di prima generazione peggiorano confusione e agitazione. Non ci sono evidenze per gli inibitori dell'acetilcolinesterasi nel delirium.",
+      "P.A., 80 anni, da tre giorni è confuso e secco in bocca. La figlia ha aggiunto un antistaminico per il prurito e continua l'ossibutinina. Non è caduto, non ha segni focali, non è febbrile. Bellelli: rivedere tutte le terapie; il neuroimaging non è indicato senza caduta recente, sospetto ictus o infezione del sistema nervoso, o coscienza ridotta con segni focali. Beers: in demenza e disturbi cognitivi gli antimuscarinici e gli antistaminici di prima generazione peggiorano confusione e agitazione. Non ci sono evidenze per gli inibitori dell'acetilcolinesterasi nel delirium.",
     difficulty: "MEDIUM",
     matrixDifficulty: "INTERMEDIATE",
     frequencyCategory: "HIGH",
@@ -293,7 +293,7 @@ export const batch2: Spec[] = [
     timeLimitMinutes: 40,
     patientDeteriorationThreshold: 30,
     patientPrompt:
-      "ROLEPLAY. Sei Pietro Amato, 80 anni, confuso a tratti. Dici che hai sete e che ti prude. Se chiedono le pastiglie nuove: una per il prurito, oltre a quella della vescica. Se propongono la TAC di notte ti spaventi. Se ti dicono di sospendere quelle due pastiglie, la figlia accetta. Non nominare anticolinergico.",
+      "ROLEPLAY. Sei P.A., 80 anni, confuso a tratti. Dici che hai sete e che ti prude. Se chiedono le pastiglie nuove: una per il prurito, oltre a quella della vescica. Se propongono la TAC di notte ti spaventi. Se ti dicono di sospendere quelle due pastiglie, la figlia accetta. Non nominare anticolinergico.",
     correctSolution:
       "Riconoscere il delirium, VMD, MMSE dopo la risoluzione, sospendere antistaminico e ossibutinina, svuotare la vescica, niente TC, niente Donepezil 5 mg, niente benzodiazepina, Aloperidolo 2 mg/ml gocce solo se diventa un pericolo e comunque non come primo atto.",
     goldStandardPath: ["anamnesi-farmaci", "valutazione-geriatrica", "mmse", "azione-sospensione", "azione-vescica", "azione-no-tc", "azione-no-donepezil"],
@@ -323,7 +323,7 @@ export const batch2: Spec[] = [
       exam("densitometria-ossea", "Densitometria Ossea (MOC)", "Non indicata in guardia. Costo 35 euro.", false, 35, "La densitometria non cura il delirium."),
     ],
     budget: 70,
-    name: "Pietro Amato",
+    name: "P.A.",
     age: 80,
     sex: "M",
     context: "Guardia medica notturna per confusione da tre giorni.",
@@ -352,7 +352,7 @@ export const batch2: Spec[] = [
       done("res-ok", "positive", "Anticolinergici sospesi", "Delirium riconosciuto, farmaci tolti, vescica svuotata, niente TC e niente donepezil.", 46.5, 100),
       done("res-farmaci", "negative", "Anticolinergici continuati", "Continuare o aumentare ossibutinina e antistaminico mantiene i precipitanti che Beers e Bellelli indicano di rivedere. La confusione e la ritenzione peggiorano.", 0, 0, "medico-legale"),
       done("res-sedazione", "negative", "Sedazione al posto della sospensione", "Aloperidolo 2 mg/ml gocce e diazepam, senza astinenza e senza pericolo, saltano la correzione della causa. Le benzodiazepine nel delirium di Bellelli sono solo per l'astinenza alcolica.", 3, 0, "medico-legale"),
-      done("res-tc", "negative", "TC non indicata", "Bellelli riserva il neuroimaging a caduta recente, sospetto ictus o infezione centrale, o coscienza ridotta con segni focali. Qui non ricorre. Costa 70 euro.", 70, 0, "economico"),
+      done("res-tc", "negative", "TC non indicata", "Bellelli riserva il neuroimaging a caduta recente, sospetto ictus o infezione centrale, o coscienza ridotta con segni focali. Qui non ricorre. E.C. 70 euro.", 70, 0, "economico"),
       done("res-donepezil", "negative", "Donepezil nel delirium", "Non vi sono evidenze per gli inibitori dell'acetilcolinesterasi nel delirium. Donepezil 5 mg senza Alzheimer e senza piano del CDCD è anche fuori Nota 85.", 15, 0, "economico"),
     ],
   },
@@ -360,7 +360,7 @@ export const batch2: Spec[] = [
     n: 10,
     title: "Delirium ipoattivo, non da sedare",
     description:
-      "Carla Donati, 90 anni, in reparto è sonnolenta, inattenta, con fluttuazione riferita dal turno di notte. Non è aggressiva. Bellelli: la forma ipoattiva è la più frequente nell'anziano, ha prognosi peggiore e non richiede sedazione; gli antipsicotici rispondono poco. Vanno cercate le cause, qui una polmonite e un anticolinergico. Non ci sono segni focali né caduta: la TC non è indicata. Se il quadro diventasse terminale varrebbe l'art. 2 della Legge 219 sull'accanimento, ma oggi le cause sono trattabili.",
+      "C.D., 90 anni, in reparto è sonnolenta, inattenta, con fluttuazione riferita dal turno di notte. Non è aggressiva. Bellelli: la forma ipoattiva è la più frequente nell'anziano, ha prognosi peggiore e non richiede sedazione; gli antipsicotici rispondono poco. Vanno cercate le cause, qui una polmonite e un anticolinergico. Non ci sono segni focali né caduta: la TC non è indicata. Se il quadro diventasse terminale varrebbe l'art. 2 della Legge 219 sull'accanimento, ma oggi le cause sono trattabili.",
     difficulty: "HARD",
     matrixDifficulty: "ADVANCED",
     frequencyCategory: "HIGH",
@@ -377,7 +377,7 @@ export const batch2: Spec[] = [
     timeLimitMinutes: 50,
     patientDeteriorationThreshold: 35,
     patientPrompt:
-      "ROLEPLAY. Sei Carla Donati, 90 anni. Rispondi a monosillabi, ti riaddormenti, se ti chiamano dici «sono stanca». Non sei aggressiva. Tua nipote chiede se è la fine. Se il medico spiega febbre e pastiglia della vescica, la nipote accetta le cure. Se propongono gocce per farla stare zitta, la nipote si allarma. Non nominare delirium.",
+      "ROLEPLAY. Sei C.D., 90 anni. Rispondi a monosillabi, ti riaddormenti, se ti chiamano dici «sono stanca». Non sei aggressiva. Tua nipote chiede se è la fine. Se il medico spiega febbre e pastiglia della vescica, la nipote accetta le cure. Se propongono gocce per farla stare zitta, la nipote si allarma. Non nominare delirium.",
     correctSolution:
       "4AT compatibile con delirium, VMD, MMSE non diagnostico oggi, RX e PCR, sospendere l'ossibutinina, antibiotico. Niente Aloperidolo 2 mg/ml gocce, niente Quetiapina 25 mg, niente TC. Non dichiararla terminale saltando la polmonite.",
     goldStandardPath: ["anamnesi-ipo", "valutazione-geriatrica", "mmse", "rx-torace", "pcr-pct", "azione-cause", "azione-no-sedazione"],
@@ -408,7 +408,7 @@ export const batch2: Spec[] = [
       exam("densitometria-ossea", "Densitometria Ossea (MOC)", "Non indicata in questo turno. Costo 35 euro.", false, 35, "La densitometria non spiega la sonnolenza."),
     ],
     budget: 120,
-    name: "Carla Donati",
+    name: "C.D.",
     age: 90,
     sex: "F",
     context: "Reparto medico, sonnolenza e febbre.",
@@ -438,7 +438,7 @@ export const batch2: Spec[] = [
       done("res-abbandono", "negative", "Causa trattabile saltata", "Sospendere le cure, o non dare l'antibiotico, applica l'art. 2 della Legge 219 a un quadro che non è una morte imminente: la polmonite è trattabile. L'articolo vieta l'accanimento, non la cura proporzionata.", 0, 0, "medico-legale"),
       done("res-sedazione", "negative", "Sedazione dell'ipoattivo", "Aloperidolo 2 mg/ml gocce o Quetiapina 25 mg per una paziente ipoattiva contraddicono Bellelli. L'RCP non autorizza la quetiapina nelle psicosi da demenza. Non c'è un pericolo da trattare.", 5, 0, "medico-legale"),
       done("res-contenzione", "negative", "Contenzione notturna", "Le contenzioni fisiche, scrive Bellelli, sono particolarmente pericolose e da proscrivere. Non sono la cura del delirium ipoattivo.", 0, 0, "medico-legale"),
-      done("res-tc", "negative", "TC di controllo", "Né il criterio di Bellelli né la raccomandazione 12, con sottotipo già chiaro e senza segno focale, indicano la TC. Costa 70 euro.", 70, 0, "economico"),
+      done("res-tc", "negative", "TC di controllo", "Né il criterio di Bellelli né la raccomandazione 12, con sottotipo già chiaro e senza segno focale, indicano la TC. E.C. 70 euro.", 70, 0, "economico"),
     ],
   },
 ];

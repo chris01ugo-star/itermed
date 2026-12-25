@@ -2,7 +2,7 @@
   "id": "NEURO-007",
   "code": "NEURO-007",
   "title": "Ictus minore non cardioembolico: doppia antiaggregazione per 21 giorni, non la trombolisi gia fatta",
-  "description": "Carlo, 71 anni, NIHSS 5, esordio da 20 ore, aterosclerosi presunta con stenosi extracranica del 70%. Non ha ricevuto trombolisi. Niente fibrillazione.",
+  "description": "C., 71 anni, NIHSS 5, esordio da 20 ore, aterosclerosi presunta con stenosi extracranica del 70%. Non ha ricevuto trombolisi. Niente fibrillazione.",
   "difficulty": "MEDIUM",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 35,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "Sono Carlo. Il braccio e debole da ieri sera. Non voglio un anticoagulante se il testo parla di acido acetilsalicilico e clopidogrel. Non voglio una risonanza della schiena.",
+  "patientPrompt": "Sono C. Il braccio e debole da ieri sera. Non voglio un anticoagulante se il testo parla di acido acetilsalicilico e clopidogrel. Non voglio una risonanza della schiena.",
   "correctSolution": "Clopidogrel piu acido acetilsalicilico per 21 giorni, poi un solo antiaggregante. Non anticoagulare un evento aterotrombotico. Non dare il farmaco endovena a 20 ore. Non fare la RM lombare.",
   "goldStandardPath": [
     "ecg",

@@ -58,7 +58,7 @@ export const CAR_D04: ClinicalCase = {
   timeLimitMinutes: 30,
   patientDeteriorationThreshold: 6,
   patientPrompt: [
-    "Sei Rosa, 82 anni. Da un giorno hai nausea, vomito, vedi aloni giallo-verdi, sei confusa e il cuore batte lentissimo.",
+    "Sei R., 82 anni. Da un giorno hai nausea, vomito, vedi aloni giallo-verdi, sei confusa e il cuore batte lentissimo.",
     "Prendi digossina, ramipril e spironolattone; di recente hai preso FANS per il ginocchio. Hai i reni malati. Non dare diagnosi né valori vitali numerici.",
     "Rispondi in prima persona, sonnolenta e confusa. Se chiedono: poco pipì, forse gastroenterite/disidratazione, " +
       "dose digossina forse non rivista sul peso/eGFR, esami renali recenti scadenti.",

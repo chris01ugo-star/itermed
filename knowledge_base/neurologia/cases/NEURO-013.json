@@ -2,7 +2,7 @@
   "id": "NEURO-013",
   "code": "NEURO-013",
   "title": "Emicrania senz'aura stabile: triptano nella crisi forte, niente RM encefalo",
-  "description": "Lucia, 38 anni, almeno otto attacchi l'anno, 8-12 ore, unilaterale, pulsante, forte, peggiora salendo le scale, con nausea e fotofobia. Esame normale. Nessun segno di allarme. Crisi di oggi forte.",
+  "description": "L., 38 anni, almeno otto attacchi l'anno, 8-12 ore, unilaterale, pulsante, forte, peggiora salendo le scale, con nausea e fotofobia. Esame normale. Nessun segno di allarme. Crisi di oggi forte.",
   "difficulty": "EASY",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 30,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "Sono Lucia. E il solito mal di testa, forte, con nausea. Non voglio la risonanza se non ci sono allarmi. Non voglio mischiare il triptano con l'ergot. Non inventate i milligrammi: datemi la dose minima che funziona.",
+  "patientPrompt": "Sono L. E il solito mal di testa, forte, con nausea. Non voglio la risonanza se non ci sono allarmi. Non voglio mischiare il triptano con l'ergot. Non inventate i milligrammi: datemi la dose minima che funziona.",
   "correctSolution": "Inquadri 1.1. Per la crisi forte un triptano, livello I, il piu presto possibile, un solo principio, dose minima utile, non insieme all'ergot. Non faccia la RM encefalo. Se un triptano fallisce si puo cambiarne uno della classe, o un FANS nella recidiva. Non le fissi una dose in milligrammi che il testo non sceglie come unica.",
   "goldStandardPath": [
     "diario-cefalea",

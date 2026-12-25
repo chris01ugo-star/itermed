@@ -2,7 +2,7 @@
   "id": "GERIA-012",
   "code": "GERIA-012",
   "title": "Allucinazioni nel Parkinson",
-  "description": "Sergio Vitali, 77 anni, malattia di Parkinson, vede persone in casa la sera, è spaventato ma non aggressivo. Beers: nella malattia di Parkinson gli antipsicotici tipici sono inappropriati per gli effetti antidopaminergici. La LG ISS avverte che in demenza associata a Parkinson o a corpi di Lewy gli antipsicotici possono peggiorare i sintomi motori e causare ipersensibilità grave. L'RCP della quetiapina non la autorizza nelle psicosi da demenza e chiede cautela nell'anziano con Parkinson. La Nota 85 non rimborsa il donepezil fuori dall'Alzheimer. La rivastigmina, non questo catalogo, è l'inibitore con indicazione nella demenza di Parkinson lieve-moderata; il donepezil in quella indicazione è off-label.",
+  "description": "S.V., 77 anni, malattia di Parkinson, vede persone in casa la sera, è spaventato ma non aggressivo. Beers: nella malattia di Parkinson gli antipsicotici tipici sono inappropriati per gli effetti antidopaminergici. La LG ISS avverte che in demenza associata a Parkinson o a corpi di Lewy gli antipsicotici possono peggiorare i sintomi motori e causare ipersensibilità grave. L'RCP della quetiapina non la autorizza nelle psicosi da demenza e chiede cautela nell'anziano con Parkinson. La Nota 85 non rimborsa il donepezil fuori dall'Alzheimer. La rivastigmina, non questo catalogo, è l'inibitore con indicazione nella demenza di Parkinson lieve-moderata; il donepezil in quella indicazione è off-label.",
   "difficulty": "HARD",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "ROLEPLAY. Sei Sergio Vitali, 77 anni. Dici che la sera ci sono persone sulla porta e hai paura, di giorno no. Non vuoi gocce che ti irrigidiscono. Se propongono Aloperidolo 2 mg/ml gocce, tua moglie dice sì e tu dici che non cammineresti più. Se propongono di sentire il centro Parkinson e di non aggiungere psicofarmaci oggi, accetti. Non nominare Beers.",
+  "patientPrompt": "ROLEPLAY. Sei S.V., 77 anni. Dici che la sera ci sono persone sulla porta e hai paura, di giorno no. Non vuoi gocce che ti irrigidiscono. Se propongono Aloperidolo 2 mg/ml gocce, tua moglie dice sì e tu dici che non cammineresti più. Se propongono di sentire il centro Parkinson e di non aggiungere psicofarmaci oggi, accetti. Non nominare Beers.",
   "correctSolution": "VMD e MMSE con i limiti motori. Cercare cause (infezione, farmaci, ambiente). Non iniziare Aloperidolo 2 mg/ml gocce. Non iniziare Quetiapina 25 mg. Non prescrivere Donepezil 5 mg con la Nota 85. Invio al centro che conosce la raccomandazione 90. Nessuna TC senza segno focale.",
   "goldStandardPath": [
     "anamnesi-park",
@@ -154,7 +154,7 @@
     "demographics": {
       "age": 77,
       "sex": "M",
-      "name": "Sergio Vitali"
+      "name": "S.V."
     },
     "clinicalSigns": [
       {

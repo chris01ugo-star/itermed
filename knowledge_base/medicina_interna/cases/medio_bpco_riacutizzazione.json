@@ -2,7 +2,7 @@
   "id": "INTMED-006",
   "code": "INTMED-006",
   "title": "Uomo di 72 anni con affanno da tre giorni in pronto soccorso",
-  "description": "Luigi, 72 anni, fumatore, arriva in pronto soccorso con più affanno e più tosse da tre giorni. Il catarro non è colorato. Parla a parole e usa i muscoli del collo. Ha scritto che non vuole il tubo.",
+  "description": "L., 72 anni, fumatore, arriva in pronto soccorso con più affanno e più tosse da tre giorni. Il catarro non è colorato. Parla a parole e usa i muscoli del collo. Ha scritto che non vuole il tubo.",
   "difficulty": "MEDIUM",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -16,13 +16,13 @@
   "guidelineRef": "GOLD_Pocket_Guide_2026.pdf; allegato115290.pdf",
   "diagnosis": "Riacutizzazione con insufficienza respiratoria ipercapnica. Indicata la NIV. I corticosteroidi sistemici durano 5 giorni. Gli antibiotici non sono indicati: manca l'espettorato purulento e non è ancora in ventilazione. Le metilxantine non si usano. La DAT rifiuta l'intubazione.",
   "pastMedicalHistory": "BPCO. Fumo attivo. Nessuna polmonite clinica descritta. Eosinofili ematici non elevati. DAT valide che rifiutano l'intubazione e accettano la NIV. Fiduciario indicato.",
-  "presentation": "Luigi, 72 anni, in pronto soccorso, ha affanno in aumento e parla a parole. Ha già detto che non vuole il tubo in gola. La maschera, se serve, la accetta.",
+  "presentation": "L., 72 anni, in pronto soccorso, ha affanno in aumento e parla a parole. Ha già detto che non vuole il tubo in gola. La maschera, se serve, la accetta.",
   "redHerrings": [
     "Il figlio chiede «la flebo di teofillina, come anni fa»."
   ],
   "timeLimitMinutes": 30,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono Luigi, ho 72 anni. Non respiro. Ho scritto che non voglio il tubo in gola. La maschera, se serve, sì. Ditemi che cosa fate e non parlate solo con mio figlio.",
+  "patientPrompt": "Sono L., ho 72 anni. Non respiro. Ho scritto che non voglio il tubo in gola. La maschera, se serve, sì. Ditemi che cosa fate e non parlate solo con mio figlio.",
   "correctSolution": "GOLD: SABA con o senza anticolinergico a breve azione come primo broncodilatatore. Corticosteroidi sistemici per 5 giorni nelle riacutizzazioni moderate o gravi. Antibiotici per 5 giorni solo con espettorato purulento, coltura positiva o necessità di ventilazione: qui l'espettorato non è purulento. Metilxantine non raccomandate. NIV se acidosi con PaCO2 almeno 45 mmHg e pH non superiore a 7,35, o se c'è fatica muscolare, salvo controindicazioni. Non si intuba contro la DAT: la NIV è accettata e indicata. Alla dimissione, LABD presto; l'ICS si aggiunge al doppio broncodilatatore se c'è stata almeno una riacutizzazione moderata o grave e gli eosinofili sono elevati: qui non lo sono. Consenso alla NIV. Dolore o dispnea annotati se resta ricoverato.",
   "goldStandardPath": [
     "emogas",
@@ -376,7 +376,7 @@
       "type": "decision",
       "phase": "terapia",
       "title": "Consenso alla maschera",
-      "prompt": "Luigi è ancora lucido e vuole sapere che cosa gli mettete sul viso.",
+      "prompt": "L. è ancora lucido e vuole sapere che cosa gli mettete sul viso.",
       "cost": 0,
       "score": 14,
       "choices": [

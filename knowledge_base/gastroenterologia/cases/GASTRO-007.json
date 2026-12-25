@@ -1,6 +1,6 @@
 {
   "title": "Uomo 45 anni con dolore epigastrico intenso e vomito",
-  "description": "Andrea si presenta in pronto soccorso con un forte dolore addominale a cintura, accompagnato da nausea e vomito. Riferisce di aver assunto FANS e amari per lo stomaco nei giorni precedenti. È molto ansioso e preoccupato per il dolore, temendo che possa essere qualcosa di grave. Ha una buona rete di supporto, ma il suo sonno è disturbato a causa dello stress.",
+  "description": "A. si presenta in pronto soccorso con un forte dolore addominale a cintura, accompagnato da nausea e vomito. Riferisce di aver assunto FANS e amari per lo stomaco nei giorni precedenti. È molto ansioso e preoccupato per il dolore, temendo che possa essere qualcosa di grave. Ha una buona rete di supporto, ma il suo sonno è disturbato a causa dello stress.",
   "difficulty": "EASY",
   "goldStandardPath": [
     "amilasi-lipasi",
@@ -53,7 +53,8 @@
     "demographics": {
       "age": 45,
       "sex": "M",
-      "context": "Pronto Soccorso"
+      "context": "Pronto Soccorso",
+      "name": "A."
     },
     "physicalExam": {
       "finding": "Dolore addominale diffuso, segni di irritazione peritoneale, tachicardia, respirazione superficiale."
@@ -92,7 +93,7 @@
   "guidelineRef": "IAP_APA_Acute_Pancreatitis_Guidelines.pdf",
   "diagnosis": "Pancreatite acuta",
   "pastMedicalHistory": "Nessuna patologia significativa pregressa, non fumatore, consumo moderato di alcol.",
-  "presentation": "Andrea, un uomo di 45 anni, si presenta in pronto soccorso con un forte dolore addominale a cintura, nausea e vomito. Ha assunto FANS e amari per lo stomaco, ma il dolore persiste. È molto ansioso e teme che la situazione possa essere grave. Ha una buona rete di supporto, ma il suo sonno è disturbato a causa dello stress.",
+  "presentation": "A., un uomo di 45 anni, si presenta in pronto soccorso con un forte dolore addominale a cintura, nausea e vomito. Ha assunto FANS e amari per lo stomaco, ma il dolore persiste. È molto ansioso e teme che la situazione possa essere grave. Ha una buona rete di supporto, ma il suo sonno è disturbato a causa dello stress.",
   "redHerrings": [
     "Dolore addominale causato da gastrite.",
     "Nausea dovuta a intossicazione alimentare.",

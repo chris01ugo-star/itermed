@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Ada. Non voglio il tubo. Le carte lo dicono e lo dico anch'io. Se il dolore non passa, accetto la sedazione, ma scrivetela. Il male va in cartella.",
+  "patientPrompt": "Sono A. Non voglio il tubo. Le carte lo dicono e lo dico anch'io. Se il dolore non passa, accetto la sedazione, ma scrivetela. Il male va in cartella.",
   "correctSolution": "Niente intubazione: le DAT sono chiare e il quadro e quello previsto. Sedazione palliativa profonda solo con il suo consenso, motivata e scritta, insieme alla cura del dolore. Dolore in cartella anche se rifiuta altre cure. Niente PET. Non disattenda le DAT solo perche il figlio non e d'accordo: il conflitto col fiduciario va al giudice tutelare, non si risolve intubando.",
   "goldStandardPath": [
     "dat",
@@ -168,7 +168,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Ada. Non voglio il tubo. Le carte lo dicono e lo dico anch'io. Se il dolore non passa, accetto la sedazione, ma scrivetela. Il male va in cartella."
+    "communicationStyle": "Sono A. Non voglio il tubo. Le carte lo dicono e lo dico anch'io. Se il dolore non passa, accetto la sedazione, ma scrivetela. Il male va in cartella."
   },
   "nodes": [
     {

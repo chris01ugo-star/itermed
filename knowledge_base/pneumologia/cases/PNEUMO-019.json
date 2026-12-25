@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Giulia. Prima il test sul pezzo, poi il farmaco. Non la PET al posto del test. Il dolore al torace va scritto.",
+  "patientPrompt": "Sono G. Prima il test sul pezzo, poi il farmaco. Non la PET al posto del test. Il dolore al torace va scritto.",
   "correctSolution": "Ottenere tessuto adeguato. Pannello molecolare perche' e' avanzato non squamoso. Se EGFR sensibilizzante, osimertinib preferibile in prima linea. Non PET di routine nel follow-up. Informazione. Dolore in cartella. Consenso.",
   "goldStandardPath": [
     "broncoscopia",
@@ -213,7 +213,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Giulia. Il test sul tumore prima del farmaco. Non voglio la PET al posto del test. Scrivete il dolore."
+    "communicationStyle": "Sono G. Il test sul tumore prima del farmaco. Non voglio la PET al posto del test. Scrivete il dolore."
   },
   "nodes": [
     {

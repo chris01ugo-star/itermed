@@ -166,152 +166,152 @@ function p(
 }
 
 const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
-  "GASTRO-001": p(58, "M", "Marco", { heartRate: 112, bloodPressure: "98/58", spo2: 96, temperature: 36.6, respiratoryRate: 22 }, {
+  "GASTRO-001": p(58, "M", "M.", { heartRate: 112, bloodPressure: "98/58", spo2: 96, temperature: 36.6, respiratoryRate: 22 }, {
     healthLiteracy: "MEDIUM", emotionalState: "ANXIOUS", adherence: "PARTIAL",
     lifestyleAndSocial: { sleepQuality: "POOR", stressLevel: "HIGH", socialSupport: "ADEQUATE" },
     communicationStyle: "Vomita sangue e teme di morire. Chiede se 'è un tumore'. Il tono sbrigativo aumenta il panico; serve validazione e spiegazione dell'EGDS senza gergo Forrest.",
   }),
-  "GASTRO-002": p(74, "F", "Rosa", { heartRate: 108, bloodPressure: "102/62", spo2: 95, temperature: 36.4, respiratoryRate: 20 }, {
+  "GASTRO-002": p(74, "F", "R.", { heartRate: 108, bloodPressure: "102/62", spo2: 95, temperature: 36.4, respiratoryRate: 20 }, {
     healthLiteracy: "LOW", emotionalState: "PASSIVE", adherence: "FULL",
     lifestyleAndSocial: { sleepQuality: "FAIR", stressLevel: "MEDIUM", socialSupport: "LIMITED" },
     communicationStyle: "Minimizza i FANS 'per l'artrosi'. Annuisce senza capire coagulazione e trasfusione. Serve linguaggio concreto e coinvolgere la figlia.",
   }),
-  "GASTRO-003": p(76, "M", "Vincenzo", { heartRate: 104, bloodPressure: "108/64", spo2: 95, temperature: 36.5, respiratoryRate: 18 }, {
+  "GASTRO-003": p(76, "M", "V.", { heartRate: 104, bloodPressure: "108/64", spo2: 95, temperature: 36.5, respiratoryRate: 18 }, {
     healthLiteracy: "MEDIUM", emotionalState: "DEFENSIVE", adherence: "PARTIAL",
     lifestyleAndSocial: { sleepQuality: "POOR", stressLevel: "MEDIUM", socialSupport: "ADEQUATE" },
     communicationStyle: "Si vergogna del sangue nelle feci. Se il medico è giudicante sul vino, si chiude. Accetta la colonscopia se si spiega preparazione e consenso.",
   }),
-  "GASTRO-004": p(81, "F", "Teresa", { heartRate: 96, bloodPressure: "118/70", spo2: 94, temperature: 36.3, respiratoryRate: 18 }, {
+  "GASTRO-004": p(81, "F", "T.", { heartRate: 96, bloodPressure: "118/70", spo2: 94, temperature: 36.3, respiratoryRate: 18 }, {
     healthLiteracy: "LOW", emotionalState: "ANXIOUS", adherence: "FULL",
     lifestyleAndSocial: { sleepQuality: "POOR", stressLevel: "HIGH", socialSupport: "STRONG" },
     communicationStyle: "Ha paura della preparazione intestinale. Il caregiver parla per lei. Serve tempo, volume basso e conferma di chi resta in sala d'attesa.",
   }),
-  "GASTRO-005": p(54, "M", "Salvatore", { heartRate: 118, bloodPressure: "88/52", spo2: 93, temperature: 36.8, respiratoryRate: 24 }, {
+  "GASTRO-005": p(54, "M", "S.", { heartRate: 118, bloodPressure: "88/52", spo2: 93, temperature: 36.8, respiratoryRate: 24 }, {
     healthLiteracy: "LOW", emotionalState: "OPPOSITIONAL", adherence: "NON_COMPLIANT",
     lifestyleAndSocial: { sleepQuality: "POOR", stressLevel: "HIGH", socialSupport: "ISOLATED" },
     communicationStyle: "Nega l'alcol. Il moralismo innesca ostilità. Funziona il framing sulla varice come 'vena fragile' e sulla necessità dell'EGDS urgente, senza colpa.",
   }),
-  "GASTRO-006": p(62, "M", "Pietro", { heartRate: 98, bloodPressure: "108/68", spo2: 94, temperature: 36.7, respiratoryRate: 20 }, {
+  "GASTRO-006": p(62, "M", "P.", { heartRate: 98, bloodPressure: "108/68", spo2: 94, temperature: 36.7, respiratoryRate: 20 }, {
     healthLiteracy: "MEDIUM", emotionalState: "ANXIOUS", adherence: "PARTIAL",
     lifestyleAndSocial: { sleepQuality: "FAIR", stressLevel: "HIGH", socialSupport: "LIMITED" },
     communicationStyle: "Il pancione da ascite lo umilia. Chiede se 'è acqua o tumore'. La paracentesi va spiegata come sollievo e analisi, non come puntura punitiva.",
   }),
-  "GASTRO-007": p(45, "M", "Andrea", { heartRate: 110, bloodPressure: "128/82", spo2: 97, temperature: 37.4, respiratoryRate: 22 }, {
+  "GASTRO-007": p(45, "M", "A.", { heartRate: 110, bloodPressure: "128/82", spo2: 97, temperature: 37.4, respiratoryRate: 22 }, {
     healthLiteracy: "MEDIUM", emotionalState: "ANXIOUS", adherence: "SELF_MEDICATED",
     lifestyleAndSocial: { sleepQuality: "FAIR", stressLevel: "HIGH", socialSupport: "ADEQUATE" },
     communicationStyle: "Ha preso FANS e amari 'per lo stomaco'. Il dolore a cintura lo terrorizza. Serve de-escalation e spiegare lipasi/eco senza catastrophizzare la necrosi.",
   }),
-  "GASTRO-008": p(68, "F", "Lucia", { heartRate: 102, bloodPressure: "142/86", spo2: 96, temperature: 37.8, respiratoryRate: 20 }, {
+  "GASTRO-008": p(68, "F", "L.", { heartRate: 102, bloodPressure: "142/86", spo2: 96, temperature: 37.8, respiratoryRate: 20 }, {
     healthLiteracy: "MEDIUM", emotionalState: "COLLABORATIVE", adherence: "FULL",
     lifestyleAndSocial: { sleepQuality: "FAIR", stressLevel: "MEDIUM", socialSupport: "STRONG" },
     communicationStyle: "Chiede se dovrà operare la cistifellea. Preferisce un piano (eco, colangio-RM, timing). Il silenzio procedurale la inquieta.",
   }),
-  "GASTRO-009": p(29, "F", "Sara", { heartRate: 108, bloodPressure: "108/68", spo2: 98, temperature: 37.9, respiratoryRate: 18 }, {
+  "GASTRO-009": p(29, "F", "S.", { heartRate: 108, bloodPressure: "108/68", spo2: 98, temperature: 37.9, respiratoryRate: 18 }, {
     healthLiteracy: "HIGH", emotionalState: "ANXIOUS", adherence: "PARTIAL",
     lifestyleAndSocial: { sleepQuality: "POOR", stressLevel: "HIGH", socialSupport: "STRONG" },
     communicationStyle: "Conosce i farmaci biologici da forum. Se si sminuisce il dolore, si sente non creduta. Collabora se si noma ECCO e si condivide il work-up.",
   }),
-  "GASTRO-010": p(34, "M", "Matteo", { heartRate: 106, bloodPressure: "112/70", spo2: 97, temperature: 38.1, respiratoryRate: 18 }, {
+  "GASTRO-010": p(34, "M", "M.", { heartRate: 106, bloodPressure: "112/70", spo2: 97, temperature: 38.1, respiratoryRate: 18 }, {
     healthLiteracy: "HIGH", emotionalState: "DEFENSIVE", adherence: "PARTIAL",
     lifestyleAndSocial: { sleepQuality: "POOR", stressLevel: "HIGH", socialSupport: "ADEQUATE" },
     communicationStyle: "Ha smesso gli steroidi da solo. Il tono paternalistico irrigidisce. Funziona spiegare il rischio di megacolon senza colpevolizzare.",
   }),
-  "GASTRO-011": p(41, "F", "Valentina", { heartRate: 78, bloodPressure: "118/74", spo2: 98, temperature: 36.4, respiratoryRate: 16 }, {
+  "GASTRO-011": p(41, "F", "V.", { heartRate: 78, bloodPressure: "118/74", spo2: 98, temperature: 36.4, respiratoryRate: 16 }, {
     healthLiteracy: "CYBERCHONDRIA_AI", emotionalState: "ANXIOUS", adherence: "SELF_MEDICATED",
     lifestyleAndSocial: { sleepQuality: "POOR", stressLevel: "HIGH", socialSupport: "STRONG" },
     communicationStyle: "Arriva con screenshot ChatGPT sul Barrett e chiede subito una pH-impedenzometria. Se si sminuisce Google, si chiude. Serve validare l'ansia e ancorare al Lyon Consensus senza concessioni difensive.",
   }),
-  "GASTRO-012": p(38, "F", "Federica", { heartRate: 76, bloodPressure: "116/72", spo2: 98, temperature: 36.5, respiratoryRate: 16 }, {
+  "GASTRO-012": p(38, "F", "F.", { heartRate: 76, bloodPressure: "116/72", spo2: 98, temperature: 36.5, respiratoryRate: 16 }, {
     healthLiteracy: "CYBERCHONDRIA_AI", emotionalState: "ANXIOUS", adherence: "PARTIAL",
     lifestyleAndSocial: { sleepQuality: "POOR", stressLevel: "HIGH", socialSupport: "LIMITED" },
     communicationStyle: "Ha letto che l'IBS 'nasconde un tumore'. Pretende RM e colonscopia. La de-escalation Roma IV funziona solo se si riconosce la paura e si tengono gli allarmi, senza over-testing.",
   }),
-  "GASTRO-013": p(26, "F", "Giada", { heartRate: 82, bloodPressure: "108/66", spo2: 99, temperature: 36.3, respiratoryRate: 16 }, {
+  "GASTRO-013": p(26, "F", "G.", { heartRate: 82, bloodPressure: "108/66", spo2: 99, temperature: 36.3, respiratoryRate: 16 }, {
     healthLiteracy: "HIGH", emotionalState: "COLLABORATIVE", adherence: "FULL",
     lifestyleAndSocial: { sleepQuality: "FAIR", stressLevel: "MEDIUM", socialSupport: "STRONG" },
     communicationStyle: "Chiede dati su glutine e biopsia. Il paternalismo la infastidisce; apprezza la condivisione (sierologia prima, poi EGDS).",
   }),
-  "GASTRO-014": p(55, "M", "Carmine", { heartRate: 104, bloodPressure: "136/84", spo2: 97, temperature: 38.4, respiratoryRate: 20 }, {
+  "GASTRO-014": p(55, "M", "C.", { heartRate: 104, bloodPressure: "136/84", spo2: 97, temperature: 38.4, respiratoryRate: 20 }, {
     healthLiteracy: "LOW", emotionalState: "ANXIOUS", adherence: "PARTIAL",
     lifestyleAndSocial: { sleepQuality: "FAIR", stressLevel: "HIGH", socialSupport: "ADEQUATE" },
     communicationStyle: "Il dolore ipocondrio destro lo fa pensare all'infarto. Serve distinguere colecistite da cuore in parole semplici e spiegare l'eco addome.",
   }),
-  "GASTRO-015": p(48, "M", "Daniele", { heartRate: 74, bloodPressure: "128/80", spo2: 98, temperature: 36.5, respiratoryRate: 14 }, {
+  "GASTRO-015": p(48, "M", "D.", { heartRate: 74, bloodPressure: "128/80", spo2: 98, temperature: 36.5, respiratoryRate: 14 }, {
     healthLiteracy: "MEDIUM", emotionalState: "COLLABORATIVE", adherence: "PARTIAL",
     lifestyleAndSocial: { sleepQuality: "GOOD", stressLevel: "MEDIUM", socialSupport: "ADEQUATE" },
     communicationStyle: "Dispepsia da mesi. Accetta il test H. pylori se si spiega perché non serve subito la PET. Chiede un piano scritto di eradicazione.",
   }),
-  "GASTRO-016": p(50, "F", "Monica", { heartRate: 72, bloodPressure: "122/76", spo2: 98, temperature: 36.4, respiratoryRate: 14 }, {
+  "GASTRO-016": p(50, "F", "M.", { heartRate: 72, bloodPressure: "122/76", spo2: 98, temperature: 36.4, respiratoryRate: 14 }, {
     healthLiteracy: "HIGH", emotionalState: "DEFENSIVE", adherence: "SELF_MEDICATED",
     lifestyleAndSocial: { sleepQuality: "FAIR", stressLevel: "MEDIUM", socialSupport: "STRONG" },
     communicationStyle: "Assume IPP da tre anni 'perché Google dice gastrite cronica'. Resiste alla deprescrizione. Serve Nota AIFA N01 spiegata senza sdegno, con criterio Lyon.",
   }),
-  "GASTRO-017": p(63, "M", "Nicola", { heartRate: 88, bloodPressure: "112/70", spo2: 95, temperature: 36.6, respiratoryRate: 18 }, {
+  "GASTRO-017": p(63, "M", "N.", { heartRate: 88, bloodPressure: "112/70", spo2: 95, temperature: 36.6, respiratoryRate: 18 }, {
     healthLiteracy: "MEDIUM", emotionalState: "PASSIVE", adherence: "PARTIAL",
     lifestyleAndSocial: { sleepQuality: "POOR", stressLevel: "MEDIUM", socialSupport: "LIMITED" },
     communicationStyle: "In degenza, accetta le procedure se spiegate in una frase. Il gergo Baveno/HVPG lo spaventa senza migliorare la comprensione.",
   }),
-  "GASTRO-018": p(51, "M", "Rocco", { heartRate: 124, bloodPressure: "96/58", spo2: 94, temperature: 38.2, respiratoryRate: 26 }, {
+  "GASTRO-018": p(51, "M", "R.", { heartRate: 124, bloodPressure: "96/58", spo2: 94, temperature: 38.2, respiratoryRate: 26 }, {
     healthLiteracy: "LOW", emotionalState: "OPPOSITIONAL", adherence: "NON_COMPLIANT",
     lifestyleAndSocial: { sleepQuality: "POOR", stressLevel: "HIGH", socialSupport: "ISOLATED" },
     communicationStyle: "Rifiuta il ricovero ('è solo una colica'). Il paternalismo aumenta la fuga. Serve micro-rassicurazione e spiegare perché la TC non è immediata (IAP/APA).",
   }),
-  "GASTRO-019": p(70, "F", "Assunta", { heartRate: 112, bloodPressure: "100/60", spo2: 93, temperature: 38.6, respiratoryRate: 22 }, {
+  "GASTRO-019": p(70, "F", "A.", { heartRate: 112, bloodPressure: "100/60", spo2: 93, temperature: 38.6, respiratoryRate: 22 }, {
     healthLiteracy: "LOW", emotionalState: "ANXIOUS", adherence: "FULL",
     lifestyleAndSocial: { sleepQuality: "POOR", stressLevel: "HIGH", socialSupport: "LIMITED" },
     communicationStyle: "Confusa, febbrile. Il caregiver chiede 'è peritonite?'. Serve spiegare la paracentesi diagnostica come urgenza, non come invasività inutile.",
   }),
-  "GASTRO-020": p(31, "M", "Lorenzo", { heartRate: 86, bloodPressure: "122/74", spo2: 98, temperature: 37.2, respiratoryRate: 16 }, {
+  "GASTRO-020": p(31, "M", "L.", { heartRate: 86, bloodPressure: "122/74", spo2: 98, temperature: 37.2, respiratoryRate: 16 }, {
     healthLiteracy: "HIGH", emotionalState: "DEFENSIVE", adherence: "PARTIAL",
     lifestyleAndSocial: { sleepQuality: "FAIR", stressLevel: "HIGH", socialSupport: "ADEQUATE" },
     communicationStyle: "Si vergogna della fistola perianale. Il tono burocratico lo fa rimandare. Funziona riservatezza, RM/colonscopia spiegate e piano ECCO.",
   }),
-  "GASTRO-021": p(44, "F", "Ilaria", { heartRate: 74, bloodPressure: "118/72", spo2: 98, temperature: 36.4, respiratoryRate: 14 }, {
+  "GASTRO-021": p(44, "F", "I.", { heartRate: 74, bloodPressure: "118/72", spo2: 98, temperature: 36.4, respiratoryRate: 14 }, {
     healthLiteracy: "HIGH", emotionalState: "COLLABORATIVE", adherence: "FULL",
     lifestyleAndSocial: { sleepQuality: "GOOD", stressLevel: "MEDIUM", socialSupport: "STRONG" },
     communicationStyle: "Chiede intervalli di sorveglianza e rischio displasia. Apprezza numeri e linee guida ECCO; odia il 'stia tranquilla' senza dati.",
   }),
-  "GASTRO-022": p(39, "F", "Martina", { heartRate: 80, bloodPressure: "116/74", spo2: 98, temperature: 36.6, respiratoryRate: 16 }, {
+  "GASTRO-022": p(39, "F", "M.", { heartRate: 80, bloodPressure: "116/74", spo2: 98, temperature: 36.6, respiratoryRate: 16 }, {
     healthLiteracy: "CYBERCHONDRIA_AI", emotionalState: "ANXIOUS", adherence: "SELF_MEDICATED",
     lifestyleAndSocial: { sleepQuality: "FAIR", stressLevel: "HIGH", socialSupport: "STRONG" },
     communicationStyle: "Assume curcuma e 'detox' da influencer. Porta stampe su DILI. Se si deride l'integratore, si chiude. Serve validare e fermare il prodotto secondo EASL, senza PET difensiva.",
   }),
-  "GASTRO-023": p(67, "M", "Giovanni", { heartRate: 78, bloodPressure: "138/84", spo2: 97, temperature: 36.5, respiratoryRate: 16 }, {
+  "GASTRO-023": p(67, "M", "G.", { heartRate: 78, bloodPressure: "138/84", spo2: 97, temperature: 36.5, respiratoryRate: 16 }, {
     healthLiteracy: "MEDIUM", emotionalState: "ANXIOUS", adherence: "FULL",
     lifestyleAndSocial: { sleepQuality: "FAIR", stressLevel: "HIGH", socialSupport: "ADEQUATE" },
     communicationStyle: "Ha notato sangue occulto e pensa al padre morto di K. Serve SPIKES-Perception prima dello staging. Il gergo TNM senza preparazione aumenta l'ansia.",
   }),
-  "GASTRO-024": p(71, "M", "Alfonso", { heartRate: 82, bloodPressure: "132/80", spo2: 96, temperature: 36.4, respiratoryRate: 16 }, {
+  "GASTRO-024": p(71, "M", "A.", { heartRate: 82, bloodPressure: "132/80", spo2: 96, temperature: 36.4, respiratoryRate: 16 }, {
     healthLiteracy: "LOW", emotionalState: "PASSIVE", adherence: "PARTIAL",
     lifestyleAndSocial: { sleepQuality: "POOR", stressLevel: "MEDIUM", socialSupport: "LIMITED" },
     communicationStyle: "Dispepsia e calo ponderale minimizzati. Accetta l'EGDS se il figlio è presente. Frasi corte, niente acronimi ESMO.",
   }),
-  "GASTRO-025": p(18, "M", "Samuele", { heartRate: 72, bloodPressure: "118/70", spo2: 99, temperature: 36.4, respiratoryRate: 14 }, {
+  "GASTRO-025": p(18, "M", "S.", { heartRate: 72, bloodPressure: "118/70", spo2: 99, temperature: 36.4, respiratoryRate: 14 }, {
     healthLiteracy: "CYBERCHONDRIA_AI", emotionalState: "ANXIOUS", adherence: "PARTIAL",
     lifestyleAndSocial: { sleepQuality: "POOR", stressLevel: "HIGH", socialSupport: "STRONG" },
     communicationStyle: "Studente, ha chiesto a un chatbot se il gonfiore è Crohn o tumore. Pretende colonscopia e RM. Roma IV: ascolto aperto, criteri di allarme, no over-testing.",
   }),
-  "GASTRO-026": p(52, "F", "Cristina", { heartRate: 76, bloodPressure: "124/78", spo2: 98, temperature: 36.4, respiratoryRate: 14 }, {
+  "GASTRO-026": p(52, "F", "C.", { heartRate: 76, bloodPressure: "124/78", spo2: 98, temperature: 36.4, respiratoryRate: 14 }, {
     healthLiteracy: "HIGH", emotionalState: "DEFENSIVE", adherence: "NON_COMPLIANT",
     lifestyleAndSocial: { sleepQuality: "FAIR", stressLevel: "MEDIUM", socialSupport: "ADEQUATE" },
     communicationStyle: "Dice di essere 'senza glutine' ma concede tracce. Il tono inquisitorio irrigidisce. Serve re-biopsia e diario alimentare come alleanza, non come processo.",
   }),
-  "GASTRO-027": p(46, "F", "Elisa", { heartRate: 74, bloodPressure: "120/76", spo2: 98, temperature: 36.5, respiratoryRate: 14 }, {
+  "GASTRO-027": p(46, "F", "E.", { heartRate: 74, bloodPressure: "120/76", spo2: 98, temperature: 36.5, respiratoryRate: 14 }, {
     healthLiteracy: "MEDIUM", emotionalState: "DEFENSIVE", adherence: "PARTIAL",
     lifestyleAndSocial: { sleepQuality: "GOOD", stressLevel: "MEDIUM", socialSupport: "ADEQUATE" },
     communicationStyle: "Ha già fallito una terapia e dubita del medico. Maastricht rescue va spiegato come piano B evidence-based, non come colpa della paziente.",
   }),
-  "GASTRO-028": p(42, "F", "Nadia", { heartRate: 92, bloodPressure: "110/68", spo2: 97, temperature: 37.1, respiratoryRate: 18 }, {
+  "GASTRO-028": p(42, "F", "N.", { heartRate: 92, bloodPressure: "110/68", spo2: 97, temperature: 37.1, respiratoryRate: 18 }, {
     healthLiteracy: "HIGH", emotionalState: "ANXIOUS", adherence: "FULL",
     lifestyleAndSocial: { sleepQuality: "POOR", stressLevel: "HIGH", socialSupport: "STRONG" },
     communicationStyle: "Ittero e paura del trapianto. Chiede percentuali. Serve SPIKES (Perception/Emotions) e work-up EASL senza catastrophizzare.",
   }),
-  "GASTRO-029": p(64, "M", "Franco", { heartRate: 88, bloodPressure: "128/78", spo2: 95, temperature: 36.6, respiratoryRate: 18 }, {
+  "GASTRO-029": p(64, "M", "F.", { heartRate: 88, bloodPressure: "128/78", spo2: 95, temperature: 36.6, respiratoryRate: 18 }, {
     healthLiteracy: "LOW", emotionalState: "PASSIVE", adherence: "PARTIAL",
     lifestyleAndSocial: { sleepQuality: "POOR", stressLevel: "MEDIUM", socialSupport: "LIMITED" },
     communicationStyle: "Calo ponderale avanzato, parla poco. Il caregiver decide. Cattive notizie: setting riservato, invita a chiedere quanto vuole sapere (SPIKES).",
   }),
-  "GASTRO-030": p(85, "F", "Giuseppina", { heartRate: 86, bloodPressure: "142/78", spo2: 94, temperature: 36.3, respiratoryRate: 18 }, {
+  "GASTRO-030": p(85, "F", "G.", { heartRate: 86, bloodPressure: "142/78", spo2: 94, temperature: 36.3, respiratoryRate: 18 }, {
     healthLiteracy: "LOW", emotionalState: "PASSIVE", adherence: "FULL",
     lifestyleAndSocial: { sleepQuality: "POOR", stressLevel: "LOW", socialSupport: "ADEQUATE" },
     communicationStyle: "Grande anziana, si affida alla nipote. Evitare aggressività diagnostica (PET, colonscopia ripetuta) senza bilancio geriatrico. Linguaggio lento e rispettoso.",

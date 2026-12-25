@@ -2,7 +2,7 @@
   "id": "EMERG-009",
   "code": "EMERG-009",
   "title": "Donna di 40 anni con dispnea improvvisa e pressione 85/50",
-  "description": "Sara, 40 anni, dispnea improvvisa, contraccettivo orale, nessun pneumotorace clinico, nessuna anafilassi. Parametri: PA 85/50 mmHg, FC 120 bpm, FR 30 atti/min, SpO2 88% in aria, temperatura 36.5. Nessun segno di emorragia. I familiari non sono in pronto soccorso.",
+  "description": "S., 40 anni, dispnea improvvisa, contraccettivo orale, nessun pneumotorace clinico, nessuna anafilassi. Parametri: PA 85/50 mmHg, FC 120 bpm, FR 30 atti/min, SpO2 88% in aria, temperatura 36.5. Nessun segno di emorragia. I familiari non sono in pronto soccorso.",
   "difficulty": "HARD",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -22,7 +22,7 @@
   ],
   "timeLimitMinutes": 25,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono Sara, ho 40 anni. Mi manca il fiato all'improvviso e la pressione e bassa. Prendo la pillola. Non aspettate mia madre per curarmi. Non inventate una dose che il testo non ha.",
+  "patientPrompt": "Sono S., ho 40 anni. Mi manca il fiato all'improvviso e la pressione e bassa. Prendo la pillola. Non aspettate mia madre per curarmi. Non inventate una dose che il testo non ha.",
   "correctSolution": "Ossigeno ad alti flussi. ECG per escludere la sindrome coronarica e cercare il sovraccarico destro. Eco al letto. Eparina 80 UI/kg endovena durante il percorso diagnostico, perche non c'e emorragia. Angio-TC per confermare. Se deteriora in fretta, trombolisi di salvataggio senza inventare la molecola. Non aspettare i familiari.",
   "goldStandardPath": [
     "ecg",
@@ -407,7 +407,7 @@
       "type": "decision",
       "phase": "terapia",
       "title": "La madre",
-      "prompt": "La madre chiede di non anticoagulare finche non arriva. Sara e lucida ma ipotesa. La madre non c'e. Aspetti?",
+      "prompt": "La madre chiede di non anticoagulare finche non arriva. S. e lucida ma ipotesa. La madre non c'e. Aspetti?",
       "cost": 0,
       "score": 14,
       "choices": [

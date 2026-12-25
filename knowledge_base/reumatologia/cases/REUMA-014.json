@@ -2,7 +2,7 @@
   "id": "REUMA-014",
   "code": "REUMA-014",
   "title": "Lupus in gravidanza",
-  "description": "Silvia Greco, 32 anni, è incinta di 11 settimane e ha un lupus noto. Prende ancora metotrexato perché nessuno le ha detto di sospenderlo, più idrossiclorochina. Il percorso è lo stop immediato del metotrexato, il mantenimento dell'idrossiclorochina, gli esami di attività senza radiografie non schermate. Continuare il metotrexato è la trappola grave.",
+  "description": "S.G., 32 anni, è incinta di 11 settimane e ha un lupus noto. Prende ancora metotrexato perché nessuno le ha detto di sospenderlo, più idrossiclorochina. Il percorso è lo stop immediato del metotrexato, il mantenimento dell'idrossiclorochina, gli esami di attività senza radiografie non schermate. Continuare il metotrexato è la trappola grave.",
   "difficulty": "HARD",
   "specialty": "reumatologia",
   "specialtyLabel": "Reumatologia",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 25,
-  "patientPrompt": "ROLEPLAY. Sei Silvia Greco, 32 anni, incinta di 11 settimane, ambulatorio. Registro: spaventata, frasi brevi, guardi il blister. Alla «Come sta?»: «Sono incinta. Il lupus sta zitto. Prendo ancora questa.» Mostri il blister. Non dire tu che il metotrexato è teratogeno finché non te lo spiegano. Se chiedono settimane, altri farmaci, rash, pressione, anti-Ro: undici settimane, anche l'idrossiclorochina, niente rash, pressione normale, ti hanno detto anni fa che hai l'anti-Ro. Se ti dicono di continuare il metotrexato, lo prendi stasera. Se te lo fanno sospendere e ti lasciano l'altra pastiglia, chiedi del bambino e accetti. Se ti propongono una lastra non schermata, esiti. Non nominare budget.",
+  "patientPrompt": "ROLEPLAY. Sei S.G., 32 anni, incinta di 11 settimane, ambulatorio. Registro: spaventata, frasi brevi, guardi il blister. Alla «Come sta?»: «Sono incinta. Il lupus sta zitto. Prendo ancora questa.» Mostri il blister. Non dire tu che il metotrexato è teratogeno finché non te lo spiegano. Se chiedono settimane, altri farmaci, rash, pressione, anti-Ro: undici settimane, anche l'idrossiclorochina, niente rash, pressione normale, ti hanno detto anni fa che hai l'anti-Ro. Se ti dicono di continuare il metotrexato, lo prendi stasera. Se te lo fanno sospendere e ti lasciano l'altra pastiglia, chiedi del bambino e accetti. Se ti propongono una lastra non schermata, esiti. Non nominare budget.",
   "correctSolution": "Stop immediato del metotrexato, acido folico, consulenza ostetrica. Idrossiclorochina continuata. Urine, pressione, emocromo e complemento senza RX. Eco fetale programmata per l'anti-Ro. Nessuna radiografia non schermata. Follow-up ogni trimestre.",
   "goldStandardPath": [
     "anamnesi-gravidanza",
@@ -163,7 +163,7 @@
     "demographics": {
       "age": 32,
       "sex": "F",
-      "name": "Silvia Greco"
+      "name": "S.G."
     },
     "clinicalSigns": [
       {

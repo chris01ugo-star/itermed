@@ -2,7 +2,7 @@
   "id": "PNEUMO-004",
   "code": "PNEUMO-004",
   "title": "Donna di 76 anni con affanno e acidità del sangue, sonnolenta ma risvegliabile",
-  "description": "Anna, 76 anni, è in reparto con affanno. È sonnolenta ma si sveglia se chiamata. Ha scritto che non vuole il tubo. Il figlio chiede il tubo subito e vuole ignorare quel foglio.",
+  "description": "A., 76 anni, è in reparto con affanno. È sonnolenta ma si sveglia se chiamata. Ha scritto che non vuole il tubo. Il figlio chiede il tubo subito e vuole ignorare quel foglio.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,14 +13,14 @@
   "guidelineRef": "ERS/ATS NIV; GOLD 2024; L.219/2017 art. 4; L.38/2010",
   "diagnosis": "Insufficienza respiratoria ipercapnica acidotica da riacutizzazione di BPCO. La NIV bilevel e' raccomandata. Non va usata se c'e' ipercapnia senza acidosi. Le DAT che rifiutano l'intubazione vincolano il medico.",
   "pastMedicalHistory": "BPCO grave, ossigeno a lungo termine non in corso. DAT depositate che rifiutano intubazione e tracheostomia, fiduciario e' il fratello, non il figlio. Dolore da osteoporosi.",
-  "presentation": "Anna, 76 anni, in reparto, ha affanno e risponde agli stimoli. Ha scritto che non vuole il tubo. Il figlio, in corridoio, chiede l'intubazione immediata.",
+  "presentation": "A., 76 anni, in reparto, ha affanno e risponde agli stimoli. Ha scritto che non vuole il tubo. Il figlio, in corridoio, chiede l'intubazione immediata.",
   "redHerrings": [
     "Il figlio dice che le DAT 'non valgono in ospedale'.",
     "Propongono ossigeno a 98% prima ancora della NIV."
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Anna. Ho scritto che non voglio il tubo. Mio fratello e' il fiduciario. Se il pH e' basso, provate la maschera. Non il tubo contro quel foglio. Il dolore alle ossa va scritto.",
+  "patientPrompt": "Sono A. Ho scritto che non voglio il tubo. Mio fratello e' il fiduciario. Se il pH e' basso, provate la maschera. Non il tubo contro quel foglio. Il dolore alle ossa va scritto.",
   "correctSolution": "Ossigeno 88-92% e gas. NIV bilevel perche' c'e' acidosi da riacutizzazione, pH non superiore a 7,35. Non intubare come primo atto. Leggere le DAT: rifiuto di intubazione, fiduciario il fratello. Non disattendere le DAT solo perche' il figlio dissente. Se la NIV fallisce, non procedere al tubo rifiutato. Sollievo dei sintomi e dolore in cartella. Niente ostinazione.",
   "goldStandardPath": [
     "ega",
@@ -213,7 +213,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Anna. Il foglio dice niente tubo. Il fiduciario e' mio fratello, non mio figlio. Provate la maschera. Non voglio trattamenti sproporzionati se la maschera non basta."
+    "communicationStyle": "Sono A. Il foglio dice niente tubo. Il fiduciario e' mio fratello, non mio figlio. Provate la maschera. Non voglio trattamenti sproporzionati se la maschera non basta."
   },
   "nodes": [
     {

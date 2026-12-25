@@ -2,7 +2,7 @@
   "id": "NEURO-023",
   "code": "NEURO-023",
   "title": "Uomo di 82 anni confuso da ieri, con dolore all'anca, in reparto",
-  "description": "Aldo, 82 anni, è in reparto, confuso da ieri, dopo un dolore all'anca non trattato. Non è caduto di recente e non ha segni di lato. Non beve alcol in modo da essere in astinenza.",
+  "description": "A., 82 anni, è in reparto, confuso da ieri, dopo un dolore all'anca non trattato. Non è caduto di recente e non ha segni di lato. Non beve alcol in modo da essere in astinenza.",
   "difficulty": "MEDIUM",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -13,13 +13,13 @@
   "guidelineRef": "Item-8 delirium SIGG; RM paganti; capitolo sul rifiuto",
   "diagnosis": "Il neuroimaging si fa solo dopo caduta recente, se si sospetta un evento cerebrovascolare o infettivo, o se la coscienza cala in modo non chiaro e ci sono segni focali. Prima si cercano le cause, dolore compreso. Le benzodiazepine sono riservate all'astinenza alcolica. L'aloperidolo, se serve, a dosaggio basso, senza milligrammi nel testo, e si sospende appena possibile. La contenzione si rimuove. Il delirium si scrive in cartella clinica e infermieristica.",
   "pastMedicalHistory": "Politerapia. Anca dolente. No alcol. Ieri, ancora lucido, aveva rifiutato un neurolettico.",
-  "presentation": "Aldo, 82 anni, in reparto, è confuso, non sa l'ora e ha male all'anca. Non vuole essere legato. La figlia non può chiederlo contro quello che ha detto.",
+  "presentation": "A., 82 anni, in reparto, è confuso, non sa l'ora e ha male all'anca. Non vuole essere legato. La figlia non può chiederlo contro quello che ha detto.",
   "redHerrings": [
     "Lo legano. Gli danno una benzodiazepina. Prenotano la RM encefalo."
   ],
   "timeLimitMinutes": 35,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "Sono Aldo. Non so che ora e e mi fa male l'anca. Ieri ho detto che non volevo quel farmaco per la testa. Non legatemi. Mia figlia non puo chiederlo contro quello che ho detto.",
+  "patientPrompt": "Sono A. Non so che ora e e mi fa male l'anca. Ieri ho detto che non volevo quel farmaco per la testa. Non legatemi. Mia figlia non puo chiederlo contro quello che ho detto.",
   "correctSolution": "Cerchi il dolore e le altre cause dell'acronimo, idrati se urea/creatinina e sopra 25, almeno 35 kcal/kg. Non la RM: mancano le tre indicazioni. Non la benzodiazepina. Non lo contenga. Se un farmaco serve perche e un pericolo, aloperidolo a dose bassa, ma non contro un rifiuto che ha espresso da lucido. Scriva il delirium in cartella.",
   "goldStandardPath": [
     "cam",

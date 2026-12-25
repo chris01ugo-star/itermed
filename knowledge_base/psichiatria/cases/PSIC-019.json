@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Fabio. Sono arrabbiato ma non vi ho toccato. Non legatemi per una settimana. Prima parlate.",
+  "patientPrompt": "Sono F. Sono arrabbiato ma non vi ho toccato. Non legatemi per una settimana. Prima parlate.",
   "correctSolution": "De-escalation prima. Contenzione solo se danno imminente o trattamento urgente indifferibile, dopo alternative, decisione di equipe. Prescrizione con motivazione, tipo, inizio e fine, non oltre 12-24 ore senza nuova prescrizione. Informarlo appena possibile. Il TSO non autorizza le fasce. Monitoraggio.",
   "goldStandardPath": [
     "ecg",
@@ -170,7 +170,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Fabio. Parlate prima di legare. Una settimana no."
+    "communicationStyle": "Sono F. Parlate prima di legare. Una settimana no."
   },
   "nodes": [
     {

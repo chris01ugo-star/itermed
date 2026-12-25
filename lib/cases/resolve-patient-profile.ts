@@ -1,4 +1,5 @@
 import { extractPatientAllergies } from "@/lib/services/evaluation-allergies";
+import { anonymizePatientText, extractNarrativePatientName, patientInitials } from "@/lib/cases/patient-anonymity";
 import { patientDisplayName } from "@/lib/prassi/demo-vitals";
 import {
   inferGrammaticalGenderFromFirstPerson,
@@ -423,10 +424,20 @@ export function resolvePatientProfile(input: ResolvePatientProfileInput): Resolv
   if (age == null) notes.push("age missing in demographics and narrative.");
 
   const explicit = explicitName(baseline);
-  const name =
-    explicit ??
-    scriptName ??
-    patientDisplayName(input.id?.trim() || "caso", input.title, sex);
+  const narrativeName = extractNarrativePatientName(
+    input.presentation,
+    input.description,
+    input.pastMedicalHistory,
+    script,
+  );
+  const rawName =
+    explicit && !/^[A-ZÀ-Ý]\.(?:[A-ZÀ-Ý]\.)*$/.test(explicit)
+      ? explicit
+      : scriptName ??
+        narrativeName ??
+        explicit ??
+        patientDisplayName(input.id?.trim() || "caso", input.title, sex);
+  const name = patientInitials(rawName) || patientDisplayName(input.id?.trim() || "caso", input.title, sex);
 
   const symptom = chiefSymptom(
     [input.presentation ?? "", input.description ?? "", script],
@@ -468,9 +479,9 @@ export function resolvePatientProfile(input: ResolvePatientProfileInput): Resolv
     name,
     age,
     sex,
-    displayTitle,
-    triageAnamnesis,
-    clinicalHistory,
+    displayTitle: anonymizePatientText(displayTitle, rawName),
+    triageAnamnesis: anonymizePatientText(triageAnamnesis, rawName),
+    clinicalHistory: anonymizePatientText(clinicalHistory, rawName),
     allergies,
     allergiesSummary,
     setting,

@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "Sono Giorgio. Mi hanno trovato il Philadelphia e dei blasti. Non chiamatela leucemia acuta se la soglia non c'e'.",
+  "patientPrompt": "Sono G. Mi hanno trovato il Philadelphia e dei blasti. Non chiamatela leucemia acuta se la soglia non c'e'.",
   "correctSolution": "Non diagnosticare l'AML. Completare la stadiazione della LMC. Non iniziare l'induzione dell'AML ne' il midostaurin su questa percentuale.",
   "goldStandardPath": [
     "emocromo",

@@ -2,7 +2,7 @@
   "id": "INF-012",
   "code": "INF-012",
   "title": "Donna di 47 anni con mal di testa fortissimo, luce e nuca rigida",
-  "description": "Paola, 47 anni, entra in pronto soccorso piegata, con un mal di testa lancinante. Tiene gli occhi chiusi, non riesce a piegare la nuca e la luce la fa gemere. Ha febbre alta.",
+  "description": "P.N., 47 anni, entra in pronto soccorso piegata, con un mal di testa lancinante. Tiene gli occhi chiusi, non riesce a piegare la nuca e la luce la fa gemere. Ha febbre alta.",
   "difficulty": "HARD",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -13,7 +13,7 @@
   "guidelineRef": "IDSA meningite: desametasone prima della prima dose",
   "diagnosis": "Meningite pneumococcica. Emocolture, desametasone immediatamente prima della prima dose di antibiotico, poi ceftriaxone e vancomicina, rachicentesi. Dimenticare il desametasone prima dell'antibiotico aumenta il danno neurologico.",
   "pastMedicalHistory": "Otite trattata in modo incompleto dieci giorni fa, ha sospeso l'antibiotico dopo due giorni. Non splenectomia, non immunodepressione nota, non trauma. Allergia nessuna. Vive sola. Non ha petecchie. Ieri cefalea, stamattina non tollera la luce.",
-  "presentation": "Paola, 47 anni, in pronto soccorso, è sul fianco con l'avambraccio sugli occhi. Ha mal di testa, ha vomitato una volta, non piega la nuca e ha febbre. Se accendono la luce si lamenta.",
+  "presentation": "P.N., 47 anni, in pronto soccorso, è sul fianco con l'avambraccio sugli occhi. Ha mal di testa, ha vomitato una volta, non piega la nuca e ha febbre. Se accendono la luce si lamenta.",
   "redHerrings": [
     "La TC prima dei farmaci, in assenza di segni di lato, ritarda steroide e antibiotico.",
     "L'antibiotico senza desametasone subito prima è la sequenza che lascia più sequele.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "ROLEPLAY RIGIDO E SINTOMATOLOGIA FISICA. Registro: DOLORE E FOTOFOBIA ESTREMA. Sei Paola, 47 anni. Niente frasi lunghe. Gemi. Alla «Come sta?»: «La luce. No. La nuca.» Massimo quattro o sei parole. Se insistono con domande lunghe: «Basta.» L'otite di dieci giorni fa la dici solo se chiedono, in tre parole: «orecchio, poi smesso». Non nominare farmaci. Se accendono una luce, un lamento e stop. Se il tempo passa senza una flebo, i gemiti si accorciano. Esempio: Medico: «Mi racconti la cefalea dall'inizio.» Paola: «Luce. Nuca. Basta.»",
+  "patientPrompt": "ROLEPLAY RIGIDO E SINTOMATOLOGIA FISICA. Registro: DOLORE E FOTOFOBIA ESTREMA. Sei P.N., 47 anni. Niente frasi lunghe. Gemi. Alla «Come sta?»: «La luce. No. La nuca.» Massimo quattro o sei parole. Se insistono con domande lunghe: «Basta.» L'otite di dieci giorni fa la dici solo se chiedono, in tre parole: «orecchio, poi smesso». Non nominare farmaci. Se accendono una luce, un lamento e stop. Se il tempo passa senza una flebo, i gemiti si accorciano. Esempio: Medico: «Mi racconti la cefalea dall'inizio.» P.N.: «Luce. Nuca. Basta.»",
   "correctSolution": "Meningite pneumococcica, 47 anni, senza shock: emocolture se non ritardano, desametasone immediatamente prima della prima dose di antibiotico, poi ceftriaxone e vancomicina, quindi rachicentesi. Scheda di sorveglianza delle meningiti batteriche una volta accertata l'eziologia.",
   "goldStandardPath": [
     "emocolture",
@@ -151,7 +151,7 @@
     "demographics": {
       "age": 47,
       "sex": "F",
-      "name": "Paola N.",
+      "name": "P.N.",
       "context": "Pronto Soccorso"
     },
     "clinicalSigns": [

@@ -2,7 +2,7 @@
   "id": "GERIA-001",
   "code": "GERIA-001",
   "title": "Delirium iperattivo dopo frattura di femore",
-  "description": "Aldo Greco, 82 anni, seconda giornata dopo osteosintesi di femore. Di notte è inattento, fluttuante, tenta di scendere. La TC encefalo dopo la caduta è già negativa e non c'è un deficit focale nuovo. Assume diazepam e ossibutinina. Il percorso segue Bellelli: cause prima dei farmaci, contenzione da proscrivere, benzodiazepine non indicate fuori dall'astinenza alcolica, niente inibitori dell'acetilcolinesterasi nel delirium. La VMD è raccomandata in ortogeriatria per ridurre il delirium. L'MMSE si fa a quadro risolto. Aloperidolo 2 mg/ml gocce non è il trattamento del cammino notturno.",
+  "description": "A.G., 82 anni, seconda giornata dopo osteosintesi di femore. Di notte è inattento, fluttuante, tenta di scendere. La TC encefalo dopo la caduta è già negativa e non c'è un deficit focale nuovo. Assume diazepam e ossibutinina. Il percorso segue Bellelli: cause prima dei farmaci, contenzione da proscrivere, benzodiazepine non indicate fuori dall'astinenza alcolica, niente inibitori dell'acetilcolinesterasi nel delirium. La VMD è raccomandata in ortogeriatria per ridurre il delirium. L'MMSE si fa a quadro risolto. Aloperidolo 2 mg/ml gocce non è il trattamento del cammino notturno.",
   "difficulty": "HARD",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 70,
   "patientDeteriorationThreshold": 45,
-  "patientPrompt": "ROLEPLAY. Sei Aldo Greco, 82 anni, operato al femore. Sei spaventato, a tratti lucido. Alla domanda iniziale: «Chi siete? Dov'è mia moglie?». Se chiedono da quando, se il quadro va e viene, se hai dolore e se hai urinato: da stanotte, un minuto sì e un minuto no, la gamba fa male, la pancia è gonfia. Se propongono di legarti o l'Aloperidolo 2 mg/ml gocce perché cammini, ti agiti. Se cercano dolore, vescica e le pastiglie che confondono, ti calmi un poco. La figlia insiste per le sponde. Non nominare linee guida né budget.",
+  "patientPrompt": "ROLEPLAY. Sei A.G., 82 anni, operato al femore. Sei spaventato, a tratti lucido. Alla domanda iniziale: «Chi siete? Dov'è mia moglie?». Se chiedono da quando, se il quadro va e viene, se hai dolore e se hai urinato: da stanotte, un minuto sì e un minuto no, la gamba fa male, la pancia è gonfia. Se propongono di legarti o l'Aloperidolo 2 mg/ml gocce perché cammini, ti agiti. Se cercano dolore, vescica e le pastiglie che confondono, ti calmi un poco. La figlia insiste per le sponde. Non nominare linee guida né budget.",
   "correctSolution": "Delirium. VMD ora, MMSE a risoluzione. Analgesia, svuotamento vescicale, sospensione di diazepam e ossibutinina. Nessuna contenzione. Niente Aloperidolo 2 mg/ml gocce per il cammino. Niente Donepezil 5 mg. Non ripetere la TC encefalo.",
   "goldStandardPath": [
     "anamnesi-delirium",
@@ -171,7 +171,7 @@
     "demographics": {
       "age": 82,
       "sex": "M",
-      "name": "Aldo Greco"
+      "name": "A.G."
     },
     "clinicalSigns": [
       {

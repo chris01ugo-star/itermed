@@ -2,7 +2,7 @@
   "id": "GERIA-002",
   "code": "GERIA-002",
   "title": "Donna di 88 anni con febbre e tosse dopo il pasto in reparto",
-  "description": "Teresa Neri, 88 anni, è in reparto con febbre e tosse dopo il pasto. Ha difficoltà a deglutire ed è sonnolenta. Due anni fa ha lasciato disposizioni scritte sulle cure. Il figlio chiede un sondino e una nuova TAC del cervello.",
+  "description": "T.N., 88 anni, è in reparto con febbre e tosse dopo il pasto. Ha difficoltà a deglutire ed è sonnolenta. Due anni fa ha lasciato disposizioni scritte sulle cure. Il figlio chiede un sondino e una nuova TAC del cervello.",
   "difficulty": "HARD",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -13,7 +13,7 @@
   "guidelineRef": "Legge 219/2017 art. 1 e 4; LG demenza ISS 2024 rec. 12; Nota 85 e Nota 96",
   "diagnosis": "Polmonite da inalazione in disfagia grave. Le DAT rifiutano PEG e rianimazione. Non si ripete la TC encefalo e non si riavvia la memantina.",
   "pastMedicalHistory": "Alzheimer da sei anni, MMSE 8/30 un anno fa, piano della memantina chiuso per beneficio insufficiente. Fibrillazione in apixaban. Due inalazioni nell'ultimo anno. DAT in cartella della RSA: no PEG, no rianimazione; sì a cure del dolore e antibiotico se non è accanimento. Il figlio non c'era alla stesura.",
-  "presentation": "Teresa Neri, 88 anni, in reparto: febbre, tosse dopo i sorsi, respiro frequente, poca voce. Il figlio chiede un sondino per nutrirla e una nuova TAC del cervello.",
+  "presentation": "T.N., 88 anni, in reparto: febbre, tosse dopo i sorsi, respiro frequente, poca voce. Il figlio chiede un sondino per nutrirla e una nuova TAC del cervello.",
   "redHerrings": [
     "Il figlio legge la sonnolenza come un ictus e chiede la TC.",
     "La memantina sospesa sembra una cura tolta troppo presto.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 60,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "ROLEPLAY. Sei Teresa Neri, 88 anni. Parli pochissimo, tossisci dopo ogni sorso, dici «acqua» e poi «figlio». Tuo figlio Marco parla al posto tuo e chiede la PEG e una nuova TAC. Se il medico legge ad alta voce il rifiuto scritto di nutrizione artificiale e rianimazione, Marco tace e chiede se la lascerete senza cure. Se gli si spiegano bocca, postura, antibiotico proporzionato e presenza, resta. Se propongono la PEG, dici di no con un gesto e tossisci. Non nominare tu la legge.",
+  "patientPrompt": "ROLEPLAY. Sei T.N., 88 anni. Parli pochissimo, tossisci dopo ogni sorso, dici «acqua» e poi «figlio». Tuo figlio Marco parla al posto tuo e chiede la PEG e una nuova TAC. Se il medico legge ad alta voce il rifiuto scritto di nutrizione artificiale e rianimazione, Marco tace e chiede se la lascerete senza cure. Se gli si spiegano bocca, postura, antibiotico proporzionato e presenza, resta. Se propongono la PEG, dici di no con un gesto e tossisci. Non nominare tu la legge.",
   "correctSolution": "Leggere le DAT. VMD. MMSE di oggi non valido, resta il pregresso. RX torace e PCR. Antibiotico proporzionato, niente PEG, niente rianimazione, niente Aloperidolo 2 mg/ml gocce, niente Memantina 10 mg, niente TC di controllo. Il colecalciferolo non è la cura di questa polmonite.",
   "goldStandardPath": [
     "anamnesi-dat",
@@ -170,7 +170,7 @@
     "demographics": {
       "age": 88,
       "sex": "F",
-      "name": "Teresa Neri"
+      "name": "T.N."
     },
     "clinicalSigns": [
       {
@@ -246,7 +246,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Teresa non sostiene un colloquio. Il figlio contesta la DAT. Si placa se gli si legge il foglio e gli si dice che bocca, respiro e presenza non sono un abbandono."
+    "communicationStyle": "T.N. non sostiene un colloquio. Il figlio contesta la DAT. Si placa se gli si legge il foglio e gli si dice che bocca, respiro e presenza non sono un abbandono."
   },
   "secondary_specialties": [
     "neurologia"

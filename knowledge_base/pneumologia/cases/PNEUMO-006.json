@@ -2,7 +2,7 @@
   "id": "PNEUMO-006",
   "code": "PNEUMO-006",
   "title": "Uomo di 34 anni in guardia medica, non parla a frasi piene",
-  "description": "Luca, 34 anni, è in guardia medica. Da un giorno peggiora, non parla a frasi piene e non è confuso. Qualcuno vuole sedarlo e chiedere una radiografia prima di ogni farmaco.",
+  "description": "L., 34 anni, è in guardia medica. Da un giorno peggiora, non parla a frasi piene e non è confuso. Qualcuno vuole sedarlo e chiedere una radiografia prima di ogni farmaco.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,14 +13,14 @@
   "guidelineRef": "GINA summary; L.219/2017; L.38/2010",
   "diagnosis": "Riacutizzazione moderata. SABA, ossigeno a saturazione 92-95%, ipratropio se la risposta e' incompleta, prednisolone 40-50 mg al mattino per 5-7 giorni. Non radiografia, gas o antibiotico di routine. Non sedativi. Dopo, Track 1 step 4 se disponibile.",
   "pastMedicalHistory": "Asma in solo SABA. Nessuna DAT. Dolore toracico da tosse.",
-  "presentation": "Luca, 34 anni, in guardia medica, non respira bene e non è confuso. Non vuole calmanti. Non vuole l'antibiotico se non serve.",
+  "presentation": "L., 34 anni, in guardia medica, non respira bene e non è confuso. Non vuole calmanti. Non vuole l'antibiotico se non serve.",
   "redHerrings": [
     "Chiede antibiotico perche' ha un po' di raffreddore.",
     "Vogliono i gas arteriosi di routine."
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Luca. Non respiro bene, non sono confuso. Non datemi calmanti. Non voglio l'antibiotico se non serve. Dopo datemi la cura che evita un altro attacco. Scrivete il dolore.",
+  "patientPrompt": "Sono L. Non respiro bene, non sono confuso. Non datemi calmanti. Non voglio l'antibiotico se non serve. Dopo datemi la cura che evita un altro attacco. Scrivete il dolore.",
   "correctSolution": "Valutare la gravita' mentre si inizia SABA e ossigeno. Bersaglio 92-95%. Ipratropio se moderata o risposta incompleta. Prednisolone 40-50 mg per 5-7 giorni. Niente sedativi. Niente radiografia, gas o antibiotico di routine. Trasferire se peggiora. Alla dimissione, ICS-formoterolo MART allo step 4 se disponibile, tecnica e piano, controllo in 2-7 giorni.",
   "goldStandardPath": [
     "spirometria"
@@ -205,7 +205,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Luca. Fatemi respirare, niente calmante e niente antibiotico a caso. Poi voglio la cura che evita il prossimo attacco. Il petto mi fa male quando tossisco."
+    "communicationStyle": "Sono L. Fatemi respirare, niente calmante e niente antibiotico a caso. Poi voglio la cura che evita il prossimo attacco. Il petto mi fa male quando tossisco."
   },
   "nodes": [
     {

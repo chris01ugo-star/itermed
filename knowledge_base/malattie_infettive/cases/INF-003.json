@@ -2,7 +2,7 @@
   "id": "INF-003",
   "code": "INF-003",
   "title": "Urinocoltura positiva e nessun sintomo",
-  "description": "Giorgio N., 68 anni, diabetico, catetere a permanenza. L'urinocoltura fatta «di controllo» cresce E. coli. Non ha disuria, febbre né dolore.",
+  "description": "G.N., 68 anni, diabetico, catetere a permanenza. L'urinocoltura fatta «di controllo» cresce E. coli. Non ha disuria, febbre né dolore.",
   "difficulty": "MEDIUM",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
-  "patientPrompt": "Sei Giorgio, 68 anni. Stai bene, non bruci e non hai febbre. Se ti dicono che nelle urine c'è un batterio, chiedi se devi prendere una compressa pur stando bene.",
+  "patientPrompt": "Sei G.N., 68 anni. Stai bene, non bruci e non hai febbre. Se ti dicono che nelle urine c'è un batterio, chiedi se devi prendere una compressa pur stando bene.",
   "correctSolution": "Non tratti. Diabete, catetere e MDR asintomatico non sono indicazioni. Non dai l'antibiotico al cambio del catetere. La sola piuria non indica la coltura.",
   "goldStandardPath": [
     "urinocoltura",
@@ -116,7 +116,7 @@
     "demographics": {
       "age": 68,
       "sex": "M",
-      "name": "Giorgio N.",
+      "name": "G.N.",
       "context": "REPARTO"
     },
     "clinicalSigns": [

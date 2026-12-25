@@ -1,6 +1,6 @@
 {
   "title": "Uomo 38 anni con dilatazione ventricolare di sospetta origine genetica",
-  "description": "Marco è un uomo di 38 anni che si presenta in reparto con affaticamento marcato e difficoltà respiratorie. Riferisce di avere avuto episodi di palpitazioni e di sentirsi stanco anche dopo sforzi minimi. Negli ultimi mesi ha notato un aumento di peso e un gonfiore alle caviglie. Non ha una storia di malattie cardiache in famiglia, ma ha una storia di ipertensione controllata.",
+  "description": "M. è un uomo di 38 anni che si presenta in reparto con affaticamento marcato e difficoltà respiratorie. Riferisce di avere avuto episodi di palpitazioni e di sentirsi stanco anche dopo sforzi minimi. Negli ultimi mesi ha notato un aumento di peso e un gonfiore alle caviglie. Non ha una storia di malattie cardiache in famiglia, ma ha una storia di ipertensione controllata.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "ecg",
@@ -114,7 +114,7 @@
     }
   },
   "correctSolution": "Cardiomiopatia dilatativa: ECG, NT-proBNP, eco, rene, elettroliti, radiografia. Informazione su evoluzione e cure. Non colonscopia e non PET.",
-  "patientPrompt": "Mi chiamo Marco e Ho 38 anni. Sono venuto qui perché mi sento molto stanco e ho difficoltà a respirare. Ho notato che mi gonfio alle caviglie e che il mio cuore batte in modo strano. Non so cosa mi stia succedendo.",
+  "patientPrompt": "Mi chiamo M. e Ho 38 anni. Sono venuto qui perché mi sento molto stanco e ho difficoltà a respirare. Ho notato che mi gonfio alle caviglie e che il mio cuore batte in modo strano. Non so cosa mi stia succedendo.",
   "id": "CARDIO-024",
   "code": "CARDIO-024",
   "specialty": "cardiologia",
@@ -126,11 +126,11 @@
   "guidelineRef": "ESC_2023_Cardiomyopathies_Guidelines.pdf",
   "diagnosis": "Cardiomiopatia dilatativa di sospetta origine genetica",
   "pastMedicalHistory": "Ipertensione controllata, nessuna storia di malattie cardiache in famiglia, allergie alimentari.",
-  "presentation": "Il paziente si presenta con una storia di affaticamento e dispnea, aggravata negli ultimi mesi. Ha notato un aumento di peso e un gonfiore alle caviglie. Durante l'esame fisico, si rileva tachicardia e una saturazione di ossigeno bassa. Marco sembra ansioso e affaticato, e riferisce che i sintomi sono peggiorati negli ultimi giorni.",
+  "presentation": "Il paziente si presenta con una storia di affaticamento e dispnea, aggravata negli ultimi mesi. Ha notato un aumento di peso e un gonfiore alle caviglie. Durante l'esame fisico, si rileva tachicardia e una saturazione di ossigeno bassa. M. sembra ansioso e affaticato, e riferisce che i sintomi sono peggiorati negli ultimi giorni.",
   "redHerrings": [
     "Il paziente ha recentemente iniziato a prendere un nuovo farmaco per l'ipertensione, che potrebbe causare effetti collaterali.",
     "Ha anche una storia di allergie alimentari, ma non ha mangiato nulla di nuovo di recente.",
-    "Marco ha un hobby di correre, ma ha smesso di farlo a causa della sua condizione attuale."
+    "M. ha un hobby di correre, ma ha smesso di farlo a causa della sua condizione attuale."
   ],
   "timeLimitMinutes": 25,
   "patientDeteriorationThreshold": 12,
@@ -246,7 +246,7 @@
     {
       "chunkId": "0fcd2244-c075-46b2-86dd-6d345c04e920-891",
       "source": "knowledge_base/cardiologia/clinical/ESC_2023_Cardiomyopathies_Guidelines.pdf",
-      "quote": "type improves prediction of prognosis in non-ischaemic dilated cardiomyopathy. Eur J Heart Fail 2022;24: 1183–1196. https://doi.org/10.1002/ejhf.2514 874. Di Marco A, Brown PF, Bradley J, Nucifora G, Claver E, de Frutos F, et al. Improved risk stratification for ventricular arrhythmias and sudden death in patients with nonis- chemic dilated cardiomyopathy. J Am Coll Cardiol 2021;77:2890–2905. https://doi. org/10.1016/j.jacc.2021.[REDACTED]. Brilakis ES, Shen WK, Hammill SC, Hodge DO, Rea RF, Lex"
+      "quote": "type improves prediction of prognosis in non-ischaemic dilated cardiomyopathy. Eur J Heart Fail 2022;24: 1183–1196. https://doi.org/10.1002/ejhf.2514 874. Di M. A, Brown PF, Bradley J, Nucifora G, Claver E, de Frutos F, et al. Improved risk stratification for ventricular arrhythmias and sudden death in patients with nonis- chemic dilated cardiomyopathy. J Am Coll Cardiol 2021;77:2890–2905. https://doi. org/10.1016/j.jacc.2021.[REDACTED]. Brilakis ES, Shen WK, Hammill SC, Hodge DO, Rea RF, Lex"
     }
   ],
   "auditMetrics": {

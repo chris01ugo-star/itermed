@@ -2,7 +2,7 @@
   "id": "NEURO-009",
   "code": "NEURO-009",
   "title": "TIA e stenosi carotidea 80%: endoarterectomia entro due settimane, niente bypass",
-  "description": "Renato, 69 anni, TIA emisferico ieri. Doppler: stenosi della carotide interna dell'80% sul lato dei sintomi. Non diabetico. Pressione 150/86.",
+  "description": "R., 69 anni, TIA emisferico ieri. Doppler: stenosi della carotide interna dell'80% sul lato dei sintomi. Non diabetico. Pressione 150/86.",
   "difficulty": "MEDIUM",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 35,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "Sono Renato. Ieri ho perso la parola per venti minuti. Accetto l'intervento della carotide se e quello scritto. Non accetto il bypass e non voglio la risonanza del ginocchio.",
+  "patientPrompt": "Sono R. Ieri ho perso la parola per venti minuti. Accetto l'intervento della carotide se e quello scritto. Non accetto il bypass e non voglio la risonanza del ginocchio.",
   "correctSolution": "Endoarterectomia della stenosi 80%, di preferenza entro 2 settimane. Non operi il 40% controlaterale. Non il bypass. Antiaggregante. Niente RM del ginocchio.",
   "goldStandardPath": [
     "doppler-carotide",

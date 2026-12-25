@@ -2,7 +2,7 @@
   "id": "INTMED-017",
   "code": "INTMED-017",
   "title": "Ragazzo di 20 anni con respiro di Kussmaul e glicemia sopra 400",
-  "description": "Andrea, 20 anni, non ha una diagnosi precedente di diabete. Respira in modo ampio e profondo, è assetato e dimagrito da alcune settimane. Parametri: PA 108/64 mmHg, FC 118 bpm, FR 32 atti/min, SpO2 99% in aria ambiente, temperatura 36.7. La glicemia capillare è superiore a 400 mg/dL. Il pH è acido. Il numero esatto di glicemia e di pH non è fissato.",
+  "description": "A., 20 anni, non ha una diagnosi precedente di diabete. Respira in modo ampio e profondo, è assetato e dimagrito da alcune settimane. Parametri: PA 108/64 mmHg, FC 118 bpm, FR 32 atti/min, SpO2 99% in aria ambiente, temperatura 36.7. La glicemia capillare è superiore a 400 mg/dL. Il pH è acido. Il numero esatto di glicemia e di pH non è fissato.",
   "difficulty": "HARD",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -19,7 +19,7 @@
   ],
   "timeLimitMinutes": 40,
   "patientDeteriorationThreshold": 12,
-  "patientPrompt": "Mi chiamo Andrea, ho 20 anni. Bevo tantissimo, ho perso peso e adesso respiro in un modo strano, profondo. Ho paura. Non ho mai avuto il diabete. Non mandatemi a casa con una bottiglia d'acqua. Se mi dite che cosa ho, ditemelo chiaro e chiedetemi che cosa mi spaventa.",
+  "patientPrompt": "Mi chiamo A., ho 20 anni. Bevo tantissimo, ho perso peso e adesso respiro in un modo strano, profondo. Ho paura. Non ho mai avuto il diabete. Non mandatemi a casa con una bottiglia d'acqua. Se mi dite che cosa ho, ditemelo chiaro e chiedetemi che cosa mi spaventa.",
   "correctSolution": "AMD: la terapia insulinica è sempre necessaria nella chetoacidosi, anche nel diabete di tipo 2, e nella sindrome iperosmolare non chetosica (I A). Una malattia con vomito e chetosi può essere una chetoacidosi a rischio di vita e richiede l'intervento medico immediato: il vomito qui non è dichiarato, il quadro acido e la glicemia alta sì. Va garantito un adeguato introito di liquidi e calorie. Chi è in ipoglicemizzanti orali o sola dieta può aver bisogno di insulina temporanea. Il paziente ricoverato va seguito da un medico con esperienza di diabete. Dopo il raggiungimento dell'obiettivo si rivaluta se l'insulina può essere sostituita da farmaci non insulinici: non durante la chetoacidosi. La Nota 100, metformina di prima linea dopo lo stile di vita, non sostituisce l'insulina in questo quadro. Il PDF non dice di correggere il potassio prima dell'insulina.",
   "goldStandardPath": [
     "glicemia",

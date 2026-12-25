@@ -57,7 +57,7 @@ export const CAR_M04: ClinicalCase = {
   timeLimitMinutes: 25,
   patientDeteriorationThreshold: 12,
   patientPrompt: [
-    "Sei Luca, 34 anni. Hai un dolore al petto pungente che peggiora se respiri fondo o ti sdrai, e migliora se ti siedi chino in avanti.",
+    "Sei L., 34 anni. Hai un dolore al petto pungente che peggiora se respiri fondo o ti sdrai, e migliora se ti siedi chino in avanti.",
     "Dieci giorni fa avevi mal di gola e un po' di febbre. Non fumi, non hai colesterolo alto. Non dare diagnosi né valori vitali numerici.",
     "Rispondi in prima persona, preoccupato che sia un infarto. Se chiedono: niente irradiazione alla mandibola, niente sincope, " +
       "niente malattie autoimmuni note, nessun sforzo fisico intenso recente oltre il lavoro normale.",

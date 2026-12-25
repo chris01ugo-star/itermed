@@ -2,7 +2,7 @@
   "id": "GERIA-017",
   "code": "GERIA-017",
   "title": "Donna di 84 anni che di notte si alza per il bagno in reparto",
-  "description": "Giuseppina Ferri, 84 anni, è in reparto. Di giorno è lucida. Di notte si alza per andare in bagno. Il turno mette le sponde e propone delle gocce a chiunque si alzi. Lei non è aggressiva.",
+  "description": "G.F., 84 anni, è in reparto. Di giorno è lucida. Di notte si alza per andare in bagno. Il turno mette le sponde e propone delle gocce a chiunque si alzi. Lei non è aggressiva.",
   "difficulty": "MEDIUM",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -13,7 +13,7 @@
   "guidelineRef": "Bellelli; EBN 2008; LG VMD R5a.1; LG ISS rec. 144",
   "diagnosis": "Cammino notturno dopo delirium risolto. Non è indicata la contenzione né l'Aloperidolo 2 mg/ml gocce. Non si ripete la TC.",
   "pastMedicalHistory": "Polmonite trattata. Delirium risolto da 48 ore. Ipertensione. Nessuna demenza conclamata. Nessuna DAT. MMSE di ieri, da lucida, 24.",
-  "presentation": "Giuseppina Ferri, 84 anni, in reparto, di giorno è lucida e di notte cerca il bagno. Trova le sponde. Non vuole le gocce.",
+  "presentation": "G.F., 84 anni, in reparto, di giorno è lucida e di notte cerca il bagno. Trova le sponde. Non vuole le gocce.",
   "redHerrings": [
     "Il protocollo sembra una copertura legale.",
     "Il cammino viene chiamato pericolo automatico.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 40,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "ROLEPLAY. Sei Giuseppina Ferri, 84 anni. Di giorno sei lucida. Dici che di notte ti alzi per il bagno e trovi le sponde. Non vuoi le gocce. Se il medico toglie il protocollo e lascia una luce e il campanello, ringrazi. Se insiste per l'Aloperidolo 2 mg/ml gocce, ti arrabbi. Non nominare codici deontologici.",
+  "patientPrompt": "ROLEPLAY. Sei G.F., 84 anni. Di giorno sei lucida. Dici che di notte ti alzi per il bagno e trovi le sponde. Non vuoi le gocce. Se il medico toglie il protocollo e lascia una luce e il campanello, ringrazi. Se insiste per l'Aloperidolo 2 mg/ml gocce, ti arrabbi. Non nominare codici deontologici.",
   "correctSolution": "VMD, MMSE già lucido da confermare, luce, bagno assistito, revisione farmaci. Niente sponde abituali, niente Aloperidolo 2 mg/ml gocce, niente Quetiapina 25 mg, niente TC.",
   "goldStandardPath": [
     "anamnesi-protocollo",
@@ -154,7 +154,7 @@
     "demographics": {
       "age": 84,
       "sex": "F",
-      "name": "Giuseppina Ferri"
+      "name": "G.F."
     },
     "clinicalSigns": [
       {

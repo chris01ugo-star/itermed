@@ -2,7 +2,7 @@
   "id": "GERIA-009",
   "code": "GERIA-009",
   "title": "Delirium da anticolinergico",
-  "description": "Pietro Amato, 80 anni, da tre giorni è confuso e secco in bocca. La figlia ha aggiunto un antistaminico per il prurito e continua l'ossibutinina. Non è caduto, non ha segni focali, non è febbrile. Bellelli: rivedere tutte le terapie; il neuroimaging non è indicato senza caduta recente, sospetto ictus o infezione del sistema nervoso, o coscienza ridotta con segni focali. Beers: in demenza e disturbi cognitivi gli antimuscarinici e gli antistaminici di prima generazione peggiorano confusione e agitazione. Non ci sono evidenze per gli inibitori dell'acetilcolinesterasi nel delirium.",
+  "description": "P.A., 80 anni, da tre giorni è confuso e secco in bocca. La figlia ha aggiunto un antistaminico per il prurito e continua l'ossibutinina. Non è caduto, non ha segni focali, non è febbrile. Bellelli: rivedere tutte le terapie; il neuroimaging non è indicato senza caduta recente, sospetto ictus o infezione del sistema nervoso, o coscienza ridotta con segni focali. Beers: in demenza e disturbi cognitivi gli antimuscarinici e gli antistaminici di prima generazione peggiorano confusione e agitazione. Non ci sono evidenze per gli inibitori dell'acetilcolinesterasi nel delirium.",
   "difficulty": "MEDIUM",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 40,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "ROLEPLAY. Sei Pietro Amato, 80 anni, confuso a tratti. Dici che hai sete e che ti prude. Se chiedono le pastiglie nuove: una per il prurito, oltre a quella della vescica. Se propongono la TAC di notte ti spaventi. Se ti dicono di sospendere quelle due pastiglie, la figlia accetta. Non nominare anticolinergico.",
+  "patientPrompt": "ROLEPLAY. Sei P.A., 80 anni, confuso a tratti. Dici che hai sete e che ti prude. Se chiedono le pastiglie nuove: una per il prurito, oltre a quella della vescica. Se propongono la TAC di notte ti spaventi. Se ti dicono di sospendere quelle due pastiglie, la figlia accetta. Non nominare anticolinergico.",
   "correctSolution": "Riconoscere il delirium, VMD, MMSE dopo la risoluzione, sospendere antistaminico e ossibutinina, svuotare la vescica, niente TC, niente Donepezil 5 mg, niente benzodiazepina, Aloperidolo 2 mg/ml gocce solo se diventa un pericolo e comunque non come primo atto.",
   "goldStandardPath": [
     "anamnesi-farmaci",
@@ -161,7 +161,7 @@
     "demographics": {
       "age": 80,
       "sex": "M",
-      "name": "Pietro Amato"
+      "name": "P.A."
     },
     "clinicalSigns": [
       {

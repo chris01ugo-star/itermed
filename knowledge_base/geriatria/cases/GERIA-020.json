@@ -2,7 +2,7 @@
   "id": "GERIA-020",
   "code": "GERIA-020",
   "title": "Frattura di polso e pressione in piedi",
-  "description": "Bruno Galli, 80 anni, è caduto fratturandosi il polso. In piedi la pressione crolla. Assume doxazosina. Beers segnala ipotensione posturale con urapidil e prazosina e ipotensione con la nifedipina; la doxazosina è elencata per ipotensione ortostatica. Non è allettato a lungo e vive a casa: Colecalciferolo (Vitamina D) 25.000 UI senza 25-OH è fuori scenario A. La TC encefalo dopo la caduta, se indicata dal trauma, non si ripete da lucido senza segno focale. Le sponde non sono la prevenzione.",
+  "description": "B.G., 80 anni, è caduto fratturandosi il polso. In piedi la pressione crolla. Assume doxazosina. Beers segnala ipotensione posturale con urapidil e prazosina e ipotensione con la nifedipina; la doxazosina è elencata per ipotensione ortostatica. Non è allettato a lungo e vive a casa: Colecalciferolo (Vitamina D) 25.000 UI senza 25-OH è fuori scenario A. La TC encefalo dopo la caduta, se indicata dal trauma, non si ripete da lucido senza segno focale. Le sponde non sono la prevenzione.",
   "difficulty": "MEDIUM",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "ROLEPLAY. Sei Bruno Galli, 80 anni, ti fa male il polso, sei lucido. Se ti alzi ti gira la testa. Prendi la doxazosina. Vivi a casa. Se propongono di toglierla, accetti. Se propongono vitamina D senza prelievo, chiedi. Se propongono gocce o sponde, rifiuti. Non nominare note.",
+  "patientPrompt": "ROLEPLAY. Sei B.G., 80 anni, ti fa male il polso, sei lucido. Se ti alzi ti gira la testa. Prendi la doxazosina. Vivi a casa. Se propongono di toglierla, accetti. Se propongono vitamina D senza prelievo, chiedi. Se propongono gocce o sponde, rifiuti. Non nominare note.",
   "correctSolution": "VMD, MMSE, pressione in piedi, sospendere la doxazosina, immobilizzare il polso, piano cadute. Niente Colecalciferolo (Vitamina D) 25.000 UI prima del 25-OH. Niente Aloperidolo 2 mg/ml gocce. Niente seconda TC.",
   "goldStandardPath": [
     "anamnesi-polso",
@@ -161,7 +161,7 @@
     "demographics": {
       "age": 80,
       "sex": "M",
-      "name": "Bruno Galli"
+      "name": "B.G."
     },
     "clinicalSigns": [
       {

@@ -2,7 +2,7 @@
   "id": "REUMA-013",
   "code": "REUMA-013",
   "title": "Sindrome di Sjögren",
-  "description": "Marta Esposito, 55 anni, ha secchezza degli occhi e della bocca da un anno, e un gonfiore parotideo andato e venuto. Il percorso è ANA e ENA (anti-SSA/SSB) prima di qualunque biopsia salivare, più lacrime artificiali. La biopsia come primo gesto e i colliri di ciclosporina subito sono le trappole.",
+  "description": "M.E., 55 anni, ha secchezza degli occhi e della bocca da un anno, e un gonfiore parotideo andato e venuto. Il percorso è ANA e ENA (anti-SSA/SSB) prima di qualunque biopsia salivare, più lacrime artificiali. La biopsia come primo gesto e i colliri di ciclosporina subito sono le trappole.",
   "difficulty": "MEDIUM",
   "specialty": "reumatologia",
   "specialtyLabel": "Reumatologia",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "ROLEPLAY. Sei Marta Esposito, 55 anni, ambulatorio. Registro: infastidita dalla sete, educata. Alla «Come sta?»: «Bevo di continuo. Gli occhi bruciano. Ho sempre carie.» Non dire tu Sjögren. Se chiedono bocca, occhi, ghiandole, articolazioni, peso: sete da un anno, sabbia negli occhi, una ghiandola sotto l'orecchio si è gonfiata due volte, niente gonfiore delle mani, peso stabile. Se ti prenotano la biopsia del labbro per prima, esiti. Se ti danno la ciclosporina subito, la preferisci alle lacrime. Se ti spiegano gli esami del sangue e le lacrime come primo passo, accetti. Non nominare budget.",
+  "patientPrompt": "ROLEPLAY. Sei M.E., 55 anni, ambulatorio. Registro: infastidita dalla sete, educata. Alla «Come sta?»: «Bevo di continuo. Gli occhi bruciano. Ho sempre carie.» Non dire tu Sjögren. Se chiedono bocca, occhi, ghiandole, articolazioni, peso: sete da un anno, sabbia negli occhi, una ghiandola sotto l'orecchio si è gonfiata due volte, niente gonfiore delle mani, peso stabile. Se ti prenotano la biopsia del labbro per prima, esiti. Se ti danno la ciclosporina subito, la preferisci alle lacrime. Se ti spiegano gli esami del sangue e le lacrime come primo passo, accetti. Non nominare budget.",
   "correctSolution": "Sjögren. ANA e ENA con anti-SSA prima di ogni biopsia. Lacrime artificiali e igiene dentale. Collirio di ciclosporina solo se l'oculista, dopo, lo indica per un occhio secco che non risponde. Follow-up su ghiandole, denti e sintomi sistemici. Non una biopsia di apertura.",
   "goldStandardPath": [
     "anamnesi-secchezza",
@@ -153,7 +153,7 @@
     "demographics": {
       "age": 55,
       "sex": "F",
-      "name": "Marta Esposito"
+      "name": "M.E."
     },
     "clinicalSigns": [
       {

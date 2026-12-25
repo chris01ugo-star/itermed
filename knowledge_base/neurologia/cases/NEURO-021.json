@@ -2,7 +2,7 @@
   "id": "NEURO-021",
   "code": "NEURO-021",
   "title": "Guillain-Barre: immunoglobuline, non il cortisone",
-  "description": "Pietro, 58 anni, debolezza ascendente da cinque giorni, riflessi assenti, niente febbre. Respiro ancora valido. Deglutisce male i solidi. Non e anticoagulato.",
+  "description": "P., 58 anni, debolezza ascendente da cinque giorni, riflessi assenti, niente febbre. Respiro ancora valido. Deglutisce male i solidi. Non e anticoagulato.",
   "difficulty": "HARD",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 40,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "Sono Pietro. Le gambe non mi reggono e faccio fatica a ingoiare la carne. Accetto le immunoglobuline alla dose scritta. Non voglio il cortisone se il testo dice che non serve. Non voglio una risonanza della testa al posto della cura.",
+  "patientPrompt": "Sono P. Le gambe non mi reggono e faccio fatica a ingoiare la carne. Accetto le immunoglobuline alla dose scritta. Non voglio il cortisone se il testo dice che non serve. Non voglio una risonanza della testa al posto della cura.",
   "correctSolution": "Immunoglobuline 1 g/kg per due giorni oppure 400 mg/kg per cinque giorni. Non il cortisone. Non sommi plasmaferesi e immunoglobuline. Controlli il respiro. Liquidi, e sondino solo se la deglutizione e grave. La rachicentesi e un'indicazione delle poliradicoloneuropatie, non sostituisce la terapia. Niente RM encefalo come cura.",
   "goldStandardPath": [
     "forza-riflessi",

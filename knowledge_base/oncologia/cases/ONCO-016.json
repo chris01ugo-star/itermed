@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Enzo. Ho male al torace e mi manca il fiato. Se serve la toracoscopia ditemelo. Scrivete il dolore. Rifiuto la PET prima della diagnosi.",
+  "patientPrompt": "Sono E. Ho male al torace e mi manca il fiato. Se serve la toracoscopia ditemelo. Scrivete il dolore. Rifiuto la PET prima della diagnosi.",
   "correctSolution": "Toracoscopia se e operabile. Talco sterile se poi serve una pleurodesi del versamento recidivato. Dolore di parete: radioterapia ipofrazionata 3-5 Gy al giorno, da considerare. Consenso e dolore in cartella. Niente PET al posto della diagnosi.",
   "goldStandardPath": [
     "tc",
@@ -162,7 +162,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Enzo. Ho male al torace e mi manca il fiato. Se serve la toracoscopia ditemelo. Scrivete il dolore. Rifiuto la PET prima della diagnosi."
+    "communicationStyle": "Sono E. Ho male al torace e mi manca il fiato. Se serve la toracoscopia ditemelo. Scrivete il dolore. Rifiuto la PET prima della diagnosi."
   },
   "nodes": [
     {

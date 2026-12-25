@@ -1,6 +1,6 @@
 {
   "title": "Uomo 46 anni con febbre e sospetto coinvolgimento valvolare",
-  "description": "Giovanni è un uomo di 46 anni che si presenta in reparto con febbre alta, sudorazione notturna e stanchezza persistente. Riferisce di avere avuto un'infezione dentale qualche settimana fa, trattata con antibiotici, ma i sintomi non sono migliorati. Inoltre, ha notato un gonfiore alle gambe e una leggera difficoltà respiratoria.",
+  "description": "G. è un uomo di 46 anni che si presenta in reparto con febbre alta, sudorazione notturna e stanchezza persistente. Riferisce di avere avuto un'infezione dentale qualche settimana fa, trattata con antibiotici, ma i sintomi non sono migliorati. Inoltre, ha notato un gonfiore alle gambe e una leggera difficoltà respiratoria.",
   "difficulty": "HARD",
   "goldStandardPath": [
     "emocromo",
@@ -74,10 +74,11 @@
     "demographics": {
       "age": 46,
       "sex": "M",
-      "context": "Reparto di Cardiologia"
+      "context": "Reparto di Cardiologia",
+      "name": "G."
     },
     "physicalExam": {
-      "finding": "Giovanni presenta un respiro affannoso, edemi agli arti inferiori, febbre, sudorazione e un soffio cardiaco diastolico udibile. La saturazione di ossigeno è bassa e la frequenza respiratoria è aumentata.",
+      "finding": "G. presenta un respiro affannoso, edemi agli arti inferiori, febbre, sudorazione e un soffio cardiaco diastolico udibile. La saturazione di ossigeno è bassa e la frequenza respiratoria è aumentata.",
       "killipClass": "III"
     },
     "emocromo": {
@@ -125,11 +126,11 @@
   "setting": "REPARTO",
   "guidelineRef": "ESC_2023_Endocarditis_Guidelines.pdf",
   "diagnosis": "Endocardite infettiva su valvola nativa",
-  "pastMedicalHistory": "Giovanni ha una storia di ipertensione e dislipidemia, trattata con farmaci. Non ha mai avuto problemi cardiaci precedenti e non ha una storia di endocardite. Non fuma e consuma alcol occasionalmente.",
-  "presentation": "All'arrivo in reparto, Giovanni appare affaticato e presenta un respiro affannoso. La sua temperatura è elevata e la saturazione di ossigeno è bassa. Durante l'esame obiettivo, si notano edemi agli arti inferiori e un soffio cardiaco diastolico. Il paziente è ansioso e riferisce di avere dolori muscolari e articolari.",
+  "pastMedicalHistory": "G. ha una storia di ipertensione e dislipidemia, trattata con farmaci. Non ha mai avuto problemi cardiaci precedenti e non ha una storia di endocardite. Non fuma e consuma alcol occasionalmente.",
+  "presentation": "All'arrivo in reparto, G. appare affaticato e presenta un respiro affannoso. La sua temperatura è elevata e la saturazione di ossigeno è bassa. Durante l'esame obiettivo, si notano edemi agli arti inferiori e un soffio cardiaco diastolico. Il paziente è ansioso e riferisce di avere dolori muscolari e articolari.",
   "redHerrings": [
     "Il paziente ha recentemente subito un intervento dentale.",
-    "Giovanni ha una storia di ipertensione ben controllata.",
+    "G. ha una storia di ipertensione ben controllata.",
     "Riferisce di aver viaggiato all'estero recentemente, ma non ha avuto contatti con persone malate."
   ],
   "timeLimitMinutes": 30,
@@ -224,7 +225,7 @@
   ],
   "physicalExam": {
     "killipClass": "III",
-    "summary": "Giovanni presenta un respiro affannoso, edemi agli arti inferiori, febbre, sudorazione e un soffio cardiaco diastolico udibile. La saturazione di ossigeno è bassa e la frequenza respiratoria è aumentata."
+    "summary": "G. presenta un respiro affannoso, edemi agli arti inferiori, febbre, sudorazione e un soffio cardiaco diastolico udibile. La saturazione di ossigeno è bassa e la frequenza respiratoria è aumentata."
   },
   "goldPathNarrative": "1) Febbre e soffio. 2) Tre set di emocolture prima dell'antibiotico. 3) Eco. 4) Laboratorio di infiammazione e rene. 5) Antibiotico dopo le colture. 6) Non PET di apertura. 7) Informazione e follow-up.",
   "escCitations": [

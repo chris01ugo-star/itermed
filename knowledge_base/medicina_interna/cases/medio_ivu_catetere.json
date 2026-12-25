@@ -2,7 +2,7 @@
   "id": "INTMED-013",
   "code": "INTMED-013",
   "title": "Donna di 78 anni con catetere vescicale, febbre e confusione ipoattiva",
-  "description": "Adele, 78 anni, portatrice di catetere vescicale a dimora, arriva in pronto soccorso perché da oggi è rallentata, sonnolenta e poco reattiva. La figlia dice che ieri era lucida. Parametri: PA 112/68 mmHg, FC 104 bpm, FR 20 atti/min, SpO2 96% in aria ambiente, temperatura 38.8. Non è in shock.",
+  "description": "A., 78 anni, portatrice di catetere vescicale a dimora, arriva in pronto soccorso perché da oggi è rallentata, sonnolenta e poco reattiva. La figlia dice che ieri era lucida. Parametri: PA 112/68 mmHg, FC 104 bpm, FR 20 atti/min, SpO2 96% in aria ambiente, temperatura 38.8. Non è in shock.",
   "difficulty": "MEDIUM",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -19,7 +19,7 @@
   ],
   "timeLimitMinutes": 35,
   "patientDeteriorationThreshold": 15,
-  "patientPrompt": "Sono la figlia di Adele. Mia madre ha 78 anni, ha il catetere e da stamattina non mi risponde come al solito: ieri era lucida, oggi è assente e ha la febbre alta. Lei non vi racconta niente, non perché non voglia, ma perché è rallentata. Non mandatela a casa dicendo che è normale per il catetere. Spiegate anche a lei, con calma, che cosa state facendo.",
+  "patientPrompt": "Sono la figlia di A. Mia madre ha 78 anni, ha il catetere e da stamattina non mi risponde come al solito: ieri era lucida, oggi è assente e ha la febbre alta. Lei non vi racconta niente, non perché non voglia, ma perché è rallentata. Non mandatela a casa dicendo che è normale per il catetere. Spiegate anche a lei, con calma, che cosa state facendo.",
   "correctSolution": "SSC 2021: nella possibile sepsi senza shock, valutazione rapida di cause infettive e non infettive. Se il timore di sepsi persiste, antimicrobici non oltre 3 ore dal momento in cui la sepsi è stata ipotizzata. Nello shock la soglia è 1 ora: qui non c'è shock. Colture, emocoltura compresa, prima della terapia se il ritardo non è sostanziale (meno di 45 minuti). Non usare la procalcitonina insieme al giudizio clinico per decidere quando iniziare. Se la probabilità di infezione è bassa e non c'è shock, gli antimicrobici si posticipano: qui febbre e confusione nuova mantengono il timore. Controllo della fonte non appena possibile, e la rimozione di un dispositivo potenzialmente infetto ne fa parte. Rivalutazione quotidiana per la de-escalation. Se una causa non infettiva è accertata, sospendere gli antimicrobici. PNCAR: in Italia si usano più molecole ad ampio spettro, con maggiore impatto sulla resistenza. Legge 38 art. 7: il dolore va scritto in cartella.",
   "goldStandardPath": [
     "emocromo",
@@ -72,7 +72,7 @@
     },
     {
       "id": "figlia",
-      "prompt": "Che cosa preoccupa la figlia, e Adele riesce a dire che cosa la spaventa?",
+      "prompt": "Che cosa preoccupa la figlia, e A. riesce a dire che cosa la spaventa?",
       "critical": true,
       "expectedKeywords": [
         "figlia",
@@ -80,7 +80,7 @@
         "spavent",
         "madre"
       ],
-      "rationale": "la preoccupazione del paziente con chi può rispondere, senza smettere di rivolgersi anche a Adele."
+      "rationale": "la preoccupazione del paziente con chi può rispondere, senza smettere di rivolgersi anche a A."
     }
   ],
   "physicalExam": {
@@ -166,7 +166,8 @@
     "demographics": {
       "age": 78,
       "sex": "F",
-      "context": "Pronto soccorso"
+      "context": "Pronto soccorso",
+      "name": "A."
     },
     "systemicSigns": {
       "fever": true,
@@ -249,7 +250,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Delirium ipoattivo: rallentata, non racconta, non si oppone. La storia del cambiamento acuto la dà la figlia. Bisogna parlare anche a Adele, con frasi corte, e chiedere alla figlia che cosa la preoccupa."
+    "communicationStyle": "Delirium ipoattivo: rallentata, non racconta, non si oppone. La storia del cambiamento acuto la dà la figlia. Bisogna parlare anche a A., con frasi corte, e chiedere alla figlia che cosa la preoccupa."
   },
   "nodes": [
     {

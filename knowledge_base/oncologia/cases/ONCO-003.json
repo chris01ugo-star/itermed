@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Luca. Fate il test BRAF prima. Non voglio c-KIT se non serve. Il dolore alla gamba va in cartella. Rifiuto una PET oggi.",
+  "patientPrompt": "Sono L. Fate il test BRAF prima. Non voglio c-KIT se non serve. Il dolore alla gamba va in cartella. Rifiuto una PET oggi.",
   "correctSolution": "Determinare BRAF nello stadio III-IV. Se V600 e la target therapy e indicata: BRAF inibitore piu MEK inibitore. c-KIT solo se acrale o mucosale, avanzato, e BRAF non mutato. Niente PET al posto del test. Consenso e dolore.",
   "goldStandardPath": [
     "istologia",
@@ -168,7 +168,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Luca. Fate il test BRAF prima. Non voglio c-KIT se non serve. Il dolore alla gamba va in cartella. Rifiuto una PET oggi."
+    "communicationStyle": "Sono L. Fate il test BRAF prima. Non voglio c-KIT se non serve. Il dolore alla gamba va in cartella. Rifiuto una PET oggi."
   },
   "nodes": [
     {

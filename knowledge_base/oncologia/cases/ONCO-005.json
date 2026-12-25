@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Franco. Fate il test BRCA. Se non c'e la mutazione non voglio il PARP. Il dolore alle ossa va in cartella. Rifiuto la PET di oggi.",
+  "patientPrompt": "Sono F. Fate il test BRCA. Se non c'e la mutazione non voglio il PARP. Il dolore alle ossa va in cartella. Rifiuto la PET di oggi.",
   "correctSolution": "Test BRCA1/2 somatico o germinale. Solo se mutato, dopo docetaxel e ARSI e senza PARP precedente: olaparib, l'unico PARP rimborsato nel testo. Consenso e dolore. Niente PET al posto del test.",
   "goldStandardPath": [
     "storia",
@@ -158,7 +158,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Franco. Fate il test BRCA. Se non c'e la mutazione non voglio il PARP. Il dolore alle ossa va in cartella. Rifiuto la PET di oggi."
+    "communicationStyle": "Sono F. Fate il test BRCA. Se non c'e la mutazione non voglio il PARP. Il dolore alle ossa va in cartella. Rifiuto la PET di oggi."
   },
   "nodes": [
     {

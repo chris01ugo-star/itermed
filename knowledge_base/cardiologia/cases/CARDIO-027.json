@@ -1,6 +1,6 @@
 {
   "title": "Uomo di 80 anni con dolore improvviso alla gamba in reparto",
-  "description": "Giuseppe, 80 anni, è in reparto per un dolore fortissimo alla gamba sinistra, iniziato all'improvviso mentre camminava. La gamba è fredda e pallida e non riesce a muoverla.",
+  "description": "G., 80 anni, è in reparto per un dolore fortissimo alla gamba sinistra, iniziato all'improvviso mentre camminava. La gamba è fredda e pallida e non riesce a muoverla.",
   "difficulty": "HARD",
   "goldStandardPath": [
     "ecocolordoppler",
@@ -67,10 +67,11 @@
     "demographics": {
       "age": 80,
       "sex": "M",
-      "context": "Reparto di Cardiologia"
+      "context": "Reparto di Cardiologia",
+      "name": "G."
     },
     "physicalExam": {
-      "finding": "All'esame fisico, Giuseppe presenta una gamba sinistra pallida, fredda al tatto e con assente riempimento capillare. La frequenza cardiaca è elevata e la pressione arteriosa è bassa. La saturazione di ossigeno è ridotta. Non ci sono segni di edema o lesioni cutanee visibili.",
+      "finding": "All'esame fisico, G. presenta una gamba sinistra pallida, fredda al tatto e con assente riempimento capillare. La frequenza cardiaca è elevata e la pressione arteriosa è bassa. La saturazione di ossigeno è ridotta. Non ci sono segni di edema o lesioni cutanee visibili.",
       "killipClass": "III"
     },
     "ecocolordoppler": {
@@ -114,12 +115,12 @@
   "setting": "REPARTO",
   "guidelineRef": "ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf",
   "diagnosis": "Ischemia acuta di arto",
-  "pastMedicalHistory": "Giuseppe ha una storia di arteriopatia periferica, ipertensione e diabete mellito tipo 2. È un fumatore cronico e ha avuto episodi precedenti di claudicatio intermittens.",
-  "presentation": "Giuseppe, 80 anni, in reparto, ha dolore improvviso alla gamba sinistra. La gamba è fredda, pallida, intorpidita e lui non riesce a muoverla.",
+  "pastMedicalHistory": "G. ha una storia di arteriopatia periferica, ipertensione e diabete mellito tipo 2. È un fumatore cronico e ha avuto episodi precedenti di claudicatio intermittens.",
+  "presentation": "G., 80 anni, in reparto, ha dolore improvviso alla gamba sinistra. La gamba è fredda, pallida, intorpidita e lui non riesce a muoverla.",
   "redHerrings": [
-    "Giuseppe ha un'infezione del tratto urinario, diagnosticata recentemente.",
+    "G. ha un'infezione del tratto urinario, diagnosticata recentemente.",
     "Il paziente ha un'ernia inguinale che provoca dolore addominale.",
-    "Giuseppe ha una storia di gastrite che potrebbe contribuire al suo malessere."
+    "G. ha una storia di gastrite che potrebbe contribuire al suo malessere."
   ],
   "timeLimitMinutes": 30,
   "patientDeteriorationThreshold": 12,
@@ -212,7 +213,7 @@
   ],
   "physicalExam": {
     "killipClass": "III",
-    "summary": "All'esame fisico, Giuseppe presenta una gamba sinistra pallida, fredda al tatto e con assente riempimento capillare. La frequenza cardiaca è elevata e la pressione arteriosa è bassa. La saturazione di ossigeno è ridotta. Non ci sono segni di edema o lesioni cutanee visibili."
+    "summary": "All'esame fisico, G. presenta una gamba sinistra pallida, fredda al tatto e con assente riempimento capillare. La frequenza cardiaca è elevata e la pressione arteriosa è bassa. La saturazione di ossigeno è ridotta. Non ci sono segni di edema o lesioni cutanee visibili."
   },
   "goldPathNarrative": "1) Gamba fredda e immobile. 2) Categoria clinica. 3) Eparina e analgesia subito. 4) Rivascolarizzazione urgente. 5) Imaging se non ritarda. 6) Non trombolisi sistemica. 7) Emergenza annotata.",
   "escCitations": [

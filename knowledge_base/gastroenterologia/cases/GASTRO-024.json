@@ -1,6 +1,6 @@
 {
   "title": "Uomo 71 anni con dispepsia e precoce sazietà",
-  "description": "Alfonso si presenta con dispepsia e un calo di peso significativo negli ultimi mesi. Riferisce di avere difficoltà a mangiare e di sentirsi spesso nauseato. Non ha mai avuto problemi gastrici in passato, ma ora sembra preoccupato per la sua salute. Ha una rete sociale limitata e accetta di sottoporsi all'EGDS solo se il figlio è presente.",
+  "description": "A. si presenta con dispepsia e un calo di peso significativo negli ultimi mesi. Riferisce di avere difficoltà a mangiare e di sentirsi spesso nauseato. Non ha mai avuto problemi gastrici in passato, ma ora sembra preoccupato per la sua salute. Ha una rete sociale limitata e accetta di sottoporsi all'EGDS solo se il figlio è presente.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "egds",
@@ -53,7 +53,8 @@
     "demographics": {
       "age": 71,
       "sex": "M",
-      "context": "Ambulatorio di Gastroenterologia"
+      "context": "Ambulatorio di Gastroenterologia",
+      "name": "A."
     },
     "physicalExam": {
       "finding": "Esame addominale con dolore moderato alla palpazione epigastrica, segni di dispepsia, ma senza segni di addome acuto."
@@ -80,7 +81,7 @@
     }
   },
   "correctSolution": "Sospetto carcinoma gastrico: l'endoscopia con 5-8 biopsie è il gold standard. La FDG-PET-TC non è raccomandata di routine per la stadiazione. Lo screening endoscopico di popolazione non è raccomandato nei Paesi a bassa incidenza.",
-  "patientPrompt": "Salve, sono Alfonso, ho 71 anni. Da un po' di tempo ho problemi di stomaco, mi sento spesso gonfio e ho perso peso senza volerlo. Non ho mai avuto problemi simili prima. Sono un po' preoccupato e spero che il mio medico possa aiutarmi. Posso fare l'esame solo se mio figlio è qui con me, perché ho bisogno del suo supporto. Non riesco a dormire bene e mi sento stressato per tutto questo.",
+  "patientPrompt": "Salve, sono A., ho 71 anni. Da un po' di tempo ho problemi di stomaco, mi sento spesso gonfio e ho perso peso senza volerlo. Non ho mai avuto problemi simili prima. Sono un po' preoccupato e spero che il mio medico possa aiutarmi. Posso fare l'esame solo se mio figlio è qui con me, perché ho bisogno del suo supporto. Non riesco a dormire bene e mi sento stressato per tutto questo.",
   "id": "GASTRO-024",
   "code": "GASTRO-024",
   "specialty": "gastroenterologia",
@@ -92,7 +93,7 @@
   "guidelineRef": "ESMO_Gastric_Cancer_Guidelines.pdf",
   "diagnosis": "Adenocarcinoma gastrico",
   "pastMedicalHistory": "Nessuna storia medica significativa, non fumatore, consumo moderato di alcol.",
-  "presentation": "Alfonso, un uomo di 71 anni, si presenta in ambulatorio con sintomi di dispepsia e un calo ponderale che ha notato negli ultimi mesi. Riferisce di avere difficoltà a mangiare e di sentirsi nauseato. Non ha mai avuto problemi gastrici in passato, ma ora sembra preoccupato per la sua salute. Ha una rete sociale limitata e accetta di sottoporsi all'EGDS solo se il figlio è presente. La sua literacy è bassa e mostra segni di ansia riguardo alla sua condizione. Durante la visita, appare ansioso e ha difficoltà a mantenere la concentrazione, il che potrebbe influenzare la sua aderenza alle indicazioni mediche. Il suo sonno è scarso e riferisce di sentirsi stressato per la situazione attuale.",
+  "presentation": "A., un uomo di 71 anni, si presenta in ambulatorio con sintomi di dispepsia e un calo ponderale che ha notato negli ultimi mesi. Riferisce di avere difficoltà a mangiare e di sentirsi nauseato. Non ha mai avuto problemi gastrici in passato, ma ora sembra preoccupato per la sua salute. Ha una rete sociale limitata e accetta di sottoporsi all'EGDS solo se il figlio è presente. La sua literacy è bassa e mostra segni di ansia riguardo alla sua condizione. Durante la visita, appare ansioso e ha difficoltà a mantenere la concentrazione, il che potrebbe influenzare la sua aderenza alle indicazioni mediche. Il suo sonno è scarso e riferisce di sentirsi stressato per la situazione attuale.",
   "redHerrings": [
     "Riflesso gastroesofageo occasionale",
     "Storia di gastrite cronica",

@@ -1,6 +1,6 @@
 {
   "title": "Donna di 74 anni con vomito di sangue e feci scure in pronto soccorso",
-  "description": "Rosa, 74 anni, è in pronto soccorso dopo aver vomitato sangue e aver visto feci scure. È pallida e ansiosa. Prende farmaci per l'artrosi. La figlia è con lei.",
+  "description": "R., 74 anni, è in pronto soccorso dopo aver vomitato sangue e aver visto feci scure. È pallida e ansiosa. Prende farmaci per l'artrosi. La figlia è con lei.",
   "difficulty": "EASY",
   "goldStandardPath": [
     "emocromo",
@@ -81,7 +81,7 @@
     }
   },
   "correctSolution": "Emorragia alta da FANS: stessa rianimazione ESGE e EGDS precoce. Dopo l'ulcera, Nota AIFA N01: profilassi secondaria con IPP per tutta la durata del FANS, al dosaggio più basso utile, con rivalutazione ogni 6-12 mesi. Non una terapia cronica senza indicazione.",
-  "patientPrompt": "Sono Rosa, ho 74 anni e sono qui perché ho vomitato sangue e ho avuto feci scure. Ho sempre avuto problemi di artrosi e prendo dei farmaci per il dolore. Sono molto preoccupata e non capisco cosa stia succedendo. Ho anche un po' di ansia e non riesco a dormire bene da qualche giorno. La mia figlia è qui con me, ma non so come spiegare tutto questo a lei.",
+  "patientPrompt": "Sono R., ho 74 anni e sono qui perché ho vomitato sangue e ho avuto feci scure. Ho sempre avuto problemi di artrosi e prendo dei farmaci per il dolore. Sono molto preoccupata e non capisco cosa stia succedendo. Ho anche un po' di ansia e non riesco a dormire bene da qualche giorno. La mia figlia è qui con me, ma non so come spiegare tutto questo a lei.",
   "id": "GASTRO-002",
   "code": "GASTRO-002",
   "specialty": "gastroenterologia",
@@ -93,11 +93,11 @@
   "guidelineRef": "ESGE_2022_Upper_GI_Bleeding.pdf",
   "diagnosis": "Emorragia digestiva alta da lesione da FANS",
   "pastMedicalHistory": "Artrosi, ipertensione controllata, reflusso gastroesofageo.",
-  "presentation": "Rosa, 74 anni, in pronto soccorso, ha vomitato sangue e ha feci scure. È debole e stanca. Prende farmaci per l'artrosi. La figlia è preoccupata.",
+  "presentation": "R., 74 anni, in pronto soccorso, ha vomitato sangue e ha feci scure. È debole e stanca. Prende farmaci per l'artrosi. La figlia è preoccupata.",
   "redHerrings": [
-    "Rosa ha avuto episodi di reflusso gastroesofageo negli ultimi mesi.",
-    "Rosa ha una storia di ipertensione, ma è sotto controllo con farmaci.",
-    "Rosa ha recentemente avuto un'influenza che ha causato una lieve disidratazione."
+    "R. ha avuto episodi di reflusso gastroesofageo negli ultimi mesi.",
+    "R. ha una storia di ipertensione, ma è sotto controllo con farmaci.",
+    "R. ha recentemente avuto un'influenza che ha causato una lieve disidratazione."
   ],
   "timeLimitMinutes": 20,
   "patientDeteriorationThreshold": 10,

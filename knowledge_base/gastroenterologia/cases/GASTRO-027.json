@@ -1,6 +1,6 @@
 {
   "title": "Paziente con persistenza di sintomi dopo eradicazione fallita",
-  "description": "Elisa si presenta con sintomi gastrointestinali persistenti e una storia di fallimento della terapia per H. pylori. È ansiosa riguardo alla sua condizione e ha dubbi sulla competenza del medico.",
+  "description": "E. si presenta con sintomi gastrointestinali persistenti e una storia di fallimento della terapia per H. pylori. È ansiosa riguardo alla sua condizione e ha dubbi sulla competenza del medico.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "egds",
@@ -46,7 +46,8 @@
     "demographics": {
       "age": 46,
       "sex": "F",
-      "context": "Ambulatorio di Gastroenterologia"
+      "context": "Ambulatorio di Gastroenterologia",
+      "name": "E."
     },
     "physicalExam": {
       "finding": "Esame fisico nei limiti della norma, senza segni di anemia o disidratazione."
@@ -69,7 +70,7 @@
     }
   },
   "correctSolution": "Fallimento della triplice con claritromicina: seconda linea con quadruplice con bismuto, oppure schema con fluorochinolone, oppure duplice ad alto dosaggio con IPP e amoxicillina. Il controllo con breath test si fa a 4-6 settimane, senza antibiotici né bismuto e con IPP sospeso da 14 giorni.",
-  "patientPrompt": "Ho 46 anni e mi chiamo Elisa. Ho già provato due volte a curare l'infezione da H. pylori, ma senza successo. Sono preoccupata e non so se posso fidarmi del medico. Ho sintomi come bruciore di stomaco e nausea che non migliorano. Ho paura che ci sia qualcosa di più grave e non so cosa fare.",
+  "patientPrompt": "Ho 46 anni e mi chiamo E. Ho già provato due volte a curare l'infezione da H. pylori, ma senza successo. Sono preoccupata e non so se posso fidarmi del medico. Ho sintomi come bruciore di stomaco e nausea che non migliorano. Ho paura che ci sia qualcosa di più grave e non so cosa fare.",
   "id": "GASTRO-027",
   "code": "GASTRO-027",
   "specialty": "gastroenterologia",
@@ -81,7 +82,7 @@
   "guidelineRef": "Maastricht_VI_H_Pylori_Guidelines.pdf",
   "diagnosis": "H. pylori resistente dopo fallimento eradicazione",
   "pastMedicalHistory": "Storia di gastrite e due cicli di terapia antibiotica per H. pylori falliti.",
-  "presentation": "Elisa, una donna di 46 anni, si presenta in ambulatorio per una valutazione dopo aver completato due cicli di terapia per H. pylori senza successo. Riferisce di avere sintomi come bruciore di stomaco e nausea, che non sono migliorati nonostante i trattamenti. È visibilmente ansiosa e difensiva, esprimendo preoccupazione per la sua salute e dubitando della diagnosi e del trattamento ricevuto finora. Ha una rete sociale adeguata, ma si sente spesso stressata e ha una parziale aderenza alle indicazioni mediche.",
+  "presentation": "E., una donna di 46 anni, si presenta in ambulatorio per una valutazione dopo aver completato due cicli di terapia per H. pylori senza successo. Riferisce di avere sintomi come bruciore di stomaco e nausea, che non sono migliorati nonostante i trattamenti. È visibilmente ansiosa e difensiva, esprimendo preoccupazione per la sua salute e dubitando della diagnosi e del trattamento ricevuto finora. Ha una rete sociale adeguata, ma si sente spesso stressata e ha una parziale aderenza alle indicazioni mediche.",
   "redHerrings": [
     "Difficoltà digestive che potrebbero essere attribuite a stress.",
     "Un recente viaggio all'estero che ha comportato cambiamenti nella dieta.",

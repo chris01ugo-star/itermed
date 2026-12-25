@@ -1,6 +1,6 @@
 {
   "title": "Uomo di 63 anni con pancia gonfia in reparto",
-  "description": "Nicola, 63 anni, è in reparto per un controllo del fegato. Da qualche tempo ha la pancia più grande e fa fatica a digerire. È preoccupato.",
+  "description": "N., 63 anni, è in reparto per un controllo del fegato. Da qualche tempo ha la pancia più grande e fa fatica a digerire. È preoccupato.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "emocromo",
@@ -81,7 +81,7 @@
     }
   },
   "correctSolution": "Ipertensione portale compensata, non candidabile ai betabloccanti: endoscopia di screening se l'elastografia è sopra 20 kPa o le piastrine sono sotto 150.000. Se questi criteri non ci sono, controllo annuale di elastografia e piastrine. Se c'è ascite e non è in betabloccante, l'endoscopia di screening è indicata.",
-  "patientPrompt": "Mi chiamo Nicola e ho 63 anni. Sono stato ricoverato qui per problemi al fegato e ho notato che la mia pancia è più grande del solito. Sono un po' preoccupato e non riesco a dormire bene. A volte mi sento ansioso e ho difficoltà a seguire le indicazioni dei medici, anche se ci provo. Non ho molti amici o familiari che possano supportarmi in questo momento, e questo mi fa sentire un po' solo.",
+  "patientPrompt": "Mi chiamo N. e ho 63 anni. Sono stato ricoverato qui per problemi al fegato e ho notato che la mia pancia è più grande del solito. Sono un po' preoccupato e non riesco a dormire bene. A volte mi sento ansioso e ho difficoltà a seguire le indicazioni dei medici, anche se ci provo. Non ho molti amici o familiari che possano supportarmi in questo momento, e questo mi fa sentire un po' solo.",
   "id": "GASTRO-017",
   "code": "GASTRO-017",
   "specialty": "gastroenterologia",
@@ -93,7 +93,7 @@
   "guidelineRef": "EASL_Baveno_VII_Portal_Hypertension.pdf",
   "diagnosis": "Ipertensione portale",
   "pastMedicalHistory": "Epatopatia cronica, ipertensione arteriosa controllata con farmaci, storia di alcolismo moderato in passato.",
-  "presentation": "Nicola, 63 anni, in reparto, ha notato la pancia più grande e digestione difficile. È ansioso e fa fatica a seguire le indicazioni.",
+  "presentation": "N., 63 anni, in reparto, ha notato la pancia più grande e digestione difficile. È ansioso e fa fatica a seguire le indicazioni.",
   "redHerrings": [
     "Dolore toracico occasionale, non correlato a sforzi fisici.",
     "Leggera dispnea durante gli sforzi, ma non in stato di riposo.",

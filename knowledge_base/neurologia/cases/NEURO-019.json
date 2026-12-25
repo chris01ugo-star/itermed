@@ -2,7 +2,7 @@
   "id": "NEURO-019",
   "code": "NEURO-019",
   "title": "Uomo di 36 anni, crisi di notte e ieri una crisi da sveglio",
-  "description": "Andrea, 36 anni, è in ambulatorio. Per due anni le crisi erano solo nel sonno. Ieri ne ha avuta una da sveglio, a colazione. Il medico vuole ridurre il farmaco.",
+  "description": "A., 36 anni, è in ambulatorio. Per due anni le crisi erano solo nel sonno. Ieri ne ha avuta una da sveglio, a colazione. Il medico vuole ridurre il farmaco.",
   "difficulty": "HARD",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -13,14 +13,14 @@
   "guidelineRef": "Beghi_Epilessia.pdf",
   "diagnosis": "Crisi solo nel sonno: idoneita se osservate per un periodo non inferiore a quello dell'epilessia, un anno. Se compare una crisi in veglia, serve un anno senza ulteriori manifestazioni. Se il medico riduce o sospende la terapia, si raccomanda di non guidare per 6 mesi dall'inizio della sospensione. Se durante il cambio c'e una crisi e si ripristina lo stesso trattamento, la sospensione della guida e di 3 mesi.",
   "pastMedicalHistory": "Crisi notturne documentate per oltre un anno, senza crisi diurne fino a ieri. Terapia in corso.",
-  "presentation": "Andrea, 36 anni, in ambulatorio. Ieri ha avuto una crisi a colazione, vista da altri. Se cambiano la cura, vuole sapere per quanto non può guidare.",
+  "presentation": "A., 36 anni, in ambulatorio. Ieri ha avuto una crisi a colazione, vista da altri. Se cambiano la cura, vuole sapere per quanto non può guidare.",
   "redHerrings": [
     "Visto che prima guidava, continui anche dopo la crisi diurna.",
     "Una RM per rimetterlo in auto la settimana prossima."
   ],
   "timeLimitMinutes": 35,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "Sono Andrea. Fino a ieri le crisi erano solo di notte e guidavo. Ieri mattina ne ho avuta una sveglio. Se cambiate la cura, ditemi per quanto non guido. Non voglio la risonanza al posto di quella regola.",
+  "patientPrompt": "Sono A. Fino a ieri le crisi erano solo di notte e guidavo. Ieri mattina ne ho avuta una sveglio. Se cambiate la cura, ditemi per quanto non guido. Non voglio la risonanza al posto di quella regola.",
   "correctSolution": "Dopo la crisi in veglia: un anno senza ulteriori manifestazioni prima di una nuova idoneita. Se lei riduce la terapia, 6 mesi senza guida dall'inizio. Se in quel cambio ha una crisi e rimette lo stesso farmaco, 3 mesi. Non firmi la guida della prossima settimana. Niente RM al posto della regola.",
   "goldStandardPath": [
     "diario-sonno",

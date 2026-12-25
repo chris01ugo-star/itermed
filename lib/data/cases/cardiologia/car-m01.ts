@@ -67,7 +67,7 @@ export const CAR_M01: ClinicalCase = {
   timeLimitMinutes: 25,
   patientDeteriorationThreshold: 12,
   patientPrompt: [
-    "Sei Maria, 66 anni. Da circa 3 ore hai una forte mancanza d'aria anche per sforzi lievi, nausea e un fastidio allo stomaco.",
+    "Sei M., 66 anni. Da circa 3 ore hai una forte mancanza d'aria anche per sforzi lievi, nausea e un fastidio allo stomaco.",
     "Non descrivere un dolore toracico tipico: sei diabetica da anni e spesso i sintomi sono «strani». Non dare diagnosi né valori vitali numerici.",
     "Rispondi in prima persona, ansiosa ma collaborante. Se il medico chiede, conferma scarsa aderenza agli ipoglicemizzanti, HbA1c alta, " +
       "ipertensione, dislipidemia e creatinina già alterata in passato.",

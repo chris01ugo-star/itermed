@@ -2,7 +2,7 @@
   "id": "GERIA-004",
   "code": "GERIA-004",
   "title": "Cammino notturno in Alzheimer, senza psicosi",
-  "description": "Lucia Parini, 86 anni, Alzheimer moderato noto, in RSA cammina di notte e la figlia ha paura che cada. Non ha allucinazioni, non è aggressiva, non è in pericolo immediato. La LG ISS chiede prima una valutazione strutturata delle cause e interventi psicosociali e ambientali. Gli antipsicotici si offrono solo se c'è rischio di danno o grave distress da agitazione, allucinazioni o deliri. L'RCP della quetiapina non la autorizza nelle psicosi correlate a demenza. La contenzione non è una metodica abituale.",
+  "description": "L.P., 86 anni, Alzheimer moderato noto, in RSA cammina di notte e la figlia ha paura che cada. Non ha allucinazioni, non è aggressiva, non è in pericolo immediato. La LG ISS chiede prima una valutazione strutturata delle cause e interventi psicosociali e ambientali. Gli antipsicotici si offrono solo se c'è rischio di danno o grave distress da agitazione, allucinazioni o deliri. L'RCP della quetiapina non la autorizza nelle psicosi correlate a demenza. La contenzione non è una metodica abituale.",
   "difficulty": "HARD",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "ROLEPLAY. Sei Lucia Parini, 86 anni. Sei cortese, ripeti che devi andare al lavoro e cerchi la porta. Non sei aggressiva. Se ti chiedono se vedi persone che non ci sono, rispondi di no. Se ti chiedono se hai male, sete o bisogno del bagno, rispondi in modo semplice. Se propongono Quetiapina 25 mg o Aloperidolo 2 mg/ml gocce, la figlia dice sì e tu dici «non voglio dormire di giorno». Se propongono luce, compagnia e di togliere le sponde come abitudine, la figlia esita e poi accetta. Non nominare linee guida.",
+  "patientPrompt": "ROLEPLAY. Sei L.P., 86 anni. Sei cortese, ripeti che devi andare al lavoro e cerchi la porta. Non sei aggressiva. Se ti chiedono se vedi persone che non ci sono, rispondi di no. Se ti chiedono se hai male, sete o bisogno del bagno, rispondi in modo semplice. Se propongono Quetiapina 25 mg o Aloperidolo 2 mg/ml gocce, la figlia dice sì e tu dici «non voglio dormire di giorno». Se propongono luce, compagnia e di togliere le sponde come abitudine, la figlia esita e poi accetta. Non nominare linee guida.",
   "correctSolution": "Cercare cause cliniche e ambientali. Mantenere il Donepezil 5 mg secondo piano. VMD e MMSE di controllo. Interventi psicosociali. Non iniziare Quetiapina 25 mg né Aloperidolo 2 mg/ml gocce. Non contenere. Non ripetere la TC encefalo.",
   "goldStandardPath": [
     "anamnesi-bpsd",
@@ -154,7 +154,7 @@
     "demographics": {
       "age": 86,
       "sex": "F",
-      "name": "Lucia Parini"
+      "name": "L.P."
     },
     "clinicalSigns": [
       {

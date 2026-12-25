@@ -1,6 +1,6 @@
 {
   "title": "Uomo 74 anni diabetico con dolore toracico atipico",
-  "description": "Giovanni è un uomo di 74 anni, diabetico da 74 anni, che si presenta al pronto soccorso per dolore toracico persistente da circa 2 ore. Descrive il dolore come una sensazione di oppressione al centro del petto, che si irradia verso il braccio sinistro e la mandibola. Ha anche difficoltà a respirare e si sente ansioso. Riferisce di aver avuto episodi simili in passato, ma mai così intensi. Non ha mai avuto un infarto in precedenza e non è in trattamento con anticoagulanti.",
+  "description": "G. è un uomo di 74 anni, diabetico da 74 anni, che si presenta al pronto soccorso per dolore toracico persistente da circa 2 ore. Descrive il dolore come una sensazione di oppressione al centro del petto, che si irradia verso il braccio sinistro e la mandibola. Ha anche difficoltà a respirare e si sente ansioso. Riferisce di aver avuto episodi simili in passato, ma mai così intensi. Non ha mai avuto un infarto in precedenza e non è in trattamento con anticoagulanti.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "ecg",
@@ -84,7 +84,7 @@
       "context": "Pronto Soccorso"
     },
     "physicalExam": {
-      "finding": "All'esame fisico, Giovanni presenta tachicardia, sudorazione, pallore e segni di distress respiratorio. La pressione arteriosa è stabile, ma la frequenza respiratoria è elevata. Non ci sono soffi cardiaci apprezzabili e i polmoni presentano un respiro affannoso.",
+      "finding": "All'esame fisico, G. presenta tachicardia, sudorazione, pallore e segni di distress respiratorio. La pressione arteriosa è stabile, ma la frequenza respiratoria è elevata. Non ci sono soffi cardiaci apprezzabili e i polmoni presentano un respiro affannoso.",
       "killipClass": "III"
     },
     "ecg": {
@@ -125,7 +125,7 @@
     }
   },
   "correctSolution": "NSTEMI: ECG, troponina ad alta sensibilità seriata, strategia invasiva precoce se alto rischio. Consenso informato prima dell'angiografia non emergente. Non PET.",
-  "patientPrompt": "Mi chiamo Giovanni e Ho 74 anni. Sono diabetico da dieci anni. Oggi sono venuto al pronto soccorso perché ho un forte dolore al petto che dura da circa due ore. Il dolore è oppressivo e si irradia al braccio sinistro. Ho anche difficoltà a respirare e mi sento molto ansioso. Ho avuto episodi simili in passato, ma mai così intensi. Non ho mai avuto un infarto prima d'ora.",
+  "patientPrompt": "Mi chiamo G. e Ho 74 anni. Sono diabetico da dieci anni. Oggi sono venuto al pronto soccorso perché ho un forte dolore al petto che dura da circa due ore. Il dolore è oppressivo e si irradia al braccio sinistro. Ho anche difficoltà a respirare e mi sento molto ansioso. Ho avuto episodi simili in passato, ma mai così intensi. Non ho mai avuto un infarto prima d'ora.",
   "id": "CARDIO-002",
   "code": "CARDIO-002",
   "specialty": "cardiologia",
@@ -137,9 +137,9 @@
   "guidelineRef": "ESC_2023_ACS_Guidelines.pdf",
   "diagnosis": "Sindrome coronarica acuta — NSTEMI",
   "pastMedicalHistory": "Diabete mellito di tipo 2, ipertensione, dislipidemia. Non fuma e non ha mai avuto interventi chirurgici significativi. Non ha allergie note.",
-  "presentation": "Giovanni si presenta al pronto soccorso con un dolore toracico acuto e difficoltà respiratorie. È visibilmente ansioso e sembra in sofferenza. Durante l'esame fisico, mostra segni di sudorazione e pallore. La sua frequenza cardiaca è elevata e la saturazione di ossigeno è al di sotto della norma.",
+  "presentation": "G. si presenta al pronto soccorso con un dolore toracico acuto e difficoltà respiratorie. È visibilmente ansioso e sembra in sofferenza. Durante l'esame fisico, mostra segni di sudorazione e pallore. La sua frequenza cardiaca è elevata e la saturazione di ossigeno è al di sotto della norma.",
   "redHerrings": [
-    "Giovanni ha una storia di reflusso gastroesofageo, che potrebbe spiegare il dolore toracico.",
+    "G. ha una storia di reflusso gastroesofageo, che potrebbe spiegare il dolore toracico.",
     "Riferisce di aver mangiato un pasto abbondante poco prima dell'insorgenza del dolore, il che potrebbe far pensare a una causa gastrointestinale.",
     "Ha una storia di ansia e attacchi di panico, che potrebbe contribuire alla sua presentazione attuale."
   ],
@@ -236,7 +236,7 @@
   ],
   "physicalExam": {
     "killipClass": "III",
-    "summary": "All'esame fisico, Giovanni presenta tachicardia, sudorazione, pallore e segni di distress respiratorio. La pressione arteriosa è stabile, ma la frequenza respiratoria è elevata. Non ci sono soffi cardiaci apprezzabili e i polmoni presentano un respiro affannoso."
+    "summary": "All'esame fisico, G. presenta tachicardia, sudorazione, pallore e segni di distress respiratorio. La pressione arteriosa è stabile, ma la frequenza respiratoria è elevata. Non ci sono soffi cardiaci apprezzabili e i polmoni presentano un respiro affannoso."
   },
   "goldPathNarrative": "1) Dolore atipico in diabetica. 2) ECG. 3) Troponina ad alta sensibilità con algoritmo 0/1 h o 0/2 h. 4) Rischio. 5) Angiografia entro 24 ore se alto rischio, con consenso. 6) Non PET. 7) Terapia e follow-up.",
   "escCitations": [

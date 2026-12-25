@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Paolo. Ho iniziato da cinque giorni. Non raddoppiate oggi e non superate il foglio del produttore. Spiegatemi l'attesa.",
+  "patientPrompt": "Sono P. Ho iniziato da cinque giorni. Non raddoppiate oggi e non superate il foglio del produttore. Spiegatemi l'attesa.",
   "correctSolution": "Attendere di solito almeno due settimane. Restare nel range del produttore. Non salire per un presunto effetto soffitto. ECG se si modifica e c'e' ipertensione. Niente TC. Informazione e consenso.",
   "goldStandardPath": [
     "ecg",
@@ -175,7 +175,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Paolo. Datemi il tempo scritto nel foglio. Non una dose piu' alta del produttore."
+    "communicationStyle": "Sono P. Datemi il tempo scritto nel foglio. Non una dose piu' alta del produttore."
   },
   "nodes": [
     {

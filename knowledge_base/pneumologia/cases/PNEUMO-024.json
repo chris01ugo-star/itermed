@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Irene. Il fiato cala e la prova del soffio peggiora. Se la guida dice il cortisone a 20 mg, spiegatemelo. Non voglio la PET al posto di quella scelta. Le caviglie fanno male.",
+  "patientPrompt": "Sono I. Il fiato cala e la prova del soffio peggiora. Se la guida dice il cortisone a 20 mg, spiegatemelo. Non voglio la PET al posto di quella scelta. Le caviglie fanno male.",
   "correctSolution": "Riconoscere il rischio e introdurre il glucocorticoide. Dose iniziale di tabella: 20 mg una volta al giorno, poi follow-up 5-10 mg. Non sostituire con la PET. Monitorare gli effetti scritti in tabella: glicemia, pressione, osso, umore, cataratta, glaucoma. Consenso. Dolore articolare in cartella se ricoverata.",
   "goldStandardPath": [
     "spirometria",
@@ -203,7 +203,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Irene. Il soffio peggiora. Spiegatemi il cortisone, la dose e i danni. La PET non la voglio al posto della cura."
+    "communicationStyle": "Sono I. Il soffio peggiora. Spiegatemi il cortisone, la dose e i danni. La PET non la voglio al posto della cura."
   },
   "nodes": [
     {

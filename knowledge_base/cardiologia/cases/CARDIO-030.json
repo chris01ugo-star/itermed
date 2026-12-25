@@ -1,6 +1,6 @@
 {
   "title": "Uomo 86 anni con dolore toracico lacerante irradiato al dorso",
-  "description": "Giovanni si presenta al pronto soccorso lamentando un intenso dolore toracico che si irradia alla schiena. Ha una storia di ipertensione e un intervento chirurgico al cuore avvenuto alcuni anni fa. Il dolore è iniziato improvvisamente mentre stava svolgendo attività fisica. Al momento dell'arrivo, appare ansioso e in evidente difficoltà respiratoria.",
+  "description": "G. si presenta al pronto soccorso lamentando un intenso dolore toracico che si irradia alla schiena. Ha una storia di ipertensione e un intervento chirurgico al cuore avvenuto alcuni anni fa. Il dolore è iniziato improvvisamente mentre stava svolgendo attività fisica. Al momento dell'arrivo, appare ansioso e in evidente difficoltà respiratoria.",
   "difficulty": "HARD",
   "goldStandardPath": [
     "ecg",
@@ -83,7 +83,7 @@
       "context": "Pronto Soccorso"
     },
     "physicalExam": {
-      "finding": "Giovanni presenta segni vitali alterati con tachicardia, ipotensione e ipossiemia. All'esame fisico, si nota un pallore e sudorazione. Il torace è doloroso alla palpazione e si avverte un soffio aortico.",
+      "finding": "G. presenta segni vitali alterati con tachicardia, ipotensione e ipossiemia. All'esame fisico, si nota un pallore e sudorazione. Il torace è doloroso alla palpazione e si avverte un soffio aortico.",
       "killipClass": "III"
     },
     "ecg": {
@@ -124,7 +124,7 @@
     }
   },
   "correctSolution": "Dolore lacerante e ipotensione: ADD-RS almeno 2. ECG per escludere lo STEMI, poi angio-TC dal collo al bacino senza attendere il D-dimero. Riparazione chirurgica immediata del tipo A. In emergenza non si aspettano i familiari.",
-  "patientPrompt": "Mi chiamo Giovanni e Ho 86 anni. Sono venuto al pronto soccorso perché ho un dolore toracico molto forte che si irradia alla schiena. È iniziato all'improvviso mentre facevo esercizio. Ho difficoltà a respirare e mi sento molto debole. Ho una storia di ipertensione e ho subito un intervento chirurgico al cuore qualche anno fa.",
+  "patientPrompt": "Mi chiamo G. e Ho 86 anni. Sono venuto al pronto soccorso perché ho un dolore toracico molto forte che si irradia alla schiena. È iniziato all'improvviso mentre facevo esercizio. Ho difficoltà a respirare e mi sento molto debole. Ho una storia di ipertensione e ho subito un intervento chirurgico al cuore qualche anno fa.",
   "id": "CARDIO-030",
   "code": "CARDIO-030",
   "specialty": "cardiologia",
@@ -136,11 +136,11 @@
   "guidelineRef": "ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf",
   "diagnosis": "Dissezione aortica acuta tipo A",
   "pastMedicalHistory": "Ipertensione, intervento chirurgico cardiaco (valvola aortica) 86 anni fa. Non fuma, non beve alcolici.",
-  "presentation": "Giovanni riferisce di avere un dolore toracico acuto, descritto come un dolore lancinante, che si irradia verso la schiena. Ha difficoltà a respirare e si sente molto debole. Al momento dell'esame, presenta un pallore evidente e una sudorazione profusa. La sua storia medica include ipertensione e un intervento chirurgico cardiaco precedente. Non ha mai avuto problemi di coagulazione o malattie polmonari.",
+  "presentation": "G. riferisce di avere un dolore toracico acuto, descritto come un dolore lancinante, che si irradia verso la schiena. Ha difficoltà a respirare e si sente molto debole. Al momento dell'esame, presenta un pallore evidente e una sudorazione profusa. La sua storia medica include ipertensione e un intervento chirurgico cardiaco precedente. Non ha mai avuto problemi di coagulazione o malattie polmonari.",
   "redHerrings": [
-    "Giovanni ha riferito di aver avuto un episodio di reflusso gastroesofageo qualche giorno fa.",
+    "G. ha riferito di aver avuto un episodio di reflusso gastroesofageo qualche giorno fa.",
     "Riferisce di aver avuto un lieve mal di testa negli ultimi giorni.",
-    "Giovanni ha recentemente iniziato un nuovo programma di esercizio fisico."
+    "G. ha recentemente iniziato un nuovo programma di esercizio fisico."
   ],
   "timeLimitMinutes": 30,
   "patientDeteriorationThreshold": 12,
@@ -235,7 +235,7 @@
   ],
   "physicalExam": {
     "killipClass": "III",
-    "summary": "Giovanni presenta segni vitali alterati con tachicardia, ipotensione e ipossiemia. All'esame fisico, si nota un pallore e sudorazione. Il torace è doloroso alla palpazione e si avverte un soffio aortico."
+    "summary": "G. presenta segni vitali alterati con tachicardia, ipotensione e ipossiemia. All'esame fisico, si nota un pallore e sudorazione. Il torace è doloroso alla palpazione e si avverte un soffio aortico."
   },
   "goldPathNarrative": "1) Dolore lacerante. 2) Pressione e polsi. 3) ECG. 4) Angio-TC senza attendere il D-dimero. 5) Chirurgia immediata del tipo A. 6) Non coronarografia prima della TC. 7) Emergenza annotata.",
   "escCitations": [

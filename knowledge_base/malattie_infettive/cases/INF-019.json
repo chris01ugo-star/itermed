@@ -2,7 +2,7 @@
   "id": "INF-019",
   "code": "INF-019",
   "title": "Uomo di 66 anni molto affannato, con febbre, in pronto soccorso",
-  "description": "Stefano, 66 anni, arriva in pronto soccorso molto affannato, con febbre alta. Risponde a fatica. Dice che sta così da stamattina.",
+  "description": "S.R., 66 anni, arriva in pronto soccorso molto affannato, con febbre alta. Risponde a fatica. Dice che sta così da stamattina.",
   "difficulty": "HARD",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -13,7 +13,7 @@
   "guidelineRef": "Indicazioni operative, CAP severa",
   "diagnosis": "CAP severa: piperacillina/tazobactam più macrolide più linezolid o vancomicina, per 7-10 giorni. Valutare idrocortisone 200 mg al giorno per 4-7 giorni. Niente meropenem senza ESBL.",
   "pastMedicalHistory": "BPCO. Nessuna ESBL nota. Non è la stagione influenzale. Nessuna allergia.",
-  "presentation": "Stefano, 66 anni, in pronto soccorso, è molto affannato, ha febbre e risponde a fatica. Sta così da stamattina.",
+  "presentation": "S.R., 66 anni, in pronto soccorso, è molto affannato, ha febbre e risponde a fatica. Sta così da stamattina.",
   "redHerrings": [
     "Il meropenem sembra obbligatorio in terapia intensiva.",
     "L'idrocortisone sembra facoltativo da non nominare nemmeno.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
-  "patientPrompt": "Sei Stefano, 66 anni, molto affannato. Rispondi a fatica. Se ti chiedono da quanto sei così, dici da stamattina.",
+  "patientPrompt": "Sei S.R., 66 anni, molto affannato. Rispondi a fatica. Se ti chiedono da quanto sei così, dici da stamattina.",
   "correctSolution": "Piperacillina/tazobactam 4,5 g quattro volte al giorno più azitromicina o claritromicina più linezolid o vancomicina, per 7-10 giorni. Valuti idrocortisone 200 mg al giorno per i primi 4-7 giorni. Il meropenem solo con ESBL.",
   "goldStandardPath": [
     "emocolture",
@@ -116,7 +116,7 @@
     "demographics": {
       "age": 66,
       "sex": "M",
-      "name": "Stefano R.",
+      "name": "S.R.",
       "context": "PRONTO_SOCCORSO"
     },
     "clinicalSigns": [

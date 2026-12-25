@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Ugo. La testa mi scoppia e la pressione e alta da quando ho iniziato la cura. Trattatela se e scritto. Non voglio la PET. Scrivete il male.",
+  "patientPrompt": "Sono U. La testa mi scoppia e la pressione e alta da quando ho iniziato la cura. Trattatela se e scritto. Non voglio la PET. Scrivete il male.",
   "correctSolution": "Consideri un inibitore del sistema renina-angiotensina, senza molecola o dose inventate. Spieghi benefici e rischi. Niente PET. Dolore in cartella. Se rifiuta l'antipertensivo, non lo forzi e tratti comunque il dolore.",
   "goldStandardPath": [
     "pressione",
@@ -157,7 +157,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Ugo. La testa mi scoppia e la pressione e alta da quando ho iniziato la cura. Trattatela se e scritto. Non voglio la PET. Scrivete il male."
+    "communicationStyle": "Sono U. La testa mi scoppia e la pressione e alta da quando ho iniziato la cura. Trattatela se e scritto. Non voglio la PET. Scrivete il male."
   },
   "nodes": [
     {

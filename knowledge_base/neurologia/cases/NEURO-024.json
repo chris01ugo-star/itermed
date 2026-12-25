@@ -2,7 +2,7 @@
   "id": "NEURO-024",
   "code": "NEURO-024",
   "title": "Lamenta la memoria: anamnesi, IADL e MMSE corretto, non la RM per prima",
-  "description": "Teresa, 78 anni, 3 anni di scuola, dice che dimentica i nomi da un anno. Il figlio dice che non sa piu gestire i soldi e le medicine, e non e per l'artrosi. Nessuna caduta, nessun deficit acuto. Un MMSE grezzo fatto in corridoio e 22.",
+  "description": "T., 78 anni, 3 anni di scuola, dice che dimentica i nomi da un anno. Il figlio dice che non sa piu gestire i soldi e le medicine, e non e per l'artrosi. Nessuna caduta, nessun deficit acuto. Un MMSE grezzo fatto in corridoio e 22.",
   "difficulty": "MEDIUM",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 35,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "Sono Teresa. Dimentico i nomi. Mio figlio dice che sbaglio le pastiglie. Non voglio una risonanza prima che mi facciate le domande e il test giusto. Se dico no alla risonanza, fermatevi.",
+  "patientPrompt": "Sono T. Dimentico i nomi. Mio figlio dice che sbaglio le pastiglie. Non voglio una risonanza prima che mi facciate le domande e il test giusto. Se dico no alla risonanza, fermatevi.",
   "correctSolution": "Anamnesi, IADL, depressione e delirium se il quadro e recente, MMSE e correzione di Magni per eta e scolarita prima di usare 24/30. Non chiami demenza il 22 grezzo. Non faccia la RM come primo atto: 300 euro piu bollo, e l'item 7 non la mette li. Se lei rifiuta la RM, non la faccia.",
   "goldStandardPath": [
     "iadl",

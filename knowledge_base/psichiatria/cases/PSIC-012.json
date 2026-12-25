@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Chiara. Non ho un piano. Voglio tornare a casa e venire domani. Non fatemi il TSO perche' lo chiede mio padre.",
+  "patientPrompt": "Sono C. Non ho un piano. Voglio tornare a casa e venire domani. Non fatemi il TSO perche' lo chiede mio padre.",
   "correctSolution": "Contare la SAD PERSONS. 0-2: a casa con follow-up. Non ricoverare per forza e non disporre il TSO: accetta le misure extraospedaliere e non ci sono i tre requisiti. Niente TC.",
   "goldStandardPath": [
     "glicemia",
@@ -170,7 +170,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Chiara. Domani dal CSM va bene. Il TSO no."
+    "communicationStyle": "Sono C. Domani dal CSM va bene. Il TSO no."
   },
   "nodes": [
     {

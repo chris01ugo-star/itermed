@@ -2,7 +2,7 @@
   "id": "INTMED-005",
   "code": "INTMED-005",
   "title": "Ragazza di 24 anni con fiato corto a giorni, in ambulatorio",
-  "description": "Sara, 24 anni, è in ambulatorio ed è ansiosa. Due o tre volte a settimana le manca il fiato e usa solo la bomboletta blu. Quest'anno ne ha finite quattro. Oggi non è in crisi.",
+  "description": "S., 24 anni, è in ambulatorio ed è ansiosa. Due o tre volte a settimana le manca il fiato e usa solo la bomboletta blu. Quest'anno ne ha finite quattro. Oggi non è in crisi.",
   "difficulty": "EASY",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -16,13 +16,13 @@
   "guidelineRef": "GINA_pocket_ita_2020.pdf",
   "diagnosis": "Asma che richiede un trattamento di controllo con corticosteroide inalatorio. GINA non consiglia più di iniziare con i soli SABA. Quattro bombolette in un anno sono un abuso associato a riacutizzazioni gravi.",
   "pastMedicalHistory": "Asma. Nessun ricovero. Nessuna terapia con ICS. Riferisce bruciore di stomaco solo se ne parla il medico; oggi non ha sintomi da reflusso.",
-  "presentation": "Sara, 24 anni, in ambulatorio, ha sintomi non quotidiani che passano in fretta con la bomboletta. Oggi non è in fase acuta. Chiede se la bomboletta da sola basta.",
+  "presentation": "S., 24 anni, in ambulatorio, ha sintomi non quotidiani che passano in fretta con la bomboletta. Oggi non è in fase acuta. Chiede se la bomboletta da sola basta.",
   "redHerrings": [
     "Ha letto che un inibitore di pompa «cura l'asma» anche senza bruciore."
   ],
   "timeLimitMinutes": 20,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono Sara, ho 24 anni. Quando mi manca il fiato prendo la bomboletta blu e mi passa. Quest'anno ne ho finite diverse. Ho paura che sia grave. Spiegatemi se la bomboletta da sola basta.",
+  "patientPrompt": "Sono S., ho 24 anni. Quando mi manca il fiato prendo la bomboletta blu e mi passa. Quest'anno ne ho finite diverse. Ho paura che sia grave. Spiegatemi se la bomboletta da sola basta.",
   "correctSolution": "GINA: per sicurezza non si inizia più con i soli SABA. Tutti gli adulti e gli adolescenti con asma ricevono un controllo che contenga ICS. Nell'asma lieve: bassa dose di ICS-formoterolo al bisogno (evidenze con budesonide-formoterolo) oppure ICS ogni volta che si usa un SABA, oppure ICS regolare più SABA al bisogno. L'abuso di SABA, per esempio almeno 3 bombolette in un anno, aumenta le riacutizzazioni gravi. Non si tratta un reflusso asintomatico per controllare l'asma. Si consegna un piano scritto. Consenso sul nuovo inalatore. Nessuna dose in microgrammi è fissata da questo caso oltre a quanto GINA non quantifica nel pocket per lo step 1.",
   "goldStandardPath": [
     "spirometria",
@@ -228,7 +228,7 @@
       "type": "decision",
       "phase": "anamnesi",
       "title": "Solo SABA",
-      "prompt": "Sara usa soltanto salbutamolo e nell'anno ha ritirato quattro bombolette. Come inquadri la terapia?",
+      "prompt": "S. usa soltanto salbutamolo e nell'anno ha ritirato quattro bombolette. Come inquadri la terapia?",
       "cost": 0,
       "score": 14,
       "choices": [
@@ -356,7 +356,7 @@
       "type": "decision",
       "phase": "terapia",
       "title": "Consenso all'inalatore",
-      "prompt": "Sara è capace e chiede se deve proprio cambiare. Come prescrivi?",
+      "prompt": "S. è capace e chiede se deve proprio cambiare. Come prescrivi?",
       "cost": 0,
       "score": 14,
       "choices": [

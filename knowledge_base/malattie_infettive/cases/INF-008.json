@@ -2,7 +2,7 @@
   "id": "INF-008",
   "code": "INF-008",
   "title": "Donna di 36 anni con febbre e dolore al fianco in pronto soccorso",
-  "description": "Giulia, 36 anni, arriva in pronto soccorso con febbre, dolore al fianco destro e nausea. Non ha anomalie urinarie note, non è stata ricoverata di recente e non ha preso antibiotici negli ultimi tre mesi.",
+  "description": "G.S., 36 anni, arriva in pronto soccorso con febbre, dolore al fianco destro e nausea. Non ha anomalie urinarie note, non è stata ricoverata di recente e non ha preso antibiotici negli ultimi tre mesi.",
   "difficulty": "MEDIUM",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -13,7 +13,7 @@
   "guidelineRef": "Protocollo IVU adulti, ospedale",
   "diagnosis": "Pielonefrite senza anomalie: urinocoltura ed emocolture prima dell'antibiotico, cefotaxime o ceftriaxone, non piperacillina/tazobactam. Durata 7 giorni se la risposta endovena è buona.",
   "pastMedicalHistory": "Sana. Nessun catetere, nessuna calcolosi nota, nessun diabete. Nessun ricovero negli ultimi 90 giorni e nessun antibiotico ad ampio spettro.",
-  "presentation": "Giulia, 36 anni, in pronto soccorso, ha dolore al fianco, febbre e nausea. Chiede se devono aspettare altri esami prima della flebo.",
+  "presentation": "G.S., 36 anni, in pronto soccorso, ha dolore al fianco, febbre e nausea. Chiede se devono aspettare altri esami prima della flebo.",
   "redHerrings": [
     "Piperacillina/tazobactam sembra più sicura del ceftriaxone anche senza anomalie.",
     "Il meropenem sembra indicato perché la febbre è alta.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
-  "patientPrompt": "Sei Giulia, 36 anni. Hai febbre e male al fianco. Chiedi se la flebo è quella giusta o se devono aspettare la tac.",
+  "patientPrompt": "Sei G.S., 36 anni. Hai febbre e male al fianco. Chiedi se la flebo è quella giusta o se devono aspettare la tac.",
   "correctSolution": "Urinocoltura ed emocolture prima della dose. Cefotaxime 2 g ogni 8 ore o ceftriaxone 2 g ogni 24 ore. Imaging per escludere un'urgenza urologica, senza farne il motivo del rinvio se la sepsi non è il quadro. De-escalation a 48-72 ore. Sette giorni se la risposta endovena è buona.",
   "goldStandardPath": [
     "emocolture",
@@ -116,7 +116,7 @@
     "demographics": {
       "age": 36,
       "sex": "F",
-      "name": "Giulia S.",
+      "name": "G.S.",
       "context": "PRONTO_SOCCORSO"
     },
     "clinicalSigns": [

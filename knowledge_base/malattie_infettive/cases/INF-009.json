@@ -2,7 +2,7 @@
   "id": "INF-009",
   "code": "INF-009",
   "title": "Uomo di 64 anni con febbre e dolore al fianco in pronto soccorso",
-  "description": "Paolo, 64 anni, arriva in pronto soccorso con febbre e dolore al fianco. Circa due mesi fa è stato ricoverato cinque giorni e ha preso un antibiotico a lungo. Chiede se serve subito il farmaco più forte.",
+  "description": "P.D., 64 anni, arriva in pronto soccorso con febbre e dolore al fianco. Circa due mesi fa è stato ricoverato cinque giorni e ha preso un antibiotico a lungo. Chiede se serve subito il farmaco più forte.",
   "difficulty": "HARD",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -13,7 +13,7 @@
   "guidelineRef": "Protocollo IVU adulti, fattori MDR",
   "diagnosis": "Pielonefrite con rischio MDR: piperacillina/tazobactam più amikacina. Il meropenem solo con ESBL nei sei mesi o allergia alle penicilline. De-escalation a 48-72 ore.",
   "pastMedicalHistory": "Ricovero di cinque giorni settanta giorni fa. Dieci giorni di cefalosporina nello stesso periodo. Nessuna ESBL isolata. Nessuna allergia alle penicilline. Diabete.",
-  "presentation": "Paolo, 64 anni, in pronto soccorso, ha febbre, dolore al fianco e nausea. È stato ricoverato di recente e ha preso un antibiotico lungo.",
+  "presentation": "P.D., 64 anni, in pronto soccorso, ha febbre, dolore al fianco e nausea. È stato ricoverato di recente e ha preso un antibiotico lungo.",
   "redHerrings": [
     "Il meropenem sembra obbligatorio appena c'è un ricovero recente.",
     "Il ceftriaxone della pielonefrite semplice sembra ancora sufficiente.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
-  "patientPrompt": "Sei Paolo, 64 anni. Hai febbre e male al fianco. Sei stato ricoverato due mesi fa e hai preso un antibiotico lungo. Chiedi se serve l'antibiotico più forte in assoluto.",
+  "patientPrompt": "Sei P.D., 64 anni. Hai febbre e male al fianco. Sei stato ricoverato due mesi fa e hai preso un antibiotico lungo. Chiedi se serve l'antibiotico più forte in assoluto.",
   "correctSolution": "Colture prima della dose. Hai un fattore MDR: piperacillina/tazobactam 4,5 g ogni 6 ore più amikacina 15 mg/kg ogni 24 ore. Non meropenem, perché non c'è ESBL nei sei mesi né allergia. De-escalation a 48-72 ore.",
   "goldStandardPath": [
     "emocolture",
@@ -116,7 +116,7 @@
     "demographics": {
       "age": 64,
       "sex": "M",
-      "name": "Paolo D.",
+      "name": "P.D.",
       "context": "PRONTO_SOCCORSO"
     },
     "clinicalSigns": [

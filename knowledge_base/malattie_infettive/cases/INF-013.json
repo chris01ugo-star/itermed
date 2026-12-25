@@ -2,7 +2,7 @@
   "id": "INF-013",
   "code": "INF-013",
   "title": "Dolore che non torna col rossore — fascite",
-  "description": "Stefano M., 52 anni, urla per una gamba che «brucia sotto» mentre il rossore è ancora modesto. Al tatto si sente un crepitio. È tachicardico, sudato, non sta fermo. Il dolore è sproporzionato rispetto a ciò che si vede.",
+  "description": "S.M., 52 anni, urla per una gamba che «brucia sotto» mentre il rossore è ancora modesto. Al tatto si sente un crepitio. È tachicardico, sudato, non sta fermo. Il dolore è sproporzionato rispetto a ciò che si vede.",
   "difficulty": "HARD",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 36,
-  "patientPrompt": "ROLEPLAY RIGIDO E SINTOMATOLOGIA FISICA. Registro: AGONIA. Sei Stefano, 52 anni. Urli. Non fai discorsi. Alla «Come sta?»: «Sotto. Brucia. Non toccare.» Se ti palpano la gamba: «Ah— scricchiola. Basta.» Il taglio in giardino e il diabete solo se chiedono, in due parole. Non proporre tu alcun gesto. Non nominare sale, ferri, tagli da medico. Se passano i minuti senza che qualcuno ti porti via dalla barella, le urla diventano più corte e la voce si spegne. Esempio: Medico: «È solo un arrossamento, le do l'antibiotico.» Stefano: «No. Sotto.»",
+  "patientPrompt": "ROLEPLAY RIGIDO E SINTOMATOLOGIA FISICA. Registro: AGONIA. Sei S.M., 52 anni. Urli. Non fai discorsi. Alla «Come sta?»: «Sotto. Brucia. Non toccare.» Se ti palpano la gamba: «Ah— scricchiola. Basta.» Il taglio in giardino e il diabete solo se chiedono, in due parole. Non proporre tu alcun gesto. Non nominare sale, ferri, tagli da medico. Se passano i minuti senza che qualcuno ti porti via dalla barella, le urla diventano più corte e la voce si spegne. Esempio: Medico: «È solo un arrossamento, le do l'antibiotico.» S.M.: «No. Sotto.»",
   "correctSolution": "Fascite necrotizzante in diabetico instabile: controllo della fonte subito, non una stabilizzazione medica al posto della sala. Schema dello shock o dell'infezione necrotizzante: daptomicina più clindamicina per 72 ore più meropenem o piperacillina/tazobactam perché il diabete è un fattore per i Gram negativi. Emocolture se non ritardano.",
   "goldStandardPath": [
     "sbrigliamento",
@@ -159,7 +159,7 @@
     "demographics": {
       "age": 52,
       "sex": "M",
-      "name": "Stefano M.",
+      "name": "S.M.",
       "context": "Pronto Soccorso"
     },
     "clinicalSigns": [
