@@ -2,7 +2,7 @@
   "id": "EMERG-014",
   "code": "EMERG-014",
   "title": "Uomo di 35 anni iperteso e agitato dopo cocaina",
-  "description": "Luca, 35 anni, ha assunto cocaina, pressione 210/120, agitato, dolore toracico, non in crisi comiziale. Parametri: PA 210/120 mmHg, FC 130 bpm, FR 22 atti/min, SpO2 97% in aria, temperatura 37.2. Cosciente e capace. Nessuna DAT.",
+  "description": "L., 35 anni, ha assunto cocaina, pressione 210/120, agitato, dolore toracico, non in crisi comiziale. Parametri: PA 210/120 mmHg, FC 130 bpm, FR 22 atti/min, SpO2 97% in aria, temperatura 37.2. Cosciente e capace. Nessuna DAT.",
   "difficulty": "MEDIUM",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 20,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono Luca, ho 35 anni. Ho preso cocaina, la testa scoppia e la pressione e altissima. Non datemi un beta-bloccante per primo. Non inventate i milligrammi.",
+  "patientPrompt": "Sono L., ho 35 anni. Ho preso cocaina, la testa scoppia e la pressione e altissima. Non datemi un beta-bloccante per primo. Non inventate i milligrammi.",
   "correctSolution": "Benzodiazepine, vasodilatatori e alfa-antagonisti puri. Per l'ipertensione da cocaina: alfa-bloccanti, calcio-antagonisti, nitroglicerina. Non un beta-bloccante di prima linea. Non inventare i milligrammi della benzodiazepina. Non una TC prima del trattamento della pressione.",
   "goldStandardPath": [
     "pressione",

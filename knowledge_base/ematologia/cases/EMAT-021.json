@@ -2,7 +2,7 @@
   "id": "EMAT-021",
   "code": "EMAT-021",
   "title": "Donna in reparto, stabile, con emoglobina 9,1 g/dL",
-  "description": "Piera è in reparto, stabile, e respira bene. L'emoglobina è 9,1 g/dL. Non è in chemio. Non vuole una trasfusione se il numero non la prevede, e comunque vuole firmare lei.",
+  "description": "P. è in reparto, stabile, e respira bene. L'emoglobina è 9,1 g/dL. Non è in chemio. Non vuole una trasfusione se il numero non la prevede, e comunque vuole firmare lei.",
   "difficulty": "HARD",
   "specialty": "ematologia",
   "specialtyLabel": "Ematologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "SIMTI 2008; modulo di consenso; legge 219/2017",
   "diagnosis": "Non si trasfondono emazie. Non si applica la soglia dei 10 g/dL della chemio. Se qualcuno trasfonde lo stesso, servono informazione e modulo, e la paziente capace puo' rifiutare.",
   "pastMedicalHistory": "Donna di 72 anni, mielodisplasia nota, Hb stabile 9,1 g/dL, cammina, niente dispnea a riposo, niente chemio in corso.",
-  "presentation": "Piera, in reparto, è stabile e respira bene. Emoglobina 9,1 g/dL. Non vuole sangue se il numero non lo prevede e vuole firmare lei.",
+  "presentation": "P., in reparto, è stabile e respira bene. Emoglobina 9,1 g/dL. Non vuole sangue se il numero non lo prevede e vuole firmare lei.",
   "redHerrings": [
     "Trasfusione a 9,1.",
     "Soglia 10 della chemio.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "Sono Piera. Respiro bene. Non voglio sangue se il numero non lo prevede, e comunque voglio firmare io.",
+  "patientPrompt": "Sono P. Respiro bene. Non voglio sangue se il numero non lo prevede, e comunque voglio firmare io.",
   "correctSolution": "Non trasfondere. Spiegare. Non usare la soglia della chemio. Niente PET per 'capire l'anemia'.",
   "goldStandardPath": [
     "emocromo"

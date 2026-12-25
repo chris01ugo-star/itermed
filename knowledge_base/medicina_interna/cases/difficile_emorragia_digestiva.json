@@ -2,7 +2,7 @@
   "id": "INTMED-016",
   "code": "INTMED-016",
   "title": "Uomo di 70 anni che ha vomitato sangue, pallido, in pronto soccorso",
-  "description": "Pietro, 70 anni, arriva in pronto soccorso dopo aver vomitato sangue rosso. È pallido e ha il cuore accelerato. Prende un anticoagulante e non ricorda il nome. La pressione è bassa.",
+  "description": "P., 70 anni, arriva in pronto soccorso dopo aver vomitato sangue rosso. È pallido e ha il cuore accelerato. Prende un anticoagulante e non ricorda il nome. La pressione è bassa.",
   "difficulty": "HARD",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -16,13 +16,13 @@
   "guidelineRef": "Raccomandazioni SIMTI per l_uso di emocomponenti (1).pdf; nota-97.pdf",
   "diagnosis": "Emorragia acuta in corso di anticoagulante orale. Pressione 92/58, tachicardia. Emoglobina e volume perso non sono quantificati. Non c'è, in queste cartelle, una linea guida endoscopica.",
   "pastMedicalHistory": "Fibrillazione atriale in DOAC. Quale molecola, da quanto tempo e se la dose è stata presa oggi non è dichiarato. Non è descritta una cirrosi. Non è descritto un valore di emoglobina. Non ha dolore toracico.",
-  "presentation": "Pietro, 70 anni, in pronto soccorso, ha vomitato sangue, è pallido e ha il cuore accelerato. Prende un anticoagulante. Ha paura di vomitare ancora.",
+  "presentation": "P., 70 anni, in pronto soccorso, ha vomitato sangue, è pallido e ha il cuore accelerato. Prende un anticoagulante. Ha paura di vomitare ancora.",
   "redHerrings": [
     "Vuole la dose serale del DOAC perché «se salto un giorno mi viene un ictus»."
   ],
   "timeLimitMinutes": 40,
   "patientDeteriorationThreshold": 12,
-  "patientPrompt": "Mi chiamo Pietro, ho 70 anni. Ho vomitato sangue, sono pallido e il cuore va forte. Prendo un anticoagulante, non ricordo il nome. Ho paura se lo sospendete e ho paura di vomitare ancora. Ditemi che cosa fate e chiedetemi che cosa mi preoccupa, ma non datemi la compressa di stasera.",
+  "patientPrompt": "Mi chiamo P., ho 70 anni. Ho vomitato sangue, sono pallido e il cuore va forte. Prendo un anticoagulante, non ricordo il nome. Ho paura se lo sospendete e ho paura di vomitare ancora. Ditemi che cosa fate e chiedetemi che cosa mi preoccupa, ma non datemi la compressa di stasera.",
   "correctSolution": "SIMTI: nell'emorragia acuta la strategia principale è prevenire o correggere lo shock ipovolemico ripristinando la volemia con cristalloidi o colloidi. L'ematocrito può essere normale finché il volume non è ripristinato. La trasfusione di emazie dipende da emoglobina, entità della perdita e condizioni cliniche: sotto 6 g/dL è quasi sempre necessaria; sopra 10 g/dL è rarissima; fra 6 e 10 si valuta il quadro. Una perdita sotto il 15% di solito non richiede trasfusione se non c'è anemia preesistente. Nota 97: un'emorragia maggiore in atto sconsiglia fortemente l'inizio dell'anticoagulante. Legge 219/2005: verifica di appropriatezza della richiesta di sangue. Legge 38 art. 7: dolore in cartella. PPI, dose e timing endoscopico non sono in questi PDF.",
   "goldStandardPath": [
     "emocromo"
@@ -252,7 +252,7 @@
       "type": "decision",
       "phase": "terapia",
       "title": "Dose di anticoagulante",
-      "prompt": "Pietro chiede la compressa serale del DOAC mentre vomita sangue. Che fai?",
+      "prompt": "P. chiede la compressa serale del DOAC mentre vomita sangue. Che fai?",
       "cost": 0,
       "score": 14,
       "choices": [

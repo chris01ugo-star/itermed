@@ -1,6 +1,6 @@
 {
   "title": "Uomo di 51 anni con dolore forte nella parte alta dell'addome",
-  "description": "Rocco, 51 anni, ha un dolore lancinante nella parte alta dell'addome. Ha mangiato cibi grassi nei giorni scorsi. È ansioso e vorrebbe andarsene, dicendo che è solo una colica.",
+  "description": "R., 51 anni, ha un dolore lancinante nella parte alta dell'addome. Ha mangiato cibi grassi nei giorni scorsi. È ansioso e vorrebbe andarsene, dicendo che è solo una colica.",
   "difficulty": "HARD",
   "goldStandardPath": [
     "amilasi-lipasi",
@@ -56,7 +56,7 @@
       "context": "Reparto di Gastroenterologia"
     },
     "physicalExam": {
-      "finding": "Rocco presenta dolore addominale severo, segni di tachicardia e febbre. L'esame fisico rivela una sensibilità addominale diffusa, specialmente nella regione epigastrica."
+      "finding": "R. presenta dolore addominale severo, segni di tachicardia e febbre. L'esame fisico rivela una sensibilità addominale diffusa, specialmente nella regione epigastrica."
     },
     "amilasi-lipasi": {
       "finding": "Amilasemia e Lipasemia nel contesto di Pancreatite acuta severa — imaging tardivo e supporto IAP/APA (GASTRO-018). Tachicardia, febbre, dolore addominale severo, sensibilità addominale, segni di stress.",
@@ -80,7 +80,7 @@
     }
   },
   "correctSolution": "Pancreatite severa: niente TC prima di 72-96 ore se la diagnosi è nota, niente antibiotico profilattico, nutrizione enterale se serve un supporto, intervento sulla necrosi infetta rinviato se possibile ad almeno 4 settimane, centro specialistico. Il drenaggio percutaneo o endoscopico viene prima della necrosectomia.",
-  "patientPrompt": "Mi chiamo Rocco, ho 51 anni e oggi sono venuto qui per un forte dolore all'addome. Ho pensato fosse solo una colica, ma il dolore è davvero intenso. Ho mangiato cibi grassi recentemente e mi sento molto ansioso. Non voglio rimanere in ospedale, penso che sia esagerato. Non ho nessuno qui con me e mi sento un po' perso. A volte ho difficoltà a capire cosa mi dicono i medici, e questo mi fa sentire ancora più stressato.",
+  "patientPrompt": "Mi chiamo R., ho 51 anni e oggi sono venuto qui per un forte dolore all'addome. Ho pensato fosse solo una colica, ma il dolore è davvero intenso. Ho mangiato cibi grassi recentemente e mi sento molto ansioso. Non voglio rimanere in ospedale, penso che sia esagerato. Non ho nessuno qui con me e mi sento un po' perso. A volte ho difficoltà a capire cosa mi dicono i medici, e questo mi fa sentire ancora più stressato.",
   "id": "GASTRO-018",
   "code": "GASTRO-018",
   "specialty": "gastroenterologia",
@@ -91,12 +91,12 @@
   "setting": "REPARTO",
   "guidelineRef": "IAP_APA_Acute_Pancreatitis_Guidelines.pdf",
   "diagnosis": "Pancreatite acuta severa",
-  "pastMedicalHistory": "Rocco ha una storia di gastrite e occasionali episodi di indigestione, ma non ha mai avuto problemi gravi di salute. Non segue regolarmente controlli medici e tende a trascurare i sintomi.",
-  "presentation": "Rocco, 51 anni, ha dolore addominale forte, battito accelerato e febbre. Dice che è solo una colica e vorrebbe non restare. È ansioso.",
+  "pastMedicalHistory": "R. ha una storia di gastrite e occasionali episodi di indigestione, ma non ha mai avuto problemi gravi di salute. Non segue regolarmente controlli medici e tende a trascurare i sintomi.",
+  "presentation": "R., 51 anni, ha dolore addominale forte, battito accelerato e febbre. Dice che è solo una colica e vorrebbe non restare. È ansioso.",
   "redHerrings": [
-    "Rocco ha recentemente avuto un episodio di indigestione.",
-    "Rocco riferisce di aver avuto una leggera febbre nei giorni precedenti, ma non la considera significativa.",
-    "Rocco ha una storia di gastrite, che pensa possa essere la causa del dolore."
+    "R. ha recentemente avuto un episodio di indigestione.",
+    "R. riferisce di aver avuto una leggera febbre nei giorni precedenti, ma non la considera significativa.",
+    "R. ha una storia di gastrite, che pensa possa essere la causa del dolore."
   ],
   "timeLimitMinutes": 30,
   "patientDeteriorationThreshold": 12,
@@ -187,7 +187,7 @@
     }
   ],
   "physicalExam": {
-    "summary": "Rocco presenta dolore addominale severo, segni di tachicardia e febbre. L'esame fisico rivela una sensibilità addominale diffusa, specialmente nella regione epigastrica."
+    "summary": "R. presenta dolore addominale severo, segni di tachicardia e febbre. L'esame fisico rivela una sensibilità addominale diffusa, specialmente nella regione epigastrica."
   },
   "goldPathNarrative": "1) Severità e SIRS. 2) TC non prima di 72-96 ore. 3) Niente antibiotico profilattico. 4) Nutrizione enterale. 5) Centro specialistico. 6) Intervento non prima di 4 settimane se la necrosi può diventare capsulata. 7) Consenso o urgenza.",
   "escCitations": [
@@ -219,7 +219,7 @@
       "Budget SSN di riferimento: €220."
     ],
     "gelliBiancoShield": {
-      "art5Adherence": "Seguendo il gold path, Rocco ha diritto alla protezione prevista dalla L. 24/2017 Art. 5.",
+      "art5Adherence": "Seguendo il gold path, R. ha diritto alla protezione prevista dalla L. 24/2017 Art. 5.",
       "legalCriteria": [
         "Documentare adesione alle linee guida accreditate (L. 24/2017 Art. 5 Gelli-Bianco).",
         "Raccogliere consenso informato prima di procedure invasive (EGDS/colonscopia/paracentesi).",

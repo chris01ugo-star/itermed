@@ -2,7 +2,7 @@
   "id": "ONCO-020",
   "code": "ONCO-020",
   "title": "Donna di 67 anni con febbre e pressione bassa, una settimana dopo la chemio",
-  "description": "Teresa, 67 anni, ha fatto la chemio una settimana fa. Ora ha febbre e la pressione è bassa. È confusa. Propongono di aspettare le colture prima dell'antibiotico.",
+  "description": "T., 67 anni, ha fatto la chemio una settimana fa. Ora ha febbre e la pressione è bassa. È confusa. Propongono di aspettare le colture prima dell'antibiotico.",
   "difficulty": "HARD",
   "specialty": "oncologia",
   "specialtyLabel": "Oncologia",
@@ -13,14 +13,14 @@
   "guidelineRef": "emergenze ed urgenze in oncologia.pdf; legge 22-17.pdf; Legge 38/2010; Fasdac 2025",
   "diagnosis": "Nello shock settico l'antibiotico endovena va iniziato entro 6 ore. Se il germe non e noto: piperacillina/tazobactam o meropenem o imipenem/cilastatina. Nel neutropenico va considerato anche un aminoglicoside. Non e il paziente stabile a basso rischio CISNE, che potrebbe essere gestito fuori dal ricovero.",
   "pastMedicalHistory": "Carcinoma in chemioterapia recente. Nessuna allergia nota. Capace a tratti. Dolore.",
-  "presentation": "Teresa, 67 anni, in pronto soccorso, ha febbre e le gira la testa. Chiede l'antibiotico in vena e di non essere mandata a casa.",
+  "presentation": "T., 67 anni, in pronto soccorso, ha febbre e le gira la testa. Chiede l'antibiotico in vena e di non essere mandata a casa.",
   "redHerrings": [
     "Attendere l'emocoltura prima di ogni antibiotico.",
     "Dimissione con una compressa, come se fosse a basso rischio."
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Teresa. Ho la febbre e mi gira la testa. Datemi l'antibiotico in vena. Non mandatemi a casa. Scrivete il dolore.",
+  "patientPrompt": "Sono T. Ho la febbre e mi gira la testa. Datemi l'antibiotico in vena. Non mandatemi a casa. Scrivete il dolore.",
   "correctSolution": "Ricovero. Antibiotico endovena entro 6 ore: piperacillina/tazobactam o meropenem o imipenem/cilastatina, e consideri un aminoglicoside perche e neutropenica. Non aspetti le colture. Non la dimetta. Consenso su un atto diverso e dolore in cartella.",
   "goldStandardPath": [
     "emocromo",
@@ -163,7 +163,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Teresa. Ho la febbre e mi gira la testa. Datemi l'antibiotico in vena. Non mandatemi a casa. Scrivete il dolore."
+    "communicationStyle": "Sono T. Ho la febbre e mi gira la testa. Datemi l'antibiotico in vena. Non mandatemi a casa. Scrivete il dolore."
   },
   "nodes": [
     {

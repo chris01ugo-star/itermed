@@ -2,7 +2,7 @@
   "id": "EMERG-006",
   "code": "EMERG-006",
   "title": "Uomo di 60 anni con ROSC e sopraslivellamento anteriore",
-  "description": "Marco, 60 anni, arresto testimoniato, ROSC mantenuto, ECG con sopraslivellamento anteriore. Il laboratorio di emodinamica e raggiungibile in 40 minuti dalla diagnosi. Parametri: PA 104/68 mmHg, FC 96 bpm, FR 16 atti/min, SpO2 96% con ossigeno, temperatura 36.4. Nessuna DAT.",
+  "description": "M., 60 anni, arresto testimoniato, ROSC mantenuto, ECG con sopraslivellamento anteriore. Il laboratorio di emodinamica e raggiungibile in 40 minuti dalla diagnosi. Parametri: PA 104/68 mmHg, FC 96 bpm, FR 16 atti/min, SpO2 96% con ossigeno, temperatura 36.4. Nessuna DAT.",
   "difficulty": "HARD",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -162,7 +162,8 @@
     "demographics": {
       "age": 60,
       "sex": "M",
-      "context": "Pronto soccorso"
+      "context": "Pronto soccorso",
+      "name": "M."
     },
     "advancedExams": {
       "values": {

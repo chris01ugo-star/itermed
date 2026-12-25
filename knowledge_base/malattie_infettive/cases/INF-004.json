@@ -2,7 +2,7 @@
   "id": "INF-004",
   "code": "INF-004",
   "title": "Trentaquattro settimane e bruciore",
-  "description": "Sara B., 29 anni, gravida a 34 settimane. Disuria e urgenza da un giorno, non febbre, non dolore al fianco.",
+  "description": "S.B., 29 anni, gravida a 34 settimane. Disuria e urgenza da un giorno, non febbre, non dolore al fianco.",
   "difficulty": "MEDIUM",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
-  "patientPrompt": "Sei Sara, 29 anni, alla trentaquattresima settimana. Hai bruciore. Chiedi se la compressa è adatta alla gravidanza. Non hai febbre.",
+  "patientPrompt": "Sei S.B., 29 anni, alla trentaquattresima settimana. Hai bruciore. Chiedi se la compressa è adatta alla gravidanza. Non hai febbre.",
   "correctSolution": "Raccogli l'urina e inizi subito un empirico compatibile con il terzo trimestre, per 7 giorni. Non nitrofurantoina, non fluorochinoloni, non tetracicline. Urinocoltura di controllo a 7 giorni dalla fine.",
   "goldStandardPath": [
     "urinocoltura",
@@ -116,7 +116,7 @@
     "demographics": {
       "age": 29,
       "sex": "F",
-      "name": "Sara B.",
+      "name": "S.B.",
       "context": "AMBULATORIO"
     },
     "clinicalSigns": [

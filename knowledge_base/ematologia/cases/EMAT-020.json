@@ -2,7 +2,7 @@
   "id": "EMAT-020",
   "code": "EMAT-020",
   "title": "Uomo in reparto con mal di schiena e midollo molto ricco",
-  "description": "Sergio è in reparto. Ha mal di schiena. Il midollo è molto ricco di cellule dello stesso tipo, circa il 65 per cento, senza altri segni d'organo. Non vuole che il quadro venga ridotto a un picco.",
+  "description": "S. è in reparto. Ha mal di schiena. Il midollo è molto ricco di cellule dello stesso tipo, circa il 65 per cento, senza altri segni d'organo. Non vuole che il quadro venga ridotto a un picco.",
   "difficulty": "HARD",
   "specialty": "ematologia",
   "specialtyLabel": "Ematologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "Caldini, criteri IMWG 2014; legge 38/2010",
   "diagnosis": "Non e' uno smouldering. Il 65% di plasmacellule clonali basta. Il dolore osseo va in cartella. Non si usa una creatinina di 1,3 come CRAB renale.",
   "pastMedicalHistory": "Uomo di 70 anni, plasmacellule 65%, emoglobina 128 g/L, eGFR 70, calcemia normale, dolore lombare meccanico da descrivere. Lesioni litiche non cercate ancora.",
-  "presentation": "Sergio, in reparto, ha mal di schiena. Il midollo è molto ricco, circa il 65 per cento, e lui non vuole che il dolore venga ignorato.",
+  "presentation": "S., in reparto, ha mal di schiena. Il midollo è molto ricco, circa il 65 per cento, e lui non vuole che il dolore venga ignorato.",
   "redHerrings": [
     "Smouldering nonostante il 65%.",
     "CRAB renale falso.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "Sono Sergio. Il midollo e' molto pieno. Ho mal di schiena. Non chiamatelo 'solo un picco' se il testo dice altro.",
+  "patientPrompt": "Sono S. Il midollo e' molto pieno. Ho mal di schiena. Non chiamatelo 'solo un picco' se il testo dice altro.",
   "correctSolution": "Diagnosticare il mieloma per il biomarcatore >=60%. Scrivere il dolore. Non inventare un CRAB renale. La MRI entra se si cerca la lesione focale; la PET non sostituisce il 65% gia' diagnostico.",
   "goldStandardPath": [
     "emocromo"

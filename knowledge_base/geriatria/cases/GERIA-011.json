@@ -2,7 +2,7 @@
   "id": "GERIA-011",
   "code": "GERIA-011",
   "title": "Donna di 88 anni allettata con dolore alla schiena in RSA",
-  "description": "Franca Bellini, 88 anni, è allettata in RSA. Ha dolore alla schiena quando la girano. Il limite di movimento è quello di sempre. Il medico propone una dose molto alta di vitamina e una TAC del cervello.",
+  "description": "F.B., 88 anni, è allettata in RSA. Ha dolore alla schiena quando la girano. Il limite di movimento è quello di sempre. Il medico propone una dose molto alta di vitamina e una TAC del cervello.",
   "difficulty": "MEDIUM",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -13,7 +13,7 @@
   "guidelineRef": "Nota AIFA 96 scenario A; Bellelli; EBN contenzione",
   "diagnosis": "Dolore vertebrale in donna istituzionalizzata e allettata, non candidata a remineralizzazione. Colecalciferolo (Vitamina D) 25.000 UI è ammissibile senza 25-OH. Il bolo elevato e la TC encefalo no.",
   "pastMedicalHistory": "Ictus antico con emiparesi stabile, allettata, vive in RSA. Nessun segno neurologico nuovo. Nessuna candidatura a farmaco antiriassorbitivo per fragilità estrema. Dolore rachideo da una settimana.",
-  "presentation": "Franca Bellini, 88 anni, in RSA, ha dolore quando la mobilizzano. È vigile. Il medico propone un bolo molto alto, una TAC del cervello e delle gocce per la notte.",
+  "presentation": "F.B., 88 anni, in RSA, ha dolore quando la mobilizzano. È vigile. Il medico propone un bolo molto alto, una TAC del cervello e delle gocce per la notte.",
   "redHerrings": [
     "Chiedere il 25-OH a tutta la RSA sembra più prudente.",
     "Un bolo unico sembra più comodo.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "ROLEPLAY. Sei Franca Bellini, 88 anni, a letto in RSA. Ti fa male la schiena quando ti girano. L'emiparesi è quella di sempre. Se ti chiedono se vuoi una pastiglia per le ossa, dici di sì se non ti addormentano. Se propongono gocce forti o di legarti perché piangi, dici no. Non nominare note AIFA.",
+  "patientPrompt": "ROLEPLAY. Sei F.B., 88 anni, a letto in RSA. Ti fa male la schiena quando ti girano. L'emiparesi è quella di sempre. Se ti chiedono se vuoi una pastiglia per le ossa, dici di sì se non ti addormentano. Se propongono gocce forti o di legarti perché piangi, dici no. Non nominare note AIFA.",
   "correctSolution": "VMD, MMSE, analgesia, Colecalciferolo (Vitamina D) 25.000 UI nello schema prudente dello scenario A, senza 25-OH obbligatorio e senza bolo elevato. Niente Aloperidolo 2 mg/ml gocce, niente contenzione, niente TC encefalo, niente screening di massa della 25-OH.",
   "goldStandardPath": [
     "anamnesi-rsa",
@@ -161,7 +161,7 @@
     "demographics": {
       "age": 88,
       "sex": "F",
-      "name": "Franca Bellini"
+      "name": "F.B."
     },
     "clinicalSigns": [
       {

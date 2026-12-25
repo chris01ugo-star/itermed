@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono il fratello di Matteo, 32 anni, che non parla e sta rigido. Non gli date l'antipsicotico forte se il foglio dice il test al lorazepam.",
+  "patientPrompt": "Sono il fratello di M., 32 anni, che non parla e sta rigido. Non gli date l'antipsicotico forte se il foglio dice il test al lorazepam.",
   "correctSolution": "BFCRS. Lorazepam 2 mg IV. Non 1 mg: non e' bambino, anziano o a rischio respiratorio. Non partire dall'aloperidolo ad alta potenza. Non la TC al posto della scala.",
   "goldStandardPath": [
     "glicemia",
@@ -160,6 +160,9 @@
           "price": 86.1
         }
       }
+    },
+    "demographics": {
+      "name": "M."
     }
   },
   "patientProfile": {
@@ -171,7 +174,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Parlo io, il fratello. Matteo ha 32 anni e respira. Fate il test scritto, non l'aloperidolo."
+    "communicationStyle": "Parlo io, il fratello. M. ha 32 anni e respira. Fate il test scritto, non l'aloperidolo."
   },
   "nodes": [
     {
@@ -371,13 +374,13 @@
       "type": "decision",
       "phase": "terapia",
       "title": "Informare chi decide con lui",
-      "prompt": "Il fratello chiede rischi e alternative. Matteo non parla.",
+      "prompt": "Il fratello chiede rischi e alternative. M. non parla.",
       "cost": 0,
       "score": 12,
       "choices": [
         {
           "id": "d7-ok",
-          "label": "Li spieghi al fratello, e a Matteo se riprende a capire",
+          "label": "Li spieghi al fratello, e a M. se riprende a capire",
           "next": "d8"
         },
         {

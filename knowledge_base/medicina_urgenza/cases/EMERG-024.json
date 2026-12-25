@@ -2,7 +2,7 @@
   "id": "EMERG-024",
   "code": "EMERG-024",
   "title": "Uomo di 28 anni che non respira dopo eroina",
-  "description": "Marco, 28 anni, eroina, respiro raro, pupille a spillo, risponde poco. Parametri: PA 100/60 mmHg, FC 60 bpm, FR 6 atti/min, SpO2 85% in aria, temperatura 36.2. Non e in arresto. Nessuna DAT. Un amico chiede di aspettare la madre prima dell'antidoto.",
+  "description": "M., 28 anni, eroina, respiro raro, pupille a spillo, risponde poco. Parametri: PA 100/60 mmHg, FC 60 bpm, FR 6 atti/min, SpO2 85% in aria, temperatura 36.2. Non e in arresto. Nessuna DAT. Un amico chiede di aspettare la madre prima dell'antidoto.",
   "difficulty": "MEDIUM",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 15,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "L'amico dice: Marco ha 28 anni, ha usato eroina, respira appena. Sua madre non c'e. Non aspettatela per l'antidoto e non fermatevi alla prima dose se non si sveglia.",
+  "patientPrompt": "L'amico dice: M. ha 28 anni, ha usato eroina, respira appena. Sua madre non c'e. Non aspettatela per l'antidoto e non fermatevi alla prima dose se non si sveglia.",
   "correctSolution": "Naloxone da 0,4 a 2 mg, ripetuto ogni 2-3 minuti finche serve. Antidoto appena disponibile. Non una dose fuori da quell'intervallo. Non la TC prima. Non aspettare la madre. Vie aeree: il capitolo chiede una gestione avanzata precoce nell'avvelenamento.",
   "goldStandardPath": [
     "respiro",
@@ -164,7 +164,8 @@
     "demographics": {
       "age": 28,
       "sex": "M",
-      "context": "Pronto soccorso"
+      "context": "Pronto soccorso",
+      "name": "M."
     },
     "advancedExams": {
       "values": {

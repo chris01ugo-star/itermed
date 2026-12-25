@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Piero. Domani mi operano. Voglio la profilassi scritta per chi ha un tumore, non la dose bassa. Scrivete il dolore. Rifiuto la PET prima della sala.",
+  "patientPrompt": "Sono P. Domani mi operano. Voglio la profilassi scritta per chi ha un tumore, non la dose bassa. Scrivete il dolore. Rifiuto la PET prima della sala.",
   "correctSolution": "EBPM a dose profilattica piu elevata, per esempio dalteparina 5000 UI al giorno o enoxaparina 4000 UI al giorno. Non 2500. Se il rischio di sanguinamento e basso, profilassi farmacologica rispetto alla sola meccanica. Consenso e dolore. Niente PET.",
   "goldStandardPath": [
     "visita",
@@ -163,7 +163,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Piero. Domani mi operano. Voglio la profilassi scritta per chi ha un tumore, non la dose bassa. Scrivete il dolore. Rifiuto la PET prima della sala."
+    "communicationStyle": "Sono P. Domani mi operano. Voglio la profilassi scritta per chi ha un tumore, non la dose bassa. Scrivete il dolore. Rifiuto la PET prima della sala."
   },
   "nodes": [
     {

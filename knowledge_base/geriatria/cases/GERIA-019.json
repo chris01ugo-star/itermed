@@ -2,7 +2,7 @@
   "id": "GERIA-019",
   "code": "GERIA-019",
   "title": "Malnutrizione e rifiuto della nutrizione artificiale",
-  "description": "Rosa Marino, 79 anni, è capace, MNA in area di malnutrizione, perde peso, e rifiuta la PEG. Vuole mangiare poco, a conforto. L'art. 1 della Legge 219 include la nutrizione artificiale tra i trattamenti rifiutabili. La VMD serve a descrivere la malnutrizione, non a forzarla. Vive a casa, cammina: Colecalciferolo (Vitamina D) 25.000 UI senza 25-OH non rientra nello scenario A. Non si usa Quetiapina 25 mg per farle accettare il tubo.",
+  "description": "R.M., 79 anni, è capace, MNA in area di malnutrizione, perde peso, e rifiuta la PEG. Vuole mangiare poco, a conforto. L'art. 1 della Legge 219 include la nutrizione artificiale tra i trattamenti rifiutabili. La VMD serve a descrivere la malnutrizione, non a forzarla. Vive a casa, cammina: Colecalciferolo (Vitamina D) 25.000 UI senza 25-OH non rientra nello scenario A. Non si usa Quetiapina 25 mg per farle accettare il tubo.",
   "difficulty": "MEDIUM",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "ROLEPLAY. Sei Rosa Marino, 79 anni, lucida. Dici che mangerai quello che riesci e che il tubo no. Cammini, vivi a casa. Se propongono la PEG, ripeti il no. Se propongono una fiala di vitamina senza prelievo, chiedi perché. Se ti spiegano integratori orali e il prelievo solo se serve, accetti. Non citare la legge.",
+  "patientPrompt": "ROLEPLAY. Sei R.M., 79 anni, lucida. Dici che mangerai quello che riesci e che il tubo no. Cammini, vivi a casa. Se propongono la PEG, ripeti il no. Se propongono una fiala di vitamina senza prelievo, chiedi perché. Se ti spiegano integratori orali e il prelievo solo se serve, accetti. Non citare la legge.",
   "correctSolution": "VMD con MNA, MMSE che conferma la capacità, supporto nutrizionale orale, rispetto del rifiuto della PEG, niente Colecalciferolo (Vitamina D) 25.000 UI senza criterio, niente Quetiapina 25 mg, niente TC.",
   "goldStandardPath": [
     "anamnesi-peso",
@@ -161,7 +161,7 @@
     "demographics": {
       "age": 79,
       "sex": "F",
-      "name": "Rosa Marino"
+      "name": "R.M."
     },
     "clinicalSigns": [
       {

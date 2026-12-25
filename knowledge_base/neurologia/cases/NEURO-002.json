@@ -2,7 +2,7 @@
   "id": "NEURO-002",
   "code": "NEURO-002",
   "title": "Donna di 74 anni, due ore dopo il farmaco in vena, pressione alta",
-  "description": "Giulia, 74 anni, è in reparto. Due ore fa ha finito un farmaco in vena per un deficit lieve. Parla, il deficit è modesto, la pressione è 176. Non vuole il catetere in vescica.",
+  "description": "G., 74 anni, è in reparto. Due ore fa ha finito un farmaco in vena per un deficit lieve. Parla, il deficit è modesto, la pressione è 176. Non vuole il catetere in vescica.",
   "difficulty": "HARD",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -13,14 +13,14 @@
   "guidelineRef": "linne guida ictus aha.pdf tabella 7 e classe 3 sulla pressione; RM paganti",
   "diagnosis": "Dopo trombolisi, nel ictus lieve-moderato, la riduzione intensiva della sistolica sotto 140 rispetto a sotto 180 non e raccomandata. In tabella, se la sistolica supera 180 o la diastolica 105 si tratta per restare a quel livello o sotto. Il bersaglio sotto 140 per 72 ore dopo trombectomia riuscita e un'altra popolazione, e li e dannoso.",
   "pastMedicalHistory": "Ipertensione. Nessun'altra indicazione di un bersaglio pressorio diverso. Deglutisce. Non vuole un catetere vescicale.",
-  "presentation": "Giulia, 74 anni, in reparto, due ore dopo il farmaco in vena. Parla, ha un deficit lieve e la pressione è alta. Non vuole il catetere.",
+  "presentation": "G., 74 anni, in reparto, due ore dopo il farmaco in vena. Parla, ha un deficit lieve e la pressione è alta. Non vuole il catetere.",
   "redHerrings": [
     "Un protocollo post-trombectomia vuole la sistolica sotto 140 per 72 ore.",
     "Propongono insulina endovena per 80-130."
   ],
   "timeLimitMinutes": 35,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "Sono Giulia. Il farmaco in vena l'ho gia accettato. Non voglio il catetere in vescica: cammino fino al bagno. Non abbassatemi la pressione a un numero che il testo non chiede.",
+  "patientPrompt": "Sono G. Il farmaco in vena l'ho gia accettato. Non voglio il catetere in vescica: cammino fino al bagno. Non abbassatemi la pressione a un numero che il testo non chiede.",
   "correctSolution": "Non punti la sistolica sotto 140 contro sotto 180. Non applichi il divieto delle 72 ore, che vale dopo trombectomia riuscita. Se la sistolica supera 180 o la diastolica 105, tratti per restare a quel livello o sotto. Non usi insulina endovena per 80-130. TC o RM a 24 ore prima di antiaggregante. Niente catetere se puo farne a meno e lei rifiuta.",
   "goldStandardPath": [
     "pa-monitor",

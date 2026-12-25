@@ -2,7 +2,7 @@
   "id": "ONCO-011",
   "code": "ONCO-011",
   "title": "Uomo di 60 anni in terapia oncologica, con dolore al petto",
-  "description": "Davide, 60 anni, è in reparto e fa una terapia oncologica in vena. Ha dolore al petto e un esame del sangue del cuore alterato. Propongono di continuare la terapia e una scintigrafia.",
+  "description": "D., 60 anni, è in reparto e fa una terapia oncologica in vena. Ha dolore al petto e un esame del sangue del cuore alterato. Propongono di continuare la terapia e una scintigrafia.",
   "difficulty": "HARD",
   "specialty": "oncologia",
   "specialtyLabel": "Oncologia",
@@ -13,14 +13,14 @@
   "guidelineRef": "cardioncologia.pdf; legge 22-17.pdf; Legge 38/2010; Fasdac 2025",
   "diagnosis": "Nella miocardite da immunoterapia il farmaco va sospeso e va iniziato metilprednisolone endovena 1000 mg al giorno. Dopo la risoluzione non va ripreso. Altri immunosoppressori, plasmaferesi e immunoglobuline non hanno indicazione in Italia per questa miocardite: sono off-label.",
   "pastMedicalHistory": "Melanoma in nivolumab. Nessuna cardiopatia nota. Capace.",
-  "presentation": "Davide, 60 anni, in reparto, ha dolore al petto. Chiede di fermare la terapia in vena se il cuore è coinvolto. Vuole il dolore scritto. Rifiuta la scintigrafia.",
+  "presentation": "D., 60 anni, in reparto, ha dolore al petto. Chiede di fermare la terapia in vena se il cuore è coinvolto. Vuole il dolore scritto. Rifiuta la scintigrafia.",
   "redHerrings": [
     "Continuare nivolumab.",
     "Scintigrafia SPET miocardica da 180 euro al posto di ECG ed eco."
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Davide. Ho un dolore al petto. Fermate il nivolumab se il cuore è coinvolto. Scrivete il dolore. Rifiuto la scintigrafia.",
+  "patientPrompt": "Sono D. Ho un dolore al petto. Fermate il nivolumab se il cuore è coinvolto. Scrivete il dolore. Rifiuto la scintigrafia.",
   "correctSolution": "Sospenda l'immunoterapia. Metilprednisolone 1000 mg al giorno endovena. Non la riprenda dopo la risoluzione. Non presenti immunosoppressori non steroidei come in indicazione. ECG, troponina, BNP, radiografia ed ecocardiogramma. Niente SPET da 180 euro al posto di questi. Consenso e dolore.",
   "goldStandardPath": [
     "troponina",
@@ -162,7 +162,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Davide. Ho un dolore al petto. Fermate il nivolumab se e miocardite. Scrivete il dolore. Rifiuto la scintigrafia."
+    "communicationStyle": "Sono D. Ho un dolore al petto. Fermate il nivolumab se e miocardite. Scrivete il dolore. Rifiuto la scintigrafia."
   },
   "nodes": [
     {

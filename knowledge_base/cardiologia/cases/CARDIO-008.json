@@ -65,13 +65,13 @@
       }
     },
     "demographics": {
-      "name": "Giovanni",
+      "name": "G.",
       "age": 64,
       "sex": "M",
       "context": "Guardia Medica"
     },
     "physicalExam": {
-      "finding": "All'esame obiettivo, Giovanni presenta tachicardia, respiro affannoso e sudorazione. Non ci sono segni di insufficienza cardiaca congestizia. L'auscultazione cardiaca rivela un ritmo irregolare, e i polmoni mostrano un leggero rantolo.",
+      "finding": "All'esame obiettivo, G. presenta tachicardia, respiro affannoso e sudorazione. Non ci sono segni di insufficienza cardiaca congestizia. L'auscultazione cardiaca rivela un ritmo irregolare, e i polmoni mostrano un leggero rantolo.",
       "killipClass": "I"
     },
     "ecg": {
@@ -104,7 +104,7 @@
     }
   },
   "correctSolution": "Fibrillazione atriale di nuova insorgenza: ECG che fa diagnosi, stratificazione, ecocardio. Se è stabile, consenso prima di una cardioversione. Non coronarografia di default.",
-  "patientPrompt": "Mi chiamo Giovanni e Ho 64 anni. Oggi sono venuto alla Guardia Medica perché ho sentito il cuore battere in modo strano e veloce. Ho anche un po' di difficoltà a respirare e mi sento ansioso. Non ho mai avuto problemi di cuore prima d'ora.",
+  "patientPrompt": "Mi chiamo G. e Ho 64 anni. Oggi sono venuto alla Guardia Medica perché ho sentito il cuore battere in modo strano e veloce. Ho anche un po' di difficoltà a respirare e mi sento ansioso. Non ho mai avuto problemi di cuore prima d'ora.",
   "id": "CARDIO-008",
   "code": "CARDIO-008",
   "specialty": "cardiologia",
@@ -116,9 +116,9 @@
   "guidelineRef": "ESC_2024_Atrial_Fibrillation_Guidelines.pdf",
   "diagnosis": "Fibrillazione atriale di nuova insorgenza",
   "pastMedicalHistory": "Nessuna patologia cronica significativa. Non fumatore. Alcol con moderazione. Nessuna allergia nota.",
-  "presentation": "Giovanni si presenta alla Guardia Medica lamentando palpitazioni, affanno e una sensazione di oppressione toracica. Riferisce che i sintomi sono iniziati improvvisamente e sono accompagnati da una leggera sudorazione. Non ha mai avuto problemi cardiaci in precedenza e non sta assumendo farmaci.",
+  "presentation": "G. si presenta alla Guardia Medica lamentando palpitazioni, affanno e una sensazione di oppressione toracica. Riferisce che i sintomi sono iniziati improvvisamente e sono accompagnati da una leggera sudorazione. Non ha mai avuto problemi cardiaci in precedenza e non sta assumendo farmaci.",
   "redHerrings": [
-    "Giovanni ha recentemente iniziato una dieta per perdere peso e ha ridotto drasticamente l'assunzione di caffeina.",
+    "G. ha recentemente iniziato una dieta per perdere peso e ha ridotto drasticamente l'assunzione di caffeina.",
     "Riferisce di aver avuto un episodio di reflusso gastroesofageo la notte scorsa, che ha scambiato per un attacco di panico.",
     "Ha un familiare con storia di ansia e depressione, il che lo porta a pensare che i suoi sintomi possano essere di natura psicologica."
   ],
@@ -213,7 +213,7 @@
   ],
   "physicalExam": {
     "killipClass": "I",
-    "summary": "All'esame obiettivo, Giovanni presenta tachicardia, respiro affannoso e sudorazione. Non ci sono segni di insufficienza cardiaca congestizia. L'auscultazione cardiaca rivela un ritmo irregolare, e i polmoni mostrano un leggero rantolo."
+    "summary": "All'esame obiettivo, G. presenta tachicardia, respiro affannoso e sudorazione. Non ci sono segni di insufficienza cardiaca congestizia. L'auscultazione cardiaca rivela un ritmo irregolare, e i polmoni mostrano un leggero rantolo."
   },
   "goldPathNarrative": "1) Palpitazioni. 2) ECG. 3) Elettroliti e troponina. 4) Eco. 5) Se stabile, informazione prima di cardiovertire. 6) Non PET. 7) Piano sul ritmo e sul rischio.",
   "escCitations": [

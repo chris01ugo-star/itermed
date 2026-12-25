@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "Sono Matteo. Ho il sangue spesso. Toglietemi il sangue se serve, ma non datemi un citostatico se non sono ad alto rischio.",
+  "patientPrompt": "Sono M. Ho il sangue spesso. Toglietemi il sangue se serve, ma non datemi un citostatico se non sono ad alto rischio.",
   "correctSolution": "Salassi fino a ematocrito sotto 45% e acido acetilsalicilico a basso dosaggio. Niente idrossiurea: ha 48 anni e non ha eventi. JAK2 gia' positivo, e' un criterio maggiore.",
   "goldStandardPath": [
     "emocromo"

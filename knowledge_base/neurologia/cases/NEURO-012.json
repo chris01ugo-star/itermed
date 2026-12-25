@@ -2,7 +2,7 @@
   "id": "NEURO-012",
   "code": "NEURO-012",
   "title": "Parkinson iniziale: levodopa a dose minima, non l'ergot e non l'anticolinergico",
-  "description": "Giorgio, 63 anni, tremore a riposo e lentezza da un anno, diagnosi clinica di Parkinson iniziale. Nessun agonista ergot in corso. Ginocchio cronico senza allarme.",
+  "description": "G., 63 anni, tremore a riposo e lentezza da un anno, diagnosi clinica di Parkinson iniziale. Nessun agonista ergot in corso. Ginocchio cronico senza allarme.",
   "difficulty": "MEDIUM",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 35,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "Sono Giorgio. La mano trema a riposo. Accetto la levodopa se e la combinazione scritta. Non voglio un derivato dell'ergot e non voglio la PET ne la risonanza del ginocchio.",
+  "patientPrompt": "Sono G. La mano trema a riposo. Accetto la levodopa se e la combinazione scritta. Non voglio un derivato dell'ergot e non voglio la PET ne la risonanza del ginocchio.",
   "correctSolution": "Levodopa con inibitore della decarbossilasi, dose minima efficace. Non entacapone ora. Non ergot di prima scelta. Non anticolinergico di prima linea. Non PET. Non RM del ginocchio.",
   "goldStandardPath": [
     "visita-motoria",

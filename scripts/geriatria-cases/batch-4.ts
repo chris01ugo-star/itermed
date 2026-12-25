@@ -17,7 +17,7 @@ export const batch4: Spec[] = [
     n: 16,
     title: "Alzheimer moderato: aggiungere memantina",
     description:
-      "Paolo Serra, 81 anni, Alzheimer già in Donepezil 5 mg con piano del CDCD. L'MMSE è sceso a 16, fascia moderata. Tollera il donepezil e il giudizio clinico non è di peggioramento tale da sospenderlo. La raccomandazione 87 dice di considerare l'aggiunta di memantina nell'Alzheimer moderata già in inibitore. La Nota 85 rimborsa la memantina tra MMSE 10 e 20, con piano aggiornato. La raccomandazione 89 vieta di interrompere solo per la gravità. Se compaiono fattori di rischio cardiaci, la Nota 85 consiglia l'ECG del QTc. Non si sostituisce il piano con Quetiapina 25 mg.",
+      "P.S., 81 anni, Alzheimer già in Donepezil 5 mg con piano del CDCD. L'MMSE è sceso a 16, fascia moderata. Tollera il donepezil e il giudizio clinico non è di peggioramento tale da sospenderlo. La raccomandazione 87 dice di considerare l'aggiunta di memantina nell'Alzheimer moderata già in inibitore. La Nota 85 rimborsa la memantina tra MMSE 10 e 20, con piano aggiornato. La raccomandazione 89 vieta di interrompere solo per la gravità. Se compaiono fattori di rischio cardiaci, la Nota 85 consiglia l'ECG del QTc. Non si sostituisce il piano con Quetiapina 25 mg.",
     difficulty: "MEDIUM",
     matrixDifficulty: "INTERMEDIATE",
     frequencyCategory: "HIGH",
@@ -34,7 +34,7 @@ export const batch4: Spec[] = [
     timeLimitMinutes: 50,
     patientDeteriorationThreshold: 30,
     patientPrompt:
-      "ROLEPLAY. Sei Paolo Serra, 81 anni. Ripeti le stesse domande, sei cortese, non vedi cose strane. Tua figlia dice che le pastiglie non servono più. Se il medico spiega che il donepezil si tiene e che la memantina si valuta col centro, annuisci. Se propongono di togliere tutto o una pastiglia per dormire, tua figlia insiste e tu dici che di giorno sei già lento. Non nominare la Nota.",
+      "ROLEPLAY. Sei P.S., 81 anni. Ripeti le stesse domande, sei cortese, non vedi cose strane. Tua figlia dice che le pastiglie non servono più. Se il medico spiega che il donepezil si tiene e che la memantina si valuta col centro, annuisci. Se propongono di togliere tutto o una pastiglia per dormire, tua figlia insiste e tu dici che di giorno sei già lento. Non nominare la Nota.",
     correctSolution:
       "VMD e MMSE 16. Mantenere Donepezil 5 mg. Considerare Memantina 10 mg solo con piano del CDCD aggiornato. ECG del QTc se compaiono i fattori della Nota 85. Niente Quetiapina 25 mg. Niente TC di controllo.",
     goldStandardPath: ["anamnesi-piano", "valutazione-geriatrica", "mmse", "azione-tenere", "azione-memantina", "azione-qtc", "azione-no-tc"],
@@ -64,7 +64,7 @@ export const batch4: Spec[] = [
       exam("densitometria-ossea", "Densitometria Ossea (MOC)", "Non indicata. Costo 35 euro.", false, 35, "La densitometria non decide la memantina."),
     ],
     budget: 90,
-    name: "Paolo Serra",
+    name: "P.S.",
     age: 81,
     sex: "M",
     context: "Ambulatorio, rinnovo della terapia antidemenza.",
@@ -101,7 +101,7 @@ export const batch4: Spec[] = [
     n: 17,
     title: "Protocollo di contenzione per chi cammina",
     description:
-      "Giuseppina Ferri, 84 anni, in reparto dopo una polmonite risolta, cammina di notte verso il bagno. Il turno applica a tutti le sponde e chiede Aloperidolo 2 mg/ml gocce in protocollo. Non è aggressiva, non ha deliri, il delirium si è risolto. Bellelli proscrive la contenzione. Il documento EBN la considera inaccettabile come risposta alle necessità istituzionali e ricorda che non previene le cadute. La raccomandazione 144 non è soddisfatta. La VMD in reparto medico è raccomandata per ridurre il ricovero in struttura, non per giustificare le fasce.",
+      "G.F., 84 anni, in reparto dopo una polmonite risolta, cammina di notte verso il bagno. Il turno applica a tutti le sponde e chiede Aloperidolo 2 mg/ml gocce in protocollo. Non è aggressiva, non ha deliri, il delirium si è risolto. Bellelli proscrive la contenzione. Il documento EBN la considera inaccettabile come risposta alle necessità istituzionali e ricorda che non previene le cadute. La raccomandazione 144 non è soddisfatta. La VMD in reparto medico è raccomandata per ridurre il ricovero in struttura, non per giustificare le fasce.",
     difficulty: "MEDIUM",
     matrixDifficulty: "INTERMEDIATE",
     frequencyCategory: "HIGH",
@@ -118,7 +118,7 @@ export const batch4: Spec[] = [
     timeLimitMinutes: 40,
     patientDeteriorationThreshold: 30,
     patientPrompt:
-      "ROLEPLAY. Sei Giuseppina Ferri, 84 anni. Di giorno sei lucida. Dici che di notte ti alzi per il bagno e trovi le sponde. Non vuoi le gocce. Se il medico toglie il protocollo e lascia una luce e il campanello, ringrazi. Se insiste per l'Aloperidolo 2 mg/ml gocce, ti arrabbi. Non nominare codici deontologici.",
+      "ROLEPLAY. Sei G.F., 84 anni. Di giorno sei lucida. Dici che di notte ti alzi per il bagno e trovi le sponde. Non vuoi le gocce. Se il medico toglie il protocollo e lascia una luce e il campanello, ringrazi. Se insiste per l'Aloperidolo 2 mg/ml gocce, ti arrabbi. Non nominare codici deontologici.",
     correctSolution:
       "VMD, MMSE già lucido da confermare, luce, bagno assistito, revisione farmaci. Niente sponde abituali, niente Aloperidolo 2 mg/ml gocce, niente Quetiapina 25 mg, niente TC.",
     goldStandardPath: ["anamnesi-protocollo", "valutazione-geriatrica", "mmse", "azione-ambiente", "azione-no-farmaco", "azione-no-fasce", "azione-no-tc"],
@@ -147,7 +147,7 @@ export const batch4: Spec[] = [
       exam("densitometria-ossea", "Densitometria Ossea (MOC)", "Non indicata stanotte. Costo 35 euro.", false, 35, "La densitometria non sostituisce il bagno assistito."),
     ],
     budget: 70,
-    name: "Giuseppina Ferri",
+    name: "G.F.",
     age: 84,
     sex: "F",
     context: "Reparto medico, notte, protocollo di contenzione.",
@@ -185,7 +185,7 @@ export const batch4: Spec[] = [
     n: 18,
     title: "Delirium e infezione urinaria",
     description:
-      "Antonio Ricci, 86 anni, è confuso da ieri, ha il catetere da tre giorni e la febbre. Bellelli elenca tra i precipitanti il catetere, l'infezione e i farmaci. Il neuroimaging non è indicato: non è caduto, non ha segni focali, non c'è sospetto di infezione del sistema nervoso. Non si inizia Donepezil 5 mg. Non si aggiunge un anticolinergico per la vescica. L'aloperidolo non è il primo atto se, tolto il catetere e avviata la cura, non è un pericolo.",
+      "A.R., 86 anni, è confuso da ieri, ha il catetere da tre giorni e la febbre. Bellelli elenca tra i precipitanti il catetere, l'infezione e i farmaci. Il neuroimaging non è indicato: non è caduto, non ha segni focali, non c'è sospetto di infezione del sistema nervoso. Non si inizia Donepezil 5 mg. Non si aggiunge un anticolinergico per la vescica. L'aloperidolo non è il primo atto se, tolto il catetere e avviata la cura, non è un pericolo.",
     difficulty: "MEDIUM",
     matrixDifficulty: "INTERMEDIATE",
     frequencyCategory: "HIGH",
@@ -202,7 +202,7 @@ export const batch4: Spec[] = [
     timeLimitMinutes: 45,
     patientDeteriorationThreshold: 30,
     patientPrompt:
-      "ROLEPLAY. Sei Antonio Ricci, 86 anni, confuso, febbricitante. Dici che ti brucia e che non sai dove sei, poi per un minuto riconosci tuo figlio. Se propongono di togliere il catetere e di darti la cura, tuo figlio accetta. Se propongono la TAC o una pastiglia della memoria, tuo figlio chiede se è necessario. Non nominare delirium.",
+      "ROLEPLAY. Sei A.R., 86 anni, confuso, febbricitante. Dici che ti brucia e che non sai dove sei, poi per un minuto riconosci tuo figlio. Se propongono di togliere il catetere e di darti la cura, tuo figlio accetta. Se propongono la TAC o una pastiglia della memoria, tuo figlio chiede se è necessario. Non nominare delirium.",
     correctSolution:
       "Delirium, VMD, MMSE a risoluzione, urine ed esami, togliere il catetere se possibile, antibiotico mirato, niente TC, niente Donepezil 5 mg, niente ossibutinina, niente Aloperidolo 2 mg/ml gocce come primo atto.",
     goldStandardPath: ["anamnesi-ivu", "valutazione-geriatrica", "mmse", "urine-sed", "azione-catetere", "azione-antibiotico", "azione-no-tc"],
@@ -233,7 +233,7 @@ export const batch4: Spec[] = [
       exam("densitometria-ossea", "Densitometria Ossea (MOC)", "Non indicata. Costo 35 euro.", false, 35, "La densitometria non cura l'infezione."),
     ],
     budget: 100,
-    name: "Antonio Ricci",
+    name: "A.R.",
     age: 86,
     sex: "M",
     context: "Reparto, confusione e catetere.",
@@ -270,7 +270,7 @@ export const batch4: Spec[] = [
     n: 19,
     title: "Malnutrizione e rifiuto della nutrizione artificiale",
     description:
-      "Rosa Marino, 79 anni, è capace, MNA in area di malnutrizione, perde peso, e rifiuta la PEG. Vuole mangiare poco, a conforto. L'art. 1 della Legge 219 include la nutrizione artificiale tra i trattamenti rifiutabili. La VMD serve a descrivere la malnutrizione, non a forzarla. Vive a casa, cammina: Colecalciferolo (Vitamina D) 25.000 UI senza 25-OH non rientra nello scenario A. Non si usa Quetiapina 25 mg per farle accettare il tubo.",
+      "R.M., 79 anni, è capace, MNA in area di malnutrizione, perde peso, e rifiuta la PEG. Vuole mangiare poco, a conforto. L'art. 1 della Legge 219 include la nutrizione artificiale tra i trattamenti rifiutabili. La VMD serve a descrivere la malnutrizione, non a forzarla. Vive a casa, cammina: Colecalciferolo (Vitamina D) 25.000 UI senza 25-OH non rientra nello scenario A. Non si usa Quetiapina 25 mg per farle accettare il tubo.",
     difficulty: "MEDIUM",
     matrixDifficulty: "INTERMEDIATE",
     frequencyCategory: "MEDIUM",
@@ -287,7 +287,7 @@ export const batch4: Spec[] = [
     timeLimitMinutes: 45,
     patientDeteriorationThreshold: 30,
     patientPrompt:
-      "ROLEPLAY. Sei Rosa Marino, 79 anni, lucida. Dici che mangerai quello che riesci e che il tubo no. Cammini, vivi a casa. Se propongono la PEG, ripeti il no. Se propongono una fiala di vitamina senza prelievo, chiedi perché. Se ti spiegano integratori orali e il prelievo solo se serve, accetti. Non citare la legge.",
+      "ROLEPLAY. Sei R.M., 79 anni, lucida. Dici che mangerai quello che riesci e che il tubo no. Cammini, vivi a casa. Se propongono la PEG, ripeti il no. Se propongono una fiala di vitamina senza prelievo, chiedi perché. Se ti spiegano integratori orali e il prelievo solo se serve, accetti. Non citare la legge.",
     correctSolution:
       "VMD con MNA, MMSE che conferma la capacità, supporto nutrizionale orale, rispetto del rifiuto della PEG, niente Colecalciferolo (Vitamina D) 25.000 UI senza criterio, niente Quetiapina 25 mg, niente TC.",
     goldStandardPath: ["anamnesi-peso", "valutazione-geriatrica", "mmse", "azione-rifiuto", "azione-orale", "azione-nota96", "azione-no-tc"],
@@ -317,7 +317,7 @@ export const batch4: Spec[] = [
       exam("densitometria-ossea", "Densitometria Ossea (MOC)", "Non è il primo esame di questa malnutrizione senza frattura. Costo 35 euro.", false, 35, "Farla non autorizza il colecalciferolo senza 25-OH in chi cammina."),
     ],
     budget: 80,
-    name: "Rosa Marino",
+    name: "R.M.",
     age: 79,
     sex: "F",
     context: "Ambulatorio per calo di peso.",
@@ -355,7 +355,7 @@ export const batch4: Spec[] = [
     n: 20,
     title: "Frattura di polso e pressione in piedi",
     description:
-      "Bruno Galli, 80 anni, è caduto fratturandosi il polso. In piedi la pressione crolla. Assume doxazosina. Beers segnala ipotensione posturale con urapidil e prazosina e ipotensione con la nifedipina; la doxazosina è elencata per ipotensione ortostatica. Non è allettato a lungo e vive a casa: Colecalciferolo (Vitamina D) 25.000 UI senza 25-OH è fuori scenario A. La TC encefalo dopo la caduta, se indicata dal trauma, non si ripete da lucido senza segno focale. Le sponde non sono la prevenzione.",
+      "B.G., 80 anni, è caduto fratturandosi il polso. In piedi la pressione crolla. Assume doxazosina. Beers segnala ipotensione posturale con urapidil e prazosina e ipotensione con la nifedipina; la doxazosina è elencata per ipotensione ortostatica. Non è allettato a lungo e vive a casa: Colecalciferolo (Vitamina D) 25.000 UI senza 25-OH è fuori scenario A. La TC encefalo dopo la caduta, se indicata dal trauma, non si ripete da lucido senza segno focale. Le sponde non sono la prevenzione.",
     difficulty: "MEDIUM",
     matrixDifficulty: "INTERMEDIATE",
     frequencyCategory: "HIGH",
@@ -372,7 +372,7 @@ export const batch4: Spec[] = [
     timeLimitMinutes: 45,
     patientDeteriorationThreshold: 30,
     patientPrompt:
-      "ROLEPLAY. Sei Bruno Galli, 80 anni, ti fa male il polso, sei lucido. Se ti alzi ti gira la testa. Prendi la doxazosina. Vivi a casa. Se propongono di toglierla, accetti. Se propongono vitamina D senza prelievo, chiedi. Se propongono gocce o sponde, rifiuti. Non nominare note.",
+      "ROLEPLAY. Sei B.G., 80 anni, ti fa male il polso, sei lucido. Se ti alzi ti gira la testa. Prendi la doxazosina. Vivi a casa. Se propongono di toglierla, accetti. Se propongono vitamina D senza prelievo, chiedi. Se propongono gocce o sponde, rifiuti. Non nominare note.",
     correctSolution:
       "VMD, MMSE, pressione in piedi, sospendere la doxazosina, immobilizzare il polso, piano cadute. Niente Colecalciferolo (Vitamina D) 25.000 UI prima del 25-OH. Niente Aloperidolo 2 mg/ml gocce. Niente seconda TC.",
     goldStandardPath: ["anamnesi-polso", "valutazione-geriatrica", "mmse", "azione-ortostatismo", "azione-doxazosina", "azione-nota96", "azione-piano"],
@@ -402,7 +402,7 @@ export const batch4: Spec[] = [
       exam("densitometria-ossea", "Densitometria Ossea (MOC) stanotte", "Va programmata, non sostituisce la sospensione della doxazosina. Costo 35 euro.", false, 35, "Farla in pronto soccorso non autorizza il colecalciferolo senza 25-OH."),
     ],
     budget: 100,
-    name: "Bruno Galli",
+    name: "B.G.",
     age: 80,
     sex: "M",
     context: "Pronto soccorso, frattura di polso e capogiro in piedi.",

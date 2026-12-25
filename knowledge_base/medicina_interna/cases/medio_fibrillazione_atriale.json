@@ -2,7 +2,7 @@
   "id": "INTMED-009",
   "code": "INTMED-009",
   "title": "Uomo di 72 anni iperteso e diabetico con palpitazioni da 48 ore",
-  "description": "Sergio, 72 anni, iperteso e diabetico in terapia, arriva in pronto soccorso per palpitazioni da 48 ore. Non ha dolore toracico. Parametri: PA 148/86 mmHg, FC 122 bpm irregolare, FR 16 atti/min, SpO2 97% in aria ambiente, temperatura 36.6. Non è in anticoagulante. Non ha protesi meccanica né stenosi mitralica nota.",
+  "description": "S., 72 anni, iperteso e diabetico in terapia, arriva in pronto soccorso per palpitazioni da 48 ore. Non ha dolore toracico. Parametri: PA 148/86 mmHg, FC 122 bpm irregolare, FR 16 atti/min, SpO2 97% in aria ambiente, temperatura 36.6. Non è in anticoagulante. Non ha protesi meccanica né stenosi mitralica nota.",
   "difficulty": "MEDIUM",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -22,8 +22,8 @@
   ],
   "timeLimitMinutes": 35,
   "patientDeteriorationThreshold": 15,
-  "patientPrompt": "Mi chiamo Sergio, ho 72 anni. Da due giorni il cuore va in modo irregolare e ho paura che sia un infarto, anche se il petto non mi fa male. Ho la pressione alta e il diabete, prendo le medicine ma non ricordo i nomi. Non ho mai avuto un ictus e non porto valvole. Se mi dice che cosa succede, me lo dica in modo chiaro e mi chieda che cosa mi spaventa.",
-  "correctSolution": "Nota 97: l'anticoagulazione nella FANV è indicata in tutti i pazienti con CHA2DS2-VASc almeno 2 se uomini e almeno 3 se donne. Sergio è uomo, punteggio 3. AVK e DOAC sono gli unici farmaci di provata efficacia per la prevenzione di ictus ed embolia arteriosa. I quattro DOAC (dabigatran, rivaroxaban, apixaban, edoxaban) sono considerati sovrapponibili nella FANV. Gli AVK sono in genere preferibili se il VFG è sotto 15 mL/min o se ci sono farmaci che interferiscono con i DOAC, e sono l'unico anticoagulante per protesi meccanica o fibrillazione valvolare (stenosi mitralica moderata o grave). Qui non ci sono protesi meccanica né stenosi mitralica, e il referto non mostra un VFG sotto 15. Se si sceglie un AVK, l'INR nella FANV va tenuto fra 2 e 3. Un'emorragia maggiore in atto sconsiglia fortemente l'inizio: qui non c'è. L'acido acetilsalicilico non è tra i farmaci di provata efficacia. I testi non indicano un beta-bloccante.",
+  "patientPrompt": "Mi chiamo S., ho 72 anni. Da due giorni il cuore va in modo irregolare e ho paura che sia un infarto, anche se il petto non mi fa male. Ho la pressione alta e il diabete, prendo le medicine ma non ricordo i nomi. Non ho mai avuto un ictus e non porto valvole. Se mi dice che cosa succede, me lo dica in modo chiaro e mi chieda che cosa mi spaventa.",
+  "correctSolution": "Nota 97: l'anticoagulazione nella FANV è indicata in tutti i pazienti con CHA2DS2-VASc almeno 2 se uomini e almeno 3 se donne. S. è uomo, punteggio 3. AVK e DOAC sono gli unici farmaci di provata efficacia per la prevenzione di ictus ed embolia arteriosa. I quattro DOAC (dabigatran, rivaroxaban, apixaban, edoxaban) sono considerati sovrapponibili nella FANV. Gli AVK sono in genere preferibili se il VFG è sotto 15 mL/min o se ci sono farmaci che interferiscono con i DOAC, e sono l'unico anticoagulante per protesi meccanica o fibrillazione valvolare (stenosi mitralica moderata o grave). Qui non ci sono protesi meccanica né stenosi mitralica, e il referto non mostra un VFG sotto 15. Se si sceglie un AVK, l'INR nella FANV va tenuto fra 2 e 3. Un'emorragia maggiore in atto sconsiglia fortemente l'inizio: qui non c'è. L'acido acetilsalicilico non è tra i farmaci di provata efficacia. I testi non indicano un beta-bloccante.",
   "goldStandardPath": [
     "ecg",
     "creat-urea-gfr"
@@ -501,7 +501,7 @@
       "type": "decision",
       "phase": "follow-up",
       "title": "Esame non indicato dalla nota",
-      "prompt": "Sergio teme un infarto ma non ha dolore toracico. La Nota 97 che esame aggiunge?",
+      "prompt": "S. teme un infarto ma non ha dolore toracico. La Nota 97 che esame aggiunge?",
       "cost": 0,
       "score": 14,
       "choices": [

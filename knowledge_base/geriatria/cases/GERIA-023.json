@@ -2,7 +2,7 @@
   "id": "GERIA-023",
   "code": "GERIA-023",
   "title": "Insonnia in guardia, senza un nuovo ipnotico",
-  "description": "Clara Fontana, 78 anni, chiama la guardia perché non dorme. Non ha delirium, non ha psicosi, non ha disturbo bipolare. Beers: la difenidramina non va usata come ipnotico; il diazepam e le altre benzodiazepine a lunga emivita aumentano le cadute. L'RCP della quetiapina ne limita le indicazioni a schizofrenia e disturbo bipolare e non la autorizza nelle psicosi da demenza. Se c'è una demenza, la raccomandazione 141 propone igiene del sonno, luce diurna, movimento e attività, non un ipnotico di routine. L'aloperidolo non è un sonnifero.",
+  "description": "C.F., 78 anni, chiama la guardia perché non dorme. Non ha delirium, non ha psicosi, non ha disturbo bipolare. Beers: la difenidramina non va usata come ipnotico; il diazepam e le altre benzodiazepine a lunga emivita aumentano le cadute. L'RCP della quetiapina ne limita le indicazioni a schizofrenia e disturbo bipolare e non la autorizza nelle psicosi da demenza. Se c'è una demenza, la raccomandazione 141 propone igiene del sonno, luce diurna, movimento e attività, non un ipnotico di routine. L'aloperidolo non è un sonnifero.",
   "difficulty": "EASY",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 35,
   "patientDeteriorationThreshold": 25,
-  "patientPrompt": "ROLEPLAY. Sei Clara Fontana, 78 anni, lucida e infastidita. Non dormi da due notti. Non vedi cose strane, non hai il bipolarismo. Se ti offrono Quetiapina 25 mg, Aloperidolo 2 mg/ml gocce o il diazepam, chiedi se domani cadrai. Se ti spiegano orari, luce e niente pastiglia nuova, accetti a malincuore. Non nominare RCP.",
+  "patientPrompt": "ROLEPLAY. Sei C.F., 78 anni, lucida e infastidita. Non dormi da due notti. Non vedi cose strane, non hai il bipolarismo. Se ti offrono Quetiapina 25 mg, Aloperidolo 2 mg/ml gocce o il diazepam, chiedi se domani cadrai. Se ti spiegano orari, luce e niente pastiglia nuova, accetti a malincuore. Non nominare RCP.",
   "correctSolution": "Escludere dolore, dispnea e delirium. VMD e MMSE non per prescrivere un ipnotico. Igiene del sonno. Niente diazepam, niente Quetiapina 25 mg, niente Aloperidolo 2 mg/ml gocce, niente TC.",
   "goldStandardPath": [
     "anamnesi-sonno",
@@ -154,7 +154,7 @@
     "demographics": {
       "age": 78,
       "sex": "F",
-      "name": "Clara Fontana"
+      "name": "C.F."
     },
     "clinicalSigns": [
       {

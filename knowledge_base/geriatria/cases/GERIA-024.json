@@ -2,7 +2,7 @@
   "id": "GERIA-024",
   "code": "GERIA-024",
   "title": "Pianificazione condivisa, senza DAT formali",
-  "description": "Vincenzo De Luca, 86 anni, ha una demenza avanzata e una pianificazione condivisa delle cure scritta sei mesi fa, quando era ancora in grado di decidere: niente rianimazione e niente PEG, sì all'antibiotico e alle cure del sintomo. Non ha depositato DAT al comune. Entra per una polmonite. L'art. 5 della Legge 219/2017 obbliga medico ed équipe a rispettare quella pianificazione quando il paziente non può più acconsentire. I figli, assenti allora, chiedono l'intubazione. La LG sulla demenza richiama proprio DAT e pianificazione condivisa. Non si ripete la TC per rimandare la lettura del foglio.",
+  "description": "V.D.L., 86 anni, ha una demenza avanzata e una pianificazione condivisa delle cure scritta sei mesi fa, quando era ancora in grado di decidere: niente rianimazione e niente PEG, sì all'antibiotico e alle cure del sintomo. Non ha depositato DAT al comune. Entra per una polmonite. L'art. 5 della Legge 219/2017 obbliga medico ed équipe a rispettare quella pianificazione quando il paziente non può più acconsentire. I figli, assenti allora, chiedono l'intubazione. La LG sulla demenza richiama proprio DAT e pianificazione condivisa. Non si ripete la TC per rimandare la lettura del foglio.",
   "difficulty": "HARD",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "ROLEPLAY. Sei Vincenzo De Luca, 86 anni. Non sostieni un colloquio. Tuo figlio parla e chiede la rianimazione. Se il medico legge il foglio firmato da te sei mesi fa, tuo figlio tace e poi chiede se l'antibiotico si può fare. Se gli si dice di sì, e di no al tubo, resta. Se propongono la PEG, alza la voce. Non citare l'articolo.",
+  "patientPrompt": "ROLEPLAY. Sei V.D.L., 86 anni. Non sostieni un colloquio. Tuo figlio parla e chiede la rianimazione. Se il medico legge il foglio firmato da te sei mesi fa, tuo figlio tace e poi chiede se l'antibiotico si può fare. Se gli si dice di sì, e di no al tubo, resta. Se propongono la PEG, alza la voce. Non citare l'articolo.",
   "correctSolution": "Leggere la pianificazione. VMD. MMSE non decisionale oggi. RX e antibiotico. Niente intubazione, niente PEG, niente Memantina 10 mg senza piano, niente TC di controllo.",
   "goldStandardPath": [
     "anamnesi-pcc",
@@ -168,7 +168,7 @@
     "demographics": {
       "age": 86,
       "sex": "M",
-      "name": "Vincenzo De Luca"
+      "name": "V.D.L."
     },
     "clinicalSigns": [
       {

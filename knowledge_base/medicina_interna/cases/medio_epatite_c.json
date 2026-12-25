@@ -2,7 +2,7 @@
   "id": "INTMED-012",
   "code": "INTMED-012",
   "title": "Uomo di 48 anni con epatite C mai trattata",
-  "description": "Davide, 48 anni, in ambulatorio è diffidente. HCV cronica, non ha mai fatto una terapia. Fibrosi non cirrotica, METAVIR F2. Vuole «aspettare». Un reparto gli ha proposto interferone peghilato e ribavirina, che sono disponibili. I regimi senza interferone e senza ribavirina di questo documento sono disponibili. Parametri: PA 128/80 mmHg, FC 76 bpm, FR 14 atti/min, SpO2 99%, temperatura 36.6°C.",
+  "description": "D., 48 anni, in ambulatorio è diffidente. HCV cronica, non ha mai fatto una terapia. Fibrosi non cirrotica, METAVIR F2. Vuole «aspettare». Un reparto gli ha proposto interferone peghilato e ribavirina, che sono disponibili. I regimi senza interferone e senza ribavirina di questo documento sono disponibili. Parametri: PA 128/80 mmHg, FC 76 bpm, FR 14 atti/min, SpO2 99%, temperatura 36.6°C.",
   "difficulty": "MEDIUM",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -22,7 +22,7 @@
   ],
   "timeLimitMinutes": 25,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono Davide, ho 48 anni. Ho l'epatite C da anni e non ho mai voluto curarmi, perché mi hanno raccontato dell'interferone. Se oggi la cura è un'altra, ditemelo chiaro. Non iniziate nulla se non sono d'accordo.",
+  "patientPrompt": "Sono D., ho 48 anni. Ho l'epatite C da anni e non ho mai voluto curarmi, perché mi hanno raccontato dell'interferone. Se oggi la cura è un'altra, ditemelo chiaro. Non iniziate nulla se non sono d'accordo.",
   "correctSolution": "EASL: tutti i pazienti naive o experienced con HCV recente o cronica vanno trattati senza ritardo. L'urgenza è maggiore in F2, F3 e cirrosi. I regimi delle versioni precedenti, non più raccomandati, restano accettabili solo dove nessuna opzione senza interferone e senza ribavirina di questo documento è disponibile. Qui quelle opzioni ci sono: non si inizia l'interferone. La risposta sostenuta è una cura virologica nella grande maggioranza; in F3-F4 la sorveglianza HCC continua, obbligo che questo brano lega a quella fibrosi, non a F2. Consenso prima della cura. Nessuna dose di DAA è inventata: il testo della visita non fissa i milligrammi della compressa.",
   "goldStandardPath": [
     "hcv-rna",

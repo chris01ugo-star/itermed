@@ -2,7 +2,7 @@
   "id": "INF-010",
   "code": "INF-010",
   "title": "Antibiogramma: E. coli resistente alle cefalosporine",
-  "description": "Chiara V., 44 anni, cistite senza febbre. L'urinocoltura, fatta perché non era migliorata, mostra E. coli resistente alle cefalosporine di terza generazione. Non è in gravidanza e la funzione renale è normale. Non è un caso da ricovero.",
+  "description": "C.V., 44 anni, cistite senza febbre. L'urinocoltura, fatta perché non era migliorata, mostra E. coli resistente alle cefalosporine di terza generazione. Non è in gravidanza e la funzione renale è normale. Non è un caso da ricovero.",
   "difficulty": "HARD",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
-  "patientPrompt": "Sei Chiara, 44 anni. La coltura è resistente. Stai bene, non hai febbre. Chiedi se devi andare in ospedale o se basta una compressa.",
+  "patientPrompt": "Sei C.V., 44 anni. La coltura è resistente. Stai bene, non hai febbre. Chiedi se devi andare in ospedale o se basta una compressa.",
   "correctSolution": "Terapia mirata, non grave: nitrofurantoina o fosfomicina, perché è E. coli. Non cefepime. Se nessuna opzione del documento è utilizzabile, allora valuti il ricovero. I dosaggi sono per funzione renale ed epatica conservate.",
   "goldStandardPath": [
     "urinocoltura",
@@ -116,7 +116,7 @@
     "demographics": {
       "age": 44,
       "sex": "F",
-      "name": "Chiara V.",
+      "name": "C.V.",
       "context": "AMBULATORIO"
     },
     "clinicalSigns": [

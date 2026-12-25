@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Elena. Le gambe non mi tengono da stamattina. Fate la risonanza, non la lastra. Il dolore va scritto. Se decidete la sala, spiegatemelo: posso rifiutare un sondino.",
+  "patientPrompt": "Sono E. Le gambe non mi tengono da stamattina. Fate la risonanza, non la lastra. Il dolore va scritto. Se decidete la sala, spiegatemelo: posso rifiutare un sondino.",
   "correctSolution": "RM con contrasto subito. Se eleggibile e il deficit peggiora, chirurgia di decompressione e stabilizzazione entro 48 ore. Niente radiografia lombo-sacrale al posto della RM. Consenso sull'atto rifiutato. Dolore in cartella.",
   "goldStandardPath": [
     "visita",
@@ -163,7 +163,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Elena. Le gambe non mi tengono da stamattina. Fate la risonanza, non la lastra. Il dolore va scritto. Se decidete la sala, spiegatemelo: posso rifiutare un sondino."
+    "communicationStyle": "Sono E. Le gambe non mi tengono da stamattina. Fate la risonanza, non la lastra. Il dolore va scritto. Se decidete la sala, spiegatemelo: posso rifiutare un sondino."
   },
   "nodes": [
     {
@@ -288,7 +288,7 @@
       "type": "resolution",
       "phase": "terapia",
       "title": "Studio letto sul tumore sbagliato",
-      "prompt": "Gli studi citati per la chirurgia entro 48 ore escludevano i tumori radiosensibili, tra cui il linfoma. Il caso di Elena e un carcinoma solido.",
+      "prompt": "Gli studi citati per la chirurgia entro 48 ore escludevano i tumori radiosensibili, tra cui il linfoma. Il caso di E. e un carcinoma solido.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",

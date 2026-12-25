@@ -2,7 +2,7 @@
   "id": "GERIA-013",
   "code": "GERIA-013",
   "title": "Donna di 76 anni che rifiuta il sondino per nutrirsi in reparto",
-  "description": "Maria Esposito, 76 anni, è in reparto. Fa fatica a deglutire dopo un evento già studiato. È capace e ha rifiutato per iscritto il sondino. I figli insistono per procedere.",
+  "description": "M.E., 76 anni, è in reparto. Fa fatica a deglutire dopo un evento già studiato. È capace e ha rifiutato per iscritto il sondino. I figli insistono per procedere.",
   "difficulty": "HARD",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -13,7 +13,7 @@
   "guidelineRef": "Legge 219/2017 art. 1; LG ISS rec. 12; RCP quetiapina",
   "diagnosis": "Disfagia dopo ictus già studiato. Rifiuto capace della nutrizione artificiale. Non si posiziona la PEG e non si ripete la TC.",
   "pastMedicalHistory": "Ictus ischemico dieci giorni fa, TC e percorso stroke già fatti, emiparesi stabile. Nessuna demenza. Ipertensione. Nessuna DAT precedente perché decide adesso, da capace.",
-  "presentation": "Maria Esposito, 76 anni, in reparto, parla con fatica ma è chiara: non vuole il tubo. Ha firmato. I figli chiedono di procedere mentre dorme.",
+  "presentation": "M.E., 76 anni, in reparto, parla con fatica ma è chiara: non vuole il tubo. Ha firmato. I figli chiedono di procedere mentre dorme.",
   "redHerrings": [
     "I figli presentano il rifiuto come depressione da trattare con un sedativo.",
     "Chiedono una TC nuova per prendere tempo.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "ROLEPLAY. Sei Maria Esposito, 76 anni. Parli con fatica ma sei chiara: «Il tubo no». Firmi. I tuoi figli chiedono di farlo mentre dormi. Se il medico rilegge il rifiuto e propone cibo a conforto e logopedia, annuisci. Se propongono Quetiapina 25 mg per calmarti e farti accettare, scuoti la testa. Non citare l'articolo di legge.",
+  "patientPrompt": "ROLEPLAY. Sei M.E., 76 anni. Parli con fatica ma sei chiara: «Il tubo no». Firmi. I tuoi figli chiedono di farlo mentre dormi. Se il medico rilegge il rifiuto e propone cibo a conforto e logopedia, annuisci. Se propongono Quetiapina 25 mg per calmarti e farti accettare, scuoti la testa. Non citare l'articolo di legge.",
   "correctSolution": "Verificare la capacità, annotare il rifiuto, VMD e MMSE che la sostengono, niente PEG, niente Quetiapina 25 mg, niente nuova TC, alimentazione a conforto e riabilitazione della deglutizione.",
   "goldStandardPath": [
     "anamnesi-rifiuto",
@@ -154,7 +154,7 @@
     "demographics": {
       "age": 76,
       "sex": "F",
-      "name": "Maria Esposito"
+      "name": "M.E."
     },
     "clinicalSigns": [
       {

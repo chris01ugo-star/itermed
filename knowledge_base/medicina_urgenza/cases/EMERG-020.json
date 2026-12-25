@@ -2,7 +2,7 @@
   "id": "EMERG-020",
   "code": "EMERG-020",
   "title": "Donna di 68 anni in PEA, senza DAT",
-  "description": "Rosa, 68 anni, arresto testimoniato, attivita elettrica senza polso. Nessuna DAT. I familiari non sono in sala. Parametri all'ultimo rilievo: PA non rilevabile, FC sul monitor 40 bpm senza polso, FR assente, SpO2 non affidabile, temperatura 36.5.",
+  "description": "R., 68 anni, arresto testimoniato, attivita elettrica senza polso. Nessuna DAT. I familiari non sono in sala. Parametri all'ultimo rilievo: PA non rilevabile, FC sul monitor 40 bpm senza polso, FR assente, SpO2 non affidabile, temperatura 36.5.",
   "difficulty": "HARD",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 15,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "L'infermiere dice: Rosa ha 68 anni, non ha polso, sul monitor c'e un'attivita elettrica. Non ci sono disposizioni. Il figlio non e ancora qui. Non fermatevi.",
+  "patientPrompt": "L'infermiere dice: R. ha 68 anni, non ha polso, sul monitor c'e un'attivita elettrica. Non ci sono disposizioni. Il figlio non e ancora qui. Non fermatevi.",
   "correctSolution": "Inizi la RCP. Adrenalina 1 mg subito, poi ogni 3-5 minuti. Non dopo il terzo shock: quella frase e per il ritmo defibrillabile. Non aspetti il figlio. Se esistesse una DAT valida che rifiuta la RCP, non la inizieresti: qui non esiste.",
   "goldStandardPath": [
     "monitor",
@@ -165,7 +165,8 @@
     "demographics": {
       "age": 68,
       "sex": "F",
-      "context": "Pronto soccorso"
+      "context": "Pronto soccorso",
+      "name": "R."
     },
     "advancedExams": {
       "values": {

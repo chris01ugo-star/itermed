@@ -1,6 +1,6 @@
 {
   "title": "Uomo 31 anni in screening per familiarità cardiologica",
-  "description": "Luca è un uomo di 31 anni che si presenta all'ambulatorio di cardiologia per un controllo di routine. Ha una storia familiare di cardiomiopatia e ha recentemente iniziato a notare un affaticamento e una lieve dispnea durante sforzi moderati. Non ha mai avuto episodi di sincope o dolore toracico. Durante la visita, riferisce anche di avere occasionalmente palpitazioni, ma non ha mai cercato assistenza per questo problema. Non ha patologie pregresse significative e non assume farmaci.",
+  "description": "L. è un uomo di 31 anni che si presenta all'ambulatorio di cardiologia per un controllo di routine. Ha una storia familiare di cardiomiopatia e ha recentemente iniziato a notare un affaticamento e una lieve dispnea durante sforzi moderati. Non ha mai avuto episodi di sincope o dolore toracico. Durante la visita, riferisce anche di avere occasionalmente palpitazioni, ma non ha mai cercato assistenza per questo problema. Non ha patologie pregresse significative e non assume farmaci.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "ecg",
@@ -53,10 +53,11 @@
     "demographics": {
       "age": 31,
       "sex": "M",
-      "context": "Ambulatorio di Cardiologia"
+      "context": "Ambulatorio di Cardiologia",
+      "name": "L."
     },
     "physicalExam": {
-      "finding": "All'esame obiettivo, Luca appare in buone condizioni generali. I suoni cardiaci sono regolari, senza soffi. Non si osservano segni di congestione venosa o edema periferico. La pressione arteriosa è nella norma. La frequenza respiratoria è regolare.",
+      "finding": "All'esame obiettivo, L. appare in buone condizioni generali. I suoni cardiaci sono regolari, senza soffi. Non si osservano segni di congestione venosa o edema periferico. La pressione arteriosa è nella norma. La frequenza respiratoria è regolare.",
       "killipClass": "I"
     },
     "ecg": {
@@ -93,9 +94,9 @@
   "guidelineRef": "ESC_2023_Cardiomyopathies_Guidelines.pdf",
   "diagnosis": "Cardiomiopatia ipertrofica",
   "pastMedicalHistory": "Nessuna patologia pregressa significativa. Storia familiare di cardiomiopatia (padre).",
-  "presentation": "Luca si presenta in ambulatorio per un controllo di screening per cardiomiopatia, a causa della sua storia familiare. Riferisce affaticamento e dispnea durante sforzi moderati, oltre a palpitazioni occasionali. Non ha sintomi acuti al momento della visita.",
+  "presentation": "L. si presenta in ambulatorio per un controllo di screening per cardiomiopatia, a causa della sua storia familiare. Riferisce affaticamento e dispnea durante sforzi moderati, oltre a palpitazioni occasionali. Non ha sintomi acuti al momento della visita.",
   "redHerrings": [
-    "Luca ha un'ernia iatale che gli causa occasionalmente bruciore di stomaco.",
+    "L. ha un'ernia iatale che gli causa occasionalmente bruciore di stomaco.",
     "Riferisce di avere un lavoro stressante, che potrebbe contribuire alla sua sensazione di affaticamento.",
     "Ha recentemente iniziato a praticare sport, il che potrebbe spiegare la sua dispnea durante sforzi moderati."
   ],
@@ -188,7 +189,7 @@
   ],
   "physicalExam": {
     "killipClass": "I",
-    "summary": "All'esame obiettivo, Luca appare in buone condizioni generali. I suoni cardiaci sono regolari, senza soffi. Non si osservano segni di congestione venosa o edema periferico. La pressione arteriosa è nella norma. La frequenza respiratoria è regolare."
+    "summary": "All'esame obiettivo, L. appare in buone condizioni generali. I suoni cardiaci sono regolari, senza soffi. Non si osservano segni di congestione venosa o edema periferico. La pressione arteriosa è nella norma. La frequenza respiratoria è regolare."
   },
   "goldPathNarrative": "1) Familiarità. 2) Sintomi e sincope. 3) ECG. 4) Eco. 5) Non coronarografia di screening. 6) Informazione. 7) Follow-up familiare.",
   "escCitations": [

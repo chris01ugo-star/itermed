@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "Sono Elena. Sono incinta di nove settimane. La PCR era a posto. Non voglio un farmaco nel primo trimestre se il testo dice di sospenderlo.",
+  "patientPrompt": "Sono E. Sono incinta di nove settimane. La PCR era a posto. Non voglio un farmaco nel primo trimestre se il testo dice di sospenderlo.",
   "correctSolution": "Sospendere il TKI alla conferma. Controllare PCR ed emocromo. Imatinib 400 mg solo dopo la settimana 16 se la risposta si perde. Non la PET.",
   "goldStandardPath": [
     "emocromo"

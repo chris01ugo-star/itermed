@@ -2,7 +2,7 @@
   "id": "PNEUMO-020",
   "code": "PNEUMO-020",
   "title": "Uomo di 71 anni con fiato che cala da mesi",
-  "description": "Luigi, 71 anni, è in ambulatorio. Il fiato cala da mesi. Alla TAC c'è un quadro in discussione. Gli propongono warfarin e una vecchia combinazione di tre farmaci.",
+  "description": "L., 71 anni, è in ambulatorio. Il fiato cala da mesi. Alla TAC c'è un quadro in discussione. Gli propongono warfarin e una vecchia combinazione di tre farmaci.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,14 +13,14 @@
   "guidelineRef": "ATS/ERS IPF 2015 update; L.219/2017; L.38/2010",
   "diagnosis": "IPF. Raccomandazione forte contro warfarin, imatinib, triade prednisone-azatioprina-NAC e ambrisentan. Raccomandazione condizionale a favore di nintedanib e pirfenidone. Condizionale contro sildenafil e contro i duali macitentan e bosentan.",
   "pastMedicalHistory": "Ex fumatore. Dispnea progressiva. Dolore muscolare. Nessuna indicazione cardiologica al warfarin scritta in cartella.",
-  "presentation": "Luigi, 71 anni, in ambulatorio, ha il fiato che cala da mesi. Non vuole il warfarin se è sconsigliato. Chiede le due cure che si possono proporre.",
+  "presentation": "L., 71 anni, in ambulatorio, ha il fiato che cala da mesi. Non vuole il warfarin se è sconsigliato. Chiede le due cure che si possono proporre.",
   "redHerrings": [
     "Warfarin.",
     "Triade immunosoppressiva."
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Luigi. Il fiato cala da mesi. Non voglio il warfarin se la guida della fibrosi lo sconsiglia forte. Ditemi le due cure che invece si possono proporre. Il dolore muscolare va scritto se resto.",
+  "patientPrompt": "Sono L. Il fiato cala da mesi. Non voglio il warfarin se la guida della fibrosi lo sconsiglia forte. Ditemi le due cure che invece si possono proporre. Il dolore muscolare va scritto se resto.",
   "correctSolution": "Non warfarin, non imatinib, non triade, non ambrisentan. Proporre nintedanib o pirfenidone come raccomandazioni condizionali, spiegando che 'condizionale' non e' un ordine cieco. Non sildenafil ne' macitentan/bosentan come cura dell'IPF. Consenso. Dolore in cartella. Cure di sollievo della dispnea senza ostinazione se il fine vita arriva.",
   "goldStandardPath": [
     "tc",
@@ -208,7 +208,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Luigi. Niente warfarin per la fibrosi. Spiegatemi nintedanib e pirfenidone, e che posso rifiutare. Il dolore ai muscoli scrivetelo."
+    "communicationStyle": "Sono L. Niente warfarin per la fibrosi. Spiegatemi nintedanib e pirfenidone, e che posso rifiutare. Il dolore ai muscoli scrivetelo."
   },
   "nodes": [
     {

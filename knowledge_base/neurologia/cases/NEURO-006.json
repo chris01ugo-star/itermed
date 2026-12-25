@@ -2,7 +2,7 @@
   "id": "NEURO-006",
   "code": "NEURO-006",
   "title": "Donna di 69 anni svegliata con un lato del corpo fermo",
-  "description": "Sara, 69 anni, si è svegliata con un lato del corpo fermo. Non sa l'ora precisa. La TAC non mostra sangue. Non ha ancora l'esame di perfusione.",
+  "description": "S., 69 anni, si è svegliata con un lato del corpo fermo. Non sa l'ora precisa. La TAC non mostra sangue. Non ha ancora l'esame di perfusione.",
   "difficulty": "HARD",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -13,14 +13,14 @@
   "guidelineRef": "linne guida ictus aha.pdf classe 2a; Cochrane wake-up; RM paganti",
   "diagnosis": "Classe 2a: trombolisi endovena ragionevole se la perfusione automatica mostra penombra salvabile e (a) sintomi al risveglio entro 9 ore dal punto medio del sonno, oppure (b) 4,5-9 ore dall'ultimo benessere. Cochrane: i sette studi hanno selezionato con imaging avanzato. Una TC semplice a 7 ore non basta per dare il farmaco.",
   "pastMedicalHistory": "Dorme sola, l'ora esatta dell'esordio non c'e. Nessun trauma.",
-  "presentation": "Sara, 69 anni, in pronto soccorso, si è svegliata così e non sa l'ora. Accetta il farmaco solo se l'esame richiesto lo permette.",
+  "presentation": "S., 69 anni, in pronto soccorso, si è svegliata così e non sa l'ora. Accetta il farmaco solo se l'esame richiesto lo permette.",
   "redHerrings": [
     "Vogliono alteplase subito sulla sola TC.",
     "Vogliono una RM del ginocchio."
   ],
   "timeLimitMinutes": 40,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "Sono Sara. Mi sono svegliata cosi. Non so l'ora precisa. Accetto il farmaco solo se l'esame che il testo chiede lo permette. Non voglio la risonanza del ginocchio.",
+  "patientPrompt": "Sono S. Mi sono svegliata cosi. Non so l'ora precisa. Accetto il farmaco solo se l'esame che il testo chiede lo permette. Non voglio la risonanza del ginocchio.",
   "correctSolution": "Non dia il farmaco sulla sola TC. Faccia la perfusione automatica. Se c'e penombra salvabile e il risveglio e entro 9 ore dal punto medio del sonno, la trombolisi puo essere ragionevole. Se la penombra non c'e, non la dia. Non usi 0,4 mg/kg.",
   "goldStandardPath": [
     "tc-encefalo",

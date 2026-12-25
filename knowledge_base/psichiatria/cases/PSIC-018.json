@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Marta. Non voglio quel farmaco. Torno fra una settimana. Non datemelo di nascosto e non fatemi il TSO.",
+  "patientPrompt": "Sono M. Non voglio quel farmaco. Torno fra una settimana. Non datemelo di nascosto e non fatemi il TSO.",
   "correctSolution": "Rispettare il rifiuto. Informarla di conseguenze e alternative. Non il TSO: manca l'urgenza che richieda la degenza e lei non rifiuta ogni misura, accetta il controllo. Non somministrare di nascosto. Niente TC.",
   "goldStandardPath": [
     "glicemia",
@@ -171,7 +171,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Marta. Ho capito i rischi. Il farmaco no. L'appuntamento si'."
+    "communicationStyle": "Sono M. Ho capito i rischi. Il farmaco no. L'appuntamento si'."
   },
   "nodes": [
     {

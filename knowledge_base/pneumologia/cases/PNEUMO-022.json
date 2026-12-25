@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Omar. Ho la tubercolosi. Voglio lo schema giusto, tutti i giorni, non a salti. Non allungate i quattro farmaci solo per uno striscio. Il dolore al petto va scritto se mi ricoverate.",
+  "patientPrompt": "Sono O. Ho la tubercolosi. Voglio lo schema giusto, tutti i giorni, non a salti. Non allungate i quattro farmaci solo per uno striscio. Il dolore al petto va scritto se mi ricoverate.",
   "correctSolution": "2HRZE/4HR quotidiano. Non trisettimanale. Non estendere la fase intensiva per lo striscio positivo. Preferire l'associazione fissa. Informare. Consenso. Dolore in cartella se ricoverato. Se ci fosse meningite, steroide adiuvante: qui non c'e'.",
   "goldStandardPath": [
     "rx-torace",
@@ -208,7 +208,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Omar. Tutti i giorni le compresse, non a salti. Non allungate la cura forte solo perche' un esame e' ancora positivo. Spiegatemi gli effetti."
+    "communicationStyle": "Sono O. Tutti i giorni le compresse, non a salti. Non allungate la cura forte solo perche' un esame e' ancora positivo. Spiegatemi gli effetti."
   },
   "nodes": [
     {

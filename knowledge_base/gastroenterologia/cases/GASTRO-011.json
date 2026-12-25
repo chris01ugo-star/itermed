@@ -1,6 +1,6 @@
 {
   "title": "Paziente con pirosi e cybercondria da ricerca online",
-  "description": "Valentina si presenta in ambulatorio con un forte senso di ansia. Ha portato con sé uno screenshot di una conversazione con un chatbot, dove ha letto informazioni sul Barrett e chiede insistentemente una pH-impedenzometria. È evidente che ha fatto ricerche online e ha sviluppato una certa cybercondria, temendo il peggio per la sua salute. La sua rete sociale è forte, ma la sua ansia la porta a auto-medicarsi e a non seguire sempre le indicazioni mediche. Il sonno è scarso e lo stress è elevato.",
+  "description": "V. si presenta in ambulatorio con un forte senso di ansia. Ha portato con sé uno screenshot di una conversazione con un chatbot, dove ha letto informazioni sul Barrett e chiede insistentemente una pH-impedenzometria. È evidente che ha fatto ricerche online e ha sviluppato una certa cybercondria, temendo il peggio per la sua salute. La sua rete sociale è forte, ma la sua ansia la porta a auto-medicarsi e a non seguire sempre le indicazioni mediche. Il sonno è scarso e lo stress è elevato.",
   "difficulty": "EASY",
   "goldStandardPath": [
     "emocromo",
@@ -47,7 +47,8 @@
     "demographics": {
       "age": 41,
       "sex": "F",
-      "context": "Ambulatorio di Gastroenterologia"
+      "context": "Ambulatorio di Gastroenterologia",
+      "name": "V."
     },
     "physicalExam": {
       "finding": "Esame obiettivo nella norma, nessun segno di malattia acuta evidente."
@@ -70,7 +71,7 @@
     }
   },
   "correctSolution": "Sintomi tipici di reflusso: un ciclo di IPP di 4-8 settimane è coerente con Lyon e con la Nota N01, poi sospensione o regime al bisogno. La diagnosi conclusiva richiede endoscopia e/o pH-metria. L'esofagite di grado B è evidenza conclusiva. Non un PPI cronico senza rivalutazione ogni 6-12 mesi.",
-  "patientPrompt": "Salve, sono Valentina e ho 41 anni. Da qualche mese soffro di bruciore di stomaco e rigurgito acido. Ho cercato informazioni online e ho letto di una possibile malattia di Barrett, quindi sono molto preoccupata. Ho portato con me uno screenshot di una conversazione con un chatbot che parlava di questo. Vorrei sapere se posso fare una pH-impedenzometria, perché ho paura di avere qualcosa di grave. Ho provato a seguire alcune diete, ma non sembrano funzionare e mi sento molto ansiosa. Ho anche difficoltà a dormire e mi sento stressata.",
+  "patientPrompt": "Salve, sono V. e ho 41 anni. Da qualche mese soffro di bruciore di stomaco e rigurgito acido. Ho cercato informazioni online e ho letto di una possibile malattia di Barrett, quindi sono molto preoccupata. Ho portato con me uno screenshot di una conversazione con un chatbot che parlava di questo. Vorrei sapere se posso fare una pH-impedenzometria, perché ho paura di avere qualcosa di grave. Ho provato a seguire alcune diete, ma non sembrano funzionare e mi sento molto ansiosa. Ho anche difficoltà a dormire e mi sento stressata.",
   "id": "GASTRO-011",
   "code": "GASTRO-011",
   "specialty": "gastroenterologia",
@@ -82,11 +83,11 @@
   "guidelineRef": "Lyon_Consensus_GERD_Guidelines.pdf",
   "diagnosis": "Malattia da reflusso gastroesofageo",
   "pastMedicalHistory": "Nessuna patologia pregressa significativa, ma ha una storia di allergie alimentari. Non ha mai subito interventi chirurgici e non assume farmaci regolarmente, se non occasionalmente per alleviare i sintomi di reflusso.",
-  "presentation": "Valentina, una donna di 41 anni, si presenta in ambulatorio lamentando bruciore retrosternale e rigurgito acido, che ha iniziato a manifestare da alcuni mesi. Ha cercato informazioni online e ha sviluppato una certa preoccupazione per la sua salute, portando con sé uno screenshot di un'interazione con un chatbot che parlava della malattia di Barrett. È molto ansiosa riguardo alla sua condizione e chiede subito una pH-impedenzometria, rifiutando di considerare altre opzioni. Ha una rete di supporto forte, ma la sua ansia la porta a prendere decisioni impulsive riguardo alla sua salute. La qualità del suo sonno è scarsa e il suo livello di stress è alto.",
+  "presentation": "V., una donna di 41 anni, si presenta in ambulatorio lamentando bruciore retrosternale e rigurgito acido, che ha iniziato a manifestare da alcuni mesi. Ha cercato informazioni online e ha sviluppato una certa preoccupazione per la sua salute, portando con sé uno screenshot di un'interazione con un chatbot che parlava della malattia di Barrett. È molto ansiosa riguardo alla sua condizione e chiede subito una pH-impedenzometria, rifiutando di considerare altre opzioni. Ha una rete di supporto forte, ma la sua ansia la porta a prendere decisioni impulsive riguardo alla sua salute. La qualità del suo sonno è scarsa e il suo livello di stress è alto.",
   "redHerrings": [
-    "Valentina ha recentemente iniziato a seguire una dieta restrittiva, pensando che potesse migliorare i suoi sintomi.",
+    "V. ha recentemente iniziato a seguire una dieta restrittiva, pensando che potesse migliorare i suoi sintomi.",
     "Ha anche accusato occasionali dolori addominali, ma non sono correlati ai sintomi di reflusso.",
-    "Valentina ha una storia di allergie alimentari, che teme possano influenzare la sua condizione."
+    "V. ha una storia di allergie alimentari, che teme possano influenzare la sua condizione."
   ],
   "timeLimitMinutes": 20,
   "patientDeteriorationThreshold": 10,

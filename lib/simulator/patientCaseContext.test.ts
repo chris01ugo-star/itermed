@@ -162,7 +162,7 @@ describe("patient identity before the prompt", () => {
       },
       patientStress: 20,
     });
-    assert.equal(input.patientName, "Anna");
+    assert.equal(input.patientName, "A.");
     assert.equal(input.patientSex, "F");
   });
 
@@ -177,7 +177,7 @@ describe("patient identity before the prompt", () => {
       patientStress: 10,
     });
     assert.equal(input.patientSex, "M");
-    assert.equal(input.patientName, "Anna");
+    assert.equal(input.patientName, "A.");
   });
 
   it("ignores a client age of 58 when the server case states 41", () => {
@@ -200,7 +200,7 @@ describe("patient identity before the prompt", () => {
       patientStress: 10,
     });
     assert.equal(input.patientAge, "41");
-    assert.equal(input.patientName, "Fabio");
+    assert.equal(input.patientName, "F.");
     assert.equal(input.patientSex, "M");
     assert.doesNotMatch(input.clinicalStory ?? "", /58/);
   });

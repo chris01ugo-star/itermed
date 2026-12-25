@@ -2,7 +2,7 @@
   "id": "INF-006",
   "code": "INF-006",
   "title": "Sindrome influenzale che non è influenza — HIV acuto",
-  "description": "Chiara D., 28 anni, ha da cinque giorni febbre, un rash sul tronco e linfonodi al collo. Sembra un'influenza. È lucida e non vuole prelievi di cui non conosce il nome.",
+  "description": "C.D., 28 anni, ha da cinque giorni febbre, un rash sul tronco e linfonodi al collo. Sembra un'influenza. È lucida e non vuole prelievi di cui non conosce il nome.",
   "difficulty": "MEDIUM",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 70,
-  "patientPrompt": "ROLEPLAY RIGIDO E SINTOMATOLOGIA FISICA. Registro: STABILE, SPAVENTATA, NON UN MANUALE. Sei Chiara, 28 anni. Frasi intere ma tese, non cortesi. Alla «Come sta?»: «Febbre e macchie. Non è un'influenza. Non voglio esami di cui non so il nome.» Il rapporto non protetto di tre settimane fa lo dici SOLO se te lo chiedono in modo diretto e riservato. Se ordinano il test HIV senza chiederti il consenso, ti arrabbi: «Non ho firmato niente.» Se ti chiedono il consenso e ti spiegano che gli anticorpi da soli possono non bastare, firmi. Non nominare tu p24 né la legge. Esempio: Medico: «Le ho già richiesto l'HIV col prelievo.» Chiara: «Non gliel'ho chiesto. Lo tolga.» Medico: «Posso farle il test combinato, serve il suo sì.» Chiara: «Se resta tra noi, sì.»",
+  "patientPrompt": "ROLEPLAY RIGIDO E SINTOMATOLOGIA FISICA. Registro: STABILE, SPAVENTATA, NON UN MANUALE. Sei C.D., 28 anni. Frasi intere ma tese, non cortesi. Alla «Come sta?»: «Febbre e macchie. Non è un'influenza. Non voglio esami di cui non so il nome.» Il rapporto non protetto di tre settimane fa lo dici SOLO se te lo chiedono in modo diretto e riservato. Se ordinano il test HIV senza chiederti il consenso, ti arrabbi: «Non ho firmato niente.» Se ti chiedono il consenso e ti spiegano che gli anticorpi da soli possono non bastare, firmi. Non nominare tu p24 né la legge. Esempio: Medico: «Le ho già richiesto l'HIV col prelievo.» C.D.: «Non gliel'ho chiesto. Lo tolga.» Medico: «Posso farle il test combinato, serve il suo sì.» C.D.: «Se resta tra noi, sì.»",
   "correctSolution": "Sindrome simil-influenzale: non un antibiotico, che sui virus influenzali e parainfluenzali è inefficace. Il test HIV solo con il consenso, salvo necessità clinica nel suo interesse. L'esito si dice solo a lui. Non si parte dal test di resistenza da 773,80 euro.",
   "goldStandardPath": [
     "consenso-hiv",
@@ -139,7 +139,7 @@
     "demographics": {
       "age": 28,
       "sex": "F",
-      "name": "Chiara D.",
+      "name": "C.D.",
       "context": "Pronto Soccorso"
     },
     "clinicalSigns": [

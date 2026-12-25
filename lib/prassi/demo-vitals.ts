@@ -150,7 +150,7 @@ export function patientDisplayName(
   const firstPool = resolvedSex === "F" ? FEMALE_FIRST_NAMES : MALE_FIRST_NAMES;
   const first = firstPool[seed % firstPool.length];
   const last = LAST_NAMES[(seed >>> 8) % LAST_NAMES.length];
-  return `${first} ${last}`;
+  return `${first[0]}.${last[0]}.`;
 }
 
 export function estimateAgeFromTitle(title?: string | null, fallback = 58): number {

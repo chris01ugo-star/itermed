@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "Sono Andrea. Sto bene e la PCR e' bassissima da sei mesi. Posso smettere se il testo lo permette, altrimenti no.",
+  "patientPrompt": "Sono A. Sto bene e la PCR e' bassissima da sei mesi. Posso smettere se il testo lo permette, altrimenti no.",
   "correctSolution": "Non sospendere. Mancano durata del TKI e durata della DMR. Se un giorno si perde la MMR, si riprende il TKI senza attendere di regola un secondo campione.",
   "goldStandardPath": [
     "emocromo"

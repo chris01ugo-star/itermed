@@ -2,7 +2,7 @@
   "id": "INTMED-019",
   "code": "INTMED-019",
   "title": "Donna di 46 anni con trombosi portale acuta",
-  "description": "Chiara, 46 anni, dolore addominale da cinque giorni, diagnosi di trombosi portale acuta senza cirrosi e senza un disordine protrombotico già noto. È lucida. Parametri: PA 118/74 mmHg, FC 96 bpm, FR 16 atti/min, SpO2 99%, temperatura 36.8°C.",
+  "description": "C., 46 anni, dolore addominale da cinque giorni, diagnosi di trombosi portale acuta senza cirrosi e senza un disordine protrombotico già noto. È lucida. Parametri: PA 118/74 mmHg, FC 96 bpm, FR 16 atti/min, SpO2 99%, temperatura 36.8°C.",
   "difficulty": "HARD",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -22,7 +22,7 @@
   ],
   "timeLimitMinutes": 30,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono Chiara, ho 46 anni. Mi fa male la pancia e mi hanno detto che una vena del fegato è tappata. Ho paura di un farmaco che fluidifica il sangue per sempre. Spiegatemi per quanto, e non iniziate se non sono d'accordo.",
+  "patientPrompt": "Sono C., ho 46 anni. Mi fa male la pancia e mi hanno detto che una vena del fegato è tappata. Ho paura di un farmaco che fluidifica il sangue per sempre. Spiegatemi per quanto, e non iniziate se non sono d'accordo.",
   "correctSolution": "Anticoagulazione nella PVT acuta per 6 mesi. Non a vita solo perché un parente ha il Budd-Chiari: lì il testo dice trattamento a vita per la gravità di quella sindrome. Cercare un fattore eziologico, perché uno stato protrombotico può allungare la durata ed è predittore di recidiva. Non si nomina un DOAC o una dose: il brano dice «anticoagulant therapy» senza molecola. Consenso. Dolore addominale annotato.",
   "goldStandardPath": [
     "eco-doppler-portale",

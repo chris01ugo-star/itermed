@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Davide. Ho smesso ieri, un po' di tremore. Non datemi altra medicina se il punteggio e' basso. Non voglio la TC.",
+  "patientPrompt": "Sono D. Ho smesso ieri, un po' di tremore. Non datemi altra medicina se il punteggio e' basso. Non voglio la TC.",
   "correctSolution": "Compilare la CIWA-Ar. Totale 8: di solito niente farmaco aggiuntivo. Non inventare una dose che il foglio non scrive. Rivalutare la scala. Niente TC. Glicemia se si teme un delirium, ma non cambia la soglia del 10.",
   "goldStandardPath": [
     "glicemia",
@@ -165,7 +165,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Davide. Tremo poco. Se il numero e' basso non voglio altra medicina."
+    "communicationStyle": "Sono D. Tremo poco. Se il numero e' basso non voglio altra medicina."
   },
   "nodes": [
     {

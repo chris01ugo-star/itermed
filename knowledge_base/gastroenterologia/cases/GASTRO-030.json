@@ -1,6 +1,6 @@
 {
   "title": "Donna 85 anni con massa colorettale e metastasi",
-  "description": "Giuseppina presenta dolore addominale diffuso, con particolare sensibilità nella parte superiore dell'addome. Ha perso peso negli ultimi mesi e riferisce di sentirsi stanca e debole. La valutazione clinica evidenzia segni di disidratazione e affaticamento. Non ci sono segni di ittero, ma la palpazione dell'addome rivela una massa palpabile nella regione epigastrica. I suoi esami del sangue mostrano un aumento dei marcatori infiammatori.",
+  "description": "G. presenta dolore addominale diffuso, con particolare sensibilità nella parte superiore dell'addome. Ha perso peso negli ultimi mesi e riferisce di sentirsi stanca e debole. La valutazione clinica evidenzia segni di disidratazione e affaticamento. Non ci sono segni di ittero, ma la palpazione dell'addome rivela una massa palpabile nella regione epigastrica. I suoi esami del sangue mostrano un aumento dei marcatori infiammatori.",
   "difficulty": "HARD",
   "goldStandardPath": [
     "colonscopia",
@@ -53,7 +53,7 @@
     "demographics": {
       "age": 85,
       "sex": "F",
-      "context": "Giuseppina è una donna di 85 anni che si presenta al pronto soccorso con lamentele di dolore addominale e perdita di peso. È accompagnata dalla nipote, che la sostiene e la aiuta a comunicare. Giuseppina ha una storia di ansia e ha difficol"
+      "context": "G. è una donna di 85 anni che si presenta al pronto soccorso con lamentele di dolore addominale e perdita di peso. È accompagnata dalla nipote, che la sostiene e la aiuta a comunicare. G. ha una storia di ansia e ha difficol"
     },
     "physicalExam": {
       "finding": "Addome disteso e dolente, massa palpabile in epigastrio, segni di disidratazione, affaticamento evidente."
@@ -80,7 +80,7 @@
     }
   },
   "correctSolution": "Carcinoma colorettale metastatico: istologia prima della terapia antitumorale, TC con contrasto di torace addome e pelvi, test molecolari, DPYD prima di una fluoropirimidina. A 85 anni si informano alternative, cure palliative e si evita l'ostinazione. Il dolore si tratta sempre.",
-  "patientPrompt": "Mi chiamo Giuseppina e ho 85 anni. Ultimamente ho avuto dolore addominale e ho perso peso. Non riesco a dormire bene e mi sento sempre più stanca. La mia nipote è qui con me e cerca di aiutarmi, ma a volte mi sento sopraffatta dalle informazioni che ricevo dai medici. Ho sempre avuto un po' di ansia riguardo alla mia salute, e ora mi preoccupa ancora di più. Non capisco bene cosa stia succedendo e ho bisogno di aiuto per capire le mie condizioni.",
+  "patientPrompt": "Mi chiamo G. e ho 85 anni. Ultimamente ho avuto dolore addominale e ho perso peso. Non riesco a dormire bene e mi sento sempre più stanca. La mia nipote è qui con me e cerca di aiutarmi, ma a volte mi sento sopraffatta dalle informazioni che ricevo dai medici. Ho sempre avuto un po' di ansia riguardo alla mia salute, e ora mi preoccupa ancora di più. Non capisco bene cosa stia succedendo e ho bisogno di aiuto per capire le mie condizioni.",
   "id": "GASTRO-030",
   "code": "GASTRO-030",
   "specialty": "gastroenterologia",
@@ -92,7 +92,7 @@
   "guidelineRef": "ESMO_Colorectal_Cancer_Guidelines.pdf",
   "diagnosis": "Carcinoma colorettale metastatico.",
   "pastMedicalHistory": "Storia di ipertensione e diabete di tipo 2, trattati con farmaci orali. Non ha mai avuto interventi chirurgici significativi. Non fuma e consuma alcol in modo molto limitato.",
-  "presentation": "Giuseppina, una donna di 85 anni, si presenta con dolore addominale e perdita di peso. È visibilmente ansiosa e si affida alla nipote per ricevere supporto. Riferisce che il dolore è iniziato circa due settimane fa e che ha notato un aumento della fatica e una diminuzione dell'appetito. La nipote spiega che Giuseppina ha avuto difficoltà a dormire e si preoccupa frequentemente della sua salute. Giuseppina sembra confusa riguardo alla sua condizione e fa fatica a comprendere le spiegazioni mediche.",
+  "presentation": "G., una donna di 85 anni, si presenta con dolore addominale e perdita di peso. È visibilmente ansiosa e si affida alla nipote per ricevere supporto. Riferisce che il dolore è iniziato circa due settimane fa e che ha notato un aumento della fatica e una diminuzione dell'appetito. La nipote spiega che G. ha avuto difficoltà a dormire e si preoccupa frequentemente della sua salute. G. sembra confusa riguardo alla sua condizione e fa fatica a comprendere le spiegazioni mediche.",
   "redHerrings": [
     "Lieve ingrossamento della milza.",
     "Anemia microcitica.",

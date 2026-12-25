@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "Sono Elena. Ho avuto un batticuore. Non iniziate un anticoagulante se non avete visto il tracciato e se il punteggio non e' quello scritto.",
+  "patientPrompt": "Sono E. Ho avuto un batticuore. Non iniziate un anticoagulante se non avete visto il tracciato e se il punteggio non e' quello scritto.",
   "correctSolution": "Fare l'ECG. Non iniziare l'anticoagulante: donna con punteggio 2. Non usare INR o PTT per un eventuale DOAC. Non la PET.",
   "goldStandardPath": [
     "ecg"

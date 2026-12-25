@@ -1,4 +1,10 @@
 import {
+  anonymizePatientText,
+  anonymizeUnknownStrings,
+  patientInitials,
+  patientNameForAnonymity,
+} from "@/lib/cases/patient-anonymity";
+import {
   resolvePatientProfile,
   type ResolvedPatientProfile,
 } from "@/lib/cases/resolve-patient-profile";
@@ -117,8 +123,14 @@ function sanitizeStressProfileForClient(raw: unknown): Record<string, unknown> |
  * Zero-trust baseline: vitals, demographics, physical findings, exam result library.
  * Strips gold path, scoring checklists, legal keys, and stress milestones that encode expected actions.
  */
-export function sanitizeBaselineForClient(raw: unknown): Record<string, unknown> {
+export function sanitizeBaselineForClient(raw: unknown, rawNameHint?: string | null): Record<string, unknown> {
   const baseline = asBaselineRecord(raw);
+  const demographics =
+    baseline.demographics && typeof baseline.demographics === "object" && !Array.isArray(baseline.demographics)
+      ? (baseline.demographics as Record<string, unknown>)
+      : null;
+  const storedName = typeof demographics?.name === "string" ? demographics.name : "";
+  const rawName = patientNameForAnonymity(rawNameHint || storedName) || storedName;
   const out: Record<string, unknown> = {};
 
   for (const [key, value] of Object.entries(baseline)) {
@@ -126,12 +138,18 @@ export function sanitizeBaselineForClient(raw: unknown): Record<string, unknown>
     // `category` on authored baselines is a catalog tag, not a chart field.
     // Drop it so a pathology label cannot ride along into the play session.
     if (key === "category") continue;
+    if (key === "demographics" && value && typeof value === "object" && !Array.isArray(value)) {
+      const demo = { ...(value as Record<string, unknown>) };
+      if (rawName) demo.name = patientInitials(rawName) || rawName;
+      out[key] = anonymizeUnknownStrings(demo, rawName);
+      continue;
+    }
     if (key === "stressProfile") {
       const stress = sanitizeStressProfileForClient(value);
       if (stress) out.stressProfile = stress;
       continue;
     }
-    out[key] = value;
+    out[key] = anonymizeUnknownStrings(value, rawName);
   }
 
   return out;
@@ -228,7 +246,21 @@ export type BuildSimulatorCasePayloadInput = {
 export function buildSimulatorCasePayload(
   params: BuildSimulatorCasePayloadInput,
 ): SimulatorPlayCasePayload {
-  const baseline = sanitizeBaselineForClient(params.baselineExamFindings);
+  const storedDemo = asBaselineRecord(params.baselineExamFindings).demographics;
+  const storedName =
+    storedDemo && typeof storedDemo === "object" && !Array.isArray(storedDemo)
+      ? String((storedDemo as Record<string, unknown>).name ?? "")
+      : "";
+  const rawName =
+    patientNameForAnonymity(
+      storedName,
+      params.patientPrompt,
+      params.presentation,
+      params.description,
+      params.pastMedicalHistory,
+      params.title,
+    ) || storedName;
+  const baseline = sanitizeBaselineForClient(params.baselineExamFindings, rawName);
   const profile = resolvePatientProfile({
     id: params.id,
     title: params.title,
@@ -251,7 +283,7 @@ export function buildSimulatorCasePayload(
     specialty: params.specialty ?? null,
     difficulty: params.difficulty,
     estimatedDurationMinutes: params.estimatedDurationMinutes ?? null,
-    patientPrompt: usablePatientPrompt(params.patientPrompt),
+    patientPrompt: anonymizePatientText(usablePatientPrompt(params.patientPrompt), rawName || profile.name),
     demographics: {
       age: profile.age ?? demographics.age,
       sex: profile.sex ?? demographics.sex,

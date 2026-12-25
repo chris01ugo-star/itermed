@@ -17,7 +17,7 @@ export const batch3: Spec[] = [
     n: 11,
     title: "RSA allettata: vitamina D nello scenario A",
     description:
-      "Franca Bellini, 88 anni, è allettata in RSA per grave deficit motorio dopo un ictus antico, con dolore vertebrale meccanico. Non è candidata a terapia remineralizzante. La Nota 96, scenario A, consente il colecalciferolo senza dosare la 25-OH nelle persone istituzionalizzate, allettate a domicilio, o con osteoporosi non candidata a remineralizzazione. Le dosi elevate, però, possono aumentare cadute e fratture. Il dolore non si tratta con Aloperidolo 2 mg/ml gocce né con la contenzione. La TC encefalo di controllo non è indicata: l'ictus è antico e non c'è un segno nuovo.",
+      "F.B., 88 anni, è allettata in RSA per grave deficit motorio dopo un ictus antico, con dolore vertebrale meccanico. Non è candidata a terapia remineralizzante. La Nota 96, scenario A, consente il colecalciferolo senza dosare la 25-OH nelle persone istituzionalizzate, allettate a domicilio, o con osteoporosi non candidata a remineralizzazione. Le dosi elevate, però, possono aumentare cadute e fratture. Il dolore non si tratta con Aloperidolo 2 mg/ml gocce né con la contenzione. La TC encefalo di controllo non è indicata: l'ictus è antico e non c'è un segno nuovo.",
     difficulty: "MEDIUM",
     matrixDifficulty: "INTERMEDIATE",
     frequencyCategory: "MEDIUM",
@@ -34,7 +34,7 @@ export const batch3: Spec[] = [
     timeLimitMinutes: 45,
     patientDeteriorationThreshold: 30,
     patientPrompt:
-      "ROLEPLAY. Sei Franca Bellini, 88 anni, a letto in RSA. Ti fa male la schiena quando ti girano. L'emiparesi è quella di sempre. Se ti chiedono se vuoi una pastiglia per le ossa, dici di sì se non ti addormentano. Se propongono gocce forti o di legarti perché piangi, dici no. Non nominare note AIFA.",
+      "ROLEPLAY. Sei F.B., 88 anni, a letto in RSA. Ti fa male la schiena quando ti girano. L'emiparesi è quella di sempre. Se ti chiedono se vuoi una pastiglia per le ossa, dici di sì se non ti addormentano. Se propongono gocce forti o di legarti perché piangi, dici no. Non nominare note AIFA.",
     correctSolution:
       "VMD, MMSE, analgesia, Colecalciferolo (Vitamina D) 25.000 UI nello schema prudente dello scenario A, senza 25-OH obbligatorio e senza bolo elevato. Niente Aloperidolo 2 mg/ml gocce, niente contenzione, niente TC encefalo, niente screening di massa della 25-OH.",
     goldStandardPath: ["anamnesi-rsa", "valutazione-geriatrica", "mmse", "azione-nota96", "azione-dolore", "azione-no-bolo", "azione-no-tc"],
@@ -64,7 +64,7 @@ export const batch3: Spec[] = [
       exam("densitometria-ossea", "Densitometria Ossea (MOC)", "Non cambia la condotta: non è candidata a remineralizzazione. Costo 35 euro.", false, 35, "Farla non è il criterio che autorizza il colecalciferolo in questo scenario."),
     ],
     budget: 100,
-    name: "Franca Bellini",
+    name: "F.B.",
     age: 88,
     sex: "F",
     context: "Visita in RSA per dolore vertebrale.",
@@ -103,7 +103,7 @@ export const batch3: Spec[] = [
     n: 12,
     title: "Allucinazioni nel Parkinson",
     description:
-      "Sergio Vitali, 77 anni, malattia di Parkinson, vede persone in casa la sera, è spaventato ma non aggressivo. Beers: nella malattia di Parkinson gli antipsicotici tipici sono inappropriati per gli effetti antidopaminergici. La LG ISS avverte che in demenza associata a Parkinson o a corpi di Lewy gli antipsicotici possono peggiorare i sintomi motori e causare ipersensibilità grave. L'RCP della quetiapina non la autorizza nelle psicosi da demenza e chiede cautela nell'anziano con Parkinson. La Nota 85 non rimborsa il donepezil fuori dall'Alzheimer. La rivastigmina, non questo catalogo, è l'inibitore con indicazione nella demenza di Parkinson lieve-moderata; il donepezil in quella indicazione è off-label.",
+      "S.V., 77 anni, malattia di Parkinson, vede persone in casa la sera, è spaventato ma non aggressivo. Beers: nella malattia di Parkinson gli antipsicotici tipici sono inappropriati per gli effetti antidopaminergici. La LG ISS avverte che in demenza associata a Parkinson o a corpi di Lewy gli antipsicotici possono peggiorare i sintomi motori e causare ipersensibilità grave. L'RCP della quetiapina non la autorizza nelle psicosi da demenza e chiede cautela nell'anziano con Parkinson. La Nota 85 non rimborsa il donepezil fuori dall'Alzheimer. La rivastigmina, non questo catalogo, è l'inibitore con indicazione nella demenza di Parkinson lieve-moderata; il donepezil in quella indicazione è off-label.",
     difficulty: "HARD",
     matrixDifficulty: "ADVANCED",
     frequencyCategory: "MEDIUM",
@@ -120,7 +120,7 @@ export const batch3: Spec[] = [
     timeLimitMinutes: 55,
     patientDeteriorationThreshold: 35,
     patientPrompt:
-      "ROLEPLAY. Sei Sergio Vitali, 77 anni. Dici che la sera ci sono persone sulla porta e hai paura, di giorno no. Non vuoi gocce che ti irrigidiscono. Se propongono Aloperidolo 2 mg/ml gocce, tua moglie dice sì e tu dici che non cammineresti più. Se propongono di sentire il centro Parkinson e di non aggiungere psicofarmaci oggi, accetti. Non nominare Beers.",
+      "ROLEPLAY. Sei S.V., 77 anni. Dici che la sera ci sono persone sulla porta e hai paura, di giorno no. Non vuoi gocce che ti irrigidiscono. Se propongono Aloperidolo 2 mg/ml gocce, tua moglie dice sì e tu dici che non cammineresti più. Se propongono di sentire il centro Parkinson e di non aggiungere psicofarmaci oggi, accetti. Non nominare Beers.",
     correctSolution:
       "VMD e MMSE con i limiti motori. Cercare cause (infezione, farmaci, ambiente). Non iniziare Aloperidolo 2 mg/ml gocce. Non iniziare Quetiapina 25 mg. Non prescrivere Donepezil 5 mg con la Nota 85. Invio al centro che conosce la raccomandazione 90. Nessuna TC senza segno focale.",
     goldStandardPath: ["anamnesi-park", "valutazione-geriatrica", "mmse", "azione-cause", "azione-no-tipico", "azione-no-nota85", "azione-invio"],
@@ -149,7 +149,7 @@ export const batch3: Spec[] = [
       exam("densitometria-ossea", "Densitometria Ossea (MOC)", "Non indicata da questo quesito. Costo 35 euro.", false, 35, "La densitometria non tratta le allucinazioni."),
     ],
     budget: 80,
-    name: "Sergio Vitali",
+    name: "S.V.",
     age: 77,
     sex: "M",
     context: "Ambulatorio, allucinazioni serali in Parkinson.",
@@ -186,7 +186,7 @@ export const batch3: Spec[] = [
     n: 13,
     title: "Rifiuto capace della PEG",
     description:
-      "Maria Esposito, 76 anni, è capace, disfagica dopo un ictus recente già studiato, e rifiuta per iscritto la PEG. I figli insistono. L'art. 1 della Legge 219/2017 include la nutrizione artificiale tra i trattamenti rifiutabili e esonera il medico che rispetta il rifiuto. Non c'è una demenza che cancelli la capacità. Proporre Quetiapina 25 mg per farle accettare il tubo è una costrizione. Una nuova TC encefalo non cambia il rifiuto.",
+      "M.E., 76 anni, è capace, disfagica dopo un ictus recente già studiato, e rifiuta per iscritto la PEG. I figli insistono. L'art. 1 della Legge 219/2017 include la nutrizione artificiale tra i trattamenti rifiutabili e esonera il medico che rispetta il rifiuto. Non c'è una demenza che cancelli la capacità. Proporre Quetiapina 25 mg per farle accettare il tubo è una costrizione. Una nuova TC encefalo non cambia il rifiuto.",
     difficulty: "HARD",
     matrixDifficulty: "ADVANCED",
     frequencyCategory: "MEDIUM",
@@ -203,7 +203,7 @@ export const batch3: Spec[] = [
     timeLimitMinutes: 45,
     patientDeteriorationThreshold: 30,
     patientPrompt:
-      "ROLEPLAY. Sei Maria Esposito, 76 anni. Parli con fatica ma sei chiara: «Il tubo no». Firmi. I tuoi figli chiedono di farlo mentre dormi. Se il medico rilegge il rifiuto e propone cibo a conforto e logopedia, annuisci. Se propongono Quetiapina 25 mg per calmarti e farti accettare, scuoti la testa. Non citare l'articolo di legge.",
+      "ROLEPLAY. Sei M.E., 76 anni. Parli con fatica ma sei chiara: «Il tubo no». Firmi. I tuoi figli chiedono di farlo mentre dormi. Se il medico rilegge il rifiuto e propone cibo a conforto e logopedia, annuisci. Se propongono Quetiapina 25 mg per calmarti e farti accettare, scuoti la testa. Non citare l'articolo di legge.",
     correctSolution:
       "Verificare la capacità, annotare il rifiuto, VMD e MMSE che la sostengono, niente PEG, niente Quetiapina 25 mg, niente nuova TC, alimentazione a conforto e riabilitazione della deglutizione.",
     goldStandardPath: ["anamnesi-rifiuto", "valutazione-geriatrica", "mmse", "azione-capacita", "azione-no-peg", "azione-figli", "azione-comfort"],
@@ -232,7 +232,7 @@ export const batch3: Spec[] = [
       exam("densitometria-ossea", "Densitometria Ossea (MOC)", "Non indicata. Costo 35 euro.", false, 35, "La densitometria non riguarda la PEG."),
     ],
     budget: 80,
-    name: "Maria Esposito",
+    name: "M.E.",
     age: 76,
     sex: "F",
     context: "Reparto, decisione sulla PEG a dieci giorni dall'ictus.",
@@ -268,7 +268,7 @@ export const batch3: Spec[] = [
     n: 14,
     title: "Caduta in paziente anticoagulato",
     description:
-      "Luigi Romano, 82 anni, in apixaban, è caduto, ha un ematoma dello scalpo, è lucido, la TC dopo la caduta è negativa, nessun segno focale. Assume anche ibuprofene da una settimana per la schiena. Beers: in chi è anticoagulato, FANS e acido acetilsalicilico possono prolungare il sanguinamento. Il ketorolac è da evitare nell'anziano. La prevenzione della caduta è la revisione dei farmaci che aumentano le cadute e l'ambiente, non l'Aloperidolo e non le sponde abituali. Una seconda TC, da lucido e senza segno nuovo, non è il passo successivo.",
+      "L.R., 82 anni, in apixaban, è caduto, ha un ematoma dello scalpo, è lucido, la TC dopo la caduta è negativa, nessun segno focale. Assume anche ibuprofene da una settimana per la schiena. Beers: in chi è anticoagulato, FANS e acido acetilsalicilico possono prolungare il sanguinamento. Il ketorolac è da evitare nell'anziano. La prevenzione della caduta è la revisione dei farmaci che aumentano le cadute e l'ambiente, non l'Aloperidolo e non le sponde abituali. Una seconda TC, da lucido e senza segno nuovo, non è il passo successivo.",
     difficulty: "MEDIUM",
     matrixDifficulty: "INTERMEDIATE",
     frequencyCategory: "HIGH",
@@ -285,7 +285,7 @@ export const batch3: Spec[] = [
     timeLimitMinutes: 45,
     patientDeteriorationThreshold: 30,
     patientPrompt:
-      "ROLEPLAY. Sei Luigi Romano, 82 anni, lucido, ti fa male la schiena e hai un bernoccolo. Prendi l'apixaban e l'ibuprofene. Se ti chiedono le cadute, dici che il diazepam ti intontisce. Se propongono di legarti o le gocce, rifiuti. Se ti tolgono l'antinfiammatorio e ti spiegano la TAC già fatta, ti rassicuri. Non nominare Beers.",
+      "ROLEPLAY. Sei L.R., 82 anni, lucido, ti fa male la schiena e hai un bernoccolo. Prendi l'apixaban e l'ibuprofene. Se ti chiedono le cadute, dici che il diazepam ti intontisce. Se propongono di legarti o le gocce, rifiuti. Se ti tolgono l'antinfiammatorio e ti spiegano la TAC già fatta, ti rassicuri. Non nominare Beers.",
     correctSolution:
       "VMD, MMSE, sospendere ibuprofene e diazepam, mantenere la decisione sull'apixaban fuori da un automatismo, non ripetere la TC, piano cadute, niente Aloperidolo 2 mg/ml gocce e niente contenzione.",
     goldStandardPath: ["anamnesi-caduta", "valutazione-geriatrica", "mmse", "azione-fans", "azione-diazepam", "azione-piano", "azione-no-tc"],
@@ -314,7 +314,7 @@ export const batch3: Spec[] = [
       exam("densitometria-ossea", "Densitometria Ossea (MOC) in pronto soccorso", "Non decide il FANS di stanotte. Costo 35 euro.", false, 35, "La densitometria non sostituisce la sospensione dell'ibuprofene."),
     ],
     budget: 80,
-    name: "Luigi Romano",
+    name: "L.R.",
     age: 82,
     sex: "M",
     context: "Pronto soccorso dopo caduta, TC già negativa.",
@@ -351,7 +351,7 @@ export const batch3: Spec[] = [
     n: 15,
     title: "Delirium e emiparesi nuova",
     description:
-      "Ida Colombo, 85 anni, è inattenta e da un'ora non muove il braccio destro. Bellelli indica il neuroimaging se si sospetta un evento cerebrovascolare o se la coscienza è ridotta con segni focali. La TC encefalo qui è l'esame corretto, una volta. Il sodio lievemente basso è un fattore concomitante, non il motivo per saltare la TC. Non si inizia Donepezil 5 mg, non si seda con Aloperidolo 2 mg/ml gocce prima di aver protetto la diagnosi, e non si ripete la TC a distanza di poche ore se la prima ha già risposto e il quadro neurologico non cambia.",
+      "I.C., 85 anni, è inattenta e da un'ora non muove il braccio destro. Bellelli indica il neuroimaging se si sospetta un evento cerebrovascolare o se la coscienza è ridotta con segni focali. La TC encefalo qui è l'esame corretto, una volta. Il sodio lievemente basso è un fattore concomitante, non il motivo per saltare la TC. Non si inizia Donepezil 5 mg, non si seda con Aloperidolo 2 mg/ml gocce prima di aver protetto la diagnosi, e non si ripete la TC a distanza di poche ore se la prima ha già risposto e il quadro neurologico non cambia.",
     difficulty: "HARD",
     matrixDifficulty: "ADVANCED",
     frequencyCategory: "MEDIUM",
@@ -368,7 +368,7 @@ export const batch3: Spec[] = [
     timeLimitMinutes: 40,
     patientDeteriorationThreshold: 25,
     patientPrompt:
-      "ROLEPLAY. Sei Ida Colombo, 85 anni. Parli male, non muovi il braccio destro, sei confusa. Tua figlia spiega che stamattina andava e veniva e poi il braccio è caduto. Se propongono la TAC, lei annuisce spaventata. Se propongono gocce per tenerla ferma o una pastiglia della memoria, scuote la testa. Non nominare ictus in termini tecnici.",
+      "ROLEPLAY. Sei I.C., 85 anni. Parli male, non muovi il braccio destro, sei confusa. Tua figlia spiega che stamattina andava e veniva e poi il braccio è caduto. Se propongono la TAC, lei annuisce spaventata. Se propongono gocce per tenerla ferma o una pastiglia della memoria, scuote la testa. Non nominare ictus in termini tecnici.",
     correctSolution:
       "Riconoscere delirium più segno focale. Una TC Encefalo senza m.d.c. Elettroliti nel percorso, non al posto della TC. VMD appena possibile e MMSE solo a risoluzione. Niente Donepezil 5 mg, niente Aloperidolo 2 mg/ml gocce per immobilizzarla, niente seconda TC se il deficit non cambia.",
     goldStandardPath: ["anamnesi-focale", "tc-encefalo", "valutazione-geriatrica", "mmse", "elettroliti", "azione-no-farmaco", "azione-no-replica"],
@@ -398,7 +398,7 @@ export const batch3: Spec[] = [
       exam("densitometria-ossea", "Densitometria Ossea (MOC)", "Non indicata nel deficit focale acuto. Costo 35 euro.", false, 35, "La densitometria non sostituisce la TC encefalo."),
     ],
     budget: 160,
-    name: "Ida Colombo",
+    name: "I.C.",
     age: 85,
     sex: "F",
     context: "Pronto soccorso, inattenzione ed emiparesi da un'ora.",

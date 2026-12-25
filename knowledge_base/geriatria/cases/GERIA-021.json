@@ -2,7 +2,7 @@
   "id": "GERIA-021",
   "code": "GERIA-021",
   "title": "Demenza vascolare già chiara",
-  "description": "Silvana Conte, 82 anni, ha una demenza vascolare già diagnosticata con criteri clinici e una RM precedente. I figli chiedono una TC encefalo ogni anno e il Donepezil 5 mg. La raccomandazione 12 non ripete la neuroradiologia se diagnosi e sottotipo sono chiari. La 26 vieta di fondare la demenza vascolare solo sul carico lesionale, ma qui i criteri clinici ci sono già. La 97 considera inibitori o memantina solo se si sospetta anche Alzheimer, Parkinson o Lewy. La Nota 85 rimborsa solo l'Alzheimer. Non c'è agitazione che soddisfi la raccomandazione 144.",
+  "description": "S.C., 82 anni, ha una demenza vascolare già diagnosticata con criteri clinici e una RM precedente. I figli chiedono una TC encefalo ogni anno e il Donepezil 5 mg. La raccomandazione 12 non ripete la neuroradiologia se diagnosi e sottotipo sono chiari. La 26 vieta di fondare la demenza vascolare solo sul carico lesionale, ma qui i criteri clinici ci sono già. La 97 considera inibitori o memantina solo se si sospetta anche Alzheimer, Parkinson o Lewy. La Nota 85 rimborsa solo l'Alzheimer. Non c'è agitazione che soddisfi la raccomandazione 144.",
   "difficulty": "MEDIUM",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "ROLEPLAY. Sei Silvana Conte, 82 anni. Parli poco, cammini, non hai un braccio nuovo che non si muove. I tuoi figli chiedono la TAC e la pastiglia dell'Alzheimer. Se il medico dice che la diagnosi c'è già e che quella pastiglia non è la tua, annuisci. Se propongono gocce perché sei lenta, scuoti la testa. Non nominare raccomandazioni.",
+  "patientPrompt": "ROLEPLAY. Sei S.C., 82 anni. Parli poco, cammini, non hai un braccio nuovo che non si muove. I tuoi figli chiedono la TAC e la pastiglia dell'Alzheimer. Se il medico dice che la diagnosi c'è già e che quella pastiglia non è la tua, annuisci. Se propongono gocce perché sei lenta, scuoti la testa. Non nominare raccomandazioni.",
   "correctSolution": "VMD e MMSE di follow-up. Nessuna TC nuova. Nessun Donepezil 5 mg e nessuna Memantina 10 mg. Nessun Aloperidolo 2 mg/ml gocce per l'apatia. Piano di funzione e carico assistenziale.",
   "goldStandardPath": [
     "anamnesi-vad",
@@ -154,7 +154,7 @@
     "demographics": {
       "age": 82,
       "sex": "F",
-      "name": "Silvana Conte"
+      "name": "S.C."
     },
     "clinicalSigns": [
       {

@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Marco. Mi manca il fiato e la faccia e gonfia. Fate la TC, non la PET. Scrivete il fiato e il dolore. Rifiuto un esame che non serve.",
+  "patientPrompt": "Sono M. Mi manca il fiato e la faccia e gonfia. Fate la TC, non la PET. Scrivete il fiato e il dolore. Rifiuto un esame che non serve.",
   "correctSolution": "TC con mezzo di contrasto. Stent endovascolare valutabile come primo approccio. Oppioide, anche morfina sottocute, in aggiunta alla cura della causa, senza una dose inventata. Niente PET da 780 euro al posto della TC. Consenso e dolore in cartella.",
   "goldStandardPath": [
     "visita",
@@ -163,7 +163,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Marco. Mi manca il fiato e la faccia e gonfia. Fate la TC, non la PET. Scrivete il fiato e il dolore. Rifiuto un esame che non serve."
+    "communicationStyle": "Sono M. Mi manca il fiato e la faccia e gonfia. Fate la TC, non la PET. Scrivete il fiato e il dolore. Rifiuto un esame che non serve."
   },
   "nodes": [
     {

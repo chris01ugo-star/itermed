@@ -2,7 +2,7 @@
   "id": "PNEUMO-002",
   "code": "PNEUMO-002",
   "title": "Donna di 64 anni, fumatrice, con tosse e affanno da anni",
-  "description": "Lucia, 64 anni, fumatrice, è in ambulatorio. Da anni ha tosse e le manca il fiato se cammina svelta. Non ha mai fatto la prova del soffio. Il medico di famiglia vuole partire con uno spray di cortisone.",
+  "description": "L., 64 anni, fumatrice, è in ambulatorio. Da anni ha tosse e le manca il fiato se cammina svelta. Non ha mai fatto la prova del soffio. Il medico di famiglia vuole partire con uno spray di cortisone.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,14 +13,14 @@
   "guidelineRef": "GOLD_2024_COPD_Guidelines.pdf; nota-99; nomenclatore 14-10-2026; L.219/2017",
   "diagnosis": "Sospetto di BPCO da confermare con FEV1/FVC dopo broncodilatazione inferiore a 0,70. Con CAT almeno 10 e non piu' di una riacutizzazione moderata l'avvio e' LABA+LAMA. LABA+ICS non e' incoraggiato.",
   "pastMedicalHistory": "Fumatrice, 25 pacchetti-anno. Nessuna asma precedente. Una bronchite trattata a domicilio l'anno scorso, senza ricovero. Capace di rifiutare un atto.",
-  "presentation": "Lucia, 64 anni, in ambulatorio, ha affanno al passo svelto. Non ha mai fatto la spirometria. Chiede lo spray visto in rete, ma non vuole una TAC al posto della prova del soffio.",
+  "presentation": "L., 64 anni, in ambulatorio, ha affanno al passo svelto. Non ha mai fatto la spirometria. Chiede lo spray visto in rete, ma non vuole una TAC al posto della prova del soffio.",
   "redHerrings": [
     "Chiede lo steroide inalatorio perche' 'la BPCO e' un'asma del fumatore'.",
     "Il figlio vuole una TC torace con mezzo di contrasto oggi."
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Lucia. Mi manca il fiato se cammino svelta. Non ho mai fatto la prova del soffio. Non voglio il cortisone spray se non e' quello scritto. La TAC non la voglio al posto della spirometria.",
+  "patientPrompt": "Sono L. Mi manca il fiato se cammino svelta. Non ho mai fatto la prova del soffio. Non voglio il cortisone spray se non e' quello scritto. La TAC non la voglio al posto della spirometria.",
   "correctSolution": "Confermare l'ostruzione con spirometria post-broncodilatatore, FEV1/FVC < 0,70. Classificare gruppo B. Avviare LABA+LAMA, non LABA+ICS. Istruire il device. Controllare tecnica e aderenza. Consenso. Non eseguire la TC con mezzo di contrasto come primo esame.",
   "goldStandardPath": [
     "spirometria",
@@ -208,7 +208,7 @@
       "stressLevel": "MEDIUM",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Lucia. Voglio sapere se e' davvero BPCO prima delle bombolette. Il cortisone spray non lo prendo se la guida non lo mette per primo. La TAC oggi no."
+    "communicationStyle": "Sono L. Voglio sapere se e' davvero BPCO prima delle bombolette. Il cortisone spray non lo prendo se la guida non lo mette per primo. La TAC oggi no."
   },
   "nodes": [
     {

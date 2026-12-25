@@ -60,7 +60,7 @@ export const CAR_D03: ClinicalCase = {
   timeLimitMinutes: 30,
   patientDeteriorationThreshold: 5,
   patientPrompt: [
-    "Sei Elena, 59 anni. Da circa 12 ore ti senti debolissima, non riesci a respirare bene anche da ferma, hai un peso al petto e tanta ansia.",
+    "Sei E., 59 anni. Da circa 12 ore ti senti debolissima, non riesci a respirare bene anche da ferma, hai un peso al petto e tanta ansia.",
     "Sei in cura per un tumore al seno (chemioterapia e radioterapia). Non dare diagnosi né valori vitali numerici.",
     "Rispondi in prima persona, agitata e a fiato corto. Se chiedono: niente trauma toracico recente, magari anticoagulanti da chiarire, " +
       "dispnea progressiva, possibile lipotimia, poca febbre, riserva respiratoria ridotta.",

@@ -2,7 +2,7 @@
   "id": "PNEUMO-009",
   "code": "PNEUMO-009",
   "title": "Donna di 79 anni, ricoverata da cinque giorni, con febbre nuova",
-  "description": "Teresa, 79 anni, è ricoverata da cinque giorni. Ora ha febbre, catarro colorato e un'ombra nuova. Vogliono un esame del sangue per decidere se partire con l'antibiotico.",
+  "description": "T., 79 anni, è ricoverata da cinque giorni. Ora ha febbre, catarro colorato e un'ombra nuova. Vogliono un esame del sangue per decidere se partire con l'antibiotico.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,14 +13,14 @@
   "guidelineRef": "IDSA/ATS HAP-VAP 2016; nomenclatore; L.38/2010; L.219/2017",
   "diagnosis": "Sospetta HAP. Si decide l'avvio con i criteri clinici, non con la procalcitonina. Si usano gli studi microbiologici sul campione respiratorio non invasivo, non la sola empiria cieca quando il risultato c'e'. L'antibiogramma locale va usato.",
   "pastMedicalHistory": "Frattura di femore, giorno 5. Nessuna ventilazione. Dolore alla ferita gia' in terapia, ma la scheda e' vuota.",
-  "presentation": "Teresa, 79 anni, in reparto da cinque giorni, ora ha la febbre. Non vuole che la scelta dipenda da un solo esame del sangue.",
+  "presentation": "T., 79 anni, in reparto da cinque giorni, ora ha la febbre. Non vuole che la scelta dipenda da un solo esame del sangue.",
   "redHerrings": [
     "PCT bassa.",
     "Chiedono una broncoscopia quantitativa come primo gesto in chi non e' intubato, al posto del campione non invasivo."
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Teresa. Sono in ospedale da cinque giorni e ora ho la febbre. Non fate la scelta sulla procalcitonina. Il dolore della ferita non e' scritto da nessuna parte.",
+  "patientPrompt": "Sono T. Sono in ospedale da cinque giorni e ora ho la febbre. Non fate la scelta sulla procalcitonina. Il dolore della ferita non e' scritto da nessuna parte.",
   "correctSolution": "Usare i criteri clinici per iniziare, non PCT ne' PCR ne' CPIS come aggiunta decisiva. Campione respiratorio non invasivo e terapia secondo quel risultato piuttosto che empiria cieca. Antibiogramma locale. Non broncoscopia come primo passo obbligato. Dolore della ferita in cartella. Consenso.",
   "goldStandardPath": [
     "rx-torace",
@@ -223,7 +223,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Teresa. La febbre e' cominciata in ospedale. Non fate decidere un numero di laboratorio al posto del medico. Scrivete il dolore della ferita."
+    "communicationStyle": "Sono T. La febbre e' cominciata in ospedale. Non fate decidere un numero di laboratorio al posto del medico. Scrivete il dolore della ferita."
   },
   "nodes": [
     {

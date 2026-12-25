@@ -2,7 +2,7 @@
   "id": "INF-002",
   "code": "INF-002",
   "title": "Donna di 41 anni con bruciore a urinare in ambulatorio",
-  "description": "Elena, 41 anni, è in ambulatorio. È la terza volta in un anno che ha bruciore a urinare. I sintomi tornano il giorno dopo i rapporti. Non ha febbre né dolore al fianco. Prende warfarin.",
+  "description": "E.P., 41 anni, è in ambulatorio. È la terza volta in un anno che ha bruciore a urinare. I sintomi tornano il giorno dopo i rapporti. Non ha febbre né dolore al fianco. Prende warfarin.",
   "difficulty": "MEDIUM",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -13,7 +13,7 @@
   "guidelineRef": "Dossier 190, gestione delle IVU ricorrenti",
   "diagnosis": "Episodio acuto di IVU ricorrente: stesso schema della cistite non complicata. Profilassi continua non di routine. Mirtillo e warfarin alzano l'INR.",
   "pastMedicalHistory": "Tre episodi in un anno. Warfarin per una trombosi precedente. Funzione renale normale. Non in gravidanza. Gli episodi seguono il rapporto.",
-  "presentation": "Elena, 41 anni, in ambulatorio, ha bruciore a urinare da un giorno, senza febbre e senza dolore al fianco. L'ultimo antibiotico è finito tre settimane fa.",
+  "presentation": "E.P., 41 anni, in ambulatorio, ha bruciore a urinare da un giorno, senza febbre e senza dolore al fianco. L'ultimo antibiotico è finito tre settimane fa.",
   "redHerrings": [
     "Tre episodi sembrano obbligare una profilassi antibiotica continua.",
     "Il mirtillo rosso sembra innocuo anche con il warfarin.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
-  "patientPrompt": "Sei Elena, 41 anni. Dici che è la terza volta quest'anno e che capita dopo i rapporti. Prendi il warfarin. Se ti parlano del mirtillo, chiedi se va d'accordo con la tua compressa.",
+  "patientPrompt": "Sei E.P., 41 anni. Dici che è la terza volta quest'anno e che capita dopo i rapporti. Prendi il warfarin. Se ti parlano del mirtillo, chiedi se va d'accordo con la tua compressa.",
   "correctSolution": "Tratti l'episodio come una cistite non complicata. Non proponi la profilassi continua di routine. Se gli altri interventi falliscono, una dose unica post-coitale. Il mirtillo con warfarin alza l'INR.",
   "goldStandardPath": [
     "stick-urine",
@@ -116,7 +116,7 @@
     "demographics": {
       "age": 41,
       "sex": "F",
-      "name": "Elena P.",
+      "name": "E.P.",
       "context": "AMBULATORIO"
     },
     "clinicalSigns": [

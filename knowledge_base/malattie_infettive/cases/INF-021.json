@@ -2,7 +2,7 @@
   "id": "INF-021",
   "code": "INF-021",
   "title": "Inalazione e nuovo infiltrato",
-  "description": "Carlo E., 82 anni, ha inalato durante un pasto. Febbre e infiltrato nelle ore successive. Nessun fattore MDRO, nessuna ESBL.",
+  "description": "C.E., 82 anni, ha inalato durante un pasto. Febbre e infiltrato nelle ore successive. Nessun fattore MDRO, nessuna ESBL.",
   "difficulty": "MEDIUM",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
-  "patientPrompt": "Sei Carlo, 82 anni. Ti è andato di traverso il pasto e ora hai la febbre. Chiedi se serve l'antibiotico più forte.",
+  "patientPrompt": "Sei C.E., 82 anni. Ti è andato di traverso il pasto e ora hai la febbre. Chiedi se serve l'antibiotico più forte.",
   "correctSolution": "Ampicillina/sulbactam 3 g quattro volte al giorno, oppure ceftriaxone più clindamicina o metronidazolo, oppure moxifloxacina. Non il meropenem senza ESBL.",
   "goldStandardPath": [
     "rx-torace",
@@ -116,7 +116,7 @@
     "demographics": {
       "age": 82,
       "sex": "M",
-      "name": "Carlo E.",
+      "name": "C.E.",
       "context": "PRONTO_SOCCORSO"
     },
     "clinicalSigns": [

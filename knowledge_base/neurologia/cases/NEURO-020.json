@@ -2,7 +2,7 @@
   "id": "NEURO-020",
   "code": "NEURO-020",
   "title": "Due crisi spontanee a piu di un giorno: e epilessia, e non si chiama Grande Male",
-  "description": "Lucia, 22 anni, due crisi tonico-cloniche, la prima tre settimane fa e la seconda ieri, entrambe senza un fattore provocante. Vuole un nome e vuole sapere se puo guidare domani. Nessun farmaco ancora.",
+  "description": "L., 22 anni, due crisi tonico-cloniche, la prima tre settimane fa e la seconda ieri, entrambe senza un fattore provocante. Vuole un nome e vuole sapere se puo guidare domani. Nessun farmaco ancora.",
   "difficulty": "MEDIUM",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 35,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "Sono Lucia. Sono caduta due volte, a settimane di distanza. Voglio il nome giusto. Non chiamatelo Grande Male. Non firmatemi la guida. Se c'e un farmaco autorizzato, non inventate i milligrammi.",
+  "patientPrompt": "Sono L. Sono caduta due volte, a settimane di distanza. Voglio il nome giusto. Non chiamatelo Grande Male. Non firmatemi la guida. Se c'e un farmaco autorizzato, non inventate i milligrammi.",
   "correctSolution": "Diagnosi di epilessia per le due crisi. Niente Grande Male. Niente guida fino a un anno senza crisi, certificato. Se usa carbamazepina, e un'indicazione autorizzata per le epilessie, senza dose in questo allegato, e non per le assenze. Niente RM come permesso di guida.",
   "goldStandardPath": [
     "storia-due",

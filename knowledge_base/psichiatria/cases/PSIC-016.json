@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Anna. Non voglio niente. Se mi tenete, deve essere nei modi della legge, e devo poter parlare con chi dico io.",
+  "patientPrompt": "Sono A. Non voglio niente. Se mi tenete, deve essere nei modi della legge, e devo poter parlare con chi dico io.",
   "correctSolution": "Verificare i tre requisiti. Proposta motivata, convalida USL, poi il sindaco entro 48 ore dalla convalida. SPDC. Cercare comunque consenso e partecipazione. Diritto di comunicare. Non saltare la convalida.",
   "goldStandardPath": [
     "glicemia",
@@ -171,7 +171,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Anna. Non firmo. Se e' obbligo, fatelo nei tempi e lasciatemi telefonare."
+    "communicationStyle": "Sono A. Non firmo. Se e' obbligo, fatelo nei tempi e lasciatemi telefonare."
   },
   "nodes": [
     {

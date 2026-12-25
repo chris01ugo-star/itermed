@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "Sono Giulia. In viaggio ho saltato delle compresse. Non cambiate farmaco su un solo numero.",
+  "patientPrompt": "Sono G. In viaggio ho saltato delle compresse. Non cambiate farmaco su un solo numero.",
   "correctSolution": "Non switchare su una sola PCR. Ripetere almeno 4 settimane dopo, verificare l'aderenza, leggere la cinetica. Il dasatinib 100 mg e' una dose di scheda, non la mossa automatica.",
   "goldStandardPath": [
     "emocromo"

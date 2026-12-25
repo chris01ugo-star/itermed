@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Nino. Ho un piano, resto in ospedale. Non fatemi il TSO se ho detto che resto.",
+  "patientPrompt": "Sono N. Ho un piano, resto in ospedale. Non fatemi il TSO se ho detto che resto.",
   "correctSolution": "Non dimettere: 7-10 hospitalize or commit. Ricovero volontario perche' accetta. TSO solo se revoca e i tre requisiti ci sono tutti. Diritto di essere informato. Niente TC al posto del ricovero.",
   "goldStandardPath": [
     "glicemia",
@@ -166,7 +166,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Nino. Resto. Scrivete che l'ho scelto io."
+    "communicationStyle": "Sono N. Resto. Scrivete che l'ho scelto io."
   },
   "nodes": [
     {

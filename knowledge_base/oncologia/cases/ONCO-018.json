@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Ilaria. Il braccio brucia. Se c'e un antidoto scritto, ditelo. Non inventate i milligrammi. Scrivete il dolore. Rifiuto esami inutili.",
+  "patientPrompt": "Sono I. Il braccio brucia. Se c'e un antidoto scritto, ditelo. Non inventate i milligrammi. Scrivete il dolore. Rifiuto esami inutili.",
   "correctSolution": "Dexrazoxane come opzione di prima intenzione, senza una dose per chilo che la raccomandazione non contiene. Segni il dolore. Non faccia una PET. Consenso.",
   "goldStandardPath": [
     "visita",
@@ -157,7 +157,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Ilaria. Il braccio brucia. Se c'e un antidoto scritto, ditelo. Non inventate i milligrammi. Scrivete il dolore. Rifiuto esami inutili."
+    "communicationStyle": "Sono I. Il braccio brucia. Se c'e un antidoto scritto, ditelo. Non inventate i milligrammi. Scrivete il dolore. Rifiuto esami inutili."
   },
   "nodes": [
     {

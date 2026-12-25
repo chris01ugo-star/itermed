@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Sara. Sto ingrassando. Pesatemi e fate gli esami del foglio, non fra un anno e non la PET.",
+  "patientPrompt": "Sono S. Sto ingrassando. Pesatemi e fate gli esami del foglio, non fra un anno e non la PET.",
   "correctSolution": "Peso ora e ogni due settimane per le prime otto. Glicemia o HbA1c e lipidi all'avvio, non solo fra un anno. Stili di vita se il peso sale. ECG per la familiarita' di QT. Niente PET.",
   "goldStandardPath": [
     "glicemia",
@@ -190,7 +190,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Sara. Il peso va scritto adesso. Gli esami del sangue anche. Non la PET."
+    "communicationStyle": "Sono S. Il peso va scritto adesso. Gli esami del sangue anche. Non la PET."
   },
   "nodes": [
     {

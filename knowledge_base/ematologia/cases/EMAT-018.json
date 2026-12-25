@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "Sono Franco. Il JAK2 e' negativo. Non cancellate la diagnosi per questo, e non datemi un farmaco da interrompere di colpo.",
+  "patientPrompt": "Sono F. Il JAK2 e' negativo. Non cancellate la diagnosi per questo, e non datemi un farmaco da interrompere di colpo.",
   "correctSolution": "Completare la diagnosi morfologica. Non il ruxolitinib ora. Se fosse gia' in terapia, scalarlo, non sospenderlo di netto.",
   "goldStandardPath": [
     "emocromo"

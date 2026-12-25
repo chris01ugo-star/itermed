@@ -13,7 +13,7 @@
   "guidelineRef": "ELN ALL 2024",
   "diagnosis": "Non si chiude il Philadelphia senza BCR::ABL1. La MRD, molecolare o in citofluorimetria, e' obbligatoria per il follow-up. La PET non sostituisce ne' il gene ne' la MRD.",
   "pastMedicalHistory": "Uomo di 41 anni. Nessuna patologia cronica nota. Nessuna allergia nota. Non fumatore.",
-  "presentation": "Fabio riferisce stanchezza che gli impedisce di lavorare, sudorazione notturna e il timore per degli esami del sangue che gli hanno detto essere alterati. Non sa dire il nome della malattia.",
+  "presentation": "F. riferisce stanchezza che gli impedisce di lavorare, sudorazione notturna e il timore per degli esami del sangue che gli hanno detto essere alterati. Non sa dire il nome della malattia.",
   "redHerrings": [
     "Philadelphia negativo senza test.",
     "PET al posto della MRD.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "Sono Fabio, ho 41 anni. Sono stanco da settimane, sudo di notte e al lavoro non ce la faccio. Mi hanno detto che gli esami del sangue non tornano, ma non so cosa ho.",
+  "patientPrompt": "Sono F., ho 41 anni. Sono stanco da settimane, sudo di notte e al lavoro non ce la faccio. Mi hanno detto che gli esami del sangue non tornano, ma non so cosa ho.",
   "correctSolution": "Cercare BCR::ABL1, KMT2A e TCF3::PBX1. Impostare un saggio di MRD. Non dichiarare il gruppo di rischio senza questi. Non fare PET o TC encefalo al loro posto.",
   "goldStandardPath": [
     "emocromo",
@@ -144,7 +144,7 @@
     },
     "examBudgetEuro": 80,
     "demographics": {
-      "name": "Fabio",
+      "name": "F.",
       "age": 41,
       "sex": "M",
       "context": "Reparto"

@@ -1,5 +1,6 @@
 "use client";
 
+import { anonymousPatientHeader } from "@/lib/cases/patient-anonymity";
 import {
   patientDisplayName,
   type DemoVitals,
@@ -100,12 +101,7 @@ export function VitalSignsBoard({
         <div className="flex items-center justify-between gap-2 border-b border-slate-100 bg-slate-50 px-4 py-3">
           <div className="min-w-0">
             <p className="truncate text-sm font-semibold text-slate-900">
-              {name}
-              <span className="font-normal text-slate-400">
-                {" "}
-                · {resolvedAge != null ? `${resolvedAge} anni` : "età non indicata"}
-                {sexLabel ? ` · ${sexLabel}` : ""}
-              </span>
+              {anonymousPatientHeader({ initials: name, sex, age: resolvedAge })}
             </p>
           </div>
           <span

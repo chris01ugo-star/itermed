@@ -2,7 +2,7 @@
   "id": "NEURO-010",
   "code": "NEURO-010",
   "title": "Ricaduta di sclerosi multipla: steroide in ospedale, non il kit per casa",
-  "description": "Marta, 34 anni, SM gia nota, nuova neurite ottica da due giorni. Cammina da sola per piu di 500 metri. Il neurologo della SM, sentito, conferma la ricaduta e lo steroide.",
+  "description": "M., 34 anni, SM gia nota, nuova neurite ottica da due giorni. Cammina da sola per piu di 500 metri. Il neurologo della SM, sentito, conferma la ricaduta e lo steroide.",
   "difficulty": "MEDIUM",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 35,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "Sono Marta. L'occhio e calato. Voglio lo steroide in controllo, non una scorta da prendere da sola la prossima volta. Se parliamo di fatica, non inventate i milligrammi dell'amantadina.",
+  "patientPrompt": "Sono M. L'occhio e calato. Voglio lo steroide in controllo, non una scorta da prendere da sola la prossima volta. Se parliamo di fatica, non inventate i milligrammi dell'amantadina.",
   "correctSolution": "Confermi la ricaduta con il neurologo della SM. Metilprednisolone 1 g endovena per 3-5 giorni sotto controllo. Non prescriva il kit domiciliare. Non usi l'orale se l'endovena e fattibile. L'amantadina e solo l'estensione di indicazione per la fatica, senza dose in questo allegato.",
   "goldStandardPath": [
     "visita-sm",

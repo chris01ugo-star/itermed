@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Clara. Il fiato manca per il liquido. Non voglio bucature ogni settimana se esiste un gesto definitivo. Ditemi rischi e alternative. Scrivete il dolore.",
+  "patientPrompt": "Sono C. Il fiato manca per il liquido. Non voglio bucature ogni settimana se esiste un gesto definitivo. Ditemi rischi e alternative. Scrivete il dolore.",
   "correctSolution": "Non rinviare l'intervento definitivo alla SACT. Offrire IPC o pleurodesi. Discutere il talco rispetto alle aspirazioni ripetute. Consenso informato. Dolore in cartella. Niente PET al posto della scelta pleurica.",
   "goldStandardPath": [
     "rx-torace",
@@ -208,7 +208,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Clara. Voglio un gesto che duri, non un ago ogni settimana. Spiegatemi catetere e talco. Il dolore va scritto."
+    "communicationStyle": "Sono C. Voglio un gesto che duri, non un ago ogni settimana. Spiegatemi catetere e talco. Il dolore va scritto."
   },
   "nodes": [
     {

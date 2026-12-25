@@ -1,6 +1,6 @@
 {
   "title": "Uomo 67 anni con alterazione dell'alvo e calo ponderale",
-  "description": "Giovanni è un uomo di 67 anni che si presenta con una preoccupazione per la presenza di sangue occulto nelle feci. Ha una storia familiare di cancro al colon, avendo perso il padre a causa di questa malattia. È ansioso riguardo alla sua condizione e teme di avere una malattia simile. Nonostante l'ansia, ha dimostrato di seguire le indicazioni mediche in modo adeguato. La sua rete di supporto è buona, ma la preoccupazione per la salute lo tiene sveglio la notte.",
+  "description": "G. è un uomo di 67 anni che si presenta con una preoccupazione per la presenza di sangue occulto nelle feci. Ha una storia familiare di cancro al colon, avendo perso il padre a causa di questa malattia. È ansioso riguardo alla sua condizione e teme di avere una malattia simile. Nonostante l'ansia, ha dimostrato di seguire le indicazioni mediche in modo adeguato. La sua rete di supporto è buona, ma la preoccupazione per la salute lo tiene sveglio la notte.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "colonscopia",
@@ -53,7 +53,8 @@
     "demographics": {
       "age": 67,
       "sex": "M",
-      "context": "Ambulatorio di Gastroenterologia"
+      "context": "Ambulatorio di Gastroenterologia",
+      "name": "G."
     },
     "physicalExam": {
       "finding": "Esame obiettivo addominale senza segni di rigidità o dolore acuto. Nessuna massa palpabile. Segni vitali stabili."
@@ -92,11 +93,11 @@
   "guidelineRef": "ESMO_Colorectal_Cancer_Guidelines.pdf",
   "diagnosis": "Sospetto di neoplasia del colon-retto",
   "pastMedicalHistory": "Nessuna patologia pregressa significativa, non fuma e non consuma alcol.",
-  "presentation": "Giovanni riferisce di aver notato sangue occulto nelle feci negli ultimi mesi. Ha paura di avere un cancro al colon, soprattutto dopo aver perso il padre per la stessa malattia. È molto ansioso e ha difficoltà a dormire, il che aumenta il suo stress. Ha fatto ricerche online, ma questo ha solo aumentato la sua ansia. È determinato a seguire il percorso diagnostico proposto dal medico.",
+  "presentation": "G. riferisce di aver notato sangue occulto nelle feci negli ultimi mesi. Ha paura di avere un cancro al colon, soprattutto dopo aver perso il padre per la stessa malattia. È molto ansioso e ha difficoltà a dormire, il che aumenta il suo stress. Ha fatto ricerche online, ma questo ha solo aumentato la sua ansia. È determinato a seguire il percorso diagnostico proposto dal medico.",
   "redHerrings": [
-    "Giovanni ha avuto episodi di stitichezza, che lo preoccupano ma non sono necessariamente indicativi di una neoplasia.",
+    "G. ha avuto episodi di stitichezza, che lo preoccupano ma non sono necessariamente indicativi di una neoplasia.",
     "Ha anche notato un leggero cambiamento nell'appetito, ma non ha perso peso significativo.",
-    "Giovanni ha occasionalmente dolore addominale, ma non è costante e non lo descrive come intenso."
+    "G. ha occasionalmente dolore addominale, ma non è costante e non lo descrive come intenso."
   ],
   "timeLimitMinutes": 25,
   "patientDeteriorationThreshold": 12,

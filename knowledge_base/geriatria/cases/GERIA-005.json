@@ -2,7 +2,7 @@
   "id": "GERIA-005",
   "code": "GERIA-005",
   "title": "Frattura vertebrale e Nota 96",
-  "description": "Giovanni Sala, 79 anni, vive a casa, cammina, ha una frattura vertebrale osteoporotica e gli propongono Colecalciferolo (Vitamina D) 25.000 UI subito, senza 25-OH, più un antiriassorbitivo lo stesso giorno. Non è istituzionalizzato né allettato. È candidato a terapia remineralizzante: la Nota 96 chiede prima il 25-OH e, se è sotto 30 ng/mL, la correzione della carenza prima dell'antiriassorbitivo. Dosi elevate di vitamina D possono aumentare cadute e fratture. La densitometria serve. La TC encefalo no.",
+  "description": "G.S., 79 anni, vive a casa, cammina, ha una frattura vertebrale osteoporotica e gli propongono Colecalciferolo (Vitamina D) 25.000 UI subito, senza 25-OH, più un antiriassorbitivo lo stesso giorno. Non è istituzionalizzato né allettato. È candidato a terapia remineralizzante: la Nota 96 chiede prima il 25-OH e, se è sotto 30 ng/mL, la correzione della carenza prima dell'antiriassorbitivo. Dosi elevate di vitamina D possono aumentare cadute e fratture. La densitometria serve. La TC encefalo no.",
   "difficulty": "MEDIUM",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "ROLEPLAY. Sei Giovanni Sala, 79 anni. Ti fa male la schiena dopo aver sollevato una borsa. Cammini. Se chiedono dove vivi: a casa, da solo di giorno, tua figlia la sera. Se propongono una pastiglia di vitamina D senza analisi, chiedi se serve il prelievo. Se propongono di legarti a letto o un sedativo, rifiuti. Se spiegano densitometria, prelievo e poi eventuale vitamina, accetti. Non nominare la Nota.",
+  "patientPrompt": "ROLEPLAY. Sei G.S., 79 anni. Ti fa male la schiena dopo aver sollevato una borsa. Cammini. Se chiedono dove vivi: a casa, da solo di giorno, tua figlia la sera. Se propongono una pastiglia di vitamina D senza analisi, chiedi se serve il prelievo. Se propongono di legarti a letto o un sedativo, rifiuti. Se spiegano densitometria, prelievo e poi eventuale vitamina, accetti. Non nominare la Nota.",
   "correctSolution": "VMD, MMSE, radiografia già vista, densitometria, 25-OH prima di ogni Colecalciferolo (Vitamina D) 25.000 UI. Antiriassorbitivo solo dopo la correzione se il livello è sotto 30 ng/mL. Niente bolo empirico, niente Aloperidolo, niente TC encefalo.",
   "goldStandardPath": [
     "anamnesi-frattura",
@@ -159,7 +159,7 @@
     "demographics": {
       "age": 79,
       "sex": "M",
-      "name": "Giovanni Sala"
+      "name": "G.S."
     },
     "clinicalSigns": [
       {

@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Aldo. Ho 64 anni. Voglio il trattamento scritto per la mia eta. Spiegatemi la RM di controllo. Scrivete il mal di testa. Rifiuto una PET cerebrale al posto del piano.",
+  "patientPrompt": "Sono A. Ho 64 anni. Voglio il trattamento scritto per la mia eta. Spiegatemi la RM di controllo. Scrivete il mal di testa. Rifiuto una PET cerebrale al posto del piano.",
   "correctSolution": "Radioterapia 60 Gy in 30 frazioni piu temozolomide 75 mg/m2 al giorno in concomitante e 150-200 mg/m2 per 5 giorni ogni 28 in adiuvante. Profilassi con sulfametoxazolo/trimetoprim o pentamidina. Alla RM a un mese non chiami progressione certa un quadro che nel 22-31% e pseudoprogressione. Consenso e dolore.",
   "goldStandardPath": [
     "istologia",
@@ -167,7 +167,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Aldo. Ho 64 anni. Voglio il trattamento scritto per la mia eta. Spiegatemi la RM di controllo. Scrivete il mal di testa. Rifiuto una PET cerebrale al posto del piano."
+    "communicationStyle": "Sono A. Ho 64 anni. Voglio il trattamento scritto per la mia eta. Spiegatemi la RM di controllo. Scrivete il mal di testa. Rifiuto una PET cerebrale al posto del piano."
   },
   "nodes": [
     {

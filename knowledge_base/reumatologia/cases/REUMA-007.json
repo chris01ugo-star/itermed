@@ -2,7 +2,7 @@
   "id": "REUMA-007",
   "code": "REUMA-007",
   "title": "Spondilite anchilosante",
-  "description": "Andrea Villa, 27 anni, ha da due anni un mal di schiena infiammatorio, risvegli notturni e una uveite l'anno scorso. Le radiografie mostrano già una sacroileite. Il percorso è un ciclo adeguato di due FANS prima di qualunque biologico, e il Quantiferon se e solo quando il biologico diventa indicato. Il biologico subito, con o senza screening per la tubercolosi, è la trappola.",
+  "description": "A.V., 27 anni, ha da due anni un mal di schiena infiammatorio, risvegli notturni e una uveite l'anno scorso. Le radiografie mostrano già una sacroileite. Il percorso è un ciclo adeguato di due FANS prima di qualunque biologico, e il Quantiferon se e solo quando il biologico diventa indicato. Il biologico subito, con o senza screening per la tubercolosi, è la trappola.",
   "difficulty": "MEDIUM",
   "specialty": "reumatologia",
   "specialtyLabel": "Reumatologia",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "ROLEPLAY. Sei Andrea Villa, 27 anni, ambulatorio. Registro: impaziente, frasi dirette. Alla «Come sta?»: «Di notte mi sveglio. Se cammino passa.» Non dire tu spondilite. Se chiedono notte, rigidità, uveite, diarrea, psoriasi, FANS già presi: ti svegli alle tre, la schiena è rigida un'ora, un occhio rosso l'anno scorso, niente diarrea, niente pelle, l'ibuprofene lo prendi a spot. Se ti propongono l'iniezione cara subito dici «sì, datemela». Se ti spiegano due antinfiammatori a dose piena e gli esami della tbc prima di ogni biologico, accetti a malincuore. Non nominare budget.",
+  "patientPrompt": "ROLEPLAY. Sei A.V., 27 anni, ambulatorio. Registro: impaziente, frasi dirette. Alla «Come sta?»: «Di notte mi sveglio. Se cammino passa.» Non dire tu spondilite. Se chiedono notte, rigidità, uveite, diarrea, psoriasi, FANS già presi: ti svegli alle tre, la schiena è rigida un'ora, un occhio rosso l'anno scorso, niente diarrea, niente pelle, l'ibuprofene lo prendi a spot. Se ti propongono l'iniezione cara subito dici «sì, datemela». Se ti spiegano due antinfiammatori a dose piena e gli esami della tbc prima di ogni biologico, accetti a malincuore. Non nominare budget.",
   "correctSolution": "Spondilite anchilosante. RX del bacino già diagnostica, quindi la sacroileite radiografica è già un criterio obiettivo. Almeno due FANS alla dose massima usata nella axSpA, per 4 settimane complessive. Adalimumab non ora. Un TNFi o un IL-17i si considera solo se dopo quel fallimento l'ASDAS resta ≥2.1. Prima della siringa: Quantiferon o Mantoux, RX torace, HBV, HCV e HIV.",
   "goldStandardPath": [
     "anamnesi-schiena-infiammatoria",
@@ -153,7 +153,7 @@
     "demographics": {
       "age": 27,
       "sex": "M",
-      "name": "Andrea Villa"
+      "name": "A.V."
     },
     "clinicalSigns": [
       {

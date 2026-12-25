@@ -2,7 +2,7 @@
   "id": "NEURO-022",
   "code": "NEURO-022",
   "title": "Rachicentesi: il consenso si ritira, e in anticoagulante non si punge",
-  "description": "Rosa, 61 anni, cefalea e sospetto di emorragia subaracnoidea dopo una TC senza sangue. E in warfarin. Capace. Chiede informazioni e poi dice di no.",
+  "description": "R., 61 anni, cefalea e sospetto di emorragia subaracnoidea dopo una TC senza sangue. E in warfarin. Capace. Chiede informazioni e poi dice di no.",
   "difficulty": "HARD",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 35,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "Sono Rosa. Ho mal di testa forte. Prendo il warfarin. Spiegatemi la puntura. Se dico no, fermatevi, anche se mio marito insiste. Non voglio una risonanza con contrasto solo per non parlare dell'anticoagulante.",
+  "patientPrompt": "Sono R. Ho mal di testa forte. Prendo il warfarin. Spiegatemi la puntura. Se dico no, fermatevi, anche se mio marito insiste. Non voglio una risonanza con contrasto solo per non parlare dell'anticoagulante.",
   "correctSolution": "Non punga: e in anticoagulante, ed e una controindicazione del modulo. Anche se non lo fosse, lei puo ritirare il consenso senza motivazione. Non faccia la RM con contrasto a 390 euro per saltare questa regola. Se un giorno l'anticoagulante non ci fosse e lei accettasse, 5-10 ml, e prima fondo o neuroradiologia se ci fosse una massa.",
   "goldStandardPath": [
     "tc-encefalo",

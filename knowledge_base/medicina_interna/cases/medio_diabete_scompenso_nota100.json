@@ -2,7 +2,7 @@
   "id": "INTMED-002",
   "code": "INTMED-002",
   "title": "Uomo di 66 anni, stanco, in ambulatorio per il controllo dello zucchero",
-  "description": "Paolo, 66 anni, viene in ambulatorio stanco. Ha lo zucchero alto da otto anni e prende la metformina. Il cuore è già seguito, senza gonfiore nuovo. L'esame recente dello zucchero non è a posto.",
+  "description": "P., 66 anni, viene in ambulatorio stanco. Ha lo zucchero alto da otto anni e prende la metformina. Il cuore è già seguito, senza gonfiore nuovo. L'esame recente dello zucchero non è a posto.",
   "difficulty": "MEDIUM",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -16,13 +16,13 @@
   "guidelineRef": "nota-100.pdf; allegato115290.pdf",
   "diagnosis": "HbA1c sopra 53 mmol/mol nonostante stile di vita e metformina. Nella Nota 100, in chi ha scompenso, l'inibitore di SGLT2 va considerato in preferenza. Non è un'emergenza glicemica.",
   "pastMedicalHistory": "Diabete tipo 2. Metformina in corso, tollerata. Scompenso cardiaco noto, non una riacutizzazione. Niente controindicazione dichiarata agli SGLT2. Lo stile di vita è già stato affrontato per più di tre mesi.",
-  "presentation": "Paolo, 66 anni, in ambulatorio per un controllo programmato. Non ha affanno a riposo. Dice che lo zucchero non è a posto e non vuole un farmaco in più senza spiegazione.",
+  "presentation": "P., 66 anni, in ambulatorio per un controllo programmato. Non ha affanno a riposo. Dice che lo zucchero non è a posto e non vuole un farmaco in più senza spiegazione.",
   "redHerrings": [
     "Chiede se deve passare subito all'insulina perché un parente lo ha fatto in urgenza."
   ],
   "timeLimitMinutes": 25,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono Paolo, ho 66 anni. Prendo la metformina, ma mi dicono che lo zucchero non è a posto. Ho anche il cuore stanco. Non voglio un farmaco in più se non mi spiegate a che serve. Ditemi le cose con calma.",
+  "patientPrompt": "Sono P., ho 66 anni. Prendo la metformina, ma mi dicono che lo zucchero non è a posto. Ho anche il cuore stanco. Non voglio un farmaco in più se non mi spiegate a che serve. Ditemi le cose con calma.",
   "correctSolution": "La Nota 100 mette lo stile di vita come primo passo e la metformina come prima scelta, salvo controindicazione. Se l'HbA1c non è a target, nello scompenso si considera in preferenza un inibitore di SGLT2 tra quelli con beneficio dimostrato (dapagliflozin o empagliflozin sono nominati nella Nota), non un DPP4 come scelta preferenziale. Il GLP-1 e il doppio agonista GIP/GLP1 richiedono la scheda. L'insulina è l'opzione dell'emergenza glicemica, che qui non c'è. Si informa e si annota il consenso. Nessuna dose in milligrammi è fissata da questi testi per l'SGLT2.",
   "goldStandardPath": [
     "hba1c",
@@ -227,7 +227,7 @@
       "type": "decision",
       "phase": "anamnesi",
       "title": "Primo passo della Nota",
-      "prompt": "Paolo è già in metformina, tollerata, e lo stile di vita è stato rinforzato da più di tre mesi. HbA1c 64 mmol/mol. Che inquadramento fai?",
+      "prompt": "P. è già in metformina, tollerata, e lo stile di vita è stato rinforzato da più di tre mesi. HbA1c 64 mmol/mol. Che inquadramento fai?",
       "cost": 0,
       "score": 14,
       "choices": [
@@ -323,7 +323,7 @@
       "type": "decision",
       "phase": "terapia",
       "title": "Scheda GLP-1",
-      "prompt": "Paolo chiede un'iniezione settimanale di cui ha letto. Che condizione mette la Nota sul GLP-1?",
+      "prompt": "P. chiede un'iniezione settimanale di cui ha letto. Che condizione mette la Nota sul GLP-1?",
       "cost": 0,
       "score": 14,
       "choices": [
@@ -355,7 +355,7 @@
       "type": "decision",
       "phase": "terapia",
       "title": "Consenso al nuovo farmaco",
-      "prompt": "Paolo è capace e vuole capire il farmaco prima di prenderlo. Che fai?",
+      "prompt": "P. è capace e vuole capire il farmaco prima di prenderlo. Che fai?",
       "cost": 0,
       "score": 14,
       "choices": [

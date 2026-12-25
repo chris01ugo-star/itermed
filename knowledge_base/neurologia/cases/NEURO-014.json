@@ -2,7 +2,7 @@
   "id": "NEURO-014",
   "code": "NEURO-014",
   "title": "Lombalgia da due settimane, senza allarmi: niente RM",
-  "description": "Davide, 44 anni, mal di schiena da 14 giorni dopo un sforzo. Niente deficit, niente febbre, niente trauma maggiore, niente ritenzione, niente storia di cancro. Esame senza red flag.",
+  "description": "D., 44 anni, mal di schiena da 14 giorni dopo un sforzo. Niente deficit, niente febbre, niente trauma maggiore, niente ritenzione, niente storia di cancro. Esame senza red flag.",
   "difficulty": "EASY",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 25,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "Sono Davide. Mi fa male la schiena da due settimane, le gambe vanno. Non voglio una risonanza se il testo non la chiede. Se me la proponete, rifiuto.",
+  "patientPrompt": "Sono D. Mi fa male la schiena da due settimane, le gambe vanno. Non voglio una risonanza se il testo non la chiede. Se me la proponete, rifiuto.",
   "correctSolution": "Niente RM ora. Terapia conservativa. La RM si ridiscute se i sintomi resistono almeno 6 settimane. Se una RM fosse negativa, non prima di 24 mesi. Rispetti il rifiuto.",
   "goldStandardPath": [
     "esame-schiena",

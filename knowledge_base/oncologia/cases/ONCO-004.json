@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Sergio. Voglio il farmaco che si puo usare nel mio rischio, non una coppia fuori indicazione. Il dolore al fianco va scritto. Rifiuto la PET di oggi.",
+  "patientPrompt": "Sono S. Voglio il farmaco che si puo usare nel mio rischio, non una coppia fuori indicazione. Il dolore al fianco va scritto. Rifiuto la PET di oggi.",
   "correctSolution": "IMDC favorevole: una combinazione rimborsata per tutte le categorie (pembrolizumab-axitinib, nivolumab-cabozantinib o pembrolizumab-lenvatinib). Non nivolumab-ipilimumab. Consenso e dolore in cartella. Niente PET al posto della scelta.",
   "goldStandardPath": [
     "istologia",
@@ -163,7 +163,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Sergio. Voglio il farmaco che si puo usare nel mio rischio, non una coppia fuori indicazione. Il dolore al fianco va scritto. Rifiuto la PET di oggi."
+    "communicationStyle": "Sono S. Voglio il farmaco che si puo usare nel mio rischio, non una coppia fuori indicazione. Il dolore al fianco va scritto. Rifiuto la PET di oggi."
   },
   "nodes": [
     {

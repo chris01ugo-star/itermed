@@ -2,7 +2,7 @@
   "id": "PNEUMO-003",
   "code": "PNEUMO-003",
   "title": "Uomo di 72 anni, due ricoveri in un anno, già con due spray",
-  "description": "Sergio, 72 anni, è in ambulatorio. Nell'ultimo anno è stato ricoverato due volte per crisi di respiro. Usa già due broncodilatatori e la tecnica è corretta. Chiedono di togliere tutto e lasciare solo il cortisone.",
+  "description": "S., 72 anni, è in ambulatorio. Nell'ultimo anno è stato ricoverato due volte per crisi di respiro. Usa già due broncodilatatori e la tecnica è corretta. Chiedono di togliere tutto e lasciare solo il cortisone.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,14 +13,14 @@
   "guidelineRef": "GOLD_2024_COPD_Guidelines.pdf; nota-99; L.219/2017; L.38/2010",
   "diagnosis": "Gruppo E. In chi gia' prende LABA+LAMA e riacutizza, GOLD suggerisce la triplice. La Nota 99 riserva la triplice in unico erogatore alla proposta dello specialista. LABA+ICS da solo non e' la scelta incoraggiata.",
   "pastMedicalHistory": "BPCO con FEV1 48% dopo broncodilatatore, gia' valutata dallo specialista. Bronchite cronica. Non fuma piu'. Dolore alla spalla da artrosi.",
-  "presentation": "Sergio, 72 anni, in ambulatorio, è già in due broncodilatatori ed è stato ricoverato due volte. Non vuole che gli tolgano i broncodilatatori per lasciare solo il cortisone.",
+  "presentation": "S., 72 anni, in ambulatorio, è già in due broncodilatatori ed è stato ricoverato due volte. Non vuole che gli tolgano i broncodilatatori per lasciare solo il cortisone.",
   "redHerrings": [
     "Il figlio cita il gruppo C della Nota 99, che mette un solo LAMA.",
     "Chiedono roflumilast subito, prima della triplice."
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Sergio. Sono gia' in due broncodilatatori e sono stato ricoverato due volte. Gli eosinofili sono alti. Non toglietemi i broncodilatatori per lasciare solo il cortisone. Il dolore alla spalla va scritto se resto in reparto.",
+  "patientPrompt": "Sono S. Sono gia' in due broncodilatatori e sono stato ricoverato due volte. Gli eosinofili sono alti. Non toglietemi i broncodilatatori per lasciare solo il cortisone. Il dolore alla spalla va scritto se resto in reparto.",
   "correctSolution": "Con tecnica gia' verificata e due ricoveri, passare a LABA+LAMA+ICS perche' gli eosinofili sono almeno 300 e c'e' il gruppo E. La triplice in unico device e' su proposta dello specialista, e lui e' gia' in carico. Non tornare a LABA+ICS da solo. Roflumilast solo se la triplice non basta, con FEV1 sotto il 50% e bronchite cronica. Consenso. Dolore in cartella se ricoverato.",
   "goldStandardPath": [
     "spirometria",
@@ -213,7 +213,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Sergio. Due ricoveri, due broncodilatatori, eosinofili alti. Non tornate al solo spray vecchio. Se mi ricoverate, scrivete il dolore alla spalla."
+    "communicationStyle": "Sono S. Due ricoveri, due broncodilatatori, eosinofili alti. Non tornate al solo spray vecchio. Se mi ricoverate, scrivete il dolore alla spalla."
   },
   "nodes": [
     {

@@ -1,6 +1,6 @@
 {
   "title": "Donna 39 anni con ittero dopo integratori",
-  "description": "Martina è visibilmente ansiosa e porta con sé delle stampe riguardanti il DILI. Ha una buona rete sociale che la supporta, ma è molto stressata e tende a cercare informazioni sulla salute online, il che la porta a sentirsi spesso ansiosa. La sua qualità del sonno è discreta, ma non ottimale.",
+  "description": "M. è visibilmente ansiosa e porta con sé delle stampe riguardanti il DILI. Ha una buona rete sociale che la supporta, ma è molto stressata e tende a cercare informazioni sulla salute online, il che la porta a sentirsi spesso ansiosa. La sua qualità del sonno è discreta, ma non ottimale.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "enzimi-epatici",
@@ -53,10 +53,11 @@
     "demographics": {
       "age": 39,
       "sex": "F",
-      "context": "Martina è una donna di 39 anni che si presenta in ambulatorio di gastroenterologia con sintomi di affaticamento e nausea. Ha recentemente iniziato a prendere integratori a base di curcuma e altri prodotti 'detox' suggeriti da influencer sui"
+      "context": "M. è una donna di 39 anni che si presenta in ambulatorio di gastroenterologia con sintomi di affaticamento e nausea. Ha recentemente iniziato a prendere integratori a base di curcuma e altri prodotti 'detox' suggeriti da influencer sui",
+      "name": "M."
     },
     "physicalExam": {
-      "finding": "Martina appare ansiosa, con un buon stato di idratazione. Non presenta ittero né segni di encefalopatia. Addome morbido, non dolente alla palpazione, senza segni di ascite."
+      "finding": "M. appare ansiosa, con un buon stato di idratazione. Non presenta ittero né segni di encefalopatia. Addome morbido, non dolente alla palpazione, senza segni di ascite."
     },
     "enzimi-epatici": {
       "finding": "Indici di citolisi e colestasi (AST, ALT, GGT, FA) nel contesto di Drug-induced liver injury (DILI) — riconoscimento e gestione EASL (GASTRO-022). Possibile aumento degli enzimi epatici, bilirubina normale o lievemente elevata.",
@@ -92,9 +93,9 @@
   "guidelineRef": "EASL_DILI_Guidelines.pdf",
   "diagnosis": "Drug-induced liver injury (DILI)",
   "pastMedicalHistory": "Nessuna patologia pregressa significativa. Non assume farmaci regolarmente, ma ha una storia di auto-medicazione con integratori.",
-  "presentation": "Martina si presenta in ambulatorio lamentando affaticamento e nausea. Ha iniziato a prendere integratori a base di curcuma e prodotti detox, e si preoccupa dei potenziali effetti collaterali. È ansiosa riguardo alla sua salute e ha portato con sé delle informazioni sui danni epatici indotti da farmaci. È consapevole della sua condizione, ma non è sicura di come procedere e desidera chiarimenti.",
+  "presentation": "M. si presenta in ambulatorio lamentando affaticamento e nausea. Ha iniziato a prendere integratori a base di curcuma e prodotti detox, e si preoccupa dei potenziali effetti collaterali. È ansiosa riguardo alla sua salute e ha portato con sé delle informazioni sui danni epatici indotti da farmaci. È consapevole della sua condizione, ma non è sicura di come procedere e desidera chiarimenti.",
   "redHerrings": [
-    "Martina ha notato un aumento di peso recente, ma non è sicura se sia correlato agli integratori.",
+    "M. ha notato un aumento di peso recente, ma non è sicura se sia correlato agli integratori.",
     "Ha avuto episodi di mal di testa, ma non li associa direttamente ai nuovi integratori.",
     "Riferisce di aver avuto una leggera febbre, ma non è persistente e non ha altri sintomi infettivi."
   ],
@@ -187,7 +188,7 @@
     }
   ],
   "physicalExam": {
-    "summary": "Martina appare ansiosa, con un buon stato di idratazione. Non presenta ittero né segni di encefalopatia. Addome morbido, non dolente alla palpazione, senza segni di ascite."
+    "summary": "M. appare ansiosa, con un buon stato di idratazione. Non presenta ittero né segni di encefalopatia. Addome morbido, non dolente alla palpazione, senza segni di ascite."
   },
   "goldPathNarrative": "1) Quale prodotto. 2) Sospensione. 3) Pattern epatocellulare, colestatico o misto. 4) Gravità. 5) Ricovero se insufficienza. 6) Non TC come primo gesto. 7) Informazione e rispetto del rifiuto dopo la spiegazione.",
   "escCitations": [

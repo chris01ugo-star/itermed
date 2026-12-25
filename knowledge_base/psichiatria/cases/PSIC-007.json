@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Aldo. Vado e vengo. Non datemi una medicina per prevenire se la guida dice di no. Guardate le pastiglie che gia' prendo.",
+  "patientPrompt": "Sono A. Vado e vengo. Non datemi una medicina per prevenire se la guida dice di no. Guardate le pastiglie che gia' prendo.",
   "correctSolution": "Scala valida e ripetuta. Cognitivo di base. Revisione di fattori e farmaci, specie la benzodiazepina nella compromissione cognitiva. Interventi non farmacologici multicomponente. Niente antipsicotico per prevenire. Glicemia e emocromo tra i fattori da correggere. Niente TC come primo atto.",
   "goldStandardPath": [
     "glicemia",
@@ -175,7 +175,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Aldo. A tratti non so che giorno e'. Guardate le medicine. Non una nuova per prevenire."
+    "communicationStyle": "Sono A. A tratti non so che giorno e'. Guardate le medicine. Non una nuova per prevenire."
   },
   "nodes": [
     {

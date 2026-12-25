@@ -1,6 +1,6 @@
 {
   "title": "Donna 68 anni con dolore addominale alto e ittero",
-  "description": "Lucia si presenta al pronto soccorso con dolore addominale acuto e nausea. Riferisce che il dolore è localizzato nella parte superiore dell'addome e si irradia verso la schiena. È ansiosa riguardo alla possibilità di dover subire un intervento chirurgico alla cistifellea e chiede chiarimenti sul piano diagnostico e terapeutico.",
+  "description": "L. si presenta al pronto soccorso con dolore addominale acuto e nausea. Riferisce che il dolore è localizzato nella parte superiore dell'addome e si irradia verso la schiena. È ansiosa riguardo alla possibilità di dover subire un intervento chirurgico alla cistifellea e chiede chiarimenti sul piano diagnostico e terapeutico.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "amilasi-lipasi",
@@ -80,7 +80,7 @@
     }
   },
   "correctSolution": "Pancreatite biliare lieve, senza colangite: eco all'ingresso, ERCP non indicata, colecistectomia nello stesso ricovero. La colecistectomia si ritarda solo se ci sono raccolte peripancreatiche.",
-  "patientPrompt": "Mi chiamo Lucia e ho 68 anni. Sono qui perché ho un forte dolore all'addome e mi sento molto nauseata. Questo dolore è iniziato all'improvviso e sembra peggiorare. Sono un po' ansiosa e mi chiedo se dovrò operare la cistifellea. Vorrei sapere cosa mi aspetta, quali esami farete e se ci sarà bisogno di un intervento. Non mi piace il silenzio mentre aspetto, preferisco avere un piano chiaro.",
+  "patientPrompt": "Mi chiamo L. e ho 68 anni. Sono qui perché ho un forte dolore all'addome e mi sento molto nauseata. Questo dolore è iniziato all'improvviso e sembra peggiorare. Sono un po' ansiosa e mi chiedo se dovrò operare la cistifellea. Vorrei sapere cosa mi aspetta, quali esami farete e se ci sarà bisogno di un intervento. Non mi piace il silenzio mentre aspetto, preferisco avere un piano chiaro.",
   "id": "GASTRO-008",
   "code": "GASTRO-008",
   "specialty": "gastroenterologia",
@@ -92,7 +92,7 @@
   "guidelineRef": "IAP_APA_Acute_Pancreatitis_Guidelines.pdf",
   "diagnosis": "Pancreatite acuta biliare",
   "pastMedicalHistory": "Nessuna patologia pregressa significativa, non fumatore, consumo moderato di alcol.",
-  "presentation": "Lucia, una donna di 68 anni, si presenta al pronto soccorso con un quadro di dolore addominale acuto, nausea e febbre. Riferisce che il dolore è insorto improvvisamente e ha un'intensità crescente. È preoccupata e chiede se dovrà operare la cistifellea. Ha una buona rete di supporto familiare, ma il silenzio durante le attese la rende ansiosa. La sua literacy è media, quindi cerca di comprendere il piano diagnostico che le viene proposto, preferendo un approccio chiaro e dettagliato.",
+  "presentation": "L., una donna di 68 anni, si presenta al pronto soccorso con un quadro di dolore addominale acuto, nausea e febbre. Riferisce che il dolore è insorto improvvisamente e ha un'intensità crescente. È preoccupata e chiede se dovrà operare la cistifellea. Ha una buona rete di supporto familiare, ma il silenzio durante le attese la rende ansiosa. La sua literacy è media, quindi cerca di comprendere il piano diagnostico che le viene proposto, preferendo un approccio chiaro e dettagliato.",
   "redHerrings": [
     "Storia di gastrite cronica, che non è correlata al quadro attuale.",
     "Recenti episodi di reflusso gastroesofageo, che non spiegano il dolore addominale.",

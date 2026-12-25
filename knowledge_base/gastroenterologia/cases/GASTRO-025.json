@@ -1,6 +1,6 @@
 {
   "title": "Ragazzo 18 anni con disturbo funzionale intestinale senza red flag",
-  "description": "Samuele è un giovane di 18 anni che si presenta in ambulatorio con sintomi di gonfiore addominale e alterazioni delle abitudini intestinali. È ansioso riguardo alla sua salute e ha cercato informazioni online, temendo che i suoi sintomi possano essere indicativi di malattie gravi come il morbo di Crohn o il cancro. Non ha segni di allerta, ma è molto preoccupato e desidera sottoporsi a esami invasivi come la colonscopia e la risonanza magnetica.",
+  "description": "S. è un giovane di 18 anni che si presenta in ambulatorio con sintomi di gonfiore addominale e alterazioni delle abitudini intestinali. È ansioso riguardo alla sua salute e ha cercato informazioni online, temendo che i suoi sintomi possano essere indicativi di malattie gravi come il morbo di Crohn o il cancro. Non ha segni di allerta, ma è molto preoccupato e desidera sottoporsi a esami invasivi come la colonscopia e la risonanza magnetica.",
   "difficulty": "EASY",
   "goldStandardPath": [
     "emocromo",
@@ -46,7 +46,8 @@
     "demographics": {
       "age": 18,
       "sex": "M",
-      "context": "Ambulatorio di Gastroenterologia"
+      "context": "Ambulatorio di Gastroenterologia",
+      "name": "S."
     },
     "physicalExam": {
       "finding": "Esame obiettivo addominale: addome soffice, non dolente alla palpazione, peristalsi presente. Nessun segno di emorragia o massa palpabile. Nessun segno di ittero o ascite."
@@ -81,7 +82,7 @@
   "guidelineRef": "Rome_IV_IBS_Guidelines.pdf",
   "diagnosis": "Sindrome dell'intestino irritabile (IBS) secondo i criteri di Roma IV.",
   "pastMedicalHistory": "Nessuna storia medica significativa. Non ha mai subito interventi chirurgici e non assume farmaci.",
-  "presentation": "Samuele riferisce di avvertire gonfiore addominale e occasionali crampi. Ha notato che i suoi sintomi si aggravano in periodi di stress, come durante gli esami scolastici. Non ha mai avuto emorragie, perdita di peso involontaria o cambiamenti significativi nelle sue abitudini intestinali. Ha una rete di supporto forte, ma la sua ansia influisce sulla qualità del sonno e sulla sua aderenza alle raccomandazioni mediche.",
+  "presentation": "S. riferisce di avvertire gonfiore addominale e occasionali crampi. Ha notato che i suoi sintomi si aggravano in periodi di stress, come durante gli esami scolastici. Non ha mai avuto emorragie, perdita di peso involontaria o cambiamenti significativi nelle sue abitudini intestinali. Ha una rete di supporto forte, ma la sua ansia influisce sulla qualità del sonno e sulla sua aderenza alle raccomandazioni mediche.",
   "redHerrings": [
     "Ha recentemente iniziato a seguire una dieta restrittiva per cercare di migliorare i suoi sintomi.",
     "Riferisce di avere una storia familiare di allergie alimentari, ma non di malattie gastrointestinali.",

@@ -1,6 +1,6 @@
 {
   "title": "Donna di 84 anni con affanno, stanchezza e gambe gonfie in reparto",
-  "description": "Giulia, 84 anni, è in reparto. Fa più fatica a respirare, soprattutto sotto sforzo, ed è molto stanca. Negli ultimi giorni è aumentata di peso e ha le gambe gonfie.",
+  "description": "G., 84 anni, è in reparto. Fa più fatica a respirare, soprattutto sotto sforzo, ed è molto stanca. Negli ultimi giorni è aumentata di peso e ha le gambe gonfie.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "ecg",
@@ -77,7 +77,7 @@
       "context": "Reparto di Cardiologia"
     },
     "physicalExam": {
-      "finding": "All'esame fisico, Giulia presenta segni di congestione polmonare con crepitii bilaterali, edema agli arti inferiori e tachicardia. La pressione arteriosa è stabile, ma la saturazione di ossigeno è bassa. È ansiosa e mostra segni di affaticamento.",
+      "finding": "All'esame fisico, G. presenta segni di congestione polmonare con crepitii bilaterali, edema agli arti inferiori e tachicardia. La pressione arteriosa è stabile, ma la saturazione di ossigeno è bassa. È ansiosa e mostra segni di affaticamento.",
       "killipClass": "III"
     },
     "ecg": {
@@ -114,7 +114,7 @@
     }
   },
   "correctSolution": "HFpEF congesto: diuretico per i sintomi, ECG, peptide, radiografia, eco, rene. Non la quadruplice dell'HFrEF al posto della diagnosi. Non PET.",
-  "patientPrompt": "Mi chiamo Giulia e Ho 84 anni. Sono venuta in ospedale perché ho avuto difficoltà a respirare e mi sento molto stanca. Ho notato che il mio peso è aumentato e ho gonfiore alle gambe. Non ho mai avuto problemi di cuore gravi prima d'ora, ma ho una storia di pressione alta e diabete. Ho avuto un raffreddore di recente, ma non penso che sia la causa dei miei sintomi.",
+  "patientPrompt": "Mi chiamo G. e Ho 84 anni. Sono venuta in ospedale perché ho avuto difficoltà a respirare e mi sento molto stanca. Ho notato che il mio peso è aumentato e ho gonfiore alle gambe. Non ho mai avuto problemi di cuore gravi prima d'ora, ma ho una storia di pressione alta e diabete. Ho avuto un raffreddore di recente, ma non penso che sia la causa dei miei sintomi.",
   "id": "CARDIO-013",
   "code": "CARDIO-013",
   "specialty": "cardiologia",
@@ -125,12 +125,12 @@
   "setting": "REPARTO",
   "guidelineRef": "ESC_2021_Heart_Failure_Guidelines.pdf",
   "diagnosis": "Scompenso cardiaco a frazione d'eiezione conservata (HFpEF)",
-  "pastMedicalHistory": "Giulia ha una storia di ipertensione e diabete di tipo 2. Non ha mai avuto eventi cardiaci acuti e non ha mai subito interventi chirurgici significativi. Ha una storia di anemia, ma non ha mai ricevuto trasfusioni. Non fuma e consuma alcol con moderazione.",
-  "presentation": "Giulia, 84 anni, in reparto, ha affanno anche a riposo, stanchezza, aumento di peso e gonfiore alle gambe. È ansiosa.",
+  "pastMedicalHistory": "G. ha una storia di ipertensione e diabete di tipo 2. Non ha mai avuto eventi cardiaci acuti e non ha mai subito interventi chirurgici significativi. Ha una storia di anemia, ma non ha mai ricevuto trasfusioni. Non fuma e consuma alcol con moderazione.",
+  "presentation": "G., 84 anni, in reparto, ha affanno anche a riposo, stanchezza, aumento di peso e gonfiore alle gambe. È ansiosa.",
   "redHerrings": [
-    "Giulia ha avuto un recente raffreddore e pensa che possa essere la causa della sua difficoltà respiratoria.",
+    "G. ha avuto un recente raffreddore e pensa che possa essere la causa della sua difficoltà respiratoria.",
     "Riferisce di aver mangiato cibi salati negli ultimi giorni, il che potrebbe aver contribuito al suo edema.",
-    "Giulia ha anche una storia di anemia, ma non ha mai avuto trasfusioni di sangue."
+    "G. ha anche una storia di anemia, ma non ha mai avuto trasfusioni di sangue."
   ],
   "timeLimitMinutes": 25,
   "patientDeteriorationThreshold": 12,
@@ -224,7 +224,7 @@
   ],
   "physicalExam": {
     "killipClass": "III",
-    "summary": "All'esame fisico, Giulia presenta segni di congestione polmonare con crepitii bilaterali, edema agli arti inferiori e tachicardia. La pressione arteriosa è stabile, ma la saturazione di ossigeno è bassa. È ansiosa e mostra segni di affaticamento."
+    "summary": "All'esame fisico, G. presenta segni di congestione polmonare con crepitii bilaterali, edema agli arti inferiori e tachicardia. La pressione arteriosa è stabile, ma la saturazione di ossigeno è bassa. È ansiosa e mostra segni di affaticamento."
   },
   "goldPathNarrative": "1) Congestione in degenza. 2) Escludere altre cause. 3) Eco con eiezione conservata. 4) Diuretico. 5) Comorbidità. 6) Non PET. 7) Piano spiegato.",
   "escCitations": [

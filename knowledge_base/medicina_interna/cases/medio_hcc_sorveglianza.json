@@ -2,7 +2,7 @@
   "id": "INTMED-010",
   "code": "INTMED-010",
   "title": "Donna di 59 anni con cirrosi e sorveglianza per epatocarcinoma",
-  "description": "Maria, 59 anni, cirrosi da epatite C già guarita virologicamente, in ambulatorio è precisa e preoccupata. Non ha nodi noti. Le hanno proposto di controllarsi solo con l'alfafetoproteina una volta l'anno, senza ecografia. Parametri: PA 124/76 mmHg, FC 74 bpm, FR 14 atti/min, SpO2 98%, temperatura 36.5°C.",
+  "description": "M., 59 anni, cirrosi da epatite C già guarita virologicamente, in ambulatorio è precisa e preoccupata. Non ha nodi noti. Le hanno proposto di controllarsi solo con l'alfafetoproteina una volta l'anno, senza ecografia. Parametri: PA 124/76 mmHg, FC 74 bpm, FR 14 atti/min, SpO2 98%, temperatura 36.5°C.",
   "difficulty": "MEDIUM",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -22,7 +22,7 @@
   ],
   "timeLimitMinutes": 20,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono Maria, ho 59 anni. Il fegato è malato ma il virus dicono che è spento. Ho paura del tumore. L'analisi del sangue di un anno fa era normale: basta quella, o devo fare l'ecografia?",
+  "patientPrompt": "Sono M., ho 59 anni. Il fegato è malato ma il virus dicono che è spento. Ho paura del tumore. L'analisi del sangue di un anno fa era normale: basta quella, o devo fare l'ecografia?",
   "correctSolution": "EASL: chi è ad alto rischio entra in un programma di sorveglianza. L'ecografia addominale ogni sei mesi, da personale esperto, è la raccomandazione forte. AFP, AFP-L3 e DCP sono subottimali come sorveglianza di routine dell'HCC precoce. Dopo SVR da HCV, se c'era fibrosi avanzata o cirrosi, la sorveglianza dell'HCC non si interrompe. Il ruolo della sorveglianza nella NAFLD senza cirrosi è incerto: qui la cirrosi c'è, quindi il programma si fa. Consenso all'ecografia.",
   "goldStandardPath": [
     "ecografia-addome",
@@ -289,7 +289,7 @@
       "type": "decision",
       "phase": "diagnostica",
       "title": "AFP",
-      "prompt": "Maria vuole solo ripetere l'alfafetoproteina. Ti basta?",
+      "prompt": "M. vuole solo ripetere l'alfafetoproteina. Ti basta?",
       "cost": 0,
       "score": 14,
       "choices": [
@@ -327,7 +327,7 @@
       "choices": [
         {
           "id": "d4-ok",
-          "label": "Il ruolo della sorveglianza nella NAFLD senza cirrosi è incerto. A Maria, che è cirrotica, il programma resta",
+          "label": "Il ruolo della sorveglianza nella NAFLD senza cirrosi è incerto. A M., che è cirrotica, il programma resta",
           "next": "d5"
         },
         {
@@ -353,7 +353,7 @@
       "type": "decision",
       "phase": "follow-up",
       "title": "Consenso all'ecografia",
-      "prompt": "Maria accetta l'ecografia se le spieghi perché l'analisi non basta.",
+      "prompt": "M. accetta l'ecografia se le spieghi perché l'analisi non basta.",
       "cost": 0,
       "score": 14,
       "choices": [

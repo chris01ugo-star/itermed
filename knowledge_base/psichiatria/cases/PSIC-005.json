@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Lucia. Non sto ferma e ho avuto un torcicollo. Non alzate questa medicina. Ditemi cosa si puo' cambiare.",
+  "patientPrompt": "Sono L. Non sto ferma e ho avuto un torcicollo. Non alzate questa medicina. Ditemi cosa si puo' cambiare.",
   "correctSolution": "Informarla e cercare i sintomi anche se non li dice. Scala almeno annuale. Se preoccupano gli extrapiramidali: olanzapina, quetiapina o una fenotiazina a bassa potenza. Se preoccupa la discinesia tardiva: seconda generazione. Non alzare il farmaco che li sta causando. Consenso.",
   "goldStandardPath": [
     "ecg",
@@ -175,7 +175,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Lucia. Le gambe non stanno ferme. Cambiate strada se il foglio lo scrive, e spiegatemelo."
+    "communicationStyle": "Sono L. Le gambe non stanno ferme. Cambiate strada se il foglio lo scrive, e spiegatemelo."
   },
   "nodes": [
     {

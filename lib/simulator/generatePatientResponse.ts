@@ -2,6 +2,7 @@ import { streamText } from "ai";
 import { withOpenAIRetry } from "@/lib/ai/openai-retry";
 import { createLogger } from "@/lib/logger";
 import { MODEL_GPT_6_LUNA, openAIChatModel, type ChatModelId } from "@/lib/ai/models";
+import { anonymizePatientText, patientNameForAnonymity } from "@/lib/cases/patient-anonymity";
 import {
   buildPatientOpeningMessage,
 } from "@/lib/simulator/patient-opening";
@@ -80,15 +81,26 @@ export type GeneratePatientResponseParams = {
  * Call `.toDataStreamResponse()` in the route handler.
  */
 export async function generatePatientResponse(params: GeneratePatientResponseParams) {
-  const symptomPhrase = buildPatientOpeningMessage({
-    chiefComplaint: params.caseData.chiefComplaint,
-    presentation: params.caseData.presentation,
-    patientPrompt: params.caseData.roleplayScript,
-    clinicalStory: params.caseData.clinicalStory,
-    physicalExamSummary: params.caseData.physicalExamSummary,
-    patientName: params.caseData.patientName,
-    patientSex: params.caseData.patientSex,
-  });
+  const sourceName = patientNameForAnonymity(
+    params.caseData.patientName,
+    params.caseData.roleplayScript,
+    params.caseData.presentation,
+    params.caseData.clinicalStory,
+    params.caseData.chiefComplaint,
+    params.caseData.physicalExamSummary,
+  );
+  const symptomPhrase = anonymizePatientText(
+    buildPatientOpeningMessage({
+      chiefComplaint: anonymizePatientText(params.caseData.chiefComplaint, sourceName),
+      presentation: anonymizePatientText(params.caseData.presentation, sourceName),
+      patientPrompt: anonymizePatientText(params.caseData.roleplayScript, sourceName),
+      clinicalStory: anonymizePatientText(params.caseData.clinicalStory, sourceName),
+      physicalExamSummary: anonymizePatientText(params.caseData.physicalExamSummary, sourceName),
+      patientName: params.caseData.patientName,
+      patientSex: params.caseData.patientSex,
+    }),
+    sourceName,
+  );
   const systemPrompt = buildPatientSystemPrompt(params.caseData);
   const modelId = params.model ?? MODEL_GPT_6_LUNA;
   const clinicianTurn = params.messages.filter((message) => message.role === "user").length;

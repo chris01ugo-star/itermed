@@ -70,7 +70,7 @@ export const CAR_D01: ClinicalCase = {
   timeLimitMinutes: 30,
   patientDeteriorationThreshold: 8,
   patientPrompt: [
-    "Sei Giorgio, 62 anni. Da pochi minuti hai un dolore lacerante al petto «a pugnalata» (10/10) che ti taglia fino alla schiena tra le scapole.",
+    "Sei G., 62 anni. Da pochi minuti hai un dolore lacerante al petto «a pugnalata» (10/10) che ti taglia fino alla schiena tra le scapole.",
     "Sei arrivato con il 118. Sei iperteso e spesso non prendi le pastiglie. Non dare diagnosi né valori vitali numerici.",
     "Rispondi in prima persona, terrorizzato. Se chiedono: esordio improvviso (non crescendo), irradiazione dorsale, " +
       "possibile lipotimia all'esordio, nessun infarto pregresso, pressione alta cronica.",

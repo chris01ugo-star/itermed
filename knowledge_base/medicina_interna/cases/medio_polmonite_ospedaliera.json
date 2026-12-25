@@ -2,7 +2,7 @@
   "id": "INTMED-024",
   "code": "INTMED-024",
   "title": "Uomo di 81 anni con febbre e tosse al settimo giorno di ricovero",
-  "description": "Antonio, 81 anni, è ricoverato da sette giorni per un altro motivo. Ora ha febbre, tosse e un'ombra nuova alla radiografia. Non è attaccato al respiratore. Ha dolore al petto quando tossisce.",
+  "description": "A., 81 anni, è ricoverato da sette giorni per un altro motivo. Ora ha febbre, tosse e un'ombra nuova alla radiografia. Non è attaccato al respiratore. Ha dolore al petto quando tossisce.",
   "difficulty": "MEDIUM",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -17,13 +17,13 @@
   "guidelineRef": "PGSGQ129-Diagnosi-e-trattamento-polmoniti.pdf",
   "diagnosis": "HAP non da ventilatore, oltre 5 giorni: schema del punto 4 senza macrolide. Il punto 4 è piperacillina-tazobactam 4,5 g per 3-4 volte, in infusione di 3-4 ore, oppure ceftazidime o cefepime, senza aggiungere il macrolide. La levofloxacina del ricoverato per CAP è solo se c'è allergia a tutte le betalattamine. Vancomicina o linezolid solo con i fattori MRSA, che non ci sono. Oseltamivir no: il tampone è negativo.",
   "pastMedicalHistory": "Ricovero in corso dal giorno 7. Non ventilato. DRIP inferiore a 4. Nessun fattore MRSA. Nessuna allergia alle betalattamine. Influenza esclusa.",
-  "presentation": "Antonio, 81 anni, in reparto da sette giorni, ha febbre nuova e dolore al petto quando tossisce. Chiede quale medicina cambia rispetto a chi arriva da casa.",
+  "presentation": "A., 81 anni, in reparto da sette giorni, ha febbre nuova e dolore al petto quando tossisce. Chiede quale medicina cambia rispetto a chi arriva da casa.",
   "redHerrings": [
     "Un collega propone la stessa amoxicillina orale della CAP dimessa dal DEA, più azitromicina."
   ],
   "timeLimitMinutes": 30,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono Antonio, ho 81 anni. Ero qui per un altro motivo e adesso ho la febbre e mi fa male il petto quando tossisco. Ditemi che medicina cambia e perché non è la stessa di chi sta a casa.",
+  "patientPrompt": "Sono A., ho 81 anni. Ero qui per un altro motivo e adesso ho la febbre e mi fa male il petto quando tossisco. Ditemi che medicina cambia e perché non è la stessa di chi sta a casa.",
   "correctSolution": "HAP oltre 5 giorni, non da ventilatore: come il punto 4 senza macrolide, quindi piperacillina-tazobactam 4,5 g per 3-4 volte al giorno in infusione prolungata di 3-4 ore, oppure ceftazidime 2 g per 3 o cefepime 2 g per 2-3, senza azitromicina o claritromicina. Non amoxicillina orale da CAP. Non levofloxacina: non è allergico a tutte le betalattamine. Non vancomicina: mancano i fattori MRSA. Non oseltamivir: tampone negativo. Consenso. Dolore toracico in cartella. Alla fine non codificare un'influenza o una ventilazione che non ci sono.",
   "goldStandardPath": [
     "rx-torace",
@@ -367,7 +367,7 @@
       "type": "decision",
       "phase": "terapia",
       "title": "Consenso al cambio",
-      "prompt": "Antonio è lucido. L'antibiotico di prima, per l'altro motivo del ricovero, cambia.",
+      "prompt": "A. è lucido. L'antibiotico di prima, per l'altro motivo del ricovero, cambia.",
       "cost": 0,
       "score": 14,
       "choices": [

@@ -103,7 +103,7 @@
     }
   },
   "correctSolution": "Urgenza ipertensiva senza danno acuto: work-up per escluderlo, poi terapia orale, di solito senza ricovero. Non labetalolo endovenoso. Non RM encefalo.",
-  "patientPrompt": "Mi chiamo Laura e Ho 48 anni. Sono qui perché ho avuto un forte mal di testa e mi sento molto ansiosa. Ho anche la vista offuscata e un forte dolore al petto che si irradia alla schiena. Non riesco a respirare bene e mi sento debole. Cosa mi sta succedendo?",
+  "patientPrompt": "Mi chiamo L. e Ho 48 anni. Sono qui perché ho avuto un forte mal di testa e mi sento molto ansiosa. Ho anche la vista offuscata e un forte dolore al petto che si irradia alla schiena. Non riesco a respirare bene e mi sento debole. Cosa mi sta succedendo?",
   "id": "CARDIO-006",
   "code": "CARDIO-006",
   "specialty": "cardiologia",

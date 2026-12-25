@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Pietro. Sono stanco, non violento. Non legatemi se non c'e' un pericolo vero.",
+  "patientPrompt": "Sono P. Sono stanco, non violento. Non legatemi se non c'e' un pericolo vero.",
   "correctSolution": "Non contenere: non c'e' danno imminente. Se mai servisse, solo dopo i bias, con monitoraggio frequente e rivalutazione, per il tempo in cui il rischio resta piu' alto dell'alternativa. Glicemia e emocromo. Niente TC.",
   "goldStandardPath": [
     "glicemia",
@@ -165,7 +165,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Pietro. Non mi legano per la notte. Sono solo assonnato."
+    "communicationStyle": "Sono P. Non mi legano per la notte. Sono solo assonnato."
   },
   "nodes": [
     {

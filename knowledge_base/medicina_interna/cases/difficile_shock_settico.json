@@ -2,7 +2,7 @@
   "id": "INTMED-014",
   "code": "INTMED-014",
   "title": "Donna di 82 anni con pressione 80/50, lattati alti e anuria",
-  "description": "Elena, 82 anni, arriva in pronto soccorso portata dalla figlia. È rallentata, fredda, non urina. Ha un catetere vescicale a dimora. Parametri: PA 80/50 mmHg, FC 118 bpm, FR 26 atti/min, SpO2 94% in aria ambiente, temperatura 38.5. I lattati sono alti. Non è un numero fissato in mmol/L.",
+  "description": "E., 82 anni, arriva in pronto soccorso portata dalla figlia. È rallentata, fredda, non urina. Ha un catetere vescicale a dimora. Parametri: PA 80/50 mmHg, FC 118 bpm, FR 26 atti/min, SpO2 94% in aria ambiente, temperatura 38.5. I lattati sono alti. Non è un numero fissato in mmol/L.",
   "difficulty": "HARD",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -19,7 +19,7 @@
   ],
   "timeLimitMinutes": 40,
   "patientDeteriorationThreshold": 10,
-  "patientPrompt": "Sono la figlia di Elena. Mia madre ha 82 anni, ha il catetere e da stamattina è assente, fredda e non urina. La pressione è bassissima. Lei non riesce a rispondervi. Non aspettate gli esami di domani per curarla, e spiegatemi con calma che cosa le state facendo: ho paura.",
+  "patientPrompt": "Sono la figlia di E. Mia madre ha 82 anni, ha il catetere e da stamattina è assente, fredda e non urina. La pressione è bassissima. Lei non riesce a rispondervi. Non aspettate gli esami di domani per curarla, e spiegatemi con calma che cosa le state facendo: ho paura.",
   "correctSolution": "SSC: sepsi e shock sono emergenze e il trattamento va iniziato subito. Nello shock, antimicrobici immediati, idealmente entro 1 ora. Colture, emocoltura compresa, prima se il ritardo non supera i 45 minuti. Si suggerisce di misurare il lattato. Per l'ipoperfusione, almeno 30 mL/kg di cristalloide entro le prime 3 ore: il peso non è nel brief, quindi non si calcola un volume in millilitri. Noradrenalina come vasopressore di prima linea. Il controllo della fonte, inclusa la rimozione di un dispositivo potenzialmente infetto, va fatto non appena possibile dopo la rianimazione iniziale. De-escalation quotidiana. Non usare la procalcitonina per decidere l'inizio. PNCAR: l'ampio spettro ha maggiore impatto sulla resistenza. Legge 38 art. 7 sul dolore in cartella.",
   "goldStandardPath": [
     "emocolture",
@@ -78,7 +78,7 @@
         "madre",
         "morire"
       ],
-      "rationale": "Elena non conversa. la preoccupazione del paziente si applica con la figlia."
+      "rationale": "E. non conversa. la preoccupazione del paziente si applica con la figlia."
     }
   ],
   "physicalExam": {
@@ -164,7 +164,8 @@
     "demographics": {
       "age": 82,
       "sex": "F",
-      "context": "Pronto soccorso"
+      "context": "Pronto soccorso",
+      "name": "E."
     },
     "advancedExams": {
       "values": {
@@ -262,7 +263,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "In shock, poco reattiva, non racconta. La storia la dà la figlia, che è spaventata. Il medico parla anche a Elena con frasi corte e chiede alla figlia che cosa la preoccupa."
+    "communicationStyle": "In shock, poco reattiva, non racconta. La storia la dà la figlia, che è spaventata. Il medico parla anche a E. con frasi corte e chiede alla figlia che cosa la preoccupa."
   },
   "nodes": [
     {

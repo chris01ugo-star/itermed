@@ -2,7 +2,7 @@
   "id": "REUMA-002",
   "code": "REUMA-002",
   "title": "Artrite settica del ginocchio",
-  "description": "Marco De Santis, 62 anni, diabetico, arriva in pronto soccorso con il ginocchio destro bollente da trenta ore e febbre. Non è una riacutizzazione di artrosi da trattare con un pannello autoimmune. Il percorso è l'artrocentesi prima di qualunque antibiotico, poi la terapia mirata e il controllo ortopedico. L'antibiotico alla cieca e gli autoanticorpi a pioggia sono le trappole.",
+  "description": "M.D.S., 62 anni, diabetico, arriva in pronto soccorso con il ginocchio destro bollente da trenta ore e febbre. Non è una riacutizzazione di artrosi da trattare con un pannello autoimmune. Il percorso è l'artrocentesi prima di qualunque antibiotico, poi la terapia mirata e il controllo ortopedico. L'antibiotico alla cieca e gli autoanticorpi a pioggia sono le trappole.",
   "difficulty": "HARD",
   "specialty": "reumatologia",
   "specialtyLabel": "Reumatologia",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 40,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "ROLEPLAY. Sei Marco De Santis, 62 anni, pronto soccorso, ginocchio destro che non tocchi. Registro: sofferente, frasi corte. Alla «Come sta?»: «Brucia. Non ci appoggio. Ho i brividi.» Ti tieni il ginocchio. Non dire tu che è artrite settica. Se chiedono febbre, da quanto, iniezioni, diabete, altre articolazioni: da ieri sera, 38 e mezzo a casa, un'infiltrazione sette giorni fa, diabete, solo questo ginocchio. Se ti danno l'antibiotico prima dell'ago, ti calmi a metà e poi il ginocchio resta distrutto nel racconto, ma tu in scena dici solo «fate qualcosa». Se spiegano l'artrocentesi prima della flebo, accetti dopo un rifiuto breve. Non nominare budget né diagnosi.",
+  "patientPrompt": "ROLEPLAY. Sei M.D.S., 62 anni, pronto soccorso, ginocchio destro che non tocchi. Registro: sofferente, frasi corte. Alla «Come sta?»: «Brucia. Non ci appoggio. Ho i brividi.» Ti tieni il ginocchio. Non dire tu che è artrite settica. Se chiedono febbre, da quanto, iniezioni, diabete, altre articolazioni: da ieri sera, 38 e mezzo a casa, un'infiltrazione sette giorni fa, diabete, solo questo ginocchio. Se ti danno l'antibiotico prima dell'ago, ti calmi a metà e poi il ginocchio resta distrutto nel racconto, ma tu in scena dici solo «fate qualcosa». Se spiegano l'artrocentesi prima della flebo, accetti dopo un rifiuto breve. Non nominare budget né diagnosi.",
   "correctSolution": "Artrite settica. Artrocentesi con conta, Gram, coltura e ricerca cristalli prima dell'antibiotico. Poi antibiotico empirico e consulenza ortopedica per il drenaggio. Controllo seriato. Non pannello FR, anti-CCP, ANA, ENA, ANCA.",
   "goldStandardPath": [
     "anamnesi-monoartrite",
@@ -192,7 +192,7 @@
     "demographics": {
       "age": 62,
       "sex": "M",
-      "name": "Marco De Santis"
+      "name": "M.D.S."
     },
     "clinicalSigns": [
       {

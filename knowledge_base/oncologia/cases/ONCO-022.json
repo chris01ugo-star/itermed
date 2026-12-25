@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Nino. Voglio sapere la verita, anche se e brutta. Fatemi parlare con calma. Scrivete il male alla pancia. Non voglio una PET adesso.",
+  "patientPrompt": "Sono N. Voglio sapere la verita, anche se e brutta. Fatemi parlare con calma. Scrivete il male alla pancia. Non voglio una PET adesso.",
   "correctSolution": "Colloquio SPIKES, prognosi vera, infermiere formato sul percorso, eventuale cura della depressione senza un farmaco inventato, dolore in cartella con dosi e risultato. Niente PET al posto del colloquio. Rispetti un rifiuto di informazioni se fosse lui a chiederlo: qui le vuole.",
   "goldStandardPath": [
     "colloquio",
@@ -168,7 +168,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Nino. Voglio sapere la verita, anche se e brutta. Fatemi parlare con calma. Scrivete il male alla pancia. Non voglio una PET adesso."
+    "communicationStyle": "Sono N. Voglio sapere la verita, anche se e brutta. Fatemi parlare con calma. Scrivete il male alla pancia. Non voglio una PET adesso."
   },
   "nodes": [
     {

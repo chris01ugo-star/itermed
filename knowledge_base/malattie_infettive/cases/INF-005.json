@@ -2,7 +2,7 @@
   "id": "INF-005",
   "code": "INF-005",
   "title": "Disuria a settantadue anni",
-  "description": "Luigi F., 72 anni, disuria e urgenza da tre giorni. Non febbre. È il primo episodio. Non è trapiantato e non prende cortisonici, ma è anziano.",
+  "description": "L.F., 72 anni, disuria e urgenza da tre giorni. Non febbre. È il primo episodio. Non è trapiantato e non prende cortisonici, ma è anziano.",
   "difficulty": "MEDIUM",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
-  "patientPrompt": "Sei Luigi, 72 anni. Bruciore da tre giorni, niente febbre. Chiedi se la compressa è adatta alla tua età. È la prima volta.",
+  "patientPrompt": "Sei L.F., 72 anni. Bruciore da tre giorni, niente febbre. Chiedi se la compressa è adatta alla tua età. È la prima volta.",
   "correctSolution": "Urinocoltura prima della terapia. Nell'anziano preferisci una cefalosporina di seconda o terza generazione al fluorochinolone, per due settimane, poi correggi sull'antibiogramma. A più di 50 anni indaghi anomalie o calcolosi.",
   "goldStandardPath": [
     "urinocoltura",
@@ -116,7 +116,7 @@
     "demographics": {
       "age": 72,
       "sex": "M",
-      "name": "Luigi F.",
+      "name": "L.F.",
       "context": "AMBULATORIO"
     },
     "clinicalSigns": [

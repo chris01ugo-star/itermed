@@ -2,7 +2,7 @@
   "id": "GERIA-007",
   "code": "GERIA-007",
   "title": "Depressione e carico anticolinergico",
-  "description": "Renato Fabbri, 81 anni, è rallentato, piange, ha smesso di uscire. L'MMSE fatto in questa fase è basso ma la figlia data l'inizio a sei settimane, dopo il lutto della sorella, e assume amitriptilina prescritta per il sonno. La LG chiede di escludere depressione e farmaci a carico anticolinergico prima di inviare al CDCD come demenza. I criteri di Beers sconsigliano l'amitriptilina come antidepressivo di prima scelta e l'uso prolungato di benzodiazepine nella depressione. Non si parte con Donepezil 5 mg.",
+  "description": "R.F., 81 anni, è rallentato, piange, ha smesso di uscire. L'MMSE fatto in questa fase è basso ma la figlia data l'inizio a sei settimane, dopo il lutto della sorella, e assume amitriptilina prescritta per il sonno. La LG chiede di escludere depressione e farmaci a carico anticolinergico prima di inviare al CDCD come demenza. I criteri di Beers sconsigliano l'amitriptilina come antidepressivo di prima scelta e l'uso prolungato di benzodiazepine nella depressione. Non si parte con Donepezil 5 mg.",
   "difficulty": "MEDIUM",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "ROLEPLAY. Sei Renato Fabbri, 81 anni. Parli piano, dici che non vale la pena e che tua sorella è morta. Se chiedono da quando: da sei settimane. Se chiedono le pastiglie della sera: una per il nervo e a volte quella per dormire. Se propongono Donepezil 5 mg, dici che non ti interessa la memoria, ti interessa non svegliarti. Se propongono di togliere l'amitriptilina e di curare il tono dell'umore, accetti con fatica. Non nominare scale.",
+  "patientPrompt": "ROLEPLAY. Sei R.F., 81 anni. Parli piano, dici che non vale la pena e che tua sorella è morta. Se chiedono da quando: da sei settimane. Se chiedono le pastiglie della sera: una per il nervo e a volte quella per dormire. Se propongono Donepezil 5 mg, dici che non ti interessa la memoria, ti interessa non svegliarti. Se propongono di togliere l'amitriptilina e di curare il tono dell'umore, accetti con fatica. Non nominare scale.",
   "correctSolution": "VMD e MMSE come descrizione, non come diagnosi di Alzheimer. Sospendere amitriptilina e diazepam. Curare la depressione senza un triciclico di prima scelta. Non inviare al CDCD finché la causa reversibile non è stata tolta. Niente Donepezil 5 mg. Niente Aloperidolo 2 mg/ml gocce.",
   "goldStandardPath": [
     "anamnesi-umore",
@@ -161,7 +161,7 @@
     "demographics": {
       "age": 81,
       "sex": "M",
-      "name": "Renato Fabbri"
+      "name": "R.F."
     },
     "clinicalSigns": [
       {

@@ -1,6 +1,6 @@
 {
   "title": "Uomo 81 anni con sincope e bradicardia",
-  "description": "Giovanni è un uomo di 81 anni che si è presentato al pronto soccorso dopo aver avuto un episodio di sincope mentre era a casa. Ha riferito di sentirsi debole e di aver perso conoscenza per alcuni secondi. Al suo risveglio, si è sentito confuso e affaticato. Non ha precedenti di sincope e non ha mai avuto problemi cardiaci noti. Negli ultimi giorni ha avvertito un aumento della fatica e una certa difficoltà a mantenere l'equilibrio. Non ha avuto dolore toracico, ma ha notato un aumento della sudorazione.",
+  "description": "G. è un uomo di 81 anni che si è presentato al pronto soccorso dopo aver avuto un episodio di sincope mentre era a casa. Ha riferito di sentirsi debole e di aver perso conoscenza per alcuni secondi. Al suo risveglio, si è sentito confuso e affaticato. Non ha precedenti di sincope e non ha mai avuto problemi cardiaci noti. Negli ultimi giorni ha avvertito un aumento della fatica e una certa difficoltà a mantenere l'equilibrio. Non ha avuto dolore toracico, ma ha notato un aumento della sudorazione.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "ecg",
@@ -63,7 +63,7 @@
       "context": "Pronto Soccorso"
     },
     "physicalExam": {
-      "finding": "All'esame obiettivo, Giovanni appare pallido e sudato. La frequenza cardiaca è di 45 bpm, la pressione arteriosa è 90/60 mmHg e la saturazione di ossigeno è 97%. I polmoni sono auscultati senza rumori anomali. L'addome è morbido e non dolente. Non ci sono edemi periferici evidenti.",
+      "finding": "All'esame obiettivo, G. appare pallido e sudato. La frequenza cardiaca è di 45 bpm, la pressione arteriosa è 90/60 mmHg e la saturazione di ossigeno è 97%. I polmoni sono auscultati senza rumori anomali. L'addome è morbido e non dolente. Non ci sono edemi periferici evidenti.",
       "killipClass": "III"
     },
     "ecg": {
@@ -92,7 +92,7 @@
     }
   },
   "correctSolution": "Sincope da bradiaritmia: ECG, relazione tra sincope e bradicardia, pacing se il legame è dimostrato. Se è stabile e capace, consenso. Se è instabile, pacing d'emergenza. Non EEG e non RM encefalo al posto dell'ECG.",
-  "patientPrompt": "Mi chiamo Giovanni e Ho 81 anni. Sono venuto al pronto soccorso dopo aver perso conoscenza a casa. Mi sentivo debole e confuso quando mi sono ripreso. Negli ultimi giorni ho notato che mi sentivo più stanco del solito e ho avuto qualche problema di equilibrio. Non ho mai avuto problemi di cuore prima d'ora.",
+  "patientPrompt": "Mi chiamo G. e Ho 81 anni. Sono venuto al pronto soccorso dopo aver perso conoscenza a casa. Mi sentivo debole e confuso quando mi sono ripreso. Negli ultimi giorni ho notato che mi sentivo più stanco del solito e ho avuto qualche problema di equilibrio. Non ho mai avuto problemi di cuore prima d'ora.",
   "id": "CARDIO-018",
   "code": "CARDIO-018",
   "specialty": "cardiologia",
@@ -103,10 +103,10 @@
   "setting": "PRONTO_SOCCORSO",
   "guidelineRef": "ESC_2018_Syncope_Guidelines.pdf",
   "diagnosis": "Sincope cardiogena da bradiaritmia",
-  "pastMedicalHistory": "Giovanni ha una storia di ipertensione controllata e di lieve diabete di tipo 2. Non ha mai avuto interventi chirurgici e non ha una storia familiare di malattie cardiache.",
-  "presentation": "Giovanni è un uomo di 81 anni che si presenta al pronto soccorso con storia di sincope. Al momento dell'arrivo, è pallido e presenta una frequenza cardiaca di 45 bpm. La sua pressione arteriosa è bassa e la saturazione di ossigeno è al 97%. È visibilmente ansioso e confuso, e riferisce di sentirsi debole e stanco. Ha una storia di affaticamento e difficoltà di equilibrio nelle ultime settimane.",
+  "pastMedicalHistory": "G. ha una storia di ipertensione controllata e di lieve diabete di tipo 2. Non ha mai avuto interventi chirurgici e non ha una storia familiare di malattie cardiache.",
+  "presentation": "G. è un uomo di 81 anni che si presenta al pronto soccorso con storia di sincope. Al momento dell'arrivo, è pallido e presenta una frequenza cardiaca di 45 bpm. La sua pressione arteriosa è bassa e la saturazione di ossigeno è al 97%. È visibilmente ansioso e confuso, e riferisce di sentirsi debole e stanco. Ha una storia di affaticamento e difficoltà di equilibrio nelle ultime settimane.",
   "redHerrings": [
-    "Giovanni ha recentemente iniziato un nuovo farmaco per l'ipertensione.",
+    "G. ha recentemente iniziato un nuovo farmaco per l'ipertensione.",
     "Ha avuto un episodio di gastroenterite due settimane fa.",
     "Riferisce di aver avuto una notte insonne prima dell'episodio di sincope."
   ],
@@ -200,7 +200,7 @@
   ],
   "physicalExam": {
     "killipClass": "III",
-    "summary": "All'esame obiettivo, Giovanni appare pallido e sudato. La frequenza cardiaca è di 45 bpm, la pressione arteriosa è 90/60 mmHg e la saturazione di ossigeno è 97%. I polmoni sono auscultati senza rumori anomali. L'addome è morbido e non dolente. Non ci sono edemi periferici evidenti."
+    "summary": "All'esame obiettivo, G. appare pallido e sudato. La frequenza cardiaca è di 45 bpm, la pressione arteriosa è 90/60 mmHg e la saturazione di ossigeno è 97%. I polmoni sono auscultati senza rumori anomali. L'addome è morbido e non dolente. Non ci sono edemi periferici evidenti."
   },
   "goldPathNarrative": "1) Sincope e polso lento. 2) ECG. 3) Elettroliti e troponina. 4) Eco per escludere struttura. 5) Pacing se il legame è chiaro. 6) Non RM. 7) Consenso o emergenza, a seconda della stabilità.",
   "escCitations": [

@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Elena, ma ora non parlo perche' sono intubata. Chi decide per me segua il foglio della sedazione, non la melatonina.",
+  "patientPrompt": "Sono E., ma ora non parlo perche' sono intubata. Chi decide per me segua il foglio della sedazione, non la melatonina.",
   "correctSolution": "Dexmedetomidina piuttosto che altri sedativi, sia per prevenire in questo setting sia se la si seda per la ventilazione. Non melatonina ne' ramelteon. Scala ripetuta. Niente TC al posto della scelta sedativa.",
   "goldStandardPath": [
     "glicemia",
@@ -170,7 +170,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Elena. Sono intubata. Non voglio la melatonina al posto del sedativo scritto."
+    "communicationStyle": "Sono E. Sono intubata. Non voglio la melatonina al posto del sedativo scritto."
   },
   "nodes": [
     {

@@ -2,7 +2,7 @@
   "id": "INTMED-018",
   "code": "INTMED-018",
   "title": "Uomo di 55 anni con cirrosi e virus B ancora rilevabile",
-  "description": "Luca, 55 anni, cirrosi e HBsAg positivo, in ambulatorio è collaborante. HBV-DNA rilevabile. Gli propongono l'interferone peghilato come prima e unica scelta. Parametri: PA 122/74 mmHg, FC 70 bpm, FR 15 atti/min, SpO2 98%, temperatura 36.5°C.",
+  "description": "L., 55 anni, cirrosi e HBsAg positivo, in ambulatorio è collaborante. HBV-DNA rilevabile. Gli propongono l'interferone peghilato come prima e unica scelta. Parametri: PA 122/74 mmHg, FC 70 bpm, FR 15 atti/min, SpO2 98%, temperatura 36.5°C.",
   "difficulty": "MEDIUM",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -23,7 +23,7 @@
   ],
   "timeLimitMinutes": 25,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono Luca, ho 55 anni. Ho la cirrosi e il virus B. Mi hanno parlato di punture di interferone. Se c'è una compressa che il testo preferisce, ditemela. Non voglio smettere di colpo senza capire.",
+  "patientPrompt": "Sono L., ho 55 anni. Ho la cirrosi e il virus B. Mi hanno parlato di punture di interferone. Se c'è una compressa che il testo preferisce, ditemela. Non voglio smettere di colpo senza capire.",
   "correctSolution": "Trattare perché è cirrotico e il DNA è rilevabile. Scelta: entecavir, tenofovir disoproxil o tenofovir alafenamide, somministrazione a lungo termine. Non si usa l'interferone come unica prima scelta al posto dell'analogo. Non si sospende appena le ALT scendono: l'endpoint è la soppressione duratura. Nessuna dose in milligrammi è in questo sommario. Consenso. La sorveglianza dell'HCC resta perché la cirrosi tiene il rischio: il sommario dice che tutti i pazienti con HBV cronica hanno un rischio aumentato di cirrosi e HCC.",
   "goldStandardPath": [
     "hbv-dna",
@@ -356,7 +356,7 @@
       "type": "decision",
       "phase": "terapia",
       "title": "Consenso",
-      "prompt": "Luca è capace e vuole capire se sono punture o compresse.",
+      "prompt": "L. è capace e vuole capire se sono punture o compresse.",
       "cost": 0,
       "score": 14,
       "choices": [

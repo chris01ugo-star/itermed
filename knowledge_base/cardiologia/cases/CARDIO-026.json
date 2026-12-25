@@ -1,6 +1,6 @@
 {
   "title": "Uomo 77 anni con dolore addominale e massa pulsatile",
-  "description": "Giovanni si presenta in guardia medica lamentando un forte dolore addominale, descritto come acuto e persistente, che si irradia verso la schiena. Ha notato anche una certa difficoltà a respirare e un senso di ansia crescente. La sua storia medica include ipertensione e un intervento chirurgico per una colecistectomia avvenuto alcuni anni fa.",
+  "description": "G. si presenta in guardia medica lamentando un forte dolore addominale, descritto come acuto e persistente, che si irradia verso la schiena. Ha notato anche una certa difficoltà a respirare e un senso di ansia crescente. La sua storia medica include ipertensione e un intervento chirurgico per una colecistectomia avvenuto alcuni anni fa.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "ecografia",
@@ -63,7 +63,7 @@
       "context": "Guardia Medica territoriale"
     },
     "physicalExam": {
-      "finding": "All'esame fisico, Giovanni presenta un addome teso e dolente alla palpazione, con segni di possibile irritazione peritoneale. La frequenza cardiaca è elevata e la saturazione di ossigeno è bassa. Non si riscontrano soffi cardiaci anomali.",
+      "finding": "All'esame fisico, G. presenta un addome teso e dolente alla palpazione, con segni di possibile irritazione peritoneale. La frequenza cardiaca è elevata e la saturazione di ossigeno è bassa. Non si riscontrano soffi cardiaci anomali.",
       "killipClass": "III"
     },
     "ecografia": {
@@ -92,7 +92,7 @@
     }
   },
   "correctSolution": "Aneurisma addominale sintomatico: ecografia subito, poi valutazione dell'aorta, non una risonanza rinviata e non una colonscopia. Informazione. Se è instabile, cure d'emergenza.",
-  "patientPrompt": "Mi chiamo Giovanni e Ho 77 anni. Sono venuto qui perché ho un dolore addominale molto forte che non se ne va. Sento anche che è difficile respirare e mi sento molto ansioso. Ho avuto un po' di tosse di recente, ma non pensavo fosse grave.",
+  "patientPrompt": "Mi chiamo G. e Ho 77 anni. Sono venuto qui perché ho un dolore addominale molto forte che non se ne va. Sento anche che è difficile respirare e mi sento molto ansioso. Ho avuto un po' di tosse di recente, ma non pensavo fosse grave.",
   "id": "CARDIO-026",
   "code": "CARDIO-026",
   "specialty": "cardiologia",
@@ -104,9 +104,9 @@
   "guidelineRef": "ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf",
   "diagnosis": "Aneurisma dell'aorta addominale sintomatico",
   "pastMedicalHistory": "Ipertensione, colecistectomia, reflusso gastroesofageo.",
-  "presentation": "Giovanni, un uomo di 77 anni, si presenta in guardia medica con dolore addominale severo, tachicardia e dispnea. Ha una storia di ipertensione e riferisce che il dolore è iniziato improvvisamente mentre era a riposo. È visibilmente ansioso e ha difficoltà a trovare una posizione comoda.",
+  "presentation": "G., un uomo di 77 anni, si presenta in guardia medica con dolore addominale severo, tachicardia e dispnea. Ha una storia di ipertensione e riferisce che il dolore è iniziato improvvisamente mentre era a riposo. È visibilmente ansioso e ha difficoltà a trovare una posizione comoda.",
   "redHerrings": [
-    "Giovanni ha recentemente avuto un'infezione respiratoria che ha richiesto un trattamento antibiotico.",
+    "G. ha recentemente avuto un'infezione respiratoria che ha richiesto un trattamento antibiotico.",
     "Riferisce di aver avuto un episodio di indigestione qualche giorno fa, che ha attribuito al consumo di cibi grassi.",
     "Ha una storia di reflusso gastroesofageo, per cui assume farmaci da banco occasionalmente."
   ],
@@ -200,7 +200,7 @@
   ],
   "physicalExam": {
     "killipClass": "III",
-    "summary": "All'esame fisico, Giovanni presenta un addome teso e dolente alla palpazione, con segni di possibile irritazione peritoneale. La frequenza cardiaca è elevata e la saturazione di ossigeno è bassa. Non si riscontrano soffi cardiaci anomali."
+    "summary": "All'esame fisico, G. presenta un addome teso e dolente alla palpazione, con segni di possibile irritazione peritoneale. La frequenza cardiaca è elevata e la saturazione di ossigeno è bassa. Non si riscontrano soffi cardiaci anomali."
   },
   "goldPathNarrative": "1) Dolore e massa pulsatile. 2) Stabilità. 3) Ecografia subito. 4) Non colonscopia. 5) Se instabile, emergenza. 6) Informazione. 7) Non una RM tra un mese al posto dell'eco di oggi.",
   "escCitations": [

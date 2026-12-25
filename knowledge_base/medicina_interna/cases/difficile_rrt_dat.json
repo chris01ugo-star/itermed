@@ -2,7 +2,7 @@
   "id": "INTMED-022",
   "code": "INTMED-022",
   "title": "Uomo di 79 anni con AKI e DAT che rifiutano la dialisi",
-  "description": "Giovanni, 79 anni, AKI in peggioramento, creatinina in salita ma potassio, acidosi ed edema polmonare non sono un pericolo di vita. È soporoso da stamattina. Ha DAT redatte per atto pubblico, con fiduciario presente: rifiuta la dialisi. Ha dolore da una metastasi ossea nota, malattia a prognosi infausta breve. Parametri: PA 108/64 mmHg, FC 98 bpm, FR 20 atti/min, SpO2 95% in aria, temperatura 36.8°C.",
+  "description": "G., 79 anni, AKI in peggioramento, creatinina in salita ma potassio, acidosi ed edema polmonare non sono un pericolo di vita. È soporoso da stamattina. Ha DAT redatte per atto pubblico, con fiduciario presente: rifiuta la dialisi. Ha dolore da una metastasi ossea nota, malattia a prognosi infausta breve. Parametri: PA 108/64 mmHg, FC 98 bpm, FR 20 atti/min, SpO2 95% in aria, temperatura 36.8°C.",
   "difficulty": "HARD",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -22,7 +22,7 @@
   ],
   "timeLimitMinutes": 30,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Il paziente è soporoso. Il fiduciario dice: Giovanni ha scritto di non volere la dialisi. Vuole che gli togliate il male all'osso. Non vuole accanimento. Io sono il fiduciario, non il figlio che è appena arrivato.",
+  "patientPrompt": "Il paziente è soporoso. Il fiduciario dice: G. ha scritto di non volere la dialisi. Vuole che gli togliate il male all'osso. Non vuole accanimento. Io sono il fiduciario, non il figlio che è appena arrivato.",
   "correctSolution": "Non iniziare la RRT: manca il pericolo di vita idroelettrolitico o acido-base, e la decisione non si prende su una sola creatinina. Le DAT si rispettano. Si disattendono solo se palesemente incongrue o non corrispondenti al quadro, in accordo col fiduciario: qui la dialisi non è l'atto salvavita del 5.1.1, quindi non sono incongrue. Prognosi infausta breve: astensione da cure sproporzionate. Terapia del dolore garantita e annotata in cartella, anche se la dialisi è rifiutata. Il figlio non fiduciario non revoca le DAT.",
   "goldStandardPath": [
     "potassio",
@@ -150,7 +150,8 @@
     "demographics": {
       "age": 79,
       "sex": "M",
-      "context": "Reparto"
+      "context": "Reparto",
+      "name": "G."
     },
     "advancedExams": {
       "values": {
@@ -263,7 +264,7 @@
       "id": "d2",
       "type": "decision",
       "phase": "anamnesi",
-      "title": "Chi rappresenta Giovanni",
+      "title": "Chi rappresenta G.",
       "prompt": "Il figlio chiede la dialisi. Il fiduciario legge le DAT, che la rifiutano. A chi dai retta?",
       "cost": 0,
       "score": 14,

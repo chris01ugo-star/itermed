@@ -1,6 +1,6 @@
 {
   "title": "Uomo di 69 anni con affanno e gambe gonfie in guardia medica",
-  "description": "Giovanni, 69 anni, arriva in guardia medica perché è molto stanco e fa fatica a respirare, soprattutto quando si muove. Ha le gambe gonfie e tosse secca, più forte di notte.",
+  "description": "G., 69 anni, arriva in guardia medica perché è molto stanco e fa fatica a respirare, soprattutto quando si muove. Ha le gambe gonfie e tosse secca, più forte di notte.",
   "difficulty": "EASY",
   "goldStandardPath": [
     "ecg",
@@ -114,7 +114,7 @@
     }
   },
   "correctSolution": "HFrEF: ECG, NT-proBNP, radiografia, rene, elettroliti, ecocardio. Terapia di fondo con ACE-inibitore o ARNI, betabloccante, antialdosteronico e SGLT2, diuretico dell'ansa se c'è congestione. Informazione. Non coronarografia di primo livello.",
-  "patientPrompt": "Mi chiamo Giovanni e Ho 69 anni. Sono qui perché mi sento molto affaticato e ho difficoltà a respirare. Ho notato che le mie gambe sono gonfie e ho tosse secca, soprattutto di notte. Ho già avuto fiato corto e gambe gonfie e prendo dei farmaci per la pressione alta.",
+  "patientPrompt": "Mi chiamo G. e Ho 69 anni. Sono qui perché mi sento molto affaticato e ho difficoltà a respirare. Ho notato che le mie gambe sono gonfie e ho tosse secca, soprattutto di notte. Ho già avuto fiato corto e gambe gonfie e prendo dei farmaci per la pressione alta.",
   "id": "CARDIO-011",
   "code": "CARDIO-011",
   "specialty": "cardiologia",
@@ -126,7 +126,7 @@
   "guidelineRef": "ESC_2021_Heart_Failure_Guidelines.pdf",
   "diagnosis": "Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF) con lieve riacutizzazione.",
   "pastMedicalHistory": "Scompenso cardiaco a frazione d'eiezione ridotta, ipertensione, diabete di tipo 2.",
-  "presentation": "Giovanni, 69 anni, in guardia medica, lamenta stanchezza, affanno, gambe gonfie e tosse secca notturna. Prende farmaci per la pressione.",
+  "presentation": "G., 69 anni, in guardia medica, lamenta stanchezza, affanno, gambe gonfie e tosse secca notturna. Prende farmaci per la pressione.",
   "redHerrings": [
     "Riferisce di avere avuto un'influenza nei giorni scorsi.",
     "Ha un dolore al petto occasionale che attribuisce all'ansia.",

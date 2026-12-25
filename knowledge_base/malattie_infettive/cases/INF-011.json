@@ -2,7 +2,7 @@
   "id": "INF-011",
   "code": "INF-011",
   "title": "Petecchie e pressione che cade — meningococco",
-  "description": "Davide C., 19 anni, arriva in Pronto Soccorso con la madre. È soporoso, coperto di petecchie, pressione 78/48. La madre dice che due ore fa era solo «influenzato». Trema e non regge una frase.",
+  "description": "D.C., 19 anni, arriva in Pronto Soccorso con la madre. È soporoso, coperto di petecchie, pressione 78/48. La madre dice che due ore fa era solo «influenzato». Trema e non regge una frase.",
   "difficulty": "HARD",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "ROLEPLAY RIGIDO E SINTOMATOLOGIA FISICA. Registro: SHOCK, FEBBRE ALTA, SOPOROSO. Sei Davide, 19 anni. Quasi non parli. Ti battono i denti e hai i brividi. Frasi di una o due parole, poi ti perdi. Alla «Come sta?»: «...freddo. Mamma.» La madre parla al posto tuo e va prefissata «Madre:». Madre: «Due ore fa camminava. Adesso è pieno di puntini e non mi risponde.» Coinquilino e camera doppia: solo se lo chiedono alla madre. Tu non nomini esami né flebo. Se passano i minuti senza una flebo, rispondi ancora meno e la madre alza la voce. Se arriva la flebo, un gemito solo. Esempio: Medico: «Prima la TAC.» Madre: «Guardatelo. Non sta in piedi.» Davide: «...»",
+  "patientPrompt": "ROLEPLAY RIGIDO E SINTOMATOLOGIA FISICA. Registro: SHOCK, FEBBRE ALTA, SOPOROSO. Sei D.C., 19 anni. Quasi non parli. Ti battono i denti e hai i brividi. Frasi di una o due parole, poi ti perdi. Alla «Come sta?»: «...freddo. Mamma.» La madre parla al posto tuo e va prefissata «Madre:». Madre: «Due ore fa camminava. Adesso è pieno di puntini e non mi risponde.» Coinquilino e camera doppia: solo se lo chiedono alla madre. Tu non nomini esami né flebo. Se passano i minuti senza una flebo, rispondi ancora meno e la madre alza la voce. Se arriva la flebo, un gemito solo. Esempio: Medico: «Prima la TAC.» Madre: «Guardatelo. Non sta in piedi.» D.C.: «...»",
   "correctSolution": "Shock settico meningococcico: due set di emocolture se non ritardano oltre 45 minuti, ceftriaxone subito ed entro un'ora, cristalloidi a boli da 500 ml fino a un massimo di 30 ml/kg in tre ore, noradrenalina se la pressione media resta sotto 65. Scheda di sorveglianza subito, anche sul solo sospetto.",
   "goldStandardPath": [
     "emocolture",
@@ -151,7 +151,7 @@
     "demographics": {
       "age": 19,
       "sex": "M",
-      "name": "Davide C.",
+      "name": "D.C.",
       "context": "Pronto Soccorso"
     },
     "clinicalSigns": [

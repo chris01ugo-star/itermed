@@ -2,7 +2,7 @@
   "id": "EMERG-005",
   "code": "EMERG-005",
   "title": "Uomo di 35 anni con ferita e profilo antitetanico",
-  "description": "Andrea, 35 anni, ferita contaminata alla mano, sanguinamento gia fermo. E lucido. Parametri: PA 128/76 mmHg, FC 84 bpm, FR 14 atti/min, SpO2 99%, temperatura 36.6. Non e in anticoagulante. Dopo l'informazione rifiuta le immunoglobuline.",
+  "description": "A., 35 anni, ferita contaminata alla mano, sanguinamento gia fermo. E lucido. Parametri: PA 128/76 mmHg, FC 84 bpm, FR 14 atti/min, SpO2 99%, temperatura 36.6. Non e in anticoagulante. Dopo l'informazione rifiuta le immunoglobuline.",
   "difficulty": "EASY",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 15,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono Andrea, ho 35 anni. Mi sono tagliato e la ferita e sporca. Il sangue si e fermato. Spiegatemi il siero. Se dico di no, non fatelo.",
+  "patientPrompt": "Sono A., ho 35 anni. Mi sono tagliato e la ferita e sporca. Il sangue si e fermato. Spiegatemi il siero. Se dico di no, non fatelo.",
   "correctSolution": "Informare: immunoglobuline intramuscolo, deltoide come sito piu indicato. Non sottocute, perche non e anticoagulato e non ha un disturbo della coagulazione. Se dopo l'informazione rifiuta, non somministrare: il modulo prevede il dissenso e la revoca del consenso. Non programmare morbillo, parotite o rosolia prima di 6 settimane se invece le accetta. Non inventare una sutura: questo modulo non la descrive.",
   "goldStandardPath": [
     "ferita",

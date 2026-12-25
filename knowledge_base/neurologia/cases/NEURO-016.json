@@ -2,7 +2,7 @@
   "id": "NEURO-016",
   "code": "NEURO-016",
   "title": "Trauma lieve con GCS 14: la TC e il riferimento, la lastra del cranio no",
-  "description": "Nina, 52 anni, caduta, GCS 14, un episodio di amnesia. Niente deficit focale, niente segni di frattura della base, niente frattura affondata. Qualcuno vuole prima la radiografia del cranio.",
+  "description": "N., 52 anni, caduta, GCS 14, un episodio di amnesia. Niente deficit focale, niente segni di frattura della base, niente frattura affondata. Qualcuno vuole prima la radiografia del cranio.",
   "difficulty": "MEDIUM",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 30,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "Sono Nina. Ho un vuoto di memoria e sono un po' confusa. Accetto la TC. Non voglio la lastra del cranio prima, se non vede il sangue.",
+  "patientPrompt": "Sono N. Ho un vuoto di memoria e sono un po' confusa. Accetto la TC. Non voglio la lastra del cranio prima, se non vede il sangue.",
   "correctSolution": "Faccia la TC, esame di riferimento. Non faccia prima la radiografia del cranio. Non usi la controindicazione della TC immediata, che e del GCS 15 con solo dolore locale. Rispetti il no alla lastra.",
   "goldStandardPath": [
     "gcs",

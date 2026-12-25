@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Sergio. Sei punti, mi hanno detto. Se non c'e' nessuno di sicuro, ditemi del ricovero. Se resto, non chiamatelo TSO.",
+  "patientPrompt": "Sono S. Sei punti, mi hanno detto. Se non c'e' nessuno di sicuro, ditemi del ricovero. Se resto, non chiamatelo TSO.",
   "correctSolution": "Strongly consider hospitalization perche' il follow-up non e' affidabile. Proporre il ricovero volontario e spiegarlo. Il TSO solo se, oltre al rifiuto, ci sono anche urgenza psichica e assenza di misure extraospedaliere: qui la scala chiede di considerare fortemente il ricovero, non di saltare i tre requisiti. Niente TC.",
   "goldStandardPath": [
     "glicemia",
@@ -166,7 +166,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Sergio. Il vicino non e' un piano. Spiegatemi il ricovero prima di parlare di obbligo."
+    "communicationStyle": "Sono S. Il vicino non e' un piano. Spiegatemi il ricovero prima di parlare di obbligo."
   },
   "nodes": [
     {

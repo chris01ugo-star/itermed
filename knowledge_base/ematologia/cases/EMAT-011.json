@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "Sono Anna. Sono anziana e fragile. Non voglio la chemioterapia forte se il testo ne ha un'altra, e non inventate i milligrammi.",
+  "patientPrompt": "Sono A. Sono anziana e fragile. Non voglio la chemioterapia forte se il testo ne ha un'altra, e non inventate i milligrammi.",
   "correctSolution": "Azacitidina piu' venetoclax, senza una dose di venetoclax che il testo non da'. Niente 7+3. Niente azacitidina orale da 300 mg come induzione.",
   "goldStandardPath": [
     "emocromo",

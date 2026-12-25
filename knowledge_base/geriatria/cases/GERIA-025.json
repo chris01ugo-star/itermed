@@ -2,7 +2,7 @@
   "id": "GERIA-025",
   "code": "GERIA-025",
   "title": "Donna di 83 anni di nuovo lucida, pronta alla dimissione",
-  "description": "Adele Santini, 83 anni, è in reparto. Dopo giorni di febbre e confusione ora è lucida da 48 ore. Chiede quando torna a casa. La figlia ha paura della prima notte.",
+  "description": "A.S., 83 anni, è in reparto. Dopo giorni di febbre e confusione ora è lucida da 48 ore. Chiede quando torna a casa. La figlia ha paura della prima notte.",
   "difficulty": "MEDIUM",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -13,7 +13,7 @@
   "guidelineRef": "Bellelli; LG ISS rec. 5; Nota 85; LG VMD R5a.1; manuale sicurezza",
   "diagnosis": "Delirium risolto dopo polmonite. Cognizione da rivalutare da lucida. Nessuna indicazione a Donepezil 5 mg, Quetiapina 25 mg o Aloperidolo 2 mg/ml gocce alla dimissione.",
   "pastMedicalHistory": "Polmonite curata, delirium durato due giorni, ora attenzioni stabile. Ipertensione. Vive con la figlia. Nessuna demenza precedente. Nessuna caduta in reparto. Le hanno proposto le gocce per la prima settimana a casa.",
-  "presentation": "Adele Santini, 83 anni, in reparto, è orientata, cammina con aiuto e chiede quando torna a casa. La figlia teme la prima notte.",
+  "presentation": "A.S., 83 anni, in reparto, è orientata, cammina con aiuto e chiede quando torna a casa. La figlia teme la prima notte.",
   "redHerrings": [
     "L'MMSE basso di tre giorni fa, preso nel delirium, sembra una diagnosi.",
     "Le gocce sembrano una dimissione prudente.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "ROLEPLAY. Sei Adele Santini, 83 anni, di nuovo lucida. Ricordi poco della febbre. Vuoi tornare da tua figlia. Se ti fanno domande di orientamento rispondi bene. Se propongono Aloperidolo 2 mg/ml gocce o Quetiapina 25 mg per la notte, dici che di giorno sei già lenta. Se ti spiegano un piano senza quelle gocce, accetti. Non nominare CDCD.",
+  "patientPrompt": "ROLEPLAY. Sei A.S., 83 anni, di nuovo lucida. Ricordi poco della febbre. Vuoi tornare da tua figlia. Se ti fanno domande di orientamento rispondi bene. Se propongono Aloperidolo 2 mg/ml gocce o Quetiapina 25 mg per la notte, dici che di giorno sei già lenta. Se ti spiegano un piano senza quelle gocce, accetti. Non nominare CDCD.",
   "correctSolution": "VMD e MMSE da lucida. Se il sospetto cognitivo resta, invio al CDCD, non Donepezil 5 mg oggi. Niente neurolettico a casa. Piano cadute. Niente TC. Niente RSA automatica.",
   "goldStandardPath": [
     "anamnesi-risolto",
@@ -154,7 +154,7 @@
     "demographics": {
       "age": 83,
       "sex": "F",
-      "name": "Adele Santini"
+      "name": "A.S."
     },
     "clinicalSigns": [
       {

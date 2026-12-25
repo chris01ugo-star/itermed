@@ -2,7 +2,7 @@
   "id": "INF-014",
   "code": "INF-014",
   "title": "Uomo di 74 anni con febbre alta e brividi, catetere al collo in reparto",
-  "description": "Luigi, 74 anni, è in reparto con un catetere al collo. Il punto di ingresso è arrossato e dolente. Ha febbre alta, trema ed è meno lucido di ieri. Il catetere è ancora in sede.",
+  "description": "L.B., 74 anni, è in reparto con un catetere al collo. Il punto di ingresso è arrossato e dolente. Ha febbre alta, trema ed è meno lucido di ieri. Il catetere è ancora in sede.",
   "difficulty": "HARD",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -13,7 +13,7 @@
   "guidelineRef": "IDSA infezioni di catetere: rimozione e colture accoppiate",
   "diagnosis": "Sepsi da catetere venoso centrale, Staphylococcus aureus meticillino-resistente. Rimozione immediata del CVC, emocolture accoppiate periferica e da catetere, vancomicina o daptomicina. Lasciare il catetere infetto in sede è l'errore mortale.",
   "pastMedicalHistory": "Ricovero da nove giorni per una pancreatite che si è raffreddata. CVC giugulare destro dal giorno uno, usato per idratazione. Ieri sera brivido, oggi 39,5. Cute intorno al punto d'ingresso arrossata da stamattina. Nessuna allergia. Non dialisi. Non portatore di protesi valvolari. Ha già avuto un tampone nasale negativo all'ingresso.",
-  "presentation": "Luigi, 74 anni, in reparto, è a letto, trema e parla a frasi corte. Il cerotto al collo è sporco e il punto è dolente. Ha febbre alta.",
+  "presentation": "L.B., 74 anni, in reparto, è a letto, trema e parla a frasi corte. Il cerotto al collo è sporco e il punto è dolente. Ha febbre alta.",
   "redHerrings": [
     "Coprire con vancomicina lasciando il catetere in sede non tratta la sorgente.",
     "Un tampone della cute intorno al foro non sostituisce le colture accoppiate.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 70,
   "patientDeteriorationThreshold": 45,
-  "patientPrompt": "ROLEPLAY RIGIDO E SINTOMATOLOGIA FISICA. Registro: FEBBRE ALTA, BRIVIDO, CONFUSO A TRATTI. Sei Luigi, 74 anni. Ti battono i denti e hai i brividi. Frasi di tre o quattro parole. Alla «Come sta?»: «Brucia. Qui. Il collo.» Indichi il cerotto. Non chiedere tu di togliere il tubicino: dici solo che brucia. Se ti fanno domande lunghe ti perdi: «che giorno è?». Se lasciano il tubicino e passano i minuti, i brividi aumentano. Se lo sfilano, un lamento e una frase: «ah. freddo.» Esempio: Medico: «Aumentiamo l'antibiotico nella stessa via.» Luigi: «Brucia. Ancora.»",
+  "patientPrompt": "ROLEPLAY RIGIDO E SINTOMATOLOGIA FISICA. Registro: FEBBRE ALTA, BRIVIDO, CONFUSO A TRATTI. Sei L.B., 74 anni. Ti battono i denti e hai i brividi. Frasi di tre o quattro parole. Alla «Come sta?»: «Brucia. Qui. Il collo.» Indichi il cerotto. Non chiedere tu di togliere il tubicino: dici solo che brucia. Se ti fanno domande lunghe ti perdi: «che giorno è?». Se lasciano il tubicino e passano i minuti, i brividi aumentano. Se lo sfilano, un lamento e una frase: «ah. freddo.» Esempio: Medico: «Aumentiamo l'antibiotico nella stessa via.» L.B.: «Brucia. Ancora.»",
   "correctSolution": "Sepsi da catetere: nuovo accesso, poi rimozione del CVC dopo la rianimazione iniziale. Empirico: daptomicina o vancomicina più piperacillina/tazobactam. Due set di emocolture se non ritardano. De-escalation sull'antibiogramma. Il tampone cutaneo non sostituisce le colture del sangue.",
   "goldStandardPath": [
     "rimozione-cvc",
@@ -149,7 +149,7 @@
     "demographics": {
       "age": 74,
       "sex": "M",
-      "name": "Luigi B.",
+      "name": "L.B.",
       "context": "Reparto di Medicina"
     },
     "clinicalSigns": [

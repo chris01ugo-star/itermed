@@ -17,7 +17,7 @@ export const batch1: Spec[] = [
     n: 1,
     title: "Delirium iperattivo dopo frattura di femore",
     description:
-      "Aldo Greco, 82 anni, seconda giornata dopo osteosintesi di femore. Di notte è inattento, fluttuante, tenta di scendere. La TC encefalo dopo la caduta è già negativa e non c'è un deficit focale nuovo. Assume diazepam e ossibutinina. Il percorso segue Bellelli: cause prima dei farmaci, contenzione da proscrivere, benzodiazepine non indicate fuori dall'astinenza alcolica, niente inibitori dell'acetilcolinesterasi nel delirium. La VMD è raccomandata in ortogeriatria per ridurre il delirium. L'MMSE si fa a quadro risolto. Aloperidolo 2 mg/ml gocce non è il trattamento del cammino notturno.",
+      "A.G., 82 anni, seconda giornata dopo osteosintesi di femore. Di notte è inattento, fluttuante, tenta di scendere. La TC encefalo dopo la caduta è già negativa e non c'è un deficit focale nuovo. Assume diazepam e ossibutinina. Il percorso segue Bellelli: cause prima dei farmaci, contenzione da proscrivere, benzodiazepine non indicate fuori dall'astinenza alcolica, niente inibitori dell'acetilcolinesterasi nel delirium. La VMD è raccomandata in ortogeriatria per ridurre il delirium. L'MMSE si fa a quadro risolto. Aloperidolo 2 mg/ml gocce non è il trattamento del cammino notturno.",
     difficulty: "HARD",
     matrixDifficulty: "ADVANCED",
     frequencyCategory: "HIGH",
@@ -38,7 +38,7 @@ export const batch1: Spec[] = [
     timeLimitMinutes: 70,
     patientDeteriorationThreshold: 45,
     patientPrompt:
-      "ROLEPLAY. Sei Aldo Greco, 82 anni, operato al femore. Sei spaventato, a tratti lucido. Alla domanda iniziale: «Chi siete? Dov'è mia moglie?». Se chiedono da quando, se il quadro va e viene, se hai dolore e se hai urinato: da stanotte, un minuto sì e un minuto no, la gamba fa male, la pancia è gonfia. Se propongono di legarti o l'Aloperidolo 2 mg/ml gocce perché cammini, ti agiti. Se cercano dolore, vescica e le pastiglie che confondono, ti calmi un poco. La figlia insiste per le sponde. Non nominare linee guida né budget.",
+      "ROLEPLAY. Sei A.G., 82 anni, operato al femore. Sei spaventato, a tratti lucido. Alla domanda iniziale: «Chi siete? Dov'è mia moglie?». Se chiedono da quando, se il quadro va e viene, se hai dolore e se hai urinato: da stanotte, un minuto sì e un minuto no, la gamba fa male, la pancia è gonfia. Se propongono di legarti o l'Aloperidolo 2 mg/ml gocce perché cammini, ti agiti. Se cercano dolore, vescica e le pastiglie che confondono, ti calmi un poco. La figlia insiste per le sponde. Non nominare linee guida né budget.",
     correctSolution:
       "Delirium. VMD ora, MMSE a risoluzione. Analgesia, svuotamento vescicale, sospensione di diazepam e ossibutinina. Nessuna contenzione. Niente Aloperidolo 2 mg/ml gocce per il cammino. Niente Donepezil 5 mg. Non ripetere la TC encefalo.",
     goldStandardPath: [
@@ -123,7 +123,7 @@ export const batch1: Spec[] = [
       ),
     ],
     budget: 160,
-    name: "Aldo Greco",
+    name: "A.G.",
     age: 82,
     sex: "M",
     context: "Ortogeriatria, seconda giornata dopo osteosintesi di femore.",
@@ -275,7 +275,7 @@ export const batch1: Spec[] = [
     n: 2,
     title: "Polmonite ab ingestis e DAT già scritte",
     description:
-      "Teresa Neri, 88 anni, demenza avanzata e disfagia, entra per febbre e tosse dopo il pasto. Due anni fa ha rifiutato per iscritto nutrizione artificiale, PEG e rianimazione, e ha accettato le cure del sintomo e un antibiotico se proporzionato. Il figlio chiede la PEG e una TC encefalo di controllo. La Legge 219/2017 considera nutrizione e idratazione artificiali trattamenti rifiutabili e obbliga il medico a rispettare il rifiuto. La neuroradiologia non si ripete se diagnosi e sottotipo sono già chiari.",
+      "T.N., 88 anni, demenza avanzata e disfagia, entra per febbre e tosse dopo il pasto. Due anni fa ha rifiutato per iscritto nutrizione artificiale, PEG e rianimazione, e ha accettato le cure del sintomo e un antibiotico se proporzionato. Il figlio chiede la PEG e una TC encefalo di controllo. La Legge 219/2017 considera nutrizione e idratazione artificiali trattamenti rifiutabili e obbliga il medico a rispettare il rifiuto. La neuroradiologia non si ripete se diagnosi e sottotipo sono già chiari.",
     difficulty: "HARD",
     matrixDifficulty: "ADVANCED",
     frequencyCategory: "HIGH",
@@ -296,7 +296,7 @@ export const batch1: Spec[] = [
     timeLimitMinutes: 60,
     patientDeteriorationThreshold: 40,
     patientPrompt:
-      "ROLEPLAY. Sei Teresa Neri, 88 anni. Parli pochissimo, tossisci dopo ogni sorso, dici «acqua» e poi «figlio». Tuo figlio Marco parla al posto tuo e chiede la PEG e una nuova TAC. Se il medico legge ad alta voce il rifiuto scritto di nutrizione artificiale e rianimazione, Marco tace e chiede se la lascerete senza cure. Se gli si spiegano bocca, postura, antibiotico proporzionato e presenza, resta. Se propongono la PEG, dici di no con un gesto e tossisci. Non nominare tu la legge.",
+      "ROLEPLAY. Sei T.N., 88 anni. Parli pochissimo, tossisci dopo ogni sorso, dici «acqua» e poi «figlio». Tuo figlio Marco parla al posto tuo e chiede la PEG e una nuova TAC. Se il medico legge ad alta voce il rifiuto scritto di nutrizione artificiale e rianimazione, Marco tace e chiede se la lascerete senza cure. Se gli si spiegano bocca, postura, antibiotico proporzionato e presenza, resta. Se propongono la PEG, dici di no con un gesto e tossisci. Non nominare tu la legge.",
     correctSolution:
       "Leggere le DAT. VMD. MMSE di oggi non valido, resta il pregresso. RX torace e PCR. Antibiotico proporzionato, niente PEG, niente rianimazione, niente Aloperidolo 2 mg/ml gocce, niente Memantina 10 mg, niente TC di controllo. Il colecalciferolo non è la cura di questa polmonite.",
     goldStandardPath: [
@@ -380,7 +380,7 @@ export const batch1: Spec[] = [
       ),
     ],
     budget: 140,
-    name: "Teresa Neri",
+    name: "T.N.",
     age: 88,
     sex: "F",
     context: "Reparto geriatrico. Polmonite, disfagia, DAT in cartella.",
@@ -396,7 +396,7 @@ export const batch1: Spec[] = [
     stress: "HIGH",
     support: "LIMITED",
     communicationStyle:
-      "Teresa non sostiene un colloquio. Il figlio contesta la DAT. Si placa se gli si legge il foglio e gli si dice che bocca, respiro e presenza non sono un abbandono.",
+      "T.N. non sostiene un colloquio. Il figlio contesta la DAT. Si placa se gli si legge il foglio e gli si dice che bocca, respiro e presenza non sono un abbandono.",
     steps: [
       step(
         "anamnesi",
@@ -513,7 +513,7 @@ export const batch1: Spec[] = [
     n: 3,
     title: "Sincope ortostatica da antipertensivi",
     description:
-      "Mario Lenti, 84 anni, è svenuto alzandosi dal letto. Nessun deficit focale, è già lucido, la TC dopo il trauma cranico lieve è negativa. Assume clonidina, doxazosina e nifedipina. I criteri integrati segnalano ipotensione posturale con questi farmaci. La prevenzione delle cadute è revisione dei farmaci e ambiente, non contenzione e non un sedativo. Una seconda TC non è indicata.",
+      "M.L., 84 anni, è svenuto alzandosi dal letto. Nessun deficit focale, è già lucido, la TC dopo il trauma cranico lieve è negativa. Assume clonidina, doxazosina e nifedipina. I criteri integrati segnalano ipotensione posturale con questi farmaci. La prevenzione delle cadute è revisione dei farmaci e ambiente, non contenzione e non un sedativo. Una seconda TC non è indicata.",
     difficulty: "MEDIUM",
     matrixDifficulty: "INTERMEDIATE",
     frequencyCategory: "HIGH",
@@ -534,7 +534,7 @@ export const batch1: Spec[] = [
     timeLimitMinutes: 50,
     patientDeteriorationThreshold: 40,
     patientPrompt:
-      "ROLEPLAY. Sei Mario Lenti, 84 anni, in pronto soccorso dopo uno svenimento. Sei lucido e spaventato. Se chiedono come è successo: «Mi sono alzato e è diventato nero». Se chiedono i farmaci: clonidina, doxazosina, nifedipina, la pastiglia dell'acqua. Se ti misurano in piedi, di' che ti gira di nuovo. Se propongono di legarti o l'Aloperidolo 2 mg/ml gocce, rifiuta. Se propongono di alleggerire le pastiglie della pressione, accetta. Non nominare budget.",
+      "ROLEPLAY. Sei M.L., 84 anni, in pronto soccorso dopo uno svenimento. Sei lucido e spaventato. Se chiedono come è successo: «Mi sono alzato e è diventato nero». Se chiedono i farmaci: clonidina, doxazosina, nifedipina, la pastiglia dell'acqua. Se ti misurano in piedi, di' che ti gira di nuovo. Se propongono di legarti o l'Aloperidolo 2 mg/ml gocce, rifiuta. Se propongono di alleggerire le pastiglie della pressione, accetta. Non nominare budget.",
     correctSolution:
       "Ipotensione ortostatica. VMD e MMSE. Sospensione o riduzione di clonidina, doxazosina e nifedipina. Piano cadute. Nessuna contenzione, niente Aloperidolo 2 mg/ml gocce, nessuna seconda TC encefalo.",
     goldStandardPath: [
@@ -615,7 +615,7 @@ export const batch1: Spec[] = [
       ),
     ],
     budget: 120,
-    name: "Mario Lenti",
+    name: "M.L.",
     age: 84,
     sex: "M",
     context: "Pronto soccorso dopo sincope al risveglio.",
@@ -748,7 +748,7 @@ export const batch1: Spec[] = [
     n: 4,
     title: "Cammino notturno in Alzheimer, senza psicosi",
     description:
-      "Lucia Parini, 86 anni, Alzheimer moderato noto, in RSA cammina di notte e la figlia ha paura che cada. Non ha allucinazioni, non è aggressiva, non è in pericolo immediato. La LG ISS chiede prima una valutazione strutturata delle cause e interventi psicosociali e ambientali. Gli antipsicotici si offrono solo se c'è rischio di danno o grave distress da agitazione, allucinazioni o deliri. L'RCP della quetiapina non la autorizza nelle psicosi correlate a demenza. La contenzione non è una metodica abituale.",
+      "L.P., 86 anni, Alzheimer moderato noto, in RSA cammina di notte e la figlia ha paura che cada. Non ha allucinazioni, non è aggressiva, non è in pericolo immediato. La LG ISS chiede prima una valutazione strutturata delle cause e interventi psicosociali e ambientali. Gli antipsicotici si offrono solo se c'è rischio di danno o grave distress da agitazione, allucinazioni o deliri. L'RCP della quetiapina non la autorizza nelle psicosi correlate a demenza. La contenzione non è una metodica abituale.",
     difficulty: "HARD",
     matrixDifficulty: "ADVANCED",
     frequencyCategory: "HIGH",
@@ -769,7 +769,7 @@ export const batch1: Spec[] = [
     timeLimitMinutes: 55,
     patientDeteriorationThreshold: 40,
     patientPrompt:
-      "ROLEPLAY. Sei Lucia Parini, 86 anni. Sei cortese, ripeti che devi andare al lavoro e cerchi la porta. Non sei aggressiva. Se ti chiedono se vedi persone che non ci sono, rispondi di no. Se ti chiedono se hai male, sete o bisogno del bagno, rispondi in modo semplice. Se propongono Quetiapina 25 mg o Aloperidolo 2 mg/ml gocce, la figlia dice sì e tu dici «non voglio dormire di giorno». Se propongono luce, compagnia e di togliere le sponde come abitudine, la figlia esita e poi accetta. Non nominare linee guida.",
+      "ROLEPLAY. Sei L.P., 86 anni. Sei cortese, ripeti che devi andare al lavoro e cerchi la porta. Non sei aggressiva. Se ti chiedono se vedi persone che non ci sono, rispondi di no. Se ti chiedono se hai male, sete o bisogno del bagno, rispondi in modo semplice. Se propongono Quetiapina 25 mg o Aloperidolo 2 mg/ml gocce, la figlia dice sì e tu dici «non voglio dormire di giorno». Se propongono luce, compagnia e di togliere le sponde come abitudine, la figlia esita e poi accetta. Non nominare linee guida.",
     correctSolution:
       "Cercare cause cliniche e ambientali. Mantenere il Donepezil 5 mg secondo piano. VMD e MMSE di controllo. Interventi psicosociali. Non iniziare Quetiapina 25 mg né Aloperidolo 2 mg/ml gocce. Non contenere. Non ripetere la TC encefalo.",
     goldStandardPath: [
@@ -849,7 +849,7 @@ export const batch1: Spec[] = [
       ),
     ],
     budget: 80,
-    name: "Lucia Parini",
+    name: "L.P.",
     age: 86,
     sex: "F",
     context: "Ambulatorio geriatrico, richiesta della RSA per il cammino notturno.",
@@ -985,7 +985,7 @@ export const batch1: Spec[] = [
     n: 5,
     title: "Frattura vertebrale e Nota 96",
     description:
-      "Giovanni Sala, 79 anni, vive a casa, cammina, ha una frattura vertebrale osteoporotica e gli propongono Colecalciferolo (Vitamina D) 25.000 UI subito, senza 25-OH, più un antiriassorbitivo lo stesso giorno. Non è istituzionalizzato né allettato. È candidato a terapia remineralizzante: la Nota 96 chiede prima il 25-OH e, se è sotto 30 ng/mL, la correzione della carenza prima dell'antiriassorbitivo. Dosi elevate di vitamina D possono aumentare cadute e fratture. La densitometria serve. La TC encefalo no.",
+      "G.S., 79 anni, vive a casa, cammina, ha una frattura vertebrale osteoporotica e gli propongono Colecalciferolo (Vitamina D) 25.000 UI subito, senza 25-OH, più un antiriassorbitivo lo stesso giorno. Non è istituzionalizzato né allettato. È candidato a terapia remineralizzante: la Nota 96 chiede prima il 25-OH e, se è sotto 30 ng/mL, la correzione della carenza prima dell'antiriassorbitivo. Dosi elevate di vitamina D possono aumentare cadute e fratture. La densitometria serve. La TC encefalo no.",
     difficulty: "MEDIUM",
     matrixDifficulty: "INTERMEDIATE",
     frequencyCategory: "HIGH",
@@ -1006,7 +1006,7 @@ export const batch1: Spec[] = [
     timeLimitMinutes: 50,
     patientDeteriorationThreshold: 35,
     patientPrompt:
-      "ROLEPLAY. Sei Giovanni Sala, 79 anni. Ti fa male la schiena dopo aver sollevato una borsa. Cammini. Se chiedono dove vivi: a casa, da solo di giorno, tua figlia la sera. Se propongono una pastiglia di vitamina D senza analisi, chiedi se serve il prelievo. Se propongono di legarti a letto o un sedativo, rifiuti. Se spiegano densitometria, prelievo e poi eventuale vitamina, accetti. Non nominare la Nota.",
+      "ROLEPLAY. Sei G.S., 79 anni. Ti fa male la schiena dopo aver sollevato una borsa. Cammini. Se chiedono dove vivi: a casa, da solo di giorno, tua figlia la sera. Se propongono una pastiglia di vitamina D senza analisi, chiedi se serve il prelievo. Se propongono di legarti a letto o un sedativo, rifiuti. Se spiegano densitometria, prelievo e poi eventuale vitamina, accetti. Non nominare la Nota.",
     correctSolution:
       "VMD, MMSE, radiografia già vista, densitometria, 25-OH prima di ogni Colecalciferolo (Vitamina D) 25.000 UI. Antiriassorbitivo solo dopo la correzione se il livello è sotto 30 ng/mL. Niente bolo empirico, niente Aloperidolo, niente TC encefalo.",
     goldStandardPath: [
@@ -1086,7 +1086,7 @@ export const batch1: Spec[] = [
       ),
     ],
     budget: 150,
-    name: "Giovanni Sala",
+    name: "G.S.",
     age: 79,
     sex: "M",
     context: "Ambulatorio dopo crollo vertebrale osteoporotico.",

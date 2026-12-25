@@ -87,7 +87,8 @@ describe("play-session zero-trust serializer", () => {
     assert.equal("correctSolution" in payload, false);
     assert.equal("examLatencies" in payload, false);
     assert.equal("patientDeteriorationThreshold" in payload, false);
-    assert.equal(payload.patientPrompt.includes("Paolo"), true);
+    assert.equal(payload.patientPrompt.includes("Paolo"), false);
+    assert.match(payload.patientPrompt, /Sei P\./);
 
     const leaks = findPlaySessionEvaluationLeaks(payload);
     assert.deepEqual(leaks, []);
@@ -117,7 +118,9 @@ describe("play-session zero-trust serializer", () => {
       payload.resolvedProfile.clinicalHistory,
       payload.resolvedProfile.allergiesSummary,
     ].join("\n");
-    assert.equal(payload.resolvedProfile.name, "Fabio");
+    assert.equal(payload.resolvedProfile.name, "F.");
+    assert.doesNotMatch(chart, /Fabio/);
+    assert.doesNotMatch(payload.patientPrompt, /Fabio/);
     assert.equal(payload.resolvedProfile.age, 41);
     assert.equal(payload.resolvedProfile.sex, "M");
     assert.equal("goldStandardPath" in payload, false);
@@ -157,6 +160,9 @@ describe("play-session zero-trust serializer", () => {
     assert.equal("category" in payload, false);
     assert.equal("trueDiagnosis" in payload, false);
     assert.doesNotMatch(chart, /fibrillazione|ictus/i);
+    assert.equal(payload.resolvedProfile.name, "G.");
+    assert.doesNotMatch(chart, /Giovanna/);
+    assert.doesNotMatch(payload.patientPrompt, /Giovanna/);
     assert.deepEqual(findPlaySessionEvaluationLeaks(payload), []);
   });
 });

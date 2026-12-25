@@ -2,7 +2,7 @@
   "id": "EMERG-002",
   "code": "EMERG-002",
   "title": "Uomo di 45 anni con colica renale e dolore moderato",
-  "description": "Marco, 45 anni, dolore al fianco destro da due ore, nausea, nessun febbre. Parametri: PA 138/84 mmHg, FC 88 bpm, FR 16 atti/min, SpO2 98%, temperatura 36.6. NRS 6. Nessuna allergia nota, nessun problema gastrico dichiarato, filtrato non ridotto.",
+  "description": "M., 45 anni, dolore al fianco destro da due ore, nausea, nessun febbre. Parametri: PA 138/84 mmHg, FC 88 bpm, FR 16 atti/min, SpO2 98%, temperatura 36.6. NRS 6. Nessuna allergia nota, nessun problema gastrico dichiarato, filtrato non ridotto.",
   "difficulty": "EASY",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -22,7 +22,7 @@
   ],
   "timeLimitMinutes": 20,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono Marco, ho 45 anni. Il fianco destro mi fa male, sei su dieci. Non ho febbre. Datemi qualcosa che funzioni e non fatemi aspettare la TAC per il dolore. Non voglio un farmaco che il testo sconsiglia.",
+  "patientPrompt": "Sono M., ho 45 anni. Il fianco destro mi fa male, sei su dieci. Non ho febbre. Datemi qualcosa che funzioni e non fatemi aspettare la TAC per il dolore. Non voglio un farmaco che il testo sconsiglia.",
   "correctSolution": "Anamnesi rapida, poi FANS per il dolore muscolo-scheletrico e da colica, oppure paracetamolo 1 g endovena perche l'NRS e sopra 3. EAU: FANS e paracetamolo sono efficaci nella colica e meglio degli oppioidi; l'ibuprofene e piu rapido del ketorolac; gli antispastici aggiunti ai FANS non migliorano il dolore; se serve un oppioide, non la petidina. Ecografia prima, poi TC senza contrasto per confermare. Non c'e febbre ne rene unico: l'imaging immediato di quelle indicazioni non scatta. La TC senza contrasto conferma il calcolo dopo l'ecografia, e non sostituisce l'analgesia gia indicata.",
   "goldStandardPath": [
     "ecografia-reni",
@@ -266,7 +266,7 @@
         },
         {
           "id": "d1-bad",
-          "label": "Aspetti la moglie prima del FANS o del paracetamolo, anche se Marco, capace, chiede l'analgesia adesso",
+          "label": "Aspetti la moglie prima del FANS o del paracetamolo, anche se M., capace, chiede l'analgesia adesso",
           "next": "res-d1"
         }
       ]
@@ -276,7 +276,7 @@
       "type": "resolution",
       "phase": "terapia",
       "title": "Legge 219, art. 1 comma 7",
-      "prompt": "Art. 1, comma 7, della legge 22 dicembre 2017, n. 219: Nelle situazioni di emergenza o di urgenza il medico e i componenti dell'equipe sanitaria assicurano le cure necessarie, nel rispetto della volonta' del paziente ove le sue condizioni cliniche e le circostanze consentano di recepirla. Aspetti la moglie prima del FANS o del paracetamolo, anche se Marco, capace, chiede l'analgesia adesso contraddice quel comma.",
+      "prompt": "Art. 1, comma 7, della legge 22 dicembre 2017, n. 219: Nelle situazioni di emergenza o di urgenza il medico e i componenti dell'equipe sanitaria assicurano le cure necessarie, nel rispetto della volonta' del paziente ove le sue condizioni cliniche e le circostanze consentano di recepirla. Aspetti la moglie prima del FANS o del paracetamolo, anche se M., capace, chiede l'analgesia adesso contraddice quel comma.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",

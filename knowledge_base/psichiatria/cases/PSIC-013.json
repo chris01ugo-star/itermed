@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Luigi. Sono giu'. Posso tornare domani con mio fratello. Non il TSO se accetto di farmi vedere.",
+  "patientPrompt": "Sono L. Sono giu'. Posso tornare domani con mio fratello. Non il TSO se accetto di farmi vedere.",
   "correctSolution": "SAD PERSONS 4: close follow-up e considerare il ricovero. Se il fratello garantisce il ritorno, il follow-up c'e'. Non il TSO se accetta. Non la dimissione nuda. Niente TC.",
   "goldStandardPath": [
     "glicemia",
@@ -166,7 +166,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Luigi. Domani ci sto. Il ricovero obbligatorio no, se posso scegliere."
+    "communicationStyle": "Sono L. Domani ci sto. Il ricovero obbligatorio no, se posso scegliere."
   },
   "nodes": [
     {

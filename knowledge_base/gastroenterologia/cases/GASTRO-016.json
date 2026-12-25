@@ -46,7 +46,8 @@
     "demographics": {
       "age": 50,
       "sex": "F",
-      "context": "Monica è una paziente di 50 anni che si presenta in ambulatorio di gastroenterologia. Da tre anni assume in modo autonomo un inibitore della pompa protonica (IPP) per una presunta gastrite cronica, basandosi su informazioni trovate su Googl"
+      "context": "M. è una paziente di 50 anni che si presenta in ambulatorio di gastroenterologia. Da tre anni assume in modo autonomo un inibitore della pompa protonica (IPP) per una presunta gastrite cronica, basandosi su informazioni trovate su Googl",
+      "name": "M."
     },
     "physicalExam": {
       "finding": "Paziente in buone condizioni generali, senza segni di distress respiratorio o addominale acuto."
@@ -81,11 +82,11 @@
   "guidelineRef": "Lyon_Consensus_GERD_Guidelines.pdf",
   "diagnosis": "MRGE con uso prolungato di IPP",
   "pastMedicalHistory": "Nessuna patologia pregressa significativa, non fuma e consuma alcol occasionalmente.",
-  "presentation": "Monica riferisce di avere sintomi di reflusso gastroesofageo, ma non ha mai effettuato esami specifici per confermare la diagnosi. È preoccupata per gli effetti a lungo termine dell'uso degli IPP e desidera sapere se è necessario continuare il trattamento. Inoltre, è difensiva riguardo alla sua decisione di auto-medicarsi e ha bisogno di rassicurazioni.",
+  "presentation": "M. riferisce di avere sintomi di reflusso gastroesofageo, ma non ha mai effettuato esami specifici per confermare la diagnosi. È preoccupata per gli effetti a lungo termine dell'uso degli IPP e desidera sapere se è necessario continuare il trattamento. Inoltre, è difensiva riguardo alla sua decisione di auto-medicarsi e ha bisogno di rassicurazioni.",
   "redHerrings": [
-    "Monica ha avuto episodi di reflusso acido, ma non ha mai avuto difficoltà a deglutire.",
+    "M. ha avuto episodi di reflusso acido, ma non ha mai avuto difficoltà a deglutire.",
     "Riferisce di avere occasionali dolori addominali, ma non sono mai stati associati a nausea o vomito.",
-    "Monica ha una storia di ansia, ma non ha mai cercato aiuto professionale per questo problema."
+    "M. ha una storia di ansia, ma non ha mai cercato aiuto professionale per questo problema."
   ],
   "timeLimitMinutes": 20,
   "patientDeteriorationThreshold": 10,

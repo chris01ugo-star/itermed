@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Chiara. Ho mal di pancia e tante scariche. Voglio lo steroide se e quello scritto. Non voglio un biologico fuori indicazione. Scrivete il dolore. Rifiuto la PET.",
+  "patientPrompt": "Sono C. Ho mal di pancia e tante scariche. Voglio lo steroide se e quello scritto. Non voglio un biologico fuori indicazione. Scrivete il dolore. Rifiuto la PET.",
   "correctSolution": "Grado 3: prednisone 1-2 mg/kg al giorno o equivalente. Non la sola loperamide. Infliximab non e approvato in Italia per questa colite: niente raccomandazione formale. Consenso e dolore. Niente PET.",
   "goldStandardPath": [
     "visita",
@@ -157,7 +157,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Chiara. Ho mal di pancia e tante scariche. Voglio lo steroide se e quello scritto. Non voglio un biologico fuori indicazione. Scrivete il dolore. Rifiuto la PET."
+    "communicationStyle": "Sono C. Ho mal di pancia e tante scariche. Voglio lo steroide se e quello scritto. Non voglio un biologico fuori indicazione. Scrivete il dolore. Rifiuto la PET."
   },
   "nodes": [
     {

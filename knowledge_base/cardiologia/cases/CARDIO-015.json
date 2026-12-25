@@ -1,6 +1,6 @@
 {
   "title": "Uomo 70 anni con angina cronica e scelta tra terapia e rivascolarizzazione",
-  "description": "Giovanni si presenta all'ambulatorio con una storia di angina stabile che si è aggravata negli ultimi mesi. Riferisce episodi di dolore toracico durante sforzi moderati, che si risolvono con il riposo. Ha una storia di ipertensione e dislipidemia, trattata con farmaci.",
+  "description": "G. si presenta all'ambulatorio con una storia di angina stabile che si è aggravata negli ultimi mesi. Riferisce episodi di dolore toracico durante sforzi moderati, che si risolvono con il riposo. Ha una storia di ipertensione e dislipidemia, trattata con farmaci.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "ecg",
@@ -60,7 +60,8 @@
     "demographics": {
       "age": 70,
       "sex": "M",
-      "context": "Ambulatorio di Cardiologia"
+      "context": "Ambulatorio di Cardiologia",
+      "name": "G."
     },
     "physicalExam": {
       "finding": "Il paziente è vigile, orientato e in buone condizioni generali. Auscultazione cardiaca regolare, senza soffi. Pressione arteriosa normale. Leggero sovrappeso.",
@@ -103,7 +104,7 @@
   "setting": "AMBULATORIO",
   "guidelineRef": "ESC_2024_Chronic_Coronary_Syndromes_Guidelines.pdf",
   "diagnosis": "Sindrome coronarica cronica",
-  "pastMedicalHistory": "Giovanni ha una storia di ipertensione e dislipidemia. Ha subito un intervento di angioplastica coronarica 70 anni fa e ha un familiare con storia di malattie cardiache.",
+  "pastMedicalHistory": "G. ha una storia di ipertensione e dislipidemia. Ha subito un intervento di angioplastica coronarica 70 anni fa e ha un familiare con storia di malattie cardiache.",
   "presentation": "Il paziente è un uomo di 70 anni, con una storia di sindrome coronarica cronica, che lamenta un aumento della frequenza e dell'intensità degli episodi di angina. È ansioso riguardo alla sua condizione e desidera discutere le opzioni di trattamento.",
   "redHerrings": [
     "Il paziente ha anche un dolore lombare che lo preoccupa.",

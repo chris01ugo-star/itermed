@@ -2,7 +2,7 @@
   "id": "INTMED-011",
   "code": "INTMED-011",
   "title": "Donna di 38 anni con gamba destra gonfia e dolente in pillola",
-  "description": "Chiara, 38 anni, arriva in pronto soccorso per una gamba destra gonfia e dolente da due giorni. Assume un contraccettivo orale. Parametri: PA 116/72 mmHg, FC 90 bpm, FR 16 atti/min, SpO2 98% in aria ambiente, temperatura 36.7. Non ha dispnea, dolore toracico né emottisi.",
+  "description": "C., 38 anni, arriva in pronto soccorso per una gamba destra gonfia e dolente da due giorni. Assume un contraccettivo orale. Parametri: PA 116/72 mmHg, FC 90 bpm, FR 16 atti/min, SpO2 98% in aria ambiente, temperatura 36.7. Non ha dispnea, dolore toracico né emottisi.",
   "difficulty": "MEDIUM",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -22,7 +22,7 @@
   ],
   "timeLimitMinutes": 35,
   "patientDeteriorationThreshold": 15,
-  "patientPrompt": "Mi chiamo Chiara, ho 38 anni. La gamba destra è gonfia e mi fa male, e prendo la pillola. Ho paura che sia una trombosi e anche paura di quello che mi direte sulla pillola. Non ho avuto operazioni, non sono stata a letto, non ho un tumore. Il fiato è normale. Non mandatemi a casa solo perché sospendo la pillola: spiegatemi che cosa succede e chiedetemi che cosa mi preoccupa.",
+  "patientPrompt": "Mi chiamo C., ho 38 anni. La gamba destra è gonfia e mi fa male, e prendo la pillola. Ho paura che sia una trombosi e anche paura di quello che mi direte sulla pillola. Non ho avuto operazioni, non sono stata a letto, non ho un tumore. Il fiato è normale. Non mandatemi a casa solo perché sospendo la pillola: spiegatemi che cosa succede e chiedetemi che cosa mi preoccupa.",
   "correctSolution": "Foglio di Wells: il contraccettivo non dà punti. Non si assegna il polpaccio se non è misurato, né la fovea se non è descritta. Totale 2, probabilità intermedia. CHEST 2021: nella TVP acuta della gamba si suggerisce l'anticoagulante da solo rispetto a trombolisi, terapia meccanica o farmacomeccanica. Si raccomanda di non aggiungere un filtro cavale all'anticoagulante. Il filtro è raccomandato nella TVP prossimale solo se l'anticoagulazione è controindicata: qui non lo è. Per la VTE (TVP della gamba o embolia), nella fase di trattamento dei primi 3 mesi, si raccomandano apixaban, dabigatran, edoxaban o rivaroxaban rispetto all'AVK. Il foglio di Wells non indica l'esame successivo. Legge 38/2010 art. 7: in cartella vanno scritti il dolore, la tecnica antalgica, i farmaci, le dosi e il risultato. Nota 66: la nimesulide a carico del SSN è solo di seconda linea e di breve durata nel dolore acuto.",
   "goldStandardPath": [
     "ecocolordoppler"

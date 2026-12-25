@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Irene. Sono intontita ma respiro. Non smettete se il foglio dice di continuare, e non una volta sola al giorno.",
+  "patientPrompt": "Sono I. Sono intontita ma respiro. Non smettete se il foglio dice di continuare, e non una volta sola al giorno.",
   "correctSolution": "Seconda dose di 2 mg perche' sotto il 50% a 30 minuti. Poi almeno tre somministrazioni al giorno. Vena per almeno 24-48 ore dopo il miglioramento, prima dell'orale. Non sospendere per la sola sedazione. Non l'intramuscolo come mantenimento.",
   "goldStandardPath": [
     "glicemia",
@@ -171,7 +171,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Irene. Respiro. Non una pastiglia sola la sera."
+    "communicationStyle": "Sono I. Respiro. Non una pastiglia sola la sera."
   },
   "nodes": [
     {

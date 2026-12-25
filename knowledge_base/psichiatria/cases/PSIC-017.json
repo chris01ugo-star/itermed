@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Leo. Sono qui da nove giorni. Se mi tenete ancora, fatelo col foglio nuovo. E avvisate il giudice nei tempi.",
+  "patientPrompt": "Sono L. Sono qui da nove giorni. Se mi tenete ancora, fatelo col foglio nuovo. E avvisate il giudice nei tempi.",
   "correctSolution": "La notifica entro 48 ore dal ricovero era dovuta: farla al quinto giorno non rispetta il termine. Oltre il settimo giorno serve una nuova proposta motivata, in tempo utile, e il sindaco la comunica al giudice. Senza, non si prolunga. Diritto di comunicare.",
   "goldStandardPath": [
     "glicemia",
@@ -166,7 +166,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Leo. Nove giorni. O c'e' il foglio nuovo o non e' piu' obbligo."
+    "communicationStyle": "Sono L. Nove giorni. O c'e' il foglio nuovo o non e' piu' obbligo."
   },
   "nodes": [
     {

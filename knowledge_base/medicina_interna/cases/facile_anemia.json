@@ -2,7 +2,7 @@
   "id": "INTMED-004",
   "code": "INTMED-004",
   "title": "Donna di 32 anni con astenia e ipermenorrea",
-  "description": "Giulia, 32 anni, viene in ambulatorio ansiosa per una stanchezza che dura da alcune settimane e mestruazioni abbondanti. Teme che sia qualcosa di grave. Parametri: PA 108/68 mmHg, FC 94 bpm, FR 16 atti/min, SpO2 99%, temperatura 36.5.",
+  "description": "G., 32 anni, viene in ambulatorio ansiosa per una stanchezza che dura da alcune settimane e mestruazioni abbondanti. Teme che sia qualcosa di grave. Parametri: PA 108/68 mmHg, FC 94 bpm, FR 16 atti/min, SpO2 99%, temperatura 36.5.",
   "difficulty": "EASY",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -17,7 +17,7 @@
   "redHerrings": [],
   "timeLimitMinutes": 25,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Mi chiamo Giulia, ho 32 anni. Sono sempre stanca, anche al mattino, e le mestruazioni ultimamente sono molto abbondanti. Ho paura che sia una cosa grave. Se mi spiegate con calma che cosa succede e che cosa posso fare, mi tranquillizzo. Non voglio parole difficili.",
+  "patientPrompt": "Mi chiamo G., ho 32 anni. Sono sempre stanca, anche al mattino, e le mestruazioni ultimamente sono molto abbondanti. Ho paura che sia una cosa grave. Se mi spiegate con calma che cosa succede e che cosa posso fare, mi tranquillizzo. Non voglio parole difficili.",
   "correctSolution": "SIMTI: nell'anemia cronica è rara la necessità di trasfusione se l'emoglobina è sopra 8 g/dL (1A). Una soglia più alta si considera solo se l'ossigenazione è molto ridotta per un'anormalità cardiocircolatoria o respiratoria (2C+): qui la saturazione è 99% e quel quadro non c'è. Va valutata l'eziopatogenesi e, se è una forma carenziale, trattata con ematinici (ferro, vitamina B12, folati) invece della trasfusione. Il caso non fissa la dose del ferro. Legge 219/2005: il servizio verifica l'appropriatezza della richiesta di sangue. Non trasfondere questa anemia stabile come prima mossa.",
   "goldStandardPath": [
     "emocromo",
@@ -245,7 +245,7 @@
       "type": "decision",
       "phase": "anamnesi",
       "title": "Inquadramento dell'anemia",
-      "prompt": "Giulia è stabile, saturazione 99%, stanchezza e mestruazioni abbondanti. Il caso non fissa l'emoglobina. Come la inquadri?",
+      "prompt": "G. è stabile, saturazione 99%, stanchezza e mestruazioni abbondanti. Il caso non fissa l'emoglobina. Come la inquadri?",
       "cost": 0,
       "score": 14,
       "choices": [

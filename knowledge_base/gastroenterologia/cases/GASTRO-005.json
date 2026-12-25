@@ -54,7 +54,8 @@
     "demographics": {
       "age": 54,
       "sex": "M",
-      "context": "Pronto Soccorso"
+      "context": "Pronto Soccorso",
+      "name": "S."
     },
     "physicalExam": {
       "finding": "Paziente in stato di shock, con segni di emorragia. Tachicardia, ipotensione, e pallore evidente. Addome non doloroso alla palpazione, ma con segni di ascite."
@@ -93,7 +94,7 @@
   "guidelineRef": "EASL_Baveno_VII_Portal_Hypertension.pdf",
   "diagnosis": "Emorragia variceale in cirrosi",
   "pastMedicalHistory": "Cirrosi epatica nota, ma non segue alcuna terapia regolare. Nessun intervento chirurgico pregresso.",
-  "presentation": "Salvatore, un uomo di 54 anni, si presenta in pronto soccorso con un forte senso di debolezza e vertigini. Riferisce di aver notato feci scure e di sentirsi molto ansioso. Nonostante le sue condizioni, sembra opporsi a qualsiasi discussione riguardo al suo stato di salute, negando di avere problemi di alcolismo. È visibilmente stressato e ha difficoltà a dormire da diversi giorni. La sua rete sociale è limitata, il che lo fa sentire isolato e senza supporto.",
+  "presentation": "S., un uomo di 54 anni, si presenta in pronto soccorso con un forte senso di debolezza e vertigini. Riferisce di aver notato feci scure e di sentirsi molto ansioso. Nonostante le sue condizioni, sembra opporsi a qualsiasi discussione riguardo al suo stato di salute, negando di avere problemi di alcolismo. È visibilmente stressato e ha difficoltà a dormire da diversi giorni. La sua rete sociale è limitata, il che lo fa sentire isolato e senza supporto.",
   "redHerrings": [
     "Riferisce di avere un'infezione respiratoria recente, ma non presenta segni clinici di polmonite.",
     "Ha avuto un episodio di gastrite acuta qualche settimana fa, che ora sembra risolto.",

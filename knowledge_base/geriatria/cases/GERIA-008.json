@@ -2,7 +2,7 @@
   "id": "GERIA-008",
   "code": "GERIA-008",
   "title": "Cadute ripetute e diazepam",
-  "description": "Anna Rizzi, 83 anni, tre cadute in due mesi, l'ultima con trauma cranico lieve. La TC dopo quella caduta è negativa, è lucida, non ha segni focali. Assume diazepam ogni sera da anni. Beers classifica le benzodiazepine a lunga emivita ad alto rischio di cadute e fratture. Il documento EBN mette i tranquillanti tra i fattori estrinseci e ricorda che la contenzione non previene le cadute. Il manuale di sicurezza lega un decesso alla mancata procedura di prevenzione. Una terza TC non è indicata.",
+  "description": "A.R., 83 anni, tre cadute in due mesi, l'ultima con trauma cranico lieve. La TC dopo quella caduta è negativa, è lucida, non ha segni focali. Assume diazepam ogni sera da anni. Beers classifica le benzodiazepine a lunga emivita ad alto rischio di cadute e fratture. Il documento EBN mette i tranquillanti tra i fattori estrinseci e ricorda che la contenzione non previene le cadute. Il manuale di sicurezza lega un decesso alla mancata procedura di prevenzione. Una terza TC non è indicata.",
   "difficulty": "MEDIUM",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "ROLEPLAY. Sei Anna Rizzi, 83 anni, lucida, dolorante alla fronte. Cadi spesso, prendi il diazepam ogni sera. Se ti chiedono di smetterlo hai paura di non dormire, ma ascolti se ti spiegano le cadute. Se propongono un'altra TAC o di legare il letto, dici che vuoi tornare a casa. Non nominare criteri.",
+  "patientPrompt": "ROLEPLAY. Sei A.R., 83 anni, lucida, dolorante alla fronte. Cadi spesso, prendi il diazepam ogni sera. Se ti chiedono di smetterlo hai paura di non dormire, ma ascolti se ti spiegano le cadute. Se propongono un'altra TAC o di legare il letto, dici che vuoi tornare a casa. Non nominare criteri.",
   "correctSolution": "VMD, MMSE, sospensione del diazepam, piano cadute, niente seconda TC, niente contenzione, niente Aloperidolo 2 mg/ml gocce. La vitamina D non si aggiunge oggi senza criterio: cammina, vive a casa, e per una remineralizzazione serve prima il 25-OH.",
   "goldStandardPath": [
     "anamnesi-cadute",
@@ -154,7 +154,7 @@
     "demographics": {
       "age": 83,
       "sex": "F",
-      "name": "Anna Rizzi"
+      "name": "A.R."
     },
     "clinicalSigns": [
       {

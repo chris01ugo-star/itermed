@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "Sono Davide. Mi hanno detto che i blasti sono pochi. Voglio la diagnosi scritta nel testo, non una dose che non c'e'.",
+  "patientPrompt": "Sono D. Mi hanno detto che i blasti sono pochi. Voglio la diagnosi scritta nel testo, non una dose che non c'e'.",
   "correctSolution": "Diagnosticare l'AML. Non aspettare il 20%. Se si usa GO: 3 mg/m2, massimo 5 mg, non 9.",
   "goldStandardPath": [
     "emocromo",

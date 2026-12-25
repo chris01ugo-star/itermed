@@ -2,7 +2,7 @@
   "id": "NEURO-015",
   "code": "NEURO-015",
   "title": "Trauma lieve, GCS 15, solo dolore sul punto dell'urto: niente radiografia e niente TC subito",
-  "description": "Enrico, 23 anni, urto alla testa un'ora fa. GCS 15. Niente perdita di coscienza, niente amnesia, niente deficit, niente segni di frattura della base o di frattura affondata. Gli fa male solo il punto dell'urto.",
+  "description": "E., 23 anni, urto alla testa un'ora fa. GCS 15. Niente perdita di coscienza, niente amnesia, niente deficit, niente segni di frattura della base o di frattura affondata. Gli fa male solo il punto dell'urto.",
   "difficulty": "EASY",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 25,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "Sono Enrico. Ho preso una botta, sono sveglio, mi fa male solo li. Non voglio la lastra del cranio ne la TC se il testo dice di no. I miei non decidono per me.",
+  "patientPrompt": "Sono E. Ho preso una botta, sono sveglio, mi fa male solo li. Non voglio la lastra del cranio ne la TC se il testo dice di no. I miei non decidono per me.",
   "correctSolution": "Non faccia la radiografia del cranio. Non faccia la TC immediata. Osservi. Se compaiono deficit, vomito, o un GCS che scende, il quadro non e piu questo. Rispetti il suo no.",
   "goldStandardPath": [
     "gcs",

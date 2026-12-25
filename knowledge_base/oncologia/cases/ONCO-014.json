@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Sara. Ho paura di vomitare. Fate lo schema scritto e dimezzate il cortisone se va con l'aprepitant. Scrivete il dolore. Rifiuto la PET.",
+  "patientPrompt": "Sono S. Ho paura di vomitare. Fate lo schema scritto e dimezzate il cortisone se va con l'aprepitant. Scrivete il dolore. Rifiuto la PET.",
   "correctSolution": "Aprepitant 125 mg poi 80 mg, desametasone 12 mg il giorno 1, 8 mg i giorni 2-3 e 8 mg il giorno 4, con la riduzione di circa il 50% perche l'aprepitant raddoppia i livelli. Consenso e dolore. Niente PET.",
   "goldStandardPath": [
     "schema",
@@ -162,7 +162,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Sono Sara. Ho paura di vomitare. Fate lo schema scritto e dimezzate il cortisone se va con l'aprepitant. Scrivete il dolore. Rifiuto la PET."
+    "communicationStyle": "Sono S. Ho paura di vomitare. Fate lo schema scritto e dimezzate il cortisone se va con l'aprepitant. Scrivete il dolore. Rifiuto la PET."
   },
   "nodes": [
     {

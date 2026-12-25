@@ -2,7 +2,7 @@
   "id": "EMERG-007",
   "code": "EMERG-007",
   "title": "Donna di 75 anni con edema polmonare, senza shock e senza infarto",
-  "description": "Elena, 75 anni, dispnea acuta, rantoli, SpO2 86% in aria, pressione 160/95, non dolore toracico ischemico, ECG senza sopraslivellamento, non shock. Parametri: PA 160/95 mmHg, FC 110 bpm, FR 32 atti/min, SpO2 86%, temperatura 36.6.",
+  "description": "E., 75 anni, dispnea acuta, rantoli, SpO2 86% in aria, pressione 160/95, non dolore toracico ischemico, ECG senza sopraslivellamento, non shock. Parametri: PA 160/95 mmHg, FC 110 bpm, FR 32 atti/min, SpO2 86%, temperatura 36.6.",
   "difficulty": "HARD",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -22,7 +22,7 @@
   ],
   "timeLimitMinutes": 25,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono Elena, ho 75 anni. Non respiro, ho il fiato grosso. Non ho un dolore da infarto. Non mandatemi a fare una TAC prima di aiutarmi a respirare.",
+  "patientPrompt": "Sono E., ho 75 anni. Non respiro, ho il fiato grosso. Non ho un dolore da infarto. Non mandatemi a fare una TAC prima di aiutarmi a respirare.",
   "correctSolution": "CPAP o NIV bilevel. Non intubare come prima mossa se non sta precipitando in arresto. Non applicare questa raccomandazione se ci fossero SCA o shock: qui non ci sono. Non ritardare la ventilazione per una TC non necessaria. Il testo non fissa i centimetri d'acqua: non si inventano.",
   "goldStandardPath": [
     "ecg",

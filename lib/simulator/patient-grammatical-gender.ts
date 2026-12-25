@@ -3,6 +3,8 @@
  * Accepts canonical F/M and common Italian/English labels from authored cases.
  */
 
+import { patientInitials } from "@/lib/cases/patient-anonymity";
+
 export type PatientGrammaticalGender = "M" | "F";
 
 export function resolvePatientGrammaticalGender(
@@ -387,8 +389,9 @@ export function resolvePatientPersona(input: {
 }): ResolvedPatientPersona {
   const texts = (input.texts ?? []).filter((text): text is string => Boolean(text?.trim()));
   const narrative = texts.join("\n");
-  const name =
+  const given =
     givenNameFromField(input.explicitName) ?? extractPatientGivenName(...texts) ?? "";
+  const name = given;
 
   const explicit = resolvePatientGrammaticalGender(input.explicitSex);
   const gender =
@@ -397,8 +400,10 @@ export function resolvePatientPersona(input: {
     inferGrammaticalGenderFromGivenName(name) ??
     inferGrammaticalGenderFromFirstPerson(narrative);
 
+  const initials = patientInitials(input.explicitName) || patientInitials(name) || "";
+
   return {
-    name: name || "(non indicato)",
+    name: initials || "(non indicato)",
     gender,
     sexLabel: patientSexLabel(gender),
   };

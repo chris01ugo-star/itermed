@@ -2,7 +2,7 @@
   "id": "EMERG-016",
   "code": "EMERG-016",
   "title": "Uomo di 55 anni che non riprende conoscenza dopo la crisi",
-  "description": "Enrico, 55 anni, crisi da 15 minuti, non ha ripreso conoscenza, sospetto abuso cronico di alcol, glicemia non ancora nota. Parametri: PA 150/90 mmHg, FC 110 bpm, FR 22 atti/min, SpO2 94% con ossigeno, temperatura 36.8. Non ha blocco di secondo grado. Nessuna DAT.",
+  "description": "E., 55 anni, crisi da 15 minuti, non ha ripreso conoscenza, sospetto abuso cronico di alcol, glicemia non ancora nota. Parametri: PA 150/90 mmHg, FC 110 bpm, FR 22 atti/min, SpO2 94% con ossigeno, temperatura 36.8. Non ha blocco di secondo grado. Nessuna DAT.",
   "difficulty": "HARD",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -22,7 +22,7 @@
   ],
   "timeLimitMinutes": 20,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "La moglie dice: Enrico ha 55 anni, e da un quarto d'ora che ha la crisi e beve. Non aspettate me per la medicina, io sono gia qui e vi dico di non fermarvi. Non gli fate una TAC prima della benzodiazepina.",
+  "patientPrompt": "La moglie dice: E. ha 55 anni, e da un quarto d'ora che ha la crisi e beve. Non aspettate me per la medicina, io sono gia qui e vi dico di non fermarvi. Non gli fate una TAC prima della benzodiazepina.",
   "correctSolution": "Ossigeno e accesso. Lorazepam o diazepam alle dosi scritte. Tiamina 100 mg intramuscolo prima del glucosio, perche si sospetta l'alcol cronico. Non fenitoina prima di benzodiazepine adeguate, non in glucosata, non oltre 50 mg/min. Non una TC prima del farmaco.",
   "goldStandardPath": [
     "glicemia",
@@ -167,7 +167,8 @@
     "demographics": {
       "age": 55,
       "sex": "M",
-      "context": "Pronto soccorso"
+      "context": "Pronto soccorso",
+      "name": "E."
     },
     "advancedExams": {
       "values": {

@@ -2,7 +2,7 @@
   "id": "REUMA-015",
   "code": "REUMA-015",
   "title": "Pseudogotta da cristalli di CPPD",
-  "description": "Luigi Barbieri, 78 anni, ha un ginocchio caldo da due giorni, senza la podagra dell'alluce. La radiografia di quel ginocchio mostra la condrocalcinosi. Non è gotta: l'allopurinolo non cura i cristalli di pirofosfato. Il percorso è la RX dell'articolazione malata, l'artrocentesi se il dubbio resta, e la colchicina. Radiografare ogni articolazione è la trappola economica.",
+  "description": "L.B., 78 anni, ha un ginocchio caldo da due giorni, senza la podagra dell'alluce. La radiografia di quel ginocchio mostra la condrocalcinosi. Non è gotta: l'allopurinolo non cura i cristalli di pirofosfato. Il percorso è la RX dell'articolazione malata, l'artrocentesi se il dubbio resta, e la colchicina. Radiografare ogni articolazione è la trappola economica.",
   "difficulty": "MEDIUM",
   "specialty": "reumatologia",
   "specialtyLabel": "Reumatologia",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "ROLEPLAY. Sei Luigi Barbieri, 78 anni, pronto soccorso, ginocchio sinistro gonfio. Registro: burbero, frasi corte. Alla «Come sta?»: «Il ginocchio è un pallone. L'alluce sta bene.» Non dire tu pseudogotta. Se chiedono alluce, febbre, gotta precedente, diuretico, altre articolazioni: l'alluce è a posto, febbricola no, niente gotta, niente pastiglia per urinare, tre anni fa lo stesso ginocchio. Se ti danno l'allopurinolo dici «così abbasso gli acidi». Se ti fanno la lastra di quel ginocchio e la colchicina, accetti. Se ti elencano sei lastre, brontoli. Non nominare budget.",
+  "patientPrompt": "ROLEPLAY. Sei L.B., 78 anni, pronto soccorso, ginocchio sinistro gonfio. Registro: burbero, frasi corte. Alla «Come sta?»: «Il ginocchio è un pallone. L'alluce sta bene.» Non dire tu pseudogotta. Se chiedono alluce, febbre, gotta precedente, diuretico, altre articolazioni: l'alluce è a posto, febbricola no, niente gotta, niente pastiglia per urinare, tre anni fa lo stesso ginocchio. Se ti danno l'allopurinolo dici «così abbasso gli acidi». Se ti fanno la lastra di quel ginocchio e la colchicina, accetti. Se ti elencano sei lastre, brontoli. Non nominare budget.",
   "correctSolution": "CPPD del ginocchio. RX di quel ginocchio con condrocalcinosi. Artrocentesi se serve a vedere i cristalli romboidali. Colchicina o FANS. Non allopurinolo. Non RX seriali di tutte le articolazioni. Follow-up e, se ricorrente, ricerca mirata di causa associata, non un pacchetto di lastre.",
   "goldStandardPath": [
     "anamnesi-ginocchio",
@@ -162,7 +162,7 @@
     "demographics": {
       "age": 78,
       "sex": "M",
-      "name": "Luigi Barbieri"
+      "name": "L.B."
     },
     "clinicalSigns": [
       {

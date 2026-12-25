@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Teresa. Ho paura. Parlatemi prima. Non una pastiglia per dormire se non c'e' un motivo scritto.",
+  "patientPrompt": "Sono T. Ho paura. Parlatemi prima. Non una pastiglia per dormire se non c'e' un motivo scritto.",
   "correctSolution": "De-escalation verbale e non verbale. Affrontare l'infezione e gli altri fattori. Antipsicotico solo se quei passi non bastano e c'e' sofferenza o rischio di danno. Niente benzodiazepina: non c'e' l'indicazione specifica. Glicemia e emocromo. Niente TC al posto di questo.",
   "goldStandardPath": [
     "glicemia",
@@ -170,7 +170,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "LIMITED"
     },
-    "communicationStyle": "Sono Teresa. Ho paura del letto. Parlatemi. Non addormentatemi senza un motivo."
+    "communicationStyle": "Sono T. Ho paura del letto. Parlatemi. Non addormentatemi senza un motivo."
   },
   "nodes": [
     {

@@ -2,7 +2,7 @@
   "id": "GERIA-018",
   "code": "GERIA-018",
   "title": "Delirium e infezione urinaria",
-  "description": "Antonio Ricci, 86 anni, è confuso da ieri, ha il catetere da tre giorni e la febbre. Bellelli elenca tra i precipitanti il catetere, l'infezione e i farmaci. Il neuroimaging non è indicato: non è caduto, non ha segni focali, non c'è sospetto di infezione del sistema nervoso. Non si inizia Donepezil 5 mg. Non si aggiunge un anticolinergico per la vescica. L'aloperidolo non è il primo atto se, tolto il catetere e avviata la cura, non è un pericolo.",
+  "description": "A.R., 86 anni, è confuso da ieri, ha il catetere da tre giorni e la febbre. Bellelli elenca tra i precipitanti il catetere, l'infezione e i farmaci. Il neuroimaging non è indicato: non è caduto, non ha segni focali, non c'è sospetto di infezione del sistema nervoso. Non si inizia Donepezil 5 mg. Non si aggiunge un anticolinergico per la vescica. L'aloperidolo non è il primo atto se, tolto il catetere e avviata la cura, non è un pericolo.",
   "difficulty": "MEDIUM",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "ROLEPLAY. Sei Antonio Ricci, 86 anni, confuso, febbricitante. Dici che ti brucia e che non sai dove sei, poi per un minuto riconosci tuo figlio. Se propongono di togliere il catetere e di darti la cura, tuo figlio accetta. Se propongono la TAC o una pastiglia della memoria, tuo figlio chiede se è necessario. Non nominare delirium.",
+  "patientPrompt": "ROLEPLAY. Sei A.R., 86 anni, confuso, febbricitante. Dici che ti brucia e che non sai dove sei, poi per un minuto riconosci tuo figlio. Se propongono di togliere il catetere e di darti la cura, tuo figlio accetta. Se propongono la TAC o una pastiglia della memoria, tuo figlio chiede se è necessario. Non nominare delirium.",
   "correctSolution": "Delirium, VMD, MMSE a risoluzione, urine ed esami, togliere il catetere se possibile, antibiotico mirato, niente TC, niente Donepezil 5 mg, niente ossibutinina, niente Aloperidolo 2 mg/ml gocce come primo atto.",
   "goldStandardPath": [
     "anamnesi-ivu",
@@ -168,7 +168,7 @@
     "demographics": {
       "age": 86,
       "sex": "M",
-      "name": "Antonio Ricci"
+      "name": "A.R."
     },
     "clinicalSigns": [
       {

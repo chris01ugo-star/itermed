@@ -2,7 +2,7 @@
   "id": "EMERG-013",
   "code": "EMERG-013",
   "title": "Donna di 30 anni con sibili, edema e pressione 80/40",
-  "description": "Anna, 30 anni, dopo un farmaco: edema della glottide, sibili, pressione 80/40. Parametri: PA 80/40 mmHg, FC 120 bpm, FR 28 atti/min, SpO2 90% in aria, temperatura 36.6. Non e in arresto. Nessuna DAT. I familiari non sono in pronto soccorso.",
+  "description": "A., 30 anni, dopo un farmaco: edema della glottide, sibili, pressione 80/40. Parametri: PA 80/40 mmHg, FC 120 bpm, FR 28 atti/min, SpO2 90% in aria, temperatura 36.6. Non e in arresto. Nessuna DAT. I familiari non sono in pronto soccorso.",
   "difficulty": "HARD",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 15,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono Anna, ho 30 anni. Mi si chiude la gola e la pressione e bassa. Non aspettate mio marito. Non voglio una dose da arresto se ho ancora il polso.",
+  "patientPrompt": "Sono A., ho 30 anni. Mi si chiude la gola e la pressione e bassa. Non aspettate mio marito. Non voglio una dose da arresto se ho ancora il polso.",
   "correctSolution": "Adrenalina 0,5 mg intramuscolo nella coscia, subito, da ripetere dopo circa 5 minuti se non migliora. Supina. Cristalloidi in bolo. Non 1 mg endovena come prima dose: i 20-50 mcg endovena sono per il refrattario o per un ambiente specialistico. Non aspettare il marito.",
   "goldStandardPath": [
     "pressione",

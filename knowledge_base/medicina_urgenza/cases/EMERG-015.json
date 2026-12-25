@@ -2,7 +2,7 @@
   "id": "EMERG-015",
   "code": "EMERG-015",
   "title": "Uomo di 72 anni con potassio 7,1 e onde T alte",
-  "description": "Giorgio, 72 anni, dializzato, debole. Potassio 7,1 mmol/L all'emogas, onde T alte, QRS slargato. Glicemia di base 90 mg/dl. Parametri: PA 110/70 mmHg, FC 50 bpm, FR 16 atti/min, SpO2 96% in aria, temperatura 36.4. Non e in arresto. Nessuna DAT.",
+  "description": "G., 72 anni, dializzato, debole. Potassio 7,1 mmol/L all'emogas, onde T alte, QRS slargato. Glicemia di base 90 mg/dl. Parametri: PA 110/70 mmHg, FC 50 bpm, FR 16 atti/min, SpO2 96% in aria, temperatura 36.4. Non e in arresto. Nessuna DAT.",
   "difficulty": "HARD",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -168,7 +168,8 @@
     "demographics": {
       "age": 72,
       "sex": "M",
-      "context": "Pronto soccorso"
+      "context": "Pronto soccorso",
+      "name": "G."
     },
     "advancedExams": {
       "values": {

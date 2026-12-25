@@ -2,7 +2,7 @@
   "id": "GERIA-022",
   "code": "GERIA-022",
   "title": "Allettamento e contenzione abituale",
-  "description": "Ettore Barbieri, 87 anni, è in reparto da cinque giorni per una infezione respiratoria in via di risoluzione. È stato tenuto a letto con le sponde anche di giorno, senza una prescrizione motivata. Bellelli dice di prevenire l'immobilizzazione e proscrive la contenzione. Il documento EBN la associa a piaghe, debolezza, più cadute e più neurolettici. La VMD in ortogeriatria e in area medica serve a limitare il danno funzionale e il delirium, non a ratificare il letto. Non c'è un pericolo che giustifichi Aloperidolo 2 mg/ml gocce.",
+  "description": "E.B., 87 anni, è in reparto da cinque giorni per una infezione respiratoria in via di risoluzione. È stato tenuto a letto con le sponde anche di giorno, senza una prescrizione motivata. Bellelli dice di prevenire l'immobilizzazione e proscrive la contenzione. Il documento EBN la associa a piaghe, debolezza, più cadute e più neurolettici. La VMD in ortogeriatria e in area medica serve a limitare il danno funzionale e il delirium, non a ratificare il letto. Non c'è un pericolo che giustifichi Aloperidolo 2 mg/ml gocce.",
   "difficulty": "MEDIUM",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 40,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "ROLEPLAY. Sei Ettore Barbieri, 87 anni, lucido. Dici che sei a letto da giorni e ti fa male la schiena. Vuoi sederti. Se il medico toglie le sponde e ti fa alzare con aiuto, collabori. Se propone Aloperidolo 2 mg/ml gocce, rifiuti. Non nominare piaghe in linguaggio tecnico: di' che brucia dietro.",
+  "patientPrompt": "ROLEPLAY. Sei E.B., 87 anni, lucido. Dici che sei a letto da giorni e ti fa male la schiena. Vuoi sederti. Se il medico toglie le sponde e ti fa alzare con aiuto, collabori. Se propone Aloperidolo 2 mg/ml gocce, rifiuti. Non nominare piaghe in linguaggio tecnico: di' che brucia dietro.",
   "correctSolution": "Togliere la contenzione, VMD, MMSE, mobilizzazione, cura della cute, niente Aloperidolo 2 mg/ml gocce, niente TC.",
   "goldStandardPath": [
     "anamnesi-letto",
@@ -154,7 +154,7 @@
     "demographics": {
       "age": 87,
       "sex": "M",
-      "name": "Ettore Barbieri"
+      "name": "E.B."
     },
     "clinicalSigns": [
       {

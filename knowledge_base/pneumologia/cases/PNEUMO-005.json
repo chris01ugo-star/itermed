@@ -2,7 +2,7 @@
   "id": "PNEUMO-005",
   "code": "PNEUMO-005",
   "title": "Donna di 28 anni con fischio due giorni a settimana, solo salbutamolo",
-  "description": "Giulia, 28 anni, è in ambulatorio. Due giorni a settimana le fischia il petto e usa solo il salbutamolo. Chiede di continuare così. Ha paura del cortisone perché ha letto che fa ingrassare.",
+  "description": "G., 28 anni, è in ambulatorio. Due giorni a settimana le fischia il petto e usa solo il salbutamolo. Chiede di continuare così. Ha paura del cortisone perché ha letto che fa ingrassare.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,14 +13,14 @@
   "guidelineRef": "GINA summary (file GINA_2024, testo GINA 2026); nomenclatore; L.219/2017",
   "diagnosis": "Asma. GINA non ammette il solo SABA al bisogno. Con sintomi infrequenti l'avvio preferito e' ICS-formoterolo a basso dosaggio al bisogno, Track 1.",
   "pastMedicalHistory": "Sibili da adolescenza, allergia agli acari. Nessun ricovero. Compra il salbutamolo senza ICS. Capace.",
-  "presentation": "Giulia, 28 anni, in ambulatorio, usa solo il salbutamolo. Due giorni a settimana le fischia il petto. Ha paura del cortisone e non vuole la TAC.",
+  "presentation": "G., 28 anni, in ambulatorio, usa solo il salbutamolo. Due giorni a settimana le fischia il petto. Ha paura del cortisone e non vuole la TAC.",
   "redHerrings": [
     "Attribuisce i sibili solo allo sforzo e chiede di non fare la spirometria.",
     "Vuole una TC torace 'per vedere l'asma'."
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Giulia. Uso solo il salbutamolo. Due giorni a settimana mi fischia il petto. Ho paura del cortisone, ma non voglio un trattamento che la guida dice pericoloso. La TAC no.",
+  "patientPrompt": "Sono G. Uso solo il salbutamolo. Due giorni a settimana mi fischia il petto. Ho paura del cortisone, ma non voglio un trattamento che la guida dice pericoloso. La TAC no.",
   "correctSolution": "Documentare l'asma e la funzione quando possibile. Non lasciare il solo SABA. Track 1: ICS-formoterolo a basso dosaggio al bisogno se i sintomi sono infrequenti. Spiegare. Controllare la tecnica. Non fare la TC come primo passo. Consenso.",
   "goldStandardPath": [
     "spirometria",
@@ -202,7 +202,7 @@
       "stressLevel": "MEDIUM",
       "socialSupport": "STRONG"
     },
-    "communicationStyle": "Sono Giulia. Il salbutamolo da solo mi sembrava abbastanza. Se la guida dice che aumenta il rischio, cambiamo. Spiegatemi la bomboletta nuova. Niente TAC."
+    "communicationStyle": "Sono G. Il salbutamolo da solo mi sembrava abbastanza. Se la guida dice che aumenta il rischio, cambiamo. Spiegatemi la bomboletta nuova. Niente TAC."
   },
   "nodes": [
     {

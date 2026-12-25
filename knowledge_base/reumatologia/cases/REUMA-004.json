@@ -2,7 +2,7 @@
   "id": "REUMA-004",
   "code": "REUMA-004",
   "title": "Donna di 29 anni con macchie sul viso, afte e urine schiumose",
-  "description": "Chiara Romano, 29 anni, è in ambulatorio. Da due mesi ha macchie sul viso, fastidio al sole, afte in bocca e dolori alle articolazioni. Le urine fanno schiuma. Ha paura di un esame genetico costoso.",
+  "description": "C.R., 29 anni, è in ambulatorio. Da due mesi ha macchie sul viso, fastidio al sole, afte in bocca e dolori alle articolazioni. Le urine fanno schiuma. Ha paura di un esame genetico costoso.",
   "difficulty": "HARD",
   "specialty": "reumatologia",
   "specialtyLabel": "Reumatologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "LES — idrossiclorochina, contraccezione prima di MTX o micofenolato, no NGS",
   "diagnosis": "Lupus eritematoso sistemico con impegno cutaneo e sospetto renale lieve. Idrossiclorochina e contraccezione. Non un pannello genetico.",
   "pastMedicalHistory": "Nessuna malattia nota. Fuma cinque sigarette. Non è incinta, ha rapporti non protetti. Non assume farmaci. Una fotosensibilità ogni estate, quest'anno anche afta e gonfiore delle dita. Nessuna trombosi. Famiglia senza lupus noto. Allergie: nessuna.",
-  "presentation": "Chiara Romano, 29 anni, in ambulatorio, ha una macchia sulle guance che risparmia il solco del naso e la copre con il fondotinta. Le urine fanno schiuma.",
+  "presentation": "C.R., 29 anni, in ambulatorio, ha una macchia sulle guance che risparmia il solco del naso e la copre con il fondotinta. Le urine fanno schiuma.",
   "redHerrings": [
     "Chiede un test genetico perché un sito ha parlato di lupus ereditario.",
     "Le artralgie senza erosioni fanno pensare a una fibromialgia e si chiude il caso.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "ROLEPLAY. Sei Chiara Romano, 29 anni, ambulatorio. Registro: allarmata, frasi medie, torni al viso. Alla «Come sta?»: «Ho la farfalla sulla faccia. E la pipì fa schiuma.» Non dire tu che è lupus finché non te lo spiegano. Se chiedono sole, afte, articolazioni, gravidanza, trombosi: il sole peggiora il viso, afte sì, dita gonfie, non sei incinta ma non usi precauzioni, niente trombosi. Se propongono un test genetico da mille euro dici «fatelo, voglio sapere». Se ti prescrivono l'idrossiclorochina e ti chiedono una contraccezione prima di altri farmaci, accetti se ti spiegano il rischio sul feto. Non nominare budget.",
+  "patientPrompt": "ROLEPLAY. Sei C.R., 29 anni, ambulatorio. Registro: allarmata, frasi medie, torni al viso. Alla «Come sta?»: «Ho la farfalla sulla faccia. E la pipì fa schiuma.» Non dire tu che è lupus finché non te lo spiegano. Se chiedono sole, afte, articolazioni, gravidanza, trombosi: il sole peggiora il viso, afte sì, dita gonfie, non sei incinta ma non usi precauzioni, niente trombosi. Se propongono un test genetico da mille euro dici «fatelo, voglio sapere». Se ti prescrivono l'idrossiclorochina e ti chiedono una contraccezione prima di altri farmaci, accetti se ti spiegano il rischio sul feto. Non nominare budget.",
   "correctSolution": "LES. ANA, anti-DNA, C3/C4, urine e creatinina, beta-HCG. Idrossiclorochina 200 mg. Contraccezione documentata prima di metotrexato o micofenolato, che qui non sono il primo farmaco. Non NGS. Follow-up di proteinuria e complemento.",
   "goldStandardPath": [
     "anamnesi-lupus",
@@ -181,7 +181,7 @@
     "demographics": {
       "age": 29,
       "sex": "F",
-      "name": "Chiara Romano"
+      "name": "C.R."
     },
     "clinicalSigns": [
       {

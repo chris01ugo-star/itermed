@@ -79,6 +79,7 @@ import {
 } from "./ClinicalDischargeReportPanel";
 import { MetricBar } from "@/app/case/[id]/results/MetricBar";
 import { ScoreProgressRing } from "@/app/case/[id]/results/ScoreProgressRing";
+import { anonymousPatientHeader } from "@/lib/cases/patient-anonymity";
 import { resolvePatientProfile } from "@/lib/cases/resolve-patient-profile";
 import { classifyVitals, maxVitalStatus } from "@/lib/clinical/vital-status";
 import {
@@ -2712,12 +2713,7 @@ export function SimulatorClient({
                     Caso clinico attivo
                   </p>
                   <h1 className="mt-0.5 truncate font-display text-base font-bold tracking-tight text-[#345884] sm:text-lg">
-                    {patient.name}
-                    <span className="font-sans font-normal text-slate-500">
-                      {" "}
-                      · {patient.age != null ? `${patient.age} anni` : "età non indicata"}
-                      {patient.sex ? ` · ${patient.sex}` : ""}
-                    </span>
+                    {anonymousPatientHeader({ initials: patient.name, sex: patient.sex, age: patient.age })}
                   </h1>
                   <p className="mt-1 truncate text-xs text-slate-500">
                     {patient.displayTitle}
@@ -2886,12 +2882,7 @@ export function SimulatorClient({
                   Sessione clinica
                 </p>
                 <p className="mt-0.5 truncate font-display text-sm font-semibold text-slate-900 dark:text-slate-100">
-                  {patient.name}
-                  <span className="font-sans font-normal text-slate-500">
-                    {" "}
-                    · {patient.age != null ? `${patient.age} anni` : "età non indicata"}
-                    {patient.sex ? ` · ${patient.sex}` : ""}
-                  </span>
+                  {anonymousPatientHeader({ initials: patient.name, sex: patient.sex, age: patient.age })}
                 </p>
                 <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600">
                   {toPlayerAnamnesisText(patient.mainComplaint) ||
@@ -3923,10 +3914,7 @@ export function SimulatorClient({
                 <div className="rounded-2xl border border-zinc-200/80 bg-zinc-50/80 px-3 py-2.5">
                   <p className="text-[11px] font-medium text-zinc-700 mb-1">Dati anagrafici</p>
                   <p className="text-sm text-zinc-900">
-                    {patient.name}
-                    {" · "}
-                    {patient.age != null ? `${patient.age} anni` : "età non indicata"}
-                    {patient.sex === "M" ? " · Maschio" : patient.sex === "F" ? " · Femmina" : ""}
+                    {anonymousPatientHeader({ initials: patient.name, sex: patient.sex, age: patient.age })}
                   </p>
                   <p className="text-[11px] text-zinc-500 mt-1">{patient.id}</p>
                 </div>

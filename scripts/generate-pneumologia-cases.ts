@@ -159,7 +159,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-001": {
     age: 68,
     sex: "M",
-    name: "Paolo",
+    name: "P.",
     vitals: { heartRate: 108, bloodPressure: "148/88", spo2: 88, temperature: 37.6, respiratoryRate: 28 },
     patientProfile: {
       healthLiteracy: "MEDIUM",
@@ -173,7 +173,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-002": {
     age: 72,
     sex: "M",
-    name: "Luigi",
+    name: "L.",
     vitals: { heartRate: 82, bloodPressure: "138/82", spo2: 93, temperature: 36.5, respiratoryRate: 18 },
     patientProfile: {
       healthLiteracy: "LOW",
@@ -187,7 +187,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-003": {
     age: 79,
     sex: "F",
-    name: "Anna",
+    name: "A.",
     vitals: { heartRate: 118, bloodPressure: "156/90", spo2: 84, temperature: 36.9, respiratoryRate: 30 },
     patientProfile: {
       healthLiteracy: "LOW",
@@ -201,7 +201,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-004": {
     age: 28,
     sex: "F",
-    name: "Giulia",
+    name: "G.",
     vitals: { heartRate: 88, bloodPressure: "118/74", spo2: 97, temperature: 36.4, respiratoryRate: 16 },
     patientProfile: {
       healthLiteracy: "CYBERCHONDRIA_AI",
@@ -215,7 +215,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-005": {
     age: 34,
     sex: "F",
-    name: "Elena",
+    name: "E.",
     vitals: { heartRate: 122, bloodPressure: "132/80", spo2: 91, temperature: 36.8, respiratoryRate: 32 },
     patientProfile: {
       healthLiteracy: "MEDIUM",
@@ -229,7 +229,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-006": {
     age: 41,
     sex: "M",
-    name: "Stefano",
+    name: "S.",
     vitals: { heartRate: 128, bloodPressure: "110/68", spo2: 86, temperature: 36.7, respiratoryRate: 34 },
     patientProfile: {
       healthLiteracy: "MEDIUM",
@@ -243,7 +243,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-007": {
     age: 62,
     sex: "M",
-    name: "Antonio",
+    name: "A.",
     vitals: { heartRate: 102, bloodPressure: "136/84", spo2: 92, temperature: 38.7, respiratoryRate: 24 },
     patientProfile: {
       healthLiteracy: "MEDIUM",
@@ -257,7 +257,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-008": {
     age: 85,
     sex: "F",
-    name: "Maria",
+    name: "M.",
     vitals: { heartRate: 112, bloodPressure: "98/62", spo2: 87, temperature: 38.2, respiratoryRate: 28 },
     patientProfile: {
       healthLiteracy: "LOW",
@@ -271,7 +271,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-009": {
     age: 75,
     sex: "M",
-    name: "Giuseppe",
+    name: "G.",
     vitals: { heartRate: 96, bloodPressure: "128/76", spo2: 90, temperature: 38.4, respiratoryRate: 22 },
     patientProfile: {
       healthLiteracy: "LOW",
@@ -285,7 +285,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-010": {
     age: 48,
     sex: "M",
-    name: "Roberto",
+    name: "R.",
     vitals: { heartRate: 78, bloodPressure: "142/90", spo2: 94, temperature: 36.5, respiratoryRate: 16 },
     patientProfile: {
       healthLiteracy: "CYBERCHONDRIA_AI",
@@ -299,7 +299,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-011": {
     age: 55,
     sex: "M",
-    name: "Francesco",
+    name: "F.",
     vitals: { heartRate: 84, bloodPressure: "150/92", spo2: 93, temperature: 36.6, respiratoryRate: 18 },
     patientProfile: {
       healthLiteracy: "MEDIUM",
@@ -313,7 +313,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-012": {
     age: 22,
     sex: "M",
-    name: "Luca",
+    name: "L.",
     vitals: { heartRate: 104, bloodPressure: "124/76", spo2: 93, temperature: 36.6, respiratoryRate: 26 },
     patientProfile: {
       healthLiteracy: "HIGH",
@@ -327,7 +327,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-013": {
     age: 69,
     sex: "M",
-    name: "Enrico",
+    name: "E.",
     vitals: { heartRate: 116, bloodPressure: "142/86", spo2: 86, temperature: 36.8, respiratoryRate: 30 },
     patientProfile: {
       healthLiteracy: "LOW",
@@ -341,7 +341,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-014": {
     age: 64,
     sex: "F",
-    name: "Paola",
+    name: "P.",
     vitals: { heartRate: 98, bloodPressure: "126/78", spo2: 93, temperature: 38.1, respiratoryRate: 22 },
     patientProfile: {
       healthLiteracy: "MEDIUM",
@@ -355,7 +355,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-015": {
     age: 51,
     sex: "F",
-    name: "Laura",
+    name: "L.",
     vitals: { heartRate: 118, bloodPressure: "108/70", spo2: 90, temperature: 36.7, respiratoryRate: 26 },
     patientProfile: {
       healthLiteracy: "CYBERCHONDRIA_AI",
@@ -369,7 +369,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-016": {
     age: 46,
     sex: "F",
-    name: "Chiara",
+    name: "C.",
     vitals: { heartRate: 92, bloodPressure: "118/76", spo2: 94, temperature: 36.5, respiratoryRate: 20 },
     patientProfile: {
       healthLiteracy: "CYBERCHONDRIA_AI",
@@ -383,7 +383,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-017": {
     age: 61,
     sex: "M",
-    name: "Davide",
+    name: "D.",
     vitals: { heartRate: 76, bloodPressure: "134/82", spo2: 96, temperature: 36.4, respiratoryRate: 16 },
     patientProfile: {
       healthLiteracy: "CYBERCHONDRIA_AI",
@@ -397,7 +397,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-018": {
     age: 67,
     sex: "M",
-    name: "Marco",
+    name: "M.",
     vitals: { heartRate: 80, bloodPressure: "138/84", spo2: 95, temperature: 36.5, respiratoryRate: 18 },
     patientProfile: {
       healthLiteracy: "MEDIUM",
@@ -411,7 +411,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-019": {
     age: 71,
     sex: "M",
-    name: "Vincenzo",
+    name: "V.",
     vitals: { heartRate: 88, bloodPressure: "140/86", spo2: 91, temperature: 36.6, respiratoryRate: 22 },
     patientProfile: {
       healthLiteracy: "LOW",
@@ -425,7 +425,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-020": {
     age: 54,
     sex: "F",
-    name: "Silvia",
+    name: "S.",
     vitals: { heartRate: 126, bloodPressure: "96/58", spo2: 82, temperature: 38.9, respiratoryRate: 36 },
     patientProfile: {
       healthLiteracy: "MEDIUM",
@@ -439,7 +439,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-021": {
     age: 38,
     sex: "M",
-    name: "Andrea",
+    name: "A.",
     vitals: { heartRate: 90, bloodPressure: "122/78", spo2: 95, temperature: 37.8, respiratoryRate: 18 },
     patientProfile: {
       healthLiteracy: "LOW",
@@ -453,7 +453,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-022": {
     age: 59,
     sex: "F",
-    name: "Francesca",
+    name: "F.",
     vitals: { heartRate: 100, bloodPressure: "130/80", spo2: 91, temperature: 38.0, respiratoryRate: 24 },
     patientProfile: {
       healthLiteracy: "MEDIUM",
@@ -467,7 +467,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-023": {
     age: 36,
     sex: "F",
-    name: "Sara",
+    name: "S.",
     vitals: { heartRate: 82, bloodPressure: "118/72", spo2: 96, temperature: 36.6, respiratoryRate: 16 },
     patientProfile: {
       healthLiteracy: "CYBERCHONDRIA_AI",
@@ -481,7 +481,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-024": {
     age: 77,
     sex: "M",
-    name: "Pietro",
+    name: "P.",
     vitals: { heartRate: 110, bloodPressure: "152/88", spo2: 85, temperature: 36.8, respiratoryRate: 28 },
     patientProfile: {
       healthLiteracy: "LOW",
@@ -495,7 +495,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-025": {
     age: 70,
     sex: "M",
-    name: "Alberto",
+    name: "A.",
     vitals: { heartRate: 108, bloodPressure: "118/70", spo2: 89, temperature: 38.6, respiratoryRate: 26 },
     patientProfile: {
       healthLiteracy: "LOW",
@@ -509,7 +509,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-026": {
     age: 63,
     sex: "F",
-    name: "Marta",
+    name: "M.",
     vitals: { heartRate: 86, bloodPressure: "136/82", spo2: 93, temperature: 36.5, respiratoryRate: 18 },
     patientProfile: {
       healthLiteracy: "MEDIUM",
@@ -523,7 +523,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-027": {
     age: 74,
     sex: "F",
-    name: "Elisa",
+    name: "E.",
     vitals: { heartRate: 94, bloodPressure: "128/76", spo2: 91, temperature: 36.7, respiratoryRate: 22 },
     patientProfile: {
       healthLiteracy: "MEDIUM",
@@ -537,7 +537,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-028": {
     age: 26,
     sex: "F",
-    name: "Ilaria",
+    name: "I.",
     vitals: { heartRate: 92, bloodPressure: "112/70", spo2: 95, temperature: 36.8, respiratoryRate: 18 },
     patientProfile: {
       healthLiteracy: "HIGH",
@@ -551,7 +551,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-029": {
     age: 58,
     sex: "M",
-    name: "Salvatore",
+    name: "S.",
     vitals: { heartRate: 80, bloodPressure: "144/88", spo2: 94, temperature: 36.5, respiratoryRate: 18 },
     patientProfile: {
       healthLiteracy: "LOW",
@@ -565,7 +565,7 @@ const PATIENT_PROFILES: Record<string, AuthoredProfile> = {
   "PNEUMO-030": {
     age: 52,
     sex: "F",
-    name: "Valentina",
+    name: "V.",
     vitals: { heartRate: 96, bloodPressure: "122/78", spo2: 92, temperature: 36.5, respiratoryRate: 20 },
     patientProfile: {
       healthLiteracy: "CYBERCHONDRIA_AI",

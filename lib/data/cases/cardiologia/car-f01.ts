@@ -60,7 +60,7 @@ export const CAR_F01: ClinicalCase = {
   timeLimitMinutes: 20,
   patientDeteriorationThreshold: 10,
   patientPrompt: [
-    "Sei Roberto, 58 anni. Da circa 40 minuti hai un peso oppressivo dietro lo sterno che si irradia al braccio sinistro e alla mandibola.",
+    "Sei R., 58 anni. Da circa 40 minuti hai un peso oppressivo dietro lo sterno che si irradia al braccio sinistro e alla mandibola.",
     "Sei sudato e nauseato. Hai paura di un infarto ma non dare diagnosi né valori vitali numerici.",
     "Rispondi in prima persona, ansioso ma collaborante. Se il medico chiede, conferma fumo attivo, ipertensione in terapia e padre morto di infarto.",
     "Se ritarda l'ECG o propone Angio-TC/Coronaro-TC, aumenta ansia e senso di morte imminente.",

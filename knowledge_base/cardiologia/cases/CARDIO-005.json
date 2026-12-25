@@ -1,6 +1,6 @@
 {
   "title": "Uomo 52 anni con pressione arteriosa non controllata in ambulatorio",
-  "description": "Giovanni si presenta in ambulatorio per un follow-up della sua ipertensione arteriosa. Ha riferito di avere frequentemente mal di testa e di sentirsi stanco. Nonostante le terapie in corso, la sua pressione arteriosa rimane elevata. Ha anche notato un aumento della frequenza urinaria, specialmente di notte.",
+  "description": "G. si presenta in ambulatorio per un follow-up della sua ipertensione arteriosa. Ha riferito di avere frequentemente mal di testa e di sentirsi stanco. Nonostante le terapie in corso, la sua pressione arteriosa rimane elevata. Ha anche notato un aumento della frequenza urinaria, specialmente di notte.",
   "difficulty": "EASY",
   "goldStandardPath": [
     "ecg",
@@ -81,10 +81,11 @@
     "demographics": {
       "age": 52,
       "sex": "M",
-      "context": "Ambulatorio di Cardiologia"
+      "context": "Ambulatorio di Cardiologia",
+      "name": "G."
     },
     "physicalExam": {
-      "finding": "All'esame obiettivo, Giovanni presenta una pressione arteriosa di 160/100 mmHg. Non ci sono segni di edema periferico e il cuore è auscultato senza soffi. La respirazione è regolare, ma la saturazione di ossigeno è al 98%.",
+      "finding": "All'esame obiettivo, G. presenta una pressione arteriosa di 160/100 mmHg. Non ci sono segni di edema periferico e il cuore è auscultato senza soffi. La respirazione è regolare, ma la saturazione di ossigeno è al 98%.",
       "killipClass": "I"
     },
     "ecg": {
@@ -136,10 +137,10 @@
   "setting": "AMBULATORIO",
   "guidelineRef": "ESC_2024_Hypertension_Guidelines.pdf",
   "diagnosis": "Ipertensione arteriosa non controllata",
-  "pastMedicalHistory": "Giovanni ha una storia di ipertensione arteriosa essenziale da diversi anni. Non ha mai avuto eventi cardiovascolari significativi e non è diabetico. Non fuma e consuma alcol moderatamente.",
-  "presentation": "Giovanni è un uomo di 52 anni che si presenta per un controllo della pressione arteriosa. Ha una storia di ipertensione non controllata e lamenta sintomi di mal di testa e affaticamento. Durante la visita, la pressione arteriosa è risultata elevata e ha riferito di frequenti episodi di minzione notturna.",
+  "pastMedicalHistory": "G. ha una storia di ipertensione arteriosa essenziale da diversi anni. Non ha mai avuto eventi cardiovascolari significativi e non è diabetico. Non fuma e consuma alcol moderatamente.",
+  "presentation": "G. è un uomo di 52 anni che si presenta per un controllo della pressione arteriosa. Ha una storia di ipertensione non controllata e lamenta sintomi di mal di testa e affaticamento. Durante la visita, la pressione arteriosa è risultata elevata e ha riferito di frequenti episodi di minzione notturna.",
   "redHerrings": [
-    "Giovanni ha recentemente iniziato una nuova dieta per perdere peso.",
+    "G. ha recentemente iniziato una nuova dieta per perdere peso.",
     "Ha un familiare con diabete, ma non ha mai avuto problemi di glicemia.",
     "Riferisce di aver avuto un episodio di reflusso gastrico."
   ],
@@ -236,7 +237,7 @@
   ],
   "physicalExam": {
     "killipClass": "I",
-    "summary": "All'esame obiettivo, Giovanni presenta una pressione arteriosa di 160/100 mmHg. Non ci sono segni di edema periferico e il cuore è auscultato senza soffi. La respirazione è regolare, ma la saturazione di ossigeno è al 98%."
+    "summary": "All'esame obiettivo, G. presenta una pressione arteriosa di 160/100 mmHg. Non ci sono segni di edema periferico e il cuore è auscultato senza soffi. La respirazione è regolare, ma la saturazione di ossigeno è al 98%."
   },
   "goldPathNarrative": "1) Valori e aderenza. 2) Danno d'organo con ECG, rene, urine. 3) Lipidi e glicemia. 4) Terapia orale spiegata. 5) Consenso e alternative. 6) Non RM da 222 euro. 7) Controllo ambulatoriale.",
   "escCitations": [
