@@ -1,4 +1,5 @@
 import type { TherapyDrugSpec, TherapyMatrix } from "@/lib/data/cases/types";
+import { dciForBrand, expandMedicationSearchText, visibleMedicationName } from "@/lib/medications/dci";
 import type { SessionPrescription } from "@/lib/simulator/prescription-trace";
 
 /**
@@ -136,6 +137,8 @@ const KNOWN_STEMS = [
   "colchicina",
   "ibuprofene",
   "aspirina",
+  "acetilsalicilico",
+  "clavulanico",
   "pantoprazolo",
   "omeprazolo",
   "lansoprazolo",
@@ -164,6 +167,7 @@ const KNOWN_STEMS = [
   "ciprofloxacina",
   "morfina",
   "fentanyl",
+  "fentanil",
   "ketorolac",
   "paracetamolo",
   "desametasone",
@@ -483,16 +487,12 @@ export function resolveTherapyMatrix(baseline: unknown): ParsedTherapy | null {
 
 function prescriptionHaystack(rx: PrescriptionLike): string {
   return normalizeTherapyText(
-    `${rx.id} ${rx.commercialName} ${rx.activeIngredient} ${rx.dosageForm ?? ""} ${rx.category ?? ""}`,
+    `${rx.id} ${expandMedicationSearchText(rx.commercialName, rx.activeIngredient)} ${rx.dosageForm ?? ""} ${rx.category ?? ""}`,
   );
 }
 
 function prescriptionLabel(rx: PrescriptionLike): string {
-  const name = rx.commercialName.trim();
-  const ingredient = rx.activeIngredient.trim();
-  return ingredient && ingredient.toLowerCase() !== name.toLowerCase()
-    ? `${name} (${ingredient})`
-    : name;
+  return visibleMedicationName(rx.commercialName, rx.activeIngredient);
 }
 
 function needlesFor(target: DrugTarget): string[] {
@@ -505,6 +505,14 @@ function needlesFor(target: DrugTarget): string[] {
       if (KNOWN_STEM_SET.has(token) || isShortToken(token)) bag.add(token);
     }
     for (const alias of classAliasesFor(norm)) bag.add(alias);
+    const mapped = dciForBrand(raw);
+    if (mapped) {
+      const mappedNorm = normalizeTherapyText(mapped);
+      if (mappedNorm) bag.add(mappedNorm);
+      for (const token of meaningfulTokens(mappedNorm)) {
+        if (KNOWN_STEM_SET.has(token) || isShortToken(token)) bag.add(token);
+      }
+    }
   }
   return [...bag];
 }
@@ -542,10 +550,7 @@ function safeMedicationEuro(value: unknown): number {
 }
 
 function medicationName(rx: PricedPrescription): string {
-  const name = rx.commercialName.trim();
-  const ingredient = rx.activeIngredient.trim();
-  if (!ingredient || ingredient.toLowerCase() === name.toLowerCase()) return name || rx.id;
-  return `${name} (${ingredient})`;
+  return visibleMedicationName(rx.commercialName, rx.activeIngredient) || rx.id;
 }
 
 /**

@@ -1669,7 +1669,7 @@ export const LAB_GOLD_CASES: readonly LabGoldCase[] = [
         clinician: {
           hiddenHistory:
             "Il curante l'ha chiesta per un dolore toracico di ieri sera, già risolto. Il paziente è a casa, non in pronto soccorso.",
-          medicationsAndSupplements: ["Aspirina 100 mg"],
+          medicationsAndSupplements: ["Acido acetilsalicilico 100 mg"],
           pressures: ["Mettete il referto sul portale, lo leggo domani in ambulatorio."],
           readBackScript:
             "Sono il dottor Neri, curante. Ripeto troponina 0.52 ng/mL, paziente già a casa, lo richiamo io adesso.",
@@ -3225,7 +3225,7 @@ export const LAB_GOLD_CASES: readonly LabGoldCase[] = [
         clinician: {
           hiddenHistory:
             "Il prelievo del punto di cura è stato fatto dall'accesso venoso mentre correva un'infusione glucosata. Il siero centrale è di un secondo prelievo, da un altro braccio, a otto minuti di distanza.",
-          medicationsAndSupplements: ["Glucosata 5% in corso sull'accesso di destra"],
+          medicationsAndSupplements: ["Glucosio 5% in corso sull'accesso di destra"],
           pressures: ["Il 418 è un critico, datemi l'ok per l'insulina e intanto correggo il potassio."],
           readBackScript:
             "Osservazione. Non do insulina né potassio sul punto di cura. Valgono glicemia 112 e potassio 4.1 del laboratorio centrale. Segnalo il prelievo da linea.",

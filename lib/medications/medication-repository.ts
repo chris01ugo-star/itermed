@@ -1,5 +1,6 @@
 import type { Prisma } from "@prisma/client";
 import { resolveAifaBand, type AifaBand } from "@/lib/medications/aifa-band";
+import { visibleMedicationName } from "@/lib/medications/dci";
 import { getPrismaClient } from "@/lib/prisma";
 
 export type MedicationListItem = {
@@ -42,10 +43,12 @@ function medicationDelegate(): MedicationDelegate | null {
 }
 
 function toListItem(row: MedicationRow): MedicationListItem {
+  const activeIngredient = visibleMedicationName(row.commercialName, row.activeIngredient);
   return {
     id: row.id,
-    commercialName: row.commercialName,
-    activeIngredient: row.activeIngredient,
+    // Public catalog label is the Italian DCI. Commercial names stay search-only.
+    commercialName: activeIngredient,
+    activeIngredient,
     dosageForm: row.dosageForm,
     price: Number(row.price),
     category: row.category,
@@ -56,6 +59,11 @@ function toListItem(row: MedicationRow): MedicationListItem {
 function isUnknownAifaBandSelect(error: unknown): boolean {
   const msg = error instanceof Error ? error.message : String(error);
   return /aifaBand|Unknown (?:arg|field)|column/i.test(msg);
+}
+
+function isUnknownSearchAliases(error: unknown): boolean {
+  const msg = error instanceof Error ? error.message : String(error);
+  return /searchAliases/i.test(msg);
 }
 
 const BASE_SELECT = {
@@ -75,6 +83,69 @@ function mapRawRows(rows: unknown): MedicationRow[] {
       typeof row === "object" &&
       typeof (row as MedicationRow).id === "string" &&
       typeof (row as MedicationRow).commercialName === "string",
+  );
+}
+
+async function listMedicationsRawWithoutAliases(filters?: {
+  q?: string;
+  category?: string;
+  take?: number;
+}): Promise<MedicationRow[]> {
+  const prisma = getPrismaClient();
+  const take = Math.min(Math.max(filters?.take ?? 40, 1), 80);
+  const q = filters?.q?.trim() ?? "";
+  const category = filters?.category?.trim() ?? "";
+  const pattern = q ? `%${q}%` : null;
+
+  if (pattern && category) {
+    return mapRawRows(
+      await prisma.$queryRaw`
+        SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand"
+        FROM "Medication"
+        WHERE category ILIKE ${category}
+          AND (
+            "commercialName" ILIKE ${pattern}
+            OR "activeIngredient" ILIKE ${pattern}
+            OR "dosageForm" ILIKE ${pattern}
+            OR category ILIKE ${pattern}
+          )
+        ORDER BY category ASC, "activeIngredient" ASC
+        LIMIT ${take}
+      `,
+    );
+  }
+  if (pattern) {
+    return mapRawRows(
+      await prisma.$queryRaw`
+        SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand"
+        FROM "Medication"
+        WHERE "commercialName" ILIKE ${pattern}
+           OR "activeIngredient" ILIKE ${pattern}
+           OR "dosageForm" ILIKE ${pattern}
+           OR category ILIKE ${pattern}
+        ORDER BY category ASC, "activeIngredient" ASC
+        LIMIT ${take}
+      `,
+    );
+  }
+  if (category) {
+    return mapRawRows(
+      await prisma.$queryRaw`
+        SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand"
+        FROM "Medication"
+        WHERE category ILIKE ${category}
+        ORDER BY category ASC, "activeIngredient" ASC
+        LIMIT ${take}
+      `,
+    );
+  }
+  return mapRawRows(
+    await prisma.$queryRaw`
+      SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand"
+      FROM "Medication"
+      ORDER BY category ASC, "activeIngredient" ASC
+      LIMIT ${take}
+    `,
   );
 }
 
@@ -101,8 +172,12 @@ async function listMedicationsRaw(filters?: {
               OR "activeIngredient" ILIKE ${pattern}
               OR "dosageForm" ILIKE ${pattern}
               OR category ILIKE ${pattern}
+              OR EXISTS (
+                SELECT 1 FROM unnest(COALESCE("searchAliases", ARRAY[]::text[])) AS alias
+                WHERE alias ILIKE ${pattern}
+              )
             )
-          ORDER BY category ASC, "commercialName" ASC
+          ORDER BY category ASC, "activeIngredient" ASC
           LIMIT ${take}
         `,
       );
@@ -116,7 +191,11 @@ async function listMedicationsRaw(filters?: {
              OR "activeIngredient" ILIKE ${pattern}
              OR "dosageForm" ILIKE ${pattern}
              OR category ILIKE ${pattern}
-          ORDER BY category ASC, "commercialName" ASC
+             OR EXISTS (
+               SELECT 1 FROM unnest(COALESCE("searchAliases", ARRAY[]::text[])) AS alias
+               WHERE alias ILIKE ${pattern}
+             )
+          ORDER BY category ASC, "activeIngredient" ASC
           LIMIT ${take}
         `,
       );
@@ -127,7 +206,7 @@ async function listMedicationsRaw(filters?: {
           SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand"
           FROM "Medication"
           WHERE category ILIKE ${category}
-          ORDER BY category ASC, "commercialName" ASC
+          ORDER BY category ASC, "activeIngredient" ASC
           LIMIT ${take}
         `,
       );
@@ -136,17 +215,20 @@ async function listMedicationsRaw(filters?: {
       await prisma.$queryRaw`
         SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand"
         FROM "Medication"
-        ORDER BY category ASC, "commercialName" ASC
+        ORDER BY category ASC, "activeIngredient" ASC
         LIMIT ${take}
       `,
     );
   } catch (error) {
+    if (isUnknownSearchAliases(error)) {
+      return listMedicationsRawWithoutAliases(filters);
+    }
     if (!isUnknownAifaBandSelect(error)) throw error;
     return mapRawRows(
       await prisma.$queryRaw`
         SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category
         FROM "Medication"
-        ORDER BY category ASC, "commercialName" ASC
+        ORDER BY category ASC, "activeIngredient" ASC
         LIMIT ${take}
       `,
     );
@@ -185,7 +267,8 @@ export async function listMedications(filters?: {
   take?: number;
 }): Promise<MedicationListItem[]> {
   const delegate = medicationDelegate();
-  if (!delegate) {
+  // Alias search needs ILIKE on text[]; Prisma `has` is exact-only.
+  if (!delegate || filters?.q?.trim()) {
     return (await listMedicationsRaw(filters)).map(toListItem);
   }
 
@@ -195,21 +278,11 @@ export async function listMedications(filters?: {
     where.category = { equals: filters.category.trim(), mode: "insensitive" };
   }
 
-  if (filters?.q?.trim()) {
-    const q = filters.q.trim();
-    where.OR = [
-      { commercialName: { contains: q, mode: "insensitive" } },
-      { activeIngredient: { contains: q, mode: "insensitive" } },
-      { dosageForm: { contains: q, mode: "insensitive" } },
-      { category: { contains: q, mode: "insensitive" } },
-    ];
-  }
-
   try {
     const rows = await delegate.findMany({
       where,
       select: { ...BASE_SELECT, aifaBand: true },
-      orderBy: [{ category: "asc" }, { commercialName: "asc" }],
+      orderBy: [{ category: "asc" }, { activeIngredient: "asc" }],
       take: filters?.take ?? 40,
     });
     return rows.map(toListItem);
@@ -219,7 +292,7 @@ export async function listMedications(filters?: {
       const rows = await delegate.findMany({
         where,
         select: BASE_SELECT,
-        orderBy: [{ category: "asc" }, { commercialName: "asc" }],
+        orderBy: [{ category: "asc" }, { activeIngredient: "asc" }],
         take: filters?.take ?? 40,
       });
       return rows.map(toListItem);

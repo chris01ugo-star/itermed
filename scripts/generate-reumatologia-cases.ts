@@ -658,7 +658,7 @@ const CASES: Spec[] = [
     patientPrompt:
       "ROLEPLAY. Sei Chiara Romano, 29 anni, ambulatorio. Registro: allarmata, frasi medie, torni al viso. Alla «Come sta?»: «Ho la farfalla sulla faccia. E la pipì fa schiuma.» Non dire tu che è lupus finché non te lo spiegano. Se chiedono sole, afte, articolazioni, gravidanza, trombosi: il sole peggiora il viso, afte sì, dita gonfie, non sei incinta ma non usi precauzioni, niente trombosi. Se propongono un test genetico da mille euro dici «fatelo, voglio sapere». Se ti prescrivono l'idrossiclorochina e ti chiedono una contraccezione prima di altri farmaci, accetti se ti spiegano il rischio sul feto. Non nominare budget.",
     correctSolution:
-      "LES. ANA, anti-DNA, C3/C4, urine e creatinina, beta-HCG. Idrossiclorochina 200 mg. Contraccezione documentata prima di metotrexato o micofenolato, che qui non sono il primo farmaco. Non NGS. Follow-up di proteinurìa e complemento.",
+      "LES. ANA, anti-DNA, C3/C4, urine e creatinina, beta-HCG. Idrossiclorochina 200 mg. Contraccezione documentata prima di metotrexato o micofenolato, che qui non sono il primo farmaco. Non NGS. Follow-up di proteinuria e complemento.",
     goldStandardPath: [
       "anamnesi-lupus",
       "ana",

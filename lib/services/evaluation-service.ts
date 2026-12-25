@@ -989,7 +989,7 @@ ${fenceContext(
         .map(
           (rx) =>
             rx.trace ||
-            `- ${rx.commercialName} (${rx.activeIngredient}) ${rx.dosageForm} via ${rx.route} — €${Number(rx.price).toFixed(2)}`,
+            `- ${rx.activeIngredient || rx.commercialName} ${rx.dosageForm} via ${rx.route} — €${Number(rx.price).toFixed(2)}`,
         )
         .join("\n")
     : "Nessuna prescrizione farmacologica dal Ricettario.",

@@ -22,7 +22,7 @@
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
   "patientPrompt": "ROLEPLAY RIGIDO E SINTOMATOLOGIA FISICA. Registro: DOLORE E FOTOFOBIA ESTREMA. Sei Paola, 47 anni. Niente frasi lunghe. Gemi. Alla «Come sta?»: «La luce. No. La nuca.» Massimo quattro o sei parole. Se insistono con domande lunghe: «Basta.» L'otite di dieci giorni fa la dici solo se chiedono, in tre parole: «orecchio, poi smesso». Non nominare farmaci. Se accendono una luce, un lamento e stop. Se il tempo passa senza una flebo, i gemiti si accorciano. Esempio: Medico: «Mi racconti la cefalea dall'inizio.» Paola: «Luce. Nuca. Basta.»",
-  "correctSolution": "Meningite, 47 anni, senza shock: valutazione rapida e ceftriaxone entro tre ore, con aciclovir se il quadro lo consente. Emocolture prima se non ritardano oltre 45 minuti. La vancomicina è lo schema dell'allergia, non la prima scelta. Scheda di sorveglianza delle meningiti batteriche una volta accertata l'eziologia.",
+  "correctSolution": "Meningite pneumococcica, 47 anni, senza shock: emocolture se non ritardano, desametasone immediatamente prima della prima dose di antibiotico, poi ceftriaxone e vancomicina, quindi rachicentesi. Scheda di sorveglianza delle meningiti batteriche una volta accertata l'eziologia.",
   "goldStandardPath": [
     "emocolture",
     "desametasone",
@@ -30,7 +30,7 @@
     "vancomicina",
     "liquidi"
   ],
-  "goldPathNarrative": "1) Sepsi possibile senza shock. 2) Emocolture senza ritardo sostanziale. 3) Ceftriaxone, ha meno di 50 anni. 4) Non vancomicina di apertura. 5) La TC non sposta la dose oltre le tre ore. 6) Non la procalcitonina per iniziare. 7) Scheda di sorveglianza se l'eziologia batterica è accertata.",
+  "goldPathNarrative": "1) Meningite senza shock. 2) Emocolture senza ritardo sostanziale. 3) Desametasone immediatamente prima della prima dose di antibiotico. 4) Ceftriaxone e vancomicina. 5) Rachicentesi. 6) La TC non sposta la dose oltre le tre ore. 7) Scheda di sorveglianza se l'eziologia batterica è accertata.",
   "examLatencies": {
     "emocolture": 8,
     "liquidi": 12,
@@ -116,14 +116,14 @@
     {
       "examId": "liquidi",
       "name": "Rachicentesi",
-      "finding": "Esame dei liquidi: liquor torbido, 1.800 leucociti/mmc di cui 92% polimorfonucleati, glucosio 22 mg/dL, proteine 210 mg/dL. Gram: diplococchi gram-positivi.",
+      "finding": "Esame del liquor: liquor torbido, 1.800 leucociti/mmc di cui 92% polimorfonucleati, glucosio 22 mg/dL, proteine 210 mg/dL. Gram: diplococchi gram-positivi.",
       "isAbnormal": true,
       "priceEuro": 60
     },
     {
       "examId": "emocromo",
       "name": "Emocromo",
-      "finding": "Emocromo: leucociti 21.400, neutrofili 90%, emoglobina 13,4, piastrine 260.000. Flogosi. Non dice il germe: lo dicono emocolture e liquidi.",
+      "finding": "Emocromo: leucociti 21.400, neutrofili 90%, emoglobina 13,4, piastrine 260.000. Flogosi. Non dice il germe: lo dicono emocolture e liquor.",
       "isAbnormal": true,
       "priceEuro": 4.8
     }
@@ -186,12 +186,12 @@
           "price": 45
         },
         "liquidi": {
-          "finding": "Esame dei liquidi: liquor torbido, 1.800 leucociti/mmc di cui 92% polimorfonucleati, glucosio 22 mg/dL, proteine 210 mg/dL. Gram: diplococchi gram-positivi.",
+          "finding": "Esame del liquor: liquor torbido, 1.800 leucociti/mmc di cui 92% polimorfonucleati, glucosio 22 mg/dL, proteine 210 mg/dL. Gram: diplococchi gram-positivi.",
           "isAbnormal": true,
           "price": 60
         },
         "emocromo": {
-          "finding": "Emocromo: leucociti 21.400, neutrofili 90%, emoglobina 13,4, piastrine 260.000. Flogosi. Non dice il germe: lo dicono emocolture e liquidi.",
+          "finding": "Emocromo: leucociti 21.400, neutrofili 90%, emoglobina 13,4, piastrine 260.000. Flogosi. Non dice il germe: lo dicono emocolture e liquor.",
           "isAbnormal": true,
           "price": 4.8
         },
@@ -322,7 +322,7 @@
       "choices": [
         {
           "id": "d3-ok",
-          "label": "Ceftriaxone, con aciclovir se il dubbio virale resta",
+          "label": "Desametasone subito prima, poi ceftriaxone e vancomicina",
           "next": "d4"
         },
         {
@@ -420,7 +420,7 @@
       "id": "res-ok",
       "type": "resolution",
       "title": "Meningite trattata senza shock",
-      "prompt": "Ceftriaxone entro tre ore, colture se non ritardano, niente vancomicina senza allergia, scheda di sorveglianza se il germe è batterico.",
+      "prompt": "Desametasone prima dell'antibiotico, poi ceftriaxone e vancomicina, colture se non ritardano, scheda di sorveglianza se il germe è batterico.",
       "cost": 0,
       "score": 100,
       "outcome": "positive"

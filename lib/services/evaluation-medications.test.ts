@@ -258,4 +258,56 @@ describe("evaluateTherapyAppropriateness", () => {
     assert.equal(scored.breakdown.therapy?.score, 100);
     assert.equal(scored.score, 20);
   });
+
+  it("matches DCI labels, case-insensitive associations, and legacy brand aliases", () => {
+    const result = evaluateTherapyAppropriateness({
+      baselineExamFindings: {
+        therapyMatrix: {
+          indicated: [
+            {
+              id: "amox-clav",
+              label: "Amoxicillina/Acido clavulanico",
+              aliases: ["augmentin"],
+            },
+            {
+              id: "asa",
+              label: "Acido acetilsalicilico",
+              aliases: ["aspirina", "cardioaspirin"],
+            },
+          ],
+        },
+      },
+      prescriptions: [
+        rx({
+          id: "amox",
+          commercialName: "Amoxicillina + Acido clavulanico",
+          activeIngredient: "AMOXICILLINA + ACIDO CLAVULANICO",
+        }),
+        rx({
+          id: "asa",
+          commercialName: "Cardioaspirin",
+          activeIngredient: "Acido acetilsalicilico",
+        }),
+      ],
+    });
+
+    assert.equal(result.indicatedMet, 2);
+    assert.equal(result.omitted.length, 0);
+    assert.equal(result.score, 100);
+    assert.match(result.correct[0]?.matchedPrescription ?? "", /amoxicillina/i);
+    assert.doesNotMatch(result.correct[0]?.matchedPrescription ?? "", /augmentin/i);
+    assert.equal(result.correct[1]?.matchedPrescription, "Acido acetilsalicilico");
+  });
+
+  it("never publishes a commercial name as the matched prescription label", () => {
+    const result = evaluateTherapyAppropriateness({
+      baselineExamFindings: {
+        therapyMatrix: {
+          indicated: [{ id: "furosemide", label: "Furosemide", aliases: ["furosemide", "lasix"] }],
+        },
+      },
+      prescriptions: [rx({ id: "lasix", commercialName: "Lasix", activeIngredient: "Furosemide" })],
+    });
+    assert.equal(result.correct[0]?.matchedPrescription, "Furosemide");
+  });
 });

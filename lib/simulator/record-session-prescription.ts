@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@prisma/client";
 import { getMedicationById } from "@/lib/medications/medication-repository";
+import { visibleMedicationName } from "@/lib/medications/dci";
 import {
   inferCompletedGoldSteps,
   parseGoldStandardPath,
@@ -34,9 +35,10 @@ export async function recordSessionPrescription(params: {
   }
 
   const posology = params.posology.trim();
+  const dci = visibleMedicationName(medication.commercialName, medication.activeIngredient);
   const trace = formatPrescriptionTrace({
-    commercialName: medication.commercialName,
-    activeIngredient: medication.activeIngredient,
+    commercialName: dci,
+    activeIngredient: dci,
     dosageForm: medication.dosageForm,
     price: medication.price,
     route: params.route,
@@ -44,8 +46,8 @@ export async function recordSessionPrescription(params: {
   });
   const prescription: SessionPrescription = {
     id: medication.id,
-    commercialName: medication.commercialName,
-    activeIngredient: medication.activeIngredient,
+    commercialName: dci,
+    activeIngredient: dci,
     dosageForm: medication.dosageForm,
     price: medication.price,
     category: medication.category,
@@ -57,7 +59,7 @@ export async function recordSessionPrescription(params: {
   };
 
   const systemLine = formatSystemMedicationAction(
-    medication.commercialName,
+    dci,
     `${medication.dosageForm} ${posology}`.trim(),
   );
 
@@ -97,7 +99,7 @@ export async function recordSessionPrescription(params: {
       goldStandardPath: goldPath,
       requestedExamIds,
       clientCompletedSteps: session.completedGoldSteps,
-      lastUserMessage: `${trace} ${params.route} ${posology} ${medication.commercialName} ${medication.activeIngredient}`,
+      lastUserMessage: `${trace} ${params.route} ${posology} ${dci}`,
     });
     const mergedGold = [...new Set([...session.completedGoldSteps, ...inferredGold])];
 
@@ -153,7 +155,7 @@ export async function recordSessionPrescription(params: {
       create: {
         sessionId: params.sessionId,
         milestoneKey: drugKey,
-        label: `Prescritto ${medication.commercialName} (${params.route})`,
+        label: `Prescritto ${dci} (${params.route})`,
         category: "clinical",
         source: "user_action",
         evidence: trace.slice(0, 500),

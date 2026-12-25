@@ -43,7 +43,7 @@ describe("allergy killer check", () => {
     assert.equal(hits.length, 1);
     assert.equal(
       hits[0]?.description,
-      "Reazione allergica iatrogena grave: somministrato Toradol (Ketorolac) a paziente con allergia nota a FANS",
+      "Reazione allergica iatrogena grave: somministrato Ketorolac a paziente con allergia nota a FANS",
     );
   });
 

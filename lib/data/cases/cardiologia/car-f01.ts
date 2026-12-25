@@ -147,7 +147,7 @@ export const CAR_F01: ClinicalCase = {
       id: "aq_farmaci",
       prompt: "Farmaci in uso (antiipertensivi, antiaggreganti, anticoagulanti, nitrati)",
       critical: true,
-      expectedKeywords: ["farmaci", "terapia", "assume", "pillol", "aspirina", "cardioaspirin"],
+      expectedKeywords: ["farmaci", "terapia", "assume", "pillol", "aspirina", "cardioaspirin", "acetilsalicilico"],
       rationale: "Baseline farmacologica prima di DAPT e sala di emodinamica.",
     },
     {
@@ -163,7 +163,7 @@ export const CAR_F01: ClinicalCase = {
       prompt:
         "Controindicazioni / cautela ad antiaggregazione (DAPT): sanguinamento attivo, ulcera peptica attiva, allergia ASA/P2Y12",
       critical: true,
-      expectedKeywords: ["sanguinamento", "ulcera", "allergia", "aspirina", "melena", "emorragia"],
+      expectedKeywords: ["sanguinamento", "ulcera", "allergia", "aspirina", "acetilsalicilico", "melena", "emorragia"],
       rationale: "Prerequisito obbligatorio prima della DAPT — tutela medico-legale e sicurezza prescrittiva.",
     },
   ],

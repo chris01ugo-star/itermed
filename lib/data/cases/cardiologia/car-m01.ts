@@ -161,7 +161,7 @@ export const CAR_M01: ClinicalCase = {
       id: "aq_farmaci_attuali",
       prompt: "Farmaci in uso (antiaggreganti, anticoagulanti, metformina, SGLT2i, nitrati)",
       critical: true,
-      expectedKeywords: ["farmaci", "terapia", "aspirina", "metformina", "assume", "cardioaspirin"],
+      expectedKeywords: ["farmaci", "terapia", "aspirina", "metformina", "assume", "cardioaspirin", "acetilsalicilico"],
       rationale: "Baseline farmacologica per DAPT, contrasto iodato e consenso alla procedura invasiva.",
     },
     {

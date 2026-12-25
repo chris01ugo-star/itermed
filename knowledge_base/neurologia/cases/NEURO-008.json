@@ -287,7 +287,7 @@
       "choices": [
         {
           "id": "d4-ok",
-          "label": "Antiaggregante quotidiano di lunga durata: dipiridamolo a rilascio prolungato piu aspirina come prima scelta ragionevole, oppure clopidogrel, oppure aspirina da sola. Non l'anticoagulante",
+          "label": "Antiaggregante quotidiano di lunga durata: dipiridamolo a rilascio prolungato piu acido acetilsalicilico come prima scelta ragionevole, oppure clopidogrel, oppure acido acetilsalicilico da solo. Non l'anticoagulante",
           "next": "d5"
         },
         {

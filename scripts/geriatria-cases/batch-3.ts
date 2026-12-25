@@ -268,7 +268,7 @@ export const batch3: Spec[] = [
     n: 14,
     title: "Caduta in paziente anticoagulato",
     description:
-      "Luigi Romano, 82 anni, in apixaban, è caduto, ha un ematoma dello scalpo, è lucido, la TC dopo la caduta è negativa, nessun segno focale. Assume anche ibuprofene da una settimana per la schiena. Beers: in chi è anticoagulato, FANS e aspirina possono prolungare il sanguinamento. Il ketorolac è da evitare nell'anziano. La prevenzione della caduta è la revisione dei farmaci che aumentano le cadute e l'ambiente, non l'Aloperidolo e non le sponde abituali. Una seconda TC, da lucido e senza segno nuovo, non è il passo successivo.",
+      "Luigi Romano, 82 anni, in apixaban, è caduto, ha un ematoma dello scalpo, è lucido, la TC dopo la caduta è negativa, nessun segno focale. Assume anche ibuprofene da una settimana per la schiena. Beers: in chi è anticoagulato, FANS e acido acetilsalicilico possono prolungare il sanguinamento. Il ketorolac è da evitare nell'anziano. La prevenzione della caduta è la revisione dei farmaci che aumentano le cadute e l'ambiente, non l'Aloperidolo e non le sponde abituali. Una seconda TC, da lucido e senza segno nuovo, non è il passo successivo.",
     difficulty: "MEDIUM",
     matrixDifficulty: "INTERMEDIATE",
     frequencyCategory: "HIGH",
@@ -293,13 +293,13 @@ export const batch3: Spec[] = [
       "La TC dopo la caduta è negativa e lui è lucido. VMD e MMSE confermano l'autonomia. Si sospende il FANS, inappropriato in corso di anticoagulante, e il diazepam che favorisce le cadute. Si scrive il piano. Non si ripete la TC e non si contiene.",
     examLatencies: { "anamnesi-caduta": 10, "valutazione-geriatrica": 45, mmse: 30, "azione-fans": 10, "azione-diazepam": 5, "azione-piano": 10, "azione-no-tc": 5 },
     anamnesisQuestions: [
-      q("aq-fans", "Assume un antinfiammatorio insieme all'anticoagulante?", ["ibuprofene", "apixaban"], "Beers segnala il rischio di sanguinamento di FANS e aspirina in chi è anticoagulato."),
+      q("aq-fans", "Assume un antinfiammatorio insieme all'anticoagulante?", ["ibuprofene", "apixaban"], "Beers segnala il rischio di sanguinamento di FANS e acido acetilsalicilico in chi è anticoagulato."),
       q("aq-tc", "La TC dopo questa caduta è già negativa?", ["negativa", "fatta"], "Senza segno nuovo non si ripete."),
       q("aq-sedativo", "Il diazepam c'entra con la caduta?", ["diazepam", "intontito"], "La benzodiazepina a lunga emivita aumenta le cadute."),
     ],
     physicalSummary: "Lucido, ematoma piccolo, nessun deficit focale, dolore lombare meccanico.",
     citations: [
-      { chunkId: "geria-014-beers", source: "Criteri di Beers, coagulazione e ketorolac", quote: "Nei disturbi della coagulazione o in terapia anticoagulante, aspirina, FANS, dipiridamolo, ticlopidina e clopidogrel possono prolungare il sanguinamento. Il ketorolac andrebbe evitato nell'anziano." },
+      { chunkId: "geria-014-beers", source: "Criteri di Beers, coagulazione e ketorolac", quote: "Nei disturbi della coagulazione o in terapia anticoagulante, acido acetilsalicilico, FANS, dipiridamolo, ticlopidina e clopidogrel possono prolungare il sanguinamento. Il ketorolac andrebbe evitato nell'anziano." },
       { chunkId: "geria-014-bellelli", source: "Bellelli, Rivista SIMG 2020", quote: "Il neuroimaging è indicato nei pazienti con storia di recente caduta, se si sospettano eventi cerebrovascolari o infettivi, o se la coscienza è ridotta con segni focali. La contenzione fisica è da proscrivere." },
     ],
     indicators: ["FANS sospeso in corso di anticoagulante.", "Diazepam sospeso. Piano cadute scritto.", "TC non ripetuta.", "Niente aloperidolo e niente contenzione."],

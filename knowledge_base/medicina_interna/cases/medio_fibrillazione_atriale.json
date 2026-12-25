@@ -23,12 +23,12 @@
   "timeLimitMinutes": 35,
   "patientDeteriorationThreshold": 15,
   "patientPrompt": "Mi chiamo Sergio, ho 72 anni. Da due giorni il cuore va in modo irregolare e ho paura che sia un infarto, anche se il petto non mi fa male. Ho la pressione alta e il diabete, prendo le medicine ma non ricordo i nomi. Non ho mai avuto un ictus e non porto valvole. Se mi dice che cosa succede, me lo dica in modo chiaro e mi chieda che cosa mi spaventa.",
-  "correctSolution": "Nota 97: l'anticoagulazione nella FANV è indicata in tutti i pazienti con CHA2DS2-VASc almeno 2 se uomini e almeno 3 se donne. Sergio è uomo, punteggio 3. AVK e DOAC sono gli unici farmaci di provata efficacia per la prevenzione di ictus ed embolia arteriosa. I quattro DOAC (dabigatran, rivaroxaban, apixaban, edoxaban) sono considerati sovrapponibili nella FANV. Gli AVK sono in genere preferibili se il VFG è sotto 15 mL/min o se ci sono farmaci che interferiscono con i DOAC, e sono l'unico anticoagulante per protesi meccanica o fibrillazione valvolare (stenosi mitralica moderata o grave). Qui non ci sono protesi meccanica né stenosi mitralica, e il referto non mostra un VFG sotto 15. Se si sceglie un AVK, l'INR nella FANV va tenuto fra 2 e 3. Un'emorragia maggiore in atto sconsiglia fortemente l'inizio: qui non c'è. L'aspirina non è tra i farmaci di provata efficacia. I testi non indicano un beta-bloccante.",
+  "correctSolution": "Nota 97: l'anticoagulazione nella FANV è indicata in tutti i pazienti con CHA2DS2-VASc almeno 2 se uomini e almeno 3 se donne. Sergio è uomo, punteggio 3. AVK e DOAC sono gli unici farmaci di provata efficacia per la prevenzione di ictus ed embolia arteriosa. I quattro DOAC (dabigatran, rivaroxaban, apixaban, edoxaban) sono considerati sovrapponibili nella FANV. Gli AVK sono in genere preferibili se il VFG è sotto 15 mL/min o se ci sono farmaci che interferiscono con i DOAC, e sono l'unico anticoagulante per protesi meccanica o fibrillazione valvolare (stenosi mitralica moderata o grave). Qui non ci sono protesi meccanica né stenosi mitralica, e il referto non mostra un VFG sotto 15. Se si sceglie un AVK, l'INR nella FANV va tenuto fra 2 e 3. Un'emorragia maggiore in atto sconsiglia fortemente l'inizio: qui non c'è. L'acido acetilsalicilico non è tra i farmaci di provata efficacia. I testi non indicano un beta-bloccante.",
   "goldStandardPath": [
     "ecg",
     "creat-urea-gfr"
   ],
-  "goldPathNarrative": "ECG per confermare la fibrillazione. Punteggio 3 con la tabella della Nota 97. Anticoagulazione, DOAC o AVK, non l'aspirina. Escludere protesi meccanica, stenosi mitralica moderata o grave e VFG sotto 15 prima di un DOAC. Niente coronarografia: non c'è dolore toracico e la Nota 97 non la indica.",
+  "goldPathNarrative": "ECG per confermare la fibrillazione. Punteggio 3 con la tabella della Nota 97. Anticoagulazione, DOAC o AVK, non l'acido acetilsalicilico. Escludere protesi meccanica, stenosi mitralica moderata o grave e VFG sotto 15 prima di un DOAC. Niente coronarografia: non c'è dolore toracico e la Nota 97 non la indica.",
   "examLatencies": {
     "ecg": 10,
     "creat-urea-gfr": 60,
@@ -251,11 +251,12 @@
       "inappropriate": [
         {
           "id": "aspirina",
-          "label": "Aspirina al posto dell'anticoagulante",
+          "label": "Acido acetilsalicilico al posto dell'anticoagulante",
           "aliases": [
-            "aspirina",
             "acido acetilsalicilico",
-            "cardioaspirina"
+            "aspirina",
+            "cardioaspirina",
+            "asa"
           ]
         }
       ]
@@ -351,7 +352,7 @@
         },
         {
           "id": "d2-bad",
-          "label": "Solo aspirina, perché il punteggio è sotto 4 e la tabella chiama basso o moderato il rischio fino a 4",
+          "label": "Solo acido acetilsalicilico, perché il punteggio è sotto 4 e la tabella chiama basso o moderato il rischio fino a 4",
           "next": "res-d2"
         }
       ]
@@ -360,8 +361,8 @@
       "id": "res-d2",
       "type": "resolution",
       "phase": "screening",
-      "title": "Aspirina al posto dell'anticoagulante",
-      "prompt": "La Nota 97 dice che l'anticoagulazione dovrà essere instaurata in tutti gli uomini con punteggio almeno 2. AVK e DOAC sono gli unici farmaci di provata efficacia. L'aspirina non è in quell'elenco. La dicitura basso o moderato fino a 4 non cancella la soglia del 2.",
+      "title": "Acido acetilsalicilico al posto dell'anticoagulante",
+      "prompt": "La Nota 97 dice che l'anticoagulazione dovrà essere instaurata in tutti gli uomini con punteggio almeno 2. AVK e DOAC sono gli unici farmaci di provata efficacia. L'acido acetilsalicilico non è in quell'elenco. La dicitura basso o moderato fino a 4 non cancella la soglia del 2.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",
@@ -532,7 +533,7 @@
       "type": "resolution",
       "phase": "follow-up",
       "title": "Percorso coerente con i testi",
-      "prompt": "FANV con CHA2DS2-VASc 3: anticoagulazione con AVK o con uno dei quattro DOAC, INR 2-3 se AVK, niente aspirina e niente DOAC se VFG sotto 15 o valvola meccanica.",
+      "prompt": "FANV con CHA2DS2-VASc 3: anticoagulazione con AVK o con uno dei quattro DOAC, INR 2-3 se AVK, niente acido acetilsalicilico e niente DOAC se VFG sotto 15 o valvola meccanica.",
       "cost": 0,
       "score": 100,
       "outcome": "positive"

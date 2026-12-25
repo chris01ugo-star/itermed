@@ -313,7 +313,7 @@
       "type": "decision",
       "phase": "follow-up",
       "title": "Imaging prima dell'antiaggregante",
-      "prompt": "Sono passate poche ore dal farmaco. Vogliono aspirina subito, senza aspettare la TC o la RM delle 24 ore.",
+      "prompt": "Sono passate poche ore dal farmaco. Vogliono acido acetilsalicilico subito, senza aspettare la TC o la RM delle 24 ore.",
       "cost": 0,
       "score": 12,
       "choices": [
@@ -324,7 +324,7 @@
         },
         {
           "id": "d5-bad",
-          "label": "Inizi l'aspirina ora, senza quell'imaging",
+          "label": "Inizi l'acido acetilsalicilico ora, senza quell'imaging",
           "next": "res-d5"
         }
       ]

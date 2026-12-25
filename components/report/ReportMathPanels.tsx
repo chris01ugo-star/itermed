@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { cn } from "@/app/utils/cn";
+import { visibleMedicationName } from "@/lib/medications/dci";
 
 export type WaterfallStepView = {
   label: string;
@@ -131,7 +132,7 @@ export function ClinicalMatrixPanel({ matrix }: { matrix: ClinicalMatrixView }) 
           <MatrixList
             done={(matrix.therapies?.prescribed ?? []).map(
               (rx) =>
-                `${rx.commercialName} · ${rx.route || "via n.d."} · ${rx.posology || "posologia n.d."} · SSN ${Number(rx.price ?? 0).toFixed(2)}€`,
+                `${visibleMedicationName(rx.commercialName, undefined)} · ${rx.route || "via n.d."} · ${rx.posology || "posologia n.d."} · SSN ${Number(rx.price ?? 0).toFixed(2)}€`,
             )}
             missing={matrix.therapies?.omittedIndicated ?? []}
             doneLabel="Farmaci prescritti"
