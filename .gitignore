@@ -48,6 +48,10 @@ skills-lock.json
 # vercel
 .vercel
 
+# read-only case audit outputs
+/audit-cases-report.json
+/audit-cases-report.md
+
 # typescript
 *.tsbuildinfo
 next-env.d.ts
