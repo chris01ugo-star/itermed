@@ -45,7 +45,19 @@ const gpt6 = createOpenAI({
       const body = JSON.parse(init.body) as Gpt6RequestBody;
       const requestUrl =
         typeof input === "string" ? input : input instanceof URL ? input.toString() : input.url;
-      return fetch(input, { ...init, body: JSON.stringify(rewriteGpt6ChatBody(body, requestUrl)) });
+      const rewritten = rewriteGpt6ChatBody(body, requestUrl);
+      const response = await fetch(input, { ...init, body: JSON.stringify(rewritten) });
+      // gpt-6-luna may reject temperature together with reasoning_effort=none.
+      // Retry once without temperature so patient chat does not crash.
+      if (response.status === 400 && rewritten.temperature != null) {
+        const detail = await response.clone().text();
+        if (/temperature/i.test(detail)) {
+          const withoutTemperature = { ...rewritten };
+          delete withoutTemperature.temperature;
+          return fetch(input, { ...init, body: JSON.stringify(withoutTemperature) });
+        }
+      }
+      return response;
     } catch {
       return fetch(input, init);
     }

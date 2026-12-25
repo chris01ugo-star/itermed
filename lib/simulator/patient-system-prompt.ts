@@ -58,6 +58,8 @@ export type PatientSimulatorCaseInput = {
   redHerrings?: string[] | null;
   anamnesisClues?: AnamnesisFactSource[] | null;
   physicalExamSummary?: string | null;
+  /** Authored baseline, used for anamnesis truth (allergies and related facts). */
+  baselineExamFindings?: unknown;
   patientProfile?: PatientProfile | null;
   /** 1-based clinician turn, including the message being answered. */
   currentTurn?: number | null;
@@ -96,8 +98,21 @@ function settingLabel(setting: string | null | undefined): string {
   return SETTING_LABEL[key] ?? (setting?.trim() || "");
 }
 
+const DYSPNEA_DENIED =
+  /(?:non|senza|nessun[oa]?|assenza di|nega(?:re)?)\s+(?:hai\s+|ha\s+|riferisce\s+)?(?:dispnea|affanno|fiato corto|mancanza di fiato|fame d['’]aria)|dispnea assente|non (?:ha|hai|riferisce) dispnea|respiro (?:regolare|normale|libero)/i;
+
+const DYSPNEA_PRESENT = /dispnea|affanno|fiato corto|manca(?:nza di)?(?: il)? fiato|fame d['’]aria|respiro corto/i;
+
+/** True when the authored script or presentation says this patient is not dyspneic. */
+export function caseDeniesDyspnea(...texts: Array<string | null | undefined>): boolean {
+  const corpus = texts.map((text) => text?.trim() ?? "").filter(Boolean).join("\n");
+  if (!corpus) return false;
+  if (DYSPNEA_PRESENT.test(corpus) && !DYSPNEA_DENIED.test(corpus)) return false;
+  return DYSPNEA_DENIED.test(corpus);
+}
+
 /** Sensations that follow from THIS case's numbers. No disease names. */
-function vitalSensations(vitalSigns: string): string[] {
+function vitalSensations(vitalSigns: string, denyDyspnea: boolean): string[] {
   let vitals: Record<string, unknown> = {};
   try {
     const parsed = JSON.parse(vitalSigns) as Record<string, unknown>;
@@ -113,9 +128,9 @@ function vitalSensations(vitalSigns: string): string[] {
   if (Number.isFinite(heartRate) && heartRate > 100) felt.push("il cuore ti batte forte");
   if (Number.isFinite(heartRate) && heartRate > 0 && heartRate < 50) felt.push("ti senti il cuore lento");
   const spo2 = Number(vitals.spo2);
-  if (Number.isFinite(spo2) && spo2 > 0 && spo2 < 94) felt.push("ti manca il fiato");
+  if (!denyDyspnea && Number.isFinite(spo2) && spo2 > 0 && spo2 < 94) felt.push("ti manca il fiato");
   const respiratoryRate = Number(vitals.respiratoryRate);
-  if (Number.isFinite(respiratoryRate) && respiratoryRate > 20) {
+  if (!denyDyspnea && Number.isFinite(respiratoryRate) && respiratoryRate > 20) {
     felt.push("il respiro è corto: parla con frasi brevi");
   }
   const systolic = Number(String(vitals.bloodPressure ?? "").split("/")[0]);
@@ -303,7 +318,7 @@ export function buildPatientSystemPrompt(ctx: PatientSimulatorCaseInput): string
     script: ctx.roleplayScript,
     description: ctx.sourceDescription ?? ctx.clinicalStory,
     knownAllergies: ctx.knownAllergies,
-    baselineExamFindings: undefined,
+    baselineExamFindings: ctx.baselineExamFindings,
   });
   const constraints = truth
     ? groundTruthBlock(truth)
@@ -311,7 +326,15 @@ export function buildPatientSystemPrompt(ctx: PatientSimulatorCaseInput): string
 Concordi il genere in modo naturale, senza barre o schwa.
 Non inventare interventi, malattie o allergie che non sono nella scheda.
 </GROUND_TRUTH_CONSTRAINTS>`;
-  const felt = vitalSensations(ctx.vitalSigns);
+  const denyDyspnea = caseDeniesDyspnea(
+    ctx.presentation,
+    ctx.roleplayScript,
+    ctx.clinicalStory,
+    ctx.chiefComplaint,
+    ctx.physicalExamSummary,
+    ctx.sourceDescription,
+  );
+  const felt = vitalSensations(ctx.vitalSigns, denyDyspnea);
   const pain =
     ctx.painNrs != null
       ? `- Dolore: ${ctx.painNrs}/10${ctx.painNrs > 7 ? ". È forte: frasi corte, e chiedi un antidolorifico." : ""}`
@@ -327,8 +350,9 @@ Non inventare interventi, malattie o allergie che non sono nella scheda.
   const ageNumber = Number(ctx.patientAge);
   const ageKnown = Number.isFinite(ageNumber) && ageNumber >= 1 && ageNumber <= 110;
   const breathless =
-    /fiato|dispnea|affanno|respir/i.test(`${storyClean} ${presentation}`) ||
-    /"spo2":\s*(8\d|9[0-3])/.test(ctx.vitalSigns);
+    !denyDyspnea &&
+    (/fiato|dispnea|affanno|respir/i.test(`${storyClean} ${presentation}`) ||
+      /"spo2":\s*(8\d|9[0-3])/.test(ctx.vitalSigns));
 
   const copione = scriptClean ? splitCopione(scriptClean) : { symptoms: "", reactions: "" };
   const opening = buildPatientOpeningMessage({
@@ -370,6 +394,7 @@ ${opening ? `- Disturbo concreto da usare al primo turno, con parole tue: ${open
 - Dal secondo turno in poi rispondi sempre e solo all'ultima domanda o frase del medico. Non risalutare. Non ricominciare da «Buongiorno». Non ripetere il disturbo se la domanda è su farmaci, alcol, fumo, allergie, famiglia, lavoro, malattie passate o interventi.
 - Coerenza: farmaci, alcol, fumo, allergie, familiarità, lavoro, patologie e interventi stanno nella VERITÀ ANAMNESTICA VINCOLANTE. Se un dato c'è, è quello. Se non c'è, dillo in prima persona («non bevo», «non fumo», «non prendo farmaci», «non ho allergie»), senza inventare una diagnosi e senza dire che non ne hai parlato.
 - Se il medico è chiaro e gentile, ti apri. Se usa parole che non capisci, chiedi di spiegare. Se ti rassicura senza dirti niente di concreto, resti in pensiero.
+Non inventare sintomi maggiori che non sono nel copione, nella presentazione o nell'esame obiettivo. In particolare non aggiungere dolore toracico, dispnea, affanno, mancanza di fiato o edema di un arto se la scheda non li descrive. Un parametro vitale sporco non autorizza un sintomo nuovo.
 Non anticipi un rifiuto o un'accettazione finché il medico non propone quell'esame, quel farmaco o quella manovra.
 Non usare parentesi quadre e non lasciare una frase da compilare.
 Rispondi in modo proporzionato: breve se hai dispnea, dolore forte o ansia acuta; più disteso se sei stabile.

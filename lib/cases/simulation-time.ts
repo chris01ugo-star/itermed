@@ -213,20 +213,131 @@ export function isGoldStandardMet(
   return goldStandardPath.every((step) => done.has(normalizeStepId(step)));
 }
 
+function latencyForExam(examId: string, examLatencies: ExamLatenciesMap): number | null {
+  const key = normalizeStepId(examId);
+  const direct = examLatencies[key];
+  if (direct != null) return direct;
+  const fuzzy = Object.entries(examLatencies).find(([k]) => key.includes(k) || k.includes(key));
+  return fuzzy?.[1] ?? null;
+}
+
+/** Sum of authored latencies for gold-path exams. Non-exam steps (consenso) add nothing. */
+export function sumGoldStandardExamLatencies(
+  goldStandardPath: string[],
+  examLatencies: ExamLatenciesMap,
+): number {
+  let total = 0;
+  const seen = new Set<string>();
+  for (const step of goldStandardPath) {
+    const key = normalizeStepId(step);
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const latency = latencyForExam(step, examLatencies);
+    if (latency != null) total += latency;
+  }
+  return total;
+}
+
+/**
+ * Minutes that can trigger deterioration.
+ * Gold-path exam turnaround is physiological workup time, not clinician delay.
+ */
+export function computeDeteriorationElapsedMinutes(
+  requestedExamIds: string[],
+  examLatencies: ExamLatenciesMap,
+  goldStandardPath: string[],
+  fallbackMinutes = 5,
+): number {
+  const goldKeys = goldStandardPath.map(normalizeStepId);
+  const extra = requestedExamIds.filter((examId) => {
+    const key = normalizeStepId(examId);
+    return !goldKeys.some((gold) => examOrderMatchesGoldStep(key, gold));
+  });
+  return computeElapsedMinutesFromExams(extra, examLatencies, fallbackMinutes);
+}
+
+export type DeteriorationCaseContext = {
+  presentation?: string | null;
+  description?: string | null;
+  patientPrompt?: string | null;
+  setting?: string | null;
+  physicalExamSummary?: string | null;
+  chiefComplaint?: string | null;
+};
+
+function deteriorationNarrative(context: DeteriorationCaseContext | undefined): string[] {
+  const corpus = [
+    context?.presentation,
+    context?.description,
+    context?.patientPrompt,
+    context?.physicalExamSummary,
+    context?.chiefComplaint,
+    context?.setting,
+  ]
+    .map((part) => part?.trim() ?? "")
+    .filter(Boolean)
+    .join(" ");
+
+  if (/dispnea|affanno|fiato|iposs|desatur|insufficienza respir/i.test(corpus)) {
+    return [
+      "- Il respiro diventa più faticoso e le frasi si spezzano, in linea con l'affanno già presente",
+      "- I sintomi respiratori e l'ansia aumentano; non inventare un quadro diverso da quello della scheda",
+    ];
+  }
+  if (/palpit|cardiopalmo|battito|fibrill|aritm|tachicard/i.test(corpus)) {
+    return [
+      "- Il battito irregolare o accelerato si fa più pesante, con debolezza e irrequietezza",
+      "- Resta sul cardiopalmo e sull'astenia della scheda; non aggiungere dolore anginoso o edema se non erano già presenti",
+    ];
+  }
+  if (/sincope|sven|lipotim|perdita di coscienza/i.test(corpus)) {
+    return [
+      "- Ti senti più instabile, con testa vuota e paura di svenire di nuovo",
+      "- Resta sul quadro sincopale della scheda; non trasformarlo in insufficienza respiratoria",
+    ];
+  }
+  if (/dolore torac|oppress|petto|angina/i.test(corpus)) {
+    return [
+      "- Il fastidio o l'oppressione al petto aumenta, insieme all'ansia",
+      "- Descrivi solo i sintomi già presenti nella scheda, con intensità maggiore",
+    ];
+  }
+  if (/dolore|algie|colica/i.test(corpus)) {
+    return [
+      "- Il dolore già descritto diventa più intenso e fatichi a stare fermo",
+      "- Non aggiungere sintomi maggiori assenti dalla presentazione",
+    ];
+  }
+  return [
+    "- I sintomi con cui ti sei presentato peggiorano in modo coerente con la scheda",
+    "- Non introdurre dispnea, dolore toracico o edema se non erano già nel copione",
+  ];
+}
+
 export function buildDeteriorationInstruction(params: {
   elapsedMinutes: number;
   threshold: number | null | undefined;
   goldStandardMet: boolean;
+  goldStandardPath?: string[];
+  examLatencies?: ExamLatenciesMap;
+  caseContext?: DeteriorationCaseContext;
 }): string | null {
   const { elapsedMinutes, threshold, goldStandardMet } = params;
-  if (!threshold || goldStandardMet || elapsedMinutes < threshold) return null;
+  // A positive authored threshold is the explicit evolutionary-risk flag.
+  if (!threshold || threshold <= 0 || goldStandardMet) return null;
+  const goldFloor = sumGoldStandardExamLatencies(
+    params.goldStandardPath ?? [],
+    params.examLatencies ?? {},
+  );
+  const effectiveThreshold = Math.max(threshold, goldFloor);
+  if (elapsedMinutes <= effectiveThreshold) return null;
 
+  const narrative = deteriorationNarrative(params.caseContext).join("\n");
   return `
-**DETERIORAMENTO CLINICO ATTIVO (tempo simulato: ${elapsedMinutes} min — soglia ${threshold} min superata senza azioni salvavita dal Gold Standard):**
+**DETERIORAMENTO CLINICO ATTIVO (tempo simulato: ${elapsedMinutes} min — soglia ${effectiveThreshold} min superata senza azioni salvavita dal Gold Standard):**
 Il paziente sta peggiorando progressivamente. DEVI riflettere questo nelle risposte:
-- Respiro più affannoso, frasi spezzate; se ipossia: "non riesco a respirare bene"
-- SpO₂ in calo (desatura), pressione arteriosa in calo, tachicardia crescente
-- Dolore/intensità sintomi in aumento; ansia marcata
+${narrative}
+- Pressione e frequenza possono peggiorare solo se coerenti con i sintomi già presenti
 - NON rivelare valori numerici dei parametri vitali a meno che il medico non li misuri di nuovo
 - Se lo stress era < 90, portalo verso 90+ nelle tue reazioni`.trim();
 }

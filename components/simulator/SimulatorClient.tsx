@@ -990,6 +990,7 @@ export function SimulatorClient({
     error: chatError,
     reload: reloadChat,
   } = useChat({
+    id: initialCaseData.id,
     api: "/api/chat",
     streamProtocol: "data",
     experimental_throttle: 30,

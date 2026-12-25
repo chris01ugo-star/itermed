@@ -276,6 +276,7 @@ export function buildPatientSimulatorCaseInput(params: {
     clinicalSignsJson: serializeClinicalSignsJson(baseline ?? undefined),
     painNrs: parsePainNrs(baseline, chiefComplaint),
     knownAllergies: serverProfile?.allergies ?? extractPatientAllergies(baseline),
+    baselineExamFindings: baseline ?? undefined,
   };
 }
 

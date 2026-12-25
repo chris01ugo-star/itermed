@@ -13,6 +13,7 @@ import { enforceRateLimit } from "@/lib/security/rate-limit";
 import { createLogger } from "@/lib/logger";
 import {
   examReportObjectSchema,
+  enforceAuthoredAbnormalExamReport,
   finalizeClinicalExamReport,
   readGeneratedExamReport,
   toStoredExamReport,
@@ -23,6 +24,7 @@ import {
   EXAM_REPORT_SYSTEM_PROMPT,
   loadExamReportGroundTruth,
 } from "@/lib/simulator/exam-report-server";
+import { getCaseById } from "@/lib/data/cases/registry";
 import {
   EXAM_CACHE_BASELINE_KEY,
   EXAM_REPORT_CACHE_PROMPT_VERSION,
@@ -307,10 +309,29 @@ export async function POST(req: Request) {
       };
   const sessionOverrides = session.overrides;
 
+  let authoredBaseline: unknown = sessionOverrides;
+  try {
+    const registered = await getCaseById(caseId);
+    if (registered?.baselineExamFindings) authoredBaseline = registered.baselineExamFindings;
+  } catch {
+    authoredBaseline = sessionOverrides;
+  }
+
+  const guardReport = (
+    report: ClinicalExamReport,
+    category: ClinicalExamReport["category"] | null = report.category,
+  ): ClinicalExamReport =>
+    enforceAuthoredAbnormalExamReport(report, {
+      examId: parsed.examId,
+      examName: parsed.examName,
+      category,
+      baseline: authoredBaseline,
+    });
+
   if (sessionOverrides) {
     const cached = readGeneratedExamReport(sessionOverrides[storageKey]);
     if (cached) {
-      return json({ report: publicReport(cached), cached: true });
+      return json({ report: publicReport(guardReport(cached)), cached: true });
     }
   }
 
@@ -331,6 +352,7 @@ export async function POST(req: Request) {
   if (contextKey === EXAM_CACHE_BASELINE_KEY) {
     const shared = await readSharedBaselineReport(caseId, parsed.examId);
     if (shared) {
+      const guardedShared = toStoredExamReport(guardReport(shared), parsed.examId);
       log.info("exam report cache", {
         examCache: "shared_hit",
         caseId,
@@ -338,7 +360,7 @@ export async function POST(req: Request) {
       });
       if (liveSessionId) {
         try {
-          await persistGeneratedReport(liveSessionId, parsed.examId, shared);
+          await persistGeneratedReport(liveSessionId, parsed.examId, guardedShared);
         } catch (error) {
           log.warn("shared exam report session copy skipped", {
             error: error instanceof Error ? error.message : String(error),
@@ -347,7 +369,7 @@ export async function POST(req: Request) {
           });
         }
       }
-      return json({ report: publicReport(shared), cached: true });
+      return json({ report: publicReport(guardedShared), cached: true });
     }
   }
 
@@ -389,11 +411,14 @@ export async function POST(req: Request) {
         prompt: groundTruth.prompt,
       }),
     );
-    generated = finalizeClinicalExamReport(object, {
-      examId: parsed.examId,
-      examName: parsed.examName,
-      category: groundTruth.category,
-    });
+    generated = guardReport(
+      finalizeClinicalExamReport(object, {
+        examId: parsed.examId,
+        examName: parsed.examName,
+        category: groundTruth.category,
+      }),
+      groundTruth.category,
+    );
   } catch (error) {
     log.error("exam report generation failed", {
       error: error instanceof Error ? error.message : String(error),

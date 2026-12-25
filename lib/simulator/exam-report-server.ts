@@ -2,6 +2,7 @@ import "server-only";
 
 import { extractCanonicalVitalsJson } from "@/lib/clinical/case-vitals";
 import { getCaseById, normalizeCaseLookupKey } from "@/lib/data/cases/registry";
+import { isKnowledgeBaseCaseIdShape } from "@/lib/data/cases/registry-store";
 import { prisma } from "@/lib/prisma";
 import { fenceContext } from "@/lib/security/prompt-context";
 import { sanitizeForExternalAI } from "@/lib/security/sanitize-for-ai";
@@ -174,27 +175,33 @@ export async function loadExamReportGroundTruth(params: {
     baselineExamFindings: unknown;
   } | null = null;
 
-  try {
-    prismaRow = await prisma.clinicalCase.findFirst({
-      where: { OR: [{ id: params.caseId }, { id: caseKey }] },
-      select: {
-        title: true,
-        description: true,
-        specialty: true,
-        pastMedicalHistory: true,
-        correctSolution: true,
-        baselineExamFindings: true,
-      },
-    });
-  } catch {
-    prismaRow = null;
-  }
-
   let registered: Awaited<ReturnType<typeof getCaseById>> | undefined;
   try {
     registered = await getCaseById(params.caseId);
   } catch {
     registered = undefined;
+  }
+
+  const leftoverKb =
+    !registered &&
+    (isKnowledgeBaseCaseIdShape(params.caseId) || isKnowledgeBaseCaseIdShape(caseKey));
+
+  if (!leftoverKb) {
+    try {
+      prismaRow = await prisma.clinicalCase.findFirst({
+        where: { OR: [{ id: params.caseId }, { id: caseKey }] },
+        select: {
+          title: true,
+          description: true,
+          specialty: true,
+          pastMedicalHistory: true,
+          correctSolution: true,
+          baselineExamFindings: true,
+        },
+      });
+    } catch {
+      prismaRow = null;
+    }
   }
 
   const baseline =

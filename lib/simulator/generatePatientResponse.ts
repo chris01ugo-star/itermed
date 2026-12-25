@@ -18,6 +18,9 @@ export { buildPatientSystemPrompt, type PatientSimulatorCaseInput };
 
 const patientLogger = createLogger("patient-chat");
 
+/** Low temperature keeps the virtual patient on the authored script. */
+export const PATIENT_CHAT_TEMPERATURE = 0.25;
+
 type ChatTurn = { role: "user" | "assistant" | "system"; content: string };
 
 /** Status and provider message from an AI SDK / OpenAI failure. */
@@ -103,8 +106,7 @@ export async function generatePatientResponse(params: GeneratePatientResponsePar
       message.content.trim().length > 0,
   );
 
-  return withOpenAIRetry(
-    async () =>
+  const streamPatient = (temperature: number | undefined) =>
     streamText({
       // gpt-6-luna defaults to medium reasoning and blows the TTFB budget.
       // reasoningEffort is sent as Chat Completions reasoning_effort.
@@ -115,6 +117,7 @@ export async function generatePatientResponse(params: GeneratePatientResponsePar
       system: systemPrompt,
       maxTokens: 350,
       maxRetries: 0,
+      ...(temperature != null ? { temperature } : {}),
       messages: dialogue,
       experimental_transform: () => {
         const speechFilter = createPatientOutputFilter(sanitizeOptions);
@@ -153,7 +156,22 @@ export async function generatePatientResponse(params: GeneratePatientResponsePar
             await params.onFinish?.({ text: spoken });
           }
         : undefined,
-    }),
+    });
+
+  return withOpenAIRetry(
+    async () => {
+      try {
+        return await streamPatient(PATIENT_CHAT_TEMPERATURE);
+      } catch (error) {
+        const described = describeOpenAIError(error);
+        if (!/temperature/i.test(described.message)) throw error;
+        patientLogger.warn("Patient chat temperature rejected; retrying without temperature", {
+          model: modelId,
+          message: described.message,
+        });
+        return streamPatient(undefined);
+      }
+    },
     { maxAttempts: 2 },
   );
 }

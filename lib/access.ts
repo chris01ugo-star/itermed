@@ -10,6 +10,7 @@ import { getUserBillingProfile, type UserBillingProfile } from "./billing/user-b
 import { countSimulationsStartedAllTime } from "@/lib/billing/daily-sim-quota";
 import { getCaseById } from "@/lib/data/cases/registry";
 import {
+  isKnowledgeBaseCaseIdShape,
   isRegisteredCaseId,
   knowledgeBaseIdCandidates,
   normalizeCaseLookupKey,
@@ -40,6 +41,8 @@ export async function userCanPlayCase(userId: string, caseId: string): Promise<b
   // Gold-standard Prassi registry cases are always playable for authenticated users.
   if (isRegisteredCaseId(caseId) || isRegisteredCaseId(normalized)) return true;
   if (await getCaseById(caseId)) return true;
+  // A withdrawn knowledge-base id must not reopen from a leftover ClinicalCase row.
+  if (isKnowledgeBaseCaseIdShape(caseId) || isKnowledgeBaseCaseIdShape(normalized)) return false;
 
   try {
     const ids = knowledgeBaseIdCandidates(caseId);
@@ -80,6 +83,18 @@ export async function assertUserCanPlayCase(
 
   if (isRegisteredCaseId(caseId) || (await getCaseById(caseId))) {
     return null;
+  }
+  if (isKnowledgeBaseCaseIdShape(caseId)) {
+    return new Response(
+      JSON.stringify({
+        error: "Questo caso non è disponibile o non è più attivo.",
+        code: "CASE_NOT_VISIBLE",
+      }),
+      {
+        status: 403,
+        headers: { "Content-Type": "application/json" },
+      },
+    );
   }
 
   const clinicalCase = await prisma.clinicalCase.findFirst({

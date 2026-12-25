@@ -175,4 +175,23 @@ describe("patient system prompt", () => {
     assert.match(reactions, /ossigeno/);
     assert.match(prompt, /Non anticipi un rifiuto/);
   });
+
+  it("does not inject dyspnea from a dirty SpO2 when the script denies breathlessness", () => {
+    const prompt = buildPatientSystemPrompt({
+      patientAge: "54",
+      patientSex: "M",
+      chiefComplaint: "Dolore al polpaccio",
+      clinicalStory: "Da ieri ha dolore al polpaccio destro. Nega dispnea e dolore toracico.",
+      presentation: "Nega dispnea. Non ha affanno.",
+      vitalSigns: JSON.stringify({ spo2: 91, respiratoryRate: 22, heartRate: 88 }),
+      patientStress: 30,
+      trueDiagnosis: "nascosta",
+      abnormalExams: "",
+      clinicalSignsJson: "[]",
+      painNrs: 4,
+      roleplayScript: "Mi fa male il polpaccio. Non mi manca il fiato.",
+    });
+    assert.doesNotMatch(prompt, /ti manca il fiato/);
+    assert.match(prompt, /Non inventare sintomi maggiori/);
+  });
 });

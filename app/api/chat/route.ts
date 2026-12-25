@@ -34,6 +34,7 @@ import {
 } from "@/lib/simulator/generatePatientResponse";
 import { resolvePatientProfile } from "@/lib/cases/resolve-patient-profile";
 import { getCaseById } from "@/lib/data/cases/registry";
+import { isKnowledgeBaseCaseIdShape } from "@/lib/data/cases/registry-store";
 import type { ClinicalCase, PatientProfile } from "@/lib/data/cases/types";
 import { flattenCatalogExams } from "@/lib/exam-catalog-structure";
 import { isDevAuthBypass } from "@/lib/require-user";
@@ -46,7 +47,11 @@ import {
   withDeteriorationStress,
   type StressTimelineEntry,
 } from "@/lib/simulator/patient-stress-engine";
-import { isHiddenSystemActionLog, isPrescriptionTrace } from "@/lib/simulator/prescription-trace";
+import {
+  isHiddenSystemActionLog,
+  isPrescriptionTrace,
+  parseSessionPrescriptions,
+} from "@/lib/simulator/prescription-trace";
 import {
   buildDeteriorationInstruction,
   computeElapsedMinutesFromExams,
@@ -225,15 +230,17 @@ async function loadServerRoleplayScript(
     const fromNode = extractPatientPromptFromNode(node?.content, "");
     if (fromNode) return fromNode;
 
-    const kb = await prisma.knowledgeBaseCase.findUnique({
-      where: { id: caseId },
-      select: { caseData: true },
-    });
-    if (kb?.caseData && typeof kb.caseData === "object" && !Array.isArray(kb.caseData)) {
-      const prompt = usablePatientPrompt(
-        (kb.caseData as { patientPrompt?: unknown }).patientPrompt,
-      );
-      if (prompt) return prompt;
+    if (!isKnowledgeBaseCaseIdShape(caseId)) {
+      const kb = await prisma.knowledgeBaseCase.findUnique({
+        where: { id: caseId },
+        select: { caseData: true },
+      });
+      if (kb?.caseData && typeof kb.caseData === "object" && !Array.isArray(kb.caseData)) {
+        const prompt = usablePatientPrompt(
+          (kb.caseData as { patientPrompt?: unknown }).patientPrompt,
+        );
+        if (prompt) return prompt;
+      }
     }
   } catch (err) {
     chatLogger.warn("Roleplay script DB lookup failed; trying case file", { caseId, err });
@@ -280,6 +287,8 @@ async function loadClinicalCaseForChat(
     }
   }
   if (diskFirst?.description?.trim()) return chatCaseFromDisk(diskFirst, includeSolution);
+  // Withdrawn knowledge-base cases must not be reconstructed from leftover Prisma rows.
+  if (isKnowledgeBaseCaseIdShape(caseId)) return null;
 
   let row: {
     description: string;
@@ -359,6 +368,7 @@ type LoadedChatSession = {
   variantPrompt: string | null;
   requestedExamIds: unknown;
   completedGoldSteps: unknown;
+  prescribedMedications: unknown;
   case: {
     examLatencies: unknown;
     goldStandardPath: unknown;
@@ -404,6 +414,7 @@ async function loadChatSession(sessionId: string): Promise<LoadedChatSession | n
       variantPrompt: true,
       requestedExamIds: true,
       completedGoldSteps: true,
+      prescribedMedications: true,
       case: {
         select: {
           examLatencies: true,
@@ -594,6 +605,7 @@ export async function POST(req: Request) {
   let elapsedMinutes = 0;
   let deteriorationInstruction: string | null = null;
   let mergedExamIds = clientRequestedExams;
+  let completedGoldStepsNow: string[] = [];
   let sessionStateData: {
     elapsedMinutes: number;
     requestedExamIds: string[];
@@ -618,10 +630,20 @@ export async function POST(req: Request) {
       clientCompletedSteps: [...sessionCompletedGoldSteps, ...clientGoldSteps],
       lastUserMessage: getLastUserMessage(chatMessages),
     });
+    completedGoldStepsNow = inferredGold;
     deteriorationInstruction = buildDeteriorationInstruction({
       elapsedMinutes,
       threshold: session.case.patientDeteriorationThreshold,
       goldStandardMet: isGoldStandardMet(goldPath, inferredGold),
+      goldStandardPath: goldPath,
+      examLatencies,
+      caseContext: {
+        presentation: casePack?.clinicalCase?.presentation,
+        description: casePack?.clinicalCase?.description,
+        patientPrompt: casePack?.roleplayScript,
+        setting: casePack?.clinicalCase?.setting,
+        physicalExamSummary: casePack?.clinicalCase?.physicalExamSummary,
+      },
     });
     sessionStateData = {
       elapsedMinutes,
@@ -644,10 +666,20 @@ export async function POST(req: Request) {
       clientCompletedSteps: clientGoldSteps,
       lastUserMessage: getLastUserMessage(chatMessages),
     });
+    completedGoldStepsNow = inferredGold;
     deteriorationInstruction = buildDeteriorationInstruction({
       elapsedMinutes,
       threshold: clinicalCase.patientDeteriorationThreshold,
       goldStandardMet: isGoldStandardMet(goldPath, inferredGold),
+      goldStandardPath: goldPath,
+      examLatencies,
+      caseContext: {
+        presentation: clinicalCase.presentation,
+        description: clinicalCase.description,
+        patientPrompt: clinicalCase.patientPrompt,
+        setting: clinicalCase.setting,
+        physicalExamSummary: clinicalCase.physicalExamSummary,
+      },
     });
   }
 
@@ -696,7 +728,17 @@ export async function POST(req: Request) {
     systolic: Number.isFinite(systolic) ? systolic : null,
     description: clinicalCase?.description,
   });
-  const stressEvent = deteriorationInstruction ? withDeteriorationStress(communicationEvent) : communicationEvent;
+  const perception = perceiveVisit(chatMessages);
+  const sessionTherapyLabels = parseSessionPrescriptions(session?.prescribedMedications).flatMap((rx) =>
+    [rx.commercialName, rx.activeIngredient, `${rx.commercialName} ${rx.dosageForm}`.trim()].filter(
+      (label) => label.trim().length > 0,
+    ),
+  );
+  const proposedTherapies = [...new Set([...perception.proposedTherapies, ...sessionTherapyLabels])];
+  const goldActionsStarted = completedGoldStepsNow.length > 0 || proposedTherapies.length > 0;
+  const stressEvent = deteriorationInstruction
+    ? withDeteriorationStress(communicationEvent, { stabilize: goldActionsStarted })
+    : communicationEvent;
   if (sessionStateData) sessionStateData.patientStress = stressEvent.stress;
   const stressTimelineEntry: StressTimelineEntry = {
     atMinute: elapsedMinutes,
@@ -808,6 +850,7 @@ export async function POST(req: Request) {
     patientName: chartProfile?.name || caseData.patientName,
     patientSex: chartProfile?.sex || caseData.patientSex,
     knownAllergies: chartProfile?.allergies ?? caseData.knownAllergies,
+    baselineExamFindings: clinicalCase?.baselineExamFindings ?? caseData.baselineExamFindings,
     patientStress: stressEvent.stress,
     stressReactivity: stressProfile.reactivityType,
     stressReason: stressEvent.reason,
@@ -815,12 +858,11 @@ export async function POST(req: Request) {
   };
 
   const lastUserMessage = getLastUserMessage(chatMessages);
-  const perception = perceiveVisit(chatMessages);
   const windowed = applyPatientChatWindow(chatMessages);
   caseData = {
     ...caseData,
     currentTurn: perception.currentTurn,
-    proposedTherapies: perception.proposedTherapies,
+    proposedTherapies,
     consentCollected: perception.consentCollected,
     dialogueMemorySummary: windowed.memorySummary,
   };

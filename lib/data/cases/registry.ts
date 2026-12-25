@@ -4,7 +4,7 @@
  * (tutorials: `knowledge_base/tutorials/<ID>.json`). PostgreSQL is a mirror.
  * Import this module (not individual specialty JSON files) from app routes & seeds.
  *
- * Process-level in-memory catalog (O(1) after first Prisma load) + React `cache()`
+ * Process-level in-memory catalog (O(1) after first disk load) + React `cache()`
  * for per-request dedup. Invalidate with `clearCasesCache()` after authoring writes.
  */
 
@@ -14,8 +14,10 @@ import { cache } from "react";
 import { config, isUsableDatabase } from "@/lib/config";
 import { KnowledgeBaseCaseValidationError } from "@/lib/errors";
 import { prisma } from "@/lib/prisma";
-import { clinicalCaseFromKnowledgeBaseRow } from "@/lib/data/cases/kb-mapper";
-import { loadKnowledgeBaseCaseFromDisk } from "@/lib/data/cases/load-kb-case-file";
+import {
+  loadAllKnowledgeBaseCasesFromDisk,
+  loadKnowledgeBaseCaseFromDisk,
+} from "@/lib/data/cases/load-kb-case-file";
 import type { ClinicalCaseRow } from "@/components/dashboard/ClinicalCaseCard";
 import type { ClinicalCase, CaseCategory, PrassiDifficultyLabel } from "@/lib/data/cases/types";
 import {
@@ -58,46 +60,27 @@ export {
   toFallbackClinicalCase,
 };
 
-async function loadKbCasesFromDb(): Promise<ClinicalCase[]> {
-  if (!isUsableDatabase(config.DATABASE_URL)) return [];
-
+/**
+ * Disk JSON is the knowledge-base catalog. PostgreSQL is a mirror: leftover
+ * KnowledgeBaseCase rows for files that were deleted must not re-enter play.
+ */
+async function loadKbCasesFromDisk(): Promise<ClinicalCase[]> {
   try {
-    const rows = await prisma.knowledgeBaseCase.findMany({
-      orderBy: [{ specialty: "asc" }, { id: "asc" }],
-    });
-    const mapped: ClinicalCase[] = [];
-    for (const row of rows) {
-      try {
-        mapped.push(
-          clinicalCaseFromKnowledgeBaseRow({
-            id: row.id,
-            caseData: row.caseData,
-            patientProfile: row.patientProfile,
-            ragSources: row.ragSources,
-          }),
-        );
-      } catch (rowError) {
-        if (rowError instanceof KnowledgeBaseCaseValidationError) {
-          console.error("[registry] skip invalid KB case", row.id, rowError);
-          continue;
-        }
-        throw rowError;
-      }
-    }
+    const mapped = await loadAllKnowledgeBaseCasesFromDisk();
     setKbCatalog(mapped);
     return mapped;
   } catch (err) {
     if (err instanceof KnowledgeBaseCaseValidationError) throw err;
-    console.error("[registry] loadKbCasesFromDb failed", err);
+    console.error("[registry] loadKbCasesFromDisk failed", err);
     return [];
   }
 }
 
-/** Warm the process catalog from PostgreSQL once; subsequent calls are O(1) RAM. */
+/** Warm the process catalog from disk once; subsequent calls are O(1) RAM. */
 async function ensureKbCatalogLoaded(): Promise<ClinicalCase[]> {
   const cached = getCachedKbCatalog();
   if (cached) return cached;
-  return loadKbCasesFromDb();
+  return loadKbCasesFromDisk();
 }
 
 async function getCaseRegistryImpl(): Promise<ClinicalCase[]> {
@@ -107,31 +90,6 @@ async function getCaseRegistryImpl(): Promise<ClinicalCase[]> {
 
 /** Request-deduped catalog. Process cache serves RAM after the first Prisma read. */
 export const getCaseRegistry = cache(getCaseRegistryImpl);
-
-async function loadKbCaseByIdFromDb(codeOrId: string): Promise<ClinicalCase | undefined> {
-  if (!isUsableDatabase(config.DATABASE_URL)) return undefined;
-  const candidates = knowledgeBaseIdCandidates(codeOrId);
-  if (candidates.length === 0) return undefined;
-
-  try {
-    const row = await prisma.knowledgeBaseCase.findFirst({
-      where: { id: { in: candidates } },
-    });
-    if (!row) return undefined;
-    const mapped = clinicalCaseFromKnowledgeBaseRow({
-      id: row.id,
-      caseData: row.caseData,
-      patientProfile: row.patientProfile,
-      ragSources: row.ragSources,
-    });
-    rememberKbCase(mapped);
-    return mapped;
-  } catch (err) {
-    if (err instanceof KnowledgeBaseCaseValidationError) throw err;
-    console.error("[registry] loadKbCaseByIdFromDb failed", codeOrId, err);
-    return undefined;
-  }
-}
 
 /** Prisma `ClinicalCase.id` may be a cuid. Match the on-disk case by that row's title. */
 async function loadDiskCaseByClinicalIdentity(codeOrId: string): Promise<ClinicalCase | undefined> {
@@ -168,10 +126,7 @@ async function getCaseByIdImpl(codeOrId: string): Promise<ClinicalCase | undefin
     return fromClinicalTitle;
   }
 
-  const fromDb = await loadKbCaseByIdFromDb(codeOrId);
-  if (fromDb) return fromDb;
-
-  if (!isKbCatalogLoaded() && isUsableDatabase(config.DATABASE_URL)) {
+  if (!isKbCatalogLoaded()) {
     await ensureKbCatalogLoaded();
     return getCachedCaseById(codeOrId);
   }

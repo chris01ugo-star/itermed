@@ -4,14 +4,22 @@
 
 import { prisma } from "@/lib/prisma";
 import { getCaseById, knowledgeBaseIdCandidates } from "@/lib/data/cases/registry";
+import { isKnowledgeBaseCaseIdShape } from "@/lib/data/cases/registry-store";
 
 export async function findClinicalCaseForSimulation(rawId: string) {
   const ids = knowledgeBaseIdCandidates(rawId);
   if (ids.length === 0) return null;
-  return prisma.clinicalCase.findFirst({
+  const row = await prisma.clinicalCase.findFirst({
     where: { id: { in: ids }, isActive: true },
     include: { nodes: { orderBy: { order: "asc" as const }, take: 1 } },
   });
+  if (!row) return null;
+  // Disk JSON is the catalog. A leftover ClinicalCase row must not reopen a withdrawn KB case.
+  if (isKnowledgeBaseCaseIdShape(rawId) || isKnowledgeBaseCaseIdShape(row.id)) {
+    const registered = (await getCaseById(rawId)) ?? (await getCaseById(row.id));
+    if (!registered) return null;
+  }
+  return row;
 }
 
 export async function ensureRegisteredCaseInDb(
@@ -78,9 +86,15 @@ export async function ensureRegisteredCaseInDb(
       select: { id: true },
     });
 
-    // Ensure at least one HISTORY node with patient prompt (create path already has it).
-    const nodeCount = await prisma.caseNode.count({ where: { caseId: row.id } });
-    if (nodeCount === 0) {
+    // Keep the HISTORY node prompt aligned with the current catalog script.
+    // The play UI reads CaseNode.content.casePrompt first, so a stale node
+    // would otherwise show an old copione after the case file is updated.
+    const historyNode = await prisma.caseNode.findFirst({
+      where: { caseId: row.id, type: "HISTORY" },
+      orderBy: { order: "asc" },
+      select: { id: true, content: true },
+    });
+    if (!historyNode) {
       await prisma.caseNode.create({
         data: {
           caseId: row.id,
@@ -88,6 +102,15 @@ export async function ensureRegisteredCaseInDb(
           type: "HISTORY",
           content: { casePrompt: registered.patientPrompt },
         },
+      });
+    } else {
+      const previous =
+        historyNode.content && typeof historyNode.content === "object" && !Array.isArray(historyNode.content)
+          ? (historyNode.content as Record<string, unknown>)
+          : {};
+      await prisma.caseNode.update({
+        where: { id: historyNode.id },
+        data: { content: { ...previous, casePrompt: registered.patientPrompt } },
       });
     }
 
