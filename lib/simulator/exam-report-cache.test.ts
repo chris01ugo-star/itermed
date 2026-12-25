@@ -14,8 +14,8 @@ const baseline = {
 };
 
 describe("exam report baseline cache key", () => {
-  it("keeps prompt version v1 for clean invalidation", () => {
-    assert.equal(EXAM_REPORT_CACHE_PROMPT_VERSION, "v1");
+  it("keeps prompt version v2 for clean invalidation", () => {
+    assert.equal(EXAM_REPORT_CACHE_PROMPT_VERSION, "v2");
   });
 
   it("is baseline on the opening turn and after diagnostic maneuvers only", () => {

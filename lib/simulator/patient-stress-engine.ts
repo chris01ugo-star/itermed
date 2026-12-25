@@ -657,7 +657,13 @@ function isFormulaRepeat(message: string, recent: string[]): boolean {
   });
 }
 
-export function withDeteriorationStress(event: StressTurnEvent): StressTurnEvent {
+export function withDeteriorationStress(
+  event: StressTurnEvent,
+  options?: { stabilize?: boolean },
+): StressTurnEvent {
+  // Gold-concordant workup or an appropriate therapy already started: do not
+  // lock the patient in a >= 85 deterioration loop.
+  if (options?.stabilize) return event;
   const before = event.stress - event.delta;
   const stress = Math.max(event.stress, 85);
   if (stress === event.stress && event.category === "deterioration") return event;

@@ -81,6 +81,9 @@ export function formatExamFinding(
     if (report) return report;
   }
 
+  // An exam marked abnormal must not fall back to the catalog "normal" text.
+  if (override?.isAbnormal === true) return "";
+
   const resolved = resolveExamClinicalMeta(examId, catalog, override);
   const catalogText = resolved?.normalFinding?.trim() ?? "";
   if (catalogText && !isWasteFinding(catalogText)) {

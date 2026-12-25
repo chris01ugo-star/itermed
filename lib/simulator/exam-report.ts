@@ -358,6 +358,89 @@ export function toStoredExamReport(
   };
 }
 
+function asExamRecord(value: unknown): Record<string, unknown> | null {
+  if (!value || typeof value !== "object" || Array.isArray(value)) return null;
+  return value as Record<string, unknown>;
+}
+
+function examEntryText(entry: unknown): string {
+  if (typeof entry === "string") return entry.trim();
+  const row = asExamRecord(entry);
+  if (!row) return "";
+  const finding = typeof row.finding === "string" ? row.finding.trim() : "";
+  if (finding) return finding;
+  return typeof row.normalFinding === "string" ? row.normalFinding.trim() : "";
+}
+
+/** Authored exam row from baselineExamFindings, including advancedExams.values. */
+export function readAuthoredExamEntry(
+  baseline: unknown,
+  examId: string,
+): { isAbnormal: boolean | null; finding: string } {
+  const root = asExamRecord(baseline);
+  if (!root) return { isAbnormal: null, finding: "" };
+  const advanced = asExamRecord(root.advancedExams);
+  const values = asExamRecord(advanced?.values);
+  const entry = values?.[examId] ?? root[examId];
+  const row = asExamRecord(entry);
+  const flag = row?.isAbnormal;
+  return {
+    isAbnormal: flag === true ? true : flag === false ? false : null,
+    finding: examEntryText(entry),
+  };
+}
+
+const FULLY_NORMAL_REPORT =
+  /nei limiti|nella norma|ritmo sinusale|parenchima polmonare libero|non si (?:rilevano|osservano) alterazioni|referto negativo|esame nella norma|quadro nella norma/i;
+
+export function reportLooksFullyNormal(report: ClinicalExamReport): boolean {
+  if (report.isAbnormal) return false;
+  if (report.parameters?.some((row) => row.flag !== "N")) return false;
+  const text = `${report.summary}\n${report.formattedText}`;
+  return FULLY_NORMAL_REPORT.test(text) || report.isAbnormal === false;
+}
+
+/**
+ * If the case marks the exam abnormal, a fully normal report contradicts ground truth.
+ * Rebuild from the authored finding when that happens.
+ */
+export function enforceAuthoredAbnormalExamReport(
+  report: ClinicalExamReport,
+  params: {
+    examId: string;
+    examName: string;
+    category: ExamReportCategory | null;
+    baseline: unknown;
+  },
+): ClinicalExamReport {
+  const authored = readAuthoredExamEntry(params.baseline, params.examId);
+  if (authored.isAbnormal !== true) return report;
+  if (!reportLooksFullyNormal(report) && report.isAbnormal) return report;
+
+  const finding =
+    authored.finding ||
+    "Reperti patologici coerenti con il quadro clinico del caso. Il referto non può essere descritto come completamente nei limiti.";
+  return finalizeClinicalExamReport(
+    {
+      title: params.examName.trim() || params.examId,
+      category: params.category ?? report.category,
+      isAbnormal: true,
+      summary: finding.slice(0, 420),
+      parameters: report.parameters?.some((row) => row.flag !== "N") ? report.parameters : null,
+      sections:
+        (params.category ?? report.category) === "lab" || (params.category ?? report.category) === "ega"
+          ? null
+          : [{ heading: "Reperti", content: finding }],
+      formattedText: finding,
+    },
+    {
+      examId: params.examId,
+      examName: params.examName,
+      category: params.category ?? report.category,
+    },
+  );
+}
+
 /** Text block appended to the final evaluation context. Omits non-engine keys. */
 export function formatGeneratedReportsForAudit(overrides: unknown): string {
   if (!overrides || typeof overrides !== "object" || Array.isArray(overrides)) return "";

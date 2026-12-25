@@ -37,7 +37,7 @@ export type RegistryFallbackCase = {
   baselineExamFindings: Record<string, unknown>;
 };
 
-/** Authored TypeScript cases (not JSON). KB cases are loaded from PostgreSQL. */
+/** Authored TypeScript cases (not JSON). KB cases are loaded from disk JSON. */
 export const AUTHORED_CASE_REGISTRY: readonly ClinicalCase[] = Object.freeze([
   CAR_F01,
   CAR_F02,
@@ -62,6 +62,11 @@ export const GOLD_STANDARD_CASES = CASE_REGISTRY;
 
 const KB_CASE_ID_RE =
   /^(cardio|pneumo|gastro|tutorial|neuro|inf|emerg|intmed|onco|psic|reuma|geria|emat|labo)-\d{3}$/i;
+
+/** Shape check only. A matching id is playable only when it is still in the current catalog. */
+export function isKnowledgeBaseCaseIdShape(codeOrId: string): boolean {
+  return KB_CASE_ID_RE.test(normalizeCaseLookupKey(codeOrId));
+}
 
 const DemographicsViewSchema = z
   .object({
@@ -227,10 +232,14 @@ export function listCachedRegisteredCases(filters?: {
   });
 }
 
-/** True when the id belongs to an authored gold-standard registry case. */
+/**
+ * True only for ids in the current catalog: authored TypeScript cases, or
+ * knowledge-base cases already hydrated from disk. A leftover `cardio-NNN`
+ * row that is no longer on disk is not registered.
+ */
 export function isRegisteredCaseId(codeOrId: string): boolean {
   if (findAuthoredCase(codeOrId)) return true;
-  return KB_CASE_ID_RE.test(normalizeCaseLookupKey(codeOrId));
+  return getCachedCaseById(codeOrId) != null;
 }
 
 /** Adapt ClinicalCase → offline FallbackClinicalCase shape. */

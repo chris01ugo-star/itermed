@@ -2,7 +2,7 @@
  * Shared cross-session cache key for baseline exam reports.
  * Bump when the exam-report prompt changes so old rows are ignored.
  */
-export const EXAM_REPORT_CACHE_PROMPT_VERSION = "v1";
+export const EXAM_REPORT_CACHE_PROMPT_VERSION = "v2";
 
 export const EXAM_CACHE_BASELINE_KEY = "baseline" as const;
 

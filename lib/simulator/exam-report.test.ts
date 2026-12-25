@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
+  enforceAuthoredAbnormalExamReport,
   finalizeClinicalExamReport,
   readGeneratedExamReport,
   stripNonClinicalAnchors,
@@ -67,5 +68,35 @@ describe("exam-report anchors", () => {
     assert.doesNotMatch(report.summary, /si consiglia/i);
     assert.doesNotMatch(report.formattedText, /si consiglia/i);
     assert.equal(report.parameters?.[0]?.value, "7,28");
+  });
+
+  it("replaces a fully normal report when the case marks the exam abnormal", () => {
+    const normal = finalizeClinicalExamReport(
+      {
+        title: "ECG",
+        category: "ecg",
+        isAbnormal: false,
+        summary: "ECG nei limiti.",
+        parameters: null,
+        sections: [{ heading: "Conclusioni strumentali", content: "Ritmo sinusale, tracciato nei limiti." }],
+        formattedText: "Ritmo sinusale. Referto nei limiti del metodo.",
+      },
+      { examId: "ecg", examName: "ECG", category: "ecg" },
+    );
+    const guarded = enforceAuthoredAbnormalExamReport(normal, {
+      examId: "ecg",
+      examName: "ECG",
+      category: "ecg",
+      baseline: {
+        advancedExams: {
+          values: {
+            ecg: { finding: "Fibrillazione atriale a risposta ventricolare media.", isAbnormal: true },
+          },
+        },
+      },
+    });
+    assert.equal(guarded.isAbnormal, true);
+    assert.match(guarded.formattedText, /Fibrillazione atriale/);
+    assert.doesNotMatch(guarded.formattedText, /Ritmo sinusale/);
   });
 });

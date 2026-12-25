@@ -111,6 +111,34 @@ export async function resolveKnowledgeBaseCaseFile(caseId: string): Promise<stri
   return null;
 }
 
+/** True when the current on-disk catalog still contains this knowledge-base case. */
+export async function knowledgeBaseCaseExistsOnDisk(caseId: string): Promise<boolean> {
+  return (await resolveKnowledgeBaseCaseFile(caseId)) != null;
+}
+
+/** Every valid case JSON currently present under `knowledge_base/`. Disk is the catalog. */
+export async function loadAllKnowledgeBaseCasesFromDisk(): Promise<ClinicalCase[]> {
+  const index = await getKnowledgeBaseIndex();
+  const loaded: ClinicalCase[] = [];
+  const seen = new Set<string>();
+  for (const file of index.files) {
+    let json: unknown;
+    try {
+      json = JSON.parse(await readFile(file, "utf8"));
+    } catch {
+      continue;
+    }
+    const parsed = knowledgeBaseCaseSchema.safeParse(json);
+    if (!parsed.success) continue;
+    const clinical = knowledgeBaseCaseToClinicalCase(parsed.data);
+    const key = clinical.id.trim().toLowerCase();
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    loaded.push(clinical);
+  }
+  return loaded;
+}
+
 /** Read one authored case JSON. Resolves id, code, title, filename, and `CASE-` aliases. */
 export async function loadKnowledgeBaseCaseFromDisk(
   caseId: string,

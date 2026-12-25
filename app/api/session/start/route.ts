@@ -303,7 +303,7 @@ export async function POST(req: Request) {
       }),
     ]);
   } catch {
-    if (isRegisteredCaseId(caseId)) {
+    if (isRegisteredCaseId(caseId) || (await getCaseById(caseId))) {
       return createRegistryOfflineSessionResponse(caseId, false);
     }
     return new Response(
@@ -316,7 +316,7 @@ export async function POST(req: Request) {
   }
 
   if (!clinicalCase || !clinicalCase.isActive) {
-    if (isRegisteredCaseId(caseId)) {
+    if (isRegisteredCaseId(caseId) || (await getCaseById(caseId))) {
       return createRegistryOfflineSessionResponse(caseId, false);
     }
     return new Response(JSON.stringify({ error: "Case not found", code: "CASE_NOT_FOUND" }), {
