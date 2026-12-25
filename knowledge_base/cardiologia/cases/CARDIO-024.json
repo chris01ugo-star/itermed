@@ -1,6 +1,6 @@
 {
   "title": "Uomo 38 anni con dilatazione ventricolare di sospetta origine genetica",
-  "description": "Marco è un uomo di 38 anni che si presenta in pronto soccorso con affaticamento marcato e difficoltà respiratorie. Riferisce di avere avuto episodi di palpitazioni e di sentirsi stanco anche dopo sforzi minimi. Negli ultimi mesi ha notato un aumento di peso e un gonfiore alle caviglie. Non ha una storia di malattie cardiache in famiglia, ma ha una storia di ipertensione controllata.",
+  "description": "Marco è un uomo di 38 anni che si presenta in reparto con affaticamento marcato e difficoltà respiratorie. Riferisce di avere avuto episodi di palpitazioni e di sentirsi stanco anche dopo sforzi minimi. Negli ultimi mesi ha notato un aumento di peso e un gonfiore alle caviglie. Non ha una storia di malattie cardiache in famiglia, ma ha una storia di ipertensione controllata.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "ecg",
@@ -22,50 +22,50 @@
     "advancedExams": {
       "values": {
         "ecg": {
-          "finding": "ECG (riposo/sforzo/Holter) nel contesto di Cardiomiopatia dilatativa (CARDIO-024). ECG: disfunzione ventricolare sinistra; NT-proBNP: elevato; ecocardiogramma: dilatazione ventricolare sinistra, ridotta frazione di eiezione; elettroliti: alterazioni; creatinina-urea-GFR: alterati; RX torace: congestione polmonare.",
-          "normalFinding": "ECG (riposo/sforzo/Holter) nel contesto di Cardiomiopatia dilatativa (CARDIO-024). ECG: disfunzione ventricolare sinistra; NT-proBNP: elevato; ecocardiogramma: dilatazione ventricolare sinistra, ridotta frazione di eiezione; elettroliti: alterazioni; creatinina-urea-GFR: alterati; RX torace: congestione polmonare.",
+          "finding": "FC 96 bpm, bassi voltaggi periferici, BAV di I grado (PR 220 ms), onde T invertite laterali. Segni di cardiomiopatia.",
+          "normalFinding": "Ritmo sinusale, no aritmie",
           "isAbnormal": true,
           "price": 11.6
         },
         "nt-probnp": {
-          "finding": "NT-proBNP (o BNP) nel contesto di Cardiomiopatia dilatativa (CARDIO-024). ECG: disfunzione ventricolare sinistra; NT-proBNP: elevato; ecocardiogramma: dilatazione ventricolare sinistra, ridotta frazione di eiezione; elettroliti: alterazioni; creatinina-urea-GFR: alterati; RX torace: congestione polmonare.",
-          "normalFinding": "NT-proBNP (o BNP) nel contesto di Cardiomiopatia dilatativa (CARDIO-024). ECG: disfunzione ventricolare sinistra; NT-proBNP: elevato; ecocardiogramma: dilatazione ventricolare sinistra, ridotta frazione di eiezione; elettroliti: alterazioni; creatinina-urea-GFR: alterati; RX torace: congestione polmonare.",
+          "finding": "NT-proBNP 1420 pg/mL: elevato, congruo con disfunzione ventricolare.",
+          "normalFinding": "< 125 pg/mL",
           "isAbnormal": true,
           "price": 18
         },
         "ecocardio": {
-          "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Cardiomiopatia dilatativa (CARDIO-024). ECG: disfunzione ventricolare sinistra; NT-proBNP: elevato; ecocardiogramma: dilatazione ventricolare sinistra, ridotta frazione di eiezione; elettroliti: alterazioni; creatinina-urea-GFR: alterati; RX torace: congestione polmonare.",
-          "normalFinding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Cardiomiopatia dilatativa (CARDIO-024). ECG: disfunzione ventricolare sinistra; NT-proBNP: elevato; ecocardiogramma: dilatazione ventricolare sinistra, ridotta frazione di eiezione; elettroliti: alterazioni; creatinina-urea-GFR: alterati; RX torace: congestione polmonare.",
+          "finding": "Eco TT: VS dilatato (DTD 64 mm), FE 34%, ipocinesia globale. VD conservato. Quadro di cardiomiopatia dilatativa.",
+          "normalFinding": "EF > 55%; valvole competenti",
           "isAbnormal": true,
           "price": 43.9
         },
         "elettroliti": {
-          "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Cardiomiopatia dilatativa (CARDIO-024). ECG: disfunzione ventricolare sinistra; NT-proBNP: elevato; ecocardiogramma: dilatazione ventricolare sinistra, ridotta frazione di eiezione; elettroliti: alterazioni; creatinina-urea-GFR: alterati; RX torace: congestione polmonare.",
-          "normalFinding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Cardiomiopatia dilatativa (CARDIO-024). ECG: disfunzione ventricolare sinistra; NT-proBNP: elevato; ecocardiogramma: dilatazione ventricolare sinistra, ridotta frazione di eiezione; elettroliti: alterazioni; creatinina-urea-GFR: alterati; RX torace: congestione polmonare.",
-          "isAbnormal": true,
+          "finding": "Na 136 mmol/L, K 4.0 mmol/L: elettroliti di ingresso senza disionie critiche.",
+          "normalFinding": "Na 135-145; K 3.5-5.0 mEq/L",
+          "isAbnormal": false,
           "price": 8
         },
         "creat-urea-gfr": {
-          "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Cardiomiopatia dilatativa (CARDIO-024). ECG: disfunzione ventricolare sinistra; NT-proBNP: elevato; ecocardiogramma: dilatazione ventricolare sinistra, ridotta frazione di eiezione; elettroliti: alterazioni; creatinina-urea-GFR: alterati; RX torace: congestione polmonare.",
-          "normalFinding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Cardiomiopatia dilatativa (CARDIO-024). ECG: disfunzione ventricolare sinistra; NT-proBNP: elevato; ecocardiogramma: dilatazione ventricolare sinistra, ridotta frazione di eiezione; elettroliti: alterazioni; creatinina-urea-GFR: alterati; RX torace: congestione polmonare.",
-          "isAbnormal": true,
+          "finding": "Creatinina 1.08 mg/dL, eGFR 84 mL/min: funzione renale conservata.",
+          "normalFinding": "Creatinina 0.6-1.2 mg/dL; GFR >90",
+          "isAbnormal": false,
           "price": 8
         },
         "rx-torace": {
-          "finding": "RX Torace (2 proiezioni) nel contesto di Cardiomiopatia dilatativa (CARDIO-024). ECG: disfunzione ventricolare sinistra; NT-proBNP: elevato; ecocardiogramma: dilatazione ventricolare sinistra, ridotta frazione di eiezione; elettroliti: alterazioni; creatinina-urea-GFR: alterati; RX torace: congestione polmonare.",
-          "normalFinding": "RX Torace (2 proiezioni) nel contesto di Cardiomiopatia dilatativa (CARDIO-024). ECG: disfunzione ventricolare sinistra; NT-proBNP: elevato; ecocardiogramma: dilatazione ventricolare sinistra, ridotta frazione di eiezione; elettroliti: alterazioni; creatinina-urea-GFR: alterati; RX torace: congestione polmonare.",
+          "finding": "RX torace: cardiomegalia, lieve congestione ilare, seni costofrenici liberi.",
+          "normalFinding": "Parenchima polmonare libero",
           "isAbnormal": true,
           "price": 15.5
         },
         "colonscopia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Cardiomyopathies_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Cardiomyopathies_Guidelines.pdf.",
+          "finding": "Colonscopia: mucosa integra; non pertinente alla dilatazione ventricolare.",
+          "normalFinding": "Mucosa del colon integra",
           "isAbnormal": false,
           "price": 0
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Cardiomyopathies_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Cardiomyopathies_Guidelines.pdf.",
+          "finding": "PET-TC: captazione miocardica non dirimente in prima battuta; workup genetico e RM più appropriati in differita.",
+          "normalFinding": "Assenza di iperaccumuli patologici",
           "isAbnormal": false,
           "price": 900
         }
@@ -81,35 +81,35 @@
       "killipClass": "III"
     },
     "ecg": {
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Cardiomiopatia dilatativa (CARDIO-024). ECG: disfunzione ventricolare sinistra; NT-proBNP: elevato; ecocardiogramma: dilatazione ventricolare sinistra, ridotta frazione di eiezione; elettroliti: alterazioni; creatinina-urea-GFR: alterati; RX torace: congestione polmonare.",
+      "finding": "FC 96 bpm, bassi voltaggi periferici, BAV di I grado (PR 220 ms), onde T invertite laterali. Segni di cardiomiopatia.",
       "isAbnormal": true
     },
     "nt-probnp": {
-      "finding": "NT-proBNP (o BNP) nel contesto di Cardiomiopatia dilatativa (CARDIO-024). ECG: disfunzione ventricolare sinistra; NT-proBNP: elevato; ecocardiogramma: dilatazione ventricolare sinistra, ridotta frazione di eiezione; elettroliti: alterazioni; creatinina-urea-GFR: alterati; RX torace: congestione polmonare.",
+      "finding": "NT-proBNP 1420 pg/mL: elevato, congruo con disfunzione ventricolare.",
       "isAbnormal": true
     },
     "ecocardio": {
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Cardiomiopatia dilatativa (CARDIO-024). ECG: disfunzione ventricolare sinistra; NT-proBNP: elevato; ecocardiogramma: dilatazione ventricolare sinistra, ridotta frazione di eiezione; elettroliti: alterazioni; creatinina-urea-GFR: alterati; RX torace: congestione polmonare.",
+      "finding": "Eco TT: VS dilatato (DTD 64 mm), FE 34%, ipocinesia globale. VD conservato. Quadro di cardiomiopatia dilatativa.",
       "isAbnormal": true
     },
     "elettroliti": {
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Cardiomiopatia dilatativa (CARDIO-024). ECG: disfunzione ventricolare sinistra; NT-proBNP: elevato; ecocardiogramma: dilatazione ventricolare sinistra, ridotta frazione di eiezione; elettroliti: alterazioni; creatinina-urea-GFR: alterati; RX torace: congestione polmonare.",
-      "isAbnormal": true
+      "finding": "Na 136 mmol/L, K 4.0 mmol/L: elettroliti di ingresso senza disionie critiche.",
+      "isAbnormal": false
     },
     "creat-urea-gfr": {
-      "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Cardiomiopatia dilatativa (CARDIO-024). ECG: disfunzione ventricolare sinistra; NT-proBNP: elevato; ecocardiogramma: dilatazione ventricolare sinistra, ridotta frazione di eiezione; elettroliti: alterazioni; creatinina-urea-GFR: alterati; RX torace: congestione polmonare.",
-      "isAbnormal": true
+      "finding": "Creatinina 1.08 mg/dL, eGFR 84 mL/min: funzione renale conservata.",
+      "isAbnormal": false
     },
     "rx-torace": {
-      "finding": "RX Torace (2 proiezioni) nel contesto di Cardiomiopatia dilatativa (CARDIO-024). ECG: disfunzione ventricolare sinistra; NT-proBNP: elevato; ecocardiogramma: dilatazione ventricolare sinistra, ridotta frazione di eiezione; elettroliti: alterazioni; creatinina-urea-GFR: alterati; RX torace: congestione polmonare.",
+      "finding": "RX torace: cardiomegalia, lieve congestione ilare, seni costofrenici liberi.",
       "isAbnormal": true
     },
     "colonscopia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Cardiomyopathies_Guidelines.pdf.",
+      "finding": "Colonscopia: mucosa integra; non pertinente alla dilatazione ventricolare.",
       "isAbnormal": false
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Cardiomyopathies_Guidelines.pdf.",
+      "finding": "PET-TC: captazione miocardica non dirimente in prima battuta; workup genetico e RM più appropriati in differita.",
       "isAbnormal": false
     }
   },
@@ -140,7 +140,9 @@
     "ecocardio": 20,
     "elettroliti": 30,
     "creat-urea-gfr": 30,
-    "rx-torace": 20
+    "rx-torace": 20,
+    "colonscopia": 90,
+    "pet-tc": 120
   },
   "anamnesisQuestions": [
     {
@@ -267,42 +269,42 @@
     {
       "examId": "ecg",
       "name": "ECG (riposo/sforzo/Holter)",
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Cardiomiopatia dilatativa (CARDIO-024). ECG: disfunzione ventricolare sinistra; NT-proBNP: elevato; ecocardiogramma: dilatazione ventricolare sinistra, ridotta frazione di eiezione; elettroliti: alterazioni; creatinina-urea-GFR: alterati; RX torace: congestione polmonare.",
+      "finding": "FC 96 bpm, bassi voltaggi periferici, BAV di I grado (PR 220 ms), onde T invertite laterali. Segni di cardiomiopatia.",
       "isAbnormal": true,
       "priceEuro": 11.6
     },
     {
       "examId": "nt-probnp",
       "name": "NT-proBNP (o BNP)",
-      "finding": "NT-proBNP (o BNP) nel contesto di Cardiomiopatia dilatativa (CARDIO-024). ECG: disfunzione ventricolare sinistra; NT-proBNP: elevato; ecocardiogramma: dilatazione ventricolare sinistra, ridotta frazione di eiezione; elettroliti: alterazioni; creatinina-urea-GFR: alterati; RX torace: congestione polmonare.",
+      "finding": "NT-proBNP 1420 pg/mL: elevato, congruo con disfunzione ventricolare.",
       "isAbnormal": true,
       "priceEuro": 18
     },
     {
       "examId": "ecocardio",
       "name": "Ecocardiografia (Transtoracica/Transesofagea)",
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Cardiomiopatia dilatativa (CARDIO-024). ECG: disfunzione ventricolare sinistra; NT-proBNP: elevato; ecocardiogramma: dilatazione ventricolare sinistra, ridotta frazione di eiezione; elettroliti: alterazioni; creatinina-urea-GFR: alterati; RX torace: congestione polmonare.",
+      "finding": "Eco TT: VS dilatato (DTD 64 mm), FE 34%, ipocinesia globale. VD conservato. Quadro di cardiomiopatia dilatativa.",
       "isAbnormal": true,
       "priceEuro": 43.9
     },
     {
       "examId": "elettroliti",
       "name": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P)",
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Cardiomiopatia dilatativa (CARDIO-024). ECG: disfunzione ventricolare sinistra; NT-proBNP: elevato; ecocardiogramma: dilatazione ventricolare sinistra, ridotta frazione di eiezione; elettroliti: alterazioni; creatinina-urea-GFR: alterati; RX torace: congestione polmonare.",
-      "isAbnormal": true,
+      "finding": "Na 136 mmol/L, K 4.0 mmol/L: elettroliti di ingresso senza disionie critiche.",
+      "isAbnormal": false,
       "priceEuro": 8
     },
     {
       "examId": "creat-urea-gfr",
       "name": "Creatinina e Urea (Azotemia) con stima GFR",
-      "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Cardiomiopatia dilatativa (CARDIO-024). ECG: disfunzione ventricolare sinistra; NT-proBNP: elevato; ecocardiogramma: dilatazione ventricolare sinistra, ridotta frazione di eiezione; elettroliti: alterazioni; creatinina-urea-GFR: alterati; RX torace: congestione polmonare.",
-      "isAbnormal": true,
+      "finding": "Creatinina 1.08 mg/dL, eGFR 84 mL/min: funzione renale conservata.",
+      "isAbnormal": false,
       "priceEuro": 8
     },
     {
       "examId": "rx-torace",
       "name": "RX Torace (2 proiezioni)",
-      "finding": "RX Torace (2 proiezioni) nel contesto di Cardiomiopatia dilatativa (CARDIO-024). ECG: disfunzione ventricolare sinistra; NT-proBNP: elevato; ecocardiogramma: dilatazione ventricolare sinistra, ridotta frazione di eiezione; elettroliti: alterazioni; creatinina-urea-GFR: alterati; RX torace: congestione polmonare.",
+      "finding": "RX torace: cardiomegalia, lieve congestione ilare, seni costofrenici liberi.",
       "isAbnormal": true,
       "priceEuro": 15.5
     }
@@ -311,7 +313,7 @@
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Cardiomyopathies_Guidelines.pdf.",
+      "finding": "Colonscopia: mucosa integra; non pertinente alla dilatazione ventricolare.",
       "isAbnormal": false,
       "priceEuro": 0,
       "inappropriate": true,
@@ -320,7 +322,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Cardiomyopathies_Guidelines.pdf.",
+      "finding": "PET-TC: captazione miocardica non dirimente in prima battuta; workup genetico e RM più appropriati in differita.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,

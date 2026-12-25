@@ -28,9 +28,11 @@ const ECOCARDIO_FINDING =
   "Eco TT bedside: ipertrofia ventricolare sinistra / cardiopatia ipertrofica-sclerotica; FE stimata ~50–55%. " +
   "Nessun versamento pericardico. Nessun gradiente ostruttivo critico. Compatible con substrato degenerativo del BAV.";
 
-const EEG_TSA_WASTE_FINDING =
-  "EEG o Ecocolordoppler TSA in acuto come prima scelta: inappropriati — la causa della sincope è chiaramente " +
-  "cardiogeno-aritmica all'ECG (BAV III). Ritardano il pacing e lo spreco di risorse SSN (−25% score Econ).";
+const EEG_WASTE_FINDING =
+  "EEG in acuto: tracciato di veglia organizzato, nessuna crisi. Inappropriato come prima scelta nel BAV di III grado.";
+
+const TSA_WASTE_FINDING =
+  "Ecocolordoppler TSA: assi carotidei pervi, nessun furto di flusso. Non spiega la sincope da BAV completo.";
 
 const PHYSICAL_SUMMARY =
   "Uomo di 79 anni, vigilanza pronta dopo sincope, lieve sensorio rallentato. " +
@@ -253,7 +255,7 @@ export const CAR_M03: ClinicalCase = {
       inappropriate: true,
       inappropriatePenaltyPercent: 25,
       priceEuro: 90.0,
-      finding: EEG_TSA_WASTE_FINDING,
+      finding: EEG_WASTE_FINDING,
       wasteRationale:
         "Inappropriato: sincope chiaramente aritmica all'ECG — l'EEG ritarda il pacing.",
     },
@@ -265,7 +267,7 @@ export const CAR_M03: ClinicalCase = {
       inappropriate: true,
       inappropriatePenaltyPercent: 25,
       priceEuro: 70.0,
-      finding: EEG_TSA_WASTE_FINDING,
+      finding: TSA_WASTE_FINDING,
       wasteRationale:
         "Inappropriato come first-line: causa cardiogeno-aritmica già evidente — ritardo al PMK.",
     },
@@ -442,8 +444,8 @@ export const CAR_M03: ClinicalCase = {
     emocromo: { finding: "Emocromo nei limiti; non anemizzazione acuta significativa." },
     tc: { finding: TC_ENCEFALO_FINDING, cost: 85 },
     ecocardio: { finding: ECOCARDIO_FINDING },
-    eeg: { finding: EEG_TSA_WASTE_FINDING, cost: 90 },
-    ecocolordoppler: { finding: EEG_TSA_WASTE_FINDING, cost: 70 },
+    eeg: { finding: EEG_WASTE_FINDING, cost: 90 },
+    ecocolordoppler: { finding: TSA_WASTE_FINDING, cost: 70 },
     advancedExams: {
       notes:
         "CAR-M03 BAV III Adams-Stokes · Prassi Clinica · Medio. " +
@@ -454,7 +456,7 @@ export const CAR_M03: ClinicalCase = {
           urgencyTiming: "immediato",
           routineTiming: "n.p.",
           routineMinutes: 5,
-          normalFinding: ECG_FINDING,
+          normalFinding: "Ritmo sinusale, no aritmie",
           isAbnormal: true,
         },
         elettroliti: {
@@ -462,29 +464,28 @@ export const CAR_M03: ClinicalCase = {
           urgencyTiming: "30 min",
           routineTiming: "2h",
           routineMinutes: 30,
-          normalFinding: "K⁺ 4.2 · Ca⁺⁺ 9.1 · Mg⁺⁺ 1.9 — nei limiti.",
+          normalFinding: "Na 135-145; K 3.5-5.0 mEq/L",
         },
         "troponina-hs": {
           price: 8.0,
           urgencyTiming: "35 min",
           routineTiming: "2h",
           routineMinutes: 35,
-          normalFinding:
-            "Troponina hs non diagnosticamente elevata per STEMI/SCA come causa primaria del BAV.",
+          normalFinding: "< 14 ng/L",
         },
         "creat-urea-gfr": {
           price: 6.0,
           urgencyTiming: "30 min",
           routineTiming: "2h",
           routineMinutes: 30,
-          normalFinding: "Creatinina 1.15 mg/dL — nei limiti per l'età.",
+          normalFinding: "Creatinina 0.6-1.2 mg/dL; GFR >90",
         },
         tc: {
           price: 85.0,
           urgencyTiming: "urgente post-trauma",
           routineTiming: "n.p.",
           routineMinutes: 25,
-          normalFinding: TC_ENCEFALO_FINDING,
+          normalFinding: "Assenza aree alterata densità",
           isAbnormal: false,
         },
         ecocardio: {
@@ -492,7 +493,7 @@ export const CAR_M03: ClinicalCase = {
           urgencyTiming: "15–30 min bedside",
           routineTiming: "24h",
           routineMinutes: 15,
-          normalFinding: ECOCARDIO_FINDING,
+          normalFinding: "EF > 55%; valvole competenti",
           isAbnormal: true,
         },
         eeg: {
@@ -500,14 +501,14 @@ export const CAR_M03: ClinicalCase = {
           urgencyTiming: "non first-line",
           routineTiming: "48h",
           routineMinutes: 60,
-          normalFinding: EEG_TSA_WASTE_FINDING,
+          normalFinding: "Tracciato nei limiti per età, attività di base regolare",
         },
         ecocolordoppler: {
           price: 70.0,
           urgencyTiming: "non first-line",
           routineTiming: "24h",
           routineMinutes: 40,
-          normalFinding: EEG_TSA_WASTE_FINDING,
+          normalFinding: "Vasi pervi, flusso regolare",
         },
       },
     },

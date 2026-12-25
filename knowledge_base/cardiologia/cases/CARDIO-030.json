@@ -22,56 +22,56 @@
     "advancedExams": {
       "values": {
         "ecg": {
-          "finding": "ECG (riposo/sforzo/Holter) nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
-          "normalFinding": "ECG (riposo/sforzo/Holter) nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
+          "finding": "FC 108 bpm, sottoslivellamento ST laterale da strain; nessun sopraslivellamento da STEMI primario. Segni indiretti, non diagnostici di dissezione.",
+          "normalFinding": "Ritmo sinusale, no aritmie",
           "isAbnormal": true,
           "price": 11.6
         },
         "troponina-hs": {
-          "finding": "Troponina (alta sensibilità) nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
-          "normalFinding": "Troponina (alta sensibilità) nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
+          "finding": "Troponina hs 38 ng/L (URL <14): lieve rialzo, possibile coinvolgimento ostiale; non autorizza PCI prima dell'imaging aortico.",
+          "normalFinding": "< 14 ng/L",
           "isAbnormal": true,
           "price": 8
         },
         "rx-torace": {
-          "finding": "RX Torace (2 proiezioni) nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
-          "normalFinding": "RX Torace (2 proiezioni) nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
+          "finding": "RX torace: mediastino allargato, bottone aortico prominente, non pneumotorace.",
+          "normalFinding": "Parenchima polmonare libero",
           "isAbnormal": true,
           "price": 15.5
         },
         "ddimero": {
-          "finding": "D-Dimero nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
-          "normalFinding": "D-Dimero nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
+          "finding": "D-dimero 4.860 ng/mL: marcatamente elevato, compatibile con sindrome aortica acuta.",
+          "normalFinding": "< 500 ng/mL",
           "isAbnormal": true,
           "price": 9
         },
         "pt-ptt-inr": {
-          "finding": "Coagulazione (PT, PTT, INR) nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
-          "normalFinding": "Coagulazione (PT, PTT, INR) nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
-          "isAbnormal": true,
+          "finding": "INR 1.10, aPTT 31 s, fibrinogeno 280 mg/dL: coagulazione di ingresso prima di cardiochirurgia.",
+          "normalFinding": "INR 0.8 – 1.2",
+          "isAbnormal": false,
           "price": 9
         },
         "creat-urea-gfr": {
-          "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
-          "normalFinding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
+          "finding": "Creatinina 1.22 mg/dL, eGFR 54 mL/min: funzione renale da conoscere prima del contrasto.",
+          "normalFinding": "Creatinina 0.6-1.2 mg/dL; GFR >90",
           "isAbnormal": true,
           "price": 8
         },
         "angio": {
-          "finding": "Angio-TC e Angio-RM nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
-          "normalFinding": "Angio-TC e Angio-RM nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
+          "finding": "Angio-TC aorta: flap intimale in aorta ascendente esteso all'arco (Stanford A), versamento pericardico lieve.",
+          "normalFinding": "Arterie di calibro regolare",
           "isAbnormal": true,
           "price": 180
         },
         "coronarografia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf.",
+          "finding": "Coronarografia: non eseguire prima di aver escluso/definito la dissezione; rischio di ritardo chirurgico.",
+          "normalFinding": "Albero coronarico indenne",
           "isAbnormal": false,
           "price": 1800
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf.",
+          "finding": "PET-TC: nessun ruolo nell'acuzie della dissezione aortica.",
+          "normalFinding": "Assenza di iperaccumuli patologici",
           "isAbnormal": false,
           "price": 900
         }
@@ -87,39 +87,39 @@
       "killipClass": "III"
     },
     "ecg": {
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
+      "finding": "FC 108 bpm, sottoslivellamento ST laterale da strain; nessun sopraslivellamento da STEMI primario. Segni indiretti, non diagnostici di dissezione.",
       "isAbnormal": true
     },
     "troponina-hs": {
-      "finding": "Troponina (alta sensibilità) nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
+      "finding": "Troponina hs 38 ng/L (URL <14): lieve rialzo, possibile coinvolgimento ostiale; non autorizza PCI prima dell'imaging aortico.",
       "isAbnormal": true
     },
     "rx-torace": {
-      "finding": "RX Torace (2 proiezioni) nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
+      "finding": "RX torace: mediastino allargato, bottone aortico prominente, non pneumotorace.",
       "isAbnormal": true
     },
     "ddimero": {
-      "finding": "D-Dimero nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
+      "finding": "D-dimero 4.860 ng/mL: marcatamente elevato, compatibile con sindrome aortica acuta.",
       "isAbnormal": true
     },
     "pt-ptt-inr": {
-      "finding": "Coagulazione (PT, PTT, INR) nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
-      "isAbnormal": true
+      "finding": "INR 1.10, aPTT 31 s, fibrinogeno 280 mg/dL: coagulazione di ingresso prima di cardiochirurgia.",
+      "isAbnormal": false
     },
     "creat-urea-gfr": {
-      "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
+      "finding": "Creatinina 1.22 mg/dL, eGFR 54 mL/min: funzione renale da conoscere prima del contrasto.",
       "isAbnormal": true
     },
     "angio": {
-      "finding": "Angio-TC e Angio-RM nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
+      "finding": "Angio-TC aorta: flap intimale in aorta ascendente esteso all'arco (Stanford A), versamento pericardico lieve.",
       "isAbnormal": true
     },
     "coronarografia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf.",
+      "finding": "Coronarografia: non eseguire prima di aver escluso/definito la dissezione; rischio di ritardo chirurgico.",
       "isAbnormal": false
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf.",
+      "finding": "PET-TC: nessun ruolo nell'acuzie della dissezione aortica.",
       "isAbnormal": false
     }
   },
@@ -152,7 +152,8 @@
     "pt-ptt-inr": 30,
     "creat-urea-gfr": 30,
     "angio": 45,
-    "coronarografia": 25
+    "coronarografia": 25,
+    "pet-tc": 120
   },
   "anamnesisQuestions": [
     {
@@ -279,42 +280,42 @@
     {
       "examId": "ecg",
       "name": "ECG (riposo/sforzo/Holter)",
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
+      "finding": "FC 108 bpm, sottoslivellamento ST laterale da strain; nessun sopraslivellamento da STEMI primario. Segni indiretti, non diagnostici di dissezione.",
       "isAbnormal": true,
       "priceEuro": 11.6
     },
     {
       "examId": "troponina-hs",
       "name": "Troponina (alta sensibilità)",
-      "finding": "Troponina (alta sensibilità) nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
+      "finding": "Troponina hs 38 ng/L (URL <14): lieve rialzo, possibile coinvolgimento ostiale; non autorizza PCI prima dell'imaging aortico.",
       "isAbnormal": true,
       "priceEuro": 8
     },
     {
       "examId": "rx-torace",
       "name": "RX Torace (2 proiezioni)",
-      "finding": "RX Torace (2 proiezioni) nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
+      "finding": "RX torace: mediastino allargato, bottone aortico prominente, non pneumotorace.",
       "isAbnormal": true,
       "priceEuro": 15.5
     },
     {
       "examId": "pt-ptt-inr",
       "name": "Coagulazione (PT, PTT, INR)",
-      "finding": "Coagulazione (PT, PTT, INR) nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
-      "isAbnormal": true,
+      "finding": "INR 1.10, aPTT 31 s, fibrinogeno 280 mg/dL: coagulazione di ingresso prima di cardiochirurgia.",
+      "isAbnormal": false,
       "priceEuro": 9
     },
     {
       "examId": "creat-urea-gfr",
       "name": "Creatinina e Urea (Azotemia) con stima GFR",
-      "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
+      "finding": "Creatinina 1.22 mg/dL, eGFR 54 mL/min: funzione renale da conoscere prima del contrasto.",
       "isAbnormal": true,
       "priceEuro": 8
     },
     {
       "examId": "angio",
       "name": "Angio-TC e Angio-RM",
-      "finding": "Angio-TC e Angio-RM nel contesto di Dissezione aortica acuta Stanford A (CARDIO-030). ECG: segni di ischemia; Troponina-hs: elevata; RX torace: dilatazione aortica; D-dimero: elevato; PT-PTT-INR: nella norma; Creatinina-urea-GFR: nella norma; Angiografia: dissezione aortica acuta tipo A.",
+      "finding": "Angio-TC aorta: flap intimale in aorta ascendente esteso all'arco (Stanford A), versamento pericardico lieve.",
       "isAbnormal": true,
       "priceEuro": 180
     }
@@ -323,7 +324,7 @@
     {
       "examId": "ddimero",
       "name": "D-Dimero prima dell'angio-TC",
-      "finding": "D-dimero richiesto prima dell'imaging in un ADD-RS di almeno 2. Il referto non è disponibile quando andrebbe già eseguita l'angio-TC.",
+      "finding": "D-dimero 4.860 ng/mL: marcatamente elevato, compatibile con sindrome aortica acuta.",
       "isAbnormal": true,
       "priceEuro": 9,
       "inappropriate": true,
@@ -332,7 +333,7 @@
     {
       "examId": "coronarografia",
       "name": "Coronarografia (Invasiva)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf.",
+      "finding": "Coronarografia: non eseguire prima di aver escluso/definito la dissezione; rischio di ritardo chirurgico.",
       "isAbnormal": false,
       "priceEuro": 1800,
       "inappropriate": true,
@@ -341,7 +342,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf.",
+      "finding": "PET-TC: nessun ruolo nell'acuzie della dissezione aortica.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,

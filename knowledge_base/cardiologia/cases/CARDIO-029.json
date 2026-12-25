@@ -1,6 +1,6 @@
 {
   "title": "Uomo 46 anni con febbre e sospetto coinvolgimento valvolare",
-  "description": "Giovanni è un uomo di 46 anni che si presenta in pronto soccorso con febbre alta, sudorazione notturna e stanchezza persistente. Riferisce di avere avuto un'infezione dentale qualche settimana fa, trattata con antibiotici, ma i sintomi non sono migliorati. Inoltre, ha notato un gonfiore alle gambe e una leggera difficoltà respiratoria.",
+  "description": "Giovanni è un uomo di 46 anni che si presenta in reparto con febbre alta, sudorazione notturna e stanchezza persistente. Riferisce di avere avuto un'infezione dentale qualche settimana fa, trattata con antibiotici, ma i sintomi non sono migliorati. Inoltre, ha notato un gonfiore alle gambe e una leggera difficoltà respiratoria.",
   "difficulty": "HARD",
   "goldStandardPath": [
     "emocromo",
@@ -22,50 +22,50 @@
     "advancedExams": {
       "values": {
         "emocromo": {
-          "finding": "Emocromo completo con formula nel contesto di Endocardite infettiva (CARDIO-029). ECG: possibile segni di sovraccarico ventricolare; Emocromo: leucocitosi; PCR: elevata; Emocolture: possibile crescita di patogeni; Ecocardiogramma: vegetazioni su valvola nativa; Creatinina: possibile aumento; Urea: possibile aumento; GFR: ridotto.",
-          "normalFinding": "Emocromo completo con formula nel contesto di Endocardite infettiva (CARDIO-029). ECG: possibile segni di sovraccarico ventricolare; Emocromo: leucocitosi; PCR: elevata; Emocolture: possibile crescita di patogeni; Ecocardiogramma: vegetazioni su valvola nativa; Creatinina: possibile aumento; Urea: possibile aumento; GFR: ridotto.",
+          "finding": "Hb 11.2 g/dL, GB 16.800/mmc con neutrofilia 82%, PLT 190.000/mmc: leucocitosi da infezione sistemica.",
+          "normalFinding": "Hb 13-17 (M) / 12-15 (F) g/dL",
           "isAbnormal": true,
           "price": 4.5
         },
         "pcr-pct": {
-          "finding": "Proteina C Reattiva (PCR) e Procalcitonina (PCT) nel contesto di Endocardite infettiva (CARDIO-029). ECG: possibile segni di sovraccarico ventricolare; Emocromo: leucocitosi; PCR: elevata; Emocolture: possibile crescita di patogeni; Ecocardiogramma: vegetazioni su valvola nativa; Creatinina: possibile aumento; Urea: possibile aumento; GFR: ridotto.",
-          "normalFinding": "Proteina C Reattiva (PCR) e Procalcitonina (PCT) nel contesto di Endocardite infettiva (CARDIO-029). ECG: possibile segni di sovraccarico ventricolare; Emocromo: leucocitosi; PCR: elevata; Emocolture: possibile crescita di patogeni; Ecocardiogramma: vegetazioni su valvola nativa; Creatinina: possibile aumento; Urea: possibile aumento; GFR: ridotto.",
+          "finding": "PCR 18.6 mg/dL, PCT 2.4 ng/mL: flogosi batterica sistemica marcata.",
+          "normalFinding": "PCR <0.5 mg/dL; PCT <0.05 ng/mL",
           "isAbnormal": true,
           "price": 12
         },
         "emocolture": {
-          "finding": "Emocoltura (da due o più siti) nel contesto di Endocardite infettiva (CARDIO-029). ECG: possibile segni di sovraccarico ventricolare; Emocromo: leucocitosi; PCR: elevata; Emocolture: possibile crescita di patogeni; Ecocardiogramma: vegetazioni su valvola nativa; Creatinina: possibile aumento; Urea: possibile aumento; GFR: ridotto.",
-          "normalFinding": "Emocoltura (da due o più siti) nel contesto di Endocardite infettiva (CARDIO-029). ECG: possibile segni di sovraccarico ventricolare; Emocromo: leucocitosi; PCR: elevata; Emocolture: possibile crescita di patogeni; Ecocardiogramma: vegetazioni su valvola nativa; Creatinina: possibile aumento; Urea: possibile aumento; GFR: ridotto.",
+          "finding": "Emocolture: 2/2 set positivi dopo 14 h per cocchi Gram-positivi in catenelle; identificazione in corso.",
+          "normalFinding": "Negativo",
           "isAbnormal": true,
           "price": 22
         },
         "ecocardio": {
-          "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Endocardite infettiva (CARDIO-029). ECG: possibile segni di sovraccarico ventricolare; Emocromo: leucocitosi; PCR: elevata; Emocolture: possibile crescita di patogeni; Ecocardiogramma: vegetazioni su valvola nativa; Creatinina: possibile aumento; Urea: possibile aumento; GFR: ridotto.",
-          "normalFinding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Endocardite infettiva (CARDIO-029). ECG: possibile segni di sovraccarico ventricolare; Emocromo: leucocitosi; PCR: elevata; Emocolture: possibile crescita di patogeni; Ecocardiogramma: vegetazioni su valvola nativa; Creatinina: possibile aumento; Urea: possibile aumento; GFR: ridotto.",
+          "finding": "Eco TT: vegetazione mobile di 11 mm sul lembo mitralico anteriore, insufficienza mitralica moderata. FE 55%.",
+          "normalFinding": "EF > 55%; valvole competenti",
           "isAbnormal": true,
           "price": 43.9
         },
         "creat-urea-gfr": {
-          "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Endocardite infettiva (CARDIO-029). ECG: possibile segni di sovraccarico ventricolare; Emocromo: leucocitosi; PCR: elevata; Emocolture: possibile crescita di patogeni; Ecocardiogramma: vegetazioni su valvola nativa; Creatinina: possibile aumento; Urea: possibile aumento; GFR: ridotto.",
-          "normalFinding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Endocardite infettiva (CARDIO-029). ECG: possibile segni di sovraccarico ventricolare; Emocromo: leucocitosi; PCR: elevata; Emocolture: possibile crescita di patogeni; Ecocardiogramma: vegetazioni su valvola nativa; Creatinina: possibile aumento; Urea: possibile aumento; GFR: ridotto.",
+          "finding": "Creatinina 1.46 mg/dL, eGFR 52 mL/min: rialzo creatinina in corso di sepsi/endocardite.",
+          "normalFinding": "Creatinina 0.6-1.2 mg/dL; GFR >90",
           "isAbnormal": true,
           "price": 8
         },
         "urine-sed": {
-          "finding": "Esame urine chimico-fisico e sedimento nel contesto di Endocardite infettiva (CARDIO-029). ECG: possibile segni di sovraccarico ventricolare; Emocromo: leucocitosi; PCR: elevata; Emocolture: possibile crescita di patogeni; Ecocardiogramma: vegetazioni su valvola nativa; Creatinina: possibile aumento; Urea: possibile aumento; GFR: ridotto.",
-          "normalFinding": "Esame urine chimico-fisico e sedimento nel contesto di Endocardite infettiva (CARDIO-029). ECG: possibile segni di sovraccarico ventricolare; Emocromo: leucocitosi; PCR: elevata; Emocolture: possibile crescita di patogeni; Ecocardiogramma: vegetazioni su valvola nativa; Creatinina: possibile aumento; Urea: possibile aumento; GFR: ridotto.",
+          "finding": "Ematuria microscopica 2+ e proteinuria 1+: possibile coinvolgimento renale embolico/immunologico.",
+          "normalFinding": "pH 6; Nitriti/Glucosio assenti",
           "isAbnormal": true,
           "price": 3.5
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Endocarditis_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Endocarditis_Guidelines.pdf.",
-          "isAbnormal": false,
+          "finding": "PET-TC: iperaccumulo focale mitralico; esame di secondo livello dopo eco ed emocolture.",
+          "normalFinding": "Assenza di iperaccumuli patologici",
+          "isAbnormal": true,
           "price": 900
         },
         "colonscopia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Endocarditis_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Endocarditis_Guidelines.pdf.",
+          "finding": "Colonscopia differibile: non primo esame nella febbre con sospetto valvolare.",
+          "normalFinding": "Mucosa del colon integra",
           "isAbnormal": false,
           "price": 0
         }
@@ -81,35 +81,35 @@
       "killipClass": "III"
     },
     "emocromo": {
-      "finding": "Emocromo completo con formula nel contesto di Endocardite infettiva (CARDIO-029). ECG: possibile segni di sovraccarico ventricolare; Emocromo: leucocitosi; PCR: elevata; Emocolture: possibile crescita di patogeni; Ecocardiogramma: vegetazioni su valvola nativa; Creatinina: possibile aumento; Urea: possibile aumento; GFR: ridotto.",
+      "finding": "Hb 11.2 g/dL, GB 16.800/mmc con neutrofilia 82%, PLT 190.000/mmc: leucocitosi da infezione sistemica.",
       "isAbnormal": true
     },
     "pcr-pct": {
-      "finding": "Proteina C Reattiva (PCR) e Procalcitonina (PCT) nel contesto di Endocardite infettiva (CARDIO-029). ECG: possibile segni di sovraccarico ventricolare; Emocromo: leucocitosi; PCR: elevata; Emocolture: possibile crescita di patogeni; Ecocardiogramma: vegetazioni su valvola nativa; Creatinina: possibile aumento; Urea: possibile aumento; GFR: ridotto.",
+      "finding": "PCR 18.6 mg/dL, PCT 2.4 ng/mL: flogosi batterica sistemica marcata.",
       "isAbnormal": true
     },
     "emocolture": {
-      "finding": "Emocoltura (da due o più siti) nel contesto di Endocardite infettiva (CARDIO-029). ECG: possibile segni di sovraccarico ventricolare; Emocromo: leucocitosi; PCR: elevata; Emocolture: possibile crescita di patogeni; Ecocardiogramma: vegetazioni su valvola nativa; Creatinina: possibile aumento; Urea: possibile aumento; GFR: ridotto.",
+      "finding": "Emocolture: 2/2 set positivi dopo 14 h per cocchi Gram-positivi in catenelle; identificazione in corso.",
       "isAbnormal": true
     },
     "ecocardio": {
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Endocardite infettiva (CARDIO-029). ECG: possibile segni di sovraccarico ventricolare; Emocromo: leucocitosi; PCR: elevata; Emocolture: possibile crescita di patogeni; Ecocardiogramma: vegetazioni su valvola nativa; Creatinina: possibile aumento; Urea: possibile aumento; GFR: ridotto.",
+      "finding": "Eco TT: vegetazione mobile di 11 mm sul lembo mitralico anteriore, insufficienza mitralica moderata. FE 55%.",
       "isAbnormal": true
     },
     "creat-urea-gfr": {
-      "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Endocardite infettiva (CARDIO-029). ECG: possibile segni di sovraccarico ventricolare; Emocromo: leucocitosi; PCR: elevata; Emocolture: possibile crescita di patogeni; Ecocardiogramma: vegetazioni su valvola nativa; Creatinina: possibile aumento; Urea: possibile aumento; GFR: ridotto.",
+      "finding": "Creatinina 1.46 mg/dL, eGFR 52 mL/min: rialzo creatinina in corso di sepsi/endocardite.",
       "isAbnormal": true
     },
     "urine-sed": {
-      "finding": "Esame urine chimico-fisico e sedimento nel contesto di Endocardite infettiva (CARDIO-029). ECG: possibile segni di sovraccarico ventricolare; Emocromo: leucocitosi; PCR: elevata; Emocolture: possibile crescita di patogeni; Ecocardiogramma: vegetazioni su valvola nativa; Creatinina: possibile aumento; Urea: possibile aumento; GFR: ridotto.",
+      "finding": "Ematuria microscopica 2+ e proteinuria 1+: possibile coinvolgimento renale embolico/immunologico.",
       "isAbnormal": true
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Endocarditis_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "PET-TC: iperaccumulo focale mitralico; esame di secondo livello dopo eco ed emocolture.",
+      "isAbnormal": true
     },
     "colonscopia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Endocarditis_Guidelines.pdf.",
+      "finding": "Colonscopia differibile: non primo esame nella febbre con sospetto valvolare.",
       "isAbnormal": false
     }
   },
@@ -138,7 +138,11 @@
     "emocromo": 30,
     "emocolture": 15,
     "ecocardio": 20,
-    "creat-urea-gfr": 30
+    "creat-urea-gfr": 30,
+    "pcr-pct": 40,
+    "urine-sed": 30,
+    "pet-tc": 120,
+    "colonscopia": 90
   },
   "anamnesisQuestions": [
     {
@@ -265,42 +269,42 @@
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
-      "finding": "Emocromo completo con formula nel contesto di Endocardite infettiva (CARDIO-029). ECG: possibile segni di sovraccarico ventricolare; Emocromo: leucocitosi; PCR: elevata; Emocolture: possibile crescita di patogeni; Ecocardiogramma: vegetazioni su valvola nativa; Creatinina: possibile aumento; Urea: possibile aumento; GFR: ridotto.",
+      "finding": "Hb 11.2 g/dL, GB 16.800/mmc con neutrofilia 82%, PLT 190.000/mmc: leucocitosi da infezione sistemica.",
       "isAbnormal": true,
       "priceEuro": 4.5
     },
     {
       "examId": "pcr-pct",
       "name": "Proteina C Reattiva (PCR) e Procalcitonina (PCT)",
-      "finding": "Proteina C Reattiva (PCR) e Procalcitonina (PCT) nel contesto di Endocardite infettiva (CARDIO-029). ECG: possibile segni di sovraccarico ventricolare; Emocromo: leucocitosi; PCR: elevata; Emocolture: possibile crescita di patogeni; Ecocardiogramma: vegetazioni su valvola nativa; Creatinina: possibile aumento; Urea: possibile aumento; GFR: ridotto.",
+      "finding": "PCR 18.6 mg/dL, PCT 2.4 ng/mL: flogosi batterica sistemica marcata.",
       "isAbnormal": true,
       "priceEuro": 12
     },
     {
       "examId": "emocolture",
       "name": "Emocoltura (da due o più siti)",
-      "finding": "Emocoltura (da due o più siti) nel contesto di Endocardite infettiva (CARDIO-029). ECG: possibile segni di sovraccarico ventricolare; Emocromo: leucocitosi; PCR: elevata; Emocolture: possibile crescita di patogeni; Ecocardiogramma: vegetazioni su valvola nativa; Creatinina: possibile aumento; Urea: possibile aumento; GFR: ridotto.",
+      "finding": "Emocolture: 2/2 set positivi dopo 14 h per cocchi Gram-positivi in catenelle; identificazione in corso.",
       "isAbnormal": true,
       "priceEuro": 22
     },
     {
       "examId": "ecocardio",
       "name": "Ecocardiografia (Transtoracica/Transesofagea)",
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Endocardite infettiva (CARDIO-029). ECG: possibile segni di sovraccarico ventricolare; Emocromo: leucocitosi; PCR: elevata; Emocolture: possibile crescita di patogeni; Ecocardiogramma: vegetazioni su valvola nativa; Creatinina: possibile aumento; Urea: possibile aumento; GFR: ridotto.",
+      "finding": "Eco TT: vegetazione mobile di 11 mm sul lembo mitralico anteriore, insufficienza mitralica moderata. FE 55%.",
       "isAbnormal": true,
       "priceEuro": 43.9
     },
     {
       "examId": "creat-urea-gfr",
       "name": "Creatinina e Urea (Azotemia) con stima GFR",
-      "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Endocardite infettiva (CARDIO-029). ECG: possibile segni di sovraccarico ventricolare; Emocromo: leucocitosi; PCR: elevata; Emocolture: possibile crescita di patogeni; Ecocardiogramma: vegetazioni su valvola nativa; Creatinina: possibile aumento; Urea: possibile aumento; GFR: ridotto.",
+      "finding": "Creatinina 1.46 mg/dL, eGFR 52 mL/min: rialzo creatinina in corso di sepsi/endocardite.",
       "isAbnormal": true,
       "priceEuro": 8
     },
     {
       "examId": "urine-sed",
       "name": "Esame urine chimico-fisico e sedimento",
-      "finding": "Esame urine chimico-fisico e sedimento nel contesto di Endocardite infettiva (CARDIO-029). ECG: possibile segni di sovraccarico ventricolare; Emocromo: leucocitosi; PCR: elevata; Emocolture: possibile crescita di patogeni; Ecocardiogramma: vegetazioni su valvola nativa; Creatinina: possibile aumento; Urea: possibile aumento; GFR: ridotto.",
+      "finding": "Ematuria microscopica 2+ e proteinuria 1+: possibile coinvolgimento renale embolico/immunologico.",
       "isAbnormal": true,
       "priceEuro": 3.5
     }
@@ -309,8 +313,8 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Endocarditis_Guidelines.pdf.",
-      "isAbnormal": false,
+      "finding": "PET-TC: iperaccumulo focale mitralico; esame di secondo livello dopo eco ed emocolture.",
+      "isAbnormal": true,
       "priceEuro": 900,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Endocarditis_Guidelines.pdf."
@@ -318,7 +322,7 @@
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Endocarditis_Guidelines.pdf.",
+      "finding": "Colonscopia differibile: non primo esame nella febbre con sospetto valvolare.",
       "isAbnormal": false,
       "priceEuro": 0,
       "inappropriate": true,

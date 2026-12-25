@@ -462,7 +462,7 @@ export const CAR_D04: ClinicalCase = {
           urgencyTiming: "urgente",
           routineTiming: "24h",
           routineMinutes: 60,
-          normalFinding: DIGOSSINEMIA_FINDING,
+          normalFinding: "0.5 – 0.9 ng/mL",
           isAbnormal: true,
         },
         elettroliti: {
@@ -470,7 +470,7 @@ export const CAR_D04: ClinicalCase = {
           urgencyTiming: "25 min",
           routineTiming: "2h",
           routineMinutes: 25,
-          normalFinding: "K⁺ 6.8 · Na⁺ 134 — iperkaliemia severa.",
+          normalFinding: "Na 135-145; K 3.5-5.0 mEq/L",
           isAbnormal: true,
         },
         "creat-urea-gfr": {
@@ -478,7 +478,7 @@ export const CAR_D04: ClinicalCase = {
           urgencyTiming: "25 min",
           routineTiming: "2h",
           routineMinutes: 25,
-          normalFinding: "Creatinina 2.4 mg/dL · Azotemia elevata · eGFR ≈28 mL/min.",
+          normalFinding: "Creatinina 0.6-1.2 mg/dL; GFR >90",
           isAbnormal: true,
         },
         ega: {
@@ -486,7 +486,7 @@ export const CAR_D04: ClinicalCase = {
           urgencyTiming: "immediata",
           routineTiming: "n.p.",
           routineMinutes: 5,
-          normalFinding: EGA_FINDING,
+          normalFinding: "pH 7.4; pO2 >80; pCO2 40 mmHg",
           isAbnormal: true,
         },
         ecg: {
@@ -494,7 +494,7 @@ export const CAR_D04: ClinicalCase = {
           urgencyTiming: "immediato + monitoraggio continuo",
           routineTiming: "n.p.",
           routineMinutes: 5,
-          normalFinding: ECG_FINDING,
+          normalFinding: "Ritmo sinusale, no aritmie",
           isAbnormal: true,
         },
         "prosecuzione-raas-digossina": {
@@ -502,7 +502,7 @@ export const CAR_D04: ClinicalCase = {
           urgencyTiming: "VIETATO",
           routineTiming: "n.p.",
           routineMinutes: 0,
-          normalFinding: INAPPROPRIATE_RX_FINDING,
+          normalFinding: "Terapia rivalutata e sospesa se eGFR <30",
         },
       },
     },

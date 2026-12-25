@@ -21,44 +21,44 @@
     "advancedExams": {
       "values": {
         "ecg": {
-          "finding": "ECG (riposo/sforzo/Holter) nel contesto di Fibrillazione atriale di nuova diagnosi (CARDIO-008). ECG: fibrillazione atriale, elettroliti: potassio e magnesio normali, troponina-hs: negativa, PT-PTT-INR: nella norma, ecocardiogramma: funzione ventricolare normale, presenza di piccole aree di disfunzione diastolica.",
-          "normalFinding": "ECG (riposo/sforzo/Holter) nel contesto di Fibrillazione atriale di nuova diagnosi (CARDIO-008). ECG: fibrillazione atriale, elettroliti: potassio e magnesio normali, troponina-hs: negativa, PT-PTT-INR: nella norma, ecocardiogramma: funzione ventricolare normale, presenza di piccole aree di disfunzione diastolica.",
+          "finding": "Assenza di onde P, intervalli RR irregolarmente irregolari, QRS stretti, FC media 118 bpm: fibrillazione atriale di nuova evidenza.",
+          "normalFinding": "Ritmo sinusale, no aritmie",
           "isAbnormal": true,
           "price": 11.6
         },
         "elettroliti": {
-          "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Fibrillazione atriale di nuova diagnosi (CARDIO-008). ECG: fibrillazione atriale, elettroliti: potassio e magnesio normali, troponina-hs: negativa, PT-PTT-INR: nella norma, ecocardiogramma: funzione ventricolare normale, presenza di piccole aree di disfunzione diastolica.",
-          "normalFinding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Fibrillazione atriale di nuova diagnosi (CARDIO-008). ECG: fibrillazione atriale, elettroliti: potassio e magnesio normali, troponina-hs: negativa, PT-PTT-INR: nella norma, ecocardiogramma: funzione ventricolare normale, presenza di piccole aree di disfunzione diastolica.",
-          "isAbnormal": true,
+          "finding": "Na 140 mmol/L, K 4.3 mmol/L, Mg 0.88 mmol/L: elettroliti senza trigger disionico.",
+          "normalFinding": "Na 135-145; K 3.5-5.0 mEq/L",
+          "isAbnormal": false,
           "price": 8
         },
         "troponina-hs": {
-          "finding": "Troponina (alta sensibilità) nel contesto di Fibrillazione atriale di nuova diagnosi (CARDIO-008). ECG: fibrillazione atriale, elettroliti: potassio e magnesio normali, troponina-hs: negativa, PT-PTT-INR: nella norma, ecocardiogramma: funzione ventricolare normale, presenza di piccole aree di disfunzione diastolica.",
-          "normalFinding": "Troponina (alta sensibilità) nel contesto di Fibrillazione atriale di nuova diagnosi (CARDIO-008). ECG: fibrillazione atriale, elettroliti: potassio e magnesio normali, troponina-hs: negativa, PT-PTT-INR: nella norma, ecocardiogramma: funzione ventricolare normale, presenza di piccole aree di disfunzione diastolica.",
-          "isAbnormal": true,
+          "finding": "Troponina hs 9 ng/L (URL <14): nessun danno miocardico acuto associato.",
+          "normalFinding": "< 14 ng/L",
+          "isAbnormal": false,
           "price": 8
         },
         "pt-ptt-inr": {
-          "finding": "Coagulazione (PT, PTT, INR) nel contesto di Fibrillazione atriale di nuova diagnosi (CARDIO-008). ECG: fibrillazione atriale, elettroliti: potassio e magnesio normali, troponina-hs: negativa, PT-PTT-INR: nella norma, ecocardiogramma: funzione ventricolare normale, presenza di piccole aree di disfunzione diastolica.",
-          "normalFinding": "Coagulazione (PT, PTT, INR) nel contesto di Fibrillazione atriale di nuova diagnosi (CARDIO-008). ECG: fibrillazione atriale, elettroliti: potassio e magnesio normali, troponina-hs: negativa, PT-PTT-INR: nella norma, ecocardiogramma: funzione ventricolare normale, presenza di piccole aree di disfunzione diastolica.",
-          "isAbnormal": true,
+          "finding": "INR 1.01, aPTT 28 s: coagulazione di base prima di eventuale anticoagulazione.",
+          "normalFinding": "INR 0.8 – 1.2",
+          "isAbnormal": false,
           "price": 9
         },
         "ecocardio": {
-          "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Fibrillazione atriale di nuova diagnosi (CARDIO-008). ECG: fibrillazione atriale, elettroliti: potassio e magnesio normali, troponina-hs: negativa, PT-PTT-INR: nella norma, ecocardiogramma: funzione ventricolare normale, presenza di piccole aree di disfunzione diastolica.",
-          "normalFinding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Fibrillazione atriale di nuova diagnosi (CARDIO-008). ECG: fibrillazione atriale, elettroliti: potassio e magnesio normali, troponina-hs: negativa, PT-PTT-INR: nella norma, ecocardiogramma: funzione ventricolare normale, presenza di piccole aree di disfunzione diastolica.",
+          "finding": "Eco TT: FE 58%, atrio sinistro 42 mm, disfunzione diastolica di grado I. Nessun trombo visibile in TT, valvole competenti.",
+          "normalFinding": "EF > 55%; valvole competenti",
           "isAbnormal": true,
           "price": 43.9
         },
         "coronarografia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Atrial_Fibrillation_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Atrial_Fibrillation_Guidelines.pdf.",
+          "finding": "Coronarografia: albero coronarico senza stenosi critiche; non indicata in FA isolata senza SCA.",
+          "normalFinding": "Albero coronarico indenne",
           "isAbnormal": false,
           "price": 1800
         },
         "tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Atrial_Fibrillation_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Atrial_Fibrillation_Guidelines.pdf.",
+          "finding": "TC torace: parenchima senza embolia visibile sul protocollo standard; non esame di prima linea.",
+          "normalFinding": "Assenza aree alterata densità",
           "isAbnormal": false,
           "price": 180
         }
@@ -75,31 +75,31 @@
       "killipClass": "I"
     },
     "ecg": {
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Fibrillazione atriale di nuova diagnosi (CARDIO-008). ECG: fibrillazione atriale, elettroliti: potassio e magnesio normali, troponina-hs: negativa, PT-PTT-INR: nella norma, ecocardiogramma: funzione ventricolare normale, presenza di piccole aree di disfunzione diastolica.",
+      "finding": "Assenza di onde P, intervalli RR irregolarmente irregolari, QRS stretti, FC media 118 bpm: fibrillazione atriale di nuova evidenza.",
       "isAbnormal": true
     },
     "elettroliti": {
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Fibrillazione atriale di nuova diagnosi (CARDIO-008). ECG: fibrillazione atriale, elettroliti: potassio e magnesio normali, troponina-hs: negativa, PT-PTT-INR: nella norma, ecocardiogramma: funzione ventricolare normale, presenza di piccole aree di disfunzione diastolica.",
-      "isAbnormal": true
+      "finding": "Na 140 mmol/L, K 4.3 mmol/L, Mg 0.88 mmol/L: elettroliti senza trigger disionico.",
+      "isAbnormal": false
     },
     "troponina-hs": {
-      "finding": "Troponina (alta sensibilità) nel contesto di Fibrillazione atriale di nuova diagnosi (CARDIO-008). ECG: fibrillazione atriale, elettroliti: potassio e magnesio normali, troponina-hs: negativa, PT-PTT-INR: nella norma, ecocardiogramma: funzione ventricolare normale, presenza di piccole aree di disfunzione diastolica.",
-      "isAbnormal": true
+      "finding": "Troponina hs 9 ng/L (URL <14): nessun danno miocardico acuto associato.",
+      "isAbnormal": false
     },
     "pt-ptt-inr": {
-      "finding": "Coagulazione (PT, PTT, INR) nel contesto di Fibrillazione atriale di nuova diagnosi (CARDIO-008). ECG: fibrillazione atriale, elettroliti: potassio e magnesio normali, troponina-hs: negativa, PT-PTT-INR: nella norma, ecocardiogramma: funzione ventricolare normale, presenza di piccole aree di disfunzione diastolica.",
-      "isAbnormal": true
+      "finding": "INR 1.01, aPTT 28 s: coagulazione di base prima di eventuale anticoagulazione.",
+      "isAbnormal": false
     },
     "ecocardio": {
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Fibrillazione atriale di nuova diagnosi (CARDIO-008). ECG: fibrillazione atriale, elettroliti: potassio e magnesio normali, troponina-hs: negativa, PT-PTT-INR: nella norma, ecocardiogramma: funzione ventricolare normale, presenza di piccole aree di disfunzione diastolica.",
+      "finding": "Eco TT: FE 58%, atrio sinistro 42 mm, disfunzione diastolica di grado I. Nessun trombo visibile in TT, valvole competenti.",
       "isAbnormal": true
     },
     "coronarografia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Atrial_Fibrillation_Guidelines.pdf.",
+      "finding": "Coronarografia: albero coronarico senza stenosi critiche; non indicata in FA isolata senza SCA.",
       "isAbnormal": false
     },
     "tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Atrial_Fibrillation_Guidelines.pdf.",
+      "finding": "TC torace: parenchima senza embolia visibile sul protocollo standard; non esame di prima linea.",
       "isAbnormal": false
     }
   },
@@ -258,35 +258,35 @@
     {
       "examId": "ecg",
       "name": "ECG (riposo/sforzo/Holter)",
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Fibrillazione atriale di nuova diagnosi (CARDIO-008). ECG: fibrillazione atriale, elettroliti: potassio e magnesio normali, troponina-hs: negativa, PT-PTT-INR: nella norma, ecocardiogramma: funzione ventricolare normale, presenza di piccole aree di disfunzione diastolica.",
+      "finding": "Assenza di onde P, intervalli RR irregolarmente irregolari, QRS stretti, FC media 118 bpm: fibrillazione atriale di nuova evidenza.",
       "isAbnormal": true,
       "priceEuro": 11.6
     },
     {
       "examId": "elettroliti",
       "name": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P)",
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Fibrillazione atriale di nuova diagnosi (CARDIO-008). ECG: fibrillazione atriale, elettroliti: potassio e magnesio normali, troponina-hs: negativa, PT-PTT-INR: nella norma, ecocardiogramma: funzione ventricolare normale, presenza di piccole aree di disfunzione diastolica.",
-      "isAbnormal": true,
+      "finding": "Na 140 mmol/L, K 4.3 mmol/L, Mg 0.88 mmol/L: elettroliti senza trigger disionico.",
+      "isAbnormal": false,
       "priceEuro": 8
     },
     {
       "examId": "troponina-hs",
       "name": "Troponina (alta sensibilità)",
-      "finding": "Troponina (alta sensibilità) nel contesto di Fibrillazione atriale di nuova diagnosi (CARDIO-008). ECG: fibrillazione atriale, elettroliti: potassio e magnesio normali, troponina-hs: negativa, PT-PTT-INR: nella norma, ecocardiogramma: funzione ventricolare normale, presenza di piccole aree di disfunzione diastolica.",
-      "isAbnormal": true,
+      "finding": "Troponina hs 9 ng/L (URL <14): nessun danno miocardico acuto associato.",
+      "isAbnormal": false,
       "priceEuro": 8
     },
     {
       "examId": "pt-ptt-inr",
       "name": "Coagulazione (PT, PTT, INR)",
-      "finding": "Coagulazione (PT, PTT, INR) nel contesto di Fibrillazione atriale di nuova diagnosi (CARDIO-008). ECG: fibrillazione atriale, elettroliti: potassio e magnesio normali, troponina-hs: negativa, PT-PTT-INR: nella norma, ecocardiogramma: funzione ventricolare normale, presenza di piccole aree di disfunzione diastolica.",
-      "isAbnormal": true,
+      "finding": "INR 1.01, aPTT 28 s: coagulazione di base prima di eventuale anticoagulazione.",
+      "isAbnormal": false,
       "priceEuro": 9
     },
     {
       "examId": "ecocardio",
       "name": "Ecocardiografia (Transtoracica/Transesofagea)",
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Fibrillazione atriale di nuova diagnosi (CARDIO-008). ECG: fibrillazione atriale, elettroliti: potassio e magnesio normali, troponina-hs: negativa, PT-PTT-INR: nella norma, ecocardiogramma: funzione ventricolare normale, presenza di piccole aree di disfunzione diastolica.",
+      "finding": "Eco TT: FE 58%, atrio sinistro 42 mm, disfunzione diastolica di grado I. Nessun trombo visibile in TT, valvole competenti.",
       "isAbnormal": true,
       "priceEuro": 43.9
     }
@@ -295,7 +295,7 @@
     {
       "examId": "coronarografia",
       "name": "Coronarografia (Invasiva)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Atrial_Fibrillation_Guidelines.pdf.",
+      "finding": "Coronarografia: albero coronarico senza stenosi critiche; non indicata in FA isolata senza SCA.",
       "isAbnormal": false,
       "priceEuro": 1800,
       "inappropriate": true,
@@ -304,7 +304,7 @@
     {
       "examId": "tc",
       "name": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Atrial_Fibrillation_Guidelines.pdf.",
+      "finding": "TC torace: parenchima senza embolia visibile sul protocollo standard; non esame di prima linea.",
       "isAbnormal": false,
       "priceEuro": 180,
       "inappropriate": true,

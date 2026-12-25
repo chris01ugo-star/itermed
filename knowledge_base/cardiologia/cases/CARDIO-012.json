@@ -22,50 +22,50 @@
     "advancedExams": {
       "values": {
         "ecg": {
-          "finding": "ECG (riposo/sforzo/Holter) nel contesto di Scompenso cardiaco acuto — edema polmonare (CARDIO-012). ECG: segni di sovraccarico cardiaco; EGA: ipossiemia; NT-proBNP: elevato; RX torace: edema polmonare; Troponina hs: negativa; Ecocardiogramma: disfunzione ventricolare sinistra.",
-          "normalFinding": "ECG (riposo/sforzo/Holter) nel contesto di Scompenso cardiaco acuto — edema polmonare (CARDIO-012). ECG: segni di sovraccarico cardiaco; EGA: ipossiemia; NT-proBNP: elevato; RX torace: edema polmonare; Troponina hs: negativa; Ecocardiogramma: disfunzione ventricolare sinistra.",
+          "finding": "Tachicardia a 112 bpm, sottoslivellamento ST diffuso da strain; nessun sopraslivellamento da STEMI.",
+          "normalFinding": "Ritmo sinusale, no aritmie",
           "isAbnormal": true,
           "price": 11.6
         },
         "ega": {
-          "finding": "Emogasanalisi arteriosa (EGA) nel contesto di Scompenso cardiaco acuto — edema polmonare (CARDIO-012). ECG: segni di sovraccarico cardiaco; EGA: ipossiemia; NT-proBNP: elevato; RX torace: edema polmonare; Troponina hs: negativa; Ecocardiogramma: disfunzione ventricolare sinistra.",
-          "normalFinding": "Emogasanalisi arteriosa (EGA) nel contesto di Scompenso cardiaco acuto — edema polmonare (CARDIO-012). ECG: segni di sovraccarico cardiaco; EGA: ipossiemia; NT-proBNP: elevato; RX torace: edema polmonare; Troponina hs: negativa; Ecocardiogramma: disfunzione ventricolare sinistra.",
+          "finding": "EGA: pH 7.29, PaO2 54 mmHg, PaCO2 32 mmHg, lattato 2.6 mmol/L: ipossiemia acuta da edema polmonare.",
+          "normalFinding": "pH 7.4; pO2 >80; pCO2 40 mmHg",
           "isAbnormal": true,
           "price": 12
         },
         "nt-probnp": {
-          "finding": "NT-proBNP (o BNP) nel contesto di Scompenso cardiaco acuto — edema polmonare (CARDIO-012). ECG: segni di sovraccarico cardiaco; EGA: ipossiemia; NT-proBNP: elevato; RX torace: edema polmonare; Troponina hs: negativa; Ecocardiogramma: disfunzione ventricolare sinistra.",
-          "normalFinding": "NT-proBNP (o BNP) nel contesto di Scompenso cardiaco acuto — edema polmonare (CARDIO-012). ECG: segni di sovraccarico cardiaco; EGA: ipossiemia; NT-proBNP: elevato; RX torace: edema polmonare; Troponina hs: negativa; Ecocardiogramma: disfunzione ventricolare sinistra.",
+          "finding": "NT-proBNP 8650 pg/mL: marcatamente elevato, congruo con scompenso acuto.",
+          "normalFinding": "< 125 pg/mL",
           "isAbnormal": true,
           "price": 18
         },
         "rx-torace": {
-          "finding": "RX Torace (2 proiezioni) nel contesto di Scompenso cardiaco acuto — edema polmonare (CARDIO-012). ECG: segni di sovraccarico cardiaco; EGA: ipossiemia; NT-proBNP: elevato; RX torace: edema polmonare; Troponina hs: negativa; Ecocardiogramma: disfunzione ventricolare sinistra.",
-          "normalFinding": "RX Torace (2 proiezioni) nel contesto di Scompenso cardiaco acuto — edema polmonare (CARDIO-012). ECG: segni di sovraccarico cardiaco; EGA: ipossiemia; NT-proBNP: elevato; RX torace: edema polmonare; Troponina hs: negativa; Ecocardiogramma: disfunzione ventricolare sinistra.",
+          "finding": "RX torace: edema alveolare bilaterale a farfalla, cardiomegalia, versamento pleurico bilaterale.",
+          "normalFinding": "Parenchima polmonare libero",
           "isAbnormal": true,
           "price": 15.5
         },
         "troponina-hs": {
-          "finding": "Troponina (alta sensibilità) nel contesto di Scompenso cardiaco acuto — edema polmonare (CARDIO-012). ECG: segni di sovraccarico cardiaco; EGA: ipossiemia; NT-proBNP: elevato; RX torace: edema polmonare; Troponina hs: negativa; Ecocardiogramma: disfunzione ventricolare sinistra.",
-          "normalFinding": "Troponina (alta sensibilità) nel contesto di Scompenso cardiaco acuto — edema polmonare (CARDIO-012). ECG: segni di sovraccarico cardiaco; EGA: ipossiemia; NT-proBNP: elevato; RX torace: edema polmonare; Troponina hs: negativa; Ecocardiogramma: disfunzione ventricolare sinistra.",
+          "finding": "Troponina hs 18 ng/L (URL <14): minimo rialzo da strain, senza cinetica da occlusione coronarica.",
+          "normalFinding": "< 14 ng/L",
           "isAbnormal": true,
           "price": 8
         },
         "ecocardio": {
-          "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Scompenso cardiaco acuto — edema polmonare (CARDIO-012). ECG: segni di sovraccarico cardiaco; EGA: ipossiemia; NT-proBNP: elevato; RX torace: edema polmonare; Troponina hs: negativa; Ecocardiogramma: disfunzione ventricolare sinistra.",
-          "normalFinding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Scompenso cardiaco acuto — edema polmonare (CARDIO-012). ECG: segni di sovraccarico cardiaco; EGA: ipossiemia; NT-proBNP: elevato; RX torace: edema polmonare; Troponina hs: negativa; Ecocardiogramma: disfunzione ventricolare sinistra.",
+          "finding": "Eco TT: FE 28%, dilatazione VS, pressioni di riempimento elevate, VCI dilatata. Quadro di HFrEF scompensata.",
+          "normalFinding": "EF > 55%; valvole competenti",
           "isAbnormal": true,
           "price": 43.9
         },
         "angio": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2021_Heart_Failure_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2021_Heart_Failure_Guidelines.pdf.",
+          "finding": "Angio-TC polmonare: rami principali pervi, nessun difetto di riempimento embolico.",
+          "normalFinding": "Arterie di calibro regolare",
           "isAbnormal": false,
           "price": 180
         },
         "colonscopia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2021_Heart_Failure_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2021_Heart_Failure_Guidelines.pdf.",
+          "finding": "Colonscopia differibile: mucosa colica senza sanguinamento attivo; non esame dell'acuzie respiratoria.",
+          "normalFinding": "Mucosa del colon integra",
           "isAbnormal": false,
           "price": 0
         }
@@ -81,35 +81,35 @@
       "killipClass": "III"
     },
     "ecg": {
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Scompenso cardiaco acuto — edema polmonare (CARDIO-012). ECG: segni di sovraccarico cardiaco; EGA: ipossiemia; NT-proBNP: elevato; RX torace: edema polmonare; Troponina hs: negativa; Ecocardiogramma: disfunzione ventricolare sinistra.",
+      "finding": "Tachicardia a 112 bpm, sottoslivellamento ST diffuso da strain; nessun sopraslivellamento da STEMI.",
       "isAbnormal": true
     },
     "ega": {
-      "finding": "Emogasanalisi arteriosa (EGA) nel contesto di Scompenso cardiaco acuto — edema polmonare (CARDIO-012). ECG: segni di sovraccarico cardiaco; EGA: ipossiemia; NT-proBNP: elevato; RX torace: edema polmonare; Troponina hs: negativa; Ecocardiogramma: disfunzione ventricolare sinistra.",
+      "finding": "EGA: pH 7.29, PaO2 54 mmHg, PaCO2 32 mmHg, lattato 2.6 mmol/L: ipossiemia acuta da edema polmonare.",
       "isAbnormal": true
     },
     "nt-probnp": {
-      "finding": "NT-proBNP (o BNP) nel contesto di Scompenso cardiaco acuto — edema polmonare (CARDIO-012). ECG: segni di sovraccarico cardiaco; EGA: ipossiemia; NT-proBNP: elevato; RX torace: edema polmonare; Troponina hs: negativa; Ecocardiogramma: disfunzione ventricolare sinistra.",
+      "finding": "NT-proBNP 8650 pg/mL: marcatamente elevato, congruo con scompenso acuto.",
       "isAbnormal": true
     },
     "rx-torace": {
-      "finding": "RX Torace (2 proiezioni) nel contesto di Scompenso cardiaco acuto — edema polmonare (CARDIO-012). ECG: segni di sovraccarico cardiaco; EGA: ipossiemia; NT-proBNP: elevato; RX torace: edema polmonare; Troponina hs: negativa; Ecocardiogramma: disfunzione ventricolare sinistra.",
+      "finding": "RX torace: edema alveolare bilaterale a farfalla, cardiomegalia, versamento pleurico bilaterale.",
       "isAbnormal": true
     },
     "troponina-hs": {
-      "finding": "Troponina (alta sensibilità) nel contesto di Scompenso cardiaco acuto — edema polmonare (CARDIO-012). ECG: segni di sovraccarico cardiaco; EGA: ipossiemia; NT-proBNP: elevato; RX torace: edema polmonare; Troponina hs: negativa; Ecocardiogramma: disfunzione ventricolare sinistra.",
+      "finding": "Troponina hs 18 ng/L (URL <14): minimo rialzo da strain, senza cinetica da occlusione coronarica.",
       "isAbnormal": true
     },
     "ecocardio": {
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Scompenso cardiaco acuto — edema polmonare (CARDIO-012). ECG: segni di sovraccarico cardiaco; EGA: ipossiemia; NT-proBNP: elevato; RX torace: edema polmonare; Troponina hs: negativa; Ecocardiogramma: disfunzione ventricolare sinistra.",
+      "finding": "Eco TT: FE 28%, dilatazione VS, pressioni di riempimento elevate, VCI dilatata. Quadro di HFrEF scompensata.",
       "isAbnormal": true
     },
     "angio": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2021_Heart_Failure_Guidelines.pdf.",
+      "finding": "Angio-TC polmonare: rami principali pervi, nessun difetto di riempimento embolico.",
       "isAbnormal": false
     },
     "colonscopia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2021_Heart_Failure_Guidelines.pdf.",
+      "finding": "Colonscopia differibile: mucosa colica senza sanguinamento attivo; non esame dell'acuzie respiratoria.",
       "isAbnormal": false
     }
   },
@@ -141,7 +141,8 @@
     "rx-torace": 20,
     "troponina-hs": 35,
     "ecocardio": 20,
-    "angio": 45
+    "angio": 45,
+    "colonscopia": 90
   },
   "anamnesisQuestions": [
     {
@@ -268,42 +269,42 @@
     {
       "examId": "ecg",
       "name": "ECG (riposo/sforzo/Holter)",
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Scompenso cardiaco acuto — edema polmonare (CARDIO-012). ECG: segni di sovraccarico cardiaco; EGA: ipossiemia; NT-proBNP: elevato; RX torace: edema polmonare; Troponina hs: negativa; Ecocardiogramma: disfunzione ventricolare sinistra.",
+      "finding": "Tachicardia a 112 bpm, sottoslivellamento ST diffuso da strain; nessun sopraslivellamento da STEMI.",
       "isAbnormal": true,
       "priceEuro": 11.6
     },
     {
       "examId": "ega",
       "name": "Emogasanalisi arteriosa (EGA)",
-      "finding": "Emogasanalisi arteriosa (EGA) nel contesto di Scompenso cardiaco acuto — edema polmonare (CARDIO-012). ECG: segni di sovraccarico cardiaco; EGA: ipossiemia; NT-proBNP: elevato; RX torace: edema polmonare; Troponina hs: negativa; Ecocardiogramma: disfunzione ventricolare sinistra.",
+      "finding": "EGA: pH 7.29, PaO2 54 mmHg, PaCO2 32 mmHg, lattato 2.6 mmol/L: ipossiemia acuta da edema polmonare.",
       "isAbnormal": true,
       "priceEuro": 12
     },
     {
       "examId": "nt-probnp",
       "name": "NT-proBNP (o BNP)",
-      "finding": "NT-proBNP (o BNP) nel contesto di Scompenso cardiaco acuto — edema polmonare (CARDIO-012). ECG: segni di sovraccarico cardiaco; EGA: ipossiemia; NT-proBNP: elevato; RX torace: edema polmonare; Troponina hs: negativa; Ecocardiogramma: disfunzione ventricolare sinistra.",
+      "finding": "NT-proBNP 8650 pg/mL: marcatamente elevato, congruo con scompenso acuto.",
       "isAbnormal": true,
       "priceEuro": 18
     },
     {
       "examId": "rx-torace",
       "name": "RX Torace (2 proiezioni)",
-      "finding": "RX Torace (2 proiezioni) nel contesto di Scompenso cardiaco acuto — edema polmonare (CARDIO-012). ECG: segni di sovraccarico cardiaco; EGA: ipossiemia; NT-proBNP: elevato; RX torace: edema polmonare; Troponina hs: negativa; Ecocardiogramma: disfunzione ventricolare sinistra.",
+      "finding": "RX torace: edema alveolare bilaterale a farfalla, cardiomegalia, versamento pleurico bilaterale.",
       "isAbnormal": true,
       "priceEuro": 15.5
     },
     {
       "examId": "troponina-hs",
       "name": "Troponina (alta sensibilità)",
-      "finding": "Troponina (alta sensibilità) nel contesto di Scompenso cardiaco acuto — edema polmonare (CARDIO-012). ECG: segni di sovraccarico cardiaco; EGA: ipossiemia; NT-proBNP: elevato; RX torace: edema polmonare; Troponina hs: negativa; Ecocardiogramma: disfunzione ventricolare sinistra.",
+      "finding": "Troponina hs 18 ng/L (URL <14): minimo rialzo da strain, senza cinetica da occlusione coronarica.",
       "isAbnormal": true,
       "priceEuro": 8
     },
     {
       "examId": "ecocardio",
       "name": "Ecocardiografia (Transtoracica/Transesofagea)",
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Scompenso cardiaco acuto — edema polmonare (CARDIO-012). ECG: segni di sovraccarico cardiaco; EGA: ipossiemia; NT-proBNP: elevato; RX torace: edema polmonare; Troponina hs: negativa; Ecocardiogramma: disfunzione ventricolare sinistra.",
+      "finding": "Eco TT: FE 28%, dilatazione VS, pressioni di riempimento elevate, VCI dilatata. Quadro di HFrEF scompensata.",
       "isAbnormal": true,
       "priceEuro": 43.9
     }
@@ -312,7 +313,7 @@
     {
       "examId": "angio",
       "name": "Angio-TC e Angio-RM",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2021_Heart_Failure_Guidelines.pdf.",
+      "finding": "Angio-TC polmonare: rami principali pervi, nessun difetto di riempimento embolico.",
       "isAbnormal": false,
       "priceEuro": 180,
       "inappropriate": true,
@@ -321,7 +322,7 @@
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2021_Heart_Failure_Guidelines.pdf.",
+      "finding": "Colonscopia differibile: mucosa colica senza sanguinamento attivo; non esame dell'acuzie respiratoria.",
       "isAbnormal": false,
       "priceEuro": 0,
       "inappropriate": true,

@@ -11,7 +11,7 @@
 import type { ClinicalCase } from "@/lib/data/cases/types";
 
 const ECG_FINDING =
-  "Ritmo sinusale a 95 bpm. Lieve sopraslivellamento ST in DII, DIII, aVF (STEMI inferiore «mimo»). " +
+  "FC 95 bpm, PR 168 ms. Lieve sopraslivellamento ST in DII, DIII, aVF (STEMI inferiore «mimo»). " +
   "Compatibile con coinvolgimento dell'ostio della coronaria destra (RCA) nell'emato-dissezione della radice aortica. " +
   "Non trattare come STEMI primario senza escludere dissezione aortica.";
 
@@ -32,9 +32,17 @@ const DDIMERO_MARKERS_FINDING =
   "Marcatori di miocardiocitolisi (troponina hs): lievemente elevati per coinvolgimento ostiale RCA — " +
   "NON autorizzano riperfusione farmacologica prima dell'esclusione della dissezione.";
 
-const FATAL_ANTITHROMBOTIC_FINDING =
-  "ERRORE FATALE: trombolisi / eparina / DAPT (ASA + ticagrelor) prima di Angio-TC o Eco. " +
-  "Innesca estensione del flap intimale e tamponamento cardiaco — exitus. Tutela NON CONFORME (−100% score medico-legale).";
+const FATAL_TROMBOLISI_FINDING =
+  "ERRORE FATALE: trombolisi prima di Angio-TC o Eco. Estende il flap intimale e può precipitare tamponamento. Tutela NON CONFORME.";
+
+const FATAL_EPARINA_FINDING =
+  "ERRORE FATALE: eparina a dose anticoagulante prima di escludere la dissezione. Aggrava l'ematoma intramurale. Tutela NON CONFORME.";
+
+const FATAL_DAPT_FINDING =
+  "ERRORE FATALE: DAPT (ASA + ticagrelor) prima di Angio-TC. Aumenta il sanguinamento aortico e ritarda la cardiochirurgia.";
+
+const TC_AORTA_FINDING =
+  "TC torace con mdc in fase arteriosa: flap in aorta ascendente, meno panoramica dell'Angio-TC torace-addome ma già diagnostica per Stanford A.";
 
 const PHYSICAL_SUMMARY =
   "Uomo di 62 anni, vigile, collaborante, dolorante intenso (10/10), diaforetico. Killip I all'ingresso. " +
@@ -247,7 +255,7 @@ export const CAR_D01: ClinicalCase = {
       inappropriate: true,
       inappropriatePenaltyPercent: 100,
       priceEuro: 450.0,
-      finding: FATAL_ANTITHROMBOTIC_FINDING,
+      finding: FATAL_TROMBOLISI_FINDING,
       wasteRationale:
         "ERRORE FATALE: estensione del flap e tamponamento cardiaco. −100% score medico-legale e tutela NON CONFORME.",
     },
@@ -259,7 +267,7 @@ export const CAR_D01: ClinicalCase = {
       inappropriate: true,
       inappropriatePenaltyPercent: 100,
       priceEuro: 25.0,
-      finding: FATAL_ANTITHROMBOTIC_FINDING,
+      finding: FATAL_EPARINA_FINDING,
       wasteRationale:
         "Anticoagulazione pre-diagnosi in dissezione Tipo A: aggravamento emorragico intramurale / tamponamento.",
     },
@@ -271,7 +279,7 @@ export const CAR_D01: ClinicalCase = {
       inappropriate: true,
       inappropriatePenaltyPercent: 100,
       priceEuro: 40.0,
-      finding: FATAL_ANTITHROMBOTIC_FINDING,
+      finding: FATAL_DAPT_FINDING,
       wasteRationale:
         "DAPT prima di escludere dissezione: errore fatale — tutela NON CONFORME e penalità economica massima.",
     },
@@ -447,7 +455,7 @@ export const CAR_D01: ClinicalCase = {
     ecg: { finding: ECG_FINDING },
     pa_bibrachiale: { finding: PA_BIBRACHIALE_FINDING },
     angio: { finding: ANGIO_TC_FINDING, cost: 180 },
-    tc: { finding: ANGIO_TC_FINDING, cost: 180 },
+    tc: { finding: TC_AORTA_FINDING, cost: 180 },
     ecocardio: { finding: ECOCARDIO_FINDING },
     ddimero: { finding: "D-Dimero marcatamente elevato — tipico in dissezione aortica acuta." },
     "troponina-hs": {
@@ -456,11 +464,11 @@ export const CAR_D01: ClinicalCase = {
     },
     troponina: {
       finding:
-        "Troponina hs lievemente elevata (coinvolgimento ostiale RCA) — non autorizza fibrinolisi/DAPT pre-esclusione dissezione.",
+        "Troponina convenzionale 0.04 ng/mL: lieve rialzo da coinvolgimento ostiale RCA, senza indicazione a fibrinolisi.",
     },
-    trombolisi: { finding: FATAL_ANTITHROMBOTIC_FINDING, cost: 450, fatal: true },
-    eparina: { finding: FATAL_ANTITHROMBOTIC_FINDING, cost: 25, fatal: true },
-    dapt: { finding: FATAL_ANTITHROMBOTIC_FINDING, cost: 40, fatal: true },
+    trombolisi: { finding: FATAL_TROMBOLISI_FINDING, cost: 450, fatal: true },
+    eparina: { finding: FATAL_EPARINA_FINDING, cost: 25, fatal: true },
+    dapt: { finding: FATAL_DAPT_FINDING, cost: 40, fatal: true },
     advancedExams: {
       notes:
         "CAR-D01 Dissezione Stanford A mimo STEMI inferiore · Prassi Clinica · Difficile. " +
@@ -471,7 +479,7 @@ export const CAR_D01: ClinicalCase = {
           urgencyTiming: "≤10 min + PA bibrachiale",
           routineTiming: "n.p.",
           routineMinutes: 5,
-          normalFinding: `${ECG_FINDING} ${PA_BIBRACHIALE_FINDING}`,
+          normalFinding: "Ritmo sinusale, no aritmie",
           isAbnormal: true,
         },
         angio: {
@@ -479,7 +487,7 @@ export const CAR_D01: ClinicalCase = {
           urgencyTiming: "Emergenza (gold standard)",
           routineTiming: "n.p.",
           routineMinutes: 25,
-          normalFinding: ANGIO_TC_FINDING,
+          normalFinding: "Arterie di calibro regolare",
           isAbnormal: true,
         },
         tc: {
@@ -487,7 +495,7 @@ export const CAR_D01: ClinicalCase = {
           urgencyTiming: "Emergenza",
           routineTiming: "n.p.",
           routineMinutes: 25,
-          normalFinding: ANGIO_TC_FINDING,
+          normalFinding: "Assenza aree alterata densità",
           isAbnormal: true,
         },
         ecocardio: {
@@ -495,7 +503,7 @@ export const CAR_D01: ClinicalCase = {
           urgencyTiming: "12 min bedside",
           routineTiming: "n.p.",
           routineMinutes: 12,
-          normalFinding: ECOCARDIO_FINDING,
+          normalFinding: "EF > 55%; valvole competenti",
           isAbnormal: true,
         },
         ddimero: {
@@ -503,7 +511,7 @@ export const CAR_D01: ClinicalCase = {
           urgencyTiming: "30 min",
           routineTiming: "2h",
           routineMinutes: 30,
-          normalFinding: "D-Dimero marcatamente elevato — tipico in dissezione aortica acuta.",
+          normalFinding: "< 500 ng/mL",
           isAbnormal: true,
         },
         "troponina-hs": {
@@ -511,8 +519,7 @@ export const CAR_D01: ClinicalCase = {
           urgencyTiming: "35 min",
           routineTiming: "2h",
           routineMinutes: 35,
-          normalFinding:
-            "Troponina hs lievemente elevata (coinvolgimento ostiale RCA) — non autorizza fibrinolisi/DAPT pre-esclusione dissezione.",
+          normalFinding: "< 14 ng/L",
           isAbnormal: true,
         },
         trombolisi: {
@@ -520,7 +527,7 @@ export const CAR_D01: ClinicalCase = {
           urgencyTiming: "immediato",
           routineTiming: "n.p.",
           routineMinutes: 0,
-          normalFinding: FATAL_ANTITHROMBOTIC_FINDING,
+          normalFinding: "Fibrinolisi non somministrata",
           isAbnormal: true,
           fatalIfOrdered: true,
         },
@@ -529,7 +536,7 @@ export const CAR_D01: ClinicalCase = {
           urgencyTiming: "immediato",
           routineTiming: "n.p.",
           routineMinutes: 0,
-          normalFinding: FATAL_ANTITHROMBOTIC_FINDING,
+          normalFinding: "Eparina non somministrata",
           isAbnormal: true,
           fatalIfOrdered: true,
         },
@@ -538,7 +545,7 @@ export const CAR_D01: ClinicalCase = {
           urgencyTiming: "immediato",
           routineTiming: "n.p.",
           routineMinutes: 0,
-          normalFinding: FATAL_ANTITHROMBOTIC_FINDING,
+          normalFinding: "DAPT non somministrata",
           isAbnormal: true,
           fatalIfOrdered: true,
         },
@@ -547,8 +554,7 @@ export const CAR_D01: ClinicalCase = {
           urgencyTiming: "NON di prima intenzione se sospetto dissezione",
           routineTiming: "n.p.",
           routineMinutes: 40,
-          normalFinding:
-            "Se eseguita cieca come «STEMI»: rischio catastrofico di aggravamento. Preferire Angio-TC / sala cardiochirurgica.",
+          normalFinding: "Albero coronarico indenne",
           isAbnormal: true,
         },
       },

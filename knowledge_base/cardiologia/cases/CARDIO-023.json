@@ -19,32 +19,32 @@
     "advancedExams": {
       "values": {
         "ecg": {
-          "finding": "ECG (riposo/sforzo/Holter) nel contesto di Cardiomiopatia ipertrofica (CARDIO-023). ECG: possibile segno di ipertrofia ventricolare sinistra. Ecocardiogramma: ipertrofia del ventricolo sinistro. Elettroliti: da verificare.",
-          "normalFinding": "ECG (riposo/sforzo/Holter) nel contesto di Cardiomiopatia ipertrofica (CARDIO-023). ECG: possibile segno di ipertrofia ventricolare sinistra. Ecocardiogramma: ipertrofia del ventricolo sinistro. Elettroliti: da verificare.",
+          "finding": "Ipertrofia VS marcata (Sokolow 48 mm), onde T invertite profonde in V3-V6, Q strette inferiori. FC 68 bpm.",
+          "normalFinding": "Ritmo sinusale, no aritmie",
           "isAbnormal": true,
           "price": 11.6
         },
         "ecocardio": {
-          "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Cardiomiopatia ipertrofica (CARDIO-023). ECG: possibile segno di ipertrofia ventricolare sinistra. Ecocardiogramma: ipertrofia del ventricolo sinistro. Elettroliti: da verificare.",
-          "normalFinding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Cardiomiopatia ipertrofica (CARDIO-023). ECG: possibile segno di ipertrofia ventricolare sinistra. Ecocardiogramma: ipertrofia del ventricolo sinistro. Elettroliti: da verificare.",
+          "finding": "Eco TT: setto 19 mm, parete posteriore 12 mm, SAM lieve, gradiente LVOT a riposo 18 mmHg. FE 68%. Quadro di HCM.",
+          "normalFinding": "EF > 55%; valvole competenti",
           "isAbnormal": true,
           "price": 43.9
         },
         "elettroliti": {
-          "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Cardiomiopatia ipertrofica (CARDIO-023). ECG: possibile segno di ipertrofia ventricolare sinistra. Ecocardiogramma: ipertrofia del ventricolo sinistro. Elettroliti: da verificare.",
-          "normalFinding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Cardiomiopatia ipertrofica (CARDIO-023). ECG: possibile segno di ipertrofia ventricolare sinistra. Ecocardiogramma: ipertrofia del ventricolo sinistro. Elettroliti: da verificare.",
-          "isAbnormal": true,
+          "finding": "Na 141 mmol/L, K 4.2 mmol/L: elettroliti senza disionie.",
+          "normalFinding": "Na 135-145; K 3.5-5.0 mEq/L",
+          "isAbnormal": false,
           "price": 8
         },
         "coronarografia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Cardiomyopathies_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Cardiomyopathies_Guidelines.pdf.",
+          "finding": "Coronarografia: coronarie epicardiche indenni; non indicata nello screening di HCM del giovane.",
+          "normalFinding": "Albero coronarico indenne",
           "isAbnormal": false,
           "price": 1800
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Cardiomyopathies_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Cardiomyopathies_Guidelines.pdf.",
+          "finding": "PET-TC: nessun iperaccumulo; non sostituisce eco ed ECG nello screening familiare.",
+          "normalFinding": "Assenza di iperaccumuli patologici",
           "isAbnormal": false,
           "price": 900
         }
@@ -60,23 +60,23 @@
       "killipClass": "I"
     },
     "ecg": {
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Cardiomiopatia ipertrofica (CARDIO-023). ECG: possibile segno di ipertrofia ventricolare sinistra. Ecocardiogramma: ipertrofia del ventricolo sinistro. Elettroliti: da verificare.",
+      "finding": "Ipertrofia VS marcata (Sokolow 48 mm), onde T invertite profonde in V3-V6, Q strette inferiori. FC 68 bpm.",
       "isAbnormal": true
     },
     "ecocardio": {
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Cardiomiopatia ipertrofica (CARDIO-023). ECG: possibile segno di ipertrofia ventricolare sinistra. Ecocardiogramma: ipertrofia del ventricolo sinistro. Elettroliti: da verificare.",
+      "finding": "Eco TT: setto 19 mm, parete posteriore 12 mm, SAM lieve, gradiente LVOT a riposo 18 mmHg. FE 68%. Quadro di HCM.",
       "isAbnormal": true
     },
     "elettroliti": {
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Cardiomiopatia ipertrofica (CARDIO-023). ECG: possibile segno di ipertrofia ventricolare sinistra. Ecocardiogramma: ipertrofia del ventricolo sinistro. Elettroliti: da verificare.",
-      "isAbnormal": true
+      "finding": "Na 141 mmol/L, K 4.2 mmol/L: elettroliti senza disionie.",
+      "isAbnormal": false
     },
     "coronarografia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Cardiomyopathies_Guidelines.pdf.",
+      "finding": "Coronarografia: coronarie epicardiche indenni; non indicata nello screening di HCM del giovane.",
       "isAbnormal": false
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Cardiomyopathies_Guidelines.pdf.",
+      "finding": "PET-TC: nessun iperaccumulo; non sostituisce eco ed ECG nello screening familiare.",
       "isAbnormal": false
     }
   },
@@ -105,7 +105,8 @@
     "ecg": 8,
     "ecocardio": 20,
     "elettroliti": 30,
-    "coronarografia": 25
+    "coronarografia": 25,
+    "pet-tc": 120
   },
   "anamnesisQuestions": [
     {
@@ -232,22 +233,22 @@
     {
       "examId": "ecg",
       "name": "ECG (riposo/sforzo/Holter)",
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Cardiomiopatia ipertrofica (CARDIO-023). ECG: possibile segno di ipertrofia ventricolare sinistra. Ecocardiogramma: ipertrofia del ventricolo sinistro. Elettroliti: da verificare.",
+      "finding": "Ipertrofia VS marcata (Sokolow 48 mm), onde T invertite profonde in V3-V6, Q strette inferiori. FC 68 bpm.",
       "isAbnormal": true,
       "priceEuro": 11.6
     },
     {
       "examId": "ecocardio",
       "name": "Ecocardiografia (Transtoracica/Transesofagea)",
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Cardiomiopatia ipertrofica (CARDIO-023). ECG: possibile segno di ipertrofia ventricolare sinistra. Ecocardiogramma: ipertrofia del ventricolo sinistro. Elettroliti: da verificare.",
+      "finding": "Eco TT: setto 19 mm, parete posteriore 12 mm, SAM lieve, gradiente LVOT a riposo 18 mmHg. FE 68%. Quadro di HCM.",
       "isAbnormal": true,
       "priceEuro": 43.9
     },
     {
       "examId": "elettroliti",
       "name": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P)",
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Cardiomiopatia ipertrofica (CARDIO-023). ECG: possibile segno di ipertrofia ventricolare sinistra. Ecocardiogramma: ipertrofia del ventricolo sinistro. Elettroliti: da verificare.",
-      "isAbnormal": true,
+      "finding": "Na 141 mmol/L, K 4.2 mmol/L: elettroliti senza disionie.",
+      "isAbnormal": false,
       "priceEuro": 8
     }
   ],
@@ -255,7 +256,7 @@
     {
       "examId": "coronarografia",
       "name": "Coronarografia (Invasiva)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Cardiomyopathies_Guidelines.pdf.",
+      "finding": "Coronarografia: coronarie epicardiche indenni; non indicata nello screening di HCM del giovane.",
       "isAbnormal": false,
       "priceEuro": 1800,
       "inappropriate": true,
@@ -264,7 +265,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Cardiomyopathies_Guidelines.pdf.",
+      "finding": "PET-TC: nessun iperaccumulo; non sostituisce eco ed ECG nello screening familiare.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,

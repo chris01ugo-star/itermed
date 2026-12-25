@@ -12,46 +12,46 @@
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "130/80",
-      "spo2": 92,
+      "spo2": 97,
       "temperature": 36.5,
-      "respiratoryRate": 18
+      "respiratoryRate": 16
     },
     "examBudgetEuro": 70,
     "advancedExams": {
       "values": {
         "ecg": {
-          "finding": "ECG (riposo/sforzo/Holter) nel contesto di Fibrillazione atriale — prevenzione tromboembolica (CARDIO-010). ECG mostra fibrillazione atriale, PT e PTT sono nella norma, INR da valutare. Creatinina e urea nella norma, GFR adeguato, emocromo regolare.",
-          "normalFinding": "ECG (riposo/sforzo/Holter) nel contesto di Fibrillazione atriale — prevenzione tromboembolica (CARDIO-010). ECG mostra fibrillazione atriale, PT e PTT sono nella norma, INR da valutare. Creatinina e urea nella norma, GFR adeguato, emocromo regolare.",
+          "finding": "Fibrillazione atriale a FC media 86 bpm, QRS stretti, ripolarizzazione senza ischemia acuta.",
+          "normalFinding": "Ritmo sinusale, no aritmie",
           "isAbnormal": true,
           "price": 11.6
         },
         "pt-ptt-inr": {
-          "finding": "Coagulazione (PT, PTT, INR) nel contesto di Fibrillazione atriale — prevenzione tromboembolica (CARDIO-010). ECG mostra fibrillazione atriale, PT e PTT sono nella norma, INR da valutare. Creatinina e urea nella norma, GFR adeguato, emocromo regolare.",
-          "normalFinding": "Coagulazione (PT, PTT, INR) nel contesto di Fibrillazione atriale — prevenzione tromboembolica (CARDIO-010). ECG mostra fibrillazione atriale, PT e PTT sono nella norma, INR da valutare. Creatinina e urea nella norma, GFR adeguato, emocromo regolare.",
-          "isAbnormal": true,
+          "finding": "INR 1.08, aPTT 29 s: paziente non anticoagulata, coagulazione di base prima di avviare DOAC/AVK.",
+          "normalFinding": "INR 0.8 – 1.2",
+          "isAbnormal": false,
           "price": 9
         },
         "creat-urea-gfr": {
-          "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Fibrillazione atriale — prevenzione tromboembolica (CARDIO-010). ECG mostra fibrillazione atriale, PT e PTT sono nella norma, INR da valutare. Creatinina e urea nella norma, GFR adeguato, emocromo regolare.",
-          "normalFinding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Fibrillazione atriale — prevenzione tromboembolica (CARDIO-010). ECG mostra fibrillazione atriale, PT e PTT sono nella norma, INR da valutare. Creatinina e urea nella norma, GFR adeguato, emocromo regolare.",
+          "finding": "Creatinina 1.12 mg/dL, eGFR 46 mL/min: funzione renale da usare per la dose del DOAC.",
+          "normalFinding": "Creatinina 0.6-1.2 mg/dL; GFR >90",
           "isAbnormal": true,
           "price": 8
         },
         "emocromo": {
-          "finding": "Emocromo completo con formula nel contesto di Fibrillazione atriale — prevenzione tromboembolica (CARDIO-010). ECG mostra fibrillazione atriale, PT e PTT sono nella norma, INR da valutare. Creatinina e urea nella norma, GFR adeguato, emocromo regolare.",
-          "normalFinding": "Emocromo completo con formula nel contesto di Fibrillazione atriale — prevenzione tromboembolica (CARDIO-010). ECG mostra fibrillazione atriale, PT e PTT sono nella norma, INR da valutare. Creatinina e urea nella norma, GFR adeguato, emocromo regolare.",
-          "isAbnormal": true,
+          "finding": "Hb 12.6 g/dL, PLT 228.000/mmc, GB 6.900/mmc: emocromo senza anemia né piastrinopenia.",
+          "normalFinding": "Hb 13-17 (M) / 12-15 (F) g/dL",
+          "isAbnormal": false,
           "price": 4.5
         },
         "tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Atrial_Fibrillation_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Atrial_Fibrillation_Guidelines.pdf.",
+          "finding": "TC cranio di screening: parenchima senza esiti ischemici recenti; non necessaria per la sola scelta anticoagulante.",
+          "normalFinding": "Assenza aree alterata densità",
           "isAbnormal": false,
           "price": 180
         },
         "angio": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Atrial_Fibrillation_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Atrial_Fibrillation_Guidelines.pdf.",
+          "finding": "Angio-TC: aorta e carotidi di calibro regolare; non indicata nel controllo ambulatoriale della FA.",
+          "normalFinding": "Arterie di calibro regolare",
           "isAbnormal": false,
           "price": 180
         }
@@ -67,27 +67,27 @@
       "killipClass": "I"
     },
     "ecg": {
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Fibrillazione atriale — prevenzione tromboembolica (CARDIO-010). ECG mostra fibrillazione atriale, PT e PTT sono nella norma, INR da valutare. Creatinina e urea nella norma, GFR adeguato, emocromo regolare.",
+      "finding": "Fibrillazione atriale a FC media 86 bpm, QRS stretti, ripolarizzazione senza ischemia acuta.",
       "isAbnormal": true
     },
     "pt-ptt-inr": {
-      "finding": "Coagulazione (PT, PTT, INR) nel contesto di Fibrillazione atriale — prevenzione tromboembolica (CARDIO-010). ECG mostra fibrillazione atriale, PT e PTT sono nella norma, INR da valutare. Creatinina e urea nella norma, GFR adeguato, emocromo regolare.",
-      "isAbnormal": true
+      "finding": "INR 1.08, aPTT 29 s: paziente non anticoagulata, coagulazione di base prima di avviare DOAC/AVK.",
+      "isAbnormal": false
     },
     "creat-urea-gfr": {
-      "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Fibrillazione atriale — prevenzione tromboembolica (CARDIO-010). ECG mostra fibrillazione atriale, PT e PTT sono nella norma, INR da valutare. Creatinina e urea nella norma, GFR adeguato, emocromo regolare.",
+      "finding": "Creatinina 1.12 mg/dL, eGFR 46 mL/min: funzione renale da usare per la dose del DOAC.",
       "isAbnormal": true
     },
     "emocromo": {
-      "finding": "Emocromo completo con formula nel contesto di Fibrillazione atriale — prevenzione tromboembolica (CARDIO-010). ECG mostra fibrillazione atriale, PT e PTT sono nella norma, INR da valutare. Creatinina e urea nella norma, GFR adeguato, emocromo regolare.",
-      "isAbnormal": true
+      "finding": "Hb 12.6 g/dL, PLT 228.000/mmc, GB 6.900/mmc: emocromo senza anemia né piastrinopenia.",
+      "isAbnormal": false
     },
     "tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Atrial_Fibrillation_Guidelines.pdf.",
+      "finding": "TC cranio di screening: parenchima senza esiti ischemici recenti; non necessaria per la sola scelta anticoagulante.",
       "isAbnormal": false
     },
     "angio": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Atrial_Fibrillation_Guidelines.pdf.",
+      "finding": "Angio-TC: aorta e carotidi di calibro regolare; non indicata nel controllo ambulatoriale della FA.",
       "isAbnormal": false
     }
   },
@@ -245,29 +245,29 @@
     {
       "examId": "ecg",
       "name": "ECG (riposo/sforzo/Holter)",
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Fibrillazione atriale — prevenzione tromboembolica (CARDIO-010). ECG mostra fibrillazione atriale, PT e PTT sono nella norma, INR da valutare. Creatinina e urea nella norma, GFR adeguato, emocromo regolare.",
+      "finding": "Fibrillazione atriale a FC media 86 bpm, QRS stretti, ripolarizzazione senza ischemia acuta.",
       "isAbnormal": true,
       "priceEuro": 11.6
     },
     {
       "examId": "pt-ptt-inr",
       "name": "Coagulazione (PT, PTT, INR)",
-      "finding": "Coagulazione (PT, PTT, INR) nel contesto di Fibrillazione atriale — prevenzione tromboembolica (CARDIO-010). ECG mostra fibrillazione atriale, PT e PTT sono nella norma, INR da valutare. Creatinina e urea nella norma, GFR adeguato, emocromo regolare.",
-      "isAbnormal": true,
+      "finding": "INR 1.08, aPTT 29 s: paziente non anticoagulata, coagulazione di base prima di avviare DOAC/AVK.",
+      "isAbnormal": false,
       "priceEuro": 9
     },
     {
       "examId": "creat-urea-gfr",
       "name": "Creatinina e Urea (Azotemia) con stima GFR",
-      "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Fibrillazione atriale — prevenzione tromboembolica (CARDIO-010). ECG mostra fibrillazione atriale, PT e PTT sono nella norma, INR da valutare. Creatinina e urea nella norma, GFR adeguato, emocromo regolare.",
+      "finding": "Creatinina 1.12 mg/dL, eGFR 46 mL/min: funzione renale da usare per la dose del DOAC.",
       "isAbnormal": true,
       "priceEuro": 8
     },
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
-      "finding": "Emocromo completo con formula nel contesto di Fibrillazione atriale — prevenzione tromboembolica (CARDIO-010). ECG mostra fibrillazione atriale, PT e PTT sono nella norma, INR da valutare. Creatinina e urea nella norma, GFR adeguato, emocromo regolare.",
-      "isAbnormal": true,
+      "finding": "Hb 12.6 g/dL, PLT 228.000/mmc, GB 6.900/mmc: emocromo senza anemia né piastrinopenia.",
+      "isAbnormal": false,
       "priceEuro": 4.5
     }
   ],
@@ -275,7 +275,7 @@
     {
       "examId": "tc",
       "name": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Atrial_Fibrillation_Guidelines.pdf.",
+      "finding": "TC cranio di screening: parenchima senza esiti ischemici recenti; non necessaria per la sola scelta anticoagulante.",
       "isAbnormal": false,
       "priceEuro": 180,
       "inappropriate": true,
@@ -284,7 +284,7 @@
     {
       "examId": "angio",
       "name": "Angio-TC e Angio-RM",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Atrial_Fibrillation_Guidelines.pdf.",
+      "finding": "Angio-TC: aorta e carotidi di calibro regolare; non indicata nel controllo ambulatoriale della FA.",
       "isAbnormal": false,
       "priceEuro": 180,
       "inappropriate": true,

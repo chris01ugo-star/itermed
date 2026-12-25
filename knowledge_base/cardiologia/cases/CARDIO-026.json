@@ -20,39 +20,39 @@
     "advancedExams": {
       "values": {
         "ecografia": {
-          "finding": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica) nel contesto di Aneurisma dell'aorta addominale (CARDIO-026). ECG: tachicardia sinusale; Emocromo: possibile anemia; Ecografia: evidenza di aneurisma dell'aorta addominale; Creatinina: da valutare.",
-          "normalFinding": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica) nel contesto di Aneurisma dell'aorta addominale (CARDIO-026). ECG: tachicardia sinusale; Emocromo: possibile anemia; Ecografia: evidenza di aneurisma dell'aorta addominale; Creatinina: da valutare.",
+          "finding": "Ecografia addominale: aneurisma dell'aorta sottorenale di 58 mm, trombosi parietale murale, nessun versamento retroperitoneale evidente.",
+          "normalFinding": "Organi nei limiti per morfologia",
           "isAbnormal": true,
           "price": 35
         },
         "ecocolordoppler": {
-          "finding": "Ecocolordoppler (TSA, venoso/arterioso arti, aorta) nel contesto di Aneurisma dell'aorta addominale (CARDIO-026). ECG: tachicardia sinusale; Emocromo: possibile anemia; Ecografia: evidenza di aneurisma dell'aorta addominale; Creatinina: da valutare.",
-          "normalFinding": "Ecocolordoppler (TSA, venoso/arterioso arti, aorta) nel contesto di Aneurisma dell'aorta addominale (CARDIO-026). ECG: tachicardia sinusale; Emocromo: possibile anemia; Ecografia: evidenza di aneurisma dell'aorta addominale; Creatinina: da valutare.",
+          "finding": "EcoDoppler aorto-iliaco: lume pervio con flusso turbolento nell'aneurisma; iliache di calibro conservato.",
+          "normalFinding": "Vasi pervi, flusso regolare",
           "isAbnormal": true,
           "price": 42
         },
         "emocromo": {
-          "finding": "Emocromo completo con formula nel contesto di Aneurisma dell'aorta addominale (CARDIO-026). ECG: tachicardia sinusale; Emocromo: possibile anemia; Ecografia: evidenza di aneurisma dell'aorta addominale; Creatinina: da valutare.",
-          "normalFinding": "Emocromo completo con formula nel contesto di Aneurisma dell'aorta addominale (CARDIO-026). ECG: tachicardia sinusale; Emocromo: possibile anemia; Ecografia: evidenza di aneurisma dell'aorta addominale; Creatinina: da valutare.",
+          "finding": "Hb 11.4 g/dL, Ht 34%, GB 11.200/mmc: anemia lieve, da monitorare per possibile fissurazione.",
+          "normalFinding": "Hb 13-17 (M) / 12-15 (F) g/dL",
           "isAbnormal": true,
           "price": 4.5
         },
         "creat-urea-gfr": {
-          "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Aneurisma dell'aorta addominale (CARDIO-026). ECG: tachicardia sinusale; Emocromo: possibile anemia; Ecografia: evidenza di aneurisma dell'aorta addominale; Creatinina: da valutare.",
-          "normalFinding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Aneurisma dell'aorta addominale (CARDIO-026). ECG: tachicardia sinusale; Emocromo: possibile anemia; Ecografia: evidenza di aneurisma dell'aorta addominale; Creatinina: da valutare.",
+          "finding": "Creatinina 1.34 mg/dL, eGFR 52 mL/min: funzione renale da conoscere prima di eventuale contrasto.",
+          "normalFinding": "Creatinina 0.6-1.2 mg/dL; GFR >90",
           "isAbnormal": true,
           "price": 8
         },
         "colonscopia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf.",
+          "finding": "Colonscopia: non indicata nel dolore da AAA sintomatico; mucosa senza lesioni sanguinanti.",
+          "normalFinding": "Mucosa del colon integra",
           "isAbnormal": false,
           "price": 0
         },
         "rm": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf.",
-          "isAbnormal": false,
+          "finding": "RM addome: conferma diametro aneurismatico; la TC con contrasto resta più rapida se si sospetta rottura.",
+          "normalFinding": "Segnale parenchimale regolare",
+          "isAbnormal": true,
           "price": 220
         }
       }
@@ -67,28 +67,28 @@
       "killipClass": "III"
     },
     "ecografia": {
-      "finding": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica) nel contesto di Aneurisma dell'aorta addominale (CARDIO-026). ECG: tachicardia sinusale; Emocromo: possibile anemia; Ecografia: evidenza di aneurisma dell'aorta addominale; Creatinina: da valutare.",
+      "finding": "Ecografia addominale: aneurisma dell'aorta sottorenale di 58 mm, trombosi parietale murale, nessun versamento retroperitoneale evidente.",
       "isAbnormal": true
     },
     "ecocolordoppler": {
-      "finding": "Ecocolordoppler (TSA, venoso/arterioso arti, aorta) nel contesto di Aneurisma dell'aorta addominale (CARDIO-026). ECG: tachicardia sinusale; Emocromo: possibile anemia; Ecografia: evidenza di aneurisma dell'aorta addominale; Creatinina: da valutare.",
+      "finding": "EcoDoppler aorto-iliaco: lume pervio con flusso turbolento nell'aneurisma; iliache di calibro conservato.",
       "isAbnormal": true
     },
     "emocromo": {
-      "finding": "Emocromo completo con formula nel contesto di Aneurisma dell'aorta addominale (CARDIO-026). ECG: tachicardia sinusale; Emocromo: possibile anemia; Ecografia: evidenza di aneurisma dell'aorta addominale; Creatinina: da valutare.",
+      "finding": "Hb 11.4 g/dL, Ht 34%, GB 11.200/mmc: anemia lieve, da monitorare per possibile fissurazione.",
       "isAbnormal": true
     },
     "creat-urea-gfr": {
-      "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Aneurisma dell'aorta addominale (CARDIO-026). ECG: tachicardia sinusale; Emocromo: possibile anemia; Ecografia: evidenza di aneurisma dell'aorta addominale; Creatinina: da valutare.",
+      "finding": "Creatinina 1.34 mg/dL, eGFR 52 mL/min: funzione renale da conoscere prima di eventuale contrasto.",
       "isAbnormal": true
     },
     "colonscopia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf.",
+      "finding": "Colonscopia: non indicata nel dolore da AAA sintomatico; mucosa senza lesioni sanguinanti.",
       "isAbnormal": false
     },
     "rm": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "RM addome: conferma diametro aneurismatico; la TC con contrasto resta più rapida se si sospetta rottura.",
+      "isAbnormal": true
     }
   },
   "correctSolution": "Aneurisma addominale sintomatico: ecografia subito, poi valutazione dell'aorta, non una risonanza rinviata e non una colonscopia. Informazione. Se è instabile, cure d'emergenza.",
@@ -116,7 +116,9 @@
     "ecografia": 25,
     "ecocolordoppler": 30,
     "emocromo": 30,
-    "creat-urea-gfr": 30
+    "creat-urea-gfr": 30,
+    "colonscopia": 90,
+    "rm": 60
   },
   "anamnesisQuestions": [
     {
@@ -243,28 +245,28 @@
     {
       "examId": "ecografia",
       "name": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica)",
-      "finding": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica) nel contesto di Aneurisma dell'aorta addominale (CARDIO-026). ECG: tachicardia sinusale; Emocromo: possibile anemia; Ecografia: evidenza di aneurisma dell'aorta addominale; Creatinina: da valutare.",
+      "finding": "Ecografia addominale: aneurisma dell'aorta sottorenale di 58 mm, trombosi parietale murale, nessun versamento retroperitoneale evidente.",
       "isAbnormal": true,
       "priceEuro": 35
     },
     {
       "examId": "ecocolordoppler",
       "name": "Ecocolordoppler (TSA, venoso/arterioso arti, aorta)",
-      "finding": "Ecocolordoppler (TSA, venoso/arterioso arti, aorta) nel contesto di Aneurisma dell'aorta addominale (CARDIO-026). ECG: tachicardia sinusale; Emocromo: possibile anemia; Ecografia: evidenza di aneurisma dell'aorta addominale; Creatinina: da valutare.",
+      "finding": "EcoDoppler aorto-iliaco: lume pervio con flusso turbolento nell'aneurisma; iliache di calibro conservato.",
       "isAbnormal": true,
       "priceEuro": 42
     },
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
-      "finding": "Emocromo completo con formula nel contesto di Aneurisma dell'aorta addominale (CARDIO-026). ECG: tachicardia sinusale; Emocromo: possibile anemia; Ecografia: evidenza di aneurisma dell'aorta addominale; Creatinina: da valutare.",
+      "finding": "Hb 11.4 g/dL, Ht 34%, GB 11.200/mmc: anemia lieve, da monitorare per possibile fissurazione.",
       "isAbnormal": true,
       "priceEuro": 4.5
     },
     {
       "examId": "creat-urea-gfr",
       "name": "Creatinina e Urea (Azotemia) con stima GFR",
-      "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Aneurisma dell'aorta addominale (CARDIO-026). ECG: tachicardia sinusale; Emocromo: possibile anemia; Ecografia: evidenza di aneurisma dell'aorta addominale; Creatinina: da valutare.",
+      "finding": "Creatinina 1.34 mg/dL, eGFR 52 mL/min: funzione renale da conoscere prima di eventuale contrasto.",
       "isAbnormal": true,
       "priceEuro": 8
     }
@@ -273,7 +275,7 @@
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf.",
+      "finding": "Colonscopia: non indicata nel dolore da AAA sintomatico; mucosa senza lesioni sanguinanti.",
       "isAbnormal": false,
       "priceEuro": 0,
       "inappropriate": true,
@@ -282,8 +284,8 @@
     {
       "examId": "rm",
       "name": "RM Addome/Pelvi/Encefalo/Colonna/Articolare",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf.",
-      "isAbnormal": false,
+      "finding": "RM addome: conferma diametro aneurismatico; la TC con contrasto resta più rapida se si sospetta rottura.",
+      "isAbnormal": true,
       "priceEuro": 220,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf."

@@ -22,50 +22,50 @@
     "advancedExams": {
       "values": {
         "ecg": {
-          "finding": "ECG (riposo/sforzo/Holter) nel contesto di Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF) (CARDIO-011). ECG: possibile segnale di sovraccarico ventricolare; NT-proBNP: elevato; RX torace: segni di congestione polmonare; elettroliti: possibile iponatriemia; creatinina: da valutare; ecocardiogramma: frazione d'eiezione ridotta.",
-          "normalFinding": "ECG (riposo/sforzo/Holter) nel contesto di Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF) (CARDIO-011). ECG: possibile segnale di sovraccarico ventricolare; NT-proBNP: elevato; RX torace: segni di congestione polmonare; elettroliti: possibile iponatriemia; creatinina: da valutare; ecocardiogramma: frazione d'eiezione ridotta.",
+          "finding": "FC 92 bpm, QRS 128 ms con morfologia da blocco di branca sinistra noto; ST senza sopraslivellamento acuto.",
+          "normalFinding": "Ritmo sinusale, no aritmie",
           "isAbnormal": true,
           "price": 11.6
         },
         "nt-probnp": {
-          "finding": "NT-proBNP (o BNP) nel contesto di Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF) (CARDIO-011). ECG: possibile segnale di sovraccarico ventricolare; NT-proBNP: elevato; RX torace: segni di congestione polmonare; elettroliti: possibile iponatriemia; creatinina: da valutare; ecocardiogramma: frazione d'eiezione ridotta.",
-          "normalFinding": "NT-proBNP (o BNP) nel contesto di Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF) (CARDIO-011). ECG: possibile segnale di sovraccarico ventricolare; NT-proBNP: elevato; RX torace: segni di congestione polmonare; elettroliti: possibile iponatriemia; creatinina: da valutare; ecocardiogramma: frazione d'eiezione ridotta.",
+          "finding": "NT-proBNP 2140 pg/mL: incremento congruo con riacutizzazione di HFrEF.",
+          "normalFinding": "< 125 pg/mL",
           "isAbnormal": true,
           "price": 18
         },
         "rx-torace": {
-          "finding": "RX Torace (2 proiezioni) nel contesto di Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF) (CARDIO-011). ECG: possibile segnale di sovraccarico ventricolare; NT-proBNP: elevato; RX torace: segni di congestione polmonare; elettroliti: possibile iponatriemia; creatinina: da valutare; ecocardiogramma: frazione d'eiezione ridotta.",
-          "normalFinding": "RX Torace (2 proiezioni) nel contesto di Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF) (CARDIO-011). ECG: possibile segnale di sovraccarico ventricolare; NT-proBNP: elevato; RX torace: segni di congestione polmonare; elettroliti: possibile iponatriemia; creatinina: da valutare; ecocardiogramma: frazione d'eiezione ridotta.",
+          "finding": "RX torace: redistribuzione vascolare e lieve congestione ilare bilaterale; seni costofrenici smussi.",
+          "normalFinding": "Parenchima polmonare libero",
           "isAbnormal": true,
           "price": 15.5
         },
         "elettroliti": {
-          "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF) (CARDIO-011). ECG: possibile segnale di sovraccarico ventricolare; NT-proBNP: elevato; RX torace: segni di congestione polmonare; elettroliti: possibile iponatriemia; creatinina: da valutare; ecocardiogramma: frazione d'eiezione ridotta.",
-          "normalFinding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF) (CARDIO-011). ECG: possibile segnale di sovraccarico ventricolare; NT-proBNP: elevato; RX torace: segni di congestione polmonare; elettroliti: possibile iponatriemia; creatinina: da valutare; ecocardiogramma: frazione d'eiezione ridotta.",
+          "finding": "Na 132 mmol/L, K 4.6 mmol/L: iponatriemia lieve da scompenso.",
+          "normalFinding": "Na 135-145; K 3.5-5.0 mEq/L",
           "isAbnormal": true,
           "price": 8
         },
         "creat-urea-gfr": {
-          "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF) (CARDIO-011). ECG: possibile segnale di sovraccarico ventricolare; NT-proBNP: elevato; RX torace: segni di congestione polmonare; elettroliti: possibile iponatriemia; creatinina: da valutare; ecocardiogramma: frazione d'eiezione ridotta.",
-          "normalFinding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF) (CARDIO-011). ECG: possibile segnale di sovraccarico ventricolare; NT-proBNP: elevato; RX torace: segni di congestione polmonare; elettroliti: possibile iponatriemia; creatinina: da valutare; ecocardiogramma: frazione d'eiezione ridotta.",
+          "finding": "Creatinina 1.38 mg/dL, eGFR 49 mL/min: peggioramento funzionale renale rispetto al basale.",
+          "normalFinding": "Creatinina 0.6-1.2 mg/dL; GFR >90",
           "isAbnormal": true,
           "price": 8
         },
         "ecocardio": {
-          "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF) (CARDIO-011). ECG: possibile segnale di sovraccarico ventricolare; NT-proBNP: elevato; RX torace: segni di congestione polmonare; elettroliti: possibile iponatriemia; creatinina: da valutare; ecocardiogramma: frazione d'eiezione ridotta.",
-          "normalFinding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF) (CARDIO-011). ECG: possibile segnale di sovraccarico ventricolare; NT-proBNP: elevato; RX torace: segni di congestione polmonare; elettroliti: possibile iponatriemia; creatinina: da valutare; ecocardiogramma: frazione d'eiezione ridotta.",
+          "finding": "Eco TT: ventricolo sinistro dilatato, FE 32%, ipocinesia globale. Insufficienza mitralica funzionale moderata.",
+          "normalFinding": "EF > 55%; valvole competenti",
           "isAbnormal": true,
           "price": 43.9
         },
         "coronarografia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2021_Heart_Failure_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2021_Heart_Failure_Guidelines.pdf.",
+          "finding": "Coronarografia differibile: malattia coronarica nota non in fase di SCA; non primo esame nella riacutizzazione lieve.",
+          "normalFinding": "Albero coronarico indenne",
           "isAbnormal": false,
           "price": 1800
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2021_Heart_Failure_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2021_Heart_Failure_Guidelines.pdf.",
+          "finding": "PET-TC: nessun iperaccumulo; non pertinente allo scompenso cronico riacutizzato.",
+          "normalFinding": "Assenza di iperaccumuli patologici",
           "isAbnormal": false,
           "price": 900
         }
@@ -81,35 +81,35 @@
       "killipClass": "III"
     },
     "ecg": {
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF) (CARDIO-011). ECG: possibile segnale di sovraccarico ventricolare; NT-proBNP: elevato; RX torace: segni di congestione polmonare; elettroliti: possibile iponatriemia; creatinina: da valutare; ecocardiogramma: frazione d'eiezione ridotta.",
+      "finding": "FC 92 bpm, QRS 128 ms con morfologia da blocco di branca sinistra noto; ST senza sopraslivellamento acuto.",
       "isAbnormal": true
     },
     "nt-probnp": {
-      "finding": "NT-proBNP (o BNP) nel contesto di Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF) (CARDIO-011). ECG: possibile segnale di sovraccarico ventricolare; NT-proBNP: elevato; RX torace: segni di congestione polmonare; elettroliti: possibile iponatriemia; creatinina: da valutare; ecocardiogramma: frazione d'eiezione ridotta.",
+      "finding": "NT-proBNP 2140 pg/mL: incremento congruo con riacutizzazione di HFrEF.",
       "isAbnormal": true
     },
     "rx-torace": {
-      "finding": "RX Torace (2 proiezioni) nel contesto di Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF) (CARDIO-011). ECG: possibile segnale di sovraccarico ventricolare; NT-proBNP: elevato; RX torace: segni di congestione polmonare; elettroliti: possibile iponatriemia; creatinina: da valutare; ecocardiogramma: frazione d'eiezione ridotta.",
+      "finding": "RX torace: redistribuzione vascolare e lieve congestione ilare bilaterale; seni costofrenici smussi.",
       "isAbnormal": true
     },
     "elettroliti": {
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF) (CARDIO-011). ECG: possibile segnale di sovraccarico ventricolare; NT-proBNP: elevato; RX torace: segni di congestione polmonare; elettroliti: possibile iponatriemia; creatinina: da valutare; ecocardiogramma: frazione d'eiezione ridotta.",
+      "finding": "Na 132 mmol/L, K 4.6 mmol/L: iponatriemia lieve da scompenso.",
       "isAbnormal": true
     },
     "creat-urea-gfr": {
-      "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF) (CARDIO-011). ECG: possibile segnale di sovraccarico ventricolare; NT-proBNP: elevato; RX torace: segni di congestione polmonare; elettroliti: possibile iponatriemia; creatinina: da valutare; ecocardiogramma: frazione d'eiezione ridotta.",
+      "finding": "Creatinina 1.38 mg/dL, eGFR 49 mL/min: peggioramento funzionale renale rispetto al basale.",
       "isAbnormal": true
     },
     "ecocardio": {
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF) (CARDIO-011). ECG: possibile segnale di sovraccarico ventricolare; NT-proBNP: elevato; RX torace: segni di congestione polmonare; elettroliti: possibile iponatriemia; creatinina: da valutare; ecocardiogramma: frazione d'eiezione ridotta.",
+      "finding": "Eco TT: ventricolo sinistro dilatato, FE 32%, ipocinesia globale. Insufficienza mitralica funzionale moderata.",
       "isAbnormal": true
     },
     "coronarografia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2021_Heart_Failure_Guidelines.pdf.",
+      "finding": "Coronarografia differibile: malattia coronarica nota non in fase di SCA; non primo esame nella riacutizzazione lieve.",
       "isAbnormal": false
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2021_Heart_Failure_Guidelines.pdf.",
+      "finding": "PET-TC: nessun iperaccumulo; non pertinente allo scompenso cronico riacutizzato.",
       "isAbnormal": false
     }
   },
@@ -141,7 +141,8 @@
     "elettroliti": 30,
     "creat-urea-gfr": 30,
     "ecocardio": 20,
-    "coronarografia": 25
+    "coronarografia": 25,
+    "pet-tc": 120
   },
   "anamnesisQuestions": [
     {
@@ -268,42 +269,42 @@
     {
       "examId": "ecg",
       "name": "ECG (riposo/sforzo/Holter)",
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF) (CARDIO-011). ECG: possibile segnale di sovraccarico ventricolare; NT-proBNP: elevato; RX torace: segni di congestione polmonare; elettroliti: possibile iponatriemia; creatinina: da valutare; ecocardiogramma: frazione d'eiezione ridotta.",
+      "finding": "FC 92 bpm, QRS 128 ms con morfologia da blocco di branca sinistra noto; ST senza sopraslivellamento acuto.",
       "isAbnormal": true,
       "priceEuro": 11.6
     },
     {
       "examId": "nt-probnp",
       "name": "NT-proBNP (o BNP)",
-      "finding": "NT-proBNP (o BNP) nel contesto di Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF) (CARDIO-011). ECG: possibile segnale di sovraccarico ventricolare; NT-proBNP: elevato; RX torace: segni di congestione polmonare; elettroliti: possibile iponatriemia; creatinina: da valutare; ecocardiogramma: frazione d'eiezione ridotta.",
+      "finding": "NT-proBNP 2140 pg/mL: incremento congruo con riacutizzazione di HFrEF.",
       "isAbnormal": true,
       "priceEuro": 18
     },
     {
       "examId": "rx-torace",
       "name": "RX Torace (2 proiezioni)",
-      "finding": "RX Torace (2 proiezioni) nel contesto di Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF) (CARDIO-011). ECG: possibile segnale di sovraccarico ventricolare; NT-proBNP: elevato; RX torace: segni di congestione polmonare; elettroliti: possibile iponatriemia; creatinina: da valutare; ecocardiogramma: frazione d'eiezione ridotta.",
+      "finding": "RX torace: redistribuzione vascolare e lieve congestione ilare bilaterale; seni costofrenici smussi.",
       "isAbnormal": true,
       "priceEuro": 15.5
     },
     {
       "examId": "elettroliti",
       "name": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P)",
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF) (CARDIO-011). ECG: possibile segnale di sovraccarico ventricolare; NT-proBNP: elevato; RX torace: segni di congestione polmonare; elettroliti: possibile iponatriemia; creatinina: da valutare; ecocardiogramma: frazione d'eiezione ridotta.",
+      "finding": "Na 132 mmol/L, K 4.6 mmol/L: iponatriemia lieve da scompenso.",
       "isAbnormal": true,
       "priceEuro": 8
     },
     {
       "examId": "creat-urea-gfr",
       "name": "Creatinina e Urea (Azotemia) con stima GFR",
-      "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF) (CARDIO-011). ECG: possibile segnale di sovraccarico ventricolare; NT-proBNP: elevato; RX torace: segni di congestione polmonare; elettroliti: possibile iponatriemia; creatinina: da valutare; ecocardiogramma: frazione d'eiezione ridotta.",
+      "finding": "Creatinina 1.38 mg/dL, eGFR 49 mL/min: peggioramento funzionale renale rispetto al basale.",
       "isAbnormal": true,
       "priceEuro": 8
     },
     {
       "examId": "ecocardio",
       "name": "Ecocardiografia (Transtoracica/Transesofagea)",
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF) (CARDIO-011). ECG: possibile segnale di sovraccarico ventricolare; NT-proBNP: elevato; RX torace: segni di congestione polmonare; elettroliti: possibile iponatriemia; creatinina: da valutare; ecocardiogramma: frazione d'eiezione ridotta.",
+      "finding": "Eco TT: ventricolo sinistro dilatato, FE 32%, ipocinesia globale. Insufficienza mitralica funzionale moderata.",
       "isAbnormal": true,
       "priceEuro": 43.9
     }
@@ -312,7 +313,7 @@
     {
       "examId": "coronarografia",
       "name": "Coronarografia (Invasiva)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2021_Heart_Failure_Guidelines.pdf.",
+      "finding": "Coronarografia differibile: malattia coronarica nota non in fase di SCA; non primo esame nella riacutizzazione lieve.",
       "isAbnormal": false,
       "priceEuro": 1800,
       "inappropriate": true,
@@ -321,7 +322,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2021_Heart_Failure_Guidelines.pdf.",
+      "finding": "PET-TC: nessun iperaccumulo; non pertinente allo scompenso cronico riacutizzato.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,

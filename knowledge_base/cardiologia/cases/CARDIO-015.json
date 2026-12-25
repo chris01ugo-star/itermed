@@ -12,46 +12,46 @@
     "vitals": {
       "heartRate": 80,
       "bloodPressure": "130/80",
-      "spo2": 92,
+      "spo2": 97,
       "temperature": 36.5,
-      "respiratoryRate": 20
+      "respiratoryRate": 16
     },
     "examBudgetEuro": 220,
     "advancedExams": {
       "values": {
         "ecg": {
-          "finding": "ECG (riposo/sforzo/Holter) nel contesto di Sindrome coronarica cronica — stratificazione del rischio (CARDIO-015). ECG: possibile ischemiamiocardica; ecocardiogramma: funzione ventricolare sinistra conservata; scintigrafia: ridotta perfusione in corrispondenza delle aree ischemiche.",
-          "normalFinding": "ECG (riposo/sforzo/Holter) nel contesto di Sindrome coronarica cronica — stratificazione del rischio (CARDIO-015). ECG: possibile ischemiamiocardica; ecocardiogramma: funzione ventricolare sinistra conservata; scintigrafia: ridotta perfusione in corrispondenza delle aree ischemiche.",
+          "finding": "ECG a riposo: FC 76 bpm, Q inferiore di necrosi pregressa, ST isoelettrico. Nessuna ischemia acuta.",
+          "normalFinding": "Ritmo sinusale, no aritmie",
           "isAbnormal": true,
           "price": 11.6
         },
         "ecocardio": {
-          "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Sindrome coronarica cronica — stratificazione del rischio (CARDIO-015). ECG: possibile ischemiamiocardica; ecocardiogramma: funzione ventricolare sinistra conservata; scintigrafia: ridotta perfusione in corrispondenza delle aree ischemiche.",
-          "normalFinding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Sindrome coronarica cronica — stratificazione del rischio (CARDIO-015). ECG: possibile ischemiamiocardica; ecocardiogramma: funzione ventricolare sinistra conservata; scintigrafia: ridotta perfusione in corrispondenza delle aree ischemiche.",
+          "finding": "Eco TT: FE 52%, ipocinesia inferiore residuale, resto delle pareti normocinetiche. Valvole competenti.",
+          "normalFinding": "EF > 55%; valvole competenti",
           "isAbnormal": true,
           "price": 43.9
         },
         "scintigrafia": {
-          "finding": "Scintigrafia (ossea/miocardica/polmonare/tiroidea) nel contesto di Sindrome coronarica cronica — stratificazione del rischio (CARDIO-015). ECG: possibile ischemiamiocardica; ecocardiogramma: funzione ventricolare sinistra conservata; scintigrafia: ridotta perfusione in corrispondenza delle aree ischemiche.",
-          "normalFinding": "Scintigrafia (ossea/miocardica/polmonare/tiroidea) nel contesto di Sindrome coronarica cronica — stratificazione del rischio (CARDIO-015). ECG: possibile ischemiamiocardica; ecocardiogramma: funzione ventricolare sinistra conservata; scintigrafia: ridotta perfusione in corrispondenza delle aree ischemiche.",
+          "finding": "Scintigrafia miocardica da sforzo: difetto di perfusione reversibile infero-laterale di media estensione, FE post-stress 48%.",
+          "normalFinding": "Captazione omogenea",
           "isAbnormal": true,
           "price": 160
         },
         "assetto-lipidico": {
-          "finding": "Assetto lipidico (Col Tot, HDL, LDL, TG) nel contesto di Sindrome coronarica cronica — stratificazione del rischio (CARDIO-015). ECG: possibile ischemiamiocardica; ecocardiogramma: funzione ventricolare sinistra conservata; scintigrafia: ridotta perfusione in corrispondenza delle aree ischemiche.",
-          "normalFinding": "Assetto lipidico (Col Tot, HDL, LDL, TG) nel contesto di Sindrome coronarica cronica — stratificazione del rischio (CARDIO-015). ECG: possibile ischemiamiocardica; ecocardiogramma: funzione ventricolare sinistra conservata; scintigrafia: ridotta perfusione in corrispondenza delle aree ischemiche.",
+          "finding": "LDL 148 mg/dL nonostante statina, HDL 40 mg/dL: target lipidico non raggiunto.",
+          "normalFinding": "Tot <200; LDL <130; HDL >50 mg/dL",
           "isAbnormal": true,
           "price": 8
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Chronic_Coronary_Syndromes_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Chronic_Coronary_Syndromes_Guidelines.pdf.",
+          "finding": "PET-TC: nessun iperaccumulo; non sostituisce la scintigrafia per la scelta rivascolarizzativa.",
+          "normalFinding": "Assenza di iperaccumuli patologici",
           "isAbnormal": false,
           "price": 900
         },
         "colonscopia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Chronic_Coronary_Syndromes_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Chronic_Coronary_Syndromes_Guidelines.pdf.",
+          "finding": "Colonscopia di screening: mucosa integra, nessun sanguinamento che spieghi l'angina.",
+          "normalFinding": "Mucosa del colon integra",
           "isAbnormal": false,
           "price": 0
         }
@@ -67,27 +67,27 @@
       "killipClass": "I"
     },
     "ecg": {
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Sindrome coronarica cronica — stratificazione del rischio (CARDIO-015). ECG: possibile ischemiamiocardica; ecocardiogramma: funzione ventricolare sinistra conservata; scintigrafia: ridotta perfusione in corrispondenza delle aree ischemiche.",
+      "finding": "ECG a riposo: FC 76 bpm, Q inferiore di necrosi pregressa, ST isoelettrico. Nessuna ischemia acuta.",
       "isAbnormal": true
     },
     "ecocardio": {
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Sindrome coronarica cronica — stratificazione del rischio (CARDIO-015). ECG: possibile ischemiamiocardica; ecocardiogramma: funzione ventricolare sinistra conservata; scintigrafia: ridotta perfusione in corrispondenza delle aree ischemiche.",
+      "finding": "Eco TT: FE 52%, ipocinesia inferiore residuale, resto delle pareti normocinetiche. Valvole competenti.",
       "isAbnormal": true
     },
     "scintigrafia": {
-      "finding": "Scintigrafia (ossea/miocardica/polmonare/tiroidea) nel contesto di Sindrome coronarica cronica — stratificazione del rischio (CARDIO-015). ECG: possibile ischemiamiocardica; ecocardiogramma: funzione ventricolare sinistra conservata; scintigrafia: ridotta perfusione in corrispondenza delle aree ischemiche.",
+      "finding": "Scintigrafia miocardica da sforzo: difetto di perfusione reversibile infero-laterale di media estensione, FE post-stress 48%.",
       "isAbnormal": true
     },
     "assetto-lipidico": {
-      "finding": "Assetto lipidico (Col Tot, HDL, LDL, TG) nel contesto di Sindrome coronarica cronica — stratificazione del rischio (CARDIO-015). ECG: possibile ischemiamiocardica; ecocardiogramma: funzione ventricolare sinistra conservata; scintigrafia: ridotta perfusione in corrispondenza delle aree ischemiche.",
+      "finding": "LDL 148 mg/dL nonostante statina, HDL 40 mg/dL: target lipidico non raggiunto.",
       "isAbnormal": true
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Chronic_Coronary_Syndromes_Guidelines.pdf.",
+      "finding": "PET-TC: nessun iperaccumulo; non sostituisce la scintigrafia per la scelta rivascolarizzativa.",
       "isAbnormal": false
     },
     "colonscopia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Chronic_Coronary_Syndromes_Guidelines.pdf.",
+      "finding": "Colonscopia di screening: mucosa integra, nessun sanguinamento che spieghi l'angina.",
       "isAbnormal": false
     }
   },
@@ -114,7 +114,11 @@
   "patientDeteriorationThreshold": 12,
   "examLatencies": {
     "ecg": 8,
-    "ecocardio": 20
+    "ecocardio": 20,
+    "scintigrafia": 90,
+    "assetto-lipidico": 60,
+    "pet-tc": 120,
+    "colonscopia": 90
   },
   "anamnesisQuestions": [
     {
@@ -241,28 +245,28 @@
     {
       "examId": "ecg",
       "name": "ECG (riposo/sforzo/Holter)",
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Sindrome coronarica cronica — stratificazione del rischio (CARDIO-015). ECG: possibile ischemiamiocardica; ecocardiogramma: funzione ventricolare sinistra conservata; scintigrafia: ridotta perfusione in corrispondenza delle aree ischemiche.",
+      "finding": "ECG a riposo: FC 76 bpm, Q inferiore di necrosi pregressa, ST isoelettrico. Nessuna ischemia acuta.",
       "isAbnormal": true,
       "priceEuro": 11.6
     },
     {
       "examId": "ecocardio",
       "name": "Ecocardiografia (Transtoracica/Transesofagea)",
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Sindrome coronarica cronica — stratificazione del rischio (CARDIO-015). ECG: possibile ischemiamiocardica; ecocardiogramma: funzione ventricolare sinistra conservata; scintigrafia: ridotta perfusione in corrispondenza delle aree ischemiche.",
+      "finding": "Eco TT: FE 52%, ipocinesia inferiore residuale, resto delle pareti normocinetiche. Valvole competenti.",
       "isAbnormal": true,
       "priceEuro": 43.9
     },
     {
       "examId": "scintigrafia",
       "name": "Scintigrafia (ossea/miocardica/polmonare/tiroidea)",
-      "finding": "Scintigrafia (ossea/miocardica/polmonare/tiroidea) nel contesto di Sindrome coronarica cronica — stratificazione del rischio (CARDIO-015). ECG: possibile ischemiamiocardica; ecocardiogramma: funzione ventricolare sinistra conservata; scintigrafia: ridotta perfusione in corrispondenza delle aree ischemiche.",
+      "finding": "Scintigrafia miocardica da sforzo: difetto di perfusione reversibile infero-laterale di media estensione, FE post-stress 48%.",
       "isAbnormal": true,
       "priceEuro": 160
     },
     {
       "examId": "assetto-lipidico",
       "name": "Assetto lipidico (Col Tot, HDL, LDL, TG)",
-      "finding": "Assetto lipidico (Col Tot, HDL, LDL, TG) nel contesto di Sindrome coronarica cronica — stratificazione del rischio (CARDIO-015). ECG: possibile ischemiamiocardica; ecocardiogramma: funzione ventricolare sinistra conservata; scintigrafia: ridotta perfusione in corrispondenza delle aree ischemiche.",
+      "finding": "LDL 148 mg/dL nonostante statina, HDL 40 mg/dL: target lipidico non raggiunto.",
       "isAbnormal": true,
       "priceEuro": 8
     }
@@ -271,7 +275,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Chronic_Coronary_Syndromes_Guidelines.pdf.",
+      "finding": "PET-TC: nessun iperaccumulo; non sostituisce la scintigrafia per la scelta rivascolarizzativa.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,
@@ -280,7 +284,7 @@
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Chronic_Coronary_Syndromes_Guidelines.pdf.",
+      "finding": "Colonscopia di screening: mucosa integra, nessun sanguinamento che spieghi l'angina.",
       "isAbnormal": false,
       "priceEuro": 0,
       "inappropriate": true,

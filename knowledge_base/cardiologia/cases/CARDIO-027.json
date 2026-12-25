@@ -1,6 +1,6 @@
 {
   "title": "Uomo 80 anni con ischemia acuta di arto",
-  "description": "Giuseppe è un uomo di 80 anni, con una storia di arteriopatia periferica e ipertensione. Si presenta in pronto soccorso lamentando dolore intenso alla gamba sinistra, che ha iniziato improvvisamente mentre camminava. La gamba appare fredda e pallida, e il paziente riferisce di non riuscire a muoverla. Ha una storia di fumo e di diabete mellito tipo 2.",
+  "description": "Giuseppe è un uomo di 80 anni, con una storia di arteriopatia periferica e ipertensione. Si presenta in reparto lamentando dolore intenso alla gamba sinistra, che ha iniziato improvvisamente mentre camminava. La gamba appare fredda e pallida, e il paziente riferisce di non riuscire a muoverla. Ha una storia di fumo e di diabete mellito tipo 2.",
   "difficulty": "HARD",
   "goldStandardPath": [
     "ecocolordoppler",
@@ -21,44 +21,44 @@
     "advancedExams": {
       "values": {
         "ecocolordoppler": {
-          "finding": "Ecocolordoppler (TSA, venoso/arterioso arti, aorta) nel contesto di Ischemia acuta di arto (CARDIO-027). ECG: possibile ischemia; Emocromo: anemia; PT-PTT-INR: da valutare; Creatinina e urea: da valutare; Elettroliti: da valutare.",
-          "normalFinding": "Ecocolordoppler (TSA, venoso/arterioso arti, aorta) nel contesto di Ischemia acuta di arto (CARDIO-027). ECG: possibile ischemia; Emocromo: anemia; PT-PTT-INR: da valutare; Creatinina e urea: da valutare; Elettroliti: da valutare.",
+          "finding": "EcoDoppler arto inferiore sinistro: occlusione acuta della poplitea, assenza di flusso distale; arto controlaterale con ateromasia.",
+          "normalFinding": "Vasi pervi, flusso regolare",
           "isAbnormal": true,
           "price": 42
         },
         "emocromo": {
-          "finding": "Emocromo completo con formula nel contesto di Ischemia acuta di arto (CARDIO-027). ECG: possibile ischemia; Emocromo: anemia; PT-PTT-INR: da valutare; Creatinina e urea: da valutare; Elettroliti: da valutare.",
-          "normalFinding": "Emocromo completo con formula nel contesto di Ischemia acuta di arto (CARDIO-027). ECG: possibile ischemia; Emocromo: anemia; PT-PTT-INR: da valutare; Creatinina e urea: da valutare; Elettroliti: da valutare.",
-          "isAbnormal": true,
+          "finding": "Hb 13.1 g/dL, PLT 312.000/mmc, GB 10.400/mmc: emocromo senza anemia acuta.",
+          "normalFinding": "Hb 13-17 (M) / 12-15 (F) g/dL",
+          "isAbnormal": false,
           "price": 4.5
         },
         "pt-ptt-inr": {
-          "finding": "Coagulazione (PT, PTT, INR) nel contesto di Ischemia acuta di arto (CARDIO-027). ECG: possibile ischemia; Emocromo: anemia; PT-PTT-INR: da valutare; Creatinina e urea: da valutare; Elettroliti: da valutare.",
-          "normalFinding": "Coagulazione (PT, PTT, INR) nel contesto di Ischemia acuta di arto (CARDIO-027). ECG: possibile ischemia; Emocromo: anemia; PT-PTT-INR: da valutare; Creatinina e urea: da valutare; Elettroliti: da valutare.",
-          "isAbnormal": true,
+          "finding": "INR 1.06, aPTT 29 s: coagulazione di base prima di eparina e rivascolarizzazione.",
+          "normalFinding": "INR 0.8 – 1.2",
+          "isAbnormal": false,
           "price": 9
         },
         "creat-urea-gfr": {
-          "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Ischemia acuta di arto (CARDIO-027). ECG: possibile ischemia; Emocromo: anemia; PT-PTT-INR: da valutare; Creatinina e urea: da valutare; Elettroliti: da valutare.",
-          "normalFinding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Ischemia acuta di arto (CARDIO-027). ECG: possibile ischemia; Emocromo: anemia; PT-PTT-INR: da valutare; Creatinina e urea: da valutare; Elettroliti: da valutare.",
+          "finding": "Creatinina 1.28 mg/dL, eGFR 54 mL/min: funzione renale da considerare per contrasto e anticoagulanti.",
+          "normalFinding": "Creatinina 0.6-1.2 mg/dL; GFR >90",
           "isAbnormal": true,
           "price": 8
         },
         "elettroliti": {
-          "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Ischemia acuta di arto (CARDIO-027). ECG: possibile ischemia; Emocromo: anemia; PT-PTT-INR: da valutare; Creatinina e urea: da valutare; Elettroliti: da valutare.",
-          "normalFinding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Ischemia acuta di arto (CARDIO-027). ECG: possibile ischemia; Emocromo: anemia; PT-PTT-INR: da valutare; Creatinina e urea: da valutare; Elettroliti: da valutare.",
-          "isAbnormal": true,
+          "finding": "Na 138 mmol/L, K 4.7 mmol/L: elettroliti di ingresso senza iperkaliemia da ischemia prolungata.",
+          "normalFinding": "Na 135-145; K 3.5-5.0 mEq/L",
+          "isAbnormal": false,
           "price": 8
         },
         "moc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf.",
+          "finding": "MOC: T-score -1.4 al collo femorale, osteopenia; non pertinente all'ischemia acuta di arto.",
+          "normalFinding": "T-score > -1.0",
           "isAbnormal": false,
           "price": 0
         },
         "mammografia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf.",
+          "finding": "Mammografia: esame di screening femminile, non pertinente in uomo con ischemia di arto.",
+          "normalFinding": "Assenza di lesioni sospette",
           "isAbnormal": false,
           "price": 0
         }
@@ -74,31 +74,31 @@
       "killipClass": "III"
     },
     "ecocolordoppler": {
-      "finding": "Ecocolordoppler (TSA, venoso/arterioso arti, aorta) nel contesto di Ischemia acuta di arto (CARDIO-027). ECG: possibile ischemia; Emocromo: anemia; PT-PTT-INR: da valutare; Creatinina e urea: da valutare; Elettroliti: da valutare.",
+      "finding": "EcoDoppler arto inferiore sinistro: occlusione acuta della poplitea, assenza di flusso distale; arto controlaterale con ateromasia.",
       "isAbnormal": true
     },
     "emocromo": {
-      "finding": "Emocromo completo con formula nel contesto di Ischemia acuta di arto (CARDIO-027). ECG: possibile ischemia; Emocromo: anemia; PT-PTT-INR: da valutare; Creatinina e urea: da valutare; Elettroliti: da valutare.",
-      "isAbnormal": true
+      "finding": "Hb 13.1 g/dL, PLT 312.000/mmc, GB 10.400/mmc: emocromo senza anemia acuta.",
+      "isAbnormal": false
     },
     "pt-ptt-inr": {
-      "finding": "Coagulazione (PT, PTT, INR) nel contesto di Ischemia acuta di arto (CARDIO-027). ECG: possibile ischemia; Emocromo: anemia; PT-PTT-INR: da valutare; Creatinina e urea: da valutare; Elettroliti: da valutare.",
-      "isAbnormal": true
+      "finding": "INR 1.06, aPTT 29 s: coagulazione di base prima di eparina e rivascolarizzazione.",
+      "isAbnormal": false
     },
     "creat-urea-gfr": {
-      "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Ischemia acuta di arto (CARDIO-027). ECG: possibile ischemia; Emocromo: anemia; PT-PTT-INR: da valutare; Creatinina e urea: da valutare; Elettroliti: da valutare.",
+      "finding": "Creatinina 1.28 mg/dL, eGFR 54 mL/min: funzione renale da considerare per contrasto e anticoagulanti.",
       "isAbnormal": true
     },
     "elettroliti": {
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Ischemia acuta di arto (CARDIO-027). ECG: possibile ischemia; Emocromo: anemia; PT-PTT-INR: da valutare; Creatinina e urea: da valutare; Elettroliti: da valutare.",
-      "isAbnormal": true
+      "finding": "Na 138 mmol/L, K 4.7 mmol/L: elettroliti di ingresso senza iperkaliemia da ischemia prolungata.",
+      "isAbnormal": false
     },
     "moc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf.",
+      "finding": "MOC: T-score -1.4 al collo femorale, osteopenia; non pertinente all'ischemia acuta di arto.",
       "isAbnormal": false
     },
     "mammografia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf.",
+      "finding": "Mammografia: esame di screening femminile, non pertinente in uomo con ischemia di arto.",
       "isAbnormal": false
     }
   },
@@ -115,7 +115,7 @@
   "guidelineRef": "ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf",
   "diagnosis": "Ischemia acuta di arto",
   "pastMedicalHistory": "Giuseppe ha una storia di arteriopatia periferica, ipertensione e diabete mellito tipo 2. È un fumatore cronico e ha avuto episodi precedenti di claudicatio intermittens.",
-  "presentation": "Giuseppe, un uomo di 80 anni, è stato portato in pronto soccorso a causa di un dolore acuto alla gamba sinistra, iniziato improvvisamente. La gamba è fredda al tatto e presenta un colorito pallido. Giuseppe ha difficoltà a muovere l'arto e riferisce una sensazione di intorpidimento. Ha una storia medica di arteriopatia periferica, ipertensione e diabete mellito. Al momento dell'esame, la frequenza cardiaca è elevata e la pressione arteriosa è bassa, con una saturazione di ossigeno ridotta.",
+  "presentation": "Giuseppe, un uomo di 80 anni, è stato portato in reparto a causa di un dolore acuto alla gamba sinistra, iniziato improvvisamente. La gamba è fredda al tatto e presenta un colorito pallido. Giuseppe ha difficoltà a muovere l'arto e riferisce una sensazione di intorpidimento. Ha una storia medica di arteriopatia periferica, ipertensione e diabete mellito. Al momento dell'esame, la frequenza cardiaca è elevata e la pressione arteriosa è bassa, con una saturazione di ossigeno ridotta.",
   "redHerrings": [
     "Giuseppe ha un'infezione del tratto urinario, diagnosticata recentemente.",
     "Il paziente ha un'ernia inguinale che provoca dolore addominale.",
@@ -128,7 +128,9 @@
     "emocromo": 30,
     "pt-ptt-inr": 30,
     "creat-urea-gfr": 30,
-    "elettroliti": 30
+    "elettroliti": 30,
+    "moc": 40,
+    "mammografia": 40
   },
   "anamnesisQuestions": [
     {
@@ -255,36 +257,36 @@
     {
       "examId": "ecocolordoppler",
       "name": "Ecocolordoppler (TSA, venoso/arterioso arti, aorta)",
-      "finding": "Ecocolordoppler (TSA, venoso/arterioso arti, aorta) nel contesto di Ischemia acuta di arto (CARDIO-027). ECG: possibile ischemia; Emocromo: anemia; PT-PTT-INR: da valutare; Creatinina e urea: da valutare; Elettroliti: da valutare.",
+      "finding": "EcoDoppler arto inferiore sinistro: occlusione acuta della poplitea, assenza di flusso distale; arto controlaterale con ateromasia.",
       "isAbnormal": true,
       "priceEuro": 42
     },
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
-      "finding": "Emocromo completo con formula nel contesto di Ischemia acuta di arto (CARDIO-027). ECG: possibile ischemia; Emocromo: anemia; PT-PTT-INR: da valutare; Creatinina e urea: da valutare; Elettroliti: da valutare.",
-      "isAbnormal": true,
+      "finding": "Hb 13.1 g/dL, PLT 312.000/mmc, GB 10.400/mmc: emocromo senza anemia acuta.",
+      "isAbnormal": false,
       "priceEuro": 4.5
     },
     {
       "examId": "pt-ptt-inr",
       "name": "Coagulazione (PT, PTT, INR)",
-      "finding": "Coagulazione (PT, PTT, INR) nel contesto di Ischemia acuta di arto (CARDIO-027). ECG: possibile ischemia; Emocromo: anemia; PT-PTT-INR: da valutare; Creatinina e urea: da valutare; Elettroliti: da valutare.",
-      "isAbnormal": true,
+      "finding": "INR 1.06, aPTT 29 s: coagulazione di base prima di eparina e rivascolarizzazione.",
+      "isAbnormal": false,
       "priceEuro": 9
     },
     {
       "examId": "creat-urea-gfr",
       "name": "Creatinina e Urea (Azotemia) con stima GFR",
-      "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Ischemia acuta di arto (CARDIO-027). ECG: possibile ischemia; Emocromo: anemia; PT-PTT-INR: da valutare; Creatinina e urea: da valutare; Elettroliti: da valutare.",
+      "finding": "Creatinina 1.28 mg/dL, eGFR 54 mL/min: funzione renale da considerare per contrasto e anticoagulanti.",
       "isAbnormal": true,
       "priceEuro": 8
     },
     {
       "examId": "elettroliti",
       "name": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P)",
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Ischemia acuta di arto (CARDIO-027). ECG: possibile ischemia; Emocromo: anemia; PT-PTT-INR: da valutare; Creatinina e urea: da valutare; Elettroliti: da valutare.",
-      "isAbnormal": true,
+      "finding": "Na 138 mmol/L, K 4.7 mmol/L: elettroliti di ingresso senza iperkaliemia da ischemia prolungata.",
+      "isAbnormal": false,
       "priceEuro": 8
     }
   ],
@@ -292,7 +294,7 @@
     {
       "examId": "moc",
       "name": "MOC (DEXA)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf.",
+      "finding": "MOC: T-score -1.4 al collo femorale, osteopenia; non pertinente all'ischemia acuta di arto.",
       "isAbnormal": false,
       "priceEuro": 0,
       "inappropriate": true,
@@ -301,7 +303,7 @@
     {
       "examId": "mammografia",
       "name": "Mammografia",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf.",
+      "finding": "Mammografia: esame di screening femminile, non pertinente in uomo con ischemia di arto.",
       "isAbnormal": false,
       "priceEuro": 0,
       "inappropriate": true,

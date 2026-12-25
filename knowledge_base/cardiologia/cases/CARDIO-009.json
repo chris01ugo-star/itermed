@@ -1,6 +1,6 @@
 {
   "title": "Uomo 78 anni con palpitazioni e frequenza ventricolare elevata",
-  "description": "Giovanni si presenta al pronto soccorso lamentando un forte battito cardiaco e una sensazione di ansia. Ha difficoltà a respirare e si sente debole. Riferisce di avere avuto episodi simili in passato, ma mai così gravi. Non ha mai ricevuto una diagnosi di fibrillazione atriale, ma ha una storia di ipertensione e diabete di tipo 2.",
+  "description": "Giovanni si presenta al guardia medica lamentando un forte battito cardiaco e una sensazione di ansia. Ha difficoltà a respirare e si sente debole. Riferisce di avere avuto episodi simili in passato, ma mai così gravi. Non ha mai ricevuto una diagnosi di fibrillazione atriale, ma ha una storia di ipertensione e diabete di tipo 2.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "ecg",
@@ -21,44 +21,44 @@
     "advancedExams": {
       "values": {
         "ecg": {
-          "finding": "ECG (riposo/sforzo/Holter) nel contesto di Fibrillazione atriale con risposta ventricolare rapida (CARDIO-009). ECG: fibrillazione atriale con risposta ventricolare rapida; Elettroliti: da valutare; EGA: da valutare; Troponina-hs: da valutare; PT-PTT-INR: da valutare.",
-          "normalFinding": "ECG (riposo/sforzo/Holter) nel contesto di Fibrillazione atriale con risposta ventricolare rapida (CARDIO-009). ECG: fibrillazione atriale con risposta ventricolare rapida; Elettroliti: da valutare; EGA: da valutare; Troponina-hs: da valutare; PT-PTT-INR: da valutare.",
+          "finding": "Fibrillazione atriale a risposta ventricolare media 132 bpm, QRS stretti, nessun sopraslivellamento ST.",
+          "normalFinding": "Ritmo sinusale, no aritmie",
           "isAbnormal": true,
           "price": 11.6
         },
         "elettroliti": {
-          "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Fibrillazione atriale con risposta ventricolare rapida (CARDIO-009). ECG: fibrillazione atriale con risposta ventricolare rapida; Elettroliti: da valutare; EGA: da valutare; Troponina-hs: da valutare; PT-PTT-INR: da valutare.",
-          "normalFinding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Fibrillazione atriale con risposta ventricolare rapida (CARDIO-009). ECG: fibrillazione atriale con risposta ventricolare rapida; Elettroliti: da valutare; EGA: da valutare; Troponina-hs: da valutare; PT-PTT-INR: da valutare.",
+          "finding": "Na 137 mmol/L, K 3.6 mmol/L, Mg 0.78 mmol/L: magnesio ai limiti inferiori, da monitorare.",
+          "normalFinding": "Na 135-145; K 3.5-5.0 mEq/L",
           "isAbnormal": true,
           "price": 8
         },
         "ega": {
-          "finding": "Emogasanalisi arteriosa (EGA) nel contesto di Fibrillazione atriale con risposta ventricolare rapida (CARDIO-009). ECG: fibrillazione atriale con risposta ventricolare rapida; Elettroliti: da valutare; EGA: da valutare; Troponina-hs: da valutare; PT-PTT-INR: da valutare.",
-          "normalFinding": "Emogasanalisi arteriosa (EGA) nel contesto di Fibrillazione atriale con risposta ventricolare rapida (CARDIO-009). ECG: fibrillazione atriale con risposta ventricolare rapida; Elettroliti: da valutare; EGA: da valutare; Troponina-hs: da valutare; PT-PTT-INR: da valutare.",
+          "finding": "EGA: pH 7.41, PaO2 74 mmHg, PaCO2 33 mmHg: ipossiemia lieve con distress respiratorio.",
+          "normalFinding": "pH 7.4; pO2 >80; pCO2 40 mmHg",
           "isAbnormal": true,
           "price": 12
         },
         "troponina-hs": {
-          "finding": "Troponina (alta sensibilità) nel contesto di Fibrillazione atriale con risposta ventricolare rapida (CARDIO-009). ECG: fibrillazione atriale con risposta ventricolare rapida; Elettroliti: da valutare; EGA: da valutare; Troponina-hs: da valutare; PT-PTT-INR: da valutare.",
-          "normalFinding": "Troponina (alta sensibilità) nel contesto di Fibrillazione atriale con risposta ventricolare rapida (CARDIO-009). ECG: fibrillazione atriale con risposta ventricolare rapida; Elettroliti: da valutare; EGA: da valutare; Troponina-hs: da valutare; PT-PTT-INR: da valutare.",
+          "finding": "Troponina hs 22 ng/L (URL <14): lieve rialzo da strain tachicardico, senza cinetica da occlusione.",
+          "normalFinding": "< 14 ng/L",
           "isAbnormal": true,
           "price": 8
         },
         "pt-ptt-inr": {
-          "finding": "Coagulazione (PT, PTT, INR) nel contesto di Fibrillazione atriale con risposta ventricolare rapida (CARDIO-009). ECG: fibrillazione atriale con risposta ventricolare rapida; Elettroliti: da valutare; EGA: da valutare; Troponina-hs: da valutare; PT-PTT-INR: da valutare.",
-          "normalFinding": "Coagulazione (PT, PTT, INR) nel contesto di Fibrillazione atriale con risposta ventricolare rapida (CARDIO-009). ECG: fibrillazione atriale con risposta ventricolare rapida; Elettroliti: da valutare; EGA: da valutare; Troponina-hs: da valutare; PT-PTT-INR: da valutare.",
-          "isAbnormal": true,
+          "finding": "INR 1.04, aPTT 30 s: coagulazione di base prima di anticoagulazione o cardioversione.",
+          "normalFinding": "INR 0.8 – 1.2",
+          "isAbnormal": false,
           "price": 9
         },
         "coronarografia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Atrial_Fibrillation_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Atrial_Fibrillation_Guidelines.pdf.",
+          "finding": "Coronarografia: stenosi non critiche; non indicata come primo passo nella FA a risposta rapida.",
+          "normalFinding": "Albero coronarico indenne",
           "isAbnormal": false,
           "price": 1800
         },
         "rm": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Atrial_Fibrillation_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Atrial_Fibrillation_Guidelines.pdf.",
+          "finding": "RM encefalo: parenchima senza ischemia acuta; non indicata per sole palpitazioni.",
+          "normalFinding": "Segnale parenchimale regolare",
           "isAbnormal": false,
           "price": 220
         }
@@ -74,31 +74,31 @@
       "killipClass": "III"
     },
     "ecg": {
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Fibrillazione atriale con risposta ventricolare rapida (CARDIO-009). ECG: fibrillazione atriale con risposta ventricolare rapida; Elettroliti: da valutare; EGA: da valutare; Troponina-hs: da valutare; PT-PTT-INR: da valutare.",
+      "finding": "Fibrillazione atriale a risposta ventricolare media 132 bpm, QRS stretti, nessun sopraslivellamento ST.",
       "isAbnormal": true
     },
     "elettroliti": {
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Fibrillazione atriale con risposta ventricolare rapida (CARDIO-009). ECG: fibrillazione atriale con risposta ventricolare rapida; Elettroliti: da valutare; EGA: da valutare; Troponina-hs: da valutare; PT-PTT-INR: da valutare.",
+      "finding": "Na 137 mmol/L, K 3.6 mmol/L, Mg 0.78 mmol/L: magnesio ai limiti inferiori, da monitorare.",
       "isAbnormal": true
     },
     "ega": {
-      "finding": "Emogasanalisi arteriosa (EGA) nel contesto di Fibrillazione atriale con risposta ventricolare rapida (CARDIO-009). ECG: fibrillazione atriale con risposta ventricolare rapida; Elettroliti: da valutare; EGA: da valutare; Troponina-hs: da valutare; PT-PTT-INR: da valutare.",
+      "finding": "EGA: pH 7.41, PaO2 74 mmHg, PaCO2 33 mmHg: ipossiemia lieve con distress respiratorio.",
       "isAbnormal": true
     },
     "troponina-hs": {
-      "finding": "Troponina (alta sensibilità) nel contesto di Fibrillazione atriale con risposta ventricolare rapida (CARDIO-009). ECG: fibrillazione atriale con risposta ventricolare rapida; Elettroliti: da valutare; EGA: da valutare; Troponina-hs: da valutare; PT-PTT-INR: da valutare.",
+      "finding": "Troponina hs 22 ng/L (URL <14): lieve rialzo da strain tachicardico, senza cinetica da occlusione.",
       "isAbnormal": true
     },
     "pt-ptt-inr": {
-      "finding": "Coagulazione (PT, PTT, INR) nel contesto di Fibrillazione atriale con risposta ventricolare rapida (CARDIO-009). ECG: fibrillazione atriale con risposta ventricolare rapida; Elettroliti: da valutare; EGA: da valutare; Troponina-hs: da valutare; PT-PTT-INR: da valutare.",
-      "isAbnormal": true
+      "finding": "INR 1.04, aPTT 30 s: coagulazione di base prima di anticoagulazione o cardioversione.",
+      "isAbnormal": false
     },
     "coronarografia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Atrial_Fibrillation_Guidelines.pdf.",
+      "finding": "Coronarografia: stenosi non critiche; non indicata come primo passo nella FA a risposta rapida.",
       "isAbnormal": false
     },
     "rm": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Atrial_Fibrillation_Guidelines.pdf.",
+      "finding": "RM encefalo: parenchima senza ischemia acuta; non indicata per sole palpitazioni.",
       "isAbnormal": false
     }
   },
@@ -129,7 +129,8 @@
     "ega": 10,
     "troponina-hs": 35,
     "pt-ptt-inr": 30,
-    "coronarografia": 25
+    "coronarografia": 25,
+    "rm": 60
   },
   "anamnesisQuestions": [
     {
@@ -256,36 +257,36 @@
     {
       "examId": "ecg",
       "name": "ECG (riposo/sforzo/Holter)",
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Fibrillazione atriale con risposta ventricolare rapida (CARDIO-009). ECG: fibrillazione atriale con risposta ventricolare rapida; Elettroliti: da valutare; EGA: da valutare; Troponina-hs: da valutare; PT-PTT-INR: da valutare.",
+      "finding": "Fibrillazione atriale a risposta ventricolare media 132 bpm, QRS stretti, nessun sopraslivellamento ST.",
       "isAbnormal": true,
       "priceEuro": 11.6
     },
     {
       "examId": "elettroliti",
       "name": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P)",
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Fibrillazione atriale con risposta ventricolare rapida (CARDIO-009). ECG: fibrillazione atriale con risposta ventricolare rapida; Elettroliti: da valutare; EGA: da valutare; Troponina-hs: da valutare; PT-PTT-INR: da valutare.",
+      "finding": "Na 137 mmol/L, K 3.6 mmol/L, Mg 0.78 mmol/L: magnesio ai limiti inferiori, da monitorare.",
       "isAbnormal": true,
       "priceEuro": 8
     },
     {
       "examId": "ega",
       "name": "Emogasanalisi arteriosa (EGA)",
-      "finding": "Emogasanalisi arteriosa (EGA) nel contesto di Fibrillazione atriale con risposta ventricolare rapida (CARDIO-009). ECG: fibrillazione atriale con risposta ventricolare rapida; Elettroliti: da valutare; EGA: da valutare; Troponina-hs: da valutare; PT-PTT-INR: da valutare.",
+      "finding": "EGA: pH 7.41, PaO2 74 mmHg, PaCO2 33 mmHg: ipossiemia lieve con distress respiratorio.",
       "isAbnormal": true,
       "priceEuro": 12
     },
     {
       "examId": "troponina-hs",
       "name": "Troponina (alta sensibilità)",
-      "finding": "Troponina (alta sensibilità) nel contesto di Fibrillazione atriale con risposta ventricolare rapida (CARDIO-009). ECG: fibrillazione atriale con risposta ventricolare rapida; Elettroliti: da valutare; EGA: da valutare; Troponina-hs: da valutare; PT-PTT-INR: da valutare.",
+      "finding": "Troponina hs 22 ng/L (URL <14): lieve rialzo da strain tachicardico, senza cinetica da occlusione.",
       "isAbnormal": true,
       "priceEuro": 8
     },
     {
       "examId": "pt-ptt-inr",
       "name": "Coagulazione (PT, PTT, INR)",
-      "finding": "Coagulazione (PT, PTT, INR) nel contesto di Fibrillazione atriale con risposta ventricolare rapida (CARDIO-009). ECG: fibrillazione atriale con risposta ventricolare rapida; Elettroliti: da valutare; EGA: da valutare; Troponina-hs: da valutare; PT-PTT-INR: da valutare.",
-      "isAbnormal": true,
+      "finding": "INR 1.04, aPTT 30 s: coagulazione di base prima di anticoagulazione o cardioversione.",
+      "isAbnormal": false,
       "priceEuro": 9
     }
   ],
@@ -293,7 +294,7 @@
     {
       "examId": "coronarografia",
       "name": "Coronarografia (Invasiva)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Atrial_Fibrillation_Guidelines.pdf.",
+      "finding": "Coronarografia: stenosi non critiche; non indicata come primo passo nella FA a risposta rapida.",
       "isAbnormal": false,
       "priceEuro": 1800,
       "inappropriate": true,
@@ -302,7 +303,7 @@
     {
       "examId": "rm",
       "name": "RM Addome/Pelvi/Encefalo/Colonna/Articolare",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Atrial_Fibrillation_Guidelines.pdf.",
+      "finding": "RM encefalo: parenchima senza ischemia acuta; non indicata per sole palpitazioni.",
       "isAbnormal": false,
       "priceEuro": 220,
       "inappropriate": true,
