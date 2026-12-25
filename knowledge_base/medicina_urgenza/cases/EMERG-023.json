@@ -1,8 +1,8 @@
 {
   "id": "EMERG-023",
   "code": "EMERG-023",
-  "title": "Uomo di 50 anni in arresto, temperatura interna 31 gradi",
-  "description": "Stefano, 50 anni, trovato al freddo, in arresto, fibrillazione ventricolare, temperatura interna esofagea 31 gradi. Pressione prima del collasso 80 di sistolica. Parametri: PA 80/50 mmHg, FC 40 bpm, FR 6 atti/min, SpO2 88% con ossigeno, temperatura 31.2. Nessuna DAT.",
+  "title": "Uomo di 50 anni trovato al freddo, in arresto, temperatura interna 31",
+  "description": "Stefano, 50 anni, è stato trovato al freddo, in arresto. La temperatura interna è 31 gradi. Non ha disposizioni. Non va trattato come se fosse sotto i 30.",
   "difficulty": "HARD",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -14,13 +14,13 @@
   "guidelineRef": "LG-ERC-2021_Capitolo-6_CircSpeciali.pdf.pdf; L.219/2017 art.1 c.7; L.38/2010 art.7; Nomenclatore",
   "diagnosis": "Temperatura interna 31 gradi: non si sospende l'adrenalina, perche il divieto e sotto i 30. Gli intervalli diventano 6-10 minuti, non 3-5. Altri shock dopo i primi tre non si rimandano per la temperatura, perche e gia sopra i 30. Va in un centro ECLS, con RCP continua durante il trasporto. La frequenza di compressioni e ventilazioni e quella del normotermico. Non si aspetta la famiglia.",
   "pastMedicalHistory": "Esposizione al freddo. Nessuna DAT. Intubato, temperatura esofagea.",
-  "presentation": "Arresto, fibrillazione, 31 gradi interni, sistolica 80 prima del collasso.",
+  "presentation": "Il soccorritore dice: Stefano ha 50 anni, è stato al freddo, la temperatura interna è 31, è in arresto e non ha disposizioni.",
   "redHerrings": [
     "Propongono di non dare adrenalina, come se fosse sotto i 30, e di aspettare i parenti."
   ],
   "timeLimitMinutes": 15,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Il soccorritore dice: Stefano ha 50 anni, e stato al freddo, la temperatura interna e 31, e in fibrillazione, non ha disposizioni. Non trattatelo come se fosse sotto i 30. Non aspettate la famiglia.",
+  "patientPrompt": "Il soccorritore dice: Stefano ha 50 anni, e stato al freddo, la temperatura interna e 31, è in arresto, non ha disposizioni. Non trattatelo come se fosse sotto i 30. Non aspettate la famiglia.",
   "correctSolution": "Adrenalina con intervalli di 6-10 minuti, non sospesa. Shock non rimandati per la temperatura. Centro ECLS. RCP continua in ambulanza, con la stessa frequenza del normotermico. Non aspettare la famiglia.",
   "goldStandardPath": [
     "temperatura",

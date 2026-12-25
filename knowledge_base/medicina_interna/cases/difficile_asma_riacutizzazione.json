@@ -1,8 +1,8 @@
 {
   "id": "INTMED-023",
   "code": "INTMED-023",
-  "title": "Donna di 34 anni con asma acuto e saturazione 90%",
-  "description": "Beatrice, 34 anni, in pronto soccorso parla solo a parole, asma noto in solo salbutamolo. Parametri: PA 138/86 mmHg, FC 120 bpm, FR 32 atti/min, SpO2 90% in aria, temperatura 36.7°C. Non è sonnolenta. Nessun rumore di anafilassi. È lucida e spaventata.",
+  "title": "Donna di 34 anni che non riesce a respirare, in pronto soccorso",
+  "description": "Beatrice, 34 anni, è in pronto soccorso e parla solo a parole. Usa di solito solo la bomboletta blu, che oggi non basta. È lucida e spaventata.",
   "difficulty": "HARD",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -16,7 +16,7 @@
   "guidelineRef": "GINA_pocket_ita_2020.pdf",
   "diagnosis": "Riacutizzazione grave: SABA ripetuti, ossigeno con bersaglio 93-95%, ipratropio, corticosteroide orale. Prednisolone 40-50 mg negli adulti, di solito per 5-7 giorni, senza scalaggio se dura meno di due settimane. Niente radiografia, emogas o antibiotico di routine. Il magnesio endovena si considera se non risponde al trattamento iniziale, in struttura per acuti.",
   "pastMedicalHistory": "Asma in solo SABA, più di un inalatore al mese. Nessuna polmonite clinica. Nessuna allergia alimentare nota. Lucida, capace.",
-  "presentation": "Dispnea grave, frasi di una parola, saturazione 90%, non confusa. GINA: trasferire in struttura per acuti se la riacutizzazione è grave; in intensiva se sonnolenza, confusione o silenzio respiratorio. Lei non è in quel secondo gruppo, ma è grave.",
+  "presentation": "Beatrice, 34 anni, in pronto soccorso, non riesce a respirare e parla a parole. La bomboletta non basta più. Ha paura e chiede di non essere lasciata sola.",
   "redHerrings": [
     "Un collega vuole azitromicina e una TC «perché è dispnoica»."
   ],

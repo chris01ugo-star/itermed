@@ -59,6 +59,10 @@ export type ResolvePatientProfileInput = {
 const SPOILER_RE =
   /\b(GOLD|ELN|ESC\b|AHA|NICE|SNLG|BCR|ABL\d*|MRD|nomenclatore|spreco\s+SSN|tariff\w*|linee?\s+guida|philadelphia|leucemia|linfoblastica|blasti|STEMI|NSTEMI|fibrillazione\s+atriale|come\s+scrive|midostaurin|FLT3|IDH1|IDH2|NPM1)\b/i;
 
+/** Diagnosis labels that must not appear in the opening title or triage text. */
+const OPENING_DIAGNOSIS_RE =
+  /\b(fibrillazione(?:\s+atriale)?|flutter\s+atriale|stemi|nstemi|infarto|sindrome\s+coronarica|embolia(?:\s+polmonare)?|scompenso\s+cardiaco|edema\s+polmonare|tamponamento|dissezione\s+aortica|stenosi\s+aortica|endocardite|miocardite|pericardite|bpco|asma|polmonite|pneumotorace|versamento\s+pleurico|ictus|tia|emorragia\s+cerebrale|meningite|epilessia|sepsi|shock\s+settico|appendicite|pancreatite|colecistite|occlusione\s+intestinale|emorragia\s+digestiva|leucemia|linfoma|anemia|piastrinopenia|neutropenia|chetacidosi|ipoglicemia|insufficienza\s+renale|pielonefrite|cistite)\b/i;
+
 const EXAMINER_CLUE_RE =
   /\b(definisce\s+urgenza|finestra\s+terapeutica|obbligatori[oa]|come\s+scrive|GOLD|ELN|ESC|nomenclatore|tariff\w*|linea\s+guida|BCR|ABL|MRD|fusione|pannello|commissione|art\.?\s*\d|euro\b|spreco|prima\s+del|si\s+pu[oò]\s+dare)\b/i;
 
@@ -208,8 +212,16 @@ function isSpoilerSentence(sentence: string, phrases: string[]): boolean {
   return phrases.some((phrase) => lower.includes(phrase.toLowerCase()));
 }
 
+function isOpeningSpoiler(sentence: string, phrases: string[]): boolean {
+  return isSpoilerSentence(sentence, phrases) || OPENING_DIAGNOSIS_RE.test(sentence);
+}
+
 function cleanSentences(text: string, phrases: string[]): string[] {
   return sentences(text).filter((sentence) => !isSpoilerSentence(sentence, phrases));
+}
+
+function cleanOpeningSentences(text: string, phrases: string[]): string[] {
+  return sentences(text).filter((sentence) => !isOpeningSpoiler(sentence, phrases));
 }
 
 function clip(text: string, max = 280): string {
@@ -220,7 +232,7 @@ function clip(text: string, max = 280): string {
 
 function chiefSymptom(chunks: string[], phrases: string[]): string {
   for (const chunk of chunks) {
-    const kept = cleanSentences(chunk, phrases);
+    const kept = cleanOpeningSentences(chunk, phrases);
     for (const sentence of kept) {
       const withoutIntro = sentence
         .replace(/\bmi chiamo\s+[A-ZÀ-Ý][a-zà-ÿ'-]+(?:\s+e)?/i, "")
@@ -246,7 +258,7 @@ function titleIsPlayerSafe(title: string, sex: PatientSex | null, phrases: strin
   const trimmed = title.trim();
   if (!trimmed) return false;
   if (!titleGenderAgrees(trimmed, sex)) return false;
-  return !isSpoilerSentence(trimmed, phrases);
+  return !isOpeningSpoiler(trimmed, phrases);
 }
 
 /**
@@ -426,11 +438,11 @@ export function resolvePatientProfile(input: ResolvePatientProfileInput): Resolv
     : `Paziente${age != null ? ` di ${age} anni` : ""} con ${symptom}`;
 
   const triageSource = [input.presentation, input.description, script].find((chunk) => {
-    const kept = cleanSentences(chunk ?? "", phrases);
+    const kept = cleanOpeningSentences(chunk ?? "", phrases);
     return kept.length > 0;
   });
   const triageAnamnesis = clip(
-    cleanSentences(triageSource ?? "", phrases).join(" ") ||
+    cleanOpeningSentences(triageSource ?? "", phrases).join(" ") ||
       "Motivo di accesso da raccogliere con il paziente.",
     420,
   );

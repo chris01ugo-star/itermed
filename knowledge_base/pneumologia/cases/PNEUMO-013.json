@@ -1,8 +1,8 @@
 {
   "id": "PNEUMO-013",
   "code": "PNEUMO-013",
-  "title": "Pneumotorace primario quasi senza sintomi: non drenare per riflesso",
-  "description": "Uomo di 22 anni, dolore lieve, pneumotorace primario, nessun affanno, stabili i parametri. Vogliono il drenaggio grosso subito.",
+  "title": "Uomo di 22 anni con dolore lieve al petto, respiro conservato",
+  "description": "Andrea, 22 anni, è in pronto soccorso con un dolore lieve al petto comparso a riposo. Parla e non ha affanno. I parametri sono stabili. Vogliono un drenaggio grosso subito.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "BTS Guideline for Pleural Disease; nomenclatore; L.219/2017; L.38/2010",
   "diagnosis": "Pneumotorace primario minimamente sintomatico. La gestione conservativa si puo' considerare a prescindere dalla grandezza. Se non e' adatto a conservativa o ambulatorio, aspirazione o drenaggio. Nel secondario grave in BPCO la pleurodesi chimica si puo' considerare gia' al primo episodio.",
   "pastMedicalHistory": "Sano, alto e magro. Nessuna BPCO. Dolore lieve al torace.",
-  "presentation": "Dolore comparso a riposo, saturazione 98%, parla, non dispnea. La lastra mostra pneumotorace. Il collega prepara un drenaggio di grosso calibro 'perche' si vede'.",
+  "presentation": "Andrea, 22 anni, in pronto soccorso, ha un po' di dolore ma respira. Non vuole un tubo se si può aspettare. Se poi serve, vuole che glielo dicano.",
   "redHerrings": [
     "Grossezza della bolla d'aria come unico criterio.",
     "TC immediata."

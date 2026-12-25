@@ -1,8 +1,8 @@
 {
   "id": "PNEUMO-014",
   "code": "PNEUMO-014",
-  "title": "Infezione pleurica: pH, tubo piccolo, non la chirurgia al primo gesto",
-  "description": "Uomo di 60 anni, polmonite e versamento. L'aspirato non e' pus franco. Vogliono un tubo grosso senza pH.",
+  "title": "Uomo di 60 anni con febbre che non cala e liquido nel torace",
+  "description": "Enzo, 60 anni, è in reparto. Ha febbre che non cala e liquido nel torace. L'aspirato è torbido ma non è pus franco. Vogliono un tubo grosso senza misurare il pH.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "BTS pleural disease; nomenclatore; L.219/2017; L.38/2010",
   "diagnosis": "Se l'aspirato non e' pus franco serve il pH subito. pH uguale o sotto 7,2 implica drenaggio se il volume e' accessibile. Il primo drenaggio e' un tubo di calibro 14F o piu' piccolo. TPA piu' DNasi se il drenaggio si ferma e resta raccolta.",
   "pastMedicalHistory": "Polmonite in cura. Dolore pleuritico. Capace.",
-  "presentation": "Febbre che non cala, versamento. Aspirato torbido, non pus franco. Propongono tubo da 28 French e la chirurgia in giornata.",
+  "presentation": "Enzo, 60 anni, in reparto, ha male al fianco e la febbre resta. Chiede di misurare il pH prima di un tubo enorme e di non operarlo come primo gesto.",
   "redHerrings": [
     "Tubo grosso.",
     "Chirurgia prima del pH."

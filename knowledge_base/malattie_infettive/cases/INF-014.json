@@ -1,8 +1,8 @@
 {
   "id": "INF-014",
   "code": "INF-014",
-  "title": "Il catetere che brucia — sepsi da MRSA",
-  "description": "Luigi B., 74 anni, è ricoverato con un catetere giugulare. Il punto di inserzione è arrossato. Ha 39,5, trema, è meno lucido di ieri. Il catetere è ancora in sede quando lo si visita.",
+  "title": "Uomo di 74 anni con febbre alta e brividi, catetere al collo in reparto",
+  "description": "Luigi, 74 anni, è in reparto con un catetere al collo. Il punto di ingresso è arrossato e dolente. Ha febbre alta, trema ed è meno lucido di ieri. Il catetere è ancora in sede.",
   "difficulty": "HARD",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -13,7 +13,7 @@
   "guidelineRef": "IDSA infezioni di catetere: rimozione e colture accoppiate",
   "diagnosis": "Sepsi da catetere venoso centrale, Staphylococcus aureus meticillino-resistente. Rimozione immediata del CVC, emocolture accoppiate periferica e da catetere, vancomicina o daptomicina. Lasciare il catetere infetto in sede è l'errore mortale.",
   "pastMedicalHistory": "Ricovero da nove giorni per una pancreatite che si è raffreddata. CVC giugulare destro dal giorno uno, usato per idratazione. Ieri sera brivido, oggi 39,5. Cute intorno al punto d'ingresso arrossata da stamattina. Nessuna allergia. Non dialisi. Non portatore di protesi valvolari. Ha già avuto un tampone nasale negativo all'ingresso.",
-  "presentation": "A letto, trema, frasi corte. Il cerotto giugulare è sporco di un alone rosso, il tramite è dolente. Se lasciano il catetere e aggiungono solo un antibiotico in quella linea, il brivido non cede. Se sfilano il catetere, un lamento e poi sta più fermo. Parametri: PA 100/62, FC 122, SpO2 95%, FR 22, temperatura 39,5.",
+  "presentation": "Luigi, 74 anni, in reparto, è a letto, trema e parla a frasi corte. Il cerotto al collo è sporco e il punto è dolente. Ha febbre alta.",
   "redHerrings": [
     "Coprire con vancomicina lasciando il catetere in sede non tratta la sorgente.",
     "Un tampone della cute intorno al foro non sostituisce le colture accoppiate.",

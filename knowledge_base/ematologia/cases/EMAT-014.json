@@ -1,8 +1,8 @@
 {
   "id": "EMAT-014",
   "code": "EMAT-014",
-  "title": "Linfoma non avido: la risposta si puo' leggere con la TAC, non con la PET",
-  "description": "Linfoma gia' classificato come non avido per FDG. AIOM 2018: in quel caso si puo' usare la TAC. La PET TC total body senza contrasto costa 1.050 euro.",
+  "title": "Uomo in ambulatorio per un controllo dopo la cura",
+  "description": "Pietro è in ambulatorio per un controllo dopo la cura. Gli hanno detto che il quadro non cattura il glucosio. Non vuole un esame costoso se non serve.",
   "difficulty": "HARD",
   "specialty": "ematologia",
   "specialtyLabel": "Ematologia",
@@ -13,14 +13,14 @@
   "guidelineRef": "AIOM linfomi 2018; nomenclatore FASDAC 2026",
   "diagnosis": "Non si chiede la PET per leggere la risposta di una malattia non avida. Si puo' usare la TAC. Il dolore, se c'e', va in cartella.",
   "pastMedicalHistory": "Uomo di 70 anni, linfoma indolente non avido, controllo di fine terapia, dolore osseo notturno.",
-  "presentation": "Propongono PET total body 'perche' nei linfomi si fa sempre'.",
+  "presentation": "Pietro, in ambulatorio, è al controllo dopo la cura. Gli hanno detto che il quadro non cattura il glucosio e non vuole un esame costoso se non serve.",
   "redHerrings": [
     "PET di routine nel non avido.",
     "Dolore non scritto."
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "Sono Pietro. Mi hanno detto che il mio linfoma non cattura il glucosio. Non fatemi l'esame da mille euro se non serve.",
+  "patientPrompt": "Sono Pietro. Mi hanno detto che il mio quadro non cattura il glucosio. Non fatemi l'esame da mille euro se non serve.",
   "correctSolution": "Valutare la risposta con la TAC. Non con la PET. Registrare il dolore.",
   "goldStandardPath": [
     "emocromo"

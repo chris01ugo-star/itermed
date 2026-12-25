@@ -1,6 +1,6 @@
 {
-  "title": "Paziente con dolore epigastrico severo e complicanze sistemiche in reparto",
-  "description": "Rocco si presenta in pronto soccorso con un forte dolore addominale, descritto come lancinante e localizzato nella parte superiore dell'addome. Ha una storia di alti livelli di stress e riferisce di aver mangiato cibi grassi nei giorni precedenti. Si mostra ansioso e riluttante a rimanere in ospedale, insistendo sul fatto che si tratta solo di una colica. I suoi familiari non sono presenti, e lui si sente isolato.",
+  "title": "Uomo di 51 anni con dolore forte nella parte alta dell'addome",
+  "description": "Rocco, 51 anni, ha un dolore lancinante nella parte alta dell'addome. Ha mangiato cibi grassi nei giorni scorsi. È ansioso e vorrebbe andarsene, dicendo che è solo una colica.",
   "difficulty": "HARD",
   "goldStandardPath": [
     "amilasi-lipasi",
@@ -92,7 +92,7 @@
   "guidelineRef": "IAP_APA_Acute_Pancreatitis_Guidelines.pdf",
   "diagnosis": "Pancreatite acuta severa",
   "pastMedicalHistory": "Rocco ha una storia di gastrite e occasionali episodi di indigestione, ma non ha mai avuto problemi gravi di salute. Non segue regolarmente controlli medici e tende a trascurare i sintomi.",
-  "presentation": "Rocco, un uomo di 51 anni, si presenta con dolore addominale severo, tachicardia e febbre. Nonostante il quadro clinico preoccupante, rifiuta il ricovero e sottolinea che è solo una colica. Mostra segni di ansia e stress, e la sua rete sociale è limitata. Rocco ha difficoltà a comprendere l'importanza della diagnosi e del trattamento tempestivo.",
+  "presentation": "Rocco, 51 anni, ha dolore addominale forte, battito accelerato e febbre. Dice che è solo una colica e vorrebbe non restare. È ansioso.",
   "redHerrings": [
     "Rocco ha recentemente avuto un episodio di indigestione.",
     "Rocco riferisce di aver avuto una leggera febbre nei giorni precedenti, ma non la considera significativa.",

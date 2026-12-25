@@ -1,8 +1,8 @@
 {
   "id": "EMAT-019",
   "code": "EMAT-019",
-  "title": "MGUS: sotto 30 g/L, plasmacellule sotto il 10%, niente CRAB",
-  "description": "Componente 12 g/L, plasmacellule 6%, creatinina 1,4 mg/dL, eGFR 62. Caldini: MGUS se CM sotto 30 g/L, plasmacellule sotto 10% e niente CRAB. Il rene da mieloma e' eGFR sotto 40 o creatinina sopra 2, e deve essere dovuto al clone.",
+  "title": "Donna in ambulatorio con un picco piccolo agli esami",
+  "description": "Teresa è in ambulatorio. Ha un picco piccolo, 12 g/L, e la creatinina è 1,4 mg/dL. Non vuole che il quadro venga chiamato in un altro modo se i criteri non ci sono.",
   "difficulty": "HARD",
   "specialty": "ematologia",
   "specialtyLabel": "Ematologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "Caldini, criteri IMWG",
   "diagnosis": "E' una MGUS. Non si tratta come mieloma. La creatinina 1,4 con eGFR 62 non e' il criterio renale. La PET non trasforma la MGUS in mieloma.",
   "pastMedicalHistory": "Donna di 66 anni, picco IgG 12 g/L, midollo 6%, calcemia normale, emoglobina 132 g/L, nessun dolore osseo.",
-  "presentation": "Propongono di chiamarlo mieloma per la creatinina e di fare una PET total body.",
+  "presentation": "Teresa, in ambulatorio, ha un picco di 12 g/L e creatinina 1,4 mg/dL. Chiede di non cambiare nome al quadro se i criteri non ci sono.",
   "redHerrings": [
     "Mieloma con plasmacellule al 6%.",
     "Rene da creatinina 1,4.",

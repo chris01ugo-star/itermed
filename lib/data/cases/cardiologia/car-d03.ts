@@ -45,11 +45,10 @@ const EXAM_BUDGET_EURO = 100;
 export const CAR_D03: ClinicalCase = {
   code: "CAR-D03",
   id: "car-d03",
-  title: "Paziente con ipotensione e segni di shock ostruttivo",
+  title: "Donna di 59 anni con affanno grave e agitazione in pronto soccorso",
   description:
-    "Donna, 59 anni, neoplasia mammaria in chemio-radioterapia, giunge in PS via 118 per marcata astenia, " +
-    "dispnea grave a riposo, oppressione toracica e agitazione nelle ultime 12 ore. Caso gold standard Prassi Clinica — " +
-    "Cardiologia — Difficile (tamponamento / shock ostruttivo).",
+    "Donna, 59 anni, in cura per un tumore al seno, arriva in pronto soccorso con il 118 per stanchezza marcata, " +
+    "affanno grave anche a riposo, peso al petto e agitazione nelle ultime 12 ore.",
   category: "prassi-clinica",
   specialty: "cardiologia",
   specialtyLabel: "Cardiologia",

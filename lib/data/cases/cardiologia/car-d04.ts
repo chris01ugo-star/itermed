@@ -43,11 +43,10 @@ const EXAM_BUDGET_EURO = 90;
 export const CAR_D04: ClinicalCase = {
   code: "CAR-D04",
   id: "car-d04",
-  title: "Paziente con tossicità da digossina e iperkaliemia",
+  title: "Donna di 82 anni con nausea, aloni visivi e cuore lento in pronto soccorso",
   description:
-    "Donna, 82 anni, FA cronica, scompenso cardiaco e IRC (eGFR 28), condotta in PS per nausea, vomito, xantopsia, " +
-    "confusione e bradicardia da 24 ore. Caso gold standard Prassi Clinica — Cardiologia — Difficile " +
-    "(tossicità digitalica + iperkaliemia iatrogena).",
+    "Donna, 82 anni, già seguita per il cuore e per i reni, viene portata in pronto soccorso per nausea, vomito, " +
+    "aloni giallo-verdi, confusione e battito lento da 24 ore.",
   category: "prassi-clinica",
   specialty: "cardiologia",
   specialtyLabel: "Cardiologia",

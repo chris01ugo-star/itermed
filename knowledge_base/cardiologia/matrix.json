@@ -73,7 +73,7 @@
   },
   {
     "id": "CARDIO-010",
-    "title": "FA e avvio della terapia anticoagulante orale",
+    "title": "Donna di 82 anni con palpitazioni e stanchezza in ambulatorio",
     "condition": "Fibrillazione atriale — prevenzione tromboembolica",
     "frequencyCategory": "HIGH",
     "difficulty": "INTERMEDIATE",
@@ -82,7 +82,7 @@
   },
   {
     "id": "CARDIO-011",
-    "title": "Scompenso cronico HFrEF con lieve riacutizzazione",
+    "title": "Uomo di 69 anni con affanno e gambe gonfie in guardia medica",
     "condition": "Scompenso cardiaco a frazione d'eiezione ridotta (HFrEF)",
     "frequencyCategory": "HIGH",
     "difficulty": "BASE",
@@ -100,7 +100,7 @@
   },
   {
     "id": "CARDIO-013",
-    "title": "Scompenso HFpEF scompensato in reparto",
+    "title": "Donna di 84 anni con affanno, stanchezza e gambe gonfie in reparto",
     "condition": "Scompenso cardiaco a frazione d'eiezione conservata (HFpEF)",
     "frequencyCategory": "HIGH",
     "difficulty": "INTERMEDIATE",
@@ -190,7 +190,7 @@
   },
   {
     "id": "CARDIO-027",
-    "title": "Ischemia acuta di arto su arteriopatia periferica",
+    "title": "Uomo di 80 anni con dolore improvviso alla gamba in reparto",
     "condition": "Ischemia acuta di arto",
     "frequencyCategory": "MEDIUM",
     "difficulty": "ADVANCED",
@@ -199,7 +199,7 @@
   },
   {
     "id": "CARDIO-028",
-    "title": "Cardiopatia valvolare meccanica in gravidanza",
+    "title": "Donna di 29 anni in gravidanza con affanno e palpitazioni in ambulatorio",
     "condition": "Cardiopatia in gravidanza — protesi valvolare meccanica",
     "frequencyCategory": "LOW",
     "difficulty": "ADVANCED",

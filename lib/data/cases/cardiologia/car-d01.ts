@@ -55,11 +55,10 @@ const EXAM_BUDGET_EURO = 280;
 export const CAR_D01: ClinicalCase = {
   code: "CAR-D01",
   id: "car-d01",
-  title: "Paziente con dolore toracico lacerante irradiato al dorso",
+  title: "Uomo di 62 anni con dolore toracico lacerante in pronto soccorso",
   description:
-    "Uomo, 62 anni, iperteso in scarso controllo farmacologico, giunge in PS via 118 per dolore toracico lacerante, " +
-    "«a pugnalata», ad esordio iperacuto (10/10), irradiato alla regione interscapolare e al dorso. " +
-    "Caso gold standard Prassi Clinica — Cardiologia — Difficile (DD dissezione vs STEMI).",
+    "Uomo, 62 anni, con pressione alta spesso poco curata, arriva in pronto soccorso con il 118 per un dolore toracico lacerante, " +
+    "«a pugnalata», comparso all'improvviso, irradiato tra le scapole e al dorso.",
   category: "prassi-clinica",
   specialty: "cardiologia",
   specialtyLabel: "Cardiologia",

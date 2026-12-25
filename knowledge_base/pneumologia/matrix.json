@@ -10,7 +10,7 @@
   },
   {
     "id": "PNEUMO-002",
-    "title": "BPCO stabile di gruppo B: LABA+LAMA, non lo steroide inalatorio",
+    "title": "Donna di 64 anni, fumatrice, con tosse e affanno da anni",
     "condition": "BPCO stabile, sintomi e al massimo una riacutizzazione moderata: gruppo B GOLD",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",
@@ -19,7 +19,7 @@
   },
   {
     "id": "PNEUMO-003",
-    "title": "BPCO di gruppo E: quando la triplice e' una scelta e quando no",
+    "title": "Uomo di 72 anni, due ricoveri in un anno, già con due spray",
     "condition": "BPCO gruppo E, gia' in duplice broncodilatazione, eosinofili almeno 300",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",
@@ -28,7 +28,7 @@
   },
   {
     "id": "PNEUMO-004",
-    "title": "Acidosi respiratoria in BPCO: NIV prima del tubo, e le DAT si rispettano",
+    "title": "Donna di 76 anni con affanno e acidità del sangue, sonnolenta ma risvegliabile",
     "condition": "Riacutizzazione di BPCO con acidosi respiratoria acuta, pH non superiore a 7,35",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",
@@ -37,7 +37,7 @@
   },
   {
     "id": "PNEUMO-005",
-    "title": "Asma dell'adulto: niente solo SABA, Track 1 con ICS-formoterolo",
+    "title": "Donna di 28 anni con fischio due giorni a settimana, solo salbutamolo",
     "condition": "Asma dell'adulto con sintomi infrequenti, non ancora in ICS",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",
@@ -46,7 +46,7 @@
   },
   {
     "id": "PNEUMO-006",
-    "title": "Riacutizzazione d'asma: ossigeno 92-95%, steroide orale, niente antibiotico di routine",
+    "title": "Uomo di 34 anni in guardia medica, non parla a frasi piene",
     "condition": "Riacutizzazione d'asma moderata nell'adulto",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",
@@ -55,7 +55,7 @@
   },
   {
     "id": "PNEUMO-007",
-    "title": "Asma quasi fatale: tante confezioni di SABA e niente sedazione",
+    "title": "Uomo di 41 anni con affanno, già intubato due anni fa",
     "condition": "Asma con storia di episodio quasi fatale e overuse di SABA",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",
@@ -64,7 +64,7 @@
   },
   {
     "id": "PNEUMO-008",
-    "title": "Polmonite di comunita': sindrome, antibiotico empirico, niente PET",
+    "title": "Uomo di 67 anni con tosse nuova, febbre e dolore al fianco",
     "condition": "Sindrome di polmonite acquisita in comunita' nell'adulto",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",
@@ -73,7 +73,7 @@
   },
   {
     "id": "PNEUMO-009",
-    "title": "Polmonite ospedaliera: criteri clinici, non la procalcitonina",
+    "title": "Donna di 79 anni, ricoverata da cinque giorni, con febbre nuova",
     "condition": "Sospetta polmonite acquisita in ospedale, non associata a ventilatore",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",
@@ -82,7 +82,7 @@
   },
   {
     "id": "PNEUMO-010",
-    "title": "Polmonite da ventilatore: sette giorni, campionamento non invasivo, MRSA solo se indicato",
+    "title": "Uomo di 68 anni intubato da sei giorni, con febbre e secrezioni",
     "condition": "Sospetta polmonite associata a ventilazione",
     "frequencyCategory": "MEDIUM",
     "difficulty": "ADVANCED",
@@ -109,7 +109,7 @@
   },
   {
     "id": "PNEUMO-013",
-    "title": "Pneumotorace primario quasi senza sintomi: non drenare per riflesso",
+    "title": "Uomo di 22 anni con dolore lieve al petto, respiro conservato",
     "condition": "Pneumotorace spontaneo primario minimamente sintomatico",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",
@@ -118,7 +118,7 @@
   },
   {
     "id": "PNEUMO-014",
-    "title": "Infezione pleurica: pH, tubo piccolo, non la chirurgia al primo gesto",
+    "title": "Uomo di 60 anni con febbre che non cala e liquido nel torace",
     "condition": "Sospetta infezione pleurica / versamento parapneumonico",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",
@@ -145,7 +145,7 @@
   },
   {
     "id": "PNEUMO-017",
-    "title": "Dopo l'embolia resta il fiato: pensare alla CTEPH e al team",
+    "title": "Uomo di 58 anni, affanno da sforzo che non passa da mesi",
     "condition": "Sospetta ipertensione polmonare tromboembolica cronica dopo embolia",
     "frequencyCategory": "LOW",
     "difficulty": "ADVANCED",
@@ -172,7 +172,7 @@
   },
   {
     "id": "PNEUMO-020",
-    "title": "Fibrosi polmonare idiopatica: nintedanib o pirfenidone, non il warfarin",
+    "title": "Uomo di 71 anni con fiato che cala da mesi",
     "condition": "Fibrosi polmonare idiopatica",
     "frequencyCategory": "MEDIUM",
     "difficulty": "ADVANCED",
@@ -181,7 +181,7 @@
   },
   {
     "id": "PNEUMO-021",
-    "title": "ARDS: ossigeno ad alti flussi se non intubato, poi volumi bassi e prono",
+    "title": "Donna di 54 anni che non respira, ossigeno basso, non ancora intubata",
     "condition": "ARDS moderata-grave non da BPCO ne' da edema cardiogeno",
     "frequencyCategory": "MEDIUM",
     "difficulty": "ADVANCED",
@@ -217,7 +217,7 @@
   },
   {
     "id": "PNEUMO-025",
-    "title": "Asma da lavoro: togliere l'esposizione, la mascherina non basta",
+    "title": "Uomo di 44 anni, panettiere, con fischio solo nei giorni di forno",
     "condition": "Asma lavoro-correlata, sospetta asma occupazionale del panettiere",
     "frequencyCategory": "LOW",
     "difficulty": "ADVANCED",

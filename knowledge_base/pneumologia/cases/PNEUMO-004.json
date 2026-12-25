@@ -1,8 +1,8 @@
 {
   "id": "PNEUMO-004",
   "code": "PNEUMO-004",
-  "title": "Acidosi respiratoria in BPCO: NIV prima del tubo, e le DAT si rispettano",
-  "description": "Donna di 76 anni, BPCO, pH 7,28, sonnolenta ma risvegliabile. Ha DAT che rifiutano l'intubazione. Il figlio chiede il tubo subito.",
+  "title": "Donna di 76 anni con affanno e acidità del sangue, sonnolenta ma risvegliabile",
+  "description": "Anna, 76 anni, è in reparto con affanno. È sonnolenta ma si sveglia se chiamata. Ha scritto che non vuole il tubo. Il figlio chiede il tubo subito e vuole ignorare quel foglio.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "ERS/ATS NIV; GOLD 2024; L.219/2017 art. 4; L.38/2010",
   "diagnosis": "Insufficienza respiratoria ipercapnica acidotica da riacutizzazione di BPCO. La NIV bilevel e' raccomandata. Non va usata se c'e' ipercapnia senza acidosi. Le DAT che rifiutano l'intubazione vincolano il medico.",
   "pastMedicalHistory": "BPCO grave, ossigeno a lungo termine non in corso. DAT depositate che rifiutano intubazione e tracheostomia, fiduciario e' il fratello, non il figlio. Dolore da osteoporosi.",
-  "presentation": "Dispnea, frequenza 28, saturazione 84%, pH 7,28, PaCO2 alta. Risponde agli stimoli. Il figlio, in corridoio, ordina l'intubazione immediata e vuole ignorare le DAT.",
+  "presentation": "Anna, 76 anni, in reparto, ha affanno e risponde agli stimoli. Ha scritto che non vuole il tubo. Il figlio, in corridoio, chiede l'intubazione immediata.",
   "redHerrings": [
     "Il figlio dice che le DAT 'non valgono in ospedale'.",
     "Propongono ossigeno a 98% prima ancora della NIV."

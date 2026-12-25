@@ -10,7 +10,7 @@
   },
   {
     "id": "INTMED-002",
-    "title": "Uomo di 66 anni con diabete tipo 2, scompenso e HbA1c sopra target",
+    "title": "Uomo di 66 anni, stanco, in ambulatorio per il controllo dello zucchero",
     "condition": "Diabete mellito tipo 2 non a target, con scompenso cardiaco, scelta del farmaco in Nota 100",
     "frequencyCategory": "HIGH",
     "difficulty": "INTERMEDIATE",
@@ -37,7 +37,7 @@
   },
   {
     "id": "INTMED-005",
-    "title": "Ragazza di 24 anni con asma e il solo salbutamolo",
+    "title": "Ragazza di 24 anni con fiato corto a giorni, in ambulatorio",
     "condition": "Asma lieve trattata con solo SABA",
     "frequencyCategory": "HIGH",
     "difficulty": "BASE",
@@ -46,7 +46,7 @@
   },
   {
     "id": "INTMED-006",
-    "title": "Uomo di 72 anni con riacutizzazione di BPCO e acidosi",
+    "title": "Uomo di 72 anni con affanno da tre giorni in pronto soccorso",
     "condition": "Riacutizzazione grave di BPCO con acidosi respiratoria, senza espettorato purulento",
     "frequencyCategory": "HIGH",
     "difficulty": "INTERMEDIATE",
@@ -127,7 +127,7 @@
   },
   {
     "id": "INTMED-015",
-    "title": "Uomo di 55 anni con dispnea improvvisa, sincope e pressione 85/60",
+    "title": "Uomo di 55 anni con affanno improvviso e svenimento in pronto soccorso",
     "condition": "Embolia polmonare ad alto rischio, con instabilità emodinamica",
     "frequencyCategory": "MEDIUM",
     "difficulty": "ADVANCED",
@@ -136,7 +136,7 @@
   },
   {
     "id": "INTMED-016",
-    "title": "Uomo di 70 anni in DOAC con ematemesi, tachicardia e pallore",
+    "title": "Uomo di 70 anni che ha vomitato sangue, pallido, in pronto soccorso",
     "condition": "Emorragia digestiva alta in corso di DOAC per fibrillazione atriale",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",
@@ -199,7 +199,7 @@
   },
   {
     "id": "INTMED-023",
-    "title": "Donna di 34 anni con asma acuto e saturazione 90%",
+    "title": "Donna di 34 anni che non riesce a respirare, in pronto soccorso",
     "condition": "Riacutizzazione grave di asma",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",
@@ -208,7 +208,7 @@
   },
   {
     "id": "INTMED-024",
-    "title": "Uomo di 81 anni con polmonite al settimo giorno di ricovero",
+    "title": "Uomo di 81 anni con febbre e tosse al settimo giorno di ricovero",
     "condition": "Polmonite ospedaliera oltre il quinto giorno, non da ventilatore: schema del punto 4 senza macrolide",
     "frequencyCategory": "MEDIUM",
     "difficulty": "INTERMEDIATE",
@@ -217,7 +217,7 @@
   },
   {
     "id": "INTMED-025",
-    "title": "Uomo di 63 anni con tachicardia ventricolare tollerata e infarto pregresso",
+    "title": "Uomo di 63 anni con cuore molto accelerato, ancora sveglio, in pronto soccorso",
     "condition": "Tachicardia ventricolare emodinamicamente tollerata, in cardiopatia significativa",
     "frequencyCategory": "MEDIUM",
     "difficulty": "ADVANCED",

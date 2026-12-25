@@ -1,8 +1,8 @@
 {
   "id": "INF-017",
   "code": "INF-017",
-  "title": "Tosse, febbre e radiografia — polmonite a casa",
-  "description": "Davide C., 40 anni, senza malattie croniche. Tosse, febbre e infiltrato. CURB-65 tra 0 e 1. Nessun fattore per Pseudomonas o MRSA. Nessuna cardiopatia.",
+  "title": "Uomo di 40 anni con tosse e febbre in ambulatorio",
+  "description": "Davide, 40 anni, senza malattie croniche, è in ambulatorio con tosse e febbre da tre giorni. La radiografia mostra un'ombra nuova. Chiede se può curarsi a casa.",
   "difficulty": "MEDIUM",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -13,7 +13,7 @@
   "guidelineRef": "Indicazioni operative polmoniti adulto, ASP Ragusa",
   "diagnosis": "CAP ambulatoriale CURB 0-1 senza comorbidità: amoxicillina più claritromicina, oppure azitromicina o doxiciclina. Non levofloxacina di apertura.",
   "pastMedicalHistory": "Sano. Nessun ricovero, nessun antibiotico parenterale negli ultimi 90 giorni, nessuna cardiopatia, nessun isolamento di Pseudomonas o MRSA.",
-  "presentation": "Tosse e febbre 38,2 da tre giorni, infiltrato alla radiografia. Parametri: PA 124/76, FC 96, FR 18, SpO2 97%.",
+  "presentation": "Davide, 40 anni, in ambulatorio, ha tosse e febbre da tre giorni. La radiografia mostra un'ombra nuova. Chiede se può restare a casa e con quale compressa.",
   "redHerrings": [
     "La levofloxacina sembra più comoda dell'amoxicillina più macrolide.",
     "Un'influenza senza infiltrato sembra curarsi con lo stesso schema.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
-  "patientPrompt": "Sei Davide, 40 anni. Hai tosse e febbre. La radiografia mostra una polmonite. Chiedi se puoi curarti a casa e con quale compressa.",
+  "patientPrompt": "Sei Davide, 40 anni. Hai tosse e febbre. La radiografia mostra un'ombra. Chiedi se puoi curarti a casa e con quale compressa.",
   "correctSolution": "Amoxicillina 1 g ogni 8 ore per 5-7 giorni più claritromicina 500 mg ogni 12 ore, oppure azitromicina o doxiciclina. Non un fluorochinolone se non c'è allergia ai beta-lattamici. Se è legionella, sospendi il beta-lattamico e allunghi a 10-14 giorni.",
   "goldStandardPath": [
     "rx-torace",

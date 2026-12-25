@@ -10,7 +10,7 @@
   },
   {
     "id": "INF-002",
-    "title": "Il terzo episodio dell'anno — cistiti ricorrenti",
+    "title": "Donna di 41 anni con bruciore a urinare in ambulatorio",
     "condition": "IVU ricorrenti nella donna, correlazione con il rapporto",
     "frequencyCategory": "HIGH",
     "difficulty": "INTERMEDIATE",
@@ -64,7 +64,7 @@
   },
   {
     "id": "INF-008",
-    "title": "Febbre e dolore al fianco — pielonefrite",
+    "title": "Donna di 36 anni con febbre e dolore al fianco in pronto soccorso",
     "condition": "Pielonefrite senza anomalie e senza rischio MDR",
     "frequencyCategory": "MEDIUM",
     "difficulty": "INTERMEDIATE",
@@ -73,7 +73,7 @@
   },
   {
     "id": "INF-009",
-    "title": "Pielonefrite dopo un ricovero lungo",
+    "title": "Uomo di 64 anni con febbre e dolore al fianco in pronto soccorso",
     "condition": "Pielonefrite con fattori di rischio MDR, senza ESBL recente",
     "frequencyCategory": "MEDIUM",
     "difficulty": "ADVANCED",
@@ -100,7 +100,7 @@
   },
   {
     "id": "INF-012",
-    "title": "Luce spenta e nuca rigida — meningite pneumococcica",
+    "title": "Donna di 47 anni con mal di testa fortissimo, luce e nuca rigida",
     "condition": "Meningite batterica da Streptococcus pneumoniae",
     "frequencyCategory": "MEDIUM",
     "difficulty": "ADVANCED",
@@ -118,7 +118,7 @@
   },
   {
     "id": "INF-014",
-    "title": "Il catetere che brucia — sepsi da MRSA",
+    "title": "Uomo di 74 anni con febbre alta e brividi, catetere al collo in reparto",
     "condition": "Sepsi correlata a CVC, sospetto MRSA",
     "frequencyCategory": "MEDIUM",
     "difficulty": "ADVANCED",
@@ -127,7 +127,7 @@
   },
   {
     "id": "INF-015",
-    "title": "Klebsiella resistente ai carbapenemici, senza sepsi",
+    "title": "Uomo di 70 anni con bruciore a urinare e febbricola in ambulatorio",
     "condition": "IVU complicata da CRE, senza sepsi",
     "frequencyCategory": "LOW",
     "difficulty": "ADVANCED",
@@ -145,7 +145,7 @@
   },
   {
     "id": "INF-017",
-    "title": "Tosse, febbre e radiografia — polmonite a casa",
+    "title": "Uomo di 40 anni con tosse e febbre in ambulatorio",
     "condition": "CAP ambulatoriale senza comorbidità",
     "frequencyCategory": "HIGH",
     "difficulty": "BASE",
@@ -154,7 +154,7 @@
   },
   {
     "id": "INF-018",
-    "title": "CURB alto, fuori dalla terapia intensiva",
+    "title": "Donna di 71 anni ricoverata con febbre, tosse e affanno",
     "condition": "CAP ospedalizzata non in terapia intensiva",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",
@@ -163,7 +163,7 @@
   },
   {
     "id": "INF-019",
-    "title": "Polmonite che finisce in terapia intensiva",
+    "title": "Uomo di 66 anni molto affannato, con febbre, in pronto soccorso",
     "condition": "CAP severa",
     "frequencyCategory": "MEDIUM",
     "difficulty": "ADVANCED",
@@ -172,7 +172,7 @@
   },
   {
     "id": "INF-020",
-    "title": "Polmonite al quinto giorno di ricovero",
+    "title": "Donna di 78 anni con febbre nuova al quinto giorno di ricovero",
     "condition": "Polmonite ospedaliera senza ESBL",
     "frequencyCategory": "MEDIUM",
     "difficulty": "ADVANCED",
@@ -208,7 +208,7 @@
   },
   {
     "id": "INF-024",
-    "title": "Febbre e protesi aortica — endocardite",
+    "title": "Uomo di 69 anni con febbre da dieci giorni e protesi al cuore",
     "condition": "Sospetta endocardite su protesi, poi MSSA su valvola nativa sinistra nel referto",
     "frequencyCategory": "LOW",
     "difficulty": "ADVANCED",

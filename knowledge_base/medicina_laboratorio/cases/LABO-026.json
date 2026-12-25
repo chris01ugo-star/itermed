@@ -1,8 +1,8 @@
 {
   "id": "LABO-026",
   "code": "LABO-026",
-  "title": "Allarme Analizzatore: Piastrinopenia Severa e Schistociti",
-  "description": "Campione di sangue in EDTA e Litio-Eparina dal Pronto Soccorso. Paziente donna, 42 anni, giunta per astenia severa, petecchie e stato confusionale. L'analizzatore ematologico si blocca e segnala un allarme rosso: PLT 18.000/mmc (Delta Check: ieri erano 150.000 da esami esterni), Hb 7.2 g/dL. Flag strumentali: 'Schistocytes?', 'RBC Fragments', 'Thrombocytopenia'.",
+  "title": "Donna di 42 anni, allarme dello strumento su piastrine molto basse",
+  "description": "Donna di 42 anni, arrivata in pronto soccorso per stanchezza forte, macchie sulla pelle e confusione. Lo strumento si blocca: le piastrine sono crollate rispetto a ieri e l'emoglobina è bassa.",
   "difficulty": "HARD",
   "specialty": "medicina_laboratorio",
   "specialtyLabel": "Medicina di Laboratorio",
@@ -13,7 +13,7 @@
   "guidelineRef": "Legge 22 dicembre 2017, n. 219",
   "diagnosis": "Sospetto di porpora trombotica trombocitopenica. Non si validano i flag alla cieca, si guarda lo striscio, si chiama il pronto soccorso, si aggiungono LDH, reticolociti, aptoglobina, bilirubina e coagulazione di base. Non si trasfondono piastrine. Si avvia il plasma-exchange.",
   "pastMedicalHistory": "Donna di 42 anni, astenia severa, petecchie e stato confusionale. Provette EDTA e litio-eparina dal pronto soccorso. Ieri, su esami esterni, le piastrine erano 150.000/mmc.",
-  "presentation": "L'analizzatore si blocca: PLT 18.000/mmc, Hb 7.2 g/dL, flag Schistocytes?, RBC Fragments, Thrombocytopenia. Il delta check rispetto a ieri e' un crollo. Propongono di validare alla cieca, di refertare gli schistociti senza chiamare, di chiedere ADAMTS13 e genetica in urgenza, o di inviare due sacche di piastrine.",
+  "presentation": "Lo strumento si blocca con piastrine molto basse, emoglobina bassa e un allarme di frammenti. Ieri le piastrine erano normali. Propongono di firmare senza guardare il vetrino.",
   "redHerrings": [
     "Validare il referto alla cieca.",
     "Referto gli schistociti e passo oltre.",

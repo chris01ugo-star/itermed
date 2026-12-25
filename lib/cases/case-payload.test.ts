@@ -27,6 +27,8 @@ const DIRTY_BASELINE = {
   goldStandardPath: ["ecg", "troponina"],
   correctSolution: "SCA NSTEMI",
   diagnosis: "NSTEMI",
+  condition: "NSTEMI anteriore",
+  category: "prassi-clinica",
   anamnesisQuestions: [{ id: "q1", expectedKeywords: ["dolore"] }],
   mandatoryExams: [{ examId: "ecg" }],
   inappropriateExams: [{ examId: "pet-tc" }],
@@ -54,6 +56,8 @@ describe("play-session zero-trust serializer", () => {
     }
     assert.ok(clean.vitals);
     assert.ok(clean.ecg);
+    assert.equal(Object.prototype.hasOwnProperty.call(clean, "condition"), false);
+    assert.equal(Object.prototype.hasOwnProperty.call(clean, "category"), false);
     assert.ok(Array.isArray(clean.clinicalSigns));
     assert.deepEqual(clean.stressProfile, {
       initialStress: 55,
@@ -120,6 +124,39 @@ describe("play-session zero-trust serializer", () => {
     assert.equal("correctSolution" in payload, false);
     assert.equal("coherenceNotes" in payload.resolvedProfile, false);
     assert.doesNotMatch(chart, /ELN|BCR|MRD|GOLD|leucemia/i);
+    assert.deepEqual(findPlaySessionEvaluationLeaks(payload), []);
+  });
+
+  it("keeps diagnosis, condition, and category out of the opening chart", () => {
+    const payload = buildSimulatorCasePayload({
+      id: "CARDIO-010",
+      title: "Donna 82 anni con fibrillazione atriale",
+      description: "Controllo per fibrillazione atriale e prevenzione dell'ictus.",
+      specialty: "Cardiologia",
+      difficulty: "MEDIUM",
+      estimatedDurationMinutes: 25,
+      patientPrompt: "Mi chiamo Giovanna e ho 82 anni. Ho palpitazioni e sono stanca.",
+      presentation: "Giovanna, 82 anni, in ambulatorio, riferisce palpitazioni e stanchezza.",
+      setting: "AMBULATORIO",
+      diagnosis: "Fibrillazione atriale",
+      condition: "Fibrillazione atriale — prevenzione tromboembolica",
+      baselineExamFindings: {
+        demographics: { name: "Giovanna", age: 82, sex: "F" },
+        condition: "Fibrillazione atriale",
+        category: "fibrillazione atriale",
+      },
+    });
+    const chart = [
+      payload.title,
+      payload.description,
+      payload.resolvedProfile.displayTitle,
+      payload.resolvedProfile.triageAnamnesis,
+    ].join("\n");
+    assert.equal("diagnosis" in payload, false);
+    assert.equal("condition" in payload, false);
+    assert.equal("category" in payload, false);
+    assert.equal("trueDiagnosis" in payload, false);
+    assert.doesNotMatch(chart, /fibrillazione|ictus/i);
     assert.deepEqual(findPlaySessionEvaluationLeaks(payload), []);
   });
 });

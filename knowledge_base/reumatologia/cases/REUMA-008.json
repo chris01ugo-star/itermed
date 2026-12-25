@@ -1,8 +1,8 @@
 {
   "id": "REUMA-008",
   "code": "REUMA-008",
-  "title": "Artrite psoriasica",
-  "description": "Sara Colombo, 36 anni, ha psoriasi del cuoio capelluto, una dattilite del terzo dito e un'artrite asimmetrica. Uno steroide sistemico le spegnerebbe la pelle per poi farla rimbalzare. Il percorso è la diagnosi clinica, un FANS con gastroprotezione e un csDMARD dopo lo screening, non il prednisone.",
+  "title": "Donna di 36 anni con un dito gonfio e placche sul cuoio capelluto",
+  "description": "Sara Colombo, 36 anni, è in ambulatorio. Ha placche sul cuoio capelluto da anni, un dito gonfio a salsiccia e dolori articolari non simmetrici. Le offrono il cortisone per bocca e lei lo vorrebbe.",
   "difficulty": "MEDIUM",
   "specialty": "reumatologia",
   "specialtyLabel": "Reumatologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "Artrite psoriasica — evitare lo steroide sistemico, gastroprotezione col FANS",
   "diagnosis": "Artrite psoriasica con dattilite. FANS più inibitore di pompa. Metotrexato dopo screening. Non prednisone sistemico.",
   "pastMedicalHistory": "Psoriasi del cuoio capelluto da dieci anni, trattata a fasi con lozioni. Epigastralgia da FANS l'anno scorso, una gastrite documentata. Non è incinta, usa un contraccettivo. Non beve. Transaminasi mai alterate. Nessuna epatite nota. Allergie: nessuna. Unghie con pitting, non se ne è mai accorta.",
-  "presentation": "Mostra il dito a salsicciotto e si scosta i capelli per far vedere le placche. Se le si offre il prednisone «per spegnere tutto» lo vuole. Se le si spiega il rimbalzo sulla pelle e le si dà un FANS con la protezione allo stomaco, accetta.",
+  "presentation": "Sara Colombo, 36 anni, in ambulatorio, mostra il dito gonfio e le placche sulla testa. Se le offrono il cortisone per spegnere tutto, lo vuole.",
   "redHerrings": [
     "La dattilite sembra un ascesso e si apre un percorso solo antibiotico.",
     "Le placche sono lievi e vengono separate dall'artrite come se non c'entrassero.",

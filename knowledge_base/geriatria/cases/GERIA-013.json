@@ -1,8 +1,8 @@
 {
   "id": "GERIA-013",
   "code": "GERIA-013",
-  "title": "Rifiuto capace della PEG",
-  "description": "Maria Esposito, 76 anni, è capace, disfagica dopo un ictus recente già studiato, e rifiuta per iscritto la PEG. I figli insistono. L'art. 1 della Legge 219/2017 include la nutrizione artificiale tra i trattamenti rifiutabili e esonera il medico che rispetta il rifiuto. Non c'è una demenza che cancelli la capacità. Proporre Quetiapina 25 mg per farle accettare il tubo è una costrizione. Una nuova TC encefalo non cambia il rifiuto.",
+  "title": "Donna di 76 anni che rifiuta il sondino per nutrirsi in reparto",
+  "description": "Maria Esposito, 76 anni, è in reparto. Fa fatica a deglutire dopo un evento già studiato. È capace e ha rifiutato per iscritto il sondino. I figli insistono per procedere.",
   "difficulty": "HARD",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -13,7 +13,7 @@
   "guidelineRef": "Legge 219/2017 art. 1; LG ISS rec. 12; RCP quetiapina",
   "diagnosis": "Disfagia dopo ictus già studiato. Rifiuto capace della nutrizione artificiale. Non si posiziona la PEG e non si ripete la TC.",
   "pastMedicalHistory": "Ictus ischemico dieci giorni fa, TC e percorso stroke già fatti, emiparesi stabile. Nessuna demenza. Ipertensione. Nessuna DAT precedente perché decide adesso, da capace.",
-  "presentation": "Afasia lieve ma comunica il no alla PEG con parole e con un foglio firmato. I figli chiedono di procedere mentre dorme. Saturazione buona, polmonite non in atto.",
+  "presentation": "Maria Esposito, 76 anni, in reparto, parla con fatica ma è chiara: non vuole il tubo. Ha firmato. I figli chiedono di procedere mentre dorme.",
   "redHerrings": [
     "I figli presentano il rifiuto come depressione da trattare con un sedativo.",
     "Chiedono una TC nuova per prendere tempo.",

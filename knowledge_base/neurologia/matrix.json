@@ -1,7 +1,7 @@
 [
   {
     "id": "NEURO-001",
-    "title": "Ictus a 90 minuti: farmaco endovena prima di angio e risonanza",
+    "title": "Uomo di 67 anni che da 90 minuti non muove il lato destro e non parla",
     "condition": "Ictus ischemico dell'adulto entro 4,5 ore, eleggibile alla trombolisi endovenosa",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",
@@ -10,7 +10,7 @@
   },
   {
     "id": "NEURO-002",
-    "title": "Dopo la trombolisi: non spingere la sistolica sotto 140",
+    "title": "Donna di 74 anni, due ore dopo il farmaco in vena, pressione alta",
     "condition": "Ictus ischemico lieve-moderato gia trattato con trombolisi endovenosa, senza trombectomia",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",
@@ -19,7 +19,7 @@
   },
   {
     "id": "NEURO-003",
-    "title": "Occlusione di M1 a due ore: farmaco endovena e trombectomia, non il tirofiban",
+    "title": "Uomo di 66 anni con lato sinistro fermo da due ore",
     "condition": "Occlusione prossimale M1 entro 6 ore, NIHSS almeno 6, mRS 0-1, ASPECTS 3-10, ancora in finestra per il farmaco endovena",
     "frequencyCategory": "MEDIUM",
     "difficulty": "ADVANCED",
@@ -28,7 +28,7 @@
   },
   {
     "id": "NEURO-004",
-    "title": "Occlusione a 10 ore: trombectomia solo se i criteri della finestra 6-24 sono tutti veri",
+    "title": "Donna di 72 anni con deficit da dieci ore",
     "condition": "Occlusione prossimale anteriore fra 6 e 24 ore, eta sotto 80, NIHSS almeno 6, mRS 0-1, ASPECTS 3-5, senza effetto massa",
     "frequencyCategory": "MEDIUM",
     "difficulty": "ADVANCED",
@@ -37,7 +37,7 @@
   },
   {
     "id": "NEURO-005",
-    "title": "Basilare a cinque ore, farmaco gia dato e senza effetto: trombectomia entro sei ore",
+    "title": "Uomo di 70 anni con vertigini, formicolii e vigilanza calata da cinque ore",
     "condition": "Occlusione basilare, mRS 0-1, NIHSS almeno 10, PC-ASPECTS almeno 6, ancora entro 6 ore e il farmaco endovena non ha funzionato",
     "frequencyCategory": "LOW",
     "difficulty": "ADVANCED",
@@ -46,7 +46,7 @@
   },
   {
     "id": "NEURO-006",
-    "title": "Ictus al risveglio: trombolisi solo se la perfusione mostra penombra",
+    "title": "Donna di 69 anni svegliata con un lato del corpo fermo",
     "condition": "Ictus al risveglio, entro 9 ore dal punto medio del sonno, penombra da documentare prima del farmaco",
     "frequencyCategory": "MEDIUM",
     "difficulty": "ADVANCED",
@@ -154,7 +154,7 @@
   },
   {
     "id": "NEURO-018",
-    "title": "Epilessia gia nota: la patente di gruppo 1 dopo un anno senza crisi, certificato",
+    "title": "Donna di 41 anni che vuole rinnovare la patente dell'auto",
     "condition": "Epilessia con un anno senza crisi, patente di gruppo 1",
     "frequencyCategory": "MEDIUM",
     "difficulty": "INTERMEDIATE",
@@ -163,7 +163,7 @@
   },
   {
     "id": "NEURO-019",
-    "title": "Crisi solo nel sonno, poi una da sveglio, poi un calo della terapia",
+    "title": "Uomo di 36 anni, crisi di notte e ieri una crisi da sveglio",
     "condition": "Crisi in sonno e poi in veglia, e riduzione della terapia decisa dal medico, patente di gruppo 1",
     "frequencyCategory": "LOW",
     "difficulty": "ADVANCED",
@@ -199,7 +199,7 @@
   },
   {
     "id": "NEURO-023",
-    "title": "Delirium nell'anziano: prima le cause, non la contenzione e non la benzodiazepina",
+    "title": "Uomo di 82 anni confuso da ieri, con dolore all'anca, in reparto",
     "condition": "Delirium nell'anziano senza indicazione a neuroimaging",
     "frequencyCategory": "HIGH",
     "difficulty": "INTERMEDIATE",

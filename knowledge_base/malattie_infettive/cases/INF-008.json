@@ -1,8 +1,8 @@
 {
   "id": "INF-008",
   "code": "INF-008",
-  "title": "Febbre e dolore al fianco — pielonefrite",
-  "description": "Giulia S., 36 anni, febbre 38,7, dolore al fianco destro, nausea. Nessuna anomalia urinaria nota, nessun ricovero recente, nessun antibiotico negli ultimi tre mesi.",
+  "title": "Donna di 36 anni con febbre e dolore al fianco in pronto soccorso",
+  "description": "Giulia, 36 anni, arriva in pronto soccorso con febbre, dolore al fianco destro e nausea. Non ha anomalie urinarie note, non è stata ricoverata di recente e non ha preso antibiotici negli ultimi tre mesi.",
   "difficulty": "MEDIUM",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -13,7 +13,7 @@
   "guidelineRef": "Protocollo IVU adulti, ospedale",
   "diagnosis": "Pielonefrite senza anomalie: urinocoltura ed emocolture prima dell'antibiotico, cefotaxime o ceftriaxone, non piperacillina/tazobactam. Durata 7 giorni se la risposta endovena è buona.",
   "pastMedicalHistory": "Sana. Nessun catetere, nessuna calcolosi nota, nessun diabete. Nessun ricovero negli ultimi 90 giorni e nessun antibiotico ad ampio spettro.",
-  "presentation": "Dolore al fianco, febbre 38,7, nausea. Parametri: PA 118/70, FC 104, FR 18, SpO2 98%.",
+  "presentation": "Giulia, 36 anni, in pronto soccorso, ha dolore al fianco, febbre e nausea. Chiede se devono aspettare altri esami prima della flebo.",
   "redHerrings": [
     "Piperacillina/tazobactam sembra più sicura del ceftriaxone anche senza anomalie.",
     "Il meropenem sembra indicato perché la febbre è alta.",

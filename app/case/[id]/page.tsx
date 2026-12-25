@@ -50,7 +50,7 @@ export default async function CasePage(props: CasePageProps) {
       return (
         <LiveAequanClinicalWorkspace
           caseMeta={{
-            title: fallback.title,
+            title: initialCaseData.resolvedProfile.displayTitle,
             specialty: fallback.specialty,
             patientAge: initialCaseData.demographics.age,
             patientSex: initialCaseData.demographics.sex,
@@ -95,7 +95,7 @@ export default async function CasePage(props: CasePageProps) {
         return (
           <LiveAequanClinicalWorkspace
             caseMeta={{
-              title: fallback.title,
+              title: initialCaseData.resolvedProfile.displayTitle,
               specialty: fallback.specialty,
               patientAge: initialCaseData.demographics.age,
               patientSex: initialCaseData.demographics.sex,
@@ -131,7 +131,7 @@ export default async function CasePage(props: CasePageProps) {
         return (
           <LiveAequanClinicalWorkspace
             caseMeta={{
-              title: fallback.title,
+              title: initialCaseData.resolvedProfile.displayTitle,
               specialty: fallback.specialty,
               patientAge: initialCaseData.demographics.age,
               patientSex: initialCaseData.demographics.sex,
@@ -253,7 +253,7 @@ export default async function CasePage(props: CasePageProps) {
       return (
         <LiveAequanClinicalWorkspace
           caseMeta={{
-            title: fallback.title,
+            title: initialCaseData.resolvedProfile.displayTitle,
             specialty: fallback.specialty,
             patientAge: initialCaseData.demographics.age,
             patientSex: initialCaseData.demographics.sex,

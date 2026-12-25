@@ -1,6 +1,6 @@
 {
-  "title": "Donna 29 anni in gravidanza con protesi valvolare meccanica",
-  "description": "Chiara è una donna di 29 anni in gravidanza, alla 24esima settimana, con una storia di protesi valvolare meccanica per stenosi aortica. Si presenta con dispnea da sforzo, affaticamento e palpitazioni. Riferisce di aver avuto un episodio di edema alle caviglie negli ultimi giorni. La sua terapia attuale include anticoagulanti e beta-bloccanti. È preoccupata per il suo stato di salute e per quello del suo bambino.",
+  "title": "Donna di 29 anni in gravidanza con affanno e palpitazioni in ambulatorio",
+  "description": "Chiara, 29 anni, è alla 24esima settimana di gravidanza e ha una protesi valvolare. In ambulatorio riferisce affanno sotto sforzo, stanchezza e palpitazioni. Negli ultimi giorni ha le caviglie gonfie ed è preoccupata per sé e per il bambino.",
   "difficulty": "HARD",
   "goldStandardPath": [
     "ecg",
@@ -115,7 +115,7 @@
   "guidelineRef": "ESC_2018_Pregnancy_Cardiovascular_Guidelines.pdf",
   "diagnosis": "Cardiopatia valvolare meccanica in gravidanza con rischio di complicanze",
   "pastMedicalHistory": "Chiara ha una storia di stenosi aortica che ha richiesto la sostituzione valvolare meccanica cinque anni fa. Non ha altre patologie note e non ha mai subito interventi chirurgici oltre a quello cardiaco. Non fuma e consuma alcol occasionalmente.",
-  "presentation": "Durante la visita, Chiara appare ansiosa. I segni vitali mostrano tachicardia e ipotensione. L'auscultazione cardiaca rivela un soffio sistolico e un ritmo irregolare. La saturazione di ossigeno è bassa e la frequenza respiratoria è elevata. La paziente riporta che i sintomi sono peggiorati negli ultimi giorni e chiede se ci sono rischi per il suo bambino.",
+  "presentation": "Chiara, 29 anni, alla 24esima settimana, in ambulatorio, riferisce affanno, stanchezza, palpitazioni e caviglie gonfie. È ansiosa e in terapia con anticoagulante e un farmaco per il cuore.",
   "redHerrings": [
     "Chiara ha anche riferito di avere un po' di reflusso gastroesofageo, ma non sembra correlato ai suoi sintomi attuali.",
     "Ha avuto un'infezione virale leggera qualche settimana fa e ha paura che possa influenzare la gravidanza.",

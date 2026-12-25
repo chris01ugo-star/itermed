@@ -19,7 +19,7 @@
   },
   {
     "id": "LABO-003",
-    "title": "Citrato al posto del siero: sodio e potassio non si firmano",
+    "title": "Richiesta di sodio e potassio su una provetta sbagliata",
     "condition": "Elettroliti su plasma citrato",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",
@@ -73,7 +73,7 @@
   },
   {
     "id": "LABO-009",
-    "title": "Glicemia 40 mg/dL: si telefona, non si lascia in segreteria",
+    "title": "Referto con glucosio molto basso, da comunicare subito",
     "condition": "Glicemia 40 mg/dL",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",
@@ -190,7 +190,7 @@
   },
   {
     "id": "LABO-022",
-    "title": "Discrasia non AL: catene leggere libere, non le totali, e il commento sull'elettroforesi",
+    "title": "Richiesta di esami sulle proteine del sangue, in ambulatorio",
     "condition": "Sospetta discrasia plasmacellulare, non AL",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",
@@ -226,7 +226,7 @@
   },
   {
     "id": "LABO-026",
-    "title": "Allarme Analizzatore: Piastrinopenia Severa e Schistociti",
+    "title": "Donna di 42 anni, allarme dello strumento su piastrine molto basse",
     "condition": "Piastrinopenia con delta check e schistociti",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",

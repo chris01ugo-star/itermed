@@ -1,8 +1,8 @@
 {
   "id": "LABO-003",
   "code": "LABO-003",
-  "title": "Citrato al posto del siero: sodio e potassio non si firmano",
-  "description": "Richiesta di sodiemia e potassiemia su plasma citrato 3,2%. La tabella distingue il citrato dal siero: sodio molto alto, potassio basso. Non e' il quadro del paziente.",
+  "title": "Richiesta di sodio e potassio su una provetta sbagliata",
+  "description": "Dal reparto arriva una richiesta di sodio e potassio su una provetta citrato. I numeri dello strumento non tornano con il quadro della persona. Qualcuno vuole firmarli lo stesso.",
   "difficulty": "HARD",
   "specialty": "medicina_laboratorio",
   "specialtyLabel": "Medicina di Laboratorio",
@@ -13,7 +13,7 @@
   "guidelineRef": "SIBioC coagulazione 2019; campioni non idonei 2007",
   "diagnosis": "Contenitore inadeguato per gli elettroliti. Non si refertano sodio e potassio. Si chiede la provetta giusta.",
   "pastMedicalHistory": "Il prelievo arriva in citrato trisodico 3,2% (0,109 mmol/L). Il quesito e' sodio e potassio, non la coagulazione.",
-  "presentation": "Il LIS mostra sodio altissimo e potassio basso. Qualcuno vuole firmare i due numeri e, gia' che c'e', l'emocromo sulla stessa provetta.",
+  "presentation": "Il sistema mostra sodio molto alto e potassio basso su una provetta citrato. Propongono di firmare i due numeri e anche l'emocromo sulla stessa provetta.",
   "redHerrings": [
     "Firmare il potassio basso.",
     "Emocromo sulla stessa provetta citrato.",

@@ -1,8 +1,8 @@
 {
   "id": "EMERG-001",
   "code": "EMERG-001",
-  "title": "Ragazzo di 22 anni con asma acuto, frasi intere e saturazione 96%",
-  "description": "Luca, 22 anni, in pronto soccorso per dispnea sibilante. Parla a frasi intere. Parametri: PA 124/76 mmHg, FC 92 bpm, FR 20 atti/min, SpO2 96% in aria, temperatura 36.7. Non e esausto. Nessun sospetto di pneumotorace.",
+  "title": "Ragazzo di 22 anni con fischio e affanno, parla a frasi intere",
+  "description": "Luca, 22 anni, è in pronto soccorso per affanno con fischio. Parla a frasi intere e non è esausto. La saturazione è 96 per cento in aria.",
   "difficulty": "EASY",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -16,7 +16,7 @@
   "guidelineRef": "LG-ERC-2021_Capitolo-6_CircSpeciali.pdf.pdf; L.219/2017 art.1 c.7; L.38/2010 art.7; Nomenclatore",
   "diagnosis": "Asma acuto senza i segni di severita o di rischio per la vita della figura ERC. Il trattamento immediato in ospedale e comunque quello del riquadro: ossigeno solo per restare tra 94 e 98%, salbutamolo 5 mg e ipratropio 0,5 mg in nebulizzatore, prednisone 40-50 mg o idrocortisone 100 mg. Niente sedazione. La radiografia solo se si sospetta pneumotorace o consolidamento o se serve la ventilazione. L'emogas solo se ci sono segni di rischio per la vita.",
   "pastMedicalHistory": "Sibili noti. Non ha gia ricevuto in pronto soccorso salbutamolo, ipratropio o steroide. Nessuna allergia dichiarata. E lucido.",
-  "presentation": "Parla a frasi intere, frequenza respiratoria 20, frequenza cardiaca 92, saturazione 96%. Non e il quadro che la figura chiama incapacita di terminare la frase, frequenza respiratoria sopra 25 o frequenza cardiaca sopra 110.",
+  "presentation": "Luca, 22 anni, in pronto soccorso, fischia ma parla a frasi intere. Non vuole un prelievo dal polso né una lastra se non servono.",
   "redHerrings": [
     "Chiede di tornare a casa con il solo spray, senza lo steroide del riquadro."
   ],

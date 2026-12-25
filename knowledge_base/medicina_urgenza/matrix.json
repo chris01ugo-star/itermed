@@ -1,7 +1,7 @@
 [
   {
     "id": "EMERG-001",
-    "title": "Ragazzo di 22 anni con asma acuto, frasi intere e saturazione 96%",
+    "title": "Ragazzo di 22 anni con fischio e affanno, parla a frasi intere",
     "condition": "Asma acuto in ospedale, senza segni di rischio per la vita",
     "frequencyCategory": "HIGH",
     "difficulty": "BASE",
@@ -64,7 +64,7 @@
   },
   {
     "id": "EMERG-008",
-    "title": "Uomo di 70 anni con BPCO, pH 7,28 e PaCO2 60",
+    "title": "Uomo di 70 anni che non respira, dopo le prime medicine",
     "condition": "Acidosi respiratoria acuta da riacutizzazione di BPCO",
     "frequencyCategory": "HIGH",
     "difficulty": "INTERMEDIATE",
@@ -100,7 +100,7 @@
   },
   {
     "id": "EMERG-012",
-    "title": "Uomo di 70 anni in fibrillazione, pressione 85/50, ancora cosciente",
+    "title": "Uomo di 70 anni con cuore irregolare e velocissimo, pressione bassa",
     "condition": "Fibrillazione atriale instabile con segni di pericolo di vita",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",
@@ -190,7 +190,7 @@
   },
   {
     "id": "EMERG-022",
-    "title": "Uomo di 62 anni in fibrillazione ventricolare",
+    "title": "Uomo di 62 anni in arresto, senza polso, in pronto soccorso",
     "condition": "Arresto in fibrillazione ventricolare, ritmo defibrillabile",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",
@@ -199,7 +199,7 @@
   },
   {
     "id": "EMERG-023",
-    "title": "Uomo di 50 anni in arresto, temperatura interna 31 gradi",
+    "title": "Uomo di 50 anni trovato al freddo, in arresto, temperatura interna 31",
     "condition": "Arresto ipotermico con temperatura interna sopra 30 e sotto 35 gradi",
     "frequencyCategory": "LOW",
     "difficulty": "ADVANCED",
@@ -217,7 +217,7 @@
   },
   {
     "id": "EMERG-025",
-    "title": "Uomo di 70 anni, tamponamento, collo indolore, GCS 15",
+    "title": "Uomo di 70 anni dopo un incidente stradale, collo senza dolore",
     "condition": "Trauma in paziente sopra i 65 anni, regola canadese del rachide",
     "frequencyCategory": "HIGH",
     "difficulty": "INTERMEDIATE",

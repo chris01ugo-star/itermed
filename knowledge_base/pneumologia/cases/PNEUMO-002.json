@@ -1,8 +1,8 @@
 {
   "id": "PNEUMO-002",
   "code": "PNEUMO-002",
-  "title": "BPCO stabile di gruppo B: LABA+LAMA, non lo steroide inalatorio",
-  "description": "Donna di 64 anni, tosse e dispnea da anni, fumatrice. Il medico di famiglia vuole partire con uno steroide inalatorio senza spirometria.",
+  "title": "Donna di 64 anni, fumatrice, con tosse e affanno da anni",
+  "description": "Lucia, 64 anni, fumatrice, è in ambulatorio. Da anni ha tosse e le manca il fiato se cammina svelta. Non ha mai fatto la prova del soffio. Il medico di famiglia vuole partire con uno spray di cortisone.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "GOLD_2024_COPD_Guidelines.pdf; nota-99; nomenclatore 14-10-2026; L.219/2017",
   "diagnosis": "Sospetto di BPCO da confermare con FEV1/FVC dopo broncodilatazione inferiore a 0,70. Con CAT almeno 10 e non piu' di una riacutizzazione moderata l'avvio e' LABA+LAMA. LABA+ICS non e' incoraggiato.",
   "pastMedicalHistory": "Fumatrice, 25 pacchetti-anno. Nessuna asma precedente. Una bronchite trattata a domicilio l'anno scorso, senza ricovero. Capace di rifiutare un atto.",
-  "presentation": "Dispnea al passo svelto, CAT che lei stessa colloca sopra 10, mMRC 2. Nessun ricovero nell'ultimo anno. Chiede 'la bomboletta del cortisone' vista in rete. Non ha mai fatto una spirometria.",
+  "presentation": "Lucia, 64 anni, in ambulatorio, ha affanno al passo svelto. Non ha mai fatto la spirometria. Chiede lo spray visto in rete, ma non vuole una TAC al posto della prova del soffio.",
   "redHerrings": [
     "Chiede lo steroide inalatorio perche' 'la BPCO e' un'asma del fumatore'.",
     "Il figlio vuole una TC torace con mezzo di contrasto oggi."

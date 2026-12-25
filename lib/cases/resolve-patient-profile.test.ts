@@ -121,6 +121,22 @@ describe("resolvePatientProfile", () => {
     assert.doesNotMatch(`${profile.triageAnamnesis} ${profile.displayTitle}`, /GOLD|98%/);
   });
 
+  it("replaces an opening title that names the diagnosis", () => {
+    const profile = resolvePatientProfile({
+      id: "CARDIO-010",
+      title: "Donna 82 anni con fibrillazione atriale",
+      description: "Giovanna ha palpitazioni e stanchezza in ambulatorio.",
+      presentation: "Giovanna, 82 anni, riferisce palpitazioni occasionali e stanchezza.",
+      setting: "AMBULATORIO",
+      diagnosis: "Fibrillazione atriale",
+      condition: "Fibrillazione atriale — prevenzione tromboembolica",
+      baselineExamFindings: { demographics: { name: "Giovanna", age: 82, sex: "F" } },
+    });
+    assert.doesNotMatch(profile.displayTitle, /fibrillazione/i);
+    assert.doesNotMatch(profile.triageAnamnesis, /fibrillazione|ictus/i);
+    assert.match(profile.triageAnamnesis, /palpitazioni/i);
+  });
+
   it("does not invent 58 years when the case has no age", () => {
     const profile = resolvePatientProfile({
       id: "DEMO-000",

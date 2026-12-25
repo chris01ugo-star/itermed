@@ -1,8 +1,8 @@
 {
   "id": "INF-015",
   "code": "INF-015",
-  "title": "Klebsiella resistente ai carbapenemici, senza sepsi",
-  "description": "Marco T., 70 anni, diabetico, cistite con sintomi ma senza sepsi. L'urinocoltura mostra una Klebsiella resistente ai carbapenemici, sensibile a cotrimossazolo e gentamicina. Funzione renale conservata. Può essere curato a domicilio.",
+  "title": "Uomo di 70 anni con bruciore a urinare e febbricola in ambulatorio",
+  "description": "Marco, 70 anni, diabetico, è in ambulatorio con bruciore a urinare e febbricola. Sta in piedi e non è confuso. La coltura è arrivata. Chiede se deve essere ricoverato.",
   "difficulty": "HARD",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -13,7 +13,7 @@
   "guidelineRef": "AIFA-OPERA, CRE, medicina territoriale",
   "diagnosis": "IVU complicata da CRE senza sepsi e con reni conservati: cotrimossazolo o aminoglicoside, durata massima 7 giorni. Non un altro carbapenemico.",
   "pastMedicalHistory": "Diabete, quindi IVU complicata secondo AIFA-OPERA. Nessun segno di sepsi. Creatinina normale. Sensibile a cotrimossazolo e gentamicina.",
-  "presentation": "Disuria e febbricola 37,6, pressione tenuta, non confusione. Parametri: PA 130/78, FC 90, FR 16, SpO2 97%.",
+  "presentation": "Marco, 70 anni, in ambulatorio, ha bruciore a urinare e febbricola. La pressione tiene e non è confuso. Chiede se deve restare in ospedale.",
   "redHerrings": [
     "Resistente ai carbapenemici sembra voler dire un carbapenemico a dose più alta.",
     "Il diabete sembra imporre il ricovero anche senza sepsi.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
-  "patientPrompt": "Sei Marco, 70 anni, diabetico. La coltura è resistente ai carbapenemici. Stai in piedi e non hai la pressione bassa. Chiedi se devi essere ricoverato.",
+  "patientPrompt": "Sei Marco, 70 anni, diabetico. La coltura è arrivata e il germe è difficile da trattare. Stai in piedi e non hai la pressione bassa. Chiedi se devi essere ricoverato.",
   "correctSolution": "Senza sepsi e con funzione renale conservata: cotrimossazolo o amikacina o gentamicina, al massimo 7 giorni. Non un carbapenemico. Se non potessi usare queste opzioni, valuteresti il ricovero.",
   "goldStandardPath": [
     "urinocoltura",

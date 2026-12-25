@@ -1,8 +1,8 @@
 {
   "id": "REUMA-009",
   "code": "REUMA-009",
-  "title": "Sclerosi sistemica iniziale",
-  "description": "Laura Bianchi, 52 anni, ha un Raynaud nuovo, dita gonfie al mattino e una piccola ulcera del polpastrello. Non è un Raynaud benigno da liquidare, e non è nemmeno un pretesto per FR, anti-CCP, ANCA e RM. Il percorso è la capillaroscopia e gli ANA, poi un ENA mirato se il quadro è sclerodermico, e la pressione sorvegliata.",
+  "title": "Donna di 52 anni con dita che cambiano colore e una crosta sul polpastrello",
+  "description": "Laura Bianchi, 52 anni, è in ambulatorio. Da poco le dita diventano bianche e poi blu, al mattino sono gonfie e un polpastrello ha una crosticina. Arriva con i guanti anche se non fa freddo.",
   "difficulty": "HARD",
   "specialty": "reumatologia",
   "specialtyLabel": "Reumatologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "Raynaud secondario — capillaroscopia e ANA prima di un pannello esteso",
   "diagnosis": "Sclerosi sistemica iniziale. Capillaroscopia con pattern sclerodermico e ANA. Non FR né RM. Niente steroide ad alto dosaggio.",
   "pastMedicalHistory": "Raynaud da sei mesi, prima assente. Fuma dieci sigarette. Nessuna dispnea da sforzo dichiarata, ma fa le scale più piano. Pirosi notturna nuova. Non ha artrite. Pressione di casa 150/90, non curata. Nessuna allergia. Madre con tiroidite.",
-  "presentation": "Arriva con i guanti anche se non fa freddo. Un polpastrello ha una crosticina. Se le si dice che è il freddo e di non pensarci, si rimette i guanti e se ne va. Se le si chiede un pannello di dodici autoanticorpi più una RM, si spaventa del costo e del tempo. La capillaroscopia la accetta se le si mostra il dito.",
+  "presentation": "Laura Bianchi, 52 anni, in ambulatorio, dice che le dita diventano bianche e poi blu. Un polpastrello ha una crosta. Porta i guanti anche senza freddo.",
   "redHerrings": [
     "Il fumo basta, per qualcuno, a spiegare il Raynaud e a chiudere la visita.",
     "La pirosi sembra solo un reflusso e si perde la dismotilità esofagea.",

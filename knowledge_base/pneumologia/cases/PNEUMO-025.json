@@ -1,8 +1,8 @@
 {
   "id": "PNEUMO-025",
   "code": "PNEUMO-025",
-  "title": "Asma da lavoro: togliere l'esposizione, la mascherina non basta",
-  "description": "Uomo di 44 anni, panettiere, sibili solo nei giorni di forno. Gli lasciano il solo salbutamolo e una mascherina.",
+  "title": "Uomo di 44 anni, panettiere, con fischio solo nei giorni di forno",
+  "description": "Marco, 44 anni, panettiere, è in ambulatorio. Fischia solo nei giorni di forno, in ferie no. Gli lasciano solo il salbutamolo e una mascherina. Il datore vuole che continui così.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "ERS work-related asthma; GINA summary; L.219/2017",
   "diagnosis": "Asma da lavoro: asma occupazionale o aggravata dal lavoro. La diagnosi precoce serve a togliere l'agente. Togliere l'esposizione da' l'esito migliore; ridurre e' la seconda scelta; i respiratori valgono poco. Il solo SABA non e' un trattamento dell'asma secondo GINA.",
   "pastMedicalHistory": "Sibili da quando inforna. Migliora in ferie. Nessun ICS. Dolore alle spalle dal sollevamento dei sacchi.",
-  "presentation": "PEF peggiore al lavoro. Il datore propone una mascherina e di continuare. Il medico ha rinnovato il solo salbutamolo.",
+  "presentation": "Marco, 44 anni, in ambulatorio, al lavoro fischia e in ferie no. Non vuole solo la mascherina e il salbutamolo. Chiede se deve stare lontano dalla farina.",
   "redHerrings": [
     "Mascherina come soluzione.",
     "Solo SABA."

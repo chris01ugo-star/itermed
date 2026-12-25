@@ -1,8 +1,8 @@
 {
   "id": "EMERG-012",
   "code": "EMERG-012",
-  "title": "Uomo di 70 anni in fibrillazione, pressione 85/50, ancora cosciente",
-  "description": "Carlo, 70 anni, palpitazioni, fibrillazione atriale, pressione 85/50, sudato, cosciente. Parametri: PA 85/50 mmHg, FC 160 bpm, FR 22 atti/min, SpO2 94% in aria, temperatura 36.5. Nessuna DAT che rifiuti la cardioversione.",
+  "title": "Uomo di 70 anni con cuore irregolare e velocissimo, pressione bassa",
+  "description": "Carlo, 70 anni, è in pronto soccorso con palpitazioni. Il cuore è irregolare e molto veloce, la pressione è bassa, è sudato ma cosciente. Non ha disposizioni che rifiutino la scossa.",
   "difficulty": "HARD",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -16,7 +16,7 @@
   "guidelineRef": "LG-ERC-2021_Capitolo-5_Supporto-vitale-avanzato.pdf; L.219/2017 art.1 c.7; L.38/2010 art.7; Nomenclatore",
   "diagnosis": "Lo shock con sistolica sotto 90 e un segno di instabilita. La cardioversione elettrica e preferenziale. Il paziente cosciente va anestetizzato o sedato prima. Nella fibrillazione lo shock iniziale e alla massima potenza, non i 70-120 J del flutter. Se fallisce e resta instabile: amiodarone 300 mg in 10-20 minuti, poi un nuovo shock.",
   "pastMedicalHistory": "Ipertensione. Nessuna allergia nota agli anestetici. Cosciente e capace. Accetta la cardioversione se gli si spiega.",
-  "presentation": "Ipoteso, sudato, cosciente, ritmo irregolare.",
+  "presentation": "Carlo, 70 anni, in pronto soccorso, ha il cuore che va forte e gli gira la testa. È sveglio e non vuole la scossa senza essere addormentato.",
   "redHerrings": [
     "Propongono 70 joule, come per il flutter, e lo shock da sveglio."
   ],

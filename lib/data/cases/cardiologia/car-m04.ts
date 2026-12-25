@@ -42,11 +42,10 @@ const EXAM_BUDGET_EURO = 140;
 export const CAR_M04: ClinicalCase = {
   code: "CAR-M04",
   id: "car-m04",
-  title: "Paziente con dolore toracico e diagnosi differenziale acuta",
+  title: "Uomo di 34 anni con dolore toracico pungente in pronto soccorso",
   description:
-    "Uomo, 34 anni, senza fattori di rischio CV noti, dolore toracico acuto pungente accentuato da inspirazione e " +
-    "decubito supino, alleviato da posizione seduta col busto flesso in avanti; sindrome simil-influenzale ~10 giorni prima. " +
-    "Caso gold standard Prassi Clinica — Cardiologia — Medio (DD pericardite vs STEMI).",
+    "Uomo, 34 anni, senza fattori di rischio noti, ha un dolore toracico acuto e pungente che aumenta se respira fondo o si sdraia " +
+    "e migliora se sta seduto chino in avanti. Circa dieci giorni fa aveva avuto un malessere con febbre.",
   category: "prassi-clinica",
   specialty: "cardiologia",
   specialtyLabel: "Cardiologia",

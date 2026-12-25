@@ -1,8 +1,8 @@
 {
   "id": "GERIA-002",
   "code": "GERIA-002",
-  "title": "Polmonite ab ingestis e DAT già scritte",
-  "description": "Teresa Neri, 88 anni, demenza avanzata e disfagia, entra per febbre e tosse dopo il pasto. Due anni fa ha rifiutato per iscritto nutrizione artificiale, PEG e rianimazione, e ha accettato le cure del sintomo e un antibiotico se proporzionato. Il figlio chiede la PEG e una TC encefalo di controllo. La Legge 219/2017 considera nutrizione e idratazione artificiali trattamenti rifiutabili e obbliga il medico a rispettare il rifiuto. La neuroradiologia non si ripete se diagnosi e sottotipo sono già chiari.",
+  "title": "Donna di 88 anni con febbre e tosse dopo il pasto in reparto",
+  "description": "Teresa Neri, 88 anni, è in reparto con febbre e tosse dopo il pasto. Ha difficoltà a deglutire ed è sonnolenta. Due anni fa ha lasciato disposizioni scritte sulle cure. Il figlio chiede un sondino e una nuova TAC del cervello.",
   "difficulty": "HARD",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -13,7 +13,7 @@
   "guidelineRef": "Legge 219/2017 art. 1 e 4; LG demenza ISS 2024 rec. 12; Nota 85 e Nota 96",
   "diagnosis": "Polmonite da inalazione in disfagia grave. Le DAT rifiutano PEG e rianimazione. Non si ripete la TC encefalo e non si riavvia la memantina.",
   "pastMedicalHistory": "Alzheimer da sei anni, MMSE 8/30 un anno fa, piano della memantina chiuso per beneficio insufficiente. Fibrillazione in apixaban. Due inalazioni nell'ultimo anno. DAT in cartella della RSA: no PEG, no rianimazione; sì a cure del dolore e antibiotico se non è accanimento. Il figlio non c'era alla stesura.",
-  "presentation": "Frequenza respiratoria 28, saturazione 91% in aria, rantoli alle basi, febbre. Sonnolenta, tosse inefficace al sorso. Nessuna emiparesi nuova. Il figlio chiede la PEG e una TC del cervello.",
+  "presentation": "Teresa Neri, 88 anni, in reparto: febbre, tosse dopo i sorsi, respiro frequente, poca voce. Il figlio chiede un sondino per nutrirla e una nuova TAC del cervello.",
   "redHerrings": [
     "Il figlio legge la sonnolenza come un ictus e chiede la TC.",
     "La memantina sospesa sembra una cura tolta troppo presto.",

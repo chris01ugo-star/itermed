@@ -1,8 +1,8 @@
 {
   "id": "LABO-009",
   "code": "LABO-009",
-  "title": "Glicemia 40 mg/dL: si telefona, non si lascia in segreteria",
-  "description": "Glicemia 40 mg/dL, sotto 45 mg/dL e sotto 2,5 mmol/L della colonna IFCC. Notifica immediata. Fax o segreteria senza read-back non bastano.",
+  "title": "Referto con glucosio molto basso, da comunicare subito",
+  "description": "Il referto è pronto e il glucosio è molto basso. Nessuno ha ancora chiamato il reparto. Propongono di lasciare il numero in segreteria.",
   "difficulty": "HARD",
   "specialty": "medicina_laboratorio",
   "specialtyLabel": "Medicina di Laboratorio",
@@ -13,7 +13,7 @@
   "guidelineRef": "SIBioC risultati critici 2018; FASDAC 2026",
   "diagnosis": "Valore critico. Telefonata con read-back e traccia. Non si aspetta il referto di routine.",
   "pastMedicalHistory": "Paziente in pronto soccorso. Plasma idoneo. Glicemia 40 mg/dL.",
-  "presentation": "Il referto e' pronto. Nessuno ha chiamato. Propongono la segreteria telefonica.",
+  "presentation": "Il referto è pronto. Nessuno ha chiamato. Propongono la segreteria telefonica invece di una telefonata con rilettura del numero.",
   "redHerrings": [
     "Solo referto.",
     "Segreteria telefonica.",

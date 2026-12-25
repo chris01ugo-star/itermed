@@ -35,6 +35,10 @@ export type RegistryFallbackCase = {
   goldStandardPath: string[];
   examLatencies: Record<string, number>;
   baselineExamFindings: Record<string, unknown>;
+  presentation?: string;
+  setting?: string;
+  diagnosis?: string;
+  condition?: string;
 };
 
 /** Authored TypeScript cases (not JSON). KB cases are loaded from disk JSON. */
@@ -258,6 +262,10 @@ export function toFallbackClinicalCase(c: ClinicalCase): RegistryFallbackCase {
     patientDeteriorationThreshold: c.patientDeteriorationThreshold,
     patientPrompt: c.patientPrompt,
     pastMedicalHistory: c.pastMedicalHistory,
+    presentation: c.presentation,
+    setting: c.setting,
+    diagnosis: c.diagnosis,
+    condition: c.condition,
     correctSolution: c.correctSolution,
     goldStandardPath: c.goldStandardPath,
     examLatencies: c.examLatencies,

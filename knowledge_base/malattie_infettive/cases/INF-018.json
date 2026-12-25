@@ -1,8 +1,8 @@
 {
   "id": "INF-018",
   "code": "INF-018",
-  "title": "CURB alto, fuori dalla terapia intensiva",
-  "description": "Franca G., 71 anni, polmonite comunitaria. CURB-65 superiore a 1. Nessun fattore MDRO. Nessuna colonizzazione ESBL. Ha una fibrillazione e prende un anticoagulante. Non è in terapia intensiva.",
+  "title": "Donna di 71 anni ricoverata con febbre, tosse e affanno",
+  "description": "Franca, 71 anni, è ricoverata con febbre, tosse e affanno. Prende un anticoagulante per il cuore. Chiede se serve l'antibiotico più forte.",
   "difficulty": "HARD",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -13,7 +13,7 @@
   "guidelineRef": "Indicazioni operative polmoniti, CAP non ICU",
   "diagnosis": "CAP non ICU con CURB maggiore di 1 e cardiopatia: ceftriaxone o ampicillina/sulbactam più doxiciclina, non un macrolide di prima battuta. Niente meropenem senza ESBL. Passaggio all'orale alla stabilizzazione.",
   "pastMedicalHistory": "Fibrillazione in anticoagulante. Nessun antibiotico parenterale recente, nessuna casa di riposo, nessun isolamento di Pseudomonas, MRSA o ESBL.",
-  "presentation": "Febbre, tosse, infiltrato, CURB-65 superiore a 1. Parametri: PA 108/64, FC 110, FR 24, SpO2 93%, temperatura 38,4.",
+  "presentation": "Franca, 71 anni, in reparto, ha febbre, tosse e un'ombra alla radiografia. Prende un anticoagulante. Chiede se l'antibiotico forte è necessario.",
   "redHerrings": [
     "Il meropenem sembra la versione ospedaliera del ceftriaxone.",
     "Il macrolide sembra obbligatorio anche con la cardiopatia.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
-  "patientPrompt": "Sei Franca, 71 anni. Sei ricoverata per una polmonite. Prendi l'anticoagulante per il cuore. Chiedi se l'antibiotico forte è necessario.",
+  "patientPrompt": "Sei Franca, 71 anni. Sei ricoverata per febbre e tosse. Prendi l'anticoagulante per il cuore. Chiedi se l'antibiotico forte è necessario.",
   "correctSolution": "Ceftriaxone 2 g al giorno o ampicillina/sulbactam 3 g ogni 6 ore per 7 giorni, più doxiciclina. Eviti il macrolide per la cardiopatia. Non usi il meropenem senza ESBL. Passi all'orale quando è stabile.",
   "goldStandardPath": [
     "emocolture",

@@ -1,8 +1,8 @@
 {
   "id": "INTMED-025",
   "code": "INTMED-025",
-  "title": "Uomo di 63 anni con tachicardia ventricolare tollerata e infarto pregresso",
-  "description": "Matteo, 63 anni, in pronto soccorso ha una tachicardia regolare a QRS largo da 40 minuti, emodinamicamente tollerata. È lucido, digiuno, vie aeree facili, anestesista disponibile: il rischio di sedazione è basso. Infarto pregresso, non un infarto acuto. Non ha scompenso grave né uremia terminale. Parametri: PA 128/78 mmHg, FC 160 bpm, FR 18 atti/min, SpO2 97% in aria, temperatura 36.6°C.",
+  "title": "Uomo di 63 anni con cuore molto accelerato, ancora sveglio, in pronto soccorso",
+  "description": "Matteo, 63 anni, è in pronto soccorso con il cuore molto accelerato e regolare da circa 40 minuti. È sveglio e la pressione regge. Anni fa ha già avuto un problema al cuore.",
   "difficulty": "HARD",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -16,13 +16,13 @@
   "guidelineRef": "1c4f7a7508.pdf (ESC 2022 aritmie ventricolari)",
   "diagnosis": "Tachicardia ventricolare sostenuta tollerata, con infarto pregresso. Se il rischio di anestesia o sedazione è basso, la cardioversione è la prima linea. La procainamide si può considerare nella cardiopatia, ma non nello scompenso grave, nell'infarto acuto e nell'uremia terminale. Flecainide, ajmalina e sotalolo solo senza cardiopatia significativa.",
   "pastMedicalHistory": "Infarto pregresso, non scompenso grave. Nessun infarto acuto in corso. Nessuna dialisi. Nessun ICD già impiantato. Lucido, digiuno, rischio di sedazione basso.",
-  "presentation": "QRS largo regolare, tollerato, cardiopatia già nota. ESC 2022: cardioversione di prima linea nella TV sostenuta tollerata se il rischio di anestesia o sedazione è basso. La flecainide non è per chi ha una cardiopatia significativa. Il 2 mg/kg del PDF è la dose del test per la sindrome di Brugada, non la cura di questa tachicardia.",
+  "presentation": "Matteo, 63 anni, in pronto soccorso, ha il cuore che corre ma è sveglio e la pressione regge. Chiede di sapere che medicina gli danno. Se serve la scossa, vuole che gliela spieghino prima.",
   "redHerrings": [
     "In borsa ha una vecchia ricetta di flecainide prescritta anni fa per extrasistoli, prima dell'infarto."
   ],
   "timeLimitMinutes": 30,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono Matteo, ho 63 anni. Il cuore corre forte ma sono sveglio e la pressione regge. Ho avuto un infarto anni fa. Non datemi una medicina vecchia senza dirmi che cos'è. Se serve la scossa, spiegatemela prima.",
+  "patientPrompt": "Sono Matteo, ho 63 anni. Il cuore corre forte ma sono sveglio e la pressione regge. Anni fa ho già avuto un problema al cuore. Non datemi una medicina vecchia senza dirmi che cos'è. Se serve la scossa, spiegatemela prima.",
   "correctSolution": "Cardioversione elettrica come prima linea, perché la TV sostenuta è tollerata e il rischio di anestesia o sedazione è basso. Consenso: è lucido e stabile. Non flecainide, ajmalina o sotalolo: si considerano solo in assenza di cardiopatia significativa, e lui ha un infarto pregresso. Non i 2 mg/kg in 10 minuti: nel PDF sono la dose del test con flecainide, come per l'ajmalina, non lo schema per spegnere questa TV. La procainamide endovena si può considerare nella TV tollerata con cardiopatia nota o sospetta, ma non nello scompenso grave, nell'infarto acuto e nell'uremia terminale, e spesso non è disponibile in Europa: non sostituisce la cardioversione quando il rischio di sedazione è basso. Il brano non indica i joule. Niente ICD prima di terminare la tachicardia. Niente dose di diuretico presa da una guida sullo scompenso che in cartella non c'è.",
   "goldStandardPath": [
     "ecg",

@@ -1,8 +1,8 @@
 {
   "id": "EMAT-016",
   "code": "EMAT-016",
-  "title": "LLC da trattare: prima del(17p), TP53 e IGHV",
-  "description": "Emoglobina scesa sotto 100 g/L e perdita di peso superiore al 10% in sei mesi. E' malattia attiva. Prima della terapia si valutano del(17p), TP53 e IGHV. Una piastrinopenia stabile, da sola, non obbliga a trattare.",
+  "title": "Donna in reparto con stanchezza e calo di peso",
+  "description": "Carla è in reparto. È stanca e ha perso peso, più del 10 per cento in sei mesi. L'emoglobina è scesa sotto 100 g/L. Chiede gli esami che servono a scegliere la cura, prima di iniziare.",
   "difficulty": "HARD",
   "specialty": "ematologia",
   "specialtyLabel": "Ematologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "ESMO LLC 2020",
   "diagnosis": "L'emoglobina sotto 100 g/L e il dimagramento documentano l'indicazione. Il farmaco si sceglie dopo del(17p), TP53 e IGHV. Non si parte prima. Non si fa una PET per 'confermare' l'indicazione.",
   "pastMedicalHistory": "Donna di 71 anni, Binet C, emoglobina 92 g/L in discesa, calo ponderale 12% in sei mesi, piastrine 130.",
-  "presentation": "Propongono di iniziare subito, senza i geni, perche' 'tanto si usa un nuovo farmaco'.",
+  "presentation": "Carla, in reparto, è stanca e dimagrita. L'emoglobina è sotto 100 g/L. Chiede gli esami utili a scegliere la cura prima di partire.",
   "redHerrings": [
     "Terapia senza TP53.",
     "PET per l'indicazione.",

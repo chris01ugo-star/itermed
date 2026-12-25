@@ -1,8 +1,8 @@
 {
   "id": "NEURO-001",
   "code": "NEURO-001",
-  "title": "Ictus a 90 minuti: farmaco endovena prima di angio e risonanza",
-  "description": "Marco, 67 anni, emiplegia destra e afasia da 90 minuti, ultimo momento di benessere certo. TC encefalo senza sangue. Non e in antiaggreganti. Pesa 78 kg. Glicemia 168 mg/dL. Capace di capire e di rifiutare un atto.",
+  "title": "Uomo di 67 anni che da 90 minuti non muove il lato destro e non parla",
+  "description": "Marco, 67 anni, da 90 minuti non muove bene il lato destro e non riesce a parlare. L'ultimo momento in cui stava bene è certo. La TAC della testa non mostra sangue. Non prende farmaci per il sangue.",
   "difficulty": "HARD",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "linne guida ictus aha.pdf; linee guida iso spread.pdf; RM paganti; 61302046_est.pdf",
   "diagnosis": "Ictus ischemico acuto entro 4,5 ore. La classe 1 AHA indica tenecteplase 0,25 mg/kg (massimo 25 mg) oppure alteplase 0,9 mg/kg, senza ritardare per angio-TC, angio-RM o perfusione. ISO-SPREAD: se e eleggibile alla trombolisi endovena, la riperfusione endoarteriosa non la sostituisce; il dosaggio universale richiamato per l'alteplase e 0,9 mg/kg, non 0,6, perche non e nel sottogruppo pretrattato con antiaggreganti.",
   "pastMedicalHistory": "Ipertensione. Nessun antiaggregante e nessun anticoagulante. Nessun intervento recente riferito. Vive con la moglie, che chiede esami e un sondino.",
-  "presentation": "Esordio testimoniato da 90 minuti. Non parla frasi, muove poco il braccio destro, comprende il rifiuto con un cenno. TC senza emorragia. Non e il quadro del risveglio con ora ignota.",
+  "presentation": "Marco, 67 anni, in pronto soccorso, da 90 minuti non parla a frasi e muove poco il braccio destro. Comprende e può rifiutare. La TAC non mostra sangue.",
   "redHerrings": [
     "La moglie chiede la risonanza encefalo prima di ogni farmaco.",
     "Qualcuno propone tenecteplase 0,4 mg/kg."

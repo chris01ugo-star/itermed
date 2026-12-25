@@ -1,8 +1,8 @@
 {
   "id": "INTMED-024",
   "code": "INTMED-024",
-  "title": "Uomo di 81 anni con polmonite al settimo giorno di ricovero",
-  "description": "Antonio, 81 anni, ricoverato da sette giorni per un altro motivo, sviluppa febbre, tosse e un infiltrato nuovo. Non è in ventilazione. DRIP score sotto 4. Nessun fattore specifico per MRSA: niente dialisi, niente influenza recente, niente MRSA precedente. Nessuna allergia alle betalattamine. Tampone influenzale negativo. Parametri: PA 110/68 mmHg, FC 104 bpm, FR 24 atti/min, SpO2 93% in aria, temperatura 38.4°C. Ha dolore toracico.",
+  "title": "Uomo di 81 anni con febbre e tosse al settimo giorno di ricovero",
+  "description": "Antonio, 81 anni, è ricoverato da sette giorni per un altro motivo. Ora ha febbre, tosse e un'ombra nuova alla radiografia. Non è attaccato al respiratore. Ha dolore al petto quando tossisce.",
   "difficulty": "MEDIUM",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -17,7 +17,7 @@
   "guidelineRef": "PGSGQ129-Diagnosi-e-trattamento-polmoniti.pdf",
   "diagnosis": "HAP non da ventilatore, oltre 5 giorni: schema del punto 4 senza macrolide. Il punto 4 è piperacillina-tazobactam 4,5 g per 3-4 volte, in infusione di 3-4 ore, oppure ceftazidime o cefepime, senza aggiungere il macrolide. La levofloxacina del ricoverato per CAP è solo se c'è allergia a tutte le betalattamine. Vancomicina o linezolid solo con i fattori MRSA, che non ci sono. Oseltamivir no: il tampone è negativo.",
   "pastMedicalHistory": "Ricovero in corso dal giorno 7. Non ventilato. DRIP inferiore a 4. Nessun fattore MRSA. Nessuna allergia alle betalattamine. Influenza esclusa.",
-  "presentation": "Polmonite che compare in ospedale dopo 5 giorni. Il protocollo distingue la CAP e, per la HAP, toglie il macrolide. Oltre 5 giorni rimanda al punto 4 senza macrolide.",
+  "presentation": "Antonio, 81 anni, in reparto da sette giorni, ha febbre nuova e dolore al petto quando tossisce. Chiede quale medicina cambia rispetto a chi arriva da casa.",
   "redHerrings": [
     "Un collega propone la stessa amoxicillina orale della CAP dimessa dal DEA, più azitromicina."
   ],

@@ -1,8 +1,8 @@
 {
   "id": "INTMED-006",
   "code": "INTMED-006",
-  "title": "Uomo di 72 anni con riacutizzazione di BPCO e acidosi",
-  "description": "Luigi, 72 anni, fumatore, BPCO nota, arriva in pronto soccorso dispnoico da tre giorni, con più tosse. L'espettorato non è purulento. Parla a parole, usa i muscoli accessori. Parametri: PA 146/84 mmHg, FC 110 bpm, FR 28 atti/min, SpO2 88% in aria, temperatura 36.8°C. Emogas: pH 7,30, PaCO2 52 mmHg. Eosinofili non elevati. Ha una DAT, con fiduciario, che rifiuta l'intubazione e accetta la ventilazione non invasiva.",
+  "title": "Uomo di 72 anni con affanno da tre giorni in pronto soccorso",
+  "description": "Luigi, 72 anni, fumatore, arriva in pronto soccorso con più affanno e più tosse da tre giorni. Il catarro non è colorato. Parla a parole e usa i muscoli del collo. Ha scritto che non vuole il tubo.",
   "difficulty": "MEDIUM",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -16,7 +16,7 @@
   "guidelineRef": "GOLD_Pocket_Guide_2026.pdf; allegato115290.pdf",
   "diagnosis": "Riacutizzazione con insufficienza respiratoria ipercapnica. Indicata la NIV. I corticosteroidi sistemici durano 5 giorni. Gli antibiotici non sono indicati: manca l'espettorato purulento e non è ancora in ventilazione. Le metilxantine non si usano. La DAT rifiuta l'intubazione.",
   "pastMedicalHistory": "BPCO. Fumo attivo. Nessuna polmonite clinica descritta. Eosinofili ematici non elevati. DAT valide che rifiutano l'intubazione e accettano la NIV. Fiduciario indicato.",
-  "presentation": "Dispnea in aumento, tachipnea e tachicardia, espettorato non purulento. pH arterioso 7,30 e PaCO2 52 mmHg: criterio di NIV. Non è una controindicazione alla NIV.",
+  "presentation": "Luigi, 72 anni, in pronto soccorso, ha affanno in aumento e parla a parole. Ha già detto che non vuole il tubo in gola. La maschera, se serve, la accetta.",
   "redHerrings": [
     "Il figlio chiede «la flebo di teofillina, come anni fa»."
   ],
