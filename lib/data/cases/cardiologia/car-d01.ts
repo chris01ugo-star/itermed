@@ -272,7 +272,7 @@ export const CAR_D01: ClinicalCase = {
     },
     {
       examId: "dapt",
-      name: "DAPT immediata (Aspirina + Ticagrelor) prima di Angio-TC / Eco",
+      name: "DAPT immediata (Acido acetilsalicilico + Ticagrelor) prima di Angio-TC / Eco",
       level: "III",
       mandatory: false,
       inappropriate: true,

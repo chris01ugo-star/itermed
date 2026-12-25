@@ -2,7 +2,7 @@
   "id": "GERIA-014",
   "code": "GERIA-014",
   "title": "Caduta in paziente anticoagulato",
-  "description": "Luigi Romano, 82 anni, in apixaban, è caduto, ha un ematoma dello scalpo, è lucido, la TC dopo la caduta è negativa, nessun segno focale. Assume anche ibuprofene da una settimana per la schiena. Beers: in chi è anticoagulato, FANS e aspirina possono prolungare il sanguinamento. Il ketorolac è da evitare nell'anziano. La prevenzione della caduta è la revisione dei farmaci che aumentano le cadute e l'ambiente, non l'Aloperidolo e non le sponde abituali. Una seconda TC, da lucido e senza segno nuovo, non è il passo successivo.",
+  "description": "Luigi Romano, 82 anni, in apixaban, è caduto, ha un ematoma dello scalpo, è lucido, la TC dopo la caduta è negativa, nessun segno focale. Assume anche ibuprofene da una settimana per la schiena. Beers: in chi è anticoagulato, FANS e acido acetilsalicilico possono prolungare il sanguinamento. Il ketorolac è da evitare nell'anziano. La prevenzione della caduta è la revisione dei farmaci che aumentano le cadute e l'ambiente, non l'Aloperidolo e non le sponde abituali. Una seconda TC, da lucido e senza segno nuovo, non è il passo successivo.",
   "difficulty": "MEDIUM",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -51,7 +51,7 @@
         "ibuprofene",
         "apixaban"
       ],
-      "rationale": "Beers segnala il rischio di sanguinamento di FANS e aspirina in chi è anticoagulato."
+      "rationale": "Beers segnala il rischio di sanguinamento di FANS e acido acetilsalicilico in chi è anticoagulato."
     },
     {
       "id": "aq-tc",
@@ -81,7 +81,7 @@
     {
       "chunkId": "geria-014-beers",
       "source": "Criteri di Beers, coagulazione e ketorolac",
-      "quote": "Nei disturbi della coagulazione o in terapia anticoagulante, aspirina, FANS, dipiridamolo, ticlopidina e clopidogrel possono prolungare il sanguinamento. Il ketorolac andrebbe evitato nell'anziano."
+      "quote": "Nei disturbi della coagulazione o in terapia anticoagulante, acido acetilsalicilico, FANS, dipiridamolo, ticlopidina e clopidogrel possono prolungare il sanguinamento. Il ketorolac andrebbe evitato nell'anziano."
     },
     {
       "chunkId": "geria-014-bellelli",

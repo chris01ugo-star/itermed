@@ -23,7 +23,7 @@ const KILLER_SWITCH_CAP = 17.9;
  * NOT against free-text rationales (avoids stroke/ACS keyword false positives).
  */
 const FATAL_LIFE_SAVING_ACTION_PATTERN =
-  /tc\s*encefal|tac\s*encefal|angio[\s-]?tc|rm\s*encefal|fibrinol|rt[\s-]?pa|alteplase|trombol|perfus(?:ione)?\s*coronar|pci\s*primar|angioplast(?:ica)?\s*primar|ecg\s*12|aspirina|asa\s*carico|doppio\s*antiaggreg|defibrill|rcp\s*avanzat|intubaz|via\s*aerea|adrenalina|epinefrina|adrenalina\s*im/i;
+  /tc\s*encefal|tac\s*encefal|angio[\s-]?tc|rm\s*encefal|fibrinol|rt[\s-]?pa|alteplase|trombol|perfus(?:ione)?\s*coronar|pci\s*primar|angioplast(?:ica)?\s*primar|ecg\s*12|aspirina|acetilsalicilico|asa\s*carico|doppio\s*antiaggreg|defibrill|rcp\s*avanzat|intubaz|via\s*aerea|adrenalina|epinefrina|adrenalina\s*im/i;
 
 const FATAL_ALLERGY_DRUG_ACTION_PATTERN =
   /allerg|anafil|controindicazion[ei].{0,40}farmac|farmaco.{0,40}controindic/i;

@@ -2,6 +2,8 @@
  * Structured prescription log injected into chat / rawTrace for LLM evaluation.
  */
 
+import { visibleMedicationName } from "@/lib/medications/dci";
+
 export const PRESCRIPTION_TRACE_PREFIX = "[AZIONE_MEDICA: PRESCRIZIONE]";
 
 /** Hidden clinician-action log. Kept in the chat array for the patient model, not shown in the UI. */
@@ -78,9 +80,10 @@ export function formatSsnPrice(price: number): string {
 
 /** Canonical chronological log line sent to the evaluation LLM / rawTrace. */
 export function formatPrescriptionTrace(med: PrescriptionMedicationFields): string {
+  const name = visibleMedicationName(med.commercialName, med.activeIngredient);
   return (
-    `${PRESCRIPTION_TRACE_PREFIX} L'utente ha prescritto ${med.commercialName.trim()} ` +
-    `(${med.activeIngredient.trim()}) ${med.dosageForm.trim()} - ` +
+    `${PRESCRIPTION_TRACE_PREFIX} L'utente ha prescritto ${name} ` +
+    `${med.dosageForm.trim()} - ` +
     `Via: ${med.route.trim()} - Posologia: ${med.posology.trim()} - ` +
     `Costo SSN impattato: ${formatSsnPrice(med.price)}€.`
   );
@@ -106,17 +109,19 @@ export function parseSessionPrescriptions(raw: unknown): SessionPrescription[] {
     if (!Number.isFinite(price)) continue;
     const posology =
       typeof r.posology === "string" && r.posology.trim() ? r.posology.trim() : "n.p.";
+    const dci = visibleMedicationName(r.commercialName, String(r.activeIngredient));
     const fields = {
-      commercialName: r.commercialName.trim(),
-      activeIngredient: String(r.activeIngredient).trim(),
+      commercialName: dci,
+      activeIngredient: dci || String(r.activeIngredient).trim(),
       dosageForm: String(r.dosageForm).trim(),
       price,
       route,
       posology,
     };
+    const storedTrace = typeof r.trace === "string" ? r.trace.trim() : "";
     const trace =
-      typeof r.trace === "string" && r.trace.trim()
-        ? r.trace.trim()
+      storedTrace && !storedTrace.toLowerCase().includes(r.commercialName.trim().toLowerCase())
+        ? storedTrace
         : formatPrescriptionTrace(fields);
     out.push({
       id: r.id.trim(),

@@ -1,5 +1,6 @@
 import type { Prisma } from "@prisma/client";
 import { resolveAifaBand, type AifaBand } from "@/lib/medications/aifa-band";
+import { visibleMedicationName } from "@/lib/medications/dci";
 import { getPrismaClient } from "@/lib/prisma";
 
 export type MedicationListItem = {
@@ -42,10 +43,12 @@ function medicationDelegate(): MedicationDelegate | null {
 }
 
 function toListItem(row: MedicationRow): MedicationListItem {
+  const activeIngredient = visibleMedicationName(row.commercialName, row.activeIngredient);
   return {
     id: row.id,
-    commercialName: row.commercialName,
-    activeIngredient: row.activeIngredient,
+    // Public catalog label is the Italian DCI. The stored commercial name stays a search key.
+    commercialName: activeIngredient,
+    activeIngredient,
     dosageForm: row.dosageForm,
     price: Number(row.price),
     category: row.category,
@@ -101,6 +104,10 @@ async function listMedicationsRaw(filters?: {
               OR "activeIngredient" ILIKE ${pattern}
               OR "dosageForm" ILIKE ${pattern}
               OR category ILIKE ${pattern}
+              OR EXISTS (
+                SELECT 1 FROM unnest(COALESCE("searchAliases", ARRAY[]::text[])) AS alias
+                WHERE alias ILIKE ${pattern}
+              )
             )
           ORDER BY category ASC, "commercialName" ASC
           LIMIT ${take}
@@ -116,6 +123,10 @@ async function listMedicationsRaw(filters?: {
              OR "activeIngredient" ILIKE ${pattern}
              OR "dosageForm" ILIKE ${pattern}
              OR category ILIKE ${pattern}
+             OR EXISTS (
+               SELECT 1 FROM unnest(COALESCE("searchAliases", ARRAY[]::text[])) AS alias
+               WHERE alias ILIKE ${pattern}
+             )
           ORDER BY category ASC, "commercialName" ASC
           LIMIT ${take}
         `,
@@ -141,6 +152,10 @@ async function listMedicationsRaw(filters?: {
       `,
     );
   } catch (error) {
+    const msg = error instanceof Error ? error.message : String(error);
+    if (/searchAliases/i.test(msg)) {
+      return listMedicationsRawWithoutAliases(filters);
+    }
     if (!isUnknownAifaBandSelect(error)) throw error;
     return mapRawRows(
       await prisma.$queryRaw`
@@ -151,6 +166,39 @@ async function listMedicationsRaw(filters?: {
       `,
     );
   }
+}
+
+async function listMedicationsRawWithoutAliases(filters?: {
+  q?: string;
+  category?: string;
+  take?: number;
+}): Promise<MedicationRow[]> {
+  const prisma = getPrismaClient();
+  const take = Math.min(Math.max(filters?.take ?? 40, 1), 80);
+  const q = filters?.q?.trim() ?? "";
+  const pattern = q ? `%${q}%` : null;
+  if (!pattern) {
+    return mapRawRows(
+      await prisma.$queryRaw`
+        SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand"
+        FROM "Medication"
+        ORDER BY category ASC, "commercialName" ASC
+        LIMIT ${take}
+      `,
+    );
+  }
+  return mapRawRows(
+    await prisma.$queryRaw`
+      SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand"
+      FROM "Medication"
+      WHERE "commercialName" ILIKE ${pattern}
+         OR "activeIngredient" ILIKE ${pattern}
+         OR "dosageForm" ILIKE ${pattern}
+         OR category ILIKE ${pattern}
+      ORDER BY category ASC, "commercialName" ASC
+      LIMIT ${take}
+    `,
+  );
 }
 
 async function getMedicationByIdRaw(id: string): Promise<MedicationRow | null> {
@@ -185,7 +233,7 @@ export async function listMedications(filters?: {
   take?: number;
 }): Promise<MedicationListItem[]> {
   const delegate = medicationDelegate();
-  if (!delegate) {
+  if (!delegate || filters?.q?.trim()) {
     return (await listMedicationsRaw(filters)).map(toListItem);
   }
 
@@ -193,16 +241,6 @@ export async function listMedications(filters?: {
 
   if (filters?.category?.trim()) {
     where.category = { equals: filters.category.trim(), mode: "insensitive" };
-  }
-
-  if (filters?.q?.trim()) {
-    const q = filters.q.trim();
-    where.OR = [
-      { commercialName: { contains: q, mode: "insensitive" } },
-      { activeIngredient: { contains: q, mode: "insensitive" } },
-      { dosageForm: { contains: q, mode: "insensitive" } },
-      { category: { contains: q, mode: "insensitive" } },
-    ];
   }
 
   try {

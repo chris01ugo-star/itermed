@@ -27,6 +27,7 @@ export type ClinicalMatrixView = {
   therapies?: {
     prescribed?: Array<{
       commercialName: string;
+      activeIngredient?: string;
       route?: string;
       posology?: string;
       price?: number;
@@ -131,7 +132,7 @@ export function ClinicalMatrixPanel({ matrix }: { matrix: ClinicalMatrixView }) 
           <MatrixList
             done={(matrix.therapies?.prescribed ?? []).map(
               (rx) =>
-                `${rx.commercialName} · ${rx.route || "via n.d."} · ${rx.posology || "posologia n.d."} · SSN ${Number(rx.price ?? 0).toFixed(2)}€`,
+                `${rx.activeIngredient || rx.commercialName} · ${rx.route || "via n.d."} · ${rx.posology || "posologia n.d."} · SSN ${Number(rx.price ?? 0).toFixed(2)}€`,
             )}
             missing={matrix.therapies?.omittedIndicated ?? []}
             doneLabel="Farmaci prescritti"

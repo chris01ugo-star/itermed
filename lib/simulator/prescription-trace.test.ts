@@ -24,8 +24,9 @@ describe("prescription-trace", () => {
     });
     assert.equal(
       line,
-      "[AZIONE_MEDICA: PRESCRIZIONE] L'utente ha prescritto Lasix (Furosemide) compresse 25mg - Via: orale - Posologia: 1 cp ogni 12 ore - Costo SSN impattato: 1.76€.",
+      "[AZIONE_MEDICA: PRESCRIZIONE] L'utente ha prescritto Furosemide compresse 25mg - Via: orale - Posologia: 1 cp ogni 12 ore - Costo SSN impattato: 1.76€.",
     );
+    assert.doesNotMatch(line, /Lasix/i);
     assert.equal(isPrescriptionTrace(line), true);
   });
 
@@ -45,6 +46,9 @@ describe("prescription-trace", () => {
     ]);
     assert.equal(parsed.length, 1);
     assert.equal(parsed[0]?.posology, "1 cp ogni 12 ore");
+    assert.equal(parsed[0]?.commercialName, "Apixaban");
+    assert.equal(parsed[0]?.activeIngredient, "Apixaban");
+    assert.doesNotMatch(parsed[0]?.trace ?? "", /Eliquis/i);
     assert.match(parsed[0]?.trace ?? "", /Via: orale - Posologia: 1 cp ogni 12 ore/);
     const merged = mergePrescriptionTracesIntoChat(
       [{ role: "user", content: "Come sta?" }],

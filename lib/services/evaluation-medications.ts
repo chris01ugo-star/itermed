@@ -1,4 +1,5 @@
 import type { TherapyDrugSpec, TherapyMatrix } from "@/lib/data/cases/types";
+import { visibleMedicationName } from "@/lib/medications/dci";
 import type { SessionPrescription } from "@/lib/simulator/prescription-trace";
 
 /**
@@ -488,11 +489,7 @@ function prescriptionHaystack(rx: PrescriptionLike): string {
 }
 
 function prescriptionLabel(rx: PrescriptionLike): string {
-  const name = rx.commercialName.trim();
-  const ingredient = rx.activeIngredient.trim();
-  return ingredient && ingredient.toLowerCase() !== name.toLowerCase()
-    ? `${name} (${ingredient})`
-    : name;
+  return visibleMedicationName(rx.commercialName, rx.activeIngredient);
 }
 
 function needlesFor(target: DrugTarget): string[] {
@@ -542,10 +539,7 @@ function safeMedicationEuro(value: unknown): number {
 }
 
 function medicationName(rx: PricedPrescription): string {
-  const name = rx.commercialName.trim();
-  const ingredient = rx.activeIngredient.trim();
-  if (!ingredient || ingredient.toLowerCase() === name.toLowerCase()) return name || rx.id;
-  return `${name} (${ingredient})`;
+  return visibleMedicationName(rx.commercialName, rx.activeIngredient) || rx.id;
 }
 
 /**

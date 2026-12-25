@@ -177,6 +177,45 @@ describe("evaluateTherapyAppropriateness", () => {
     assert.equal(result.indicatedMet, 1);
     assert.equal(result.wrongDosage.length, 0);
     assert.equal(result.score, 100);
+    assert.equal(result.correct[0]?.matchedPrescription, "Furosemide");
+  });
+
+  it("matches amoxicillin combinations written with slash or plus", () => {
+    const matrix = {
+      therapyMatrix: {
+        indicated: [
+          {
+            id: "amox-clav",
+            label: "Amoxicillina/Acido clavulanico",
+            aliases: ["amoxicillina", "acido clavulanico", "augmentin"],
+          },
+        ],
+      },
+    };
+    const slash = evaluateTherapyAppropriateness({
+      baselineExamFindings: matrix,
+      prescriptions: [
+        rx({
+          id: "amox",
+          commercialName: "Amoxicillina/Acido clavulanico",
+          activeIngredient: "Amoxicillina/Acido clavulanico",
+        }),
+      ],
+    });
+    const plus = evaluateTherapyAppropriateness({
+      baselineExamFindings: matrix,
+      prescriptions: [
+        rx({
+          id: "amox-plus",
+          commercialName: "Amoxicillina + Acido clavulanico",
+          activeIngredient: "Amoxicillina + Acido clavulanico",
+        }),
+      ],
+    });
+    assert.equal(slash.indicatedMet, 1);
+    assert.equal(plus.indicatedMet, 1);
+    assert.equal(slash.correct[0]?.matchedPrescription, "Amoxicillina/Acido clavulanico");
+    assert.doesNotMatch(slash.correct[0]?.matchedPrescription ?? "", /Augmentin/i);
   });
 
   it("counts a right drug with the wrong dropdown posology as half a match", () => {
