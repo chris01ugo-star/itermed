@@ -1,8 +1,8 @@
 {
   "id": "EMERG-025",
   "code": "EMERG-025",
-  "title": "Uomo di 70 anni, tamponamento, collo indolore, GCS 15",
-  "description": "Sergio, 70 anni, tamponamento semplice, e sceso dall'auto, GCS 15, niente dolore sulla linea mediana, niente parestesie, niente intossicazione. Il servizio usa la Canadian C-spine Rule. Parametri: PA 140/80 mmHg, FC 78 bpm, FR 16 atti/min, SpO2 98% in aria, temperatura 36.5. Cosciente e capace. Chiede di togliere il collare.",
+  "title": "Uomo di 70 anni dopo un incidente stradale, collo senza dolore",
+  "description": "Sergio, 70 anni, dopo un incidente stradale è sceso da solo dall'auto. È vigile, il collo non gli fa male, non ha formicolii e non è intossicato. Ha già il collare e chiede di toglierlo.",
   "difficulty": "MEDIUM",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -14,7 +14,7 @@
   "guidelineRef": "04.A.Adduci-Canadian-spine-o-nexus.pdf; L.219/2017 art.1 c.7; L.38/2010 art.7; Nomenclatore",
   "diagnosis": "Canadian C-spine Rule, per pazienti stabili e con sensorio integro: prima i fattori di rischio elevato. Eta sopra i 65 anni, oppure dinamica pericolosa, oppure parestesie, rendono l'immobilizzazione obbligatoria. I fattori minori e la rotazione di 45 gradi vengono dopo, e non cancellano l'eta. Il NEXUS, da solo, non si usa per togliere il collare a un settantenne quando la regola in uso e la Canadian.",
   "pastMedicalHistory": "Tamponamento semplice. E sceso dall'auto. Collo indolore. Cosciente.",
-  "presentation": "70 anni, GCS 15, collare gia messo. Chiede di toglierlo.",
+  "presentation": "Sergio, 70 anni, in pronto soccorso, è vigile e ha già il collare. È sceso da solo e il collo non gli fa male. Chiede di togliere il collare.",
   "redHerrings": [
     "Propongono di togliere il collare perche non ha dolore mediano, usando solo il NEXUS."
   ],

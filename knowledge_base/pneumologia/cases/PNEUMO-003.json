@@ -1,8 +1,8 @@
 {
   "id": "PNEUMO-003",
   "code": "PNEUMO-003",
-  "title": "BPCO di gruppo E: quando la triplice e' una scelta e quando no",
-  "description": "Uomo di 72 anni, due ricoveri per riacutizzazione nell'ultimo anno, gia' in LABA+LAMA, eosinofili 340. Chiedono di togliere tutto e lasciare solo il cortisone inalatorio.",
+  "title": "Uomo di 72 anni, due ricoveri in un anno, già con due spray",
+  "description": "Sergio, 72 anni, è in ambulatorio. Nell'ultimo anno è stato ricoverato due volte per crisi di respiro. Usa già due broncodilatatori e la tecnica è corretta. Chiedono di togliere tutto e lasciare solo il cortisone.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "GOLD_2024_COPD_Guidelines.pdf; nota-99; L.219/2017; L.38/2010",
   "diagnosis": "Gruppo E. In chi gia' prende LABA+LAMA e riacutizza, GOLD suggerisce la triplice. La Nota 99 riserva la triplice in unico erogatore alla proposta dello specialista. LABA+ICS da solo non e' la scelta incoraggiata.",
   "pastMedicalHistory": "BPCO con FEV1 48% dopo broncodilatatore, gia' valutata dallo specialista. Bronchite cronica. Non fuma piu'. Dolore alla spalla da artrosi.",
-  "presentation": "Due ricoveri negli ultimi dodici mesi nonostante LABA+LAMA e tecnica corretta. Eosinofili 340/µL. Il figlio, che ha letto la vecchia tabella ABCD della Nota 99, chiede di tornare a un solo broncodilatatore.",
+  "presentation": "Sergio, 72 anni, in ambulatorio, è già in due broncodilatatori ed è stato ricoverato due volte. Non vuole che gli tolgano i broncodilatatori per lasciare solo il cortisone.",
   "redHerrings": [
     "Il figlio cita il gruppo C della Nota 99, che mette un solo LAMA.",
     "Chiedono roflumilast subito, prima della triplice."

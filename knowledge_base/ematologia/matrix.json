@@ -109,7 +109,7 @@
   },
   {
     "id": "EMAT-013",
-    "title": "DLBCL: R-CHOP ogni 21 giorni, per 6-8 cicli",
+    "title": "Donna in reparto con una massa dolente",
     "condition": "DLBCL di nuova diagnosi, malattia FDG-avida",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",
@@ -118,7 +118,7 @@
   },
   {
     "id": "EMAT-014",
-    "title": "Linfoma non avido: la risposta si puo' leggere con la TAC, non con la PET",
+    "title": "Uomo in ambulatorio per un controllo dopo la cura",
     "condition": "Linfoma non avido per FDG, valutazione di risposta",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",
@@ -136,7 +136,7 @@
   },
   {
     "id": "EMAT-016",
-    "title": "LLC da trattare: prima del(17p), TP53 e IGHV",
+    "title": "Donna in reparto con stanchezza e calo di peso",
     "condition": "LLC con malattia attiva documentata",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",
@@ -163,7 +163,7 @@
   },
   {
     "id": "EMAT-019",
-    "title": "MGUS: sotto 30 g/L, plasmacellule sotto il 10%, niente CRAB",
+    "title": "Donna in ambulatorio con un picco piccolo agli esami",
     "condition": "Gammopatia monoclonale, non mieloma",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",
@@ -172,7 +172,7 @@
   },
   {
     "id": "EMAT-020",
-    "title": "Mieloma da biomarcatore: 60% di plasmacellule anche senza CRAB",
+    "title": "Uomo in reparto con mal di schiena e midollo molto ricco",
     "condition": "Mieloma multiplo definito dal biomarcatore, senza CRAB",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",
@@ -181,7 +181,7 @@
   },
   {
     "id": "EMAT-021",
-    "title": "Anemia cronica stabile a 9,1 g/dL: non si trasfonde",
+    "title": "Donna in reparto, stabile, con emoglobina 9,1 g/dL",
     "condition": "Anemia cronica stabile, Hb 9,1 g/dL",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",

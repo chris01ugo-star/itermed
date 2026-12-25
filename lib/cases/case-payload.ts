@@ -32,6 +32,7 @@ export const PLAY_SESSION_FORBIDDEN_KEYS = [
   "correctSolution",
   "diagnosis",
   "trueDiagnosis",
+  "condition",
   "anamnesisQuestions",
   "mandatoryExams",
   "inappropriateExams",
@@ -122,6 +123,9 @@ export function sanitizeBaselineForClient(raw: unknown): Record<string, unknown>
 
   for (const [key, value] of Object.entries(baseline)) {
     if (FORBIDDEN_KEY_SET.has(key)) continue;
+    // `category` on authored baselines is a catalog tag, not a chart field.
+    // Drop it so a pathology label cannot ride along into the play session.
+    if (key === "category") continue;
     if (key === "stressProfile") {
       const stress = sanitizeStressProfileForClient(value);
       if (stress) out.stressProfile = stress;

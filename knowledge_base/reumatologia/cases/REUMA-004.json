@@ -1,8 +1,8 @@
 {
   "id": "REUMA-004",
   "code": "REUMA-004",
-  "title": "Lupus eritematoso sistemico",
-  "description": "Chiara Romano, 29 anni, ha rash malare, fotosensibilità, aftosi e artralgie da due mesi, con urine schiumose. Il percorso è ANA e poi anti-DNA e complemento, lo stick urinario, e l'idrossiclorochina con una contraccezione esplicita prima di qualunque immunosoppressore teratogeno. Il test genetico esteso è la trappola economica.",
+  "title": "Donna di 29 anni con macchie sul viso, aft e urine schiumose",
+  "description": "Chiara Romano, 29 anni, è in ambulatorio. Da due mesi ha macchie sul viso, fastidio al sole, aft in bocca e dolori alle articolazioni. Le urine fanno schiuma. Ha paura di un esame genetico costoso.",
   "difficulty": "HARD",
   "specialty": "reumatologia",
   "specialtyLabel": "Reumatologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "LES — idrossiclorochina, contraccezione prima di MTX o micofenolato, no NGS",
   "diagnosis": "Lupus eritematoso sistemico con impegno cutaneo e sospetto renale lieve. Idrossiclorochina e contraccezione. Non un pannello genetico.",
   "pastMedicalHistory": "Nessuna malattia nota. Fuma cinque sigarette. Non è incinta, ha rapporti non protetti. Non assume farmaci. Una fotosensibilità ogni estate, quest'anno anche afta e gonfiore delle dita. Nessuna trombosi. Famiglia senza lupus noto. Allergie: nessuna.",
-  "presentation": "Ha il rash sulle guance che risparmia il solco naso-labiale, e lo copre con il fondotinta. Se le si propone un test del DNA «completo» accetta perché ha paura di una malattia genetica. Se le si parla di gravidanza e di farmaci che non si possono prendere in gravidanza, si irrigidisce e poi ascolta.",
+  "presentation": "Chiara Romano, 29 anni, in ambulatorio, ha una macchia sulle guance che risparmia il solco del naso e la copre con il fondotinta. Le urine fanno schiuma.",
   "redHerrings": [
     "Chiede un test genetico perché un sito ha parlato di lupus ereditario.",
     "Le artralgie senza erosioni fanno pensare a una fibromialgia e si chiude il caso.",

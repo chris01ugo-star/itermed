@@ -1,6 +1,6 @@
 {
-  "title": "Paziente con segni di ipertensione portale in degenza",
-  "description": "Paziente in degenza con storia di epatopatia cronica, presenta segni di ipertensione portale.",
+  "title": "Uomo di 63 anni con pancia gonfia in reparto",
+  "description": "Nicola, 63 anni, è in reparto per un controllo del fegato. Da qualche tempo ha la pancia più grande e fa fatica a digerire. È preoccupato.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "emocromo",
@@ -93,7 +93,7 @@
   "guidelineRef": "EASL_Baveno_VII_Portal_Hypertension.pdf",
   "diagnosis": "Ipertensione portale",
   "pastMedicalHistory": "Epatopatia cronica, ipertensione arteriosa controllata con farmaci, storia di alcolismo moderato in passato.",
-  "presentation": "Nicola, un uomo di 63 anni, è stato ricoverato in reparto per una valutazione della sua condizione epatica. Da qualche tempo, ha notato un aumento della circonferenza addominale e una certa difficoltà nella digestione. È ansioso riguardo alla sua salute e ha difficoltà a seguire le indicazioni mediche, nonostante cerchi di fare del suo meglio. La sua rete sociale è limitata e spesso si sente solo, il che amplifica il suo stress. Recentemente ha avuto problemi di sonno, che contribuiscono alla sua ansia.",
+  "presentation": "Nicola, 63 anni, in reparto, ha notato la pancia più grande e digestione difficile. È ansioso e fa fatica a seguire le indicazioni.",
   "redHerrings": [
     "Dolore toracico occasionale, non correlato a sforzi fisici.",
     "Leggera dispnea durante gli sforzi, ma non in stato di riposo.",

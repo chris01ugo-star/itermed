@@ -1,8 +1,8 @@
 {
   "id": "INTMED-005",
   "code": "INTMED-005",
-  "title": "Ragazza di 24 anni con asma e il solo salbutamolo",
-  "description": "Sara, 24 anni, in ambulatorio è ansiosa. Ha asma noto, sintomi due o tre volte a settimana, e usa solo salbutamolo al bisogno. Nell'ultimo anno ha ritirato quattro bombolette. Non è in riacutizzazione oggi. Parametri: PA 118/72 mmHg, FC 82 bpm, FR 14 atti/min, SpO2 98% in aria, temperatura 36.4°C.",
+  "title": "Ragazza di 24 anni con fiato corto a giorni, in ambulatorio",
+  "description": "Sara, 24 anni, è in ambulatorio ed è ansiosa. Due o tre volte a settimana le manca il fiato e usa solo la bomboletta blu. Quest'anno ne ha finite quattro. Oggi non è in crisi.",
   "difficulty": "EASY",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -16,7 +16,7 @@
   "guidelineRef": "GINA_pocket_ita_2020.pdf",
   "diagnosis": "Asma che richiede un trattamento di controllo con corticosteroide inalatorio. GINA non consiglia più di iniziare con i soli SABA. Quattro bombolette in un anno sono un abuso associato a riacutizzazioni gravi.",
   "pastMedicalHistory": "Asma. Nessun ricovero. Nessuna terapia con ICS. Riferisce bruciore di stomaco solo se ne parla il medico; oggi non ha sintomi da reflusso.",
-  "presentation": "Sintomi non quotidiani, sollievo breve col salbutamolo, nessuna fase acuta in questo momento. Il problema è la terapia di fondo, non l'ossigeno.",
+  "presentation": "Sara, 24 anni, in ambulatorio, ha sintomi non quotidiani che passano in fretta con la bomboletta. Oggi non è in fase acuta. Chiede se la bomboletta da sola basta.",
   "redHerrings": [
     "Ha letto che un inibitore di pompa «cura l'asma» anche senza bruciore."
   ],

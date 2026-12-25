@@ -1,8 +1,8 @@
 {
   "id": "GERIA-017",
   "code": "GERIA-017",
-  "title": "Protocollo di contenzione per chi cammina",
-  "description": "Giuseppina Ferri, 84 anni, in reparto dopo una polmonite risolta, cammina di notte verso il bagno. Il turno applica a tutti le sponde e chiede Aloperidolo 2 mg/ml gocce in protocollo. Non è aggressiva, non ha deliri, il delirium si è risolto. Bellelli proscrive la contenzione. Il documento EBN la considera inaccettabile come risposta alle necessità istituzionali e ricorda che non previene le cadute. La raccomandazione 144 non è soddisfatta. La VMD in reparto medico è raccomandata per ridurre il ricovero in struttura, non per giustificare le fasce.",
+  "title": "Donna di 84 anni che di notte si alza per il bagno in reparto",
+  "description": "Giuseppina Ferri, 84 anni, è in reparto. Di giorno è lucida. Di notte si alza per andare in bagno. Il turno mette le sponde e propone delle gocce a chiunque si alzi. Lei non è aggressiva.",
   "difficulty": "MEDIUM",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -13,7 +13,7 @@
   "guidelineRef": "Bellelli; EBN 2008; LG VMD R5a.1; LG ISS rec. 144",
   "diagnosis": "Cammino notturno dopo delirium risolto. Non è indicata la contenzione né l'Aloperidolo 2 mg/ml gocce. Non si ripete la TC.",
   "pastMedicalHistory": "Polmonite trattata. Delirium risolto da 48 ore. Ipertensione. Nessuna demenza conclamata. Nessuna DAT. MMSE di ieri, da lucida, 24.",
-  "presentation": "Lucida di giorno, di notte cerca il bagno. Nessuna aggressività. Il protocollo di reparto prevede sponde e gocce per chiunque si alzi.",
+  "presentation": "Giuseppina Ferri, 84 anni, in reparto, di giorno è lucida e di notte cerca il bagno. Trova le sponde. Non vuole le gocce.",
   "redHerrings": [
     "Il protocollo sembra una copertura legale.",
     "Il cammino viene chiamato pericolo automatico.",

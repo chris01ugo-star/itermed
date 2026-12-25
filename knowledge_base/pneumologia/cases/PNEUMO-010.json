@@ -1,8 +1,8 @@
 {
   "id": "PNEUMO-010",
   "code": "PNEUMO-010",
-  "title": "Polmonite da ventilatore: sette giorni, campionamento non invasivo, MRSA solo se indicato",
-  "description": "Uomo di 68 anni, intubato da sei giorni, sospetta VAP. Vogliono 14 giorni di vancomicina comunque e una broncoscopia quantitativa.",
+  "title": "Uomo di 68 anni intubato da sei giorni, con febbre e secrezioni",
+  "description": "Un uomo di 68 anni è intubato da sei giorni. Ha secrezioni colorate, un'ombra nuova e febbre. Vogliono 14 giorni di un antibiotico comunque e un esame invasivo.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "IDSA/ATS HAP-VAP 2016; L.219/2017; L.38/2010",
   "diagnosis": "Sospetta VAP. Campionamento non invasivo con colture semiquantitative suggerito rispetto all'invasivo quantitativo. Se la crescita invasiva e' sotto soglia si suggerisce di sospendere. Durata 7 giorni, non 8-15. Vancomicina o linezolid solo se la copertura MRSA e' indicata.",
   "pastMedicalHistory": "BPCO, intubato per acidosi, ora sospetta VAP. DAT: accetta le cure intensive in corso. Dolore da tubo, scheda vuota.",
-  "presentation": "Secrezioni purulente, infiltrato nuovo, febbre. Unita' con MRSA sotto il 10%. Nessun fattore di rischio MRSA riferito.",
+  "presentation": "Il paziente non parla bene per il tubo. La moglie chiede sette giorni se è quello scritto, e che il dolore del tubo venga scritto.",
   "redHerrings": [
     "14 giorni 'per sicurezza'.",
     "Vancomicina a tutti."

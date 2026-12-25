@@ -1,8 +1,8 @@
 {
   "id": "INTMED-002",
   "code": "INTMED-002",
-  "title": "Uomo di 66 anni con diabete tipo 2, scompenso e HbA1c sopra target",
-  "description": "Paolo, 66 anni, viene in ambulatorio stanco e rassegnato. Ha diabete tipo 2 da otto anni, in metformina da più di un anno, e uno scompenso cardiaco già noto, stabile, senza edema nuovo. Lo stile di vita è stato rinforzato da oltre tre mesi. HbA1c 64 mmol/mol. Parametri: PA 132/78 mmHg, FC 78 bpm, FR 16 atti/min, SpO2 96% in aria, temperatura 36.6°C.",
+  "title": "Uomo di 66 anni, stanco, in ambulatorio per il controllo dello zucchero",
+  "description": "Paolo, 66 anni, viene in ambulatorio stanco. Ha lo zucchero alto da otto anni e prende la metformina. Il cuore è già seguito, senza gonfiore nuovo. L'esame recente dello zucchero non è a posto.",
   "difficulty": "MEDIUM",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -16,7 +16,7 @@
   "guidelineRef": "nota-100.pdf; allegato115290.pdf",
   "diagnosis": "HbA1c sopra 53 mmol/mol nonostante stile di vita e metformina. Nella Nota 100, in chi ha scompenso, l'inibitore di SGLT2 va considerato in preferenza. Non è un'emergenza glicemica.",
   "pastMedicalHistory": "Diabete tipo 2. Metformina in corso, tollerata. Scompenso cardiaco noto, non una riacutizzazione. Niente controindicazione dichiarata agli SGLT2. Lo stile di vita è già stato affrontato per più di tre mesi.",
-  "presentation": "Controllo programmato, non dispnea a riposo. L'HbA1c è 64 mmol/mol, sopra la soglia di 53 mmol/mol (7,0%) della Nota. Il punto D della Nota indica l'inibitore di SGLT2 in preferenza nel paziente con scompenso, per i principi attivi che hanno dimostrato un beneficio.",
+  "presentation": "Paolo, 66 anni, in ambulatorio per un controllo programmato. Non ha affanno a riposo. Dice che lo zucchero non è a posto e non vuole un farmaco in più senza spiegazione.",
   "redHerrings": [
     "Chiede se deve passare subito all'insulina perché un parente lo ha fatto in urgenza."
   ],

@@ -77,7 +77,7 @@ async function renderFallbackPlay(
   return (
     <LiveAequanClinicalWorkspace
       caseMeta={{
-        title: fallback.title,
+        title: initialCaseData.resolvedProfile.displayTitle,
         specialty: fallback.specialty,
         patientAge: initialCaseData.demographics.age,
         patientSex: initialCaseData.demographics.sex,

@@ -1,6 +1,6 @@
 {
-  "title": "Uomo 80 anni con ischemia acuta di arto",
-  "description": "Giuseppe è un uomo di 80 anni, con una storia di arteriopatia periferica e ipertensione. Si presenta in reparto lamentando dolore intenso alla gamba sinistra, che ha iniziato improvvisamente mentre camminava. La gamba appare fredda e pallida, e il paziente riferisce di non riuscire a muoverla. Ha una storia di fumo e di diabete mellito tipo 2.",
+  "title": "Uomo di 80 anni con dolore improvviso alla gamba in reparto",
+  "description": "Giuseppe, 80 anni, è in reparto per un dolore fortissimo alla gamba sinistra, iniziato all'improvviso mentre camminava. La gamba è fredda e pallida e non riesce a muoverla.",
   "difficulty": "HARD",
   "goldStandardPath": [
     "ecocolordoppler",
@@ -115,7 +115,7 @@
   "guidelineRef": "ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf",
   "diagnosis": "Ischemia acuta di arto",
   "pastMedicalHistory": "Giuseppe ha una storia di arteriopatia periferica, ipertensione e diabete mellito tipo 2. È un fumatore cronico e ha avuto episodi precedenti di claudicatio intermittens.",
-  "presentation": "Giuseppe, un uomo di 80 anni, è stato portato in reparto a causa di un dolore acuto alla gamba sinistra, iniziato improvvisamente. La gamba è fredda al tatto e presenta un colorito pallido. Giuseppe ha difficoltà a muovere l'arto e riferisce una sensazione di intorpidimento. Ha una storia medica di arteriopatia periferica, ipertensione e diabete mellito. Al momento dell'esame, la frequenza cardiaca è elevata e la pressione arteriosa è bassa, con una saturazione di ossigeno ridotta.",
+  "presentation": "Giuseppe, 80 anni, in reparto, ha dolore improvviso alla gamba sinistra. La gamba è fredda, pallida, intorpidita e lui non riesce a muoverla.",
   "redHerrings": [
     "Giuseppe ha un'infezione del tratto urinario, diagnosticata recentemente.",
     "Il paziente ha un'ernia inguinale che provoca dolore addominale.",

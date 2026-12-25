@@ -1,8 +1,8 @@
 {
   "id": "PNEUMO-008",
   "code": "PNEUMO-008",
-  "title": "Polmonite di comunita': sindrome, antibiotico empirico, niente PET",
-  "description": "Uomo di 67 anni, tosse nuova, febbre, infiltrato. Il testo estratto della guida ATS/IDSA non elenca una molecola: dice che l'eziologia manca in piu' della meta' dei casi e che l'antibiotico empirico e' giustificato. Il 17% di una casistica aveva una causa non infettiva.",
+  "title": "Uomo di 67 anni con tosse nuova, febbre e dolore al fianco",
+  "description": "Pietro, 67 anni, è in pronto soccorso. Da due giorni ha tosse, febbre, affanno e dolore al fianco. La radiografia mostra un'ombra nuova. Il figlio chiede la PET prima di ogni antibiotico.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "ATS/IDSA CAP 2019 (supplemento estratto); nomenclatore; L.219/2017; L.38/2010",
   "diagnosis": "Sindrome di CAP: infiltrato nuovo piu' almeno due tra tosse, espettorato, dispnea, dolore pleuritico, confusione, febbre, rantoli, leucocitosi. L'antibiotico empirico e' giustificato perche' la causa non si identifica in piu' della meta' dei casi. Non si inventa qui una molecola assente dal testo estratto.",
   "pastMedicalHistory": "Fumatore. Nessuna neutropenia da farmaci, nessun deficit immune congenito: la guida esclude quelli, non la comorbidita' dell'eta'. Dolore pleuritico.",
-  "presentation": "Da due giorni tosse, febbre, dispnea e dolore al fianco. La radiografia mostra un infiltrato nuovo. Il figlio chiede la PET prima di ogni antibiotico e di 'aspettare il germe'.",
+  "presentation": "Pietro, 67 anni, in pronto soccorso, ha febbre, tosse e dolore al fianco. Non vuole la PET e non vuole aspettare il nome del germe se si può partire.",
   "redHerrings": [
     "Vuole sospendere tutto finche' l'emocoltura non cresce.",
     "Propone warfarin perche' 'potrebbe essere fibrosi'."

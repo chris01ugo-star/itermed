@@ -1,7 +1,7 @@
 [
   {
     "id": "GASTRO-001",
-    "title": "Emorragia digestiva alta in uomo di 58 anni",
+    "title": "Uomo di 58 anni che ha vomitato sangue in pronto soccorso",
     "condition": "Emorragia digestiva alta acuta (UGIB) — stratificazione e EGDS urgente ESGE",
     "frequencyCategory": "HIGH",
     "difficulty": "INTERMEDIATE",
@@ -10,7 +10,7 @@
   },
   {
     "id": "GASTRO-002",
-    "title": "UGIB da FANS in donna di 74 anni",
+    "title": "Donna di 74 anni con vomito di sangue e feci scure in pronto soccorso",
     "condition": "Emorragia digestiva alta da lesione FANS — rianimazione, coagulazione, EGDS",
     "frequencyCategory": "HIGH",
     "difficulty": "BASE",
@@ -91,7 +91,7 @@
   },
   {
     "id": "GASTRO-014",
-    "title": "Colecistite acuta Tokyo TG18",
+    "title": "Uomo di 55 anni con dolore al fianco destro e febbricola in pronto soccorso",
     "condition": "Colecistite acuta — diagnosi e grading Tokyo Guidelines TG18",
     "frequencyCategory": "HIGH",
     "difficulty": "BASE",
@@ -118,7 +118,7 @@
   },
   {
     "id": "GASTRO-017",
-    "title": "Ipertensione portale in degenza (Baveno VII)",
+    "title": "Uomo di 63 anni con pancia gonfia in reparto",
     "condition": "Ipertensione portale — screening varici e profilassi Baveno VII",
     "frequencyCategory": "HIGH",
     "difficulty": "INTERMEDIATE",
@@ -127,7 +127,7 @@
   },
   {
     "id": "GASTRO-018",
-    "title": "Pancreatite acuta severa in reparto",
+    "title": "Uomo di 51 anni con dolore forte nella parte alta dell'addome",
     "condition": "Pancreatite acuta severa — imaging tardivo e supporto IAP/APA",
     "frequencyCategory": "HIGH",
     "difficulty": "ADVANCED",

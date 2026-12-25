@@ -1,8 +1,8 @@
 {
   "id": "PNEUMO-021",
   "code": "PNEUMO-021",
-  "title": "ARDS: ossigeno ad alti flussi se non intubato, poi volumi bassi e prono",
-  "description": "Donna di 54 anni, polmonite, PaO2/FiO2 110, non e' BPCO e non e' edema cardiogeno. Ancora non intubata. Poi, se intubata, vogliono volumi alti.",
+  "title": "Donna di 54 anni che non respira, ossigeno basso, non ancora intubata",
+  "description": "Sara, 54 anni, è in pronto soccorso e non respira. L'ossigeno è molto basso. Non è un quadro di cuore che si riempie d'acqua. La maschera non basta. Se la intubano, qualcuno vuole volumi alti.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "ATS/ESICM ARDS (file TS_ERS); L.219/2017; L.38/2010",
   "diagnosis": "Prima dell'intubazione, HFNO rispetto all'ossigeno convenzionale per ridurre l'intubazione, se non e' edema cardiogeno ne' riacutizzazione di BPCO. Se intubata: volumi 4-8 ml/kg di peso predetto. Prono se PaO2/FiO2 resta sotto 150 con PEEP almeno 5, sessioni di almeno 16 ore.",
   "pastMedicalHistory": "Sana, polmonite grave. Nessuna DAT di rifiuto. Dolore da decubito potenziale. Il marito chiede 'di non girarla'.",
-  "presentation": "Ipossiemia grave, infiltrati, non scompenso. Maschera a ossigeno alto senza migliorare. Frequenza alta.",
+  "presentation": "Sara, 54 anni, in pronto soccorso, non respira. Se si possono provare gli occhialini ad alto flusso prima del tubo, li accetta. Il dolore va scritto.",
   "redHerrings": [
     "Volume di 12 ml/kg.",
     "Prono solo a notte fonda per poche ore."

@@ -1,8 +1,8 @@
 {
   "id": "PNEUMO-005",
   "code": "PNEUMO-005",
-  "title": "Asma dell'adulto: niente solo SABA, Track 1 con ICS-formoterolo",
-  "description": "Donna di 28 anni, sintomi due giorni a settimana, usa salbutamolo da solo. Chiede di continuare cosi'.",
+  "title": "Donna di 28 anni con fischio due giorni a settimana, solo salbutamolo",
+  "description": "Giulia, 28 anni, è in ambulatorio. Due giorni a settimana le fischia il petto e usa solo il salbutamolo. Chiede di continuare così. Ha paura del cortisone perché ha letto che fa ingrassare.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "GINA summary (file GINA_2024, testo GINA 2026); nomenclatore; L.219/2017",
   "diagnosis": "Asma. GINA non ammette il solo SABA al bisogno. Con sintomi infrequenti l'avvio preferito e' ICS-formoterolo a basso dosaggio al bisogno, Track 1.",
   "pastMedicalHistory": "Sibili da adolescenza, allergia agli acari. Nessun ricovero. Compra il salbutamolo senza ICS. Capace.",
-  "presentation": "Sintomi due giorni a settimana o meno, funzione che lei descrive come quasi normale. Tre confezioni di SABA nell'ultimo anno. Rifiuta 'il cortisone' perche' ha letto che fa ingrassare.",
+  "presentation": "Giulia, 28 anni, in ambulatorio, usa solo il salbutamolo. Due giorni a settimana le fischia il petto. Ha paura del cortisone e non vuole la TAC.",
   "redHerrings": [
     "Attribuisce i sibili solo allo sforzo e chiede di non fare la spirometria.",
     "Vuole una TC torace 'per vedere l'asma'."

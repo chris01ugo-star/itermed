@@ -1,8 +1,8 @@
 {
   "id": "INF-002",
   "code": "INF-002",
-  "title": "Il terzo episodio dell'anno — cistiti ricorrenti",
-  "description": "Elena P., 41 anni, terza cistite in dodici mesi. I sintomi tornano il giorno dopo i rapporti. Assume warfarin.",
+  "title": "Donna di 41 anni con bruciore a urinare in ambulatorio",
+  "description": "Elena, 41 anni, è in ambulatorio. È la terza volta in un anno che ha bruciore a urinare. I sintomi tornano il giorno dopo i rapporti. Non ha febbre né dolore al fianco. Prende warfarin.",
   "difficulty": "MEDIUM",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -13,7 +13,7 @@
   "guidelineRef": "Dossier 190, gestione delle IVU ricorrenti",
   "diagnosis": "Episodio acuto di IVU ricorrente: stesso schema della cistite non complicata. Profilassi continua non di routine. Mirtillo e warfarin alzano l'INR.",
   "pastMedicalHistory": "Tre episodi in un anno. Warfarin per una trombosi precedente. Funzione renale normale. Non in gravidanza. Gli episodi seguono il rapporto.",
-  "presentation": "Disuria da un giorno, senza febbre e senza dolore al fianco. L'ultimo ciclo di antibiotico è finito tre settimane fa. Parametri stabili, temperatura 36,7.",
+  "presentation": "Elena, 41 anni, in ambulatorio, ha bruciore a urinare da un giorno, senza febbre e senza dolore al fianco. L'ultimo antibiotico è finito tre settimane fa.",
   "redHerrings": [
     "Tre episodi sembrano obbligare una profilassi antibiotica continua.",
     "Il mirtillo rosso sembra innocuo anche con il warfarin.",

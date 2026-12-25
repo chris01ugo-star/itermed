@@ -1,8 +1,8 @@
 {
   "id": "PNEUMO-009",
   "code": "PNEUMO-009",
-  "title": "Polmonite ospedaliera: criteri clinici, non la procalcitonina",
-  "description": "Donna di 79 anni, ricoverata da cinque giorni, nuovo infiltrato e febbre. Vogliono la procalcitonina per decidere se partire.",
+  "title": "Donna di 79 anni, ricoverata da cinque giorni, con febbre nuova",
+  "description": "Teresa, 79 anni, è ricoverata da cinque giorni. Ora ha febbre, catarro colorato e un'ombra nuova. Vogliono un esame del sangue per decidere se partire con l'antibiotico.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "IDSA/ATS HAP-VAP 2016; nomenclatore; L.38/2010; L.219/2017",
   "diagnosis": "Sospetta HAP. Si decide l'avvio con i criteri clinici, non con la procalcitonina. Si usano gli studi microbiologici sul campione respiratorio non invasivo, non la sola empiria cieca quando il risultato c'e'. L'antibiogramma locale va usato.",
   "pastMedicalHistory": "Frattura di femore, giorno 5. Nessuna ventilazione. Dolore alla ferita gia' in terapia, ma la scheda e' vuota.",
-  "presentation": "Febbre, espettorato purulento, infiltrato nuovo. La procalcitonina e' bassa e un protocollo vuole non dare antibiotici.",
+  "presentation": "Teresa, 79 anni, in reparto da cinque giorni, ora ha la febbre. Non vuole che la scelta dipenda da un solo esame del sangue.",
   "redHerrings": [
     "PCT bassa.",
     "Chiedono una broncoscopia quantitativa come primo gesto in chi non e' intubato, al posto del campione non invasivo."

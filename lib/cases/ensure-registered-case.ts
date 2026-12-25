@@ -68,6 +68,8 @@ export async function ensureRegisteredCaseInDb(
         },
       },
       update: {
+        // Catalog JSON/TS is the source of truth. Rewritten opening titles
+        // replace any spoiler title still stored on the ClinicalCase row.
         title: registered.title,
         description: registered.description,
         specialty: registered.specialtyLabel,

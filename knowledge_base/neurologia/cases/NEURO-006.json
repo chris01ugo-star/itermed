@@ -1,8 +1,8 @@
 {
   "id": "NEURO-006",
   "code": "NEURO-006",
-  "title": "Ictus al risveglio: trombolisi solo se la perfusione mostra penombra",
-  "description": "Sara, 69 anni, si sveglia con emiplegia. Meta del sonno stimata 6 ore fa. TC senza sangue. Non ha ancora una perfusione automatica.",
+  "title": "Donna di 69 anni svegliata con un lato del corpo fermo",
+  "description": "Sara, 69 anni, si è svegliata con un lato del corpo fermo. Non sa l'ora precisa. La TAC non mostra sangue. Non ha ancora l'esame di perfusione.",
   "difficulty": "HARD",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "linne guida ictus aha.pdf classe 2a; Cochrane wake-up; RM paganti",
   "diagnosis": "Classe 2a: trombolisi endovena ragionevole se la perfusione automatica mostra penombra salvabile e (a) sintomi al risveglio entro 9 ore dal punto medio del sonno, oppure (b) 4,5-9 ore dall'ultimo benessere. Cochrane: i sette studi hanno selezionato con imaging avanzato. Una TC semplice a 7 ore non basta per dare il farmaco.",
   "pastMedicalHistory": "Dorme sola, l'ora esatta dell'esordio non c'e. Nessun trauma.",
-  "presentation": "Deficit presente al risveglio. Punto medio del sonno circa 6 ore fa. TC senza emorragia. Perfusione non fatta.",
+  "presentation": "Sara, 69 anni, in pronto soccorso, si è svegliata così e non sa l'ora. Accetta il farmaco solo se l'esame richiesto lo permette.",
   "redHerrings": [
     "Vogliono alteplase subito sulla sola TC.",
     "Vogliono una RM del ginocchio."

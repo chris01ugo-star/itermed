@@ -1,8 +1,8 @@
 {
   "id": "NEURO-003",
   "code": "NEURO-003",
-  "title": "Occlusione di M1 a due ore: farmaco endovena e trombectomia, non il tirofiban",
-  "description": "Paolo, 66 anni, NIHSS 16 gia calcolato, mRS prima dell'ictus 0, ASPECTS 8, occlusione di M1. Esordio da 2 ore. TC senza sangue. Eleggibile alla trombolisi endovena.",
+  "title": "Uomo di 66 anni con lato sinistro fermo da due ore",
+  "description": "Paolo, 66 anni, da due ore non muove il lato sinistro. La TAC non mostra sangue. È autonomo prima di questo episodio. Accetta il farmaco in vena e, se serve, la sala.",
   "difficulty": "HARD",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "linne guida ictus aha.pdf; linee guida iso spread.pdf; RM paganti",
   "diagnosis": "Entro 6 ore, occlusione di M1, NIHSS almeno 6, mRS pre-ictus 0 o 1, ASPECTS fra 3 e 10: la trombectomia e raccomandata. A 2 ore e anche eleggibile alla trombolisi endovena: ISO dice che la riperfusione endoarteriosa non la sostituisce. Il tirofiban prima della trombectomia non e utile sull'esito a 90 giorni.",
   "pastMedicalHistory": "Nessuna disabilita prima. Nessun antiaggregante. La figlia chiede di firmare lei il consenso al posto suo: lui e afasico ma annuisce e nega con la testa in modo costante.",
-  "presentation": "Due ore di emiplegia sinistra. NIHSS 16 gia assegnato con la scala, non da ricostruire a punti in questo caso. Angio-TC: M1. ASPECTS 8.",
+  "presentation": "Paolo, 66 anni, in pronto soccorso, da due ore ha il lato sinistro fermo. Capisce e accetta il farmaco in vena. Non vuole un secondo farmaco se non serve.",
   "redHerrings": [
     "Sala libera: propongono di saltare il farmaco endovena.",
     "Propongono tirofiban prima della trombectomia."

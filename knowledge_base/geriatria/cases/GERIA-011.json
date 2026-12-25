@@ -1,8 +1,8 @@
 {
   "id": "GERIA-011",
   "code": "GERIA-011",
-  "title": "RSA allettata: vitamina D nello scenario A",
-  "description": "Franca Bellini, 88 anni, è allettata in RSA per grave deficit motorio dopo un ictus antico, con dolore vertebrale meccanico. Non è candidata a terapia remineralizzante. La Nota 96, scenario A, consente il colecalciferolo senza dosare la 25-OH nelle persone istituzionalizzate, allettate a domicilio, o con osteoporosi non candidata a remineralizzazione. Le dosi elevate, però, possono aumentare cadute e fratture. Il dolore non si tratta con Aloperidolo 2 mg/ml gocce né con la contenzione. La TC encefalo di controllo non è indicata: l'ictus è antico e non c'è un segno nuovo.",
+  "title": "Donna di 88 anni allettata con dolore alla schiena in RSA",
+  "description": "Franca Bellini, 88 anni, è allettata in RSA. Ha dolore alla schiena quando la girano. Il limite di movimento è quello di sempre. Il medico propone una dose molto alta di vitamina e una TAC del cervello.",
   "difficulty": "MEDIUM",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -13,7 +13,7 @@
   "guidelineRef": "Nota AIFA 96 scenario A; Bellelli; EBN contenzione",
   "diagnosis": "Dolore vertebrale in donna istituzionalizzata e allettata, non candidata a remineralizzazione. Colecalciferolo (Vitamina D) 25.000 UI è ammissibile senza 25-OH. Il bolo elevato e la TC encefalo no.",
   "pastMedicalHistory": "Ictus antico con emiparesi stabile, allettata, vive in RSA. Nessun segno neurologico nuovo. Nessuna candidatura a farmaco antiriassorbitivo per fragilità estrema. Dolore rachideo da una settimana.",
-  "presentation": "Dolore alla mobilizzazione del rachide, vigile, emiparesi vecchia invariata. Il medico di RSA propone un bolo molto alto e una TC del cervello, e le gocce perché si lamenta di notte.",
+  "presentation": "Franca Bellini, 88 anni, in RSA, ha dolore quando la mobilizzano. È vigile. Il medico propone un bolo molto alto, una TAC del cervello e delle gocce per la notte.",
   "redHerrings": [
     "Chiedere il 25-OH a tutta la RSA sembra più prudente.",
     "Un bolo unico sembra più comodo.",

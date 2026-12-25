@@ -1,6 +1,6 @@
 {
-  "title": "Uomo 58 anni con ematemesi e astenia",
-  "description": "Marco è un uomo di 58 anni che si presenta al pronto soccorso con segni evidenti di emorragia digestiva alta. Ha vomitato sangue e si mostra molto ansioso, temendo per la sua vita. La sua pressione sanguigna è bassa e il battito cardiaco è accelerato. La sua situazione è critica e richiede un intervento immediato.",
+  "title": "Uomo di 58 anni che ha vomitato sangue in pronto soccorso",
+  "description": "Marco, 58 anni, arriva in pronto soccorso perché ha vomitato sangue. È molto ansioso e teme per la sua vita. Si sente debole.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "emocromo",
@@ -104,7 +104,7 @@
   "guidelineRef": "ESGE_2022_Upper_GI_Bleeding.pdf",
   "diagnosis": "Emorragia digestiva alta acuta",
   "pastMedicalHistory": "Nessuna storia medica significativa, ma ansia preesistente e sonno disturbato.",
-  "presentation": "Mi chiamo Marco e ho 58 anni. Sono venuto qui perché ho vomitato sangue e ho una paura terribile. Non riesco a pensare ad altro che a cosa possa essere. Ho paura che sia un tumore. Mi sento debole e non riesco a respirare bene. Ho bisogno di aiuto e di sapere cosa sta succedendo.",
+  "presentation": "Marco, 58 anni, in pronto soccorso, ha vomitato sangue, è debole e ha una paura terribile. Chiede aiuto e vuole capire cosa succede.",
   "redHerrings": [
     "Dolore addominale acuto, ma non è il problema principale.",
     "Storia di gastrite, che non spiega l'emorragia attuale.",

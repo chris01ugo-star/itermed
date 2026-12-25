@@ -1,8 +1,8 @@
 {
   "id": "NEURO-018",
   "code": "NEURO-018",
-  "title": "Epilessia gia nota: la patente di gruppo 1 dopo un anno senza crisi, certificato",
-  "description": "Silvia, 41 anni, epilessia focale nota, ultima crisi 13 mesi fa, in terapia stabile. Vuole rinnovare la patente dell'auto. Non chiede il camion.",
+  "title": "Donna di 41 anni che vuole rinnovare la patente dell'auto",
+  "description": "Silvia, 41 anni, è in ambulatorio. Da 13 mesi non ha crisi ed è in terapia stabile. Vuole rinnovare la patente dell'auto, non quella del camion.",
   "difficulty": "MEDIUM",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "Beghi_Epilessia.pdf; web_2023_guida_alle_epilessie.pdf",
   "diagnosis": "Per il gruppo 1 il conducente con epilessia puo essere idoneo dopo un periodo, documentato e certificato dal neurologo, di un anno senza ulteriori crisi. Non e idoneo il mese dopo l'ultima crisi. Chi e libero da crisi da 10 anni senza farmaci non ha piu quelle restrizioni. Il gruppo 2, se lo chiedesse, non si rinnova restando in trattamento: servono 10 anni senza crisi e senza farmaci.",
   "pastMedicalHistory": "Due crisi spontanee a distanza di mesi, anni fa. Terapia stabile. Ultima crisi 13 mesi fa, documentata.",
-  "presentation": "Vuole il rinnovo dell'auto. Porta il diario: 13 mesi liberi. Non vuole il gruppo 2.",
+  "presentation": "Silvia, 41 anni, in ambulatorio, porta il diario: 13 mesi senza crisi. Vuole l'auto, non il camion. Se serve il certificato del neurologo, lo fa.",
   "redHerrings": [
     "Il datore di lavoro le chiede di firmare oggi un camion.",
     "Chiedono una RM encefalo per il rinnovo."

@@ -1,8 +1,8 @@
 {
   "id": "PNEUMO-006",
   "code": "PNEUMO-006",
-  "title": "Riacutizzazione d'asma: ossigeno 92-95%, steroide orale, niente antibiotico di routine",
-  "description": "Uomo di 34 anni in ambulatorio di guardia, non parla a frasi piene, saturazione 90%. Qualcuno vuole sedarlo e chiedere una radiografia di routine.",
+  "title": "Uomo di 34 anni in guardia medica, non parla a frasi piene",
+  "description": "Luca, 34 anni, è in guardia medica. Da un giorno peggiora, non parla a frasi piene e non è confuso. Qualcuno vuole sedarlo e chiedere una radiografia prima di ogni farmaco.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "GINA summary; L.219/2017; L.38/2010",
   "diagnosis": "Riacutizzazione moderata. SABA, ossigeno a saturazione 92-95%, ipratropio se la risposta e' incompleta, prednisolone 40-50 mg al mattino per 5-7 giorni. Non radiografia, gas o antibiotico di routine. Non sedativi. Dopo, Track 1 step 4 se disponibile.",
   "pastMedicalHistory": "Asma in solo SABA. Nessuna DAT. Dolore toracico da tosse.",
-  "presentation": "Da un giorno peggiora. Parla a frasi spezzate, non e' confuso, saturazione 90% in aria. Il collega propone diazepam 'per l'ansia' e una radiografia prima di ogni farmaco.",
+  "presentation": "Luca, 34 anni, in guardia medica, non respira bene e non è confuso. Non vuole calmanti. Non vuole l'antibiotico se non serve.",
   "redHerrings": [
     "Chiede antibiotico perche' ha un po' di raffreddore.",
     "Vogliono i gas arteriosi di routine."

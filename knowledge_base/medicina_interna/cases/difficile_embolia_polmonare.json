@@ -1,8 +1,8 @@
 {
   "id": "INTMED-015",
   "code": "INTMED-015",
-  "title": "Uomo di 55 anni con dispnea improvvisa, sincope e pressione 85/60",
-  "description": "Davide, 55 anni, ha una dispnea improvvisa e perde coscienza per meno di un minuto. All'arrivo è sudato, confuso, senza fiato. Parametri: PA 85/60 mmHg, FC 128 bpm, FR 32 atti/min, SpO2 84% in aria ambiente, temperatura 36.6. Non ha un'aritmia di nuova insorgenza come causa della pressione, né una sepsi.",
+  "title": "Uomo di 55 anni con affanno improvviso e svenimento in pronto soccorso",
+  "description": "Davide, 55 anni, ha avuto un affanno improvviso e ha perso coscienza per meno di un minuto. All'arrivo è sudato, confuso e senza fiato. La pressione è bassa.",
   "difficulty": "HARD",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -17,7 +17,7 @@
   "guidelineRef": "ehz405.pdf; PIIS0012369221015063.pdf",
   "diagnosis": "Embolia polmonare ad alto rischio: pressione sistolica sotto 90 mmHg, non spiegata da aritmia nuova, ipovolemia o sepsi, con ipoperfusione.",
   "pastMedicalHistory": "Nessuna controindicazione alla trombolisi è dichiarata: niente chirurgia recente, niente ictus, niente emorragia in atto. Non è in anticoagulante. Non è nota una neoplasia. Un viaggio lungo o un allettamento non sono nel brief e non vanno inventati. Dopo la sincope è rinvenuto, confuso e dispnoico.",
-  "presentation": "Dispnea a esordio brusco, poi sincope. Ora è freddo, sudato, pressione 85/60, saturazione 84%. È troppo instabile per rimandare la riperfusione a un iter lungo. L'ecocardiografia al letto, se mostra disfunzione del ventricolo destro, basta per la riperfusione. L'angio-TC è l'alternativa se è disponibile e fattibile.",
+  "presentation": "Davide, 55 anni, in pronto soccorso, di colpo non respirava ed è caduto. Ora è freddo, sudato e ha ancora il fiatone. Ha paura.",
   "redHerrings": [
     "Chiede, appena rinviene, se è stato solo un calo di zucchero e se può firmare per andare a casa."
   ],

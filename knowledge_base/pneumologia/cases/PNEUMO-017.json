@@ -1,8 +1,8 @@
 {
   "id": "PNEUMO-017",
   "code": "PNEUMO-017",
-  "title": "Dopo l'embolia resta il fiato: pensare alla CTEPH e al team",
-  "description": "Uomo di 58 anni, embolia sei mesi fa, dispnea da sforzo che non passa. E' in anticoagulante 'ancora per poco'. Vogliono un farmaco PAH senza team.",
+  "title": "Uomo di 58 anni, affanno da sforzo che non passa da mesi",
+  "description": "Giorgio, 58 anni, è in ambulatorio. Sei mesi fa è stato male all'improvviso. Da allora l'affanno da sforzo non è tornato come prima. Prende un anticoagulante. Vogliono sospenderlo e dare un farmaco senza un centro dedicato.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,14 +13,14 @@
   "guidelineRef": "ESC/ERS 2022 PH, sezione CTEPH; L.219/2017; L.38/2010",
   "diagnosis": "Nei sopravvissuti all'embolia con dispnea da sforzo la CTEPH va considerata. Tutti i pazienti con CTEPH vanno rivisti da un team. L'endarterectomia e' il trattamento di scelta quando indicata. Anticoagulazione per tutta la vita.",
   "pastMedicalHistory": "Embolia polmonare documentata sei mesi fa. Anticoagulante in sospensione programmata. Dolore al polpaccio residuo.",
-  "presentation": "Dispnea da sforzo nuova rispetto a prima dell'embolia. Eco alterata. Il medico vuole sospendere l'anticoagulante e dare un farmaco della PAH in periferia.",
+  "presentation": "Giorgio, 58 anni, in ambulatorio, dopo un episodio di mesi fa il fiato non è tornato. Non vuole sospendere l'anticoagulante se deve restare. Vuole il centro giusto.",
   "redHerrings": [
     "Sospensione dell'anticoagulante.",
     "Farmaco PAH senza team."
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono Giorgio. Dopo la embolia il fiato non e' tornato. Non sospendete il sangue sottile se la guida dice per sempre. Voglio il centro giusto, non un farmaco a caso.",
+  "patientPrompt": "Sono Giorgio. Dopo quell'episodio il fiato non e' tornato. Non sospendete il sangue sottile se la guida dice per sempre. Voglio il centro giusto, non un farmaco a caso.",
   "correctSolution": "Considerare CTEPH. Completare il percorso diagnostico, cateterismo se si conferma il sospetto di PH. Team CTEPH per la multimodalita'. Anticoagulazione a vita, non la sospensione. Endarterectomia se il team la indica. Non un farmaco PAH al posto del team. Informazione. Dolore in cartella se ricoverato.",
   "goldStandardPath": [
     "ecocardio",

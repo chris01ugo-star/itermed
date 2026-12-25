@@ -91,7 +91,7 @@
   },
   {
     "id": "ONCO-011",
-    "title": "Miocardite da immunoterapia: stop e metilprednisolone 1000 mg",
+    "title": "Uomo di 60 anni in terapia oncologica, con dolore al petto",
     "condition": "Miocardite da inibitore del checkpoint, sospensione e steroide ad alte dosi",
     "frequencyCategory": "MEDIUM",
     "difficulty": "ADVANCED",
@@ -145,7 +145,7 @@
   },
   {
     "id": "ONCO-017",
-    "title": "Versamento pericardico neoplastico: non solo lo svuotamento",
+    "title": "Donna di 66 anni con tumore del polmone, affanno e pressione bassa",
     "condition": "Versamento pericardico neoplastico, chemioterapia intrapericardica aggiunta alla pericardiocentesi",
     "frequencyCategory": "MEDIUM",
     "difficulty": "ADVANCED",
@@ -163,7 +163,7 @@
   },
   {
     "id": "ONCO-019",
-    "title": "Linfoma ad alto carico: rasburicase prima della chemio",
+    "title": "Uomo di 28 anni con sete, poca urina e masse dolenti, prima della chemio",
     "condition": "Alto rischio di lisi tumorale, fluidi e rasburicase prima della chemioterapia",
     "frequencyCategory": "MEDIUM",
     "difficulty": "ADVANCED",
@@ -172,7 +172,7 @@
   },
   {
     "id": "ONCO-020",
-    "title": "Neutropenia febbrile instabile: antibiotico entro 6 ore",
+    "title": "Donna di 67 anni con febbre e pressione bassa, una settimana dopo la chemio",
     "condition": "Neutropenia febbrile con shock, antibiotico ad ampio spettro entro 6 ore",
     "frequencyCategory": "MEDIUM",
     "difficulty": "ADVANCED",

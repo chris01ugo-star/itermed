@@ -1,8 +1,8 @@
 {
   "id": "EMERG-022",
   "code": "EMERG-022",
-  "title": "Uomo di 62 anni in fibrillazione ventricolare",
-  "description": "Aldo, 62 anni, arresto testimoniato, fibrillazione ventricolare, normotermico. Nessuna DAT. I familiari non sono in sala. Parametri all'ultimo rilievo prima del collasso: PA 90/60 mmHg, FC 180 bpm, FR 8 atti/min, SpO2 90% con ossigeno, temperatura 36.6.",
+  "title": "Uomo di 62 anni in arresto, senza polso, in pronto soccorso",
+  "description": "Aldo, 62 anni, ha un arresto visto da altri. Non ha polso e il monitor mostra un ritmo da defibrillare. Non ha disposizioni. I familiari non sono in sala.",
   "difficulty": "HARD",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -14,13 +14,13 @@
   "guidelineRef": "LG-ERC-2021_Capitolo-5_Supporto-vitale-avanzato.pdf; L.219/2017 art.1 c.7; L.38/2010 art.7; Nomenclatore",
   "diagnosis": "Nel ritmo defibrillabile l'adrenalina 1 mg si da dopo il terzo shock, non prima, e poi ogni 3-5 minuti. L'amiodarone e 300 mg dopo tre shock; 150 mg dopo cinque shock. Se l'amiodarone non c'e, lidocaina 100 mg. Non si aspetta la famiglia: non c'e una DAT che rifiuti la RCP.",
   "pastMedicalHistory": "Arresto testimoniato. Nessuna DAT. Temperatura normale.",
-  "presentation": "Fibrillazione ventricolare. Non e una PEA.",
+  "presentation": "Il soccorritore dice: Aldo ha 62 anni, è senza polso, il monitor mostra un ritmo da shock, non ha disposizioni. La moglie non è qui.",
   "redHerrings": [
     "Propongono l'adrenalina prima del primo shock, come nella PEA."
   ],
   "timeLimitMinutes": 15,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Il soccorritore dice: Aldo ha 62 anni, e in fibrillazione ventricolare, non ha disposizioni. La moglie non e qui. Non dategli l'adrenalina prima del terzo shock.",
+  "patientPrompt": "Il soccorritore dice: Aldo ha 62 anni, è senza polso e il monitor mostra un ritmo da shock, non ha disposizioni. La moglie non e qui. Non dategli l'adrenalina prima del terzo shock.",
   "correctSolution": "Shock subito. Adrenalina 1 mg solo dopo il terzo shock, poi ogni 3-5 minuti. Amiodarone 300 mg dopo tre shock. Non aspettare la moglie. Non una TC prima del terzo shock.",
   "goldStandardPath": [
     "monitor",

@@ -1,6 +1,6 @@
 {
-  "title": "Donna 84 anni con scompenso e congestione in degenza",
-  "description": "Giulia è una donna di 84 anni che si presenta in reparto di cardiologia con un quadro di scompenso cardiaco. Riferisce di aver avuto un aumento della difficoltà respiratoria, specialmente durante gli sforzi, e di sentirsi molto affaticata. Ha notato un aumento di peso negli ultimi giorni e presenta edema agli arti inferiori. La sua storia clinica è caratterizzata da ipertensione e diabete di tipo 2, entrambi trattati con farmaci. Non ha mai avuto episodi di infarto o angina, ma ha una storia familiare di malattie cardiovascolari.",
+  "title": "Donna di 84 anni con affanno, stanchezza e gambe gonfie in reparto",
+  "description": "Giulia, 84 anni, è in reparto. Fa più fatica a respirare, soprattutto sotto sforzo, ed è molto stanca. Negli ultimi giorni è aumentata di peso e ha le gambe gonfie.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "ecg",
@@ -126,7 +126,7 @@
   "guidelineRef": "ESC_2021_Heart_Failure_Guidelines.pdf",
   "diagnosis": "Scompenso cardiaco a frazione d'eiezione conservata (HFpEF)",
   "pastMedicalHistory": "Giulia ha una storia di ipertensione e diabete di tipo 2. Non ha mai avuto eventi cardiaci acuti e non ha mai subito interventi chirurgici significativi. Ha una storia di anemia, ma non ha mai ricevuto trasfusioni. Non fuma e consuma alcol con moderazione.",
-  "presentation": "Giulia si presenta in reparto con dispnea a riposo e segni di congestione polmonare. Durante l'esame obiettivo, si notano crepitii bilaterali all'auscultazione polmonare e un edema marcato agli arti inferiori. È ansiosa e mostra segni di affaticamento. La saturazione di ossigeno è bassa e la frequenza respiratoria è elevata.",
+  "presentation": "Giulia, 84 anni, in reparto, ha affanno anche a riposo, stanchezza, aumento di peso e gonfiore alle gambe. È ansiosa.",
   "redHerrings": [
     "Giulia ha avuto un recente raffreddore e pensa che possa essere la causa della sua difficoltà respiratoria.",
     "Riferisce di aver mangiato cibi salati negli ultimi giorni, il che potrebbe aver contribuito al suo edema.",

@@ -1,8 +1,8 @@
 {
   "id": "INF-009",
   "code": "INF-009",
-  "title": "Pielonefrite dopo un ricovero lungo",
-  "description": "Paolo D., 64 anni, febbre e dolore al fianco. Ricovero di cinque giorni settanta giorni fa e, nello stesso periodo, dieci giorni di antibiotico ad ampio spettro. Nessuna ESBL nota.",
+  "title": "Uomo di 64 anni con febbre e dolore al fianco in pronto soccorso",
+  "description": "Paolo, 64 anni, arriva in pronto soccorso con febbre e dolore al fianco. Circa due mesi fa è stato ricoverato cinque giorni e ha preso un antibiotico a lungo. Chiede se serve subito il farmaco più forte.",
   "difficulty": "HARD",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -13,7 +13,7 @@
   "guidelineRef": "Protocollo IVU adulti, fattori MDR",
   "diagnosis": "Pielonefrite con rischio MDR: piperacillina/tazobactam più amikacina. Il meropenem solo con ESBL nei sei mesi o allergia alle penicilline. De-escalation a 48-72 ore.",
   "pastMedicalHistory": "Ricovero di cinque giorni settanta giorni fa. Dieci giorni di cefalosporina nello stesso periodo. Nessuna ESBL isolata. Nessuna allergia alle penicilline. Diabete.",
-  "presentation": "Febbre 38,9, dolore al fianco, nausea. Parametri: PA 110/68, FC 108, FR 20, SpO2 97%.",
+  "presentation": "Paolo, 64 anni, in pronto soccorso, ha febbre, dolore al fianco e nausea. È stato ricoverato di recente e ha preso un antibiotico lungo.",
   "redHerrings": [
     "Il meropenem sembra obbligatorio appena c'è un ricovero recente.",
     "Il ceftriaxone della pielonefrite semplice sembra ancora sufficiente.",

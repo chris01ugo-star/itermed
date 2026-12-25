@@ -1,8 +1,8 @@
 {
   "id": "INF-024",
   "code": "INF-024",
-  "title": "Febbre e protesi aortica — endocardite",
-  "description": "Enrico V., 69 anni, protesi aortica, febbre da dieci giorni. Non ha ancora preso antibiotici. Non è un giovane con uso di sostanze e la valvola interessata, se confermata, è sinistra.",
+  "title": "Uomo di 69 anni con febbre da dieci giorni e protesi al cuore",
+  "description": "Enrico, 69 anni, è in reparto. Ha una protesi al cuore e febbre da dieci giorni. Non ha ancora preso antibiotici. È stanco. Chiede se devono prelevare il sangue prima della flebo.",
   "difficulty": "HARD",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -13,7 +13,7 @@
   "guidelineRef": "Tesi su endocardite, criteri di Duke e tabella terapeutica",
   "diagnosis": "Tre emocolture prima dell'antibiotico. MSSA sulla protesi: oxacillina più rifampicina per 6 settimane e gentamicina per 14 giorni. Non la vancomicina senza allergia o MRSA.",
   "pastMedicalHistory": "Protesi aortica da tre anni, quindi rischio elevato. Nessun antibiotico nelle ultime settimane. Nessuna allergia alla penicillina. Non usa sostanze per vena.",
-  "presentation": "Febbre 38,4, soffio, astenia. Parametri: PA 128/70, FC 96, FR 16, SpO2 98%. Nessun antibiotico già dato.",
+  "presentation": "Enrico, 69 anni, in reparto, ha febbre da dieci giorni, è stanco e ha una protesi al cuore. Non ha ancora preso antibiotici.",
   "redHerrings": [
     "Una sola emocoltura sembra abbastanza.",
     "La vancomicina sembra più sicura anche se lo stafilococco è meticillino-sensibile.",

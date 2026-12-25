@@ -1,8 +1,8 @@
 {
   "id": "EMAT-013",
   "code": "EMAT-013",
-  "title": "DLBCL: R-CHOP ogni 21 giorni, per 6-8 cicli",
-  "description": "Linfoma diffuso a grandi cellule B, FDG-avido. AIOM 2018: R-CHOP ogni 21 giorni per 6-8 cicli. Il confronto con ogni 14 giorni non ha dato un vantaggio di PFS e ha piu' neutropenia. La risposta si legge con PET e Deauville.",
+  "title": "Donna in reparto con una massa dolente",
+  "description": "Lucia è in reparto. Ha una massa che fa male. Chiede che lo schema di cura sia quello scritto, non uno più fitto se non porta un vantaggio.",
   "difficulty": "HARD",
   "specialty": "ematologia",
   "specialtyLabel": "Ematologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "AIOM linfomi 2018; nomenclatore FASDAC 2026",
   "diagnosis": "Lo schema di riferimento e' R-CHOP ogni 21 giorni, 6-8 cicli. Non si preferisce il dose-dense ogni 14. A fine terapia la PET negativa e' Deauville 1-3. La TC encefalo non stadia questo linfoma senza sintomi neurologici.",
   "pastMedicalHistory": "Donna di 66 anni, DLBCL nodale, avidita' FDG gia' nota, niente sintomi neurologici. Dolore in sede di massa.",
-  "presentation": "Propongono R-CHOP14 e una TC encefalo 'per completezza', senza scrivere il dolore.",
+  "presentation": "Lucia, in reparto, ha una massa dolente. Chiede lo schema di cura scritto e non uno più frequente se non c'è un vantaggio.",
   "redHerrings": [
     "R-CHOP ogni 14 giorni come standard.",
     "TC encefalo di routine.",

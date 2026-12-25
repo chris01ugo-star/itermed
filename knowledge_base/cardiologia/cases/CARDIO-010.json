@@ -1,6 +1,6 @@
 {
-  "title": "Donna 82 anni con aritmia e decisione sulla protezione tromboembolica",
-  "description": "Giovanna è una donna di 82 anni che si presenta all'ambulatorio di cardiologia per un controllo di routine. Ha una storia di fibrillazione atriale diagnosticata circa un anno fa e ha già ricevuto informazioni sulla terapia anticoagulante. Tuttavia, è preoccupata per la sua salute e desidera sapere di più sulla prevenzione del rischio di ictus.",
+  "title": "Donna di 82 anni con palpitazioni e stanchezza in ambulatorio",
+  "description": "Giovanna, 82 anni, viene in ambulatorio per un controllo. Riferisce palpitazioni occasionali e stanchezza. È preoccupata e vuole capire come proteggersi. Non ha avuto svenimenti né dolore al petto.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "ecg",
@@ -92,7 +92,7 @@
     }
   },
   "correctSolution": "Fibrillazione e decisione anticoagulante: ECG, rene, emocromo, coagulazione. Informazione su benefici e rischi. Se il paziente capace rifiuta, il rifiuto si rispetta. Non PET per decidere.",
-  "patientPrompt": "Mi chiamo Giovanna e Ho 82 anni. Sono qui per un controllo della mia fibrillazione atriale. Ho sentito parlare della terapia anticoagulante, ma ho alcune domande e preoccupazioni. Ho avvertito delle palpitazioni e mi sento un po' più stanca del solito. Vorrei sapere come posso prevenire un ictus.",
+  "patientPrompt": "Mi chiamo Giovanna e Ho 82 anni. Sono qui per un controllo del cuore. Ho sentito parlare della terapia anticoagulante, ma ho alcune domande e preoccupazioni. Ho avvertito delle palpitazioni e mi sento un po' più stanca del solito. Vorrei sapere come posso stare più tranquilla.",
   "id": "CARDIO-010",
   "code": "CARDIO-010",
   "specialty": "cardiologia",
@@ -104,7 +104,7 @@
   "guidelineRef": "ESC_2024_Atrial_Fibrillation_Guidelines.pdf",
   "diagnosis": "Fibrillazione atriale",
   "pastMedicalHistory": "Ipertensione e diabete di tipo 2, entrambi controllati con farmaci. Non ha mai avuto infarti o ictus in passato. Non fuma e consuma alcol in modo moderato.",
-  "presentation": "Durante la visita, Giovanna riferisce di aver avvertito occasionali palpitazioni e una sensazione di affaticamento. Non ha avuto episodi di sincope o dolore toracico. La sua anamnesi medica include ipertensione e diabete di tipo 2, entrambi ben controllati. Non ha familiarità con eventi tromboembolici.",
+  "presentation": "Giovanna, 82 anni, in ambulatorio, riferisce palpitazioni occasionali e stanchezza. Non ha avuto svenimenti né dolore al petto. È preoccupata e chiede chiarimenti sulla terapia.",
   "redHerrings": [
     "Giovanna ha un dolore al ginocchio che la preoccupa, ma non sembra correlato alla sua condizione cardiaca.",
     "Riferisce di aver avuto un episodio di tosse secca, ma non ha febbre o difficoltà respiratorie.",

@@ -1,6 +1,6 @@
 {
-  "title": "Paziente con dolore ipocondrio destro e febbricola",
-  "description": "Carmine si presenta al pronto soccorso con un forte dolore nell'ipocondrio destro, che descrive come acuto e persistente. È visibilmente ansioso e preoccupato per la possibilità di un infarto, poiché il dolore è intenso e localizzato in una zona che associa a problemi cardiaci. Durante la visita, esprime la sua paura e il desiderio di capire cosa stia succedendo. Ha difficoltà a seguire le spiegazioni mediche e sembra avere una scarsa comprensione delle sue condizioni di salute. La sua rete sociale è adeguata, ma il livello di stress è elevato, il che influisce sul suo sonno. Nonostante ciò, la sua aderenza alle indicazioni mediche è parziale, e tende a cercare informazioni online, il che a volte alimenta la sua ansia.",
+  "title": "Uomo di 55 anni con dolore al fianco destro e febbricola in pronto soccorso",
+  "description": "Carmine, 55 anni, arriva in pronto soccorso con un dolore forte e persistente nella parte alta destra dell'addome, da circa un giorno. Ha febbre e nausea ed è molto ansioso.",
   "difficulty": "EASY",
   "goldStandardPath": [
     "emocromo",
@@ -92,7 +92,7 @@
   "guidelineRef": "Tokyo_Guidelines_TG18_Cholecystitis.pdf",
   "diagnosis": "Colecistite acuta",
   "pastMedicalHistory": "Nessuna patologia pregressa significativa, occasionali episodi di reflusso gastroesofageo.",
-  "presentation": "Carmine, un uomo di 55 anni, si presenta al pronto soccorso lamentando un dolore acuto nell'ipocondrio destro da circa 24 ore. Riferisce di avere febbre e nausea, e si mostra molto ansioso riguardo alla sua condizione. Ha paura di avere un problema cardiaco, poiché il dolore è intenso e localizzato. Durante la visita, appare agitato e ha difficoltà a seguire le spiegazioni fornite dal personale medico. La sua storia clinica non riporta patologie significative, ma ammette di avere una scarsa comprensione delle sue condizioni di salute e di cercare spesso informazioni online, il che lo rende ancora più ansioso.",
+  "presentation": "Carmine, 55 anni, in pronto soccorso, ha dolore acuto nella parte alta destra dell'addome da circa 24 ore, con febbre e nausea. È molto ansioso.",
   "redHerrings": [
     "Carmine ha riferito di aver avuto un episodio di reflusso gastroesofageo qualche settimana fa, ma non sembra correlato ai sintomi attuali.",
     "Ha anche menzionato di aver avuto un lieve raffreddore recentemente, che ha portato a pensare che i sintomi potessero essere di origine virale.",

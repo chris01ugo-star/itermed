@@ -1,8 +1,8 @@
 {
   "id": "LABO-022",
   "code": "LABO-022",
-  "title": "Discrasia non AL: catene leggere libere, non le totali, e il commento sull'elettroforesi",
-  "description": "Sospetto di discrasia plasmacellulare, non amiloidosi AL. Le catene leggere totali non sono appropriate. Si chiedono le libere con il rapporto. L'elettroforesi va sempre con un commento interpretativo. La Bence Jones non e' il primo esame, salvo l'AL.",
+  "title": "Richiesta di esami sulle proteine del sangue, in ambulatorio",
+  "description": "In ambulatorio chiedono esami sulle proteine del sangue. Propongono le catene totali e un tracciato senza commento. Non è il quadro di un deposito nei tessuti.",
   "difficulty": "HARD",
   "specialty": "medicina_laboratorio",
   "specialtyLabel": "Medicina di Laboratorio",
@@ -13,7 +13,7 @@
   "guidelineRef": "SIBioC diagnostica proteica 2019; FASDAC 2026",
   "diagnosis": "sFLC con rapporto e intervallo di riferimento. Elettroforesi con commento. Non le catene totali. Non la Bence Jones come esame di partenza.",
   "pastMedicalHistory": "Prima valutazione per sospetta discrasia. Non c'e' un sospetto di amiloidosi AL. In richiesta: catene leggere totali e Bence Jones. L'elettroforesi e' senza spazio per il commento.",
-  "presentation": "Vogliono firmare le totali e la Bence Jones, 4,80 euro, e un tracciato muto.",
+  "presentation": "Vogliono firmare le catene totali e un esame delle urine a basso costo, con un tracciato senza commento.",
   "redHerrings": [
     "Catene totali.",
     "Bence Jones di prima scelta.",

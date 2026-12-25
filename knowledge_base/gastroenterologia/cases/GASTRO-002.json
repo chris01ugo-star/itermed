@@ -1,6 +1,6 @@
 {
-  "title": "Donna 74 anni con melena dopo FANS",
-  "description": "Rosa si presenta al pronto soccorso con segni di emorragia digestiva alta. È pallida e visibilmente ansiosa, con una storia di artrosi per la quale assume regolarmente FANS. La figlia è presente e cerca di rassicurarla.",
+  "title": "Donna di 74 anni con vomito di sangue e feci scure in pronto soccorso",
+  "description": "Rosa, 74 anni, è in pronto soccorso dopo aver vomitato sangue e aver visto feci scure. È pallida e ansiosa. Prende farmaci per l'artrosi. La figlia è con lei.",
   "difficulty": "EASY",
   "goldStandardPath": [
     "emocromo",
@@ -93,7 +93,7 @@
   "guidelineRef": "ESGE_2022_Upper_GI_Bleeding.pdf",
   "diagnosis": "Emorragia digestiva alta da lesione da FANS",
   "pastMedicalHistory": "Artrosi, ipertensione controllata, reflusso gastroesofageo.",
-  "presentation": "Rosa, una donna di 74 anni, è stata portata al pronto soccorso dopo aver notato vomito di sangue e feci scure. Riferisce di sentirsi debole e stanca, e la figlia è preoccupata per la sua salute. Rosa ha una storia di artrosi e assume FANS per alleviare il dolore. È ansiosa riguardo alla sua condizione e non sembra comprendere appieno le spiegazioni mediche.",
+  "presentation": "Rosa, 74 anni, in pronto soccorso, ha vomitato sangue e ha feci scure. È debole e stanca. Prende farmaci per l'artrosi. La figlia è preoccupata.",
   "redHerrings": [
     "Rosa ha avuto episodi di reflusso gastroesofageo negli ultimi mesi.",
     "Rosa ha una storia di ipertensione, ma è sotto controllo con farmaci.",

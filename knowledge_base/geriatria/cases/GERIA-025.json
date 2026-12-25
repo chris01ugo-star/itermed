@@ -1,8 +1,8 @@
 {
   "id": "GERIA-025",
   "code": "GERIA-025",
-  "title": "Dimissione dopo delirium risolto",
-  "description": "Adele Santini, 83 anni, ha avuto un delirium da polmonite, ora risolto. È lucida da 48 ore. Bellelli non consente di chiamare demenza il punteggio preso durante l'agitazione. L'MMSE si fa adesso. La raccomandazione 5 invia al CDCD solo dopo che le cause reversibili sono state escluse: qui lo sono. Non si parte con Donepezil 5 mg senza diagnosi e piano. Non si manda a casa Aloperidolo 2 mg/ml gocce o Quetiapina 25 mg per la notte. Il manuale di sicurezza chiede la procedura di prevenzione delle cadute. La VMD in area medica è raccomandata anche per non trasformare il ricovero in un ingresso in RSA non discusso.",
+  "title": "Donna di 83 anni di nuovo lucida, pronta alla dimissione",
+  "description": "Adele Santini, 83 anni, è in reparto. Dopo giorni di febbre e confusione ora è lucida da 48 ore. Chiede quando torna a casa. La figlia ha paura della prima notte.",
   "difficulty": "MEDIUM",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -13,7 +13,7 @@
   "guidelineRef": "Bellelli; LG ISS rec. 5; Nota 85; LG VMD R5a.1; manuale sicurezza",
   "diagnosis": "Delirium risolto dopo polmonite. Cognizione da rivalutare da lucida. Nessuna indicazione a Donepezil 5 mg, Quetiapina 25 mg o Aloperidolo 2 mg/ml gocce alla dimissione.",
   "pastMedicalHistory": "Polmonite curata, delirium durato due giorni, ora attenzioni stabile. Ipertensione. Vive con la figlia. Nessuna demenza precedente. Nessuna caduta in reparto. Le hanno proposto le gocce per la prima settimana a casa.",
-  "presentation": "Orientata, chiede quando torna a casa, cammina con supervisione. La figlia ha paura della prima notte.",
+  "presentation": "Adele Santini, 83 anni, in reparto, è orientata, cammina con aiuto e chiede quando torna a casa. La figlia teme la prima notte.",
   "redHerrings": [
     "L'MMSE basso di tre giorni fa, preso nel delirium, sembra una diagnosi.",
     "Le gocce sembrano una dimissione prudente.",

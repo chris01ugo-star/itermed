@@ -1,8 +1,8 @@
 {
   "id": "NEURO-005",
   "code": "NEURO-005",
-  "title": "Basilare a cinque ore, farmaco gia dato e senza effetto: trombectomia entro sei ore",
-  "description": "Luigi, 70 anni, occlusione basilare. NIHSS 18, mRS pre-ictus 0, PC-ASPECTS 8. Trombolisi endovena a tre ore, senza miglioramento. Adesso sono le cinque ore dall'esordio.",
+  "title": "Uomo di 70 anni con vertigini, formicolii e vigilanza calata da cinque ore",
+  "description": "Luigi, 70 anni, da cinque ore ha vertigini, formicolii e la vigilanza è calata. Tre ore fa ha ricevuto un farmaco in vena, senza miglioramento. Prima era autonomo.",
   "difficulty": "HARD",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "linne guida ictus aha.pdf; linee guida iso spread.pdf; RM paganti",
   "diagnosis": "AHA: occlusione basilare, mRS 0 o 1, NIHSS almeno 10, PC-ASPECTS almeno 6, trombectomia entro 24 ore. ISO-SPREAD 2017: trombectomia meccanica entro 6 ore su vertebrale, basilare o cerebrale posteriore tratto 1 se non rispondono o non possono ricevere la trombolisi endovena. A cinque ore, dopo farmaco senza risposta, le due frasi convergono. Non aspettare l'ora 20.",
   "pastMedicalHistory": "Autonomo. Il farmaco endovena e gia stato dato. Nessuna controindicazione nuova inventata.",
-  "presentation": "Vertigine, quadriparestesia e calo della vigilanza da cinque ore. NIHSS 18. PC-ASPECTS 8. Angio: basilare chiusa. Nessun guadagno dopo il farmaco.",
+  "presentation": "Luigi, 70 anni, in pronto soccorso, da cinque ore ha vertigini e vigilanza calata. Il primo farmaco non ha cambiato nulla. Se serve la sala, accetta.",
   "redHerrings": [
     "Propongono di aspettare le 23 ore perche AHA dice 24.",
     "Propongono tirofiban."

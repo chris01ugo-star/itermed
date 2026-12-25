@@ -1,8 +1,8 @@
 {
   "id": "ONCO-017",
   "code": "ONCO-017",
-  "title": "Versamento pericardico neoplastico: non solo lo svuotamento",
-  "description": "Donna di 66 anni, tumore del polmone, tamponamento. Dopo la pericardiocentesi chiedono se aggiungere il farmaco nel pericardio.",
+  "title": "Donna di 66 anni con tumore del polmone, affanno e pressione bassa",
+  "description": "Rosa, 66 anni, ha un tumore del polmone. È in pronto soccorso, le manca il fiato, ha male, la pressione è bassa e il cuore è accelerato. Dopo lo svuotamento chiedono se mettere anche un farmaco.",
   "difficulty": "HARD",
   "specialty": "oncologia",
   "specialtyLabel": "Oncologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "emergenze ed urgenze in oncologia.pdf; legge 22-17.pdf; Legge 38/2010; Fasdac 2025",
   "diagnosis": "Nel versamento pericardico di origine neoplastica l'infusione intrapericardica di chemioterapici aggiunta alla pericardiocentesi puo essere considerata, in alternativa alla sola pericardiocentesi. Il testo non fissa il nome della molecola ne i milligrammi in quella raccomandazione.",
   "pastMedicalHistory": "Carcinoma polmonare. Nessuna pericardiocentesi precedente. Capace. Dolore toracico.",
-  "presentation": "Ipotesa, tachicardia, giugulari tese. Eco: versamento pericardico.",
+  "presentation": "Rosa, 66 anni, in pronto soccorso, le manca il fiato e ha male. Chiede di togliere il liquido se serve e di spiegarle se mettono anche un farmaco. Rifiuta la PET adesso.",
   "redHerrings": [
     "Solo un diuretico.",
     "PET prima dello svuotamento."

@@ -31,6 +31,11 @@ export type FallbackClinicalCase = {
   patientDeteriorationThreshold: number;
   patientPrompt: string;
   pastMedicalHistory: string;
+  presentation?: string;
+  setting?: string;
+  /** Used only to sanitize the opening chart. Never copied onto the play DTO. */
+  diagnosis?: string;
+  condition?: string;
   /** Gold diagnosis / management — server-only; strip before SimulatorClient. */
   correctSolution: string;
   goldStandardPath: string[];
@@ -308,6 +313,10 @@ export function toSimulatorFallbackPayload(fallback: FallbackClinicalCase) {
     estimatedDurationMinutes: fallback.estimatedDurationMinutes,
     patientPrompt: fallback.patientPrompt,
     pastMedicalHistory: fallback.pastMedicalHistory,
+    presentation: fallback.presentation,
+    setting: fallback.setting,
+    diagnosis: fallback.diagnosis,
+    condition: fallback.condition,
     correctSolution: fallback.correctSolution,
     baselineExamFindings: fallback.baselineExamFindings,
     timeLimitMinutes: fallback.timeLimitMinutes,

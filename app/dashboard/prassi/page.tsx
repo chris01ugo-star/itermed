@@ -24,7 +24,13 @@ async function mergeRegistryIntoDbCases(
   const byId = new Map<string, ClinicalCaseRow>();
   for (const row of dbCases) byId.set(row.id, row);
   for (const row of registry) {
-    if (!byId.has(row.id)) byId.set(row.id, row);
+    const existing = byId.get(row.id);
+    if (!existing) {
+      byId.set(row.id, row);
+      continue;
+    }
+    // Registered catalog titles win over a stale ClinicalCase row.
+    byId.set(row.id, { ...existing, title: row.title });
   }
   return Array.from(byId.values());
 }

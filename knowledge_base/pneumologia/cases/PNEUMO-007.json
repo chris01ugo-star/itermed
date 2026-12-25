@@ -1,8 +1,8 @@
 {
   "id": "PNEUMO-007",
   "code": "PNEUMO-007",
-  "title": "Asma quasi fatale: tante confezioni di SABA e niente sedazione",
-  "description": "Uomo di 41 anni, un'intubazione due anni fa, dodici confezioni di salbutamolo quest'anno, ancora senza ICS.",
+  "title": "Uomo di 41 anni con affanno, già intubato due anni fa",
+  "description": "Davide, 41 anni, è in pronto soccorso con affanno da stamattina. Due anni fa lo hanno intubato. Finisce in fretta il salbutamolo e non usa lo spray di fondo. Non vuole essere sedato.",
   "difficulty": "HARD",
   "specialty": "pneumologia",
   "specialtyLabel": "Pneumologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "GINA summary; L.219/2017; L.38/2010",
   "diagnosis": "Asma ad alto rischio. Dodici confezioni di SABA in un anno si associano a morte. Manca l'ICS. Non va sedato. Va portato in Track 1 e seguito da vicino.",
   "pastMedicalHistory": "Intubazione per asma due anni fa. Nessuna DAT. Dolore toracico post-tosse. Vive solo.",
-  "presentation": "Dispnea da stamattina, saturazione 93%, parla a frasi corte, non soporoso. In tasca ha il salbutamolo e dice di finire una confezione a settimana.",
+  "presentation": "Davide, 41 anni, in pronto soccorso, ha affanno da stamattina e parla a frasi corte. Ha in tasca il salbutamolo. Non vuole essere sedato né fare la PET prima della cura.",
   "redHerrings": [
     "Chiede morfina per il fiato.",
     "Il collega vuole una PET per escludere un tumore prima dell'ICS."

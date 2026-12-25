@@ -47,11 +47,10 @@ const EXAM_BUDGET_EURO = 120;
 export const CAR_D02: ClinicalCase = {
   code: "CAR-D02",
   id: "car-d02",
-  title: "Paziente con tachiaritmia ventricolare e cardiopatia pregressa",
+  title: "Uomo di 68 anni con cuore accelerato e regolare in pronto soccorso",
   description:
-    "Uomo, 68 anni, cardiopatico ischemico con pregresso infarto anteriore (FE 32%), giunge in PS per cardiopalmo ritmico " +
-    "ad esordio improvviso da ~45 minuti, astenia marcata, senso di peso retrosternale e vertigini in ortostatismo. " +
-    "Caso gold standard Prassi Clinica — Cardiologia — Difficile (TV monomorfa sostenuta).",
+    "Uomo, 68 anni, già seguito per il cuore, arriva in pronto soccorso per un battito forte e regolare " +
+    "iniziato all'improvviso da circa 45 minuti, con stanchezza marcata, peso al petto e giramenti se sta in piedi.",
   category: "prassi-clinica",
   specialty: "cardiologia",
   specialtyLabel: "Cardiologia",
