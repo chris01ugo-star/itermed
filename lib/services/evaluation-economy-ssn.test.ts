@@ -51,7 +51,7 @@ describe("computeEconomySsnScore medications", () => {
       orderedExams: [{ id: "ecg", name: "ECG", cost: 100 }],
       mandatoryExams: [ecg],
       baselineExamFindings: matrix,
-      prescribedMedications: [drug("furosemide", "Lasix", 12.5)],
+      prescribedMedications: [drug("furosemide", "Furosemide", 12.5)],
     });
     assert.equal(result.examSpendEuro, 100);
     assert.equal(result.medicationSpendEuro, 12.5);
@@ -59,7 +59,7 @@ describe("computeEconomySsnScore medications", () => {
     assert.equal(result.idealSpendEuro, 92.5);
     assert.equal(result.wasteEuro, 0);
     assert.equal(
-      result.prescriptions.virtuous.some((item) => item.name.startsWith("Lasix")),
+      result.prescriptions.virtuous.some((item) => item.name.startsWith("Furosemide")),
       true,
     );
   });
@@ -78,7 +78,7 @@ describe("computeEconomySsnScore medications", () => {
       orderedExams: [{ id: "ecg", name: "ECG", cost: 100 }],
       mandatoryExams: [ecg],
       baselineExamFindings: matrix,
-      prescribedMedications: [drug("amoxicillina", "Augmentin", 20), drug("verapamil", "Isoptin", 15)],
+      prescribedMedications: [drug("amoxicillina", "Amoxicillina/Acido clavulanico", 20), drug("verapamil", "Verapamil", 15)],
     });
     assert.equal(result.actualSpendEuro, 135);
     assert.equal(result.idealSpendEuro, 84.5);
@@ -98,13 +98,13 @@ describe("computeEconomySsnScore medications", () => {
       orderedExams: [{ id: "ecg", name: "ECG", cost: 100 }],
       mandatoryExams: [ecg],
       baselineExamFindings: matrix,
-      prescribedMedications: [drug("tachipirina", "Tachipirina", 8)],
+      prescribedMedications: [drug("tachipirina", "Paracetamolo", 8)],
     });
     assert.equal(result.actualSpendEuro, 108);
     assert.equal(result.idealSpendEuro, 84.5);
     assert.equal(result.wasteEuro, 0);
     assert.equal(
-      result.prescriptions.inappropriate.some((item) => item.name.startsWith("Tachipirina")),
+      result.prescriptions.inappropriate.some((item) => item.name.startsWith("Paracetamolo")),
       false,
     );
   });

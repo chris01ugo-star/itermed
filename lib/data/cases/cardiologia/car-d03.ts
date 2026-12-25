@@ -132,7 +132,7 @@ export const CAR_D03: ClinicalCase = {
       id: "aq_anticoagulanti",
       prompt: "Uso di anticoagulanti / antiaggreganti (rischio emopericardio)",
       critical: true,
-      expectedKeywords: ["anticoagulant", "coumadin", "eliquis", "eparina", "aspirina", "cardioaspirin"],
+      expectedKeywords: ["anticoagulant", "coumadin", "eliquis", "eparina", "aspirina", "cardioaspirin", "acetilsalicilico", "apixaban", "warfarin"],
       rationale: "Anticoagulazione aumenta rischio emorragico pericardico e influenza la tecnica di drenaggio.",
     },
     {

@@ -271,7 +271,7 @@ export const CAR_M04: ClinicalCase = {
       {
         id: "leg_colchicina_fans",
         description: "Prescrive colchicina in associazione ai FANS/ASA ad alte dosi (terapia gold standard)",
-        requiredMilestoneKeys: ["colchicina", "fans", "ibuprofene", "aspirina", "asa"],
+        requiredMilestoneKeys: ["colchicina", "fans", "ibuprofene", "aspirina", "asa", "acetilsalicilico"],
       },
     ],
     ragReferences: [

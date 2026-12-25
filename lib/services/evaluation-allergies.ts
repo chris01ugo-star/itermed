@@ -1,3 +1,4 @@
+import { expandMedicationSearchText, visibleMedicationName } from "@/lib/medications/dci";
 import type { SessionPrescription } from "@/lib/simulator/prescription-trace";
 
 /**
@@ -143,14 +144,11 @@ function includesTrigger(haystack: string, trigger: string): boolean {
 }
 
 function prescriptionHaystack(rx: PrescriptionLike): string {
-  return normalizeAllergyText(`${rx.id} ${rx.commercialName} ${rx.activeIngredient}`);
+  return normalizeAllergyText(`${rx.id} ${expandMedicationSearchText(rx.commercialName, rx.activeIngredient)}`);
 }
 
 function drugLabel(rx: PrescriptionLike): string {
-  const name = rx.commercialName.trim();
-  const ingredient = rx.activeIngredient.trim();
-  if (!ingredient || ingredient.toLowerCase() === name.toLowerCase()) return name || ingredient || rx.id;
-  return `${name} (${ingredient})`;
+  return visibleMedicationName(rx.commercialName, rx.activeIngredient) || rx.id;
 }
 
 export function allergyFatalDescription(drugLabel: string, allergy: string): string {

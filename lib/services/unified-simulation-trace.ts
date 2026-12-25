@@ -4,6 +4,8 @@
  * The gold diagnosis is used only to set a boolean and is never copied out.
  */
 
+import { visibleMedicationName } from "@/lib/medications/dci";
+
 export type TraceChatTurn = {
   role: "user" | "assistant" | "system";
   content: string;
@@ -224,14 +226,17 @@ export function buildUnifiedSimulationTrace(input: {
     .filter((exam) => exam.id);
 
   const prescriptions: TracePrescription[] = (input.prescriptions ?? [])
-    .map((rx) => ({
-      commercialName: clean(rx.commercialName, 120),
-      activeIngredient: clean(rx.activeIngredient, 120),
-      route: clean(rx.route, 40),
-      posology: clean(rx.posology, 120),
-      price: Number.isFinite(Number(rx.price)) ? Number(rx.price) : 0,
-      valid: Boolean(clean(rx.commercialName, 120) && clean(rx.posology, 120) && clean(rx.route, 40)),
-    }))
+    .map((rx) => {
+      const dci = visibleMedicationName(rx.commercialName, rx.activeIngredient);
+      return {
+        commercialName: clean(dci, 120),
+        activeIngredient: clean(dci, 120),
+        route: clean(rx.route, 40),
+        posology: clean(rx.posology, 120),
+        price: Number.isFinite(Number(rx.price)) ? Number(rx.price) : 0,
+        valid: Boolean(clean(dci, 120) && clean(rx.posology, 120) && clean(rx.route, 40)),
+      };
+    })
     .filter((rx) => rx.commercialName);
 
   const discharge = clean(input.dischargeNote, 4000);

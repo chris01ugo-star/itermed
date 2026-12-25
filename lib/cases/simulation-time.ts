@@ -107,7 +107,7 @@ export function inferCompletedGoldSteps(params: {
     if (norm.includes("carbamazepina") && /carbamazepina|oxcarbazepina/i.test(msg)) completed.add(norm);
     if (norm.includes("levodopa") && /levodopa|l-dopa|madopar|sinemet/i.test(msg)) completed.add(norm);
     if (norm.includes("immunoglobulin") && /immunoglobulin|plasmaferesi/i.test(msg)) completed.add(norm);
-    if (norm.includes("antiaggregante") && /aspirina|clopidogrel|antiaggreg/i.test(msg)) completed.add(norm);
+    if (norm.includes("antiaggregante") && /aspirina|acetilsalicilico|clopidogrel|antiaggreg/i.test(msg)) completed.add(norm);
     if (norm.includes("triptan") && /triptan|sumatriptan|almotriptan/i.test(msg)) completed.add(norm);
     if (
       (norm.includes("dix") || norm.includes("epley") || norm.includes("hallpike")) &&

@@ -63,6 +63,8 @@ function therapyText(value: unknown): string {
         if (typeof item === "string") return tidy(item);
         if (!item || typeof item !== "object") return "";
         const row = item as Record<string, unknown>;
+        if (typeof row.label === "string" && row.label.trim()) return tidy(row.label);
+        if (Array.isArray(row.anyOf)) return therapyText(row.anyOf);
         return [row.drug, row.name, row.principle, row.dose, row.posology, row.note]
           .map(tidy)
           .filter(Boolean)
@@ -73,7 +75,9 @@ function therapyText(value: unknown): string {
   }
   if (typeof value === "object") {
     const row = value as Record<string, unknown>;
+    if (typeof row.label === "string" && row.label.trim()) return tidy(row.label);
     const lines = Object.entries(row)
+      .filter(([key]) => key !== "aliases" && key !== "id" && key !== "validDosages")
       .map(([key, item]) => {
         const text = therapyText(item);
         return text ? `${key}: ${text}` : "";

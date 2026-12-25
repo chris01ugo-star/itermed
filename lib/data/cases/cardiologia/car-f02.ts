@@ -110,7 +110,7 @@ export const CAR_F02: ClinicalCase = {
       id: "aq_anticoagulante_antiaggregante",
       prompt: "Terapia anticoagulante o antiaggregante in uso (DOAC, warfarin, ASA, clopidogrel)",
       critical: true,
-      expectedKeywords: ["anticoagulant", "coumadin", "eliquis", "xarelto", "aspirina", "cardioaspirin", "warfarin"],
+      expectedKeywords: ["anticoagulant", "coumadin", "eliquis", "xarelto", "aspirina", "cardioaspirin", "warfarin", "acetilsalicilico", "apixaban", "rivaroxaban"],
       rationale: "Baseline emostatico prima di DOAC / eventuali procedure; evita duplicazioni pericolose.",
     },
     {

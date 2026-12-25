@@ -16,7 +16,7 @@ async function runLocalReportTest() {
       complianceScore: 95,
       comparativeAnalysis: [
         {
-          userAction: "Somministrazione di Aspirina 300mg",
+          userAction: "Somministrazione di Acido acetilsalicilico 300mg",
           requiredAction: "Antiaggregante precoce secondo ESC ACS",
           isProtected: true,
           explanation: "Azione allineata al corpus e documentata.",
