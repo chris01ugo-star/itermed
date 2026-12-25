@@ -3319,7 +3319,7 @@ export function SimulatorClient({
                         className="flex items-start justify-between gap-2 rounded-xl border border-slate-100 bg-slate-50/50 px-3 py-1.5"
                       >
                         <span className="min-w-0 text-slate-800">
-                          <span className="block truncate font-medium">{rx.commercialName}</span>
+                          <span className="block truncate font-medium">{rx.activeIngredient || rx.commercialName}</span>
                           <span className="block text-[10px] text-slate-400">
                             {rx.route}
                             {rx.posology ? ` · ${rx.posology}` : ""}

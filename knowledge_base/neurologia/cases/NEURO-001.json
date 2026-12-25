@@ -46,7 +46,7 @@
     },
     {
       "id": "farmaci",
-      "prompt": "Prende aspirina o un anticoagulante?",
+      "prompt": "Prende acido acetilsalicilico o un anticoagulante?",
       "critical": true,
       "expectedKeywords": [
         "aspirina",
@@ -414,7 +414,7 @@
       "type": "decision",
       "phase": "follow-up",
       "title": "Pressione, 24 ore, spasticita",
-      "prompt": "L'infusione e finita. La sistolica e 170. Qualcuno vuole portarla sotto 140 e dare subito l'aspirina. Fra settimane, se il polso restera spastico, la tabella degli usi consolidati autorizza la tossina botulinica per polso e mano dopo ictus, senza milligrammi.",
+      "prompt": "L'infusione e finita. La sistolica e 170. Qualcuno vuole portarla sotto 140 e dare subito l'acido acetilsalicilico. Fra settimane, se il polso restera spastico, la tabella degli usi consolidati autorizza la tossina botulinica per polso e mano dopo ictus, senza milligrammi.",
       "cost": 0,
       "score": 12,
       "choices": [
@@ -425,7 +425,7 @@
         },
         {
           "id": "d8-bad",
-          "label": "Punti la sistolica sotto 140 e inizi l'aspirina prima della TC delle 24 ore",
+          "label": "Punti la sistolica sotto 140 e inizi l'acido acetilsalicilico prima della TC delle 24 ore",
           "next": "res-d8"
         }
       ]
@@ -434,7 +434,7 @@
       "id": "res-d8",
       "type": "resolution",
       "phase": "follow-up",
-      "title": "Bersaglio di pressione e aspirina anticipata",
+      "title": "Bersaglio di pressione e acido acetilsalicilico anticipato",
       "prompt": "Tabella 7: Increase the frequency of BP measurements if SBP is >180 mm Hg or if DBP is >105 mm Hg; administer antihypertensive medications to maintain BP at or below these levels Obtain a follow-up CT or MRI scan at 24 h after IVT before starting anticoagulants or antiplatelet agents La classe 3 sul bersaglio sotto 140 riguarda il confronto con sotto 180 dopo trombolisi, nel ictus lieve-moderato.",
       "cost": 0,
       "score": 0,

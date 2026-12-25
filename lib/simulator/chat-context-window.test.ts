@@ -67,7 +67,7 @@ describe("patient chat window", () => {
         painNrs: null,
         currentTurn: turn,
         completedExamLabels: ["Elettrocardiogramma"],
-        proposedTherapies: ["Aspirina"],
+        proposedTherapies: ["Acido acetilsalicilico"],
         consentCollected: true,
         dialogueMemorySummary: history.memorySummary,
       });
@@ -75,7 +75,7 @@ describe("patient chat window", () => {
       assert.match(prompt, /VERITÀ ANAMNESTICA VINCOLANTE/);
       assert.match(prompt, new RegExp(`Turno del medico: ${turn}`));
       assert.match(prompt, /Elettrocardiogramma/);
-      assert.match(prompt, /Aspirina/);
+      assert.match(prompt, /Acido acetilsalicilico/);
       assert.match(prompt, /te lo hanno spiegato/);
       if (turn === 70) assert.match(prompt, /già stato detto/);
     }

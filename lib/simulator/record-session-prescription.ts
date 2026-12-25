@@ -7,6 +7,7 @@ import {
 } from "@/lib/cases/simulation-time";
 import { lockCaseSessionForUpdate } from "@/lib/simulator/case-session-lock";
 import { parseChatHistory } from "@/lib/simulator/persist-chat-turn";
+import { visibleMedicationName } from "@/lib/medications/dci";
 import {
   type AdministrationRoute,
   type SessionPrescription,
@@ -34,9 +35,10 @@ export async function recordSessionPrescription(params: {
   }
 
   const posology = params.posology.trim();
+  const dci = visibleMedicationName(medication.commercialName, medication.activeIngredient);
   const trace = formatPrescriptionTrace({
-    commercialName: medication.commercialName,
-    activeIngredient: medication.activeIngredient,
+    commercialName: dci,
+    activeIngredient: dci,
     dosageForm: medication.dosageForm,
     price: medication.price,
     route: params.route,
@@ -44,8 +46,8 @@ export async function recordSessionPrescription(params: {
   });
   const prescription: SessionPrescription = {
     id: medication.id,
-    commercialName: medication.commercialName,
-    activeIngredient: medication.activeIngredient,
+    commercialName: dci,
+    activeIngredient: dci,
     dosageForm: medication.dosageForm,
     price: medication.price,
     category: medication.category,
@@ -57,7 +59,7 @@ export async function recordSessionPrescription(params: {
   };
 
   const systemLine = formatSystemMedicationAction(
-    medication.commercialName,
+    dci,
     `${medication.dosageForm} ${posology}`.trim(),
   );
 

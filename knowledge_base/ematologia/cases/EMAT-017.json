@@ -1,8 +1,8 @@
 {
   "id": "EMAT-017",
   "code": "EMAT-017",
-  "title": "Policitemia vera: ematocrito sotto 45% e aspirina, citoreduzione solo se alto rischio",
-  "description": "PV con JAK2. CYTO-PV: ematocrito strettamente sotto il 45%. Aspirina a basso dosaggio. Citoreduzione se eta' sopra 60 anni o evento vascolare. Resistenza all'idrossiurea: ancora salassi per tenere l'ematocrito sotto 45% dopo 3 mesi di almeno 2 g al giorno.",
+  "title": "Policitemia vera: ematocrito sotto 45% e acido acetilsalicilico, citoreduzione solo se alto rischio",
+  "description": "PV con JAK2. CYTO-PV: ematocrito strettamente sotto il 45%. Acido acetilsalicilico a basso dosaggio. Citoreduzione se eta' sopra 60 anni o evento vascolare. Resistenza all'idrossiurea: ancora salassi per tenere l'ematocrito sotto 45% dopo 3 mesi di almeno 2 g al giorno.",
   "difficulty": "HARD",
   "specialty": "ematologia",
   "specialtyLabel": "Ematologia",
@@ -11,9 +11,9 @@
   "matrixDifficulty": "ADVANCED",
   "setting": "AMBULATORIO",
   "guidelineRef": "ESMO MPN 2015",
-  "diagnosis": "Uomo sotto i 60 anni senza evento vascolare: salassi per ematocrito sotto 45% e aspirina a basso dosaggio. Non si parte con l'idrossiurea. Non si chiama PV senza JAK2 o senza i criteri. Non la PET.",
+  "diagnosis": "Uomo sotto i 60 anni senza evento vascolare: salassi per ematocrito sotto 45% e acido acetilsalicilico a basso dosaggio. Non si parte con l'idrossiurea. Non si chiama PV senza JAK2 o senza i criteri. Non la PET.",
   "pastMedicalHistory": "Uomo di 48 anni, ematocrito 54%, JAK2 V617F, nessun evento vascolare, niente ulcere.",
-  "presentation": "Propongono idrossiurea subito e un bersaglio di ematocrito al 50%, senza aspirina.",
+  "presentation": "Propongono idrossiurea subito e un bersaglio di ematocrito al 50%, senza acido acetilsalicilico.",
   "redHerrings": [
     "Ematocrito al 50%.",
     "Idrossiurea nel basso rischio.",
@@ -22,7 +22,7 @@
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
   "patientPrompt": "Sono Matteo. Ho il sangue spesso. Toglietemi il sangue se serve, ma non datemi un citostatico se non sono ad alto rischio.",
-  "correctSolution": "Salassi fino a ematocrito sotto 45% e aspirina a basso dosaggio. Niente idrossiurea: ha 48 anni e non ha eventi. JAK2 gia' positivo, e' un criterio maggiore.",
+  "correctSolution": "Salassi fino a ematocrito sotto 45% e acido acetilsalicilico a basso dosaggio. Niente idrossiurea: ha 48 anni e non ha eventi. JAK2 gia' positivo, e' un criterio maggiore.",
   "goldStandardPath": [
     "emocromo"
   ],
@@ -97,14 +97,14 @@
   "auditMetrics": {
     "appropriatenessIndicators": [
       "Ematocrito sotto 45%.",
-      "Aspirina a basso dosaggio.",
+      "Acido acetilsalicilico a basso dosaggio.",
       "Niente idrossiurea nel basso rischio."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "ESMO: CYTO-PV, ECLAP, alto rischio, criterio JAK2.",
       "legalCriteria": [
         "Ematocrito sotto 45%.",
-        "Aspirina a basso dosaggio.",
+        "Acido acetilsalicilico a basso dosaggio.",
         "Niente idrossiurea nel basso rischio."
       ]
     }
@@ -242,7 +242,7 @@
       "id": "d3",
       "type": "decision",
       "phase": "terapia",
-      "title": "Aspirina",
+      "title": "Acido acetilsalicilico",
       "prompt": "A basso dosaggio e' il secondo cardine. ECLAP riduce morte cardiovascolare, infarto, ictus e tromboembolia venosa maggiore.",
       "cost": 0,
       "score": 12,
@@ -254,7 +254,7 @@
         },
         {
           "id": "bad",
-          "label": "Niente aspirina",
+          "label": "Niente acido acetilsalicilico",
           "next": "res-3"
         }
       ]
@@ -392,7 +392,7 @@
       "type": "resolution",
       "phase": "terapia",
       "title": "Farmaco fuori dalla prima riga del basso rischio",
-      "prompt": "La prima riga scritta qui e' salasso e aspirina.",
+      "prompt": "La prima riga scritta qui e' salasso e acido acetilsalicilico.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",

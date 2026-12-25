@@ -509,6 +509,8 @@ model Medication {
   id               String @id @default(cuid())
   commercialName   String
   activeIngredient String
+  /// Former commercial names. Used only by ricettario search.
+  searchAliases    String[] @default([])
   /// Pack presentation, e.g. "compresse 25mg".
   dosageForm       String
   /// EUR per pack (AIFA prezzo al pubblico or SSN reference where noted).

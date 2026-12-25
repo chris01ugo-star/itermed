@@ -17,8 +17,8 @@ const ecg: CaseExamDefinition = {
   priceEuro: 80,
 };
 
-function drug(id: string, name: string, price: number) {
-  return { id, commercialName: name, activeIngredient: name, price };
+function drug(id: string, name: string, price: number, activeIngredient = name) {
+  return { id, commercialName: name, activeIngredient, price };
 }
 
 const matrix = {
@@ -51,7 +51,7 @@ describe("computeEconomySsnScore medications", () => {
       orderedExams: [{ id: "ecg", name: "ECG", cost: 100 }],
       mandatoryExams: [ecg],
       baselineExamFindings: matrix,
-      prescribedMedications: [drug("furosemide", "Lasix", 12.5)],
+      prescribedMedications: [drug("furosemide", "Lasix", 12.5, "Furosemide")],
     });
     assert.equal(result.examSpendEuro, 100);
     assert.equal(result.medicationSpendEuro, 12.5);
@@ -59,7 +59,7 @@ describe("computeEconomySsnScore medications", () => {
     assert.equal(result.idealSpendEuro, 92.5);
     assert.equal(result.wasteEuro, 0);
     assert.equal(
-      result.prescriptions.virtuous.some((item) => item.name.startsWith("Lasix")),
+      result.prescriptions.virtuous.some((item) => item.name.startsWith("Furosemide")),
       true,
     );
   });

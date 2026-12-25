@@ -11,7 +11,7 @@
   "matrixDifficulty": "INTERMEDIATE",
   "setting": "REPARTO",
   "guidelineRef": "linne guida ictus aha.pdf classe 2a antiaggregazione; tia-abcd2-tool.pdf",
-  "diagnosis": "NIHSS 4 o 5 entro 24 ore, senza trombolisi, causa aterosclerotica presunta: doppia antiaggregazione con clopidogrel e aspirina per 21 giorni, poi un solo antiaggregante, e ragionevole. Non si aggiunge a chi ha gia avuto il farmaco endovena. Nel TIA aterotrombotico l'anticoagulazione non e raccomandata.",
+  "diagnosis": "NIHSS 4 o 5 entro 24 ore, senza trombolisi, causa aterosclerotica presunta: doppia antiaggregazione con clopidogrel e acido acetilsalicilico per 21 giorni, poi un solo antiaggregante, e ragionevole. Non si aggiunge a chi ha gia avuto il farmaco endovena. Nel TIA aterotrombotico l'anticoagulazione non e raccomandata.",
   "pastMedicalHistory": "Fuma. Niente fibrillazione all'ECG. Non ha fatto trombolisi perche e arrivato a 20 ore.",
   "presentation": "Deficit lieve, NIHSS 5, stenosi del 70% coerente con i sintomi. ECG senza fibrillazione.",
   "redHerrings": [
@@ -20,8 +20,8 @@
   ],
   "timeLimitMinutes": 35,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "Sono Carlo. Il braccio e debole da ieri sera. Non voglio un anticoagulante se il testo parla di aspirina e clopidogrel. Non voglio una risonanza della schiena.",
-  "correctSolution": "Clopidogrel piu aspirina per 21 giorni, poi un solo antiaggregante. Non anticoagulare un evento aterotrombotico. Non dare il farmaco endovena a 20 ore. Non fare la RM lombare.",
+  "patientPrompt": "Sono Carlo. Il braccio e debole da ieri sera. Non voglio un anticoagulante se il testo parla di acido acetilsalicilico e clopidogrel. Non voglio una risonanza della schiena.",
+  "correctSolution": "Clopidogrel piu acido acetilsalicilico per 21 giorni, poi un solo antiaggregante. Non anticoagulare un evento aterotrombotico. Non dare il farmaco endovena a 20 ore. Non fare la RM lombare.",
   "goldStandardPath": [
     "ecg",
     "doppler-carotide"
@@ -93,7 +93,7 @@
   ],
   "auditMetrics": {
     "appropriatenessIndicators": [
-      "NIHSS 5, niente trombolisi, causa aterosclerotica: clopidogrel e aspirina per 21 giorni, poi un solo farmaco.",
+      "NIHSS 5, niente trombolisi, causa aterosclerotica: clopidogrel e acido acetilsalicilico per 21 giorni, poi un solo farmaco.",
       "Non fare la RM lombare a 280 euro piu bollo."
     ],
     "gelliBiancoShield": {
@@ -250,7 +250,7 @@
       "choices": [
         {
           "id": "d3-ok",
-          "label": "Clopidogrel e aspirina per 21 giorni, poi un solo antiaggregante",
+          "label": "Clopidogrel e acido acetilsalicilico per 21 giorni, poi un solo antiaggregante",
           "next": "d4"
         },
         {
@@ -436,7 +436,7 @@
       "type": "resolution",
       "phase": "follow-up",
       "title": "Doppia antiaggregazione per 21 giorni",
-      "prompt": "Non ha trombolisato a 20 ore, non ha anticoagulato un aterotrombotico, ha impostato 21 giorni di clopidogrel e aspirina e non ha fatto la RM lombare.",
+      "prompt": "Non ha trombolisato a 20 ore, non ha anticoagulato un aterotrombotico, ha impostato 21 giorni di clopidogrel e acido acetilsalicilico e non ha fatto la RM lombare.",
       "cost": 0,
       "score": 100,
       "outcome": "positive"

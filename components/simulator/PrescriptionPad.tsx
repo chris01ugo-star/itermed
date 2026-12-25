@@ -242,7 +242,7 @@ export function PrescriptionPad({
 
           <div ref={searchWrapRef} className="relative z-[1]">
             <label className="mb-1.5 block text-[10px] font-bold uppercase tracking-[0.16em] text-slate-600">
-              Farmaco (nome commerciale / principio attivo)
+              Farmaco (principio attivo)
             </label>
             <div className="relative">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -289,7 +289,7 @@ export function PrescriptionPad({
                         aria-selected={false}
                         onClick={() => {
                           setSelected(med);
-                          setQuery(med.commercialName);
+                          setQuery(med.activeIngredient || med.commercialName);
                           setListOpen(false);
                         }}
                         className="flex w-full items-start gap-3 border-b border-slate-100 px-3 py-2.5 text-left last:border-b-0 hover:bg-[#F4EFE4]/80"
@@ -297,7 +297,7 @@ export function PrescriptionPad({
                         <div className="min-w-0 flex-1">
                           <div className="flex flex-wrap items-center gap-1.5">
                             <span className="font-serif text-sm font-bold text-slate-900">
-                              {med.commercialName}
+                              {med.activeIngredient || med.commercialName}
                             </span>
                             <AifaBandBadge band={band} />
                             {already ? (
@@ -307,7 +307,7 @@ export function PrescriptionPad({
                             ) : null}
                           </div>
                           <p className="mt-0.5 text-[11px] leading-snug text-slate-500">
-                            {med.activeIngredient}
+                            {med.dosageForm}
                           </p>
                         </div>
                         <div className="shrink-0 text-right">
@@ -348,12 +348,11 @@ export function PrescriptionPad({
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-1.5">
                     <p className="font-serif text-base font-bold text-slate-900">
-                      {selected.commercialName}
+                      {selected.activeIngredient || selected.commercialName}
                     </p>
                     <AifaBandBadge band={selectedBand} />
                   </div>
-                  <p className="text-xs text-slate-500">{selected.activeIngredient}</p>
-                  <p className="mt-1 text-[11px] text-slate-600">{selected.dosageForm}</p>
+                  <p className="text-xs text-slate-500">{selected.dosageForm}</p>
                 </div>
                 <div className="text-right">
                   <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-slate-400">
