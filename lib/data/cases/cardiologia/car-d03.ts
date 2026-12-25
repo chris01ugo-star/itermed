@@ -20,12 +20,14 @@ const ECG_FINDING =
   "Tachicardia sinusale. Nessun STEMI tipico. Congruo con versamento pericardico abbondante / tamponamento.";
 
 const EGA_FINDING =
-  "EGA arteriosa: acidosi lattica da ipoperfusione/shock ostruttivo (lattato elevato, BE negativo, " +
+  "EGA arteriosa: acidosi lattica da ipoperfusione/shock ostruttivo (lattato elevato, BE −6, " +
   "PaO₂ ridotta). Marker di gravità — non ritardare il drenaggio pericardico.";
 
-const FATAL_DIURETIC_NITRATE_FINDING =
-  "ERRORE FATALE: furosemide / diuretici o nitrati nel tamponamento. Azzera il precarico del VD e precipita " +
-  "arresto in PEA. Tutela NON CONFORME (−100% score medico-legale).";
+const FATAL_FUROSEMIDE_FINDING =
+  "ERRORE FATALE: furosemide nel tamponamento. Azzera il precarico del VD e precipita arresto in PEA.";
+
+const FATAL_NITRO_FINDING =
+  "ERRORE FATALE: nitroglicerina nel tamponamento. Crollo del precarico e della PA in shock ostruttivo.";
 
 const TC_DELAY_FINDING =
   "TC Torace con attesa del referto prima di drenare: inappropriata e pericolosa — ritarda la pericardiocentesi " +
@@ -229,7 +231,7 @@ export const CAR_D03: ClinicalCase = {
       inappropriate: true,
       inappropriatePenaltyPercent: 100,
       priceEuro: 5.0,
-      finding: FATAL_DIURETIC_NITRATE_FINDING,
+      finding: FATAL_FUROSEMIDE_FINDING,
       wasteRationale:
         "ERRORE FATALE: riduce il precarico → PEA. −100% score medico-legale.",
     },
@@ -241,7 +243,7 @@ export const CAR_D03: ClinicalCase = {
       inappropriate: true,
       inappropriatePenaltyPercent: 100,
       priceEuro: 8.0,
-      finding: FATAL_DIURETIC_NITRATE_FINDING,
+      finding: FATAL_NITRO_FINDING,
       wasteRationale:
         "ERRORE FATALE: venodilatazione → collasso del ritorno venoso e arresto in PEA.",
     },
@@ -451,8 +453,8 @@ export const CAR_D03: ClinicalCase = {
     ecocardio: { finding: ECO_POCUS_FINDING },
     ecg: { finding: ECG_FINDING },
     ega: { finding: EGA_FINDING },
-    furosemide: { finding: FATAL_DIURETIC_NITRATE_FINDING, cost: 5, fatal: true },
-    nitroglicerina: { finding: FATAL_DIURETIC_NITRATE_FINDING, cost: 8, fatal: true },
+    furosemide: { finding: FATAL_FUROSEMIDE_FINDING, cost: 5, fatal: true },
+    nitroglicerina: { finding: FATAL_NITRO_FINDING, cost: 8, fatal: true },
     tc: { finding: TC_DELAY_FINDING, cost: 180, fatal: true },
     advancedExams: {
       notes:
@@ -464,7 +466,7 @@ export const CAR_D03: ClinicalCase = {
           urgencyTiming: "IMMEDIATO (POCUS)",
           routineTiming: "n.p.",
           routineMinutes: 5,
-          normalFinding: ECO_POCUS_FINDING,
+          normalFinding: "EF > 55%; valvole competenti",
           isAbnormal: true,
         },
         ecg: {
@@ -472,7 +474,7 @@ export const CAR_D03: ClinicalCase = {
           urgencyTiming: "≤10 min",
           routineTiming: "n.p.",
           routineMinutes: 5,
-          normalFinding: ECG_FINDING,
+          normalFinding: "Ritmo sinusale, no aritmie",
           isAbnormal: true,
         },
         ega: {
@@ -480,7 +482,7 @@ export const CAR_D03: ClinicalCase = {
           urgencyTiming: "immediata",
           routineTiming: "n.p.",
           routineMinutes: 5,
-          normalFinding: EGA_FINDING,
+          normalFinding: "pH 7.4; pO2 >80; pCO2 40 mmHg",
           isAbnormal: true,
         },
         furosemide: {
@@ -488,7 +490,7 @@ export const CAR_D03: ClinicalCase = {
           urgencyTiming: "VIETATO",
           routineTiming: "n.p.",
           routineMinutes: 0,
-          normalFinding: FATAL_DIURETIC_NITRATE_FINDING,
+          normalFinding: "Diuretico non somministrato",
           fatalIfOrdered: true,
         },
         nitroglicerina: {
@@ -496,7 +498,7 @@ export const CAR_D03: ClinicalCase = {
           urgencyTiming: "VIETATO",
           routineTiming: "n.p.",
           routineMinutes: 0,
-          normalFinding: FATAL_DIURETIC_NITRATE_FINDING,
+          normalFinding: "Nitrato non somministrato",
           fatalIfOrdered: true,
         },
         tc: {
@@ -504,7 +506,7 @@ export const CAR_D03: ClinicalCase = {
           urgencyTiming: "non prima del drenaggio",
           routineTiming: "n.p.",
           routineMinutes: 35,
-          normalFinding: TC_DELAY_FINDING,
+          normalFinding: "Assenza aree alterata densità",
           fatalIfOrdered: true,
         },
       },

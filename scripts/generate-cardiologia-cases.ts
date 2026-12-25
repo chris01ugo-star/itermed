@@ -122,7 +122,65 @@ const LATENCY: Record<string, number> = {
   ecocolordoppler: 30,
   ecografia: 25,
   abpm: 1440,
+  "assetto-lipidico": 60,
+  hba1c: 90,
+  "urine-sed": 30,
+  fundus: 25,
+  glicemia: 15,
+  scintigrafia: 90,
+  "beta-hcg": 30,
+  "pcr-pct": 40,
+  rm: 60,
+  "pet-tc": 120,
+  colonscopia: 90,
+  eeg: 40,
+  moc: 40,
+  mammografia: 40,
 };
+
+/** Catalog physiological references. Must stay distinct from the case finding. */
+const CATALOG_NORMAL: Record<string, string> = {
+  ecg: "Ritmo sinusale, no aritmie",
+  "troponina-hs": "< 14 ng/L",
+  elettroliti: "Na 135-145; K 3.5-5.0 mEq/L",
+  "creat-urea-gfr": "Creatinina 0.6-1.2 mg/dL; GFR >90",
+  "pt-ptt-inr": "INR 0.8 – 1.2",
+  emocromo: "Hb 13-17 (M) / 12-15 (F) g/dL",
+  ecocardio: "EF > 55%; valvole competenti",
+  coronarografia: "Albero coronarico indenne",
+  angio: "Arterie di calibro regolare",
+  tc: "Assenza aree alterata densità",
+  "nt-probnp": "< 125 pg/mL",
+  "rx-torace": "Parenchima polmonare libero",
+  ddimero: "< 500 ng/mL",
+  ega: "pH 7.4; pO2 >80; pCO2 40 mmHg",
+  "assetto-lipidico": "Tot <200; LDL <130; HDL >50 mg/dL",
+  hba1c: "< 39 mmol/mol (o < 5.7%)",
+  glicemia: "70 – 100 mg/dL",
+  "urine-sed": "pH 6; Nitriti/Glucosio assenti",
+  fundus: "Papilla e fondo oculare nei limiti",
+  abpm: "Media pressoria < 130/80",
+  "pet-tc": "Assenza di iperaccumuli patologici",
+  rm: "Segnale parenchimale regolare",
+  scintigrafia: "Captazione omogenea",
+  colonscopia: "Mucosa del colon integra",
+  ecocolordoppler: "Vasi pervi, flusso regolare",
+  ecografia: "Organi nei limiti per morfologia",
+  emocolture: "Emocolture senza crescita",
+  "pcr-pct": "PCR <0.5 mg/dL; PCT <0.05 ng/mL",
+  "beta-hcg": "Beta-hCG sotto soglia di gravidanza",
+  eeg: "Tracciato di veglia organizzato per età",
+  moc: "T-score > -1.0",
+  mammografia: "Assenza di lesioni sospette",
+};
+
+const NORMALITY_RE =
+  /nella norma|nei limiti|negativ[oaie]|nessuna anomalia|ritmi? normali?|ritmo sinusale|nei range|fisiologic[oaie]/i;
+
+const DYSPNEA_RE =
+  /dispnea|affanno|fiato corto|manca(?:nza di)?(?: il)? fiato|fame d['’]aria|respiro corto|ortopnea/i;
+
+const ACTION_IDS = new Set(["consenso-informato", "dapt", "trasferimento-ps", "cardioversione", "pacing"]);
 
 const SETTING_LABEL: Record<MatrixRow["setting"], string> = {
   GUARDIA_MEDICA: "Guardia Medica territoriale",
@@ -134,17 +192,17 @@ const SETTING_LABEL: Record<MatrixRow["setting"], string> = {
 /** Epidemiology-aware age/sex (24–86). Used at generate-time and `--patch-ages`. */
 const PATIENT_PROFILES: Record<string, { age: number; sex: "M" | "F" }> = {
   "CARDIO-001": { age: 67, sex: "M" }, // STEMI
-  "CARDIO-002": { age: 74, sex: "F" }, // NSTEMI diabetico
+  "CARDIO-002": { age: 74, sex: "M" }, // NSTEMI diabetico
   "CARDIO-003": { age: 79, sex: "M" }, // STEMI + BAV
   "CARDIO-004": { age: 61, sex: "M" }, // UA
-  "CARDIO-005": { age: 52, sex: "F" }, // HTN ambulatorio
-  "CARDIO-006": { age: 48, sex: "M" }, // urgenza ipertensiva
+  "CARDIO-005": { age: 52, sex: "M" }, // HTN ambulatorio
+  "CARDIO-006": { age: 48, sex: "F" }, // urgenza ipertensiva
   "CARDIO-007": { age: 71, sex: "F" }, // emergenza ipertensiva
-  "CARDIO-008": { age: 64, sex: "F" }, // FA nuova
+  "CARDIO-008": { age: 64, sex: "M" }, // FA nuova
   "CARDIO-009": { age: 78, sex: "M" }, // FA RVR
-  "CARDIO-010": { age: 82, sex: "M" }, // FA + TAO
+  "CARDIO-010": { age: 82, sex: "F" }, // FA + TAO
   "CARDIO-011": { age: 69, sex: "M" }, // HFrEF
-  "CARDIO-012": { age: 76, sex: "F" }, // EPA
+  "CARDIO-012": { age: 76, sex: "M" }, // EPA
   "CARDIO-013": { age: 84, sex: "F" }, // HFpEF
   "CARDIO-014": { age: 63, sex: "M" }, // CCS angina
   "CARDIO-015": { age: 70, sex: "M" }, // CCS rivascolarizzazione
@@ -156,10 +214,10 @@ const PATIENT_PROFILES: Record<string, { age: number; sex: "M" | "F" }> = {
   "CARDIO-021": { age: 68, sex: "M" }, // TVNS
   "CARDIO-022": { age: 72, sex: "M" }, // TV sostenuta
   "CARDIO-023": { age: 31, sex: "M" }, // HCM screening giovane
-  "CARDIO-024": { age: 38, sex: "F" }, // DCM genetica
+  "CARDIO-024": { age: 38, sex: "M" }, // DCM genetica
   "CARDIO-025": { age: 59, sex: "M" }, // AOP
   "CARDIO-026": { age: 77, sex: "M" }, // AAA
-  "CARDIO-027": { age: 80, sex: "F" }, // ischemia acuta arto
+  "CARDIO-027": { age: 80, sex: "M" }, // ischemia acuta arto
   "CARDIO-028": { age: 29, sex: "F" }, // gravidanza
   "CARDIO-029": { age: 46, sex: "M" }, // endocardite
   "CARDIO-030": { age: 86, sex: "M" }, // dissezione tipo A (picco età avanzata)
@@ -458,7 +516,8 @@ function formatRagCorpus(hits: RagHit[]): string {
 function examLatenciesFor(path: string[], extra: string[]): Record<string, number> {
   const out: Record<string, number> = {};
   for (const id of [...path, ...extra]) {
-    if (LATENCY[id] != null) out[id] = LATENCY[id];
+    if (ACTION_IDS.has(id)) continue;
+    out[id] = LATENCY[id] ?? 30;
   }
   return out;
 }
@@ -469,18 +528,55 @@ function ensureLen(text: string, min: number, max: number, fallback: string): st
   return `${trimmed} ${fallback}`.trim().slice(0, max);
 }
 
+function catalogNormal(examId: string): string {
+  return CATALOG_NORMAL[examId] ?? `Riferimento fisiologico di catalogo per ${examId}`;
+}
+
+function findingLooksAbnormal(finding: string): boolean {
+  return !NORMALITY_RE.test(finding);
+}
+
 function findingForExam(examId: string, matrix: MatrixRow, summary: string, inappropriate: boolean): string {
-  if (inappropriate) return wasteRationale(examId, matrix.guidelineRef);
+  const examName = EXAM_NAMES.get(examId) ?? examId;
+  if (inappropriate) {
+    return ensureLen(
+      `${examName}: reperto specifico di questo esame, distinto dal quesito di prima intenzione. ${wasteRationale(examId, matrix.guidelineRef)}`,
+      20,
+      900,
+      `${examName}: esame non di prima intenzione per ${matrix.id}.`,
+    );
+  }
   const fromSummary = sanitizeExamFinding(examId, summary);
-  return ensureLen(
+  const specific = ensureLen(
     fromSummary,
     20,
-    900,
-    `Reperto strumentale dell'esame richiesto, senza indicazioni di percorso.`,
+    860,
+    `${examName}: reperto del caso ${matrix.id}, pertinente solo a questo esame.`,
   );
+  // Keep the exam name so two gold exams cannot collapse onto the same blob.
+  const labeled = specific.toLowerCase().includes(examName.toLowerCase().slice(0, 12))
+    ? specific
+    : `${examName}: ${specific}`;
+  return labeled.slice(0, 900);
+}
+
+function alignVitalsToNarrative(
+  vitals: { heartRate: number; bloodPressure: string; spo2: number; temperature: number; respiratoryRate: number },
+  narrative: GeneratedCaseNarrative,
+): typeof vitals {
+  const corpus = `${narrative.presentation} ${narrative.patientPrompt} ${narrative.description}`;
+  if (!DYSPNEA_RE.test(corpus)) {
+    return {
+      ...vitals,
+      spo2: Math.max(vitals.spo2, 96),
+      respiratoryRate: Math.min(vitals.respiratoryRate, 20),
+    };
+  }
+  return vitals;
 }
 
 function anamnesisFor(matrix: MatrixRow): KnowledgeBaseCase["anamnesisQuestions"] {
+  const arrived = PATIENT_PROFILES[matrix.id]?.sex === "F" ? "arrivata" : "arrivato";
   const base = [
     {
       prompt: `Tempo e modalità di insorgenza dei sintomi (${matrix.condition})`,
@@ -509,7 +605,7 @@ function anamnesisFor(matrix: MatrixRow): KnowledgeBaseCase["anamnesisQuestions"
     },
     {
       prompt: `Contesto di presentazione: ${SETTING_LABEL[matrix.setting]}`,
-      keywords: ["dove si trova", "arrivato", "ambulanza", "visita"],
+      keywords: ["dove si trova", arrived, "ambulanza", "visita"],
       rationale: "Il setting condiziona triage, risorse e obblighi di trasferimento.",
     },
   ];
@@ -538,8 +634,6 @@ function citationsFromRag(hits: RagHit[], guidelineRef: string, fallbackQuote: s
   ];
 }
 
-const ACTION_IDS = new Set(["consenso-informato", "dapt", "trasferimento-ps", "cardioversione", "pacing"]);
-
 function assembleCase(params: {
   matrix: MatrixRow;
   scaffold: Scaffold;
@@ -565,12 +659,18 @@ function assembleCase(params: {
     if (!requiredIds.includes(examId)) continue;
     const finding = findingForExam(examId, matrix, summary, false);
     const price = PRICE_EURO[examId] ?? 0;
-    values[examId] = { finding, normalFinding: finding, isAbnormal: true, price };
+    const normalFinding = catalogNormal(examId);
+    values[examId] = {
+      finding,
+      normalFinding,
+      isAbnormal: findingLooksAbnormal(finding) && finding !== normalFinding,
+      price,
+    };
     mandatoryExams.push({
       examId,
       name: EXAM_NAMES.get(examId) ?? examId,
       finding,
-      isAbnormal: true,
+      isAbnormal: values[examId]?.isAbnormal ?? true,
       priceEuro: price,
     });
   }
@@ -579,7 +679,12 @@ function assembleCase(params: {
   for (const examId of scaffold.inappropriateExamIds) {
     const finding = findingForExam(examId, matrix, summary, true);
     const price = PRICE_EURO[examId] ?? 0;
-    values[examId] = { finding, normalFinding: finding, isAbnormal: false, price };
+    values[examId] = {
+      finding,
+      normalFinding: catalogNormal(examId),
+      isAbnormal: false,
+      price,
+    };
     inappropriateExams.push({
       examId,
       name: EXAM_NAMES.get(examId) ?? examId,
@@ -644,13 +749,16 @@ function assembleCase(params: {
   );
 
   const baselineExamFindings = {
-    vitals: {
-      heartRate: clamp(Number(narrative.heartRate), 30, 220),
-      bloodPressure: normalizeBloodPressure(narrative.bloodPressure),
-      spo2: clamp(Number(narrative.spo2), 50, 100),
-      temperature: clamp(Number(narrative.temperature), 34, 41),
-      respiratoryRate: clamp(Number(narrative.respiratoryRate), 6, 50),
-    },
+    vitals: alignVitalsToNarrative(
+      {
+        heartRate: clamp(Number(narrative.heartRate), 30, 220),
+        bloodPressure: normalizeBloodPressure(narrative.bloodPressure),
+        spo2: clamp(Number(narrative.spo2), 50, 100),
+        temperature: clamp(Number(narrative.temperature), 34, 41),
+        respiratoryRate: clamp(Number(narrative.respiratoryRate), 6, 50),
+      },
+      narrative,
+    ),
     examBudgetEuro: scaffold.examBudgetEuro,
     demographics: {
       age: PATIENT_PROFILES[matrix.id]?.age ?? clamp(Number(narrative.age), 24, 86),

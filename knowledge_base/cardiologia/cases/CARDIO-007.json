@@ -14,58 +14,58 @@
     "vitals": {
       "heartRate": 110,
       "bloodPressure": "220/130",
-      "spo2": 92,
+      "spo2": 96,
       "temperature": 37.5,
-      "respiratoryRate": 24
+      "respiratoryRate": 18
     },
     "examBudgetEuro": 220,
     "advancedExams": {
       "values": {
         "ecg": {
-          "finding": "ECG (riposo/sforzo/Holter) nel contesto di Emergenza ipertensiva (CARDIO-007). ECG: tachicardia; EGA: possibile acidosi metabolica; Creatinina e Urea: elevate; Troponina: normale; TC: da eseguire per valutare danno cerebrale; Fundus: da valutare per segni di edema retinico.",
-          "normalFinding": "ECG (riposo/sforzo/Holter) nel contesto di Emergenza ipertensiva (CARDIO-007). ECG: tachicardia; EGA: possibile acidosi metabolica; Creatinina e Urea: elevate; Troponina: normale; TC: da eseguire per valutare danno cerebrale; Fundus: da valutare per segni di edema retinico.",
+          "finding": "Tachicardia a 110 bpm, ipertrofia VS con strain laterale; ST senza sopraslivellamento. Segni di sovraccarico cronico.",
+          "normalFinding": "Ritmo sinusale, no aritmie",
           "isAbnormal": true,
           "price": 11.6
         },
         "ega": {
-          "finding": "Emogasanalisi arteriosa (EGA) nel contesto di Emergenza ipertensiva (CARDIO-007). ECG: tachicardia; EGA: possibile acidosi metabolica; Creatinina e Urea: elevate; Troponina: normale; TC: da eseguire per valutare danno cerebrale; Fundus: da valutare per segni di edema retinico.",
-          "normalFinding": "Emogasanalisi arteriosa (EGA) nel contesto di Emergenza ipertensiva (CARDIO-007). ECG: tachicardia; EGA: possibile acidosi metabolica; Creatinina e Urea: elevate; Troponina: normale; TC: da eseguire per valutare danno cerebrale; Fundus: da valutare per segni di edema retinico.",
+          "finding": "EGA: pH 7.33, PaO2 78 mmHg, PaCO2 34 mmHg, HCO3 18 mmol/L: acidosi metabolica lieve in emergenza ipertensiva.",
+          "normalFinding": "pH 7.4; pO2 >80; pCO2 40 mmHg",
           "isAbnormal": true,
           "price": 12
         },
         "creat-urea-gfr": {
-          "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Emergenza ipertensiva (CARDIO-007). ECG: tachicardia; EGA: possibile acidosi metabolica; Creatinina e Urea: elevate; Troponina: normale; TC: da eseguire per valutare danno cerebrale; Fundus: da valutare per segni di edema retinico.",
-          "normalFinding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Emergenza ipertensiva (CARDIO-007). ECG: tachicardia; EGA: possibile acidosi metabolica; Creatinina e Urea: elevate; Troponina: normale; TC: da eseguire per valutare danno cerebrale; Fundus: da valutare per segni di edema retinico.",
+          "finding": "Creatinina 1.86 mg/dL, urea 68 mg/dL, eGFR 28 mL/min: danno renale acuto su nefropatia ipertensiva.",
+          "normalFinding": "Creatinina 0.6-1.2 mg/dL; GFR >90",
           "isAbnormal": true,
           "price": 8
         },
         "troponina-hs": {
-          "finding": "Troponina (alta sensibilità) nel contesto di Emergenza ipertensiva (CARDIO-007). ECG: tachicardia; EGA: possibile acidosi metabolica; Creatinina e Urea: elevate; Troponina: normale; TC: da eseguire per valutare danno cerebrale; Fundus: da valutare per segni di edema retinico.",
-          "normalFinding": "Troponina (alta sensibilità) nel contesto di Emergenza ipertensiva (CARDIO-007). ECG: tachicardia; EGA: possibile acidosi metabolica; Creatinina e Urea: elevate; Troponina: normale; TC: da eseguire per valutare danno cerebrale; Fundus: da valutare per segni di edema retinico.",
-          "isAbnormal": true,
+          "finding": "Troponina hs 11 ng/L (URL <14): nessun incremento diagnostico per SCA come causa primaria.",
+          "normalFinding": "< 14 ng/L",
+          "isAbnormal": false,
           "price": 8
         },
         "tc": {
-          "finding": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc) nel contesto di Emergenza ipertensiva (CARDIO-007). ECG: tachicardia; EGA: possibile acidosi metabolica; Creatinina e Urea: elevate; Troponina: normale; TC: da eseguire per valutare danno cerebrale; Fundus: da valutare per segni di edema retinico.",
-          "normalFinding": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc) nel contesto di Emergenza ipertensiva (CARDIO-007). ECG: tachicardia; EGA: possibile acidosi metabolica; Creatinina e Urea: elevate; Troponina: normale; TC: da eseguire per valutare danno cerebrale; Fundus: da valutare per segni di edema retinico.",
+          "finding": "TC cranio senza mdc: ipodensità sottocorticali posteriori compatibili con encefalopatia posteriore; non emorragia.",
+          "normalFinding": "Assenza aree alterata densità",
           "isAbnormal": true,
           "price": 180
         },
         "fundus": {
-          "finding": "Fundus Oculi nel contesto di Emergenza ipertensiva (CARDIO-007). ECG: tachicardia; EGA: possibile acidosi metabolica; Creatinina e Urea: elevate; Troponina: normale; TC: da eseguire per valutare danno cerebrale; Fundus: da valutare per segni di edema retinico.",
-          "normalFinding": "Fundus Oculi nel contesto di Emergenza ipertensiva (CARDIO-007). ECG: tachicardia; EGA: possibile acidosi metabolica; Creatinina e Urea: elevate; Troponina: normale; TC: da eseguire per valutare danno cerebrale; Fundus: da valutare per segni di edema retinico.",
+          "finding": "Papilledema bilaterale, essudati cotonosi ed emorragie a fiamma: retinopatia ipertensiva grado IV.",
+          "normalFinding": "Papilla e fondo oculare nei limiti",
           "isAbnormal": true,
           "price": 12
         },
         "abpm": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Hypertension_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Hypertension_Guidelines.pdf.",
+          "finding": "Monitoraggio pressorio ambulatoriale: non eseguibile in emergenza; la PA attuale è 220/130 mmHg.",
+          "normalFinding": "Media pressoria < 130/80",
           "isAbnormal": false,
           "price": 28
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Hypertension_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Hypertension_Guidelines.pdf.",
+          "finding": "PET-TC: nessun iperaccumulo focale; esame non pertinente all'encefalopatia ipertensiva acuta.",
+          "normalFinding": "Assenza di iperaccumuli patologici",
           "isAbnormal": false,
           "price": 900
         }
@@ -81,35 +81,35 @@
       "killipClass": "III"
     },
     "ecg": {
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Emergenza ipertensiva (CARDIO-007). ECG: tachicardia; EGA: possibile acidosi metabolica; Creatinina e Urea: elevate; Troponina: normale; TC: da eseguire per valutare danno cerebrale; Fundus: da valutare per segni di edema retinico.",
+      "finding": "Tachicardia a 110 bpm, ipertrofia VS con strain laterale; ST senza sopraslivellamento. Segni di sovraccarico cronico.",
       "isAbnormal": true
     },
     "ega": {
-      "finding": "Emogasanalisi arteriosa (EGA) nel contesto di Emergenza ipertensiva (CARDIO-007). ECG: tachicardia; EGA: possibile acidosi metabolica; Creatinina e Urea: elevate; Troponina: normale; TC: da eseguire per valutare danno cerebrale; Fundus: da valutare per segni di edema retinico.",
+      "finding": "EGA: pH 7.33, PaO2 78 mmHg, PaCO2 34 mmHg, HCO3 18 mmol/L: acidosi metabolica lieve in emergenza ipertensiva.",
       "isAbnormal": true
     },
     "creat-urea-gfr": {
-      "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Emergenza ipertensiva (CARDIO-007). ECG: tachicardia; EGA: possibile acidosi metabolica; Creatinina e Urea: elevate; Troponina: normale; TC: da eseguire per valutare danno cerebrale; Fundus: da valutare per segni di edema retinico.",
+      "finding": "Creatinina 1.86 mg/dL, urea 68 mg/dL, eGFR 28 mL/min: danno renale acuto su nefropatia ipertensiva.",
       "isAbnormal": true
     },
     "troponina-hs": {
-      "finding": "Troponina (alta sensibilità) nel contesto di Emergenza ipertensiva (CARDIO-007). ECG: tachicardia; EGA: possibile acidosi metabolica; Creatinina e Urea: elevate; Troponina: normale; TC: da eseguire per valutare danno cerebrale; Fundus: da valutare per segni di edema retinico.",
-      "isAbnormal": true
+      "finding": "Troponina hs 11 ng/L (URL <14): nessun incremento diagnostico per SCA come causa primaria.",
+      "isAbnormal": false
     },
     "tc": {
-      "finding": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc) nel contesto di Emergenza ipertensiva (CARDIO-007). ECG: tachicardia; EGA: possibile acidosi metabolica; Creatinina e Urea: elevate; Troponina: normale; TC: da eseguire per valutare danno cerebrale; Fundus: da valutare per segni di edema retinico.",
+      "finding": "TC cranio senza mdc: ipodensità sottocorticali posteriori compatibili con encefalopatia posteriore; non emorragia.",
       "isAbnormal": true
     },
     "fundus": {
-      "finding": "Fundus Oculi nel contesto di Emergenza ipertensiva (CARDIO-007). ECG: tachicardia; EGA: possibile acidosi metabolica; Creatinina e Urea: elevate; Troponina: normale; TC: da eseguire per valutare danno cerebrale; Fundus: da valutare per segni di edema retinico.",
+      "finding": "Papilledema bilaterale, essudati cotonosi ed emorragie a fiamma: retinopatia ipertensiva grado IV.",
       "isAbnormal": true
     },
     "abpm": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Hypertension_Guidelines.pdf.",
+      "finding": "Monitoraggio pressorio ambulatoriale: non eseguibile in emergenza; la PA attuale è 220/130 mmHg.",
       "isAbnormal": false
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Hypertension_Guidelines.pdf.",
+      "finding": "PET-TC: nessun iperaccumulo focale; esame non pertinente all'encefalopatia ipertensiva acuta.",
       "isAbnormal": false
     }
   },
@@ -140,7 +140,9 @@
     "creat-urea-gfr": 30,
     "troponina-hs": 35,
     "tc": 40,
-    "abpm": 1440
+    "abpm": 1440,
+    "fundus": 25,
+    "pet-tc": 120
   },
   "anamnesisQuestions": [
     {
@@ -267,42 +269,42 @@
     {
       "examId": "ecg",
       "name": "ECG (riposo/sforzo/Holter)",
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Emergenza ipertensiva (CARDIO-007). ECG: tachicardia; EGA: possibile acidosi metabolica; Creatinina e Urea: elevate; Troponina: normale; TC: da eseguire per valutare danno cerebrale; Fundus: da valutare per segni di edema retinico.",
+      "finding": "Tachicardia a 110 bpm, ipertrofia VS con strain laterale; ST senza sopraslivellamento. Segni di sovraccarico cronico.",
       "isAbnormal": true,
       "priceEuro": 11.6
     },
     {
       "examId": "ega",
       "name": "Emogasanalisi arteriosa (EGA)",
-      "finding": "Emogasanalisi arteriosa (EGA) nel contesto di Emergenza ipertensiva (CARDIO-007). ECG: tachicardia; EGA: possibile acidosi metabolica; Creatinina e Urea: elevate; Troponina: normale; TC: da eseguire per valutare danno cerebrale; Fundus: da valutare per segni di edema retinico.",
+      "finding": "EGA: pH 7.33, PaO2 78 mmHg, PaCO2 34 mmHg, HCO3 18 mmol/L: acidosi metabolica lieve in emergenza ipertensiva.",
       "isAbnormal": true,
       "priceEuro": 12
     },
     {
       "examId": "creat-urea-gfr",
       "name": "Creatinina e Urea (Azotemia) con stima GFR",
-      "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Emergenza ipertensiva (CARDIO-007). ECG: tachicardia; EGA: possibile acidosi metabolica; Creatinina e Urea: elevate; Troponina: normale; TC: da eseguire per valutare danno cerebrale; Fundus: da valutare per segni di edema retinico.",
+      "finding": "Creatinina 1.86 mg/dL, urea 68 mg/dL, eGFR 28 mL/min: danno renale acuto su nefropatia ipertensiva.",
       "isAbnormal": true,
       "priceEuro": 8
     },
     {
       "examId": "troponina-hs",
       "name": "Troponina (alta sensibilità)",
-      "finding": "Troponina (alta sensibilità) nel contesto di Emergenza ipertensiva (CARDIO-007). ECG: tachicardia; EGA: possibile acidosi metabolica; Creatinina e Urea: elevate; Troponina: normale; TC: da eseguire per valutare danno cerebrale; Fundus: da valutare per segni di edema retinico.",
-      "isAbnormal": true,
+      "finding": "Troponina hs 11 ng/L (URL <14): nessun incremento diagnostico per SCA come causa primaria.",
+      "isAbnormal": false,
       "priceEuro": 8
     },
     {
       "examId": "tc",
       "name": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc)",
-      "finding": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc) nel contesto di Emergenza ipertensiva (CARDIO-007). ECG: tachicardia; EGA: possibile acidosi metabolica; Creatinina e Urea: elevate; Troponina: normale; TC: da eseguire per valutare danno cerebrale; Fundus: da valutare per segni di edema retinico.",
+      "finding": "TC cranio senza mdc: ipodensità sottocorticali posteriori compatibili con encefalopatia posteriore; non emorragia.",
       "isAbnormal": true,
       "priceEuro": 180
     },
     {
       "examId": "fundus",
       "name": "Fundus Oculi",
-      "finding": "Fundus Oculi nel contesto di Emergenza ipertensiva (CARDIO-007). ECG: tachicardia; EGA: possibile acidosi metabolica; Creatinina e Urea: elevate; Troponina: normale; TC: da eseguire per valutare danno cerebrale; Fundus: da valutare per segni di edema retinico.",
+      "finding": "Papilledema bilaterale, essudati cotonosi ed emorragie a fiamma: retinopatia ipertensiva grado IV.",
       "isAbnormal": true,
       "priceEuro": 12
     }
@@ -311,7 +313,7 @@
     {
       "examId": "abpm",
       "name": "Monitoraggio pressorio 24h (ABPM)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Hypertension_Guidelines.pdf.",
+      "finding": "Monitoraggio pressorio ambulatoriale: non eseguibile in emergenza; la PA attuale è 220/130 mmHg.",
       "isAbnormal": false,
       "priceEuro": 28,
       "inappropriate": true,
@@ -320,7 +322,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Hypertension_Guidelines.pdf.",
+      "finding": "PET-TC: nessun iperaccumulo focale; esame non pertinente all'encefalopatia ipertensiva acuta.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,

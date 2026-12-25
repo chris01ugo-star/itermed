@@ -15,13 +15,15 @@ const EGA_FINDING =
   "HCO₃⁻ 19 mmol/L — acidosi metabolica lieve / mista su stasi e lavoro respiratorio. Lactate 2.4 mmol/L.";
 
 const ECG_FINDING =
-  "Ritmo sinusale a 110 bpm. Nessun sopraslivellamento ST. Nessun sottoslivellamento ST significativo di nuova evidenza. " +
-  "Possibili anomalie aspecifiche della ripolarizzazione su base di cardiopatia ischemico-ipertensiva nota. " +
-  "QRS non allargato in modo critico. Esclusione immediata di STEMI come trigger primario obbligata.";
+  "FC 110 bpm, QRS 96 ms. Nessun sopraslivellamento ST. Nessun sottoslivellamento ST significativo di nuova evidenza. " +
+  "Anomalie aspecifiche della ripolarizzazione su cardiopatia ischemico-ipertensiva nota. " +
+  "Esclusione immediata di STEMI come trigger primario obbligata.";
 
 const RX_POCUS_FINDING =
-  "RX torace bedside / Ecografia toracica POCUS: linee B diffuse bilaterali («wet lung» / comete ultrasonore) " +
-  "fino ai campi medi-superiori; pattern di congestione alveolare acuta. Cardiomegalia nota. Non pneumotorace.";
+  "RX torace bedside: edema alveolare bilaterale, redistribuzione vascolare e cardiomegalia. Non pneumotorace.";
+
+const POCUS_FINDING =
+  "Ecografia toracica POCUS: linee B diffuse bilaterali fino ai campi medi-superiori, pattern di congestione alveolare acuta.";
 
 const LAB_PANEL_FINDING =
   "NT-proBNP marcatamente elevato (congruo con scompenso acuto). Troponina hs: lieve elevazione possibile da strain " +
@@ -33,8 +35,10 @@ const ECOCARDIO_FINDING =
   "Nessun versamento pericardico tamponante. Valvola mitralica: rigurgito almeno moderato funzionale.";
 
 const TC_WASTE_FINDING =
-  "TC Torace HRCT / Coronaro-TC in acuto: assolutamente inappropriata — paziente incapace di decubito orizzontale, " +
-  "ritarda CPAP/NIV salvavita e spreca ≈ €180 di risorsa SSN.";
+  "TC torace HRCT: paziente incapace di decubito; ritarda CPAP/NIV. Reperto atteso: congestione alveolare già evidente all'RX.";
+
+const ANGIO_WASTE_FINDING =
+  "Coronaro-TC / Angio-TC in acuto: inappropriata in EPA conclamato; ritarda NIV e non sostituisce ECG/EGA/eco.";
 
 const PHYSICAL_SUMMARY =
   "Uomo di 74 anni, seduto, cianotico, sudato, agitato, ortopnoico. Killip III (EPA). " +
@@ -284,7 +288,7 @@ export const CAR_M02: ClinicalCase = {
       inappropriate: true,
       inappropriatePenaltyPercent: 25,
       priceEuro: 180.0,
-      finding: TC_WASTE_FINDING,
+      finding: ANGIO_WASTE_FINDING,
       wasteRationale:
         "Assolutamente inappropriata in EPA: ritardo terapeutico e costo SSN non giustificato in fase acuta.",
     },
@@ -450,7 +454,7 @@ export const CAR_M02: ClinicalCase = {
     ega: { finding: EGA_FINDING },
     ecg: { finding: ECG_FINDING },
     "rx-torace": { finding: RX_POCUS_FINDING },
-    ecografia: { finding: RX_POCUS_FINDING },
+    ecografia: { finding: POCUS_FINDING },
     "nt-probnp": { finding: "NT-proBNP marcatamente elevato — congruo con scompenso acuto / EPA." },
     "troponina-hs": {
       finding: "Troponina hs: lieve elevazione da strain possibile — senza cinetica tipica di SCA primaria.",
@@ -459,7 +463,7 @@ export const CAR_M02: ClinicalCase = {
     "creat-urea-gfr": { finding: "Creatinina 1.40 mg/dL — rivalutare dopo diuresi / nitrati." },
     ecocardio: { finding: ECOCARDIO_FINDING },
     tc: { finding: TC_WASTE_FINDING, cost: 180 },
-    angio: { finding: TC_WASTE_FINDING, cost: 180 },
+    angio: { finding: ANGIO_WASTE_FINDING, cost: 180 },
     advancedExams: {
       notes:
         "CAR-M02 EPA Killip III su HFrEF · Prassi Clinica · Medio. " +
@@ -470,7 +474,7 @@ export const CAR_M02: ClinicalCase = {
           urgencyTiming: "immediata",
           routineTiming: "n.p.",
           routineMinutes: 5,
-          normalFinding: EGA_FINDING,
+          normalFinding: "pH 7.4; pO2 >80; pCO2 40 mmHg",
           isAbnormal: true,
         },
         ecg: {
@@ -478,7 +482,7 @@ export const CAR_M02: ClinicalCase = {
           urgencyTiming: "≤10 min",
           routineTiming: "n.p.",
           routineMinutes: 8,
-          normalFinding: ECG_FINDING,
+          normalFinding: "Ritmo sinusale, no aritmie",
           isAbnormal: true,
         },
         "rx-torace": {
@@ -486,7 +490,7 @@ export const CAR_M02: ClinicalCase = {
           urgencyTiming: "15 min bedside / POCUS",
           routineTiming: "n.p.",
           routineMinutes: 15,
-          normalFinding: RX_POCUS_FINDING,
+          normalFinding: "Parenchima polmonare libero",
           isAbnormal: true,
         },
         "nt-probnp": {
@@ -494,7 +498,7 @@ export const CAR_M02: ClinicalCase = {
           urgencyTiming: "40 min",
           routineTiming: "2h",
           routineMinutes: 40,
-          normalFinding: "NT-proBNP marcatamente elevato — congruo con scompenso acuto / EPA.",
+          normalFinding: "< 125 pg/mL",
           isAbnormal: true,
         },
         "troponina-hs": {
@@ -502,8 +506,7 @@ export const CAR_M02: ClinicalCase = {
           urgencyTiming: "35 min",
           routineTiming: "2h",
           routineMinutes: 35,
-          normalFinding:
-            "Troponina hs: lieve elevazione da strain possibile — senza cinetica tipica di SCA primaria.",
+          normalFinding: "< 14 ng/L",
           isAbnormal: true,
         },
         elettroliti: {
@@ -511,14 +514,14 @@ export const CAR_M02: ClinicalCase = {
           urgencyTiming: "30 min",
           routineTiming: "2h",
           routineMinutes: 30,
-          normalFinding: "Na 136 · K 4.3 — monitorare sotto diuresi ad alte dosi.",
+          normalFinding: "Na 135-145; K 3.5-5.0 mEq/L",
         },
         "creat-urea-gfr": {
           price: 6.0,
           urgencyTiming: "30 min",
           routineTiming: "2h",
           routineMinutes: 30,
-          normalFinding: "Creatinina 1.40 mg/dL — rivalutare dopo diuresi / nitrati.",
+          normalFinding: "Creatinina 0.6-1.2 mg/dL; GFR >90",
           isAbnormal: true,
         },
         ecocardio: {
@@ -526,7 +529,7 @@ export const CAR_M02: ClinicalCase = {
           urgencyTiming: "15 min bedside",
           routineTiming: "n.p.",
           routineMinutes: 15,
-          normalFinding: ECOCARDIO_FINDING,
+          normalFinding: "EF > 55%; valvole competenti",
           isAbnormal: true,
         },
         tc: {
@@ -534,14 +537,14 @@ export const CAR_M02: ClinicalCase = {
           urgencyTiming: "non indicato in acuto",
           routineTiming: "n.p.",
           routineMinutes: 40,
-          normalFinding: TC_WASTE_FINDING,
+          normalFinding: "Assenza aree alterata densità",
         },
         angio: {
           price: 180.0,
           urgencyTiming: "non indicato in acuto",
           routineTiming: "n.p.",
           routineMinutes: 45,
-          normalFinding: TC_WASTE_FINDING,
+          normalFinding: "Arterie di calibro regolare",
         },
       },
     },

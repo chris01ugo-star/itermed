@@ -20,38 +20,38 @@
     "advancedExams": {
       "values": {
         "ecg": {
-          "finding": "ECG (riposo/sforzo/Holter) nel contesto di Sindrome coronarica cronica — angina stabile (CARDIO-014). ECG: possibile ischemia; Lipid profile: dislipidemia attesa; Glicemia: valutare per diabete; Ecocardiogramma: valutare funzione ventricolare sinistra.",
-          "normalFinding": "ECG (riposo/sforzo/Holter) nel contesto di Sindrome coronarica cronica — angina stabile (CARDIO-014). ECG: possibile ischemia; Lipid profile: dislipidemia attesa; Glicemia: valutare per diabete; Ecocardiogramma: valutare funzione ventricolare sinistra.",
-          "isAbnormal": true,
+          "finding": "ECG a riposo: FC 72 bpm, ST isoelettrico, T positive; nessuna ischemia in atto a riposo.",
+          "normalFinding": "Ritmo sinusale, no aritmie",
+          "isAbnormal": false,
           "price": 11.6
         },
         "assetto-lipidico": {
-          "finding": "Assetto lipidico (Col Tot, HDL, LDL, TG) nel contesto di Sindrome coronarica cronica — angina stabile (CARDIO-014). ECG: possibile ischemia; Lipid profile: dislipidemia attesa; Glicemia: valutare per diabete; Ecocardiogramma: valutare funzione ventricolare sinistra.",
-          "normalFinding": "Assetto lipidico (Col Tot, HDL, LDL, TG) nel contesto di Sindrome coronarica cronica — angina stabile (CARDIO-014). ECG: possibile ischemia; Lipid profile: dislipidemia attesa; Glicemia: valutare per diabete; Ecocardiogramma: valutare funzione ventricolare sinistra.",
+          "finding": "Colesterolo totale 258 mg/dL, LDL 174 mg/dL, HDL 38 mg/dL, trigliceridi 190 mg/dL: dislipidemia non a target.",
+          "normalFinding": "Tot <200; LDL <130; HDL >50 mg/dL",
           "isAbnormal": true,
           "price": 8
         },
         "glicemia": {
-          "finding": "Glicemia basale nel contesto di Sindrome coronarica cronica — angina stabile (CARDIO-014). ECG: possibile ischemia; Lipid profile: dislipidemia attesa; Glicemia: valutare per diabete; Ecocardiogramma: valutare funzione ventricolare sinistra.",
-          "normalFinding": "Glicemia basale nel contesto di Sindrome coronarica cronica — angina stabile (CARDIO-014). ECG: possibile ischemia; Lipid profile: dislipidemia attesa; Glicemia: valutare per diabete; Ecocardiogramma: valutare funzione ventricolare sinistra.",
+          "finding": "Glicemia a digiuno 118 mg/dL: alterata glicemia a digiuno, da completare con HbA1c.",
+          "normalFinding": "70 – 100 mg/dL",
           "isAbnormal": true,
           "price": 3.5
         },
         "ecocardio": {
-          "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Sindrome coronarica cronica — angina stabile (CARDIO-014). ECG: possibile ischemia; Lipid profile: dislipidemia attesa; Glicemia: valutare per diabete; Ecocardiogramma: valutare funzione ventricolare sinistra.",
-          "normalFinding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Sindrome coronarica cronica — angina stabile (CARDIO-014). ECG: possibile ischemia; Lipid profile: dislipidemia attesa; Glicemia: valutare per diabete; Ecocardiogramma: valutare funzione ventricolare sinistra.",
-          "isAbnormal": true,
+          "finding": "Eco TT: FE 60%, cinesi regionale conservata a riposo, ipertrofia lieve. Valvole competenti.",
+          "normalFinding": "EF > 55%; valvole competenti",
+          "isAbnormal": false,
           "price": 43.9
         },
         "coronarografia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Chronic_Coronary_Syndromes_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Chronic_Coronary_Syndromes_Guidelines.pdf.",
+          "finding": "Coronarografia differibile: non primo esame nell'angina stabile a basso-intermedio rischio.",
+          "normalFinding": "Albero coronarico indenne",
           "isAbnormal": false,
           "price": 1800
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Chronic_Coronary_Syndromes_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Chronic_Coronary_Syndromes_Guidelines.pdf.",
+          "finding": "PET-TC: nessun iperaccumulo oncologico; non stratifica l'ischemia da sforzo.",
+          "normalFinding": "Assenza di iperaccumuli patologici",
           "isAbnormal": false,
           "price": 900
         }
@@ -67,27 +67,27 @@
       "killipClass": "I"
     },
     "ecg": {
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Sindrome coronarica cronica — angina stabile (CARDIO-014). ECG: possibile ischemia; Lipid profile: dislipidemia attesa; Glicemia: valutare per diabete; Ecocardiogramma: valutare funzione ventricolare sinistra.",
-      "isAbnormal": true
+      "finding": "ECG a riposo: FC 72 bpm, ST isoelettrico, T positive; nessuna ischemia in atto a riposo.",
+      "isAbnormal": false
     },
     "assetto-lipidico": {
-      "finding": "Assetto lipidico (Col Tot, HDL, LDL, TG) nel contesto di Sindrome coronarica cronica — angina stabile (CARDIO-014). ECG: possibile ischemia; Lipid profile: dislipidemia attesa; Glicemia: valutare per diabete; Ecocardiogramma: valutare funzione ventricolare sinistra.",
+      "finding": "Colesterolo totale 258 mg/dL, LDL 174 mg/dL, HDL 38 mg/dL, trigliceridi 190 mg/dL: dislipidemia non a target.",
       "isAbnormal": true
     },
     "glicemia": {
-      "finding": "Glicemia basale nel contesto di Sindrome coronarica cronica — angina stabile (CARDIO-014). ECG: possibile ischemia; Lipid profile: dislipidemia attesa; Glicemia: valutare per diabete; Ecocardiogramma: valutare funzione ventricolare sinistra.",
+      "finding": "Glicemia a digiuno 118 mg/dL: alterata glicemia a digiuno, da completare con HbA1c.",
       "isAbnormal": true
     },
     "ecocardio": {
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Sindrome coronarica cronica — angina stabile (CARDIO-014). ECG: possibile ischemia; Lipid profile: dislipidemia attesa; Glicemia: valutare per diabete; Ecocardiogramma: valutare funzione ventricolare sinistra.",
-      "isAbnormal": true
+      "finding": "Eco TT: FE 60%, cinesi regionale conservata a riposo, ipertrofia lieve. Valvole competenti.",
+      "isAbnormal": false
     },
     "coronarografia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Chronic_Coronary_Syndromes_Guidelines.pdf.",
+      "finding": "Coronarografia differibile: non primo esame nell'angina stabile a basso-intermedio rischio.",
       "isAbnormal": false
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Chronic_Coronary_Syndromes_Guidelines.pdf.",
+      "finding": "PET-TC: nessun iperaccumulo oncologico; non stratifica l'ischemia da sforzo.",
       "isAbnormal": false
     }
   },
@@ -115,7 +115,10 @@
   "examLatencies": {
     "ecg": 8,
     "ecocardio": 20,
-    "coronarografia": 25
+    "coronarografia": 25,
+    "assetto-lipidico": 60,
+    "glicemia": 15,
+    "pet-tc": 120
   },
   "anamnesisQuestions": [
     {
@@ -242,29 +245,29 @@
     {
       "examId": "ecg",
       "name": "ECG (riposo/sforzo/Holter)",
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Sindrome coronarica cronica — angina stabile (CARDIO-014). ECG: possibile ischemia; Lipid profile: dislipidemia attesa; Glicemia: valutare per diabete; Ecocardiogramma: valutare funzione ventricolare sinistra.",
-      "isAbnormal": true,
+      "finding": "ECG a riposo: FC 72 bpm, ST isoelettrico, T positive; nessuna ischemia in atto a riposo.",
+      "isAbnormal": false,
       "priceEuro": 11.6
     },
     {
       "examId": "assetto-lipidico",
       "name": "Assetto lipidico (Col Tot, HDL, LDL, TG)",
-      "finding": "Assetto lipidico (Col Tot, HDL, LDL, TG) nel contesto di Sindrome coronarica cronica — angina stabile (CARDIO-014). ECG: possibile ischemia; Lipid profile: dislipidemia attesa; Glicemia: valutare per diabete; Ecocardiogramma: valutare funzione ventricolare sinistra.",
+      "finding": "Colesterolo totale 258 mg/dL, LDL 174 mg/dL, HDL 38 mg/dL, trigliceridi 190 mg/dL: dislipidemia non a target.",
       "isAbnormal": true,
       "priceEuro": 8
     },
     {
       "examId": "glicemia",
       "name": "Glicemia basale",
-      "finding": "Glicemia basale nel contesto di Sindrome coronarica cronica — angina stabile (CARDIO-014). ECG: possibile ischemia; Lipid profile: dislipidemia attesa; Glicemia: valutare per diabete; Ecocardiogramma: valutare funzione ventricolare sinistra.",
+      "finding": "Glicemia a digiuno 118 mg/dL: alterata glicemia a digiuno, da completare con HbA1c.",
       "isAbnormal": true,
       "priceEuro": 3.5
     },
     {
       "examId": "ecocardio",
       "name": "Ecocardiografia (Transtoracica/Transesofagea)",
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Sindrome coronarica cronica — angina stabile (CARDIO-014). ECG: possibile ischemia; Lipid profile: dislipidemia attesa; Glicemia: valutare per diabete; Ecocardiogramma: valutare funzione ventricolare sinistra.",
-      "isAbnormal": true,
+      "finding": "Eco TT: FE 60%, cinesi regionale conservata a riposo, ipertrofia lieve. Valvole competenti.",
+      "isAbnormal": false,
       "priceEuro": 43.9
     }
   ],
@@ -272,7 +275,7 @@
     {
       "examId": "coronarografia",
       "name": "Coronarografia (Invasiva)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Chronic_Coronary_Syndromes_Guidelines.pdf.",
+      "finding": "Coronarografia differibile: non primo esame nell'angina stabile a basso-intermedio rischio.",
       "isAbnormal": false,
       "priceEuro": 1800,
       "inappropriate": true,
@@ -281,7 +284,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Chronic_Coronary_Syndromes_Guidelines.pdf.",
+      "finding": "PET-TC: nessun iperaccumulo oncologico; non stratifica l'ischemia da sforzo.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,

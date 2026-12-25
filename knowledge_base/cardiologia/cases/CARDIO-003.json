@@ -14,60 +14,60 @@
   ],
   "baselineExamFindings": {
     "vitals": {
-      "heartRate": 110,
-      "bloodPressure": "90/60",
-      "spo2": 85,
+      "heartRate": 42,
+      "bloodPressure": "88/54",
+      "spo2": 93,
       "temperature": 37.5,
-      "respiratoryRate": 24
+      "respiratoryRate": 22
     },
     "examBudgetEuro": 160,
     "advancedExams": {
       "values": {
         "ecg": {
-          "finding": "ECG (riposo/sforzo/Holter) nel contesto di Sindrome coronarica acuta — STEMI inferiore con disturbo di conduzione (CARDIO-003). ECG: elevazione del segmento ST; Troponina-hs: elevata; Elettroliti: alterati; EGA: compromissione dell'ossigenazione; Ecocardiogramma: disfunzione ventricolare sinistra; Blocco atrioventricolare di alto grado.",
-          "normalFinding": "ECG (riposo/sforzo/Holter) nel contesto di Sindrome coronarica acuta — STEMI inferiore con disturbo di conduzione (CARDIO-003). ECG: elevazione del segmento ST; Troponina-hs: elevata; Elettroliti: alterati; EGA: compromissione dell'ossigenazione; Ecocardiogramma: disfunzione ventricolare sinistra; Blocco atrioventricolare di alto grado.",
+          "finding": "Sopraslivellamento ST in DII, DIII, aVF con BAV di alto grado e scappamento a 42 bpm. Quadro di STEMI inferiore complicato.",
+          "normalFinding": "Ritmo sinusale, no aritmie",
           "isAbnormal": true,
           "price": 11.6
         },
         "troponina-hs": {
-          "finding": "Troponina (alta sensibilità) nel contesto di Sindrome coronarica acuta — STEMI inferiore con disturbo di conduzione (CARDIO-003). ECG: elevazione del segmento ST; Troponina-hs: elevata; Elettroliti: alterati; EGA: compromissione dell'ossigenazione; Ecocardiogramma: disfunzione ventricolare sinistra; Blocco atrioventricolare di alto grado.",
-          "normalFinding": "Troponina (alta sensibilità) nel contesto di Sindrome coronarica acuta — STEMI inferiore con disturbo di conduzione (CARDIO-003). ECG: elevazione del segmento ST; Troponina-hs: elevata; Elettroliti: alterati; EGA: compromissione dell'ossigenazione; Ecocardiogramma: disfunzione ventricolare sinistra; Blocco atrioventricolare di alto grado.",
+          "finding": "Troponina hs 312 ng/L (URL <14): danno miocardico acuto in corso.",
+          "normalFinding": "< 14 ng/L",
           "isAbnormal": true,
           "price": 8
         },
         "elettroliti": {
-          "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Sindrome coronarica acuta — STEMI inferiore con disturbo di conduzione (CARDIO-003). ECG: elevazione del segmento ST; Troponina-hs: elevata; Elettroliti: alterati; EGA: compromissione dell'ossigenazione; Ecocardiogramma: disfunzione ventricolare sinistra; Blocco atrioventricolare di alto grado.",
-          "normalFinding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Sindrome coronarica acuta — STEMI inferiore con disturbo di conduzione (CARDIO-003). ECG: elevazione del segmento ST; Troponina-hs: elevata; Elettroliti: alterati; EGA: compromissione dell'ossigenazione; Ecocardiogramma: disfunzione ventricolare sinistra; Blocco atrioventricolare di alto grado.",
+          "finding": "K 3.3 mmol/L, Mg 0.70 mmol/L, Na 137 mmol/L: ipokaliemia e ipomagnesiemia lievi, da correggere nel BAV.",
+          "normalFinding": "Na 135-145; K 3.5-5.0 mEq/L",
           "isAbnormal": true,
           "price": 8
         },
         "ega": {
-          "finding": "Emogasanalisi arteriosa (EGA) nel contesto di Sindrome coronarica acuta — STEMI inferiore con disturbo di conduzione (CARDIO-003). ECG: elevazione del segmento ST; Troponina-hs: elevata; Elettroliti: alterati; EGA: compromissione dell'ossigenazione; Ecocardiogramma: disfunzione ventricolare sinistra; Blocco atrioventricolare di alto grado.",
-          "normalFinding": "Emogasanalisi arteriosa (EGA) nel contesto di Sindrome coronarica acuta — STEMI inferiore con disturbo di conduzione (CARDIO-003). ECG: elevazione del segmento ST; Troponina-hs: elevata; Elettroliti: alterati; EGA: compromissione dell'ossigenazione; Ecocardiogramma: disfunzione ventricolare sinistra; Blocco atrioventricolare di alto grado.",
+          "finding": "EGA: pH 7.31, PaO2 68 mmHg, PaCO2 36 mmHg, lattato 2.8 mmol/L: ipossiemia e ipoperfusione.",
+          "normalFinding": "pH 7.4; pO2 >80; pCO2 40 mmHg",
           "isAbnormal": true,
           "price": 12
         },
         "ecocardio": {
-          "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Sindrome coronarica acuta — STEMI inferiore con disturbo di conduzione (CARDIO-003). ECG: elevazione del segmento ST; Troponina-hs: elevata; Elettroliti: alterati; EGA: compromissione dell'ossigenazione; Ecocardiogramma: disfunzione ventricolare sinistra; Blocco atrioventricolare di alto grado.",
-          "normalFinding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Sindrome coronarica acuta — STEMI inferiore con disturbo di conduzione (CARDIO-003). ECG: elevazione del segmento ST; Troponina-hs: elevata; Elettroliti: alterati; EGA: compromissione dell'ossigenazione; Ecocardiogramma: disfunzione ventricolare sinistra; Blocco atrioventricolare di alto grado.",
+          "finding": "Eco TT: acinesia inferiore, FE 42%, VD non dilatato. Nessun versamento. Supporta STEMI inferiore.",
+          "normalFinding": "EF > 55%; valvole competenti",
           "isAbnormal": true,
           "price": 43.9
         },
         "coronarografia": {
-          "finding": "Coronarografia (Invasiva) nel contesto di Sindrome coronarica acuta — STEMI inferiore con disturbo di conduzione (CARDIO-003). ECG: elevazione del segmento ST; Troponina-hs: elevata; Elettroliti: alterati; EGA: compromissione dell'ossigenazione; Ecocardiogramma: disfunzione ventricolare sinistra; Blocco atrioventricolare di alto grado.",
-          "normalFinding": "Coronarografia (Invasiva) nel contesto di Sindrome coronarica acuta — STEMI inferiore con disturbo di conduzione (CARDIO-003). ECG: elevazione del segmento ST; Troponina-hs: elevata; Elettroliti: alterati; EGA: compromissione dell'ossigenazione; Ecocardiogramma: disfunzione ventricolare sinistra; Blocco atrioventricolare di alto grado.",
+          "finding": "Occlusione della coronaria destra prossimale; IVA e circonflessa senza stenosi critiche. Indicata PCI e supporto di pacing.",
+          "normalFinding": "Albero coronarico indenne",
           "isAbnormal": true,
           "price": 1800
         },
         "angio": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_ACS_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_ACS_Guidelines.pdf.",
+          "finding": "Angio-TC aortica: nessun flap; origine della coronaria destra non dissecata sul piano angiografico.",
+          "normalFinding": "Arterie di calibro regolare",
           "isAbnormal": false,
           "price": 180
         },
         "tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_ACS_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_ACS_Guidelines.pdf.",
+          "finding": "TC torace: non pneumotorace né versamento massivo; esame non dirimente rispetto all'ECG.",
+          "normalFinding": "Assenza aree alterata densità",
           "isAbnormal": false,
           "price": 180
         }
@@ -79,39 +79,39 @@
       "context": "Pronto Soccorso"
     },
     "physicalExam": {
-      "finding": "Il paziente presenta tachicardia, ipotensione, sudorazione profusa e dispnea. All'auscultazione cardiaca, si nota un ritmo irregolare. La saturazione di ossigeno è bassa e la frequenza respiratoria è elevata.",
+      "finding": "Il paziente presenta bradicardia, ipotensione, sudorazione profusa e dispnea. All'auscultazione cardiaca, si nota un ritmo irregolare. La saturazione di ossigeno è bassa e la frequenza respiratoria è elevata.",
       "killipClass": "III"
     },
     "ecg": {
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Sindrome coronarica acuta — STEMI inferiore con disturbo di conduzione (CARDIO-003). ECG: elevazione del segmento ST; Troponina-hs: elevata; Elettroliti: alterati; EGA: compromissione dell'ossigenazione; Ecocardiogramma: disfunzione ventricolare sinistra; Blocco atrioventricolare di alto grado.",
+      "finding": "Sopraslivellamento ST in DII, DIII, aVF con BAV di alto grado e scappamento a 42 bpm. Quadro di STEMI inferiore complicato.",
       "isAbnormal": true
     },
     "troponina-hs": {
-      "finding": "Troponina (alta sensibilità) nel contesto di Sindrome coronarica acuta — STEMI inferiore con disturbo di conduzione (CARDIO-003). ECG: elevazione del segmento ST; Troponina-hs: elevata; Elettroliti: alterati; EGA: compromissione dell'ossigenazione; Ecocardiogramma: disfunzione ventricolare sinistra; Blocco atrioventricolare di alto grado.",
+      "finding": "Troponina hs 312 ng/L (URL <14): danno miocardico acuto in corso.",
       "isAbnormal": true
     },
     "elettroliti": {
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Sindrome coronarica acuta — STEMI inferiore con disturbo di conduzione (CARDIO-003). ECG: elevazione del segmento ST; Troponina-hs: elevata; Elettroliti: alterati; EGA: compromissione dell'ossigenazione; Ecocardiogramma: disfunzione ventricolare sinistra; Blocco atrioventricolare di alto grado.",
+      "finding": "K 3.3 mmol/L, Mg 0.70 mmol/L, Na 137 mmol/L: ipokaliemia e ipomagnesiemia lievi, da correggere nel BAV.",
       "isAbnormal": true
     },
     "ega": {
-      "finding": "Emogasanalisi arteriosa (EGA) nel contesto di Sindrome coronarica acuta — STEMI inferiore con disturbo di conduzione (CARDIO-003). ECG: elevazione del segmento ST; Troponina-hs: elevata; Elettroliti: alterati; EGA: compromissione dell'ossigenazione; Ecocardiogramma: disfunzione ventricolare sinistra; Blocco atrioventricolare di alto grado.",
+      "finding": "EGA: pH 7.31, PaO2 68 mmHg, PaCO2 36 mmHg, lattato 2.8 mmol/L: ipossiemia e ipoperfusione.",
       "isAbnormal": true
     },
     "ecocardio": {
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Sindrome coronarica acuta — STEMI inferiore con disturbo di conduzione (CARDIO-003). ECG: elevazione del segmento ST; Troponina-hs: elevata; Elettroliti: alterati; EGA: compromissione dell'ossigenazione; Ecocardiogramma: disfunzione ventricolare sinistra; Blocco atrioventricolare di alto grado.",
+      "finding": "Eco TT: acinesia inferiore, FE 42%, VD non dilatato. Nessun versamento. Supporta STEMI inferiore.",
       "isAbnormal": true
     },
     "coronarografia": {
-      "finding": "Coronarografia (Invasiva) nel contesto di Sindrome coronarica acuta — STEMI inferiore con disturbo di conduzione (CARDIO-003). ECG: elevazione del segmento ST; Troponina-hs: elevata; Elettroliti: alterati; EGA: compromissione dell'ossigenazione; Ecocardiogramma: disfunzione ventricolare sinistra; Blocco atrioventricolare di alto grado.",
+      "finding": "Occlusione della coronaria destra prossimale; IVA e circonflessa senza stenosi critiche. Indicata PCI e supporto di pacing.",
       "isAbnormal": true
     },
     "angio": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_ACS_Guidelines.pdf.",
+      "finding": "Angio-TC aortica: nessun flap; origine della coronaria destra non dissecata sul piano angiografico.",
       "isAbnormal": false
     },
     "tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_ACS_Guidelines.pdf.",
+      "finding": "TC torace: non pneumotorace né versamento massivo; esame non dirimente rispetto all'ECG.",
       "isAbnormal": false
     }
   },
@@ -128,7 +128,7 @@
   "guidelineRef": "ESC_2023_ACS_Guidelines.pdf",
   "diagnosis": "STEMI inferiore complicato da BAV di alto grado",
   "pastMedicalHistory": "Ipertensione, diabete mellito di tipo 2, fumatore.",
-  "presentation": "Giovanni si presenta al pronto soccorso con un forte dolore toracico, sudorazione e dispnea. I parametri vitali mostrano tachicardia e ipotensione. All'esame obiettivo, il paziente appare ansioso e in evidente difficoltà respiratoria. La sua saturazione di ossigeno è bassa e la frequenza respiratoria è elevata.",
+  "presentation": "Giovanni si presenta al pronto soccorso con un forte dolore toracico, sudorazione e dispnea. I parametri vitali mostrano bradicardia e ipotensione. All'esame obiettivo, il paziente appare ansioso e in evidente difficoltà respiratoria. La sua saturazione di ossigeno è bassa e la frequenza respiratoria è elevata.",
   "redHerrings": [
     "Il paziente ha una storia di reflusso gastroesofageo, e inizialmente si sospetta un episodio di dispepsia.",
     "Giovanni ha recentemente iniziato un nuovo farmaco per il controllo della pressione sanguigna, che potrebbe causare effetti collaterali.",
@@ -226,7 +226,7 @@
   ],
   "physicalExam": {
     "killipClass": "III",
-    "summary": "Il paziente presenta tachicardia, ipotensione, sudorazione profusa e dispnea. All'auscultazione cardiaca, si nota un ritmo irregolare. La saturazione di ossigeno è bassa e la frequenza respiratoria è elevata."
+    "summary": "Il paziente presenta bradicardia, ipotensione, sudorazione profusa e dispnea. All'auscultazione cardiaca, si nota un ritmo irregolare. La saturazione di ossigeno è bassa e la frequenza respiratoria è elevata."
   },
   "goldPathNarrative": "1) Dolore inferiore e bradicardia. 2) ECG e derivazioni destre. 3) Riperfusione. 4) Pacing temporaneo se il blocco condiziona l'emodinamica. 5) Emergenza senza firma dei familiari. 6) Non TC encefalo. 7) Controllo del ritmo dopo la riperfusione.",
   "escCitations": [
@@ -271,42 +271,42 @@
     {
       "examId": "ecg",
       "name": "ECG (riposo/sforzo/Holter)",
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Sindrome coronarica acuta — STEMI inferiore con disturbo di conduzione (CARDIO-003). ECG: elevazione del segmento ST; Troponina-hs: elevata; Elettroliti: alterati; EGA: compromissione dell'ossigenazione; Ecocardiogramma: disfunzione ventricolare sinistra; Blocco atrioventricolare di alto grado.",
+      "finding": "Sopraslivellamento ST in DII, DIII, aVF con BAV di alto grado e scappamento a 42 bpm. Quadro di STEMI inferiore complicato.",
       "isAbnormal": true,
       "priceEuro": 11.6
     },
     {
       "examId": "troponina-hs",
       "name": "Troponina (alta sensibilità)",
-      "finding": "Troponina (alta sensibilità) nel contesto di Sindrome coronarica acuta — STEMI inferiore con disturbo di conduzione (CARDIO-003). ECG: elevazione del segmento ST; Troponina-hs: elevata; Elettroliti: alterati; EGA: compromissione dell'ossigenazione; Ecocardiogramma: disfunzione ventricolare sinistra; Blocco atrioventricolare di alto grado.",
+      "finding": "Troponina hs 312 ng/L (URL <14): danno miocardico acuto in corso.",
       "isAbnormal": true,
       "priceEuro": 8
     },
     {
       "examId": "elettroliti",
       "name": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P)",
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Sindrome coronarica acuta — STEMI inferiore con disturbo di conduzione (CARDIO-003). ECG: elevazione del segmento ST; Troponina-hs: elevata; Elettroliti: alterati; EGA: compromissione dell'ossigenazione; Ecocardiogramma: disfunzione ventricolare sinistra; Blocco atrioventricolare di alto grado.",
+      "finding": "K 3.3 mmol/L, Mg 0.70 mmol/L, Na 137 mmol/L: ipokaliemia e ipomagnesiemia lievi, da correggere nel BAV.",
       "isAbnormal": true,
       "priceEuro": 8
     },
     {
       "examId": "ega",
       "name": "Emogasanalisi arteriosa (EGA)",
-      "finding": "Emogasanalisi arteriosa (EGA) nel contesto di Sindrome coronarica acuta — STEMI inferiore con disturbo di conduzione (CARDIO-003). ECG: elevazione del segmento ST; Troponina-hs: elevata; Elettroliti: alterati; EGA: compromissione dell'ossigenazione; Ecocardiogramma: disfunzione ventricolare sinistra; Blocco atrioventricolare di alto grado.",
+      "finding": "EGA: pH 7.31, PaO2 68 mmHg, PaCO2 36 mmHg, lattato 2.8 mmol/L: ipossiemia e ipoperfusione.",
       "isAbnormal": true,
       "priceEuro": 12
     },
     {
       "examId": "ecocardio",
       "name": "Ecocardiografia (Transtoracica/Transesofagea)",
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Sindrome coronarica acuta — STEMI inferiore con disturbo di conduzione (CARDIO-003). ECG: elevazione del segmento ST; Troponina-hs: elevata; Elettroliti: alterati; EGA: compromissione dell'ossigenazione; Ecocardiogramma: disfunzione ventricolare sinistra; Blocco atrioventricolare di alto grado.",
+      "finding": "Eco TT: acinesia inferiore, FE 42%, VD non dilatato. Nessun versamento. Supporta STEMI inferiore.",
       "isAbnormal": true,
       "priceEuro": 43.9
     },
     {
       "examId": "coronarografia",
       "name": "Coronarografia (Invasiva)",
-      "finding": "Coronarografia (Invasiva) nel contesto di Sindrome coronarica acuta — STEMI inferiore con disturbo di conduzione (CARDIO-003). ECG: elevazione del segmento ST; Troponina-hs: elevata; Elettroliti: alterati; EGA: compromissione dell'ossigenazione; Ecocardiogramma: disfunzione ventricolare sinistra; Blocco atrioventricolare di alto grado.",
+      "finding": "Occlusione della coronaria destra prossimale; IVA e circonflessa senza stenosi critiche. Indicata PCI e supporto di pacing.",
       "isAbnormal": true,
       "priceEuro": 1800
     }
@@ -315,7 +315,7 @@
     {
       "examId": "angio",
       "name": "Angio-TC e Angio-RM",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_ACS_Guidelines.pdf.",
+      "finding": "Angio-TC aortica: nessun flap; origine della coronaria destra non dissecata sul piano angiografico.",
       "isAbnormal": false,
       "priceEuro": 180,
       "inappropriate": true,
@@ -324,7 +324,7 @@
     {
       "examId": "tc",
       "name": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_ACS_Guidelines.pdf.",
+      "finding": "TC torace: non pneumotorace né versamento massivo; esame non dirimente rispetto all'ECG.",
       "isAbnormal": false,
       "priceEuro": 180,
       "inappropriate": true,

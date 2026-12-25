@@ -24,56 +24,56 @@
     "advancedExams": {
       "values": {
         "ecg": {
-          "finding": "ECG mostra elevazione del segmento ST in V2-V4.",
-          "normalFinding": "ECG mostra elevazione del segmento ST in V2-V4.",
+          "finding": "Sopraslivellamento ST ≥2 mm in V2–V4 con onda Q iniziale; FC 98 bpm; specchio inferiore assente. Quadro di STEMI anteriore.",
+          "normalFinding": "Ritmo sinusale, no aritmie",
           "isAbnormal": true,
           "price": 11.6
         },
         "troponina-hs": {
-          "finding": "Troponina alta sensibilità positiva, indicativa di infarto miocardico.",
-          "normalFinding": "Troponina alta sensibilità positiva, indicativa di infarto miocardico.",
+          "finding": "Troponina hs 486 ng/L (URL <14 ng/L), già elevata all'ingresso: danno miocardico acuto.",
+          "normalFinding": "< 14 ng/L",
           "isAbnormal": true,
           "price": 8
         },
         "elettroliti": {
-          "finding": "Elettroliti nella norma, senza alterazioni significative.",
-          "normalFinding": "Elettroliti nella norma, senza alterazioni significative.",
+          "finding": "Na 139 mmol/L, K 4.2 mmol/L, Mg 0.86 mmol/L: elettroliti di ingresso senza disionie critiche.",
+          "normalFinding": "Na 135-145; K 3.5-5.0 mEq/L",
           "isAbnormal": false,
           "price": 8
         },
         "creat-urea-gfr": {
-          "finding": "Creatinina e urea nella norma, GFR stimato >60 ml/min.",
-          "normalFinding": "Creatinina e urea nella norma, GFR stimato >60 ml/min.",
+          "finding": "Creatinina 0.98 mg/dL, urea 38 mg/dL, eGFR 82 mL/min: funzione renale sufficiente per contrasto.",
+          "normalFinding": "Creatinina 0.6-1.2 mg/dL; GFR >90",
           "isAbnormal": false,
           "price": 8
         },
         "pt-ptt-inr": {
-          "finding": "PT e PTT nella norma, INR 1.0.",
-          "normalFinding": "PT e PTT nella norma, INR 1.0.",
+          "finding": "INR 1.02, aPTT 29 s, PT 92%: coagulazione di ingresso utilizzabile prima della riperfusione.",
+          "normalFinding": "INR 0.8 – 1.2",
           "isAbnormal": false,
           "price": 9
         },
         "ecocardio": {
-          "finding": "Ecocardiogramma mostra disfunzione sistolica del ventricolo sinistro con aree di ipocinesia anteriore.",
-          "normalFinding": "Ecocardiogramma mostra disfunzione sistolica del ventricolo sinistro con aree di ipocinesia anteriore.",
+          "finding": "Eco TT: acinesia antero-settale e apicale, FE stimata 40%. Nessun versamento pericardico. Insufficienza mitralica lieve.",
+          "normalFinding": "EF > 55%; valvole competenti",
           "isAbnormal": true,
           "price": 43.9
         },
         "coronarografia": {
-          "finding": "Coronarografia mostra occlusione della coronaria anteriore discendente.",
-          "normalFinding": "Coronarografia mostra occlusione della coronaria anteriore discendente.",
+          "finding": "Occlusione trombotica dell'IVA prossimale; circonflessa e coronaria destra senza stenosi critiche. Indicata PCI primaria.",
+          "normalFinding": "Albero coronarico indenne",
           "isAbnormal": true,
           "price": 1800
         },
         "angio": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_ACS_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_ACS_Guidelines.pdf.",
+          "finding": "Angio-TC aortica: aorta ascendente e arco di calibro regolare, nessun flap intimale né ematoma intramurale.",
+          "normalFinding": "Arterie di calibro regolare",
           "isAbnormal": false,
           "price": 180
         },
         "tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_ACS_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_ACS_Guidelines.pdf.",
+          "finding": "TC torace senza mdc: parenchima senza consolidamenti; non segni di dissezione sul piano non angiografico.",
+          "normalFinding": "Assenza aree alterata densità",
           "isAbnormal": false,
           "price": 180
         }
@@ -89,39 +89,39 @@
       "killipClass": "I"
     },
     "ecg": {
-      "finding": "ECG mostra elevazione del segmento ST in V2-V4.",
+      "finding": "Sopraslivellamento ST ≥2 mm in V2–V4 con onda Q iniziale; FC 98 bpm; specchio inferiore assente. Quadro di STEMI anteriore.",
       "isAbnormal": true
     },
     "troponina-hs": {
-      "finding": "Troponina alta sensibilità positiva, indicativa di infarto miocardico.",
+      "finding": "Troponina hs 486 ng/L (URL <14 ng/L), già elevata all'ingresso: danno miocardico acuto.",
       "isAbnormal": true
     },
     "elettroliti": {
-      "finding": "Elettroliti nella norma, senza alterazioni significative.",
+      "finding": "Na 139 mmol/L, K 4.2 mmol/L, Mg 0.86 mmol/L: elettroliti di ingresso senza disionie critiche.",
       "isAbnormal": false
     },
     "creat-urea-gfr": {
-      "finding": "Creatinina e urea nella norma, GFR stimato >60 ml/min.",
+      "finding": "Creatinina 0.98 mg/dL, urea 38 mg/dL, eGFR 82 mL/min: funzione renale sufficiente per contrasto.",
       "isAbnormal": false
     },
     "pt-ptt-inr": {
-      "finding": "PT e PTT nella norma, INR 1.0.",
+      "finding": "INR 1.02, aPTT 29 s, PT 92%: coagulazione di ingresso utilizzabile prima della riperfusione.",
       "isAbnormal": false
     },
     "ecocardio": {
-      "finding": "Ecocardiogramma mostra disfunzione sistolica del ventricolo sinistro con aree di ipocinesia anteriore.",
+      "finding": "Eco TT: acinesia antero-settale e apicale, FE stimata 40%. Nessun versamento pericardico. Insufficienza mitralica lieve.",
       "isAbnormal": true
     },
     "coronarografia": {
-      "finding": "Coronarografia mostra occlusione della coronaria anteriore discendente.",
+      "finding": "Occlusione trombotica dell'IVA prossimale; circonflessa e coronaria destra senza stenosi critiche. Indicata PCI primaria.",
       "isAbnormal": true
     },
     "angio": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_ACS_Guidelines.pdf.",
+      "finding": "Angio-TC aortica: aorta ascendente e arco di calibro regolare, nessun flap intimale né ematoma intramurale.",
       "isAbnormal": false
     },
     "tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_ACS_Guidelines.pdf.",
+      "finding": "TC torace senza mdc: parenchima senza consolidamenti; non segni di dissezione sul piano non angiografico.",
       "isAbnormal": false
     }
   },
@@ -258,49 +258,49 @@
     {
       "examId": "ecg",
       "name": "ECG (riposo/sforzo/Holter)",
-      "finding": "ECG mostra elevazione del segmento ST in V2-V4.",
+      "finding": "Sopraslivellamento ST ≥2 mm in V2–V4 con onda Q iniziale; FC 98 bpm; specchio inferiore assente. Quadro di STEMI anteriore.",
       "isAbnormal": true,
       "priceEuro": 11.6
     },
     {
       "examId": "troponina-hs",
       "name": "Troponina (alta sensibilità)",
-      "finding": "Troponina alta sensibilità positiva, indicativa di infarto miocardico.",
+      "finding": "Troponina hs 486 ng/L (URL <14 ng/L), già elevata all'ingresso: danno miocardico acuto.",
       "isAbnormal": true,
       "priceEuro": 8
     },
     {
       "examId": "elettroliti",
       "name": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P)",
-      "finding": "Elettroliti nella norma, senza alterazioni significative.",
+      "finding": "Na 139 mmol/L, K 4.2 mmol/L, Mg 0.86 mmol/L: elettroliti di ingresso senza disionie critiche.",
       "isAbnormal": false,
       "priceEuro": 8
     },
     {
       "examId": "creat-urea-gfr",
       "name": "Creatinina e Urea (Azotemia) con stima GFR",
-      "finding": "Creatinina e urea nella norma, GFR stimato >60 ml/min.",
+      "finding": "Creatinina 0.98 mg/dL, urea 38 mg/dL, eGFR 82 mL/min: funzione renale sufficiente per contrasto.",
       "isAbnormal": false,
       "priceEuro": 8
     },
     {
       "examId": "pt-ptt-inr",
       "name": "Coagulazione (PT, PTT, INR)",
-      "finding": "PT e PTT nella norma, INR 1.0.",
+      "finding": "INR 1.02, aPTT 29 s, PT 92%: coagulazione di ingresso utilizzabile prima della riperfusione.",
       "isAbnormal": false,
       "priceEuro": 9
     },
     {
       "examId": "ecocardio",
       "name": "Ecocardiografia (Transtoracica/Transesofagea)",
-      "finding": "Ecocardiogramma mostra disfunzione sistolica del ventricolo sinistro con aree di ipocinesia anteriore.",
+      "finding": "Eco TT: acinesia antero-settale e apicale, FE stimata 40%. Nessun versamento pericardico. Insufficienza mitralica lieve.",
       "isAbnormal": true,
       "priceEuro": 43.9
     },
     {
       "examId": "coronarografia",
       "name": "Coronarografia (Invasiva)",
-      "finding": "Coronarografia mostra occlusione della coronaria anteriore discendente.",
+      "finding": "Occlusione trombotica dell'IVA prossimale; circonflessa e coronaria destra senza stenosi critiche. Indicata PCI primaria.",
       "isAbnormal": true,
       "priceEuro": 1800
     }
@@ -309,7 +309,7 @@
     {
       "examId": "angio",
       "name": "Angio-TC e Angio-RM",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_ACS_Guidelines.pdf.",
+      "finding": "Angio-TC aortica: aorta ascendente e arco di calibro regolare, nessun flap intimale né ematoma intramurale.",
       "isAbnormal": false,
       "priceEuro": 180,
       "inappropriate": true,
@@ -318,7 +318,7 @@
     {
       "examId": "tc",
       "name": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_ACS_Guidelines.pdf.",
+      "finding": "TC torace senza mdc: parenchima senza consolidamenti; non segni di dissezione sul piano non angiografico.",
       "isAbnormal": false,
       "priceEuro": 180,
       "inappropriate": true,

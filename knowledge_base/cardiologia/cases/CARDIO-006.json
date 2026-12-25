@@ -13,52 +13,52 @@
     "vitals": {
       "heartRate": 102,
       "bloodPressure": "220/120",
-      "spo2": 92,
+      "spo2": 97,
       "temperature": 37.8,
-      "respiratoryRate": 24
+      "respiratoryRate": 18
     },
     "examBudgetEuro": 85,
     "advancedExams": {
       "values": {
         "ecg": {
-          "finding": "ECG (riposo/sforzo/Holter) nel contesto di Urgenza ipertensiva (CARDIO-006). ECG: possibile ischemia; Creatinina: elevata; Elettroliti: alterazioni; Urine: presenza di proteine; Troponina: da monitorare.",
-          "normalFinding": "ECG (riposo/sforzo/Holter) nel contesto di Urgenza ipertensiva (CARDIO-006). ECG: possibile ischemia; Creatinina: elevata; Elettroliti: alterazioni; Urine: presenza di proteine; Troponina: da monitorare.",
-          "isAbnormal": true,
+          "finding": "FC 102 bpm, QRS 92 ms, Sokolow borderline senza strain acuto; ST isoelettrico, nessun segno di ischemia in atto.",
+          "normalFinding": "Ritmo sinusale, no aritmie",
+          "isAbnormal": false,
           "price": 11.6
         },
         "creat-urea-gfr": {
-          "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Urgenza ipertensiva (CARDIO-006). ECG: possibile ischemia; Creatinina: elevata; Elettroliti: alterazioni; Urine: presenza di proteine; Troponina: da monitorare.",
-          "normalFinding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Urgenza ipertensiva (CARDIO-006). ECG: possibile ischemia; Creatinina: elevata; Elettroliti: alterazioni; Urine: presenza di proteine; Troponina: da monitorare.",
-          "isAbnormal": true,
+          "finding": "Creatinina 0.86 mg/dL, urea 32 mg/dL, eGFR 88 mL/min: funzione renale conservata.",
+          "normalFinding": "Creatinina 0.6-1.2 mg/dL; GFR >90",
+          "isAbnormal": false,
           "price": 8
         },
         "elettroliti": {
-          "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Urgenza ipertensiva (CARDIO-006). ECG: possibile ischemia; Creatinina: elevata; Elettroliti: alterazioni; Urine: presenza di proteine; Troponina: da monitorare.",
-          "normalFinding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Urgenza ipertensiva (CARDIO-006). ECG: possibile ischemia; Creatinina: elevata; Elettroliti: alterazioni; Urine: presenza di proteine; Troponina: da monitorare.",
-          "isAbnormal": true,
+          "finding": "Na 139 mmol/L, K 4.0 mmol/L: elettroliti senza disionie che spieghino la crisi.",
+          "normalFinding": "Na 135-145; K 3.5-5.0 mEq/L",
+          "isAbnormal": false,
           "price": 8
         },
         "urine-sed": {
-          "finding": "Esame urine chimico-fisico e sedimento nel contesto di Urgenza ipertensiva (CARDIO-006). ECG: possibile ischemia; Creatinina: elevata; Elettroliti: alterazioni; Urine: presenza di proteine; Troponina: da monitorare.",
-          "normalFinding": "Esame urine chimico-fisico e sedimento nel contesto di Urgenza ipertensiva (CARDIO-006). ECG: possibile ischemia; Creatinina: elevata; Elettroliti: alterazioni; Urine: presenza di proteine; Troponina: da monitorare.",
-          "isAbnormal": true,
+          "finding": "pH 6.0, nitriti assenti, proteine assenti, sedimento inerte: nessun danno renale acuto.",
+          "normalFinding": "pH 6; Nitriti/Glucosio assenti",
+          "isAbnormal": false,
           "price": 3.5
         },
         "troponina-hs": {
-          "finding": "Troponina (alta sensibilità) nel contesto di Urgenza ipertensiva (CARDIO-006). ECG: possibile ischemia; Creatinina: elevata; Elettroliti: alterazioni; Urine: presenza di proteine; Troponina: da monitorare.",
-          "normalFinding": "Troponina (alta sensibilità) nel contesto di Urgenza ipertensiva (CARDIO-006). ECG: possibile ischemia; Creatinina: elevata; Elettroliti: alterazioni; Urine: presenza di proteine; Troponina: da monitorare.",
-          "isAbnormal": true,
+          "finding": "Troponina hs 7 ng/L (URL <14): nessun danno miocardico acuto.",
+          "normalFinding": "< 14 ng/L",
+          "isAbnormal": false,
           "price": 8
         },
         "abpm": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Hypertension_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Hypertension_Guidelines.pdf.",
+          "finding": "Holter pressorio 24 h non eseguibile in urgenza: media diurna attesa >160/100 se non trattata; non è esame di prima linea in Guardia Medica.",
+          "normalFinding": "Media pressoria < 130/80",
           "isAbnormal": false,
           "price": 28
         },
         "angio": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Hypertension_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Hypertension_Guidelines.pdf.",
+          "finding": "Angio-TC: aorta e arterie renali di calibro regolare, nessun flap né stenosi ostiale critica.",
+          "normalFinding": "Arterie di calibro regolare",
           "isAbnormal": false,
           "price": 180
         }
@@ -74,31 +74,31 @@
       "killipClass": "I"
     },
     "ecg": {
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Urgenza ipertensiva (CARDIO-006). ECG: possibile ischemia; Creatinina: elevata; Elettroliti: alterazioni; Urine: presenza di proteine; Troponina: da monitorare.",
-      "isAbnormal": true
+      "finding": "FC 102 bpm, QRS 92 ms, Sokolow borderline senza strain acuto; ST isoelettrico, nessun segno di ischemia in atto.",
+      "isAbnormal": false
     },
     "creat-urea-gfr": {
-      "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Urgenza ipertensiva (CARDIO-006). ECG: possibile ischemia; Creatinina: elevata; Elettroliti: alterazioni; Urine: presenza di proteine; Troponina: da monitorare.",
-      "isAbnormal": true
+      "finding": "Creatinina 0.86 mg/dL, urea 32 mg/dL, eGFR 88 mL/min: funzione renale conservata.",
+      "isAbnormal": false
     },
     "elettroliti": {
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Urgenza ipertensiva (CARDIO-006). ECG: possibile ischemia; Creatinina: elevata; Elettroliti: alterazioni; Urine: presenza di proteine; Troponina: da monitorare.",
-      "isAbnormal": true
+      "finding": "Na 139 mmol/L, K 4.0 mmol/L: elettroliti senza disionie che spieghino la crisi.",
+      "isAbnormal": false
     },
     "urine-sed": {
-      "finding": "Esame urine chimico-fisico e sedimento nel contesto di Urgenza ipertensiva (CARDIO-006). ECG: possibile ischemia; Creatinina: elevata; Elettroliti: alterazioni; Urine: presenza di proteine; Troponina: da monitorare.",
-      "isAbnormal": true
+      "finding": "pH 6.0, nitriti assenti, proteine assenti, sedimento inerte: nessun danno renale acuto.",
+      "isAbnormal": false
     },
     "troponina-hs": {
-      "finding": "Troponina (alta sensibilità) nel contesto di Urgenza ipertensiva (CARDIO-006). ECG: possibile ischemia; Creatinina: elevata; Elettroliti: alterazioni; Urine: presenza di proteine; Troponina: da monitorare.",
-      "isAbnormal": true
+      "finding": "Troponina hs 7 ng/L (URL <14): nessun danno miocardico acuto.",
+      "isAbnormal": false
     },
     "abpm": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Hypertension_Guidelines.pdf.",
+      "finding": "Holter pressorio 24 h non eseguibile in urgenza: media diurna attesa >160/100 se non trattata; non è esame di prima linea in Guardia Medica.",
       "isAbnormal": false
     },
     "angio": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Hypertension_Guidelines.pdf.",
+      "finding": "Angio-TC: aorta e arterie renali di calibro regolare, nessun flap né stenosi ostiale critica.",
       "isAbnormal": false
     }
   },
@@ -129,7 +129,8 @@
     "elettroliti": 30,
     "troponina-hs": 35,
     "abpm": 1440,
-    "angio": 45
+    "angio": 45,
+    "urine-sed": 30
   },
   "anamnesisQuestions": [
     {
@@ -256,36 +257,36 @@
     {
       "examId": "ecg",
       "name": "ECG (riposo/sforzo/Holter)",
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Urgenza ipertensiva (CARDIO-006). ECG: possibile ischemia; Creatinina: elevata; Elettroliti: alterazioni; Urine: presenza di proteine; Troponina: da monitorare.",
-      "isAbnormal": true,
+      "finding": "FC 102 bpm, QRS 92 ms, Sokolow borderline senza strain acuto; ST isoelettrico, nessun segno di ischemia in atto.",
+      "isAbnormal": false,
       "priceEuro": 11.6
     },
     {
       "examId": "creat-urea-gfr",
       "name": "Creatinina e Urea (Azotemia) con stima GFR",
-      "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Urgenza ipertensiva (CARDIO-006). ECG: possibile ischemia; Creatinina: elevata; Elettroliti: alterazioni; Urine: presenza di proteine; Troponina: da monitorare.",
-      "isAbnormal": true,
+      "finding": "Creatinina 0.86 mg/dL, urea 32 mg/dL, eGFR 88 mL/min: funzione renale conservata.",
+      "isAbnormal": false,
       "priceEuro": 8
     },
     {
       "examId": "elettroliti",
       "name": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P)",
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Urgenza ipertensiva (CARDIO-006). ECG: possibile ischemia; Creatinina: elevata; Elettroliti: alterazioni; Urine: presenza di proteine; Troponina: da monitorare.",
-      "isAbnormal": true,
+      "finding": "Na 139 mmol/L, K 4.0 mmol/L: elettroliti senza disionie che spieghino la crisi.",
+      "isAbnormal": false,
       "priceEuro": 8
     },
     {
       "examId": "urine-sed",
       "name": "Esame urine chimico-fisico e sedimento",
-      "finding": "Esame urine chimico-fisico e sedimento nel contesto di Urgenza ipertensiva (CARDIO-006). ECG: possibile ischemia; Creatinina: elevata; Elettroliti: alterazioni; Urine: presenza di proteine; Troponina: da monitorare.",
-      "isAbnormal": true,
+      "finding": "pH 6.0, nitriti assenti, proteine assenti, sedimento inerte: nessun danno renale acuto.",
+      "isAbnormal": false,
       "priceEuro": 3.5
     },
     {
       "examId": "troponina-hs",
       "name": "Troponina (alta sensibilità)",
-      "finding": "Troponina (alta sensibilità) nel contesto di Urgenza ipertensiva (CARDIO-006). ECG: possibile ischemia; Creatinina: elevata; Elettroliti: alterazioni; Urine: presenza di proteine; Troponina: da monitorare.",
-      "isAbnormal": true,
+      "finding": "Troponina hs 7 ng/L (URL <14): nessun danno miocardico acuto.",
+      "isAbnormal": false,
       "priceEuro": 8
     }
   ],
@@ -293,7 +294,7 @@
     {
       "examId": "abpm",
       "name": "Monitoraggio pressorio 24h (ABPM)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Hypertension_Guidelines.pdf.",
+      "finding": "Holter pressorio 24 h non eseguibile in urgenza: media diurna attesa >160/100 se non trattata; non è esame di prima linea in Guardia Medica.",
       "isAbnormal": false,
       "priceEuro": 28,
       "inappropriate": true,
@@ -302,7 +303,7 @@
     {
       "examId": "angio",
       "name": "Angio-TC e Angio-RM",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Hypertension_Guidelines.pdf.",
+      "finding": "Angio-TC: aorta e arterie renali di calibro regolare, nessun flap né stenosi ostiale critica.",
       "isAbnormal": false,
       "priceEuro": 180,
       "inappropriate": true,

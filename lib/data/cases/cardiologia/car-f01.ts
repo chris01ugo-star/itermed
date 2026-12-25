@@ -11,25 +11,28 @@
 import type { ClinicalCase } from "@/lib/data/cases/types";
 
 const ECG_FINDING =
-  "Ritmo sinusale a 90 bpm. Sopraslivellamento del tratto ST ≥1 mm in V1–V4 (STEMI anteriore). " +
-  "Specchio inferiore assente. Nessun BAV. QTc nei limiti.";
+  "FC 90 bpm, PR 160 ms. Sopraslivellamento del tratto ST ≥1 mm in V1–V4 (STEMI anteriore). " +
+  "Specchio inferiore assente. Nessun BAV.";
 
 const TROPONINA_FINDING =
   "Troponina hs (t0): 86 ng/L (URL <14 ng/L) — elevazione basale compatibile con danno miocardico acuto; " +
   "non ritardare la riperfusione in attesa del dosaggio.";
 
+const TROPONINA_ALIAS_FINDING =
+  "Dosaggio troponina convenzionale allineato al hs: 0.09 ng/mL, sopra la soglia decisionale di danno miocardico acuto.";
+
 const LAB_PANEL_FINDING =
-  "Ematochimici di routine — Elettroliti: Na 139 · K 4.1 · Cl 102 mmol/L. " +
-  "Funzionalità renale: Creatinina 0.95 mg/dL · eGFR >90. " +
-  "Coagulazione: INR 1.0 · aPTT 28 s. Emocromo: Hb 14.2 · PLT 245 · GB 9.8.";
+  "Pannello di routine: Na 139, K 4.1, creatinina 0.95 mg/dL, INR 1.0, Hb 14.2 g/dL. Nessuna controindicazione di laboratorio alla riperfusione.";
 
 const ECOCARDIO_FINDING =
   "Eco TT bedside focalizzato: acinesia / ipocinesia severa della parete antero-settale e apicale; " +
   "FE stimata ~40–45%. Nessun versamento pericardico significativo. VCI non congestizia. Killip I clinico confermato.";
 
-const ANGIO_TC_WASTE_FINDING =
-  "Esame non indicato di prima intenzione in STEMI tipico ECG-positivo: genera ritardo Door-to-Balloon " +
-  "e spreco di risorsa SSN (~€180). Nessuna evidenza di dissezione aortica o EP nel quesito clinico attuale.";
+const ANGIO_WASTE_FINDING =
+  "Angio-TC aortica: aorta di calibro regolare, nessun flap intimale. Non indicata di prima intenzione nello STEMI ECG-positivo.";
+
+const TC_WASTE_FINDING =
+  "TC torace senza protocollo aortico: parenchima senza consolidamenti; ritarderebbe la PCI primaria.";
 
 const PHYSICAL_SUMMARY =
   "Uomo di 58 anni, vigile, collaborante, dolorante, diaforetico. Killip I. " +
@@ -250,7 +253,7 @@ export const CAR_F01: ClinicalCase = {
       inappropriate: true,
       inappropriatePenaltyPercent: 25,
       priceEuro: 180.0,
-      finding: ANGIO_TC_WASTE_FINDING,
+      finding: ANGIO_WASTE_FINDING,
       wasteRationale:
         "Spreco risorsa SSN ≈ €180 e ritardo Door-to-Balloon: non indicato di prima intenzione in STEMI tipico ECG-positivo.",
     },
@@ -262,7 +265,7 @@ export const CAR_F01: ClinicalCase = {
       inappropriate: true,
       inappropriatePenaltyPercent: 25,
       priceEuro: 180.0,
-      finding: ANGIO_TC_WASTE_FINDING,
+      finding: TC_WASTE_FINDING,
       wasteRationale:
         "TC torace generica non sostituisce né anticipa la Primary PCI; rischio di ritardo terapeutico e costo inappropriato.",
     },
@@ -398,14 +401,14 @@ export const CAR_F01: ClinicalCase = {
     labPanel: { finding: LAB_PANEL_FINDING },
     ecg: { finding: ECG_FINDING },
     "troponina-hs": { finding: TROPONINA_FINDING },
-    troponina: { finding: TROPONINA_FINDING },
+    troponina: { finding: TROPONINA_ALIAS_FINDING },
     elettroliti: { finding: "Na 139 · K 4.1 · Cl 102 — nei limiti." },
     "creat-urea-gfr": { finding: "Creatinina 0.95 mg/dL · eGFR >90." },
     "pt-ptt-inr": { finding: "INR 1.0 · aPTT 28 s." },
     emocromo: { finding: "Hb 14.2 · PLT 245 · GB 9.8 — nei limiti." },
     ecocardio: { finding: ECOCARDIO_FINDING },
-    angio: { finding: ANGIO_TC_WASTE_FINDING, cost: 180 },
-    tc: { finding: ANGIO_TC_WASTE_FINDING, cost: 180 },
+    angio: { finding: ANGIO_WASTE_FINDING, cost: 180 },
+    tc: { finding: TC_WASTE_FINDING, cost: 180 },
     advancedExams: {
       notes:
         "CAR-F01 STEMI anteriore Killip I · Prassi Clinica · Facile. " +
@@ -416,7 +419,7 @@ export const CAR_F01: ClinicalCase = {
           urgencyTiming: "≤10 min dal triage",
           routineTiming: "n.p.",
           routineMinutes: 8,
-          normalFinding: ECG_FINDING,
+          normalFinding: "Ritmo sinusale, no aritmie",
           isAbnormal: true,
         },
         "troponina-hs": {
@@ -424,7 +427,7 @@ export const CAR_F01: ClinicalCase = {
           urgencyTiming: "35 min",
           routineTiming: "2h",
           routineMinutes: 35,
-          normalFinding: TROPONINA_FINDING,
+          normalFinding: "< 14 ng/L",
           isAbnormal: true,
         },
         troponina: {
@@ -432,7 +435,7 @@ export const CAR_F01: ClinicalCase = {
           urgencyTiming: "35 min",
           routineTiming: "2h",
           routineMinutes: 35,
-          normalFinding: TROPONINA_FINDING,
+          normalFinding: "< 0.04 ng/mL",
           isAbnormal: true,
         },
         elettroliti: {
@@ -440,35 +443,35 @@ export const CAR_F01: ClinicalCase = {
           urgencyTiming: "30 min",
           routineTiming: "2h",
           routineMinutes: 30,
-          normalFinding: "Na 139 · K 4.1 · Cl 102 — nei limiti.",
+          normalFinding: "Na 135-145; K 3.5-5.0 mEq/L",
         },
         "creat-urea-gfr": {
           price: 8.0,
           urgencyTiming: "30 min",
           routineTiming: "2h",
           routineMinutes: 30,
-          normalFinding: "Creatinina 0.95 mg/dL · eGFR >90.",
+          normalFinding: "Creatinina 0.6-1.2 mg/dL; GFR >90",
         },
         "pt-ptt-inr": {
           price: 9.0,
           urgencyTiming: "30 min",
           routineTiming: "2h",
           routineMinutes: 30,
-          normalFinding: "INR 1.0 · aPTT 28 s.",
+          normalFinding: "INR 0.8 – 1.2",
         },
         emocromo: {
           price: 0,
           urgencyTiming: "30 min",
           routineTiming: "2h",
           routineMinutes: 30,
-          normalFinding: "Hb 14.2 · PLT 245 · GB 9.8 — nei limiti.",
+          normalFinding: "Hb 13-17 (M) / 12-15 (F) g/dL",
         },
         ecocardio: {
           price: 43.9,
           urgencyTiming: "18 min (bedside, non ritardare PCI)",
           routineTiming: "24h",
           routineMinutes: 18,
-          normalFinding: ECOCARDIO_FINDING,
+          normalFinding: "EF > 55%; valvole competenti",
           isAbnormal: true,
         },
         angio: {
@@ -476,22 +479,21 @@ export const CAR_F01: ClinicalCase = {
           urgencyTiming: "45 min",
           routineTiming: "48h",
           routineMinutes: 45,
-          normalFinding: ANGIO_TC_WASTE_FINDING,
+          normalFinding: "Arterie di calibro regolare",
         },
         tc: {
           price: 180.0,
           urgencyTiming: "40 min",
           routineTiming: "24h",
           routineMinutes: 40,
-          normalFinding: ANGIO_TC_WASTE_FINDING,
+          normalFinding: "Assenza aree alterata densità",
         },
         coronarografia: {
           price: 1800,
           urgencyTiming: "Real-time · DTB <90 min",
           routineTiming: "n.p.",
           routineMinutes: 25,
-          normalFinding:
-            "Occlusione critica IVA prossimale; Primary PCI con stent DES — flusso TIMI 3. Door-to-Balloon rispettato.",
+          normalFinding: "Albero coronarico indenne",
           isAbnormal: true,
         },
       },

@@ -418,7 +418,7 @@ export const CAR_M04: ClinicalCase = {
           urgencyTiming: "≤10 min",
           routineTiming: "n.p.",
           routineMinutes: 8,
-          normalFinding: ECG_FINDING,
+          normalFinding: "Ritmo sinusale, no aritmie",
           isAbnormal: true,
         },
         "pcr-pct": {
@@ -426,7 +426,7 @@ export const CAR_M04: ClinicalCase = {
           urgencyTiming: "35 min",
           routineTiming: "2h",
           routineMinutes: 35,
-          normalFinding: "PCR elevata — congrua con pericardite acuta.",
+          normalFinding: "PCR <0.5 mg/dL; PCT <0.05 ng/mL",
           isAbnormal: true,
         },
         ves: {
@@ -434,7 +434,7 @@ export const CAR_M04: ClinicalCase = {
           urgencyTiming: "40 min",
           routineTiming: "2h",
           routineMinutes: 40,
-          normalFinding: "VES elevata — congrua con flogosi sistemica/pericardica.",
+          normalFinding: "<15 mm/h (M) / <20 mm/h (F)",
           isAbnormal: true,
         },
         "troponina-hs": {
@@ -442,8 +442,7 @@ export const CAR_M04: ClinicalCase = {
           urgencyTiming: "35 min",
           routineTiming: "2h",
           routineMinutes: 35,
-          normalFinding:
-            "Troponina hs lievemente mossa — possibile miopericardite senza cinetica da SCA occlusiva.",
+          normalFinding: "< 14 ng/L",
           isAbnormal: true,
         },
         ecocardio: {
@@ -451,7 +450,7 @@ export const CAR_M04: ClinicalCase = {
           urgencyTiming: "18 min bedside",
           routineTiming: "24h",
           routineMinutes: 18,
-          normalFinding: ECOCARDIO_FINDING,
+          normalFinding: "EF > 55%; valvole competenti",
           isAbnormal: true,
         },
         "rx-torace": {
@@ -459,14 +458,14 @@ export const CAR_M04: ClinicalCase = {
           urgencyTiming: "20 min",
           routineTiming: "24h",
           routineMinutes: 20,
-          normalFinding: RX_TORACE_FINDING,
+          normalFinding: "Parenchima polmonare libero",
         },
         coronarografia: {
           price: 1200.0,
           urgencyTiming: "non indicato",
           routineTiming: "n.p.",
           routineMinutes: 40,
-          normalFinding: CORO_WASTE_FINDING,
+          normalFinding: "Albero coronarico indenne",
         },
       },
     },

@@ -11,47 +11,47 @@
   "baselineExamFindings": {
     "vitals": {
       "heartRate": 45,
-      "bloodPressure": "90/60",
-      "spo2": 85,
+      "bloodPressure": "98/60",
+      "spo2": 97,
       "temperature": 36.8,
-      "respiratoryRate": 22
+      "respiratoryRate": 16
     },
     "examBudgetEuro": 110,
     "advancedExams": {
       "values": {
         "ecg": {
-          "finding": "ECG (riposo/sforzo/Holter) nel contesto di Sincope cardiaca — bradiaritmia (CARDIO-018). ECG: bradicardia sinusale; Elettroliti: iponatriemia; Troponina-hs: livelli normali; Ecocardiogramma: nessuna anomalia strutturale significativa.",
-          "normalFinding": "ECG (riposo/sforzo/Holter) nel contesto di Sincope cardiaca — bradiaritmia (CARDIO-018). ECG: bradicardia sinusale; Elettroliti: iponatriemia; Troponina-hs: livelli normali; Ecocardiogramma: nessuna anomalia strutturale significativa.",
+          "finding": "Bradicardia a 45 bpm con onde P condotte 1:1, PR 280 ms, QRS 118 ms. Pause sinusali fino a 2.8 s. Quadro di bradiaritmia sintomatica.",
+          "normalFinding": "Ritmo sinusale, no aritmie",
           "isAbnormal": true,
           "price": 11.6
         },
         "elettroliti": {
-          "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Sincope cardiaca — bradiaritmia (CARDIO-018). ECG: bradicardia sinusale; Elettroliti: iponatriemia; Troponina-hs: livelli normali; Ecocardiogramma: nessuna anomalia strutturale significativa.",
-          "normalFinding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Sincope cardiaca — bradiaritmia (CARDIO-018). ECG: bradicardia sinusale; Elettroliti: iponatriemia; Troponina-hs: livelli normali; Ecocardiogramma: nessuna anomalia strutturale significativa.",
+          "finding": "Na 128 mmol/L, K 4.5 mmol/L: iponatriemia, possibile concausa di astenia ma non della pausa sinusale.",
+          "normalFinding": "Na 135-145; K 3.5-5.0 mEq/L",
           "isAbnormal": true,
           "price": 8
         },
         "troponina-hs": {
-          "finding": "Troponina (alta sensibilità) nel contesto di Sincope cardiaca — bradiaritmia (CARDIO-018). ECG: bradicardia sinusale; Elettroliti: iponatriemia; Troponina-hs: livelli normali; Ecocardiogramma: nessuna anomalia strutturale significativa.",
-          "normalFinding": "Troponina (alta sensibilità) nel contesto di Sincope cardiaca — bradiaritmia (CARDIO-018). ECG: bradicardia sinusale; Elettroliti: iponatriemia; Troponina-hs: livelli normali; Ecocardiogramma: nessuna anomalia strutturale significativa.",
-          "isAbnormal": true,
+          "finding": "Troponina hs 10 ng/L (URL <14): nessun danno miocardico acuto.",
+          "normalFinding": "< 14 ng/L",
+          "isAbnormal": false,
           "price": 8
         },
         "ecocardio": {
-          "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Sincope cardiaca — bradiaritmia (CARDIO-018). ECG: bradicardia sinusale; Elettroliti: iponatriemia; Troponina-hs: livelli normali; Ecocardiogramma: nessuna anomalia strutturale significativa.",
-          "normalFinding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Sincope cardiaca — bradiaritmia (CARDIO-018). ECG: bradicardia sinusale; Elettroliti: iponatriemia; Troponina-hs: livelli normali; Ecocardiogramma: nessuna anomalia strutturale significativa.",
-          "isAbnormal": true,
+          "finding": "Eco TT: FE 56%, camere non dilatate, valvole senza stenosi critica, nessun versamento.",
+          "normalFinding": "EF > 55%; valvole competenti",
+          "isAbnormal": false,
           "price": 43.9
         },
         "eeg": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2018_Syncope_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2018_Syncope_Guidelines.pdf.",
+          "finding": "EEG in veglia: attività di fondo organizzata, nessuna anomalia epilettiforme post-critica.",
+          "normalFinding": "Tracciato nei limiti per età, attività di base regolare",
           "isAbnormal": false,
           "price": 0
         },
         "tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2018_Syncope_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2018_Syncope_Guidelines.pdf.",
+          "finding": "TC cranio: non emorragia, non effetto massa; piccola lacuna cronica non correlata alla sincope bradicardica.",
+          "normalFinding": "Assenza aree alterata densità",
           "isAbnormal": false,
           "price": 180
         }
@@ -63,31 +63,31 @@
       "context": "Pronto Soccorso"
     },
     "physicalExam": {
-      "finding": "All'esame obiettivo, Giovanni appare pallido e sudato. La frequenza cardiaca è di 45 bpm, la pressione arteriosa è 90/60 mmHg e la saturazione di ossigeno è 85%. I polmoni sono auscultati senza rumori anomali. L'addome è morbido e non dolente. Non ci sono edemi periferici evidenti.",
+      "finding": "All'esame obiettivo, Giovanni appare pallido e sudato. La frequenza cardiaca è di 45 bpm, la pressione arteriosa è 90/60 mmHg e la saturazione di ossigeno è 97%. I polmoni sono auscultati senza rumori anomali. L'addome è morbido e non dolente. Non ci sono edemi periferici evidenti.",
       "killipClass": "III"
     },
     "ecg": {
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Sincope cardiaca — bradiaritmia (CARDIO-018). ECG: bradicardia sinusale; Elettroliti: iponatriemia; Troponina-hs: livelli normali; Ecocardiogramma: nessuna anomalia strutturale significativa.",
+      "finding": "Bradicardia a 45 bpm con onde P condotte 1:1, PR 280 ms, QRS 118 ms. Pause sinusali fino a 2.8 s. Quadro di bradiaritmia sintomatica.",
       "isAbnormal": true
     },
     "elettroliti": {
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Sincope cardiaca — bradiaritmia (CARDIO-018). ECG: bradicardia sinusale; Elettroliti: iponatriemia; Troponina-hs: livelli normali; Ecocardiogramma: nessuna anomalia strutturale significativa.",
+      "finding": "Na 128 mmol/L, K 4.5 mmol/L: iponatriemia, possibile concausa di astenia ma non della pausa sinusale.",
       "isAbnormal": true
     },
     "troponina-hs": {
-      "finding": "Troponina (alta sensibilità) nel contesto di Sincope cardiaca — bradiaritmia (CARDIO-018). ECG: bradicardia sinusale; Elettroliti: iponatriemia; Troponina-hs: livelli normali; Ecocardiogramma: nessuna anomalia strutturale significativa.",
-      "isAbnormal": true
+      "finding": "Troponina hs 10 ng/L (URL <14): nessun danno miocardico acuto.",
+      "isAbnormal": false
     },
     "ecocardio": {
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Sincope cardiaca — bradiaritmia (CARDIO-018). ECG: bradicardia sinusale; Elettroliti: iponatriemia; Troponina-hs: livelli normali; Ecocardiogramma: nessuna anomalia strutturale significativa.",
-      "isAbnormal": true
+      "finding": "Eco TT: FE 56%, camere non dilatate, valvole senza stenosi critica, nessun versamento.",
+      "isAbnormal": false
     },
     "eeg": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2018_Syncope_Guidelines.pdf.",
+      "finding": "EEG in veglia: attività di fondo organizzata, nessuna anomalia epilettiforme post-critica.",
       "isAbnormal": false
     },
     "tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2018_Syncope_Guidelines.pdf.",
+      "finding": "TC cranio: non emorragia, non effetto massa; piccola lacuna cronica non correlata alla sincope bradicardica.",
       "isAbnormal": false
     }
   },
@@ -104,7 +104,7 @@
   "guidelineRef": "ESC_2018_Syncope_Guidelines.pdf",
   "diagnosis": "Sincope cardiogena da bradiaritmia",
   "pastMedicalHistory": "Giovanni ha una storia di ipertensione controllata e di lieve diabete di tipo 2. Non ha mai avuto interventi chirurgici e non ha una storia familiare di malattie cardiache.",
-  "presentation": "Giovanni è un uomo di 81 anni che si presenta al pronto soccorso con storia di sincope. Al momento dell'arrivo, è pallido e presenta una frequenza cardiaca di 45 bpm. La sua pressione arteriosa è bassa e la saturazione di ossigeno è al 85%. È visibilmente ansioso e confuso, e riferisce di sentirsi debole e stanco. Ha una storia di affaticamento e difficoltà di equilibrio nelle ultime settimane.",
+  "presentation": "Giovanni è un uomo di 81 anni che si presenta al pronto soccorso con storia di sincope. Al momento dell'arrivo, è pallido e presenta una frequenza cardiaca di 45 bpm. La sua pressione arteriosa è bassa e la saturazione di ossigeno è al 97%. È visibilmente ansioso e confuso, e riferisce di sentirsi debole e stanco. Ha una storia di affaticamento e difficoltà di equilibrio nelle ultime settimane.",
   "redHerrings": [
     "Giovanni ha recentemente iniziato un nuovo farmaco per l'ipertensione.",
     "Ha avuto un episodio di gastroenterite due settimane fa.",
@@ -117,7 +117,8 @@
     "elettroliti": 30,
     "troponina-hs": 35,
     "ecocardio": 20,
-    "tc": 40
+    "tc": 40,
+    "eeg": 40
   },
   "anamnesisQuestions": [
     {
@@ -199,7 +200,7 @@
   ],
   "physicalExam": {
     "killipClass": "III",
-    "summary": "All'esame obiettivo, Giovanni appare pallido e sudato. La frequenza cardiaca è di 45 bpm, la pressione arteriosa è 90/60 mmHg e la saturazione di ossigeno è 85%. I polmoni sono auscultati senza rumori anomali. L'addome è morbido e non dolente. Non ci sono edemi periferici evidenti."
+    "summary": "All'esame obiettivo, Giovanni appare pallido e sudato. La frequenza cardiaca è di 45 bpm, la pressione arteriosa è 90/60 mmHg e la saturazione di ossigeno è 97%. I polmoni sono auscultati senza rumori anomali. L'addome è morbido e non dolente. Non ci sono edemi periferici evidenti."
   },
   "goldPathNarrative": "1) Sincope e polso lento. 2) ECG. 3) Elettroliti e troponina. 4) Eco per escludere struttura. 5) Pacing se il legame è chiaro. 6) Non RM. 7) Consenso o emergenza, a seconda della stabilità.",
   "escCitations": [
@@ -244,29 +245,29 @@
     {
       "examId": "ecg",
       "name": "ECG (riposo/sforzo/Holter)",
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Sincope cardiaca — bradiaritmia (CARDIO-018). ECG: bradicardia sinusale; Elettroliti: iponatriemia; Troponina-hs: livelli normali; Ecocardiogramma: nessuna anomalia strutturale significativa.",
+      "finding": "Bradicardia a 45 bpm con onde P condotte 1:1, PR 280 ms, QRS 118 ms. Pause sinusali fino a 2.8 s. Quadro di bradiaritmia sintomatica.",
       "isAbnormal": true,
       "priceEuro": 11.6
     },
     {
       "examId": "elettroliti",
       "name": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P)",
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Sincope cardiaca — bradiaritmia (CARDIO-018). ECG: bradicardia sinusale; Elettroliti: iponatriemia; Troponina-hs: livelli normali; Ecocardiogramma: nessuna anomalia strutturale significativa.",
+      "finding": "Na 128 mmol/L, K 4.5 mmol/L: iponatriemia, possibile concausa di astenia ma non della pausa sinusale.",
       "isAbnormal": true,
       "priceEuro": 8
     },
     {
       "examId": "troponina-hs",
       "name": "Troponina (alta sensibilità)",
-      "finding": "Troponina (alta sensibilità) nel contesto di Sincope cardiaca — bradiaritmia (CARDIO-018). ECG: bradicardia sinusale; Elettroliti: iponatriemia; Troponina-hs: livelli normali; Ecocardiogramma: nessuna anomalia strutturale significativa.",
-      "isAbnormal": true,
+      "finding": "Troponina hs 10 ng/L (URL <14): nessun danno miocardico acuto.",
+      "isAbnormal": false,
       "priceEuro": 8
     },
     {
       "examId": "ecocardio",
       "name": "Ecocardiografia (Transtoracica/Transesofagea)",
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Sincope cardiaca — bradiaritmia (CARDIO-018). ECG: bradicardia sinusale; Elettroliti: iponatriemia; Troponina-hs: livelli normali; Ecocardiogramma: nessuna anomalia strutturale significativa.",
-      "isAbnormal": true,
+      "finding": "Eco TT: FE 56%, camere non dilatate, valvole senza stenosi critica, nessun versamento.",
+      "isAbnormal": false,
       "priceEuro": 43.9
     }
   ],
@@ -274,7 +275,7 @@
     {
       "examId": "eeg",
       "name": "Elettroencefalogramma (EEG)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2018_Syncope_Guidelines.pdf.",
+      "finding": "EEG in veglia: attività di fondo organizzata, nessuna anomalia epilettiforme post-critica.",
       "isAbnormal": false,
       "priceEuro": 0,
       "inappropriate": true,
@@ -283,7 +284,7 @@
     {
       "examId": "tc",
       "name": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2018_Syncope_Guidelines.pdf.",
+      "finding": "TC cranio: non emorragia, non effetto massa; piccola lacuna cronica non correlata alla sincope bradicardica.",
       "isAbnormal": false,
       "priceEuro": 180,
       "inappropriate": true,

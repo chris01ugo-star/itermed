@@ -22,44 +22,44 @@
     "advancedExams": {
       "values": {
         "ecg": {
-          "finding": "ECG (riposo/sforzo/Holter) nel contesto di Aritmia ventricolare — TV sostenuta (CARDIO-022). ECG: tachicardia ventricolare monomorfa. Elettroliti: possibile ipokaliemia. EGA: possibile acidosi respiratoria. Troponina-hs: da valutare. Ecocardiogramma: da eseguire per valutare la funzione cardiaca.",
-          "normalFinding": "ECG (riposo/sforzo/Holter) nel contesto di Aritmia ventricolare — TV sostenuta (CARDIO-022). ECG: tachicardia ventricolare monomorfa. Elettroliti: possibile ipokaliemia. EGA: possibile acidosi respiratoria. Troponina-hs: da valutare. Ecocardiogramma: da eseguire per valutare la funzione cardiaca.",
+          "finding": "Tachicardia a QRS largo monomorfa a 168 bpm, dissociazione AV e criteri di Brugada positivi: TV monomorfa sostenuta.",
+          "normalFinding": "Ritmo sinusale, no aritmie",
           "isAbnormal": true,
           "price": 11.6
         },
         "elettroliti": {
-          "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Aritmia ventricolare — TV sostenuta (CARDIO-022). ECG: tachicardia ventricolare monomorfa. Elettroliti: possibile ipokaliemia. EGA: possibile acidosi respiratoria. Troponina-hs: da valutare. Ecocardiogramma: da eseguire per valutare la funzione cardiaca.",
-          "normalFinding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Aritmia ventricolare — TV sostenuta (CARDIO-022). ECG: tachicardia ventricolare monomorfa. Elettroliti: possibile ipokaliemia. EGA: possibile acidosi respiratoria. Troponina-hs: da valutare. Ecocardiogramma: da eseguire per valutare la funzione cardiaca.",
+          "finding": "K 3.2 mmol/L, Mg 0.68 mmol/L: ipokaliemia e ipomagnesiemia, da correggere dopo la stabilizzazione.",
+          "normalFinding": "Na 135-145; K 3.5-5.0 mEq/L",
           "isAbnormal": true,
           "price": 8
         },
         "ega": {
-          "finding": "Emogasanalisi arteriosa (EGA) nel contesto di Aritmia ventricolare — TV sostenuta (CARDIO-022). ECG: tachicardia ventricolare monomorfa. Elettroliti: possibile ipokaliemia. EGA: possibile acidosi respiratoria. Troponina-hs: da valutare. Ecocardiogramma: da eseguire per valutare la funzione cardiaca.",
-          "normalFinding": "Emogasanalisi arteriosa (EGA) nel contesto di Aritmia ventricolare — TV sostenuta (CARDIO-022). ECG: tachicardia ventricolare monomorfa. Elettroliti: possibile ipokaliemia. EGA: possibile acidosi respiratoria. Troponina-hs: da valutare. Ecocardiogramma: da eseguire per valutare la funzione cardiaca.",
+          "finding": "EGA: pH 7.30, PaO2 62 mmHg, PaCO2 44 mmHg, lattato 3.4 mmol/L: ipoperfusione durante TV.",
+          "normalFinding": "pH 7.4; pO2 >80; pCO2 40 mmHg",
           "isAbnormal": true,
           "price": 12
         },
         "troponina-hs": {
-          "finding": "Troponina (alta sensibilità) nel contesto di Aritmia ventricolare — TV sostenuta (CARDIO-022). ECG: tachicardia ventricolare monomorfa. Elettroliti: possibile ipokaliemia. EGA: possibile acidosi respiratoria. Troponina-hs: da valutare. Ecocardiogramma: da eseguire per valutare la funzione cardiaca.",
-          "normalFinding": "Troponina (alta sensibilità) nel contesto di Aritmia ventricolare — TV sostenuta (CARDIO-022). ECG: tachicardia ventricolare monomorfa. Elettroliti: possibile ipokaliemia. EGA: possibile acidosi respiratoria. Troponina-hs: da valutare. Ecocardiogramma: da eseguire per valutare la funzione cardiaca.",
+          "finding": "Troponina hs 46 ng/L (URL <14): rialzo da ischemia secondaria alla TV, da rivalutare dopo cardioversione.",
+          "normalFinding": "< 14 ng/L",
           "isAbnormal": true,
           "price": 8
         },
         "ecocardio": {
-          "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Aritmia ventricolare — TV sostenuta (CARDIO-022). ECG: tachicardia ventricolare monomorfa. Elettroliti: possibile ipokaliemia. EGA: possibile acidosi respiratoria. Troponina-hs: da valutare. Ecocardiogramma: da eseguire per valutare la funzione cardiaca.",
-          "normalFinding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Aritmia ventricolare — TV sostenuta (CARDIO-022). ECG: tachicardia ventricolare monomorfa. Elettroliti: possibile ipokaliemia. EGA: possibile acidosi respiratoria. Troponina-hs: da valutare. Ecocardiogramma: da eseguire per valutare la funzione cardiaca.",
+          "finding": "Eco TT dopo stabilizzazione: FE 34%, acinesia anteriore da pregresso STEMI. Nessun versamento.",
+          "normalFinding": "EF > 55%; valvole competenti",
           "isAbnormal": true,
           "price": 43.9
         },
         "tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2022_Ventricular_Arrhythmias_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2022_Ventricular_Arrhythmias_Guidelines.pdf.",
+          "finding": "TC encefalo: non indicata prima di cardiovertire una TV instabile; parenchima senza emorragia.",
+          "normalFinding": "Assenza aree alterata densità",
           "isAbnormal": false,
           "price": 180
         },
         "rm": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2022_Ventricular_Arrhythmias_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2022_Ventricular_Arrhythmias_Guidelines.pdf.",
+          "finding": "RM cardiaca differibile: cicatrice anteriore; non esame dell'acuzie aritmica.",
+          "normalFinding": "Segnale parenchimale regolare",
           "isAbnormal": false,
           "price": 220
         }
@@ -75,31 +75,31 @@
       "killipClass": "III"
     },
     "ecg": {
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Aritmia ventricolare — TV sostenuta (CARDIO-022). ECG: tachicardia ventricolare monomorfa. Elettroliti: possibile ipokaliemia. EGA: possibile acidosi respiratoria. Troponina-hs: da valutare. Ecocardiogramma: da eseguire per valutare la funzione cardiaca.",
+      "finding": "Tachicardia a QRS largo monomorfa a 168 bpm, dissociazione AV e criteri di Brugada positivi: TV monomorfa sostenuta.",
       "isAbnormal": true
     },
     "elettroliti": {
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Aritmia ventricolare — TV sostenuta (CARDIO-022). ECG: tachicardia ventricolare monomorfa. Elettroliti: possibile ipokaliemia. EGA: possibile acidosi respiratoria. Troponina-hs: da valutare. Ecocardiogramma: da eseguire per valutare la funzione cardiaca.",
+      "finding": "K 3.2 mmol/L, Mg 0.68 mmol/L: ipokaliemia e ipomagnesiemia, da correggere dopo la stabilizzazione.",
       "isAbnormal": true
     },
     "ega": {
-      "finding": "Emogasanalisi arteriosa (EGA) nel contesto di Aritmia ventricolare — TV sostenuta (CARDIO-022). ECG: tachicardia ventricolare monomorfa. Elettroliti: possibile ipokaliemia. EGA: possibile acidosi respiratoria. Troponina-hs: da valutare. Ecocardiogramma: da eseguire per valutare la funzione cardiaca.",
+      "finding": "EGA: pH 7.30, PaO2 62 mmHg, PaCO2 44 mmHg, lattato 3.4 mmol/L: ipoperfusione durante TV.",
       "isAbnormal": true
     },
     "troponina-hs": {
-      "finding": "Troponina (alta sensibilità) nel contesto di Aritmia ventricolare — TV sostenuta (CARDIO-022). ECG: tachicardia ventricolare monomorfa. Elettroliti: possibile ipokaliemia. EGA: possibile acidosi respiratoria. Troponina-hs: da valutare. Ecocardiogramma: da eseguire per valutare la funzione cardiaca.",
+      "finding": "Troponina hs 46 ng/L (URL <14): rialzo da ischemia secondaria alla TV, da rivalutare dopo cardioversione.",
       "isAbnormal": true
     },
     "ecocardio": {
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Aritmia ventricolare — TV sostenuta (CARDIO-022). ECG: tachicardia ventricolare monomorfa. Elettroliti: possibile ipokaliemia. EGA: possibile acidosi respiratoria. Troponina-hs: da valutare. Ecocardiogramma: da eseguire per valutare la funzione cardiaca.",
+      "finding": "Eco TT dopo stabilizzazione: FE 34%, acinesia anteriore da pregresso STEMI. Nessun versamento.",
       "isAbnormal": true
     },
     "tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2022_Ventricular_Arrhythmias_Guidelines.pdf.",
+      "finding": "TC encefalo: non indicata prima di cardiovertire una TV instabile; parenchima senza emorragia.",
       "isAbnormal": false
     },
     "rm": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2022_Ventricular_Arrhythmias_Guidelines.pdf.",
+      "finding": "RM cardiaca differibile: cicatrice anteriore; non esame dell'acuzie aritmica.",
       "isAbnormal": false
     }
   },
@@ -130,7 +130,8 @@
     "ega": 10,
     "troponina-hs": 35,
     "ecocardio": 20,
-    "tc": 40
+    "tc": 40,
+    "rm": 60
   },
   "anamnesisQuestions": [
     {
@@ -257,35 +258,35 @@
     {
       "examId": "ecg",
       "name": "ECG (riposo/sforzo/Holter)",
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Aritmia ventricolare — TV sostenuta (CARDIO-022). ECG: tachicardia ventricolare monomorfa. Elettroliti: possibile ipokaliemia. EGA: possibile acidosi respiratoria. Troponina-hs: da valutare. Ecocardiogramma: da eseguire per valutare la funzione cardiaca.",
+      "finding": "Tachicardia a QRS largo monomorfa a 168 bpm, dissociazione AV e criteri di Brugada positivi: TV monomorfa sostenuta.",
       "isAbnormal": true,
       "priceEuro": 11.6
     },
     {
       "examId": "elettroliti",
       "name": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P)",
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Aritmia ventricolare — TV sostenuta (CARDIO-022). ECG: tachicardia ventricolare monomorfa. Elettroliti: possibile ipokaliemia. EGA: possibile acidosi respiratoria. Troponina-hs: da valutare. Ecocardiogramma: da eseguire per valutare la funzione cardiaca.",
+      "finding": "K 3.2 mmol/L, Mg 0.68 mmol/L: ipokaliemia e ipomagnesiemia, da correggere dopo la stabilizzazione.",
       "isAbnormal": true,
       "priceEuro": 8
     },
     {
       "examId": "ega",
       "name": "Emogasanalisi arteriosa (EGA)",
-      "finding": "Emogasanalisi arteriosa (EGA) nel contesto di Aritmia ventricolare — TV sostenuta (CARDIO-022). ECG: tachicardia ventricolare monomorfa. Elettroliti: possibile ipokaliemia. EGA: possibile acidosi respiratoria. Troponina-hs: da valutare. Ecocardiogramma: da eseguire per valutare la funzione cardiaca.",
+      "finding": "EGA: pH 7.30, PaO2 62 mmHg, PaCO2 44 mmHg, lattato 3.4 mmol/L: ipoperfusione durante TV.",
       "isAbnormal": true,
       "priceEuro": 12
     },
     {
       "examId": "troponina-hs",
       "name": "Troponina (alta sensibilità)",
-      "finding": "Troponina (alta sensibilità) nel contesto di Aritmia ventricolare — TV sostenuta (CARDIO-022). ECG: tachicardia ventricolare monomorfa. Elettroliti: possibile ipokaliemia. EGA: possibile acidosi respiratoria. Troponina-hs: da valutare. Ecocardiogramma: da eseguire per valutare la funzione cardiaca.",
+      "finding": "Troponina hs 46 ng/L (URL <14): rialzo da ischemia secondaria alla TV, da rivalutare dopo cardioversione.",
       "isAbnormal": true,
       "priceEuro": 8
     },
     {
       "examId": "ecocardio",
       "name": "Ecocardiografia (Transtoracica/Transesofagea)",
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Aritmia ventricolare — TV sostenuta (CARDIO-022). ECG: tachicardia ventricolare monomorfa. Elettroliti: possibile ipokaliemia. EGA: possibile acidosi respiratoria. Troponina-hs: da valutare. Ecocardiogramma: da eseguire per valutare la funzione cardiaca.",
+      "finding": "Eco TT dopo stabilizzazione: FE 34%, acinesia anteriore da pregresso STEMI. Nessun versamento.",
       "isAbnormal": true,
       "priceEuro": 43.9
     }
@@ -294,7 +295,7 @@
     {
       "examId": "tc",
       "name": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2022_Ventricular_Arrhythmias_Guidelines.pdf.",
+      "finding": "TC encefalo: non indicata prima di cardiovertire una TV instabile; parenchima senza emorragia.",
       "isAbnormal": false,
       "priceEuro": 180,
       "inappropriate": true,
@@ -303,7 +304,7 @@
     {
       "examId": "rm",
       "name": "RM Addome/Pelvi/Encefalo/Colonna/Articolare",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2022_Ventricular_Arrhythmias_Guidelines.pdf.",
+      "finding": "RM cardiaca differibile: cicatrice anteriore; non esame dell'acuzie aritmica.",
       "isAbnormal": false,
       "priceEuro": 220,
       "inappropriate": true,

@@ -15,16 +15,20 @@ const ECG_FINDING =
   "Diagnosi: Fibrillazione Atriale ad Alta Risposta Ventricolare (FA-ARV). Nessun sopraslivellamento ST significativo.";
 
 const LAB_PANEL_FINDING =
-  "Ematochimici + elettroliti: Na 140 · K 4.0 · Mg 1.9 · Cl 103 mmol/L — nei limiti. " +
-  "TSH 1.8 mU/L · FT4 nei range — tireotossicosi esclusa. Creatinina 0.90 mg/dL · eGFR >60. Emocromo nei limiti.";
+  "Pannello FA: elettroliti, emocromo, creatinina e TSH senza trigger correggibili della risposta ventricolare.";
 
 const ECOCARDIO_FINDING =
   "Eco TT bedside: atrio sinistro lievemente dilatato; FE stimata ~55–60% (preservata). " +
   "Nessun versamento pericardico. Valvole senza stenosi critica di nuova evidenza. Compatible con FA in cardiopatia ipertensiva.";
 
+const CORO_WASTE_FINDING =
+  "Coronarografia d'urgenza: albero coronarico senza occlusione acuta; inappropriata in FA isolata stabile.";
+
 const ANGIO_WASTE_FINDING =
-  "Coronarografia d'urgenza / Angio-TC torace: inappropriata in FA isolata emodinamicamente stabile — " +
-  "spreco di risorsa SSN e assenza di indicazione (nessuna SCA, nessuna instabilità).";
+  "Angio-TC torace: arterie polmonari e aorta di calibro regolare; nessuna indicazione in FA stabile senza sospetto di EP o dissezione.";
+
+const TC_WASTE_FINDING =
+  "TC torace standard: parenchima senza consolidamenti; non modifica il percorso di rate control della FA.";
 
 const PHYSICAL_SUMMARY =
   "Donna di 71 anni, vigile, collaborante, riferisce palpitazioni e astenia. Emodinamicamente STABILE. " +
@@ -221,7 +225,7 @@ export const CAR_F02: ClinicalCase = {
       inappropriate: true,
       inappropriatePenaltyPercent: 25,
       priceEuro: 1800.0,
-      finding: ANGIO_WASTE_FINDING,
+      finding: CORO_WASTE_FINDING,
       wasteRationale:
         "Inappropriata in FA isolata emodinamicamente stabile: nessuna indicazione a pathway SCA invasivo immediato.",
     },
@@ -408,12 +412,12 @@ export const CAR_F02: ClinicalCase = {
     elettroliti: { finding: "Na 140 · K 4.0 · Mg 1.9 · Cl 103 — nei limiti." },
     emocromo: { finding: "Emocromo nei limiti." },
     "creat-urea-gfr": { finding: "Creatinina 0.90 mg/dL · eGFR >60." },
-    tiroide: { finding: "TSH 1.8 mU/L · FT4 nei range — tireotossicosi esclusa." },
-    tsh: { finding: "TSH 1.8 mU/L · FT4 nei range — tireotossicosi esclusa." },
+    tiroide: { finding: "TSH 1.8 mUI/L, FT4 1.2 ng/dL: asse tiroideo eutiroideo, tireotossicosi esclusa." },
+    tsh: { finding: "TSH reflex 1.8 mUI/L, senza soppressione dell'asse ipofisi-tiroide." },
     ecocardio: { finding: ECOCARDIO_FINDING },
     angio: { finding: ANGIO_WASTE_FINDING, cost: 180 },
-    tc: { finding: ANGIO_WASTE_FINDING, cost: 180 },
-    coronarografia: { finding: ANGIO_WASTE_FINDING, cost: 1800 },
+    tc: { finding: TC_WASTE_FINDING, cost: 180 },
+    coronarografia: { finding: CORO_WASTE_FINDING, cost: 1800 },
     advancedExams: {
       notes:
         "CAR-F02 FA-ARV stabile · Prassi Clinica · Facile. " +
@@ -424,7 +428,7 @@ export const CAR_F02: ClinicalCase = {
           urgencyTiming: "≤10 min",
           routineTiming: "n.p.",
           routineMinutes: 8,
-          normalFinding: ECG_FINDING,
+          normalFinding: "Ritmo sinusale, no aritmie",
           isAbnormal: true,
         },
         elettroliti: {
@@ -432,35 +436,35 @@ export const CAR_F02: ClinicalCase = {
           urgencyTiming: "30 min",
           routineTiming: "2h",
           routineMinutes: 30,
-          normalFinding: "Na 140 · K 4.0 · Mg 1.9 · Cl 103 — nei limiti.",
+          normalFinding: "Na 135-145; K 3.5-5.0 mEq/L",
         },
         emocromo: {
           price: 8.0,
           urgencyTiming: "30 min",
           routineTiming: "2h",
           routineMinutes: 30,
-          normalFinding: "Emocromo nei limiti.",
+          normalFinding: "Hb 13-17 (M) / 12-15 (F) g/dL",
         },
         "creat-urea-gfr": {
           price: 6.0,
           urgencyTiming: "30 min",
           routineTiming: "2h",
           routineMinutes: 30,
-          normalFinding: "Creatinina 0.90 mg/dL · eGFR >60.",
+          normalFinding: "Creatinina 0.6-1.2 mg/dL; GFR >90",
         },
         tiroide: {
           price: 6.0,
           urgencyTiming: "routine/urgente lab",
           routineTiming: "24h",
           routineMinutes: 60,
-          normalFinding: "TSH 1.8 mU/L · FT4 nei range — tireotossicosi esclusa.",
+          normalFinding: "TSH 0.4 – 4.0 µUI/mL",
         },
         ecocardio: {
           price: 43.9,
           urgencyTiming: "18 min bedside",
           routineTiming: "24h",
           routineMinutes: 18,
-          normalFinding: ECOCARDIO_FINDING,
+          normalFinding: "EF > 55%; valvole competenti",
           isAbnormal: true,
         },
         angio: {
@@ -468,14 +472,14 @@ export const CAR_F02: ClinicalCase = {
           urgencyTiming: "45 min",
           routineTiming: "48h",
           routineMinutes: 45,
-          normalFinding: ANGIO_WASTE_FINDING,
+          normalFinding: "Arterie di calibro regolare",
         },
         coronarografia: {
           price: 1800.0,
           urgencyTiming: "non indicato",
           routineTiming: "n.p.",
           routineMinutes: 40,
-          normalFinding: ANGIO_WASTE_FINDING,
+          normalFinding: "Albero coronarico indenne",
         },
       },
     },

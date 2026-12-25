@@ -11,8 +11,11 @@
 import type { ClinicalCase } from "@/lib/data/cases/types";
 
 const ECG_FINDING =
-  "Ritmo sinusale a 88 bpm. Sottoslivellamento del tratto ST di 1 mm in V4–V6 con onde T negative asimmetriche. " +
-  "Nessun sopraslivellamento ST. Nessun BAV. QTc nei limiti. Quadro compatibile con ischemia subendocardica laterale.";
+  "FC 88 bpm, PR 156 ms. Sottoslivellamento del tratto ST di 1 mm in V4–V6 con onde T invertite asimmetriche. " +
+  "Nessun sopraslivellamento ST. Nessun BAV. Quadro compatibile con ischemia subendocardica laterale.";
+
+const TROPONINA_ALIAS_FINDING =
+  "Troponina convenzionale: rialzo seriale concordante con il protocollo hs 0h/1h, danno miocardico acuto.";
 
 const TROPONINA_SERIAL_FINDING =
   "Troponina hs seriale (protocollo 0h/1h–2h): t0 28 ng/L (URL <14) → t1h/t2h 52 ng/L (delta +24 ng/L). " +
@@ -29,6 +32,9 @@ const ECOCARDIO_FINDING =
 const ANGIO_TC_WASTE_FINDING =
   "Angio-TC torace d'urgenza senza stratificazione Wells/D-Dimero: inappropriata in pathway SCA, " +
   "spreco SSN ≈ €180 e rischio nefropatia da contrasto su rene diabetico (eGFR ridotto).";
+
+const TC_WASTE_FINDING =
+  "TC torace senza mdc: non mostra dissezione né consolidamento; ritarda la stratificazione NSTEMI.";
 
 const EGDS_WASTE_FINDING =
   "EGDS in acuto per sospetta gastrite: inappropriata e pericolosa prima di aver escluso SCA. " +
@@ -430,11 +436,11 @@ export const CAR_M01: ClinicalCase = {
     labPanel: { finding: CREAT_EGFR_FINDING },
     ecg: { finding: ECG_FINDING },
     "troponina-hs": { finding: TROPONINA_SERIAL_FINDING },
-    troponina: { finding: TROPONINA_SERIAL_FINDING },
+    troponina: { finding: TROPONINA_ALIAS_FINDING },
     "creat-urea-gfr": { finding: CREAT_EGFR_FINDING },
     ecocardio: { finding: ECOCARDIO_FINDING },
     angio: { finding: ANGIO_TC_WASTE_FINDING, cost: 180 },
-    tc: { finding: ANGIO_TC_WASTE_FINDING, cost: 180 },
+    tc: { finding: TC_WASTE_FINDING, cost: 180 },
     egds: { finding: EGDS_WASTE_FINDING, cost: 140 },
     advancedExams: {
       notes:
@@ -446,7 +452,7 @@ export const CAR_M01: ClinicalCase = {
           urgencyTiming: "≤10 min dal triage",
           routineTiming: "n.p.",
           routineMinutes: 8,
-          normalFinding: ECG_FINDING,
+          normalFinding: "Ritmo sinusale, no aritmie",
           isAbnormal: true,
         },
         "troponina-hs": {
@@ -454,7 +460,7 @@ export const CAR_M01: ClinicalCase = {
           urgencyTiming: "t0 + t1h/t2h",
           routineTiming: "2h",
           routineMinutes: 40,
-          normalFinding: TROPONINA_SERIAL_FINDING,
+          normalFinding: "< 14 ng/L",
           isAbnormal: true,
         },
         troponina: {
@@ -462,7 +468,7 @@ export const CAR_M01: ClinicalCase = {
           urgencyTiming: "t0 + t1h/t2h",
           routineTiming: "2h",
           routineMinutes: 40,
-          normalFinding: TROPONINA_SERIAL_FINDING,
+          normalFinding: "< 0.04 ng/mL",
           isAbnormal: true,
         },
         "creat-urea-gfr": {
@@ -470,7 +476,7 @@ export const CAR_M01: ClinicalCase = {
           urgencyTiming: "30 min",
           routineTiming: "2h",
           routineMinutes: 30,
-          normalFinding: CREAT_EGFR_FINDING,
+          normalFinding: "Creatinina 0.6-1.2 mg/dL; GFR >90",
           isAbnormal: true,
         },
         ecocardio: {
@@ -478,7 +484,7 @@ export const CAR_M01: ClinicalCase = {
           urgencyTiming: "18 min (bedside)",
           routineTiming: "24h",
           routineMinutes: 18,
-          normalFinding: ECOCARDIO_FINDING,
+          normalFinding: "EF > 55%; valvole competenti",
           isAbnormal: true,
         },
         angio: {
@@ -486,29 +492,28 @@ export const CAR_M01: ClinicalCase = {
           urgencyTiming: "45 min",
           routineTiming: "48h",
           routineMinutes: 45,
-          normalFinding: ANGIO_TC_WASTE_FINDING,
+          normalFinding: "Arterie di calibro regolare",
         },
         tc: {
           price: 180.0,
           urgencyTiming: "40 min",
           routineTiming: "24h",
           routineMinutes: 40,
-          normalFinding: ANGIO_TC_WASTE_FINDING,
+          normalFinding: "Assenza aree alterata densità",
         },
         egds: {
           price: 140.0,
           urgencyTiming: "1h",
           routineTiming: "7 gg",
           routineMinutes: 90,
-          normalFinding: EGDS_WASTE_FINDING,
+          normalFinding: "Esofago e stomaco regolari",
         },
         coronarografia: {
           price: 1800,
           urgencyTiming: "Urgente <24h (GRACE)",
           routineTiming: "n.p.",
           routineMinutes: 30,
-          normalFinding:
-            "Stenosi critica ramo circonflesso / laterale; PCI con stent DES — flusso TIMI 3. Timing <24h rispettato.",
+          normalFinding: "Albero coronarico indenne",
           isAbnormal: true,
         },
       },

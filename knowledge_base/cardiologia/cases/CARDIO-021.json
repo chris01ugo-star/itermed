@@ -1,6 +1,6 @@
 {
   "title": "Uomo 68 anni con extrasistolia ventricolare in cardiopatia nota",
-  "description": "Giovanni è un uomo di 68 anni con una storia di cardiopatia ischemica. Si presenta in pronto soccorso con palpitazioni e affaticamento. Riferisce che le palpitazioni sono iniziate improvvisamente mentre stava guardando la televisione. Negli ultimi giorni ha notato un aumento della fatica durante le attività quotidiane e ha avuto episodi di sudorazione eccessiva. Non ha avuto dolore toracico, ma ha una storia di angina stabile. Ha anche una storia di ipertensione e dislipidemia, trattata con farmaci.",
+  "description": "Giovanni è un uomo di 68 anni con una storia di cardiopatia ischemica. Si presenta in reparto con palpitazioni e affaticamento. Riferisce che le palpitazioni sono iniziate improvvisamente mentre stava guardando la televisione. Negli ultimi giorni ha notato un aumento della fatica durante le attività quotidiane e ha avuto episodi di sudorazione eccessiva. Non ha avuto dolore toracico, ma ha una storia di angina stabile. Ha anche una storia di ipertensione e dislipidemia, trattata con farmaci.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "ecg",
@@ -12,46 +12,46 @@
     "vitals": {
       "heartRate": 110,
       "bloodPressure": "130/85",
-      "spo2": 92,
+      "spo2": 97,
       "temperature": 36.7,
-      "respiratoryRate": 22
+      "respiratoryRate": 16
     },
     "examBudgetEuro": 110,
     "advancedExams": {
       "values": {
         "ecg": {
-          "finding": "ECG (riposo/sforzo/Holter) nel contesto di Aritmia ventricolare — TVNS (CARDIO-021). ECG: segni di tachicardia ventricolare non sostenuta; Elettroliti: lievi anomalie; Troponina-hs: negativa; Ecocardiogramma: lieve disfunzione ventricolare sinistra.",
-          "normalFinding": "ECG (riposo/sforzo/Holter) nel contesto di Aritmia ventricolare — TVNS (CARDIO-021). ECG: segni di tachicardia ventricolare non sostenuta; Elettroliti: lievi anomalie; Troponina-hs: negativa; Ecocardiogramma: lieve disfunzione ventricolare sinistra.",
+          "finding": "ECG Holter/telemetria: run di TVNS a 148 bpm, 6-8 battiti, QRS larghi; extrasistoli ventricolari frequenti. FC basale 88 bpm.",
+          "normalFinding": "Ritmo sinusale, no aritmie",
           "isAbnormal": true,
           "price": 11.6
         },
         "elettroliti": {
-          "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Aritmia ventricolare — TVNS (CARDIO-021). ECG: segni di tachicardia ventricolare non sostenuta; Elettroliti: lievi anomalie; Troponina-hs: negativa; Ecocardiogramma: lieve disfunzione ventricolare sinistra.",
-          "normalFinding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Aritmia ventricolare — TVNS (CARDIO-021). ECG: segni di tachicardia ventricolare non sostenuta; Elettroliti: lievi anomalie; Troponina-hs: negativa; Ecocardiogramma: lieve disfunzione ventricolare sinistra.",
+          "finding": "K 3.4 mmol/L, Mg 0.72 mmol/L: ipokaliemia e ipomagnesiemia lievi, substrato aritmogeno.",
+          "normalFinding": "Na 135-145; K 3.5-5.0 mEq/L",
           "isAbnormal": true,
           "price": 8
         },
         "troponina-hs": {
-          "finding": "Troponina (alta sensibilità) nel contesto di Aritmia ventricolare — TVNS (CARDIO-021). ECG: segni di tachicardia ventricolare non sostenuta; Elettroliti: lievi anomalie; Troponina-hs: negativa; Ecocardiogramma: lieve disfunzione ventricolare sinistra.",
-          "normalFinding": "Troponina (alta sensibilità) nel contesto di Aritmia ventricolare — TVNS (CARDIO-021). ECG: segni di tachicardia ventricolare non sostenuta; Elettroliti: lievi anomalie; Troponina-hs: negativa; Ecocardiogramma: lieve disfunzione ventricolare sinistra.",
-          "isAbnormal": true,
+          "finding": "Troponina hs 8 ng/L (URL <14): nessun danno miocardico acuto in corso.",
+          "normalFinding": "< 14 ng/L",
+          "isAbnormal": false,
           "price": 8
         },
         "ecocardio": {
-          "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Aritmia ventricolare — TVNS (CARDIO-021). ECG: segni di tachicardia ventricolare non sostenuta; Elettroliti: lievi anomalie; Troponina-hs: negativa; Ecocardiogramma: lieve disfunzione ventricolare sinistra.",
-          "normalFinding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Aritmia ventricolare — TVNS (CARDIO-021). ECG: segni di tachicardia ventricolare non sostenuta; Elettroliti: lievi anomalie; Troponina-hs: negativa; Ecocardiogramma: lieve disfunzione ventricolare sinistra.",
+          "finding": "Eco TT: FE 38%, acinesia inferiore da pregresso infarto, VS lievemente dilatato. Substrato ischemico della TVNS.",
+          "normalFinding": "EF > 55%; valvole competenti",
           "isAbnormal": true,
           "price": 43.9
         },
         "eeg": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2022_Ventricular_Arrhythmias_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2022_Ventricular_Arrhythmias_Guidelines.pdf.",
+          "finding": "EEG: tracciato di veglia organizzato, nessuna crisi correlata alle palpitazioni.",
+          "normalFinding": "Tracciato nei limiti per età, attività di base regolare",
           "isAbnormal": false,
           "price": 0
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2022_Ventricular_Arrhythmias_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2022_Ventricular_Arrhythmias_Guidelines.pdf.",
+          "finding": "PET-TC: nessun iperaccumulo miocardico o sistemico dirimente; non esame di prima linea per TVNS.",
+          "normalFinding": "Assenza di iperaccumuli patologici",
           "isAbnormal": false,
           "price": 900
         }
@@ -67,27 +67,27 @@
       "killipClass": "III"
     },
     "ecg": {
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Aritmia ventricolare — TVNS (CARDIO-021). ECG: segni di tachicardia ventricolare non sostenuta; Elettroliti: lievi anomalie; Troponina-hs: negativa; Ecocardiogramma: lieve disfunzione ventricolare sinistra.",
+      "finding": "ECG Holter/telemetria: run di TVNS a 148 bpm, 6-8 battiti, QRS larghi; extrasistoli ventricolari frequenti. FC basale 88 bpm.",
       "isAbnormal": true
     },
     "elettroliti": {
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Aritmia ventricolare — TVNS (CARDIO-021). ECG: segni di tachicardia ventricolare non sostenuta; Elettroliti: lievi anomalie; Troponina-hs: negativa; Ecocardiogramma: lieve disfunzione ventricolare sinistra.",
+      "finding": "K 3.4 mmol/L, Mg 0.72 mmol/L: ipokaliemia e ipomagnesiemia lievi, substrato aritmogeno.",
       "isAbnormal": true
     },
     "troponina-hs": {
-      "finding": "Troponina (alta sensibilità) nel contesto di Aritmia ventricolare — TVNS (CARDIO-021). ECG: segni di tachicardia ventricolare non sostenuta; Elettroliti: lievi anomalie; Troponina-hs: negativa; Ecocardiogramma: lieve disfunzione ventricolare sinistra.",
-      "isAbnormal": true
+      "finding": "Troponina hs 8 ng/L (URL <14): nessun danno miocardico acuto in corso.",
+      "isAbnormal": false
     },
     "ecocardio": {
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Aritmia ventricolare — TVNS (CARDIO-021). ECG: segni di tachicardia ventricolare non sostenuta; Elettroliti: lievi anomalie; Troponina-hs: negativa; Ecocardiogramma: lieve disfunzione ventricolare sinistra.",
+      "finding": "Eco TT: FE 38%, acinesia inferiore da pregresso infarto, VS lievemente dilatato. Substrato ischemico della TVNS.",
       "isAbnormal": true
     },
     "eeg": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2022_Ventricular_Arrhythmias_Guidelines.pdf.",
+      "finding": "EEG: tracciato di veglia organizzato, nessuna crisi correlata alle palpitazioni.",
       "isAbnormal": false
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2022_Ventricular_Arrhythmias_Guidelines.pdf.",
+      "finding": "PET-TC: nessun iperaccumulo miocardico o sistemico dirimente; non esame di prima linea per TVNS.",
       "isAbnormal": false
     }
   },
@@ -116,7 +116,9 @@
     "ecg": 8,
     "elettroliti": 30,
     "troponina-hs": 35,
-    "ecocardio": 20
+    "ecocardio": 20,
+    "eeg": 40,
+    "pet-tc": 120
   },
   "anamnesisQuestions": [
     {
@@ -243,28 +245,28 @@
     {
       "examId": "ecg",
       "name": "ECG (riposo/sforzo/Holter)",
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Aritmia ventricolare — TVNS (CARDIO-021). ECG: segni di tachicardia ventricolare non sostenuta; Elettroliti: lievi anomalie; Troponina-hs: negativa; Ecocardiogramma: lieve disfunzione ventricolare sinistra.",
+      "finding": "ECG Holter/telemetria: run di TVNS a 148 bpm, 6-8 battiti, QRS larghi; extrasistoli ventricolari frequenti. FC basale 88 bpm.",
       "isAbnormal": true,
       "priceEuro": 11.6
     },
     {
       "examId": "elettroliti",
       "name": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P)",
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Aritmia ventricolare — TVNS (CARDIO-021). ECG: segni di tachicardia ventricolare non sostenuta; Elettroliti: lievi anomalie; Troponina-hs: negativa; Ecocardiogramma: lieve disfunzione ventricolare sinistra.",
+      "finding": "K 3.4 mmol/L, Mg 0.72 mmol/L: ipokaliemia e ipomagnesiemia lievi, substrato aritmogeno.",
       "isAbnormal": true,
       "priceEuro": 8
     },
     {
       "examId": "troponina-hs",
       "name": "Troponina (alta sensibilità)",
-      "finding": "Troponina (alta sensibilità) nel contesto di Aritmia ventricolare — TVNS (CARDIO-021). ECG: segni di tachicardia ventricolare non sostenuta; Elettroliti: lievi anomalie; Troponina-hs: negativa; Ecocardiogramma: lieve disfunzione ventricolare sinistra.",
-      "isAbnormal": true,
+      "finding": "Troponina hs 8 ng/L (URL <14): nessun danno miocardico acuto in corso.",
+      "isAbnormal": false,
       "priceEuro": 8
     },
     {
       "examId": "ecocardio",
       "name": "Ecocardiografia (Transtoracica/Transesofagea)",
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Aritmia ventricolare — TVNS (CARDIO-021). ECG: segni di tachicardia ventricolare non sostenuta; Elettroliti: lievi anomalie; Troponina-hs: negativa; Ecocardiogramma: lieve disfunzione ventricolare sinistra.",
+      "finding": "Eco TT: FE 38%, acinesia inferiore da pregresso infarto, VS lievemente dilatato. Substrato ischemico della TVNS.",
       "isAbnormal": true,
       "priceEuro": 43.9
     }
@@ -273,7 +275,7 @@
     {
       "examId": "eeg",
       "name": "Elettroencefalogramma (EEG)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2022_Ventricular_Arrhythmias_Guidelines.pdf.",
+      "finding": "EEG: tracciato di veglia organizzato, nessuna crisi correlata alle palpitazioni.",
       "isAbnormal": false,
       "priceEuro": 0,
       "inappropriate": true,
@@ -282,7 +284,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2022_Ventricular_Arrhythmias_Guidelines.pdf.",
+      "finding": "PET-TC: nessun iperaccumulo miocardico o sistemico dirimente; non esame di prima linea per TVNS.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,

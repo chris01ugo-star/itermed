@@ -23,56 +23,56 @@
     "advancedExams": {
       "values": {
         "ecg": {
-          "finding": "ECG (riposo/sforzo/Holter) nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
-          "normalFinding": "ECG (riposo/sforzo/Holter) nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
+          "finding": "Sottoslivellamento ST di 1.5 mm in V4–V6 con onde T invertite asimmetriche; nessun sopraslivellamento. FC 110 bpm. Ischemia subendocardica laterale.",
+          "normalFinding": "Ritmo sinusale, no aritmie",
           "isAbnormal": true,
           "price": 11.6
         },
         "troponina-hs": {
-          "finding": "Troponina (alta sensibilità) nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
-          "normalFinding": "Troponina (alta sensibilità) nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
+          "finding": "Troponina hs t0 64 ng/L, t1h 118 ng/L (URL <14): cinetica da NSTEMI.",
+          "normalFinding": "< 14 ng/L",
           "isAbnormal": true,
           "price": 8
         },
         "elettroliti": {
-          "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
-          "normalFinding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
-          "isAbnormal": true,
+          "finding": "Na 138 mmol/L, K 4.4 mmol/L: assetto elettrolitico di ingresso senza disionie.",
+          "normalFinding": "Na 135-145; K 3.5-5.0 mEq/L",
+          "isAbnormal": false,
           "price": 8
         },
         "creat-urea-gfr": {
-          "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
-          "normalFinding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
+          "finding": "Creatinina 1.42 mg/dL, eGFR 48 mL/min: nefropatia diabetica G3a, da considerare per contrasto e farmaci.",
+          "normalFinding": "Creatinina 0.6-1.2 mg/dL; GFR >90",
           "isAbnormal": true,
           "price": 8
         },
         "pt-ptt-inr": {
-          "finding": "Coagulazione (PT, PTT, INR) nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
-          "normalFinding": "Coagulazione (PT, PTT, INR) nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
-          "isAbnormal": true,
+          "finding": "INR 1.05, aPTT 31 s: coagulazione di ingresso senza deficit.",
+          "normalFinding": "INR 0.8 – 1.2",
+          "isAbnormal": false,
           "price": 9
         },
         "nt-probnp": {
-          "finding": "NT-proBNP (o BNP) nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
-          "normalFinding": "NT-proBNP (o BNP) nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
+          "finding": "NT-proBNP 680 pg/mL: incremento congruo con stress di parete in SCA, senza edema polmonare franco.",
+          "normalFinding": "< 125 pg/mL",
           "isAbnormal": true,
           "price": 18
         },
         "ecocardio": {
-          "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
-          "normalFinding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
+          "finding": "Eco TT: ipocinesia della parete laterale, FE 50%. Valvole competenti, nessun versamento.",
+          "normalFinding": "EF > 55%; valvole competenti",
           "isAbnormal": true,
           "price": 43.9
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_ACS_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_ACS_Guidelines.pdf.",
+          "finding": "PET-TC total body: distribuzione del tracciante senza iperaccumuli focali oncologici; esame non dirimente per la SCA.",
+          "normalFinding": "Assenza di iperaccumuli patologici",
           "isAbnormal": false,
           "price": 900
         },
         "rm": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_ACS_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_ACS_Guidelines.pdf.",
+          "finding": "RM cardiaca differibile: cine-RM con FE 50% e edema laterale lieve; non modifica la strategia acuta.",
+          "normalFinding": "Segnale parenchimale regolare",
           "isAbnormal": false,
           "price": 220
         }
@@ -88,39 +88,39 @@
       "killipClass": "III"
     },
     "ecg": {
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
+      "finding": "Sottoslivellamento ST di 1.5 mm in V4–V6 con onde T invertite asimmetriche; nessun sopraslivellamento. FC 110 bpm. Ischemia subendocardica laterale.",
       "isAbnormal": true
     },
     "troponina-hs": {
-      "finding": "Troponina (alta sensibilità) nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
+      "finding": "Troponina hs t0 64 ng/L, t1h 118 ng/L (URL <14): cinetica da NSTEMI.",
       "isAbnormal": true
     },
     "elettroliti": {
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
-      "isAbnormal": true
+      "finding": "Na 138 mmol/L, K 4.4 mmol/L: assetto elettrolitico di ingresso senza disionie.",
+      "isAbnormal": false
     },
     "creat-urea-gfr": {
-      "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
+      "finding": "Creatinina 1.42 mg/dL, eGFR 48 mL/min: nefropatia diabetica G3a, da considerare per contrasto e farmaci.",
       "isAbnormal": true
     },
     "pt-ptt-inr": {
-      "finding": "Coagulazione (PT, PTT, INR) nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
-      "isAbnormal": true
+      "finding": "INR 1.05, aPTT 31 s: coagulazione di ingresso senza deficit.",
+      "isAbnormal": false
     },
     "nt-probnp": {
-      "finding": "NT-proBNP (o BNP) nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
+      "finding": "NT-proBNP 680 pg/mL: incremento congruo con stress di parete in SCA, senza edema polmonare franco.",
       "isAbnormal": true
     },
     "ecocardio": {
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
+      "finding": "Eco TT: ipocinesia della parete laterale, FE 50%. Valvole competenti, nessun versamento.",
       "isAbnormal": true
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_ACS_Guidelines.pdf.",
+      "finding": "PET-TC total body: distribuzione del tracciante senza iperaccumuli focali oncologici; esame non dirimente per la SCA.",
       "isAbnormal": false
     },
     "rm": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_ACS_Guidelines.pdf.",
+      "finding": "RM cardiaca differibile: cine-RM con FE 50% e edema laterale lieve; non modifica la strategia acuta.",
       "isAbnormal": false
     }
   },
@@ -152,7 +152,9 @@
     "creat-urea-gfr": 30,
     "pt-ptt-inr": 30,
     "nt-probnp": 40,
-    "ecocardio": 20
+    "ecocardio": 20,
+    "pet-tc": 120,
+    "rm": 60
   },
   "anamnesisQuestions": [
     {
@@ -279,49 +281,49 @@
     {
       "examId": "ecg",
       "name": "ECG (riposo/sforzo/Holter)",
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
+      "finding": "Sottoslivellamento ST di 1.5 mm in V4–V6 con onde T invertite asimmetriche; nessun sopraslivellamento. FC 110 bpm. Ischemia subendocardica laterale.",
       "isAbnormal": true,
       "priceEuro": 11.6
     },
     {
       "examId": "troponina-hs",
       "name": "Troponina (alta sensibilità)",
-      "finding": "Troponina (alta sensibilità) nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
+      "finding": "Troponina hs t0 64 ng/L, t1h 118 ng/L (URL <14): cinetica da NSTEMI.",
       "isAbnormal": true,
       "priceEuro": 8
     },
     {
       "examId": "elettroliti",
       "name": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P)",
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
-      "isAbnormal": true,
+      "finding": "Na 138 mmol/L, K 4.4 mmol/L: assetto elettrolitico di ingresso senza disionie.",
+      "isAbnormal": false,
       "priceEuro": 8
     },
     {
       "examId": "creat-urea-gfr",
       "name": "Creatinina e Urea (Azotemia) con stima GFR",
-      "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
+      "finding": "Creatinina 1.42 mg/dL, eGFR 48 mL/min: nefropatia diabetica G3a, da considerare per contrasto e farmaci.",
       "isAbnormal": true,
       "priceEuro": 8
     },
     {
       "examId": "pt-ptt-inr",
       "name": "Coagulazione (PT, PTT, INR)",
-      "finding": "Coagulazione (PT, PTT, INR) nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
-      "isAbnormal": true,
+      "finding": "INR 1.05, aPTT 31 s: coagulazione di ingresso senza deficit.",
+      "isAbnormal": false,
       "priceEuro": 9
     },
     {
       "examId": "nt-probnp",
       "name": "NT-proBNP (o BNP)",
-      "finding": "NT-proBNP (o BNP) nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
+      "finding": "NT-proBNP 680 pg/mL: incremento congruo con stress di parete in SCA, senza edema polmonare franco.",
       "isAbnormal": true,
       "priceEuro": 18
     },
     {
       "examId": "ecocardio",
       "name": "Ecocardiografia (Transtoracica/Transesofagea)",
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Sindrome coronarica acuta — NSTEMI (CARDIO-002). ECG: possibile ischemia miocardica; Troponina-hs: elevata; Elettroliti: da valutare; Creatinina e urea: da valutare; PT, PTT, INR: da valutare; NT-proBNP: da valutare; Ecocardiogramma: da eseguire.",
+      "finding": "Eco TT: ipocinesia della parete laterale, FE 50%. Valvole competenti, nessun versamento.",
       "isAbnormal": true,
       "priceEuro": 43.9
     }
@@ -330,7 +332,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_ACS_Guidelines.pdf.",
+      "finding": "PET-TC total body: distribuzione del tracciante senza iperaccumuli focali oncologici; esame non dirimente per la SCA.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,
@@ -339,7 +341,7 @@
     {
       "examId": "rm",
       "name": "RM Addome/Pelvi/Encefalo/Colonna/Articolare",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_ACS_Guidelines.pdf.",
+      "finding": "RM cardiaca differibile: cine-RM con FE 50% e edema laterale lieve; non modifica la strategia acuta.",
       "isAbnormal": false,
       "priceEuro": 220,
       "inappropriate": true,

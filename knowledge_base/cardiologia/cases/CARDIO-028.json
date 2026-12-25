@@ -21,44 +21,44 @@
     "advancedExams": {
       "values": {
         "ecg": {
-          "finding": "ECG (riposo/sforzo/Holter) nel contesto di Cardiopatia in gravidanza — protesi valvolare meccanica (CARDIO-028). ECG: segni di tachicardia e aritmia; Ecocardiogramma: valutazione della funzione valvolare; Laboratorio: PT, PTT, INR; Beta-hCG: monitoraggio della gravidanza; Emocromo: per valutare anemia o altre complicanze.",
-          "normalFinding": "ECG (riposo/sforzo/Holter) nel contesto di Cardiopatia in gravidanza — protesi valvolare meccanica (CARDIO-028). ECG: segni di tachicardia e aritmia; Ecocardiogramma: valutazione della funzione valvolare; Laboratorio: PT, PTT, INR; Beta-hCG: monitoraggio della gravidanza; Emocromo: per valutare anemia o altre complicanze.",
+          "finding": "Tachicardia a 108 bpm, extrasistoli sopraventricolari isolate; QRS senza ischemia acuta. Asse e intervalli compatibili con gravidanza.",
+          "normalFinding": "Ritmo sinusale, no aritmie",
           "isAbnormal": true,
           "price": 11.6
         },
         "ecocardio": {
-          "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Cardiopatia in gravidanza — protesi valvolare meccanica (CARDIO-028). ECG: segni di tachicardia e aritmia; Ecocardiogramma: valutazione della funzione valvolare; Laboratorio: PT, PTT, INR; Beta-hCG: monitoraggio della gravidanza; Emocromo: per valutare anemia o altre complicanze.",
-          "normalFinding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Cardiopatia in gravidanza — protesi valvolare meccanica (CARDIO-028). ECG: segni di tachicardia e aritmia; Ecocardiogramma: valutazione della funzione valvolare; Laboratorio: PT, PTT, INR; Beta-hCG: monitoraggio della gravidanza; Emocromo: per valutare anemia o altre complicanze.",
+          "finding": "Eco TT: protesi meccanica aortica con gradiente medio 28 mmHg, lieve leak periprotesico; FE 58%. Nessun trombo visibile in TT.",
+          "normalFinding": "EF > 55%; valvole competenti",
           "isAbnormal": true,
           "price": 43.9
         },
         "pt-ptt-inr": {
-          "finding": "Coagulazione (PT, PTT, INR) nel contesto di Cardiopatia in gravidanza — protesi valvolare meccanica (CARDIO-028). ECG: segni di tachicardia e aritmia; Ecocardiogramma: valutazione della funzione valvolare; Laboratorio: PT, PTT, INR; Beta-hCG: monitoraggio della gravidanza; Emocromo: per valutare anemia o altre complicanze.",
-          "normalFinding": "Coagulazione (PT, PTT, INR) nel contesto di Cardiopatia in gravidanza — protesi valvolare meccanica (CARDIO-028). ECG: segni di tachicardia e aritmia; Ecocardiogramma: valutazione della funzione valvolare; Laboratorio: PT, PTT, INR; Beta-hCG: monitoraggio della gravidanza; Emocromo: per valutare anemia o altre complicanze.",
+          "finding": "INR 1.6: sottodosaggio dell'anticoagulazione in portatrice di protesi meccanica in gravidanza.",
+          "normalFinding": "INR 0.8 – 1.2",
           "isAbnormal": true,
           "price": 9
         },
         "beta-hcg": {
-          "finding": "Beta-HCG (sierica/urinaria) nel contesto di Cardiopatia in gravidanza — protesi valvolare meccanica (CARDIO-028). ECG: segni di tachicardia e aritmia; Ecocardiogramma: valutazione della funzione valvolare; Laboratorio: PT, PTT, INR; Beta-hCG: monitoraggio della gravidanza; Emocromo: per valutare anemia o altre complicanze.",
-          "normalFinding": "Beta-HCG (sierica/urinaria) nel contesto di Cardiopatia in gravidanza — protesi valvolare meccanica (CARDIO-028). ECG: segni di tachicardia e aritmia; Ecocardiogramma: valutazione della funzione valvolare; Laboratorio: PT, PTT, INR; Beta-hCG: monitoraggio della gravidanza; Emocromo: per valutare anemia o altre complicanze.",
+          "finding": "Beta-hCG 28.400 mUI/mL, congrua con gravidanza in corso (circa 24 settimane dichiarate).",
+          "normalFinding": "< 5 mUI/mL (Negativo)",
           "isAbnormal": true,
           "price": 8
         },
         "emocromo": {
-          "finding": "Emocromo completo con formula nel contesto di Cardiopatia in gravidanza — protesi valvolare meccanica (CARDIO-028). ECG: segni di tachicardia e aritmia; Ecocardiogramma: valutazione della funzione valvolare; Laboratorio: PT, PTT, INR; Beta-hCG: monitoraggio della gravidanza; Emocromo: per valutare anemia o altre complicanze.",
-          "normalFinding": "Emocromo completo con formula nel contesto di Cardiopatia in gravidanza — protesi valvolare meccanica (CARDIO-028). ECG: segni di tachicardia e aritmia; Ecocardiogramma: valutazione della funzione valvolare; Laboratorio: PT, PTT, INR; Beta-hCG: monitoraggio della gravidanza; Emocromo: per valutare anemia o altre complicanze.",
+          "finding": "Hb 10.6 g/dL, Ht 32%, PLT 198.000/mmc: anemia gravidica lieve.",
+          "normalFinding": "Hb 13-17 (M) / 12-15 (F) g/dL",
           "isAbnormal": true,
           "price": 4.5
         },
         "tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2018_Pregnancy_Cardiovascular_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2018_Pregnancy_Cardiovascular_Guidelines.pdf.",
+          "finding": "TC torace: controindicata come prima scelta in gravidanza; non eseguita. Alternativa: eco e clinica.",
+          "normalFinding": "Assenza aree alterata densità",
           "isAbnormal": false,
           "price": 180
         },
         "rx-torace": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2018_Pregnancy_Cardiovascular_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2018_Pregnancy_Cardiovascular_Guidelines.pdf.",
+          "finding": "RX torace schermato: non congestione franca; da evitare se l'eco è sufficiente.",
+          "normalFinding": "Parenchima polmonare libero",
           "isAbnormal": false,
           "price": 15.5
         }
@@ -74,31 +74,31 @@
       "killipClass": "III"
     },
     "ecg": {
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Cardiopatia in gravidanza — protesi valvolare meccanica (CARDIO-028). ECG: segni di tachicardia e aritmia; Ecocardiogramma: valutazione della funzione valvolare; Laboratorio: PT, PTT, INR; Beta-hCG: monitoraggio della gravidanza; Emocromo: per valutare anemia o altre complicanze.",
+      "finding": "Tachicardia a 108 bpm, extrasistoli sopraventricolari isolate; QRS senza ischemia acuta. Asse e intervalli compatibili con gravidanza.",
       "isAbnormal": true
     },
     "ecocardio": {
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Cardiopatia in gravidanza — protesi valvolare meccanica (CARDIO-028). ECG: segni di tachicardia e aritmia; Ecocardiogramma: valutazione della funzione valvolare; Laboratorio: PT, PTT, INR; Beta-hCG: monitoraggio della gravidanza; Emocromo: per valutare anemia o altre complicanze.",
+      "finding": "Eco TT: protesi meccanica aortica con gradiente medio 28 mmHg, lieve leak periprotesico; FE 58%. Nessun trombo visibile in TT.",
       "isAbnormal": true
     },
     "pt-ptt-inr": {
-      "finding": "Coagulazione (PT, PTT, INR) nel contesto di Cardiopatia in gravidanza — protesi valvolare meccanica (CARDIO-028). ECG: segni di tachicardia e aritmia; Ecocardiogramma: valutazione della funzione valvolare; Laboratorio: PT, PTT, INR; Beta-hCG: monitoraggio della gravidanza; Emocromo: per valutare anemia o altre complicanze.",
+      "finding": "INR 1.6: sottodosaggio dell'anticoagulazione in portatrice di protesi meccanica in gravidanza.",
       "isAbnormal": true
     },
     "beta-hcg": {
-      "finding": "Beta-HCG (sierica/urinaria) nel contesto di Cardiopatia in gravidanza — protesi valvolare meccanica (CARDIO-028). ECG: segni di tachicardia e aritmia; Ecocardiogramma: valutazione della funzione valvolare; Laboratorio: PT, PTT, INR; Beta-hCG: monitoraggio della gravidanza; Emocromo: per valutare anemia o altre complicanze.",
+      "finding": "Beta-hCG 28.400 mUI/mL, congrua con gravidanza in corso (circa 24 settimane dichiarate).",
       "isAbnormal": true
     },
     "emocromo": {
-      "finding": "Emocromo completo con formula nel contesto di Cardiopatia in gravidanza — protesi valvolare meccanica (CARDIO-028). ECG: segni di tachicardia e aritmia; Ecocardiogramma: valutazione della funzione valvolare; Laboratorio: PT, PTT, INR; Beta-hCG: monitoraggio della gravidanza; Emocromo: per valutare anemia o altre complicanze.",
+      "finding": "Hb 10.6 g/dL, Ht 32%, PLT 198.000/mmc: anemia gravidica lieve.",
       "isAbnormal": true
     },
     "tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2018_Pregnancy_Cardiovascular_Guidelines.pdf.",
+      "finding": "TC torace: controindicata come prima scelta in gravidanza; non eseguita. Alternativa: eco e clinica.",
       "isAbnormal": false
     },
     "rx-torace": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2018_Pregnancy_Cardiovascular_Guidelines.pdf.",
+      "finding": "RX torace schermato: non congestione franca; da evitare se l'eco è sufficiente.",
       "isAbnormal": false
     }
   },
@@ -129,7 +129,8 @@
     "pt-ptt-inr": 30,
     "emocromo": 30,
     "tc": 40,
-    "rx-torace": 20
+    "rx-torace": 20,
+    "beta-hcg": 30
   },
   "anamnesisQuestions": [
     {
@@ -256,35 +257,35 @@
     {
       "examId": "ecg",
       "name": "ECG (riposo/sforzo/Holter)",
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Cardiopatia in gravidanza — protesi valvolare meccanica (CARDIO-028). ECG: segni di tachicardia e aritmia; Ecocardiogramma: valutazione della funzione valvolare; Laboratorio: PT, PTT, INR; Beta-hCG: monitoraggio della gravidanza; Emocromo: per valutare anemia o altre complicanze.",
+      "finding": "Tachicardia a 108 bpm, extrasistoli sopraventricolari isolate; QRS senza ischemia acuta. Asse e intervalli compatibili con gravidanza.",
       "isAbnormal": true,
       "priceEuro": 11.6
     },
     {
       "examId": "ecocardio",
       "name": "Ecocardiografia (Transtoracica/Transesofagea)",
-      "finding": "Ecocardiografia (Transtoracica/Transesofagea) nel contesto di Cardiopatia in gravidanza — protesi valvolare meccanica (CARDIO-028). ECG: segni di tachicardia e aritmia; Ecocardiogramma: valutazione della funzione valvolare; Laboratorio: PT, PTT, INR; Beta-hCG: monitoraggio della gravidanza; Emocromo: per valutare anemia o altre complicanze.",
+      "finding": "Eco TT: protesi meccanica aortica con gradiente medio 28 mmHg, lieve leak periprotesico; FE 58%. Nessun trombo visibile in TT.",
       "isAbnormal": true,
       "priceEuro": 43.9
     },
     {
       "examId": "pt-ptt-inr",
       "name": "Coagulazione (PT, PTT, INR)",
-      "finding": "Coagulazione (PT, PTT, INR) nel contesto di Cardiopatia in gravidanza — protesi valvolare meccanica (CARDIO-028). ECG: segni di tachicardia e aritmia; Ecocardiogramma: valutazione della funzione valvolare; Laboratorio: PT, PTT, INR; Beta-hCG: monitoraggio della gravidanza; Emocromo: per valutare anemia o altre complicanze.",
+      "finding": "INR 1.6: sottodosaggio dell'anticoagulazione in portatrice di protesi meccanica in gravidanza.",
       "isAbnormal": true,
       "priceEuro": 9
     },
     {
       "examId": "beta-hcg",
       "name": "Beta-HCG (sierica/urinaria)",
-      "finding": "Beta-HCG (sierica/urinaria) nel contesto di Cardiopatia in gravidanza — protesi valvolare meccanica (CARDIO-028). ECG: segni di tachicardia e aritmia; Ecocardiogramma: valutazione della funzione valvolare; Laboratorio: PT, PTT, INR; Beta-hCG: monitoraggio della gravidanza; Emocromo: per valutare anemia o altre complicanze.",
+      "finding": "Beta-hCG 28.400 mUI/mL, congrua con gravidanza in corso (circa 24 settimane dichiarate).",
       "isAbnormal": true,
       "priceEuro": 8
     },
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
-      "finding": "Emocromo completo con formula nel contesto di Cardiopatia in gravidanza — protesi valvolare meccanica (CARDIO-028). ECG: segni di tachicardia e aritmia; Ecocardiogramma: valutazione della funzione valvolare; Laboratorio: PT, PTT, INR; Beta-hCG: monitoraggio della gravidanza; Emocromo: per valutare anemia o altre complicanze.",
+      "finding": "Hb 10.6 g/dL, Ht 32%, PLT 198.000/mmc: anemia gravidica lieve.",
       "isAbnormal": true,
       "priceEuro": 4.5
     }
@@ -293,7 +294,7 @@
     {
       "examId": "tc",
       "name": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2018_Pregnancy_Cardiovascular_Guidelines.pdf.",
+      "finding": "TC torace: controindicata come prima scelta in gravidanza; non eseguita. Alternativa: eco e clinica.",
       "isAbnormal": false,
       "priceEuro": 180,
       "inappropriate": true,
@@ -302,7 +303,7 @@
     {
       "examId": "rx-torace",
       "name": "RX Torace (2 proiezioni)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2018_Pregnancy_Cardiovascular_Guidelines.pdf.",
+      "finding": "RX torace schermato: non congestione franca; da evitare se l'eco è sufficiente.",
       "isAbnormal": false,
       "priceEuro": 15.5,
       "inappropriate": true,

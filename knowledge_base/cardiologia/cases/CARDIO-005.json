@@ -15,64 +15,64 @@
     "vitals": {
       "heartRate": 85,
       "bloodPressure": "160/100",
-      "spo2": 92,
+      "spo2": 98,
       "temperature": 36.8,
-      "respiratoryRate": 20
+      "respiratoryRate": 16
     },
     "examBudgetEuro": 90,
     "advancedExams": {
       "values": {
         "ecg": {
-          "finding": "ECG (riposo/sforzo/Holter) nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
-          "normalFinding": "ECG (riposo/sforzo/Holter) nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
+          "finding": "Criteri di Sokolow-Lyon positivi (SV1+RV5 42 mm) con strain laterale: ipertrofia ventricolare sinistra. FC 78 bpm, PR 160 ms.",
+          "normalFinding": "Ritmo sinusale, no aritmie",
           "isAbnormal": true,
           "price": 11.6
         },
         "creat-urea-gfr": {
-          "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
-          "normalFinding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
+          "finding": "Creatinina 1.48 mg/dL, urea 52 mg/dL, eGFR 51 mL/min: danno renale cronico da ipertensione non controllata.",
+          "normalFinding": "Creatinina 0.6-1.2 mg/dL; GFR >90",
           "isAbnormal": true,
           "price": 8
         },
         "elettroliti": {
-          "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
-          "normalFinding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
-          "isAbnormal": true,
+          "finding": "Na 140 mmol/L, K 4.1 mmol/L, Cl 103 mmol/L: elettroliti di controllo senza disionie.",
+          "normalFinding": "Na 135-145; K 3.5-5.0 mEq/L",
+          "isAbnormal": false,
           "price": 8
         },
         "assetto-lipidico": {
-          "finding": "Assetto lipidico (Col Tot, HDL, LDL, TG) nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
-          "normalFinding": "Assetto lipidico (Col Tot, HDL, LDL, TG) nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
+          "finding": "Colesterolo totale 246 mg/dL, LDL 162 mg/dL, HDL 41 mg/dL, trigliceridi 178 mg/dL: dislipidemia aterogena.",
+          "normalFinding": "Tot <200; LDL <130; HDL >50 mg/dL",
           "isAbnormal": true,
           "price": 8
         },
         "hba1c": {
-          "finding": "Emoglobina Glicata (HbA1c) nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
-          "normalFinding": "Emoglobina Glicata (HbA1c) nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
-          "isAbnormal": true,
+          "finding": "HbA1c 36 mmol/mol (5.4%): metabolismo glucidico senza diabete.",
+          "normalFinding": "< 39 mmol/mol (o < 5.7%)",
+          "isAbnormal": false,
           "price": 6
         },
         "urine-sed": {
-          "finding": "Esame urine chimico-fisico e sedimento nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
-          "normalFinding": "Esame urine chimico-fisico e sedimento nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
+          "finding": "Proteinuria 1+ (0.4 g/L), sedimento con rari cilindri ialini: danno d'organo renale iniziale.",
+          "normalFinding": "pH 6; Nitriti/Glucosio assenti",
           "isAbnormal": true,
           "price": 3.5
         },
         "fundus": {
-          "finding": "Fundus Oculi nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
-          "normalFinding": "Fundus Oculi nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
+          "finding": "Restringimento arteriolare diffuso e incroci artero-venosi (retinopatia ipertensiva grado II). Papilla non edematosa.",
+          "normalFinding": "Papilla e fondo oculare nei limiti",
           "isAbnormal": true,
           "price": 12
         },
         "angio": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Hypertension_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Hypertension_Guidelines.pdf.",
+          "finding": "Angio-TC aorta addominale: calibro regolare, arterie renali pervie, nessun aneurisma.",
+          "normalFinding": "Arterie di calibro regolare",
           "isAbnormal": false,
           "price": 180
         },
         "tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Hypertension_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Hypertension_Guidelines.pdf.",
+          "finding": "TC cranio non urgente: parenchima senza lesioni acute; non indicata nel follow-up ambulatoriale.",
+          "normalFinding": "Assenza aree alterata densità",
           "isAbnormal": false,
           "price": 180
         }
@@ -84,43 +84,43 @@
       "context": "Ambulatorio di Cardiologia"
     },
     "physicalExam": {
-      "finding": "All'esame obiettivo, Giovanni presenta una pressione arteriosa di 160/100 mmHg. Non ci sono segni di edema periferico e il cuore è auscultato senza soffi. La respirazione è regolare, ma la saturazione di ossigeno è al 92%.",
+      "finding": "All'esame obiettivo, Giovanni presenta una pressione arteriosa di 160/100 mmHg. Non ci sono segni di edema periferico e il cuore è auscultato senza soffi. La respirazione è regolare, ma la saturazione di ossigeno è al 98%.",
       "killipClass": "I"
     },
     "ecg": {
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
+      "finding": "Criteri di Sokolow-Lyon positivi (SV1+RV5 42 mm) con strain laterale: ipertrofia ventricolare sinistra. FC 78 bpm, PR 160 ms.",
       "isAbnormal": true
     },
     "creat-urea-gfr": {
-      "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
+      "finding": "Creatinina 1.48 mg/dL, urea 52 mg/dL, eGFR 51 mL/min: danno renale cronico da ipertensione non controllata.",
       "isAbnormal": true
     },
     "elettroliti": {
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
-      "isAbnormal": true
+      "finding": "Na 140 mmol/L, K 4.1 mmol/L, Cl 103 mmol/L: elettroliti di controllo senza disionie.",
+      "isAbnormal": false
     },
     "assetto-lipidico": {
-      "finding": "Assetto lipidico (Col Tot, HDL, LDL, TG) nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
+      "finding": "Colesterolo totale 246 mg/dL, LDL 162 mg/dL, HDL 41 mg/dL, trigliceridi 178 mg/dL: dislipidemia aterogena.",
       "isAbnormal": true
     },
     "hba1c": {
-      "finding": "Emoglobina Glicata (HbA1c) nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
-      "isAbnormal": true
+      "finding": "HbA1c 36 mmol/mol (5.4%): metabolismo glucidico senza diabete.",
+      "isAbnormal": false
     },
     "urine-sed": {
-      "finding": "Esame urine chimico-fisico e sedimento nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
+      "finding": "Proteinuria 1+ (0.4 g/L), sedimento con rari cilindri ialini: danno d'organo renale iniziale.",
       "isAbnormal": true
     },
     "fundus": {
-      "finding": "Fundus Oculi nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
+      "finding": "Restringimento arteriolare diffuso e incroci artero-venosi (retinopatia ipertensiva grado II). Papilla non edematosa.",
       "isAbnormal": true
     },
     "angio": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Hypertension_Guidelines.pdf.",
+      "finding": "Angio-TC aorta addominale: calibro regolare, arterie renali pervie, nessun aneurisma.",
       "isAbnormal": false
     },
     "tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Hypertension_Guidelines.pdf.",
+      "finding": "TC cranio non urgente: parenchima senza lesioni acute; non indicata nel follow-up ambulatoriale.",
       "isAbnormal": false
     }
   },
@@ -150,7 +150,11 @@
     "creat-urea-gfr": 30,
     "elettroliti": 30,
     "angio": 45,
-    "tc": 40
+    "tc": 40,
+    "assetto-lipidico": 60,
+    "hba1c": 90,
+    "urine-sed": 30,
+    "fundus": 25
   },
   "anamnesisQuestions": [
     {
@@ -232,7 +236,7 @@
   ],
   "physicalExam": {
     "killipClass": "I",
-    "summary": "All'esame obiettivo, Giovanni presenta una pressione arteriosa di 160/100 mmHg. Non ci sono segni di edema periferico e il cuore è auscultato senza soffi. La respirazione è regolare, ma la saturazione di ossigeno è al 92%."
+    "summary": "All'esame obiettivo, Giovanni presenta una pressione arteriosa di 160/100 mmHg. Non ci sono segni di edema periferico e il cuore è auscultato senza soffi. La respirazione è regolare, ma la saturazione di ossigeno è al 98%."
   },
   "goldPathNarrative": "1) Valori e aderenza. 2) Danno d'organo con ECG, rene, urine. 3) Lipidi e glicemia. 4) Terapia orale spiegata. 5) Consenso e alternative. 6) Non RM da 222 euro. 7) Controllo ambulatoriale.",
   "escCitations": [
@@ -277,49 +281,49 @@
     {
       "examId": "ecg",
       "name": "ECG (riposo/sforzo/Holter)",
-      "finding": "ECG (riposo/sforzo/Holter) nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
+      "finding": "Criteri di Sokolow-Lyon positivi (SV1+RV5 42 mm) con strain laterale: ipertrofia ventricolare sinistra. FC 78 bpm, PR 160 ms.",
       "isAbnormal": true,
       "priceEuro": 11.6
     },
     {
       "examId": "creat-urea-gfr",
       "name": "Creatinina e Urea (Azotemia) con stima GFR",
-      "finding": "Creatinina e Urea (Azotemia) con stima GFR nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
+      "finding": "Creatinina 1.48 mg/dL, urea 52 mg/dL, eGFR 51 mL/min: danno renale cronico da ipertensione non controllata.",
       "isAbnormal": true,
       "priceEuro": 8
     },
     {
       "examId": "elettroliti",
       "name": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P)",
-      "finding": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P) nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
-      "isAbnormal": true,
+      "finding": "Na 140 mmol/L, K 4.1 mmol/L, Cl 103 mmol/L: elettroliti di controllo senza disionie.",
+      "isAbnormal": false,
       "priceEuro": 8
     },
     {
       "examId": "assetto-lipidico",
       "name": "Assetto lipidico (Col Tot, HDL, LDL, TG)",
-      "finding": "Assetto lipidico (Col Tot, HDL, LDL, TG) nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
+      "finding": "Colesterolo totale 246 mg/dL, LDL 162 mg/dL, HDL 41 mg/dL, trigliceridi 178 mg/dL: dislipidemia aterogena.",
       "isAbnormal": true,
       "priceEuro": 8
     },
     {
       "examId": "hba1c",
       "name": "Emoglobina Glicata (HbA1c)",
-      "finding": "Emoglobina Glicata (HbA1c) nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
-      "isAbnormal": true,
+      "finding": "HbA1c 36 mmol/mol (5.4%): metabolismo glucidico senza diabete.",
+      "isAbnormal": false,
       "priceEuro": 6
     },
     {
       "examId": "urine-sed",
       "name": "Esame urine chimico-fisico e sedimento",
-      "finding": "Esame urine chimico-fisico e sedimento nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
+      "finding": "Proteinuria 1+ (0.4 g/L), sedimento con rari cilindri ialini: danno d'organo renale iniziale.",
       "isAbnormal": true,
       "priceEuro": 3.5
     },
     {
       "examId": "fundus",
       "name": "Fundus Oculi",
-      "finding": "Fundus Oculi nel contesto di Ipertensione arteriosa essenziale (CARDIO-005). ECG: possibile ipertrofia ventricolare sinistra; lab: creatinina elevata, elettroliti nella norma; imaging: fondo oculare con segni di retinopatia ipertensiva.",
+      "finding": "Restringimento arteriolare diffuso e incroci artero-venosi (retinopatia ipertensiva grado II). Papilla non edematosa.",
       "isAbnormal": true,
       "priceEuro": 12
     }
@@ -328,7 +332,7 @@
     {
       "examId": "angio",
       "name": "Angio-TC e Angio-RM",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Hypertension_Guidelines.pdf.",
+      "finding": "Angio-TC aorta addominale: calibro regolare, arterie renali pervie, nessun aneurisma.",
       "isAbnormal": false,
       "priceEuro": 180,
       "inappropriate": true,
@@ -337,7 +341,7 @@
     {
       "examId": "tc",
       "name": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Hypertension_Guidelines.pdf.",
+      "finding": "TC cranio non urgente: parenchima senza lesioni acute; non indicata nel follow-up ambulatoriale.",
       "isAbnormal": false,
       "priceEuro": 180,
       "inappropriate": true,
