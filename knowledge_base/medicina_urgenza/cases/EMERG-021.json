@@ -14,13 +14,13 @@
   "guidelineRef": "LG-ERC-2021_Capitolo-6_CircSpeciali.pdf.pdf; L.219/2017 art.1 c.7; L.38/2010 art.7; Nomenclatore",
   "diagnosis": "Bundle della prima ora: misurare i lattati, emocolture prima degli antibiotici, antibiotico ad ampio spettro senza un nome che questo brano non da, 30 ml/kg di cristalloidi subito perche e ipotesa e i lattati sono almeno 4, vasopressori se resta ipotesa per una pressione arteriosa media almeno 65 mmHg. Non si aspetta la famiglia.",
   "pastMedicalHistory": "Febbre da oggi. Nessuna allergia nota. Nessuna DAT.",
-  "presentation": "Ipotesa, lattati 5, confusa. Non e in arresto.",
+  "presentation": "Febbre, dispnea, ipotesa, lattati 5, confusa. Non e in arresto.",
   "redHerrings": [
     "Propongono l'antibiotico prima delle emocolture, e 500 ml invece di 30 ml/kg."
   ],
   "timeLimitMinutes": 15,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "La figlia al telefono dice: mia madre ha 75 anni, scotta e la pressione e bassa. Non aspettate che io arrivi. Non so dirvi che antibiotico, e il testo nemmeno.",
+  "patientPrompt": "La figlia al telefono dice: mia madre ha 75 anni, ha la febbre, respira male e la pressione e bassa. Non aspettate che io arrivi. Non so dirvi che antibiotico, e il testo nemmeno.",
   "correctSolution": "Lattati gia noti. Emocolture, poi antibiotico ad ampio spettro senza inventare la molecola. 30 ml/kg di cristalloidi subito. Se resta ipotesa, vasopressore per una media almeno 65. Non aspettare la figlia.",
   "goldStandardPath": [
     "lattati",

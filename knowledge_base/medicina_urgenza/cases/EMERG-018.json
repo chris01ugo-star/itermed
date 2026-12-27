@@ -14,13 +14,13 @@
   "guidelineRef": "LG-ERC-2021_Capitolo-6_CircSpeciali.pdf.pdf; L.219/2017 art.1 c.7; L.38/2010 art.7; Nomenclatore",
   "diagnosis": "Nel peri-arresto traumatico le cause reversibili si trattano subito e insieme, e hanno priorita sulle compressioni. Non si massaggia un cuore vuoto. L'emorragia si controlla con compressione esterna, garze emostatiche, lacci e cintura pelvica. Il brano non indica il gruppo sanguigno ne i litri di ossigeno.",
   "pastMedicalHistory": "Trauma della strada. Nessuna DAT. Nessun familiare in sala.",
-  "presentation": "Emorragia esterna e bacino instabile, pressione 70.",
+  "presentation": "Dispnea, emorragia esterna e bacino instabile, pressione 70.",
   "redHerrings": [
     "Propongono la TC total body prima di fermare il sangue, e di aspettare i genitori."
   ],
   "timeLimitMinutes": 15,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Il soccorritore dice: D. ha 30 anni, sanguina dalla coscia e il bacino balla. Pressione 70. Non aspettate una TAC e non aspettate i genitori.",
+  "patientPrompt": "Il soccorritore dice: D. ha 30 anni, ha dispnea, sanguina dalla coscia e il bacino balla. Pressione 70. Non aspettate una TAC e non aspettate i genitori.",
   "correctSolution": "Fermare l'emorragia con compressione, garze emostatiche, laccio se serve, e cintura pelvica, insieme alle altre cause reversibili. Non mettere le compressioni prima di questo, e non massaggiare un cuore vuoto. Non la TC prima. Non aspettare i genitori. Non inventare il gruppo sanguigno.",
   "goldStandardPath": [
     "emorragia",

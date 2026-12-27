@@ -22,7 +22,7 @@
   ],
   "timeLimitMinutes": 35,
   "patientDeteriorationThreshold": 15,
-  "patientPrompt": "Mi chiamo S., ho 72 anni. Da due giorni il cuore va in modo irregolare e ho paura che sia un infarto, anche se il petto non mi fa male. Ho la pressione alta e il diabete, prendo le medicine ma non ricordo i nomi. Non ho mai avuto un ictus e non porto valvole. Se mi dice che cosa succede, me lo dica in modo chiaro e mi chieda che cosa mi spaventa.",
+  "patientPrompt": "Mi chiamo S., ho 72 anni. Da due giorni ho palpitazioni e il cuore va in modo irregolare e ho paura che sia un infarto, anche se il petto non mi fa male. Ho la pressione alta e il diabete, prendo le medicine ma non ricordo i nomi. Non ho mai avuto un ictus e non porto valvole. Se mi dice che cosa succede, me lo dica in modo chiaro e mi chieda che cosa mi spaventa.",
   "correctSolution": "Nota 97: l'anticoagulazione nella FANV è indicata in tutti i pazienti con CHA2DS2-VASc almeno 2 se uomini e almeno 3 se donne. S. è uomo, punteggio 3. AVK e DOAC sono gli unici farmaci di provata efficacia per la prevenzione di ictus ed embolia arteriosa. I quattro DOAC (dabigatran, rivaroxaban, apixaban, edoxaban) sono considerati sovrapponibili nella FANV. Gli AVK sono in genere preferibili se il VFG è sotto 15 mL/min o se ci sono farmaci che interferiscono con i DOAC, e sono l'unico anticoagulante per protesi meccanica o fibrillazione valvolare (stenosi mitralica moderata o grave). Qui non ci sono protesi meccanica né stenosi mitralica, e il referto non mostra un VFG sotto 15. Se si sceglie un AVK, l'INR nella FANV va tenuto fra 2 e 3. Un'emorragia maggiore in atto sconsiglia fortemente l'inizio: qui non c'è. L'acido acetilsalicilico non è tra i farmaci di provata efficacia. I testi non indicano un beta-bloccante.",
   "goldStandardPath": [
     "ecg",
@@ -201,48 +201,42 @@
               "id": "apixaban",
               "label": "Apixaban",
               "aliases": [
-                "apixaban",
-                "eliquis"
+                "apixaban"
               ]
             },
             {
               "id": "rivaroxaban",
               "label": "Rivaroxaban",
               "aliases": [
-                "rivaroxaban",
-                "xarelto"
+                "rivaroxaban"
               ]
             },
             {
               "id": "dabigatran",
               "label": "Dabigatran",
               "aliases": [
-                "dabigatran",
-                "pradaxa"
+                "dabigatran"
               ]
             },
             {
               "id": "edoxaban",
               "label": "Edoxaban",
               "aliases": [
-                "edoxaban",
-                "lixiana"
+                "edoxaban"
               ]
             },
             {
               "id": "warfarin",
               "label": "Warfarin",
               "aliases": [
-                "warfarin",
-                "coumadin"
+                "warfarin"
               ]
             },
             {
               "id": "acenocumarolo",
               "label": "Acenocumarolo",
               "aliases": [
-                "acenocumarolo",
-                "sintrom"
+                "acenocumarolo"
               ]
             }
           ]
@@ -255,7 +249,6 @@
           "aliases": [
             "acido acetilsalicilico",
             "aspirina",
-            "cardioaspirina",
             "asa"
           ]
         }

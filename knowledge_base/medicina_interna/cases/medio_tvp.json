@@ -203,32 +203,28 @@
               "id": "apixaban",
               "label": "Apixaban",
               "aliases": [
-                "apixaban",
-                "eliquis"
+                "apixaban"
               ]
             },
             {
               "id": "dabigatran",
               "label": "Dabigatran",
               "aliases": [
-                "dabigatran",
-                "pradaxa"
+                "dabigatran"
               ]
             },
             {
               "id": "edoxaban",
               "label": "Edoxaban",
               "aliases": [
-                "edoxaban",
-                "lixiana"
+                "edoxaban"
               ]
             },
             {
               "id": "rivaroxaban",
               "label": "Rivaroxaban",
               "aliases": [
-                "rivaroxaban",
-                "xarelto"
+                "rivaroxaban"
               ]
             }
           ]
@@ -240,7 +236,6 @@
           "label": "AVK come prima scelta dei primi 3 mesi",
           "aliases": [
             "warfarin",
-            "coumadin",
             "acenocumarolo"
           ]
         },
@@ -248,8 +243,7 @@
           "id": "nimesulide",
           "label": "Nimesulide di prima linea SSN",
           "aliases": [
-            "nimesulide",
-            "aulin"
+            "nimesulide"
           ]
         }
       ]

@@ -91,16 +91,23 @@
   },
   "mandatoryExams": [
     {
+      "examId": "tsh",
+      "name": "TSH",
+      "finding": "0,30 microU/mL, sotto 0,45. Il reflex aggiunge l'FT4.",
+      "isAbnormal": true,
+      "priceEuro": 9.6
+    },
+    {
       "examId": "ft4",
       "name": "FT4",
-      "finding": "Aggiunta per TSH 0,30. Risultato 1,40 ng/dL.",
-      "isAbnormal": true,
+      "finding": "1,40 ng/dL, entro il riferimento fino a 1,70. Il reflex aggiunge l'FT3.",
+      "isAbnormal": false,
       "priceEuro": 8.4
     },
     {
       "examId": "ft3",
       "name": "FT3",
-      "finding": "Da aggiungere perche' l'FT4 e' minore o uguale a 1,70 ng/dL.",
+      "finding": "Eseguita dopo FT4 1,40 ng/dL. Referto rilasciato, senza panic value.",
       "isAbnormal": false,
       "priceEuro": 8.4
     }
@@ -365,7 +372,19 @@
     },
     "examBudgetEuro": 40,
     "clinicalSigns": {},
-    "semeiotics": {}
+    "semeiotics": {},
+    "tsh": {
+      "finding": "0,30 microU/mL, sotto 0,45. Il reflex aggiunge l'FT4.",
+      "isAbnormal": true
+    },
+    "ft4": {
+      "finding": "1,40 ng/dL, entro il riferimento fino a 1,70. Il reflex aggiunge l'FT3.",
+      "isAbnormal": false
+    },
+    "ft3": {
+      "finding": "Eseguita dopo FT4 1,40 ng/dL. Referto rilasciato, senza panic value.",
+      "isAbnormal": false
+    }
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

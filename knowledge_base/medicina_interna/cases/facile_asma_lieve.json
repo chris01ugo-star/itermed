@@ -2,7 +2,7 @@
   "id": "INTMED-005",
   "code": "INTMED-005",
   "title": "Ragazza di 24 anni con fiato corto a giorni, in ambulatorio",
-  "description": "S., 24 anni, è in ambulatorio ed è ansiosa. Due o tre volte a settimana le manca il fiato e usa solo la bomboletta blu. Quest'anno ne ha finite quattro. Oggi non è in crisi.",
+  "description": "S., 24 anni, è in ambulatorio ed è ansiosa. Due o tre volte a settimana le manca il fiato e usa solo la bomboletta blu. Quest'anno ne ha finite quattro. Oggi non è in crisi. Parametri: PA 118/72 mmHg, FC 82 bpm, FR 14 atti/min, SpO2 98%, temperatura 36.4.",
   "difficulty": "EASY",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -22,7 +22,7 @@
   ],
   "timeLimitMinutes": 20,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono S., ho 24 anni. Quando mi manca il fiato prendo la bomboletta blu e mi passa. Quest'anno ne ho finite diverse. Ho paura che sia grave. Spiegatemi se la bomboletta da sola basta.",
+  "patientPrompt": "Sono S., ho 24 anni. Ho il fiato corto a giorni. Quando mi manca il fiato prendo la bomboletta blu e mi passa. Quest'anno ne ho finite diverse. Ho paura che sia grave. Spiegatemi se la bomboletta da sola basta.",
   "correctSolution": "GINA: per sicurezza non si inizia più con i soli SABA. Tutti gli adulti e gli adolescenti con asma ricevono un controllo che contenga ICS. Nell'asma lieve: bassa dose di ICS-formoterolo al bisogno (evidenze con budesonide-formoterolo) oppure ICS ogni volta che si usa un SABA, oppure ICS regolare più SABA al bisogno. L'abuso di SABA, per esempio almeno 3 bombolette in un anno, aumenta le riacutizzazioni gravi. Non si tratta un reflusso asintomatico per controllare l'asma. Si consegna un piano scritto. Consenso sul nuovo inalatore. Nessuna dose in microgrammi è fissata da questo caso oltre a quanto GINA non quantifica nel pocket per lo step 1.",
   "goldStandardPath": [
     "spirometria",

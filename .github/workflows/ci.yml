@@ -70,3 +70,7 @@ jobs:
       - name: Audit KnowledgeBaseCase catalog (Zod + playable + D-RIME + RAG)
         # Uses DATABASE_URL when the secret is set; otherwise audits knowledge_base/**/cases/*.json.
         run: npx tsx scripts/ci-audit-all-cases.ts
+
+      - name: Clinical case audit categories 1-6
+        # Blocking: any report, vital, demographic, gold-path, spoiler, or title/prompt issue fails CI.
+        run: npx tsx scripts/audit-cases.ts

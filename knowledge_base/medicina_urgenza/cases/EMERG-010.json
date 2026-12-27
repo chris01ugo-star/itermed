@@ -14,13 +14,13 @@
   "guidelineRef": "LG-ERC-2021_Capitolo-6_CircSpeciali.pdf.pdf; L.219/2017 art.1 c.7; L.38/2010 art.7; Nomenclatore",
   "diagnosis": "Con arresto o ipotensione grave il pneumotorace iperteso si diagnostica con l'esame clinico o con la POCUS. Si decomprime subito con toracostomia. L'ago e un trattamento precoce, con aghi adeguati, e durante la RCP va seguito da toracostomia o drenaggio. La decompressione ha priorita sulle altre misure. L'ago al quarto o quinto spazio sulla linea ascellare anteriore fallisce meno del secondo spazio medio-claveare.",
   "pastMedicalHistory": "Trauma chiuso del torace. Nessuna emorragia esterna catastrofica. Nessuna DAT.",
-  "presentation": "Ipotensione grave e segni unilaterali. Non e il momento della radiografia.",
+  "presentation": "Ipotensione grave, dispnea e segni unilaterali. Non e il momento della radiografia.",
   "redHerrings": [
     "Propongono la radiografia del torace prima di decomprimere."
   ],
   "timeLimitMinutes": 20,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Il soccorritore dice: P. ha 40 anni, e caduto, non respira da una parte e la pressione e 75. Non aspettate una lastra. I parenti non sono qui.",
+  "patientPrompt": "Il soccorritore dice: P. ha 40 anni, e caduto, ha dispnea e non respira da una parte e la pressione e 75. Non aspettate una lastra. I parenti non sono qui.",
   "correctSolution": "Decomprimere subito con toracostomia. Non aspettare la radiografia. Se usi l'ago, scegli il quarto o quinto spazio sulla linea ascellare anteriore e, se e in RCP, completi con toracostomia o drenaggio. Non aspetti i familiari.",
   "goldStandardPath": [
     "auscultazione",

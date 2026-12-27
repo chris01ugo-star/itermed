@@ -22,7 +22,7 @@
   ],
   "timeLimitMinutes": 25,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono S., ho 40 anni. Mi manca il fiato all'improvviso e la pressione e bassa. Prendo la pillola. Non aspettate mia madre per curarmi. Non inventate una dose che il testo non ha.",
+  "patientPrompt": "Sono S., ho 40 anni. Ho dispnea improvvisa e mi manca il fiato e la pressione e bassa. Prendo la pillola. Non aspettate mia madre per curarmi. Non inventate una dose che il testo non ha.",
   "correctSolution": "Ossigeno ad alti flussi. ECG per escludere la sindrome coronarica e cercare il sovraccarico destro. Eco al letto. Eparina 80 UI/kg endovena durante il percorso diagnostico, perche non c'e emorragia. Angio-TC per confermare. Se deteriora in fretta, trombolisi di salvataggio senza inventare la molecola. Non aspettare i familiari.",
   "goldStandardPath": [
     "ecg",

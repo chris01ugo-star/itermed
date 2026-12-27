@@ -2,7 +2,7 @@
   "id": "EMERG-001",
   "code": "EMERG-001",
   "title": "Ragazzo di 22 anni con fischio e affanno, parla a frasi intere",
-  "description": "L., 22 anni, è in pronto soccorso per affanno con fischio. Parla a frasi intere e non è esausto. La saturazione è 96 per cento in aria.",
+  "description": "L., 22 anni, è in pronto soccorso per affanno con fischio. Parla a frasi intere e non è esausto. La saturazione è 96 per cento in aria. Parametri: PA 124/76 mmHg, FC 92 bpm, FR 20 atti/min, SpO2 96%, temperatura 36.7.",
   "difficulty": "EASY",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -22,7 +22,7 @@
   ],
   "timeLimitMinutes": 25,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono L., ho 22 anni. Fischio ma parlo. Non voglio un prelievo dal polso ne una lastra se il testo non li chiede. Se c'e una dose scritta, datemela e spiegatemela.",
+  "patientPrompt": "Sono L., ho 22 anni. Ho affanno e fischio, ma parlo. Non voglio un prelievo dal polso ne una lastra se il testo non li chiede. Se c'e una dose scritta, datemela e spiegatemela.",
   "correctSolution": "Trattamento immediato del riquadro ERC: ossigeno solo per tenere la saturazione tra 94 e 98% (e gia 96%), salbutamolo 5 mg e ipratropio 0,5 mg nebulizzati con ossigeno, prednisone 40-50 mg per os o idrocortisone 100 mg endovena. Nessuna sedazione. Non emogas: i segni di rischio per la vita non ci sono, e non servono altri test per iniziare il trattamento. Non radiografia: non c'e sospetto di pneumotorace, consolidamento o ventilazione meccanica. Il magnesio 1,2-2 g in 20 minuti e nel riquadro dei criteri di rischio vita, non qui.",
   "goldStandardPath": [
     "saturazione",
