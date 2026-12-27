@@ -88,8 +88,8 @@
     {
       "examId": "emocromo",
       "name": "Emocromo",
-      "finding": "Emocromo coerente con il quadro descritto. Non sostituisce la coltura o il test indicato dal documento.",
-      "isAbnormal": true,
+      "finding": "Hb 13,1 g/dL, leucociti 6.800/mmc, piastrine 230.000/mmc. Batteriuria senza flogosi sistemica.",
+      "isAbnormal": false,
       "priceEuro": 4.8
     }
   ],

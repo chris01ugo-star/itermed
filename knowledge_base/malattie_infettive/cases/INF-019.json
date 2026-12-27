@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
-  "patientPrompt": "Sei S.R., 66 anni, molto affannato. Rispondi a fatica. Se ti chiedono da quanto sei così, dici da stamattina.",
+  "patientPrompt": "Sei S.R., 66 anni, molto affannato, con dispnea e febbre. Rispondi a fatica. Se ti chiedono da quanto sei così, dici da stamattina.",
   "correctSolution": "Piperacillina/tazobactam 4,5 g quattro volte al giorno più azitromicina o claritromicina più linezolid o vancomicina, per 7-10 giorni. Valuti idrocortisone 200 mg al giorno per i primi 4-7 giorni. Il meropenem solo con ESBL.",
   "goldStandardPath": [
     "emocolture",
@@ -81,14 +81,14 @@
     {
       "examId": "emocolture",
       "name": "emocolture",
-      "finding": "Emocolture prelevate. Nessuna colonizzazione ESBL. Quadro da CAP severa.",
+      "finding": "Emocolture prelevate, incubazione in corso. Nessuna colonizzazione ESBL. Quadro da CAP severa.",
       "isAbnormal": true,
       "priceEuro": 25.95
     },
     {
       "examId": "emocromo",
       "name": "Emocromo",
-      "finding": "Emocromo coerente con il quadro descritto. Non sostituisce la coltura o il test indicato dal documento.",
+      "finding": "Hb 13,3 g/dL, leucociti 18.700/mmc, piastrine 150.000/mmc. Leucocitosi marcata.",
       "isAbnormal": true,
       "priceEuro": 4.8
     }

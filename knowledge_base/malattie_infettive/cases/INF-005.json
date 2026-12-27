@@ -81,14 +81,14 @@
     {
       "examId": "urinocoltura",
       "name": "urinocoltura",
-      "finding": "Urinocoltura prelevata prima dell'antibiotico, come raccomandato nell'uomo.",
+      "finding": "Escherichia coli oltre 100.000 UFC/ml, sensibile a ceftriaxone. Prelievo fatto prima dell'antibiotico.",
       "isAbnormal": true,
       "priceEuro": 12.91
     },
     {
       "examId": "emocromo",
       "name": "Emocromo",
-      "finding": "Emocromo coerente con il quadro descritto. Non sostituisce la coltura o il test indicato dal documento.",
+      "finding": "Hb 14,0 g/dL, leucociti 10.800/mmc, piastrine 225.000/mmc. Lieve leucocitosi.",
       "isAbnormal": true,
       "priceEuro": 4.8
     }

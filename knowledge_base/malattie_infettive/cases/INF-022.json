@@ -81,14 +81,14 @@
     {
       "examId": "tossine-feci",
       "name": "tossine-feci",
-      "finding": "Ricerca delle tossine A e B indicata. La coprocoltura non è l'esame di scelta.",
+      "finding": "Tossine A e B di Clostridioides difficile presenti. La coprocoltura non è l'esame di scelta.",
       "isAbnormal": true,
       "priceEuro": 20.66
     },
     {
       "examId": "emocromo",
       "name": "Emocromo",
-      "finding": "Emocromo coerente con il quadro descritto. Non sostituisce la coltura o il test indicato dal documento.",
+      "finding": "Hb 13,7 g/dL, leucociti 16.800/mmc, piastrine 300.000/mmc. Leucocitosi da colite.",
       "isAbnormal": true,
       "priceEuro": 4.8
     }

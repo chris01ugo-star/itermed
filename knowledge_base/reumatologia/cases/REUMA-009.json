@@ -222,49 +222,49 @@
       "values": {
         "capillaroscopia": {
           "finding": "Megacapillari e aree avascolari: pattern sclerodermico. Costo 45 euro. È l'esame che non si può saltare.",
-          "normalFinding": "Megacapillari e aree avascolari: pattern sclerodermico. Costo 45 euro. È l'esame che non si può saltare.",
+          "normalFinding": "Capillari regolari, senza megacapillari né aree avascolari.",
           "isAbnormal": true,
           "price": 45
         },
         "ana": {
           "finding": "ANA positivi, pattern nucleolare. Costo 12 euro. Con la capillaroscopia basta a indirizzare, senza un pannello intero.",
-          "normalFinding": "ANA positivi, pattern nucleolare. Costo 12 euro. Con la capillaroscopia basta a indirizzare, senza un pannello intero.",
+          "normalFinding": "ANA sotto 1:80.",
           "isAbnormal": true,
           "price": 12
         },
         "creat-urea-gfr": {
           "finding": "Creatinina 0,9 mg/dL, GFR conservato. Costo 4,50 euro. È il basale da non perdere.",
-          "normalFinding": "Creatinina 0,9 mg/dL, GFR conservato. Costo 4,50 euro. È il basale da non perdere.",
+          "normalFinding": "Creatinina 0,6-1,2 mg/dL, GFR sopra 90.",
           "isAbnormal": false,
           "price": 4.5
         },
         "urine-sed": {
           "finding": "Nessuna proteinuria oggi. Costo 6 euro. Va ripetuta se la pressione resta alta.",
-          "normalFinding": "Nessuna proteinuria oggi. Costo 6 euro. Va ripetuta se la pressione resta alta.",
+          "normalFinding": "Urine senza proteine, emazie né cilindri.",
           "isAbnormal": false,
           "price": 6
         },
         "fr": {
           "finding": "FR negativo. Costo 8 euro. Non c'entra con questo Raynaud.",
-          "normalFinding": "FR negativo. Costo 8 euro. Non c'entra con questo Raynaud.",
+          "normalFinding": "Fattore reumatoide sotto 14 UI/mL.",
           "isAbnormal": false,
           "price": 8
         },
         "anti-ccp": {
           "finding": "Anti-CCP negativo. Costo 15 euro.",
-          "normalFinding": "Anti-CCP negativo. Costo 15 euro.",
+          "normalFinding": "Anti-CCP sotto 20 U/mL.",
           "isAbnormal": false,
           "price": 15
         },
         "anca": {
           "finding": "ANCA negativi. Costo 20 euro.",
-          "normalFinding": "ANCA negativi. Costo 20 euro.",
+          "normalFinding": "ANCA non reattivi.",
           "isAbnormal": false,
           "price": 20
         },
         "rm": {
           "finding": "RM delle mani senza una domanda clinica. Costo 220 euro.",
-          "normalFinding": "RM delle mani senza una domanda clinica. Costo 220 euro.",
+          "normalFinding": "Risonanza senza sinovite, edema midollare né lesioni acute.",
           "isAbnormal": false,
           "price": 220
         }

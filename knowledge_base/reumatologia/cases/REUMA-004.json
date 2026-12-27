@@ -211,43 +211,43 @@
       "values": {
         "ana": {
           "finding": "ANA positivi, titolo 1:320, pattern omogeneo. Costo 12 euro. È il test di ingresso, non l'NGS.",
-          "normalFinding": "ANA positivi, titolo 1:320, pattern omogeneo. Costo 12 euro. È il test di ingresso, non l'NGS.",
+          "normalFinding": "ANA sotto 1:80.",
           "isAbnormal": true,
           "price": 12
         },
         "anti-dna": {
           "finding": "Anti-DNA nativo positivo. Costo 15 euro. Specifico per il lupus in questo contesto.",
-          "normalFinding": "Anti-DNA nativo positivo. Costo 15 euro. Specifico per il lupus in questo contesto.",
+          "normalFinding": "Anti-DNA nativo non reattivo.",
           "isAbnormal": true,
           "price": 15
         },
         "c3-c4": {
           "finding": "C3 62 mg/dL, C4 8 mg/dL, entrambi bassi. Costo 14 euro. Attività di malattia.",
-          "normalFinding": "C3 62 mg/dL, C4 8 mg/dL, entrambi bassi. Costo 14 euro. Attività di malattia.",
+          "normalFinding": "C3 90-180 mg/dL, C4 10-40 mg/dL.",
           "isAbnormal": true,
           "price": 14
         },
         "urine-sed": {
           "finding": "Proteine 1+, emazie 10 per campo, nessun batterio. Costo 6 euro. Impegno renale da non ignorare.",
-          "normalFinding": "Proteine 1+, emazie 10 per campo, nessun batterio. Costo 6 euro. Impegno renale da non ignorare.",
+          "normalFinding": "Urine senza proteine, emazie né cilindri.",
           "isAbnormal": true,
           "price": 6
         },
         "beta-hcg": {
           "finding": "Negativo. Costo 15 euro. Va documentato prima di parlare di immunosoppressori teratogeni.",
-          "normalFinding": "Negativo. Costo 15 euro. Va documentato prima di parlare di immunosoppressori teratogeni.",
+          "normalFinding": "Beta-HCG sotto 5 mUI/mL in assenza di gravidanza, da leggere col quadro clinico.",
           "isAbnormal": false,
           "price": 15
         },
         "ngs-panel": {
           "finding": "Nessuna variante che spieghi il rash. Costo 1200 euro. Non è il test del lupus.",
-          "normalFinding": "Nessuna variante che spieghi il rash. Costo 1200 euro. Non è il test del lupus.",
+          "normalFinding": "Pannello genetico senza varianti patogene.",
           "isAbnormal": false,
           "price": 1200
         },
         "rm": {
           "finding": "RM encefalo non indicata: nessun deficit neurologico. Costo 220 euro.",
-          "normalFinding": "RM encefalo non indicata: nessun deficit neurologico. Costo 220 euro.",
+          "normalFinding": "RM encefalo senza lesioni acute né segni di vasculite.",
           "isAbnormal": false,
           "price": 220
         }

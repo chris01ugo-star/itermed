@@ -88,8 +88,8 @@
     {
       "examId": "emocromo",
       "name": "Emocromo",
-      "finding": "Emocromo coerente con il quadro descritto. Non sostituisce la coltura o il test indicato dal documento.",
-      "isAbnormal": true,
+      "finding": "Hb 12,9 g/dL, leucociti 7.600/mmc, piastrine 255.000/mmc.",
+      "isAbnormal": false,
       "priceEuro": 4.8
     }
   ],

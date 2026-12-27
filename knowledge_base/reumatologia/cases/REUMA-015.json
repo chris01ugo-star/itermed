@@ -192,31 +192,31 @@
       "values": {
         "rx-ossa": {
           "finding": "Condrocalcinosi dei menischi, rima artrosica. Costo 30 euro. È la lastra che serve, una sola.",
-          "normalFinding": "Condrocalcinosi dei menischi, rima artrosica. Costo 30 euro. È la lastra che serve, una sola.",
+          "normalFinding": "Radiografia articolare senza osteopenia, erosioni né condrocalcinosi.",
           "isAbnormal": true,
           "price": 30
         },
         "artrocentesi": {
           "finding": "Cristalli romboidali, birifrangenti, compatibili con pirofosfato. Nessun germe al Gram. Costo 55 euro.",
-          "normalFinding": "Cristalli romboidali, birifrangenti, compatibili con pirofosfato. Nessun germe al Gram. Costo 55 euro.",
+          "normalFinding": "Liquido chiaro, meno di 2000 globuli bianchi, Gram senza germi, cristalli assenti.",
           "isAbnormal": true,
           "price": 55
         },
         "uricemia": {
           "finding": "Uricemia 5,1 mg/dL, normale. Costo 3 euro. Non autorizza l'allopurinolo e non esclude i cristalli di CPPD.",
-          "normalFinding": "Uricemia 5,1 mg/dL, normale. Costo 3 euro. Non autorizza l'allopurinolo e non esclude i cristalli di CPPD.",
+          "normalFinding": "Uricemia 3,5-7,2 mg/dL.",
           "isAbnormal": false,
           "price": 3
         },
         "ana": {
           "finding": "ANA negativi. Costo 12 euro.",
-          "normalFinding": "ANA negativi. Costo 12 euro.",
+          "normalFinding": "ANA sotto 1:80.",
           "isAbnormal": false,
           "price": 12
         },
         "anca": {
           "finding": "ANCA negativi. Costo 20 euro.",
-          "normalFinding": "ANCA negativi. Costo 20 euro.",
+          "normalFinding": "ANCA non reattivi.",
           "isAbnormal": false,
           "price": 20
         }

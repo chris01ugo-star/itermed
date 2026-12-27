@@ -103,13 +103,13 @@
     {
       "examId": "troponina",
       "name": "Troponina",
-      "finding": "Alta. Insieme al dolore orienta alla valutazione cardiaca.",
+      "finding": "Troponina I 0,84 ng/mL, sopra il limite di 0,04. Insieme al dolore orienta alla valutazione cardiaca.",
       "isAbnormal": true
     },
     {
       "examId": "eco",
       "name": "Ecocardiogramma",
-      "finding": "Frazione di eiezione ridotta. Fa parte degli esami alla comparsa dei sintomi.",
+      "finding": "Frazione di eiezione 38%, ipocinesia diffusa. Fa parte degli esami alla comparsa dei sintomi.",
       "isAbnormal": true
     }
   ],
@@ -139,11 +139,11 @@
     "advancedExams": {
       "values": {
         "troponina": {
-          "finding": "Alta. Insieme al dolore orienta alla valutazione cardiaca.",
+          "finding": "Troponina I 0,84 ng/mL, sopra il limite di 0,04. Insieme al dolore orienta alla valutazione cardiaca.",
           "isAbnormal": true
         },
         "eco": {
-          "finding": "Frazione di eiezione ridotta. Fa parte degli esami alla comparsa dei sintomi.",
+          "finding": "Frazione di eiezione 38%, ipocinesia diffusa. Fa parte degli esami alla comparsa dei sintomi.",
           "isAbnormal": true
         },
         "spet": {

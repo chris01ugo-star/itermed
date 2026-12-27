@@ -118,7 +118,7 @@
     {
       "examId": "enzimi-epatici",
       "name": "Transaminasi",
-      "finding": "AST e ALT normali. Costo 10 euro. Il metotrexato si può discutere.",
+      "finding": "AST 21 U/L, ALT 23 U/L. Il metotrexato si può discutere. Costo 10 euro.",
       "isAbnormal": false,
       "priceEuro": 10
     },
@@ -193,31 +193,31 @@
       "values": {
         "rx-ossa": {
           "finding": "Tumefazione delle parti molli del terzo dito, non erosioni grosse. Costo 30 euro. Basta come imaging iniziale.",
-          "normalFinding": "Tumefazione delle parti molli del terzo dito, non erosioni grosse. Costo 30 euro. Basta come imaging iniziale.",
+          "normalFinding": "Radiografia articolare senza osteopenia, erosioni né condrocalcinosi.",
           "isAbnormal": true,
           "price": 30
         },
         "enzimi-epatici": {
-          "finding": "AST e ALT normali. Costo 10 euro. Il metotrexato si può discutere.",
-          "normalFinding": "AST e ALT normali. Costo 10 euro. Il metotrexato si può discutere.",
+          "finding": "AST 21 U/L, ALT 23 U/L. Il metotrexato si può discutere. Costo 10 euro.",
+          "normalFinding": "AST 10-35 U/L, ALT 10-40 U/L.",
           "isAbnormal": false,
           "price": 10
         },
         "beta-hcg": {
           "finding": "Negativo, coerente con la contraccezione riferita. Costo 15 euro. Va comunque documentato.",
-          "normalFinding": "Negativo, coerente con la contraccezione riferita. Costo 15 euro. Va comunque documentato.",
+          "normalFinding": "Beta-HCG sotto 5 mUI/mL in assenza di gravidanza, da leggere col quadro clinico.",
           "isAbnormal": false,
           "price": 15
         },
         "rm": {
           "finding": "Sinovite del dito, dato già clinico. Costo 220 euro.",
-          "normalFinding": "Sinovite del dito, dato già clinico. Costo 220 euro.",
+          "normalFinding": "Risonanza senza sinovite, edema midollare né lesioni acute.",
           "isAbnormal": true,
           "price": 220
         },
         "ana": {
           "finding": "ANA negativi. Costo 12 euro.",
-          "normalFinding": "ANA negativi. Costo 12 euro.",
+          "normalFinding": "ANA sotto 1:80.",
           "isAbnormal": false,
           "price": 12
         }

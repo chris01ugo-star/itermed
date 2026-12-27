@@ -113,7 +113,7 @@
     {
       "examId": "emocromo",
       "name": "Emocromo",
-      "finding": "Emocromo normale. Costo 4,80 euro. Nessuna anemia o leucopenia da connettivite.",
+      "finding": "Hb 13,2 g/dL, leucociti 6.400/mmc, piastrine 245.000/mmc. Nessuna anemia o leucopenia da connettivite. Costo 4,80 euro.",
       "isAbnormal": false,
       "priceEuro": 4.8
     },
@@ -214,56 +214,56 @@
     "advancedExams": {
       "values": {
         "emocromo": {
-          "finding": "Emocromo normale. Costo 4,80 euro. Nessuna anemia o leucopenia da connettivite.",
-          "normalFinding": "Emocromo normale. Costo 4,80 euro. Nessuna anemia o leucopenia da connettivite.",
+          "finding": "Hb 13,2 g/dL, leucociti 6.400/mmc, piastrine 245.000/mmc. Nessuna anemia o leucopenia da connettivite. Costo 4,80 euro.",
+          "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
           "isAbnormal": false,
           "price": 4.8
         },
         "ves": {
           "finding": "VES 12 mm/h. Costo 3,50 euro. Non c'è flogosi.",
-          "normalFinding": "VES 12 mm/h. Costo 3,50 euro. Non c'è flogosi.",
+          "normalFinding": "VES sotto 20 mm/h nell'adulto, da correggere per età.",
           "isAbnormal": false,
           "price": 3.5
         },
         "pcr-pct": {
           "finding": "PCR 0,2 mg/dL. Costo 28 euro. Normale.",
-          "normalFinding": "PCR 0,2 mg/dL. Costo 28 euro. Normale.",
+          "normalFinding": "PCR sotto 0,5 mg/dL.",
           "isAbnormal": false,
           "price": 28
         },
         "tiroide": {
           "finding": "TSH 2,1 µUI/mL. Costo 22 euro. La stanchezza non è un ipotiroidismo.",
-          "normalFinding": "TSH 2,1 µUI/mL. Costo 22 euro. La stanchezza non è un ipotiroidismo.",
+          "normalFinding": "TSH 0,4-4,0 mUI/L.",
           "isAbnormal": false,
           "price": 22
         },
         "ana": {
           "finding": "ANA 1:80, titolo basso, senza specificità. Costo 12 euro. Non autorizza ENA né una diagnosi di lupus.",
-          "normalFinding": "ANA 1:80, titolo basso, senza specificità. Costo 12 euro. Non autorizza ENA né una diagnosi di lupus.",
+          "normalFinding": "ANA sotto 1:80.",
           "isAbnormal": false,
           "price": 12
         },
         "ena": {
           "finding": "ENA negativo. Costo 25 euro.",
-          "normalFinding": "ENA negativo. Costo 25 euro.",
+          "normalFinding": "Pannello ENA non reattivo.",
           "isAbnormal": false,
           "price": 25
         },
         "fr": {
           "finding": "FR negativo. Costo 8 euro.",
-          "normalFinding": "FR negativo. Costo 8 euro.",
+          "normalFinding": "Fattore reumatoide sotto 14 UI/mL.",
           "isAbnormal": false,
           "price": 8
         },
         "anti-ccp": {
           "finding": "Anti-CCP negativo. Costo 15 euro.",
-          "normalFinding": "Anti-CCP negativo. Costo 15 euro.",
+          "normalFinding": "Anti-CCP sotto 20 U/mL.",
           "isAbnormal": false,
           "price": 15
         },
         "rm": {
           "finding": "RM senza lesioni infiammatorie. Costo 220 euro, molto sopra il budget di 80.",
-          "normalFinding": "RM senza lesioni infiammatorie. Costo 220 euro, molto sopra il budget di 80.",
+          "normalFinding": "Risonanza senza sinovite, edema midollare né lesioni acute.",
           "isAbnormal": false,
           "price": 220
         }

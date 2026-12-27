@@ -104,7 +104,7 @@
     {
       "examId": "uricemia",
       "name": "Acido urico",
-      "finding": "Gia elevato. L'allopurinolo non lo riduce.",
+      "finding": "Acido urico 9,8 mg/dL, già alto prima della chemio. L'allopurinolo non lo riduce.",
       "isAbnormal": true
     },
     {
@@ -140,7 +140,7 @@
     "advancedExams": {
       "values": {
         "uricemia": {
-          "finding": "Gia elevato. L'allopurinolo non lo riduce.",
+          "finding": "Acido urico 9,8 mg/dL, già alto prima della chemio. L'allopurinolo non lo riduce.",
           "isAbnormal": true
         },
         "carico": {

@@ -125,7 +125,7 @@
     {
       "examId": "pannello",
       "name": "Pannello molecolare",
-      "finding": "EGFR esoni 18-21, ALK, ROS1, RET, NTRK, MET esone 14, BRAF V600, KRAS G12C, PD-L1.",
+      "finding": "EGFR L858R, ALK e ROS1 non riarrangiati, PD-L1 10%. Il bersaglio si sceglie su questo referto.",
       "isAbnormal": true
     }
   ],
@@ -159,7 +159,7 @@
           "isAbnormal": true
         },
         "pannello": {
-          "finding": "EGFR esoni 18-21, ALK, ROS1, RET, NTRK, MET esone 14, BRAF V600, KRAS G12C, PD-L1.",
+          "finding": "EGFR L858R, ALK e ROS1 non riarrangiati, PD-L1 10%. Il bersaglio si sceglie su questo referto.",
           "isAbnormal": true
         },
         "pet-total": {

@@ -99,7 +99,7 @@
     {
       "examId": "volume",
       "name": "Volume di malattia",
-      "finding": "Alto volume. E il criterio della tripletta rispetto a docetaxel piu ADT.",
+      "finding": "Alto volume CHAARTED: metastasi viscerali e più di quattro lesioni ossee. PSA 86 ng/mL. È il criterio della tripletta rispetto a docetaxel più ADT.",
       "isAbnormal": true
     },
     {
@@ -135,7 +135,7 @@
     "advancedExams": {
       "values": {
         "volume": {
-          "finding": "Alto volume. E il criterio della tripletta rispetto a docetaxel piu ADT.",
+          "finding": "Alto volume CHAARTED: metastasi viscerali e più di quattro lesioni ossee. PSA 86 ng/mL. È il criterio della tripletta rispetto a docetaxel più ADT.",
           "isAbnormal": true
         },
         "visita": {

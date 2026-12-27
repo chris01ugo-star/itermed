@@ -13,14 +13,14 @@
   "guidelineRef": "emergenze ed urgenze in oncologia.pdf; legge 22-17.pdf; Legge 38/2010; Fasdac 2025",
   "diagnosis": "Nello shock settico l'antibiotico endovena va iniziato entro 6 ore. Se il germe non e noto: piperacillina/tazobactam o meropenem o imipenem/cilastatina. Nel neutropenico va considerato anche un aminoglicoside. Non e il paziente stabile a basso rischio CISNE, che potrebbe essere gestito fuori dal ricovero.",
   "pastMedicalHistory": "Carcinoma in chemioterapia recente. Nessuna allergia nota. Capace a tratti. Dolore.",
-  "presentation": "T., 67 anni, in pronto soccorso, ha febbre e le gira la testa. Chiede l'antibiotico in vena e di non essere mandata a casa.",
+  "presentation": "T., 67 anni, in pronto soccorso, ha febbre, dispnea e le gira la testa. Chiede l'antibiotico in vena e di non essere mandata a casa.",
   "redHerrings": [
     "Attendere l'emocoltura prima di ogni antibiotico.",
     "Dimissione con una compressa, come se fosse a basso rischio."
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono T. Ho la febbre e mi gira la testa. Datemi l'antibiotico in vena. Non mandatemi a casa. Scrivete il dolore.",
+  "patientPrompt": "Sono T. Ho la febbre, ho l'affanno e mi gira la testa. Datemi l'antibiotico in vena. Non mandatemi a casa. Scrivete il dolore.",
   "correctSolution": "Ricovero. Antibiotico endovena entro 6 ore: piperacillina/tazobactam o meropenem o imipenem/cilastatina, e consideri un aminoglicoside perche e neutropenica. Non aspetti le colture. Non la dimetta. Consenso su un atto diverso e dolore in cartella.",
   "goldStandardPath": [
     "emocromo",
@@ -104,13 +104,13 @@
     {
       "examId": "emocromo",
       "name": "Emocromo",
-      "finding": "Neutrofili 200. Febbre. Definisce la neutropenia febbrile.",
+      "finding": "Hb 9,1 g/dL, leucociti 800/mmc, neutrofili 200/mmc, piastrine 38.000/mmc. Febbre. Definisce la neutropenia febbrile.",
       "isAbnormal": true
     },
     {
       "examId": "emocoltura",
       "name": "Emocolture",
-      "finding": "Vanno prese, ma non ritardano l'antibiotico.",
+      "finding": "Emocolture prelevate da periferica e da catetere. L'esito non ritarda l'antibiotico.",
       "isAbnormal": true
     }
   ],
@@ -135,16 +135,16 @@
     "demographics": {
       "age": 67,
       "sex": "F",
-      "context": "Reparto di oncologia"
+      "context": "Pronto soccorso"
     },
     "advancedExams": {
       "values": {
         "emocromo": {
-          "finding": "Neutrofili 200. Febbre. Definisce la neutropenia febbrile.",
+          "finding": "Hb 9,1 g/dL, leucociti 800/mmc, neutrofili 200/mmc, piastrine 38.000/mmc. Febbre. Definisce la neutropenia febbrile.",
           "isAbnormal": true
         },
         "emocoltura": {
-          "finding": "Vanno prese, ma non ritardano l'antibiotico.",
+          "finding": "Emocolture prelevate da periferica e da catetere. L'esito non ritarda l'antibiotico.",
           "isAbnormal": true
         },
         "pet-total": {

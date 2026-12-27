@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono R. Mi manca il fiato e ho male. Svuotate il pericardio se serve. Spiegatemi se mettete anche il farmaco dentro. Scrivete il dolore. Rifiuto la PET adesso.",
+  "patientPrompt": "Sono R. Ho affanno e fiato corto, e ho male. Svuotate il pericardio se serve. Spiegatemi se mettete anche il farmaco dentro. Scrivete il dolore. Rifiuto la PET adesso.",
   "correctSolution": "Pericardiocentesi. Poi, in un caso selezionato, si puo aggiungere l'infusione intrapericardica di un chemioterapico, senza inventare farmaco o dose che la raccomandazione non scrive. Consenso e dolore. Niente PET prima del gesto.",
   "goldStandardPath": [
     "eco",
@@ -130,7 +130,7 @@
     "demographics": {
       "age": 66,
       "sex": "F",
-      "context": "Reparto di oncologia"
+      "context": "Pronto soccorso"
     },
     "advancedExams": {
       "values": {

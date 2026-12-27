@@ -13,7 +13,7 @@
   "guidelineRef": "Indicazioni operative, HAP",
   "diagnosis": "HAP: piperacillina/tazobactam più linezolid o vancomicina più levofloxacina, 7-10 giorni. Oseltamivir in stagione influenzale. Meropenem solo se ESBL. Sospendere l'anti-MRSA se la colonizzazione è esclusa.",
   "pastMedicalHistory": "Ricoverata per scompenso, giorno 5. Nessuna colonizzazione ESBL o MRSA. Non ventilata. Stagione influenzale.",
-  "presentation": "T.B., 78 anni, in reparto da cinque giorni, ha febbre nuova e un'ombra comparsa in ospedale. Chiede quale cura cambia rispetto a chi arriva da casa.",
+  "presentation": "T.B., 78 anni, in reparto da cinque giorni, ha febbre nuova, dispnea e un'ombra comparsa in ospedale. Chiede quale cura cambia rispetto a chi arriva da casa.",
   "redHerrings": [
     "Il meropenem sembra lo schema di ogni polmonite nata in ospedale.",
     "L'oseltamivir sembra inutile se c'è già l'antibiotico.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
-  "patientPrompt": "Sei T.B., 78 anni, ricoverata da cinque giorni. È comparsa la febbre. Chiedi se è lo stesso problema di chi arriva da casa.",
+  "patientPrompt": "Sei T.B., 78 anni, ricoverata da cinque giorni. È comparsa la febbre e hai l'affanno. Chiedi se è lo stesso problema di chi arriva da casa.",
   "correctSolution": "Non è una CAP. Piperacillina/tazobactam più linezolid o vancomicina più levofloxacina per 7-10 giorni. Aggiungi oseltamivir 75 mg ogni 12 ore per 5 giorni. Niente meropenem senza ESBL. Togli l'anti-MRSA se la colonizzazione è esclusa.",
   "goldStandardPath": [
     "emocolture",
@@ -81,14 +81,14 @@
     {
       "examId": "emocolture",
       "name": "emocolture",
-      "finding": "Emocolture prelevate. Nessuna colonizzazione ESBL o MRSA nota.",
+      "finding": "Emocolture prelevate, incubazione in corso. Nessuna colonizzazione ESBL o MRSA nota.",
       "isAbnormal": true,
       "priceEuro": 25.95
     },
     {
       "examId": "emocromo",
       "name": "Emocromo",
-      "finding": "Emocromo coerente con il quadro descritto. Non sostituisce la coltura o il test indicato dal documento.",
+      "finding": "Hb 11,2 g/dL, leucociti 15.400/mmc, piastrine 210.000/mmc. Leucocitosi.",
       "isAbnormal": true,
       "priceEuro": 4.8
     }

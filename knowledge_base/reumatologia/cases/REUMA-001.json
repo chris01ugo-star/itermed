@@ -228,55 +228,55 @@
       "values": {
         "rx-ossa": {
           "finding": "Osteopenia iuxta-articolare delle MCF, non ancora erosioni grosse. Utile e sufficiente come imaging di esordio. Costo 30 euro.",
-          "normalFinding": "Osteopenia iuxta-articolare delle MCF, non ancora erosioni grosse. Utile e sufficiente come imaging di esordio. Costo 30 euro.",
+          "normalFinding": "Radiografia articolare senza osteopenia, erosioni né condrocalcinosi.",
           "isAbnormal": true,
           "price": 30
         },
         "fr": {
           "finding": "FR 86 UI/mL, sopra 14. Sieropositività coerente con l'esame clinico. Costo 8 euro.",
-          "normalFinding": "FR 86 UI/mL, sopra 14. Sieropositività coerente con l'esame clinico. Costo 8 euro.",
+          "normalFinding": "Fattore reumatoide sotto 14 UI/mL.",
           "isAbnormal": true,
           "price": 8
         },
         "anti-ccp": {
           "finding": "Anti-CCP 124 U/mL, sopra 20. Conferma l'artrite reumatoide. Costo 15 euro. Non serve un pannello ANA/ENA.",
-          "normalFinding": "Anti-CCP 124 U/mL, sopra 20. Conferma l'artrite reumatoide. Costo 15 euro. Non serve un pannello ANA/ENA.",
+          "normalFinding": "Anti-CCP sotto 20 U/mL.",
           "isAbnormal": true,
           "price": 15
         },
         "beta-hcg": {
           "finding": "Beta-HCG inferiore a 5 mUI/mL. Non è in gravidanza: il metotrexato non è vietato per questo motivo. Costo 15 euro.",
-          "normalFinding": "Beta-HCG inferiore a 5 mUI/mL. Non è in gravidanza: il metotrexato non è vietato per questo motivo. Costo 15 euro.",
+          "normalFinding": "Beta-HCG sotto 5 mUI/mL in assenza di gravidanza, da leggere col quadro clinico.",
           "isAbnormal": false,
           "price": 15
         },
         "enzimi-epatici": {
           "finding": "AST 22 U/L, ALT 24 U/L. Fegato idoneo a iniziare il metotrexato, da ricontrollare. Costo 10 euro.",
-          "normalFinding": "AST 22 U/L, ALT 24 U/L. Fegato idoneo a iniziare il metotrexato, da ricontrollare. Costo 10 euro.",
+          "normalFinding": "AST 10-35 U/L, ALT 10-40 U/L.",
           "isAbnormal": false,
           "price": 10
         },
         "hiv-hcv-hbv": {
           "finding": "HBsAg negativo, anti-HBc negativo, anti-HCV negativo. Nessuna epatite attiva da riattivare. Costo 35 euro.",
-          "normalFinding": "HBsAg negativo, anti-HBc negativo, anti-HCV negativo. Nessuna epatite attiva da riattivare. Costo 35 euro.",
+          "normalFinding": "HBsAg, anti-HBc e anti-HCV non reattivi.",
           "isAbnormal": false,
           "price": 35
         },
         "rm": {
           "finding": "RM delle mani: sinovite, nessun dato che non fosse già clinico. Costo 220 euro, sopra il budget di 210. Non anticipa il metotrexato.",
-          "normalFinding": "RM delle mani: sinovite, nessun dato che non fosse già clinico. Costo 220 euro, sopra il budget di 210. Non anticipa il metotrexato.",
+          "normalFinding": "Risonanza senza sinovite, edema midollare né lesioni acute.",
           "isAbnormal": true,
           "price": 220
         },
         "ana": {
           "finding": "ANA negativi. Costo 12 euro. Non c'è un sospetto di connettivite oltre l'artrite reumatoide già definita da FR e anti-CCP.",
-          "normalFinding": "ANA negativi. Costo 12 euro. Non c'è un sospetto di connettivite oltre l'artrite reumatoide già definita da FR e anti-CCP.",
+          "normalFinding": "ANA sotto 1:80.",
           "isAbnormal": false,
           "price": 12
         },
         "ena": {
           "finding": "Pannello ENA negativo. Costo 25 euro. Non cambia la decisione terapeutica.",
-          "normalFinding": "Pannello ENA negativo. Costo 25 euro. Non cambia la decisione terapeutica.",
+          "normalFinding": "Pannello ENA non reattivo.",
           "isAbnormal": false,
           "price": 25
         }
