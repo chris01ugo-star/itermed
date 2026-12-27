@@ -32,6 +32,14 @@ describe("live session pin", () => {
     clearPinnedLiveSessionId("CARDIO-002");
   });
 
+  it("shares one pin across slug and code forms of the same case", () => {
+    clearPinnedLiveSessionId("car-f01");
+    clearPinnedLiveSessionId("CAR-F01");
+    assert.equal(pinLiveSessionId("CAR-F01", "sess-car-1"), "sess-car-1");
+    assert.equal(resolveAnchoredLiveSessionId("car-f01", null), "sess-car-1");
+    clearPinnedLiveSessionId("car-f01");
+  });
+
   it("does not pin offline registry tokens", () => {
     clearPinnedLiveSessionId("CARDIO-003");
     assert.equal(pinLiveSessionId("CARDIO-003", "registry_cardio_abc"), undefined);

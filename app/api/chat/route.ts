@@ -3,7 +3,8 @@ import { getSessionUserId, unauthorizedJson } from "@/lib/api-session";
 import {
   accessFromLoadedSession,
   assertUserCanPlayCase,
-  caseIdsReferToSameCase,
+  caseIdsReferToSameResolvedCase,
+  resolveCanonicalCaseId,
   userCanPlayCase,
 } from "@/lib/access";
 import { sanitizeLiveSessionId } from "@/lib/simulator/session-id";
@@ -468,16 +469,22 @@ function resolveMaxUserMessagesOverride(body: ChatBody): unknown {
   return undefined;
 }
 
-function logChatAccessDenied(params: {
+async function logChatAccessDenied(params: {
   sessionId: string | null;
   requestedCaseId: string | null;
   sessionCaseId: string | null;
   code: string;
-}): void {
+}): Promise<void> {
+  const [canonicalRequestedCaseId, canonicalSessionCaseId] = await Promise.all([
+    params.requestedCaseId ? resolveCanonicalCaseId(params.requestedCaseId) : Promise.resolve(null),
+    params.sessionCaseId ? resolveCanonicalCaseId(params.sessionCaseId) : Promise.resolve(null),
+  ]);
   chatLogger.warn("Patient chat access denied", {
     sessionId: params.sessionId,
     requestedCaseId: params.requestedCaseId,
     sessionCaseId: params.sessionCaseId,
+    canonicalRequestedCaseId,
+    canonicalSessionCaseId,
     code: params.code,
   });
 }
@@ -519,7 +526,7 @@ async function handleChatPost(req: Request) {
     body = (await req.json()) as ChatBody;
   } catch {
     if (!userId) {
-      logChatAccessDenied({
+      await logChatAccessDenied({
         sessionId: null,
         requestedCaseId: null,
         sessionCaseId: null,
@@ -534,7 +541,7 @@ async function handleChatPost(req: Request) {
     typeof body.sessionId === "string" ? sanitizeLiveSessionId(body.sessionId) ?? body.sessionId.trim() : "";
   const unauthorizedCaseId = typeof body.caseId === "string" ? body.caseId.trim() : "";
   if (!userId) {
-    logChatAccessDenied({
+    await logChatAccessDenied({
       sessionId: unauthorizedSessionId || null,
       requestedCaseId: unauthorizedCaseId || null,
       sessionCaseId: null,
@@ -613,7 +620,7 @@ async function handleChatPost(req: Request) {
     if (!liveCandidate) {
       const canPlay = await userCanPlayCase(userId, resolvedCaseId);
       if (!canPlay) {
-        logChatAccessDenied({
+        await logChatAccessDenied({
           sessionId: liveCandidate ?? null,
           requestedCaseId: resolvedCaseId || null,
           sessionCaseId: null,
@@ -683,15 +690,23 @@ async function handleChatPost(req: Request) {
 
   const chatModel = resolveChatModel(billingProfile);
 
+  const canonicalRequestedCaseId = resolvedCaseId
+    ? await resolveCanonicalCaseId(resolvedCaseId)
+    : "";
+  const canonicalSessionCaseId = session?.caseId
+    ? await resolveCanonicalCaseId(session.caseId)
+    : "";
   const access = accessFromLoadedSession({
     userId,
     rawSessionId,
-    expectedCaseId: resolvedCaseId || null,
-    session,
+    expectedCaseId: canonicalRequestedCaseId || resolvedCaseId || null,
+    session: session
+      ? { userId: session.userId, caseId: canonicalSessionCaseId || session.caseId }
+      : null,
   });
   if (!access.ok) {
     if (access.code === "FORBIDDEN_CASE") {
-      logChatAccessDenied({
+      await logChatAccessDenied({
         sessionId: liveCandidate ?? (rawSessionId || null),
         requestedCaseId: resolvedCaseId || null,
         sessionCaseId: session?.caseId ?? null,
@@ -715,7 +730,7 @@ async function handleChatPost(req: Request) {
     if (playDenied.status === 403) {
       const deniedBody = await playDenied.clone().json().catch(() => null) as { code?: string } | null;
       if (deniedBody?.code === "FORBIDDEN_CASE") {
-        logChatAccessDenied({
+        await logChatAccessDenied({
           sessionId: liveSessionId,
           requestedCaseId: resolvedCaseId || null,
           sessionCaseId: session?.caseId ?? null,
@@ -738,8 +753,13 @@ async function handleChatPost(req: Request) {
     if (recoveredDenied) return recoveredDenied;
   }
 
-  if (liveSessionId && session && resolvedCaseId && !caseIdsReferToSameCase(session.caseId, resolvedCaseId)) {
-    logChatAccessDenied({
+  if (
+    liveSessionId &&
+    session &&
+    resolvedCaseId &&
+    !(await caseIdsReferToSameResolvedCase(session.caseId, resolvedCaseId))
+  ) {
+    await logChatAccessDenied({
       sessionId: liveSessionId,
       requestedCaseId: resolvedCaseId,
       sessionCaseId: session.caseId,

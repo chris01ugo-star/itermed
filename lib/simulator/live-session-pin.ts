@@ -1,3 +1,4 @@
+import { normalizeCaseLookupKey } from "@/lib/data/cases/registry-store";
 import { sanitizeLiveSessionId } from "@/lib/simulator/session-id";
 
 /**
@@ -9,8 +10,12 @@ import { sanitizeLiveSessionId } from "@/lib/simulator/session-id";
 const memoryPins = new Map<string, string>();
 const LIVE_SESSION_STORAGE_PREFIX = "aequan:live-session:";
 
+function pinKey(caseId: string): string {
+  return normalizeCaseLookupKey(caseId) || caseId.trim();
+}
+
 function storageKey(caseId: string): string {
-  return `${LIVE_SESSION_STORAGE_PREFIX}${caseId}`;
+  return `${LIVE_SESSION_STORAGE_PREFIX}${pinKey(caseId)}`;
 }
 
 /**
@@ -19,7 +24,7 @@ function storageKey(caseId: string): string {
  * The mirror is used when `sessionStorage` is unavailable (SSR, private mode).
  */
 export function readLiveSessionIdFromSessionStorage(caseId: string): string | undefined {
-  const key = caseId.trim();
+  const key = pinKey(caseId);
   if (!key) return undefined;
 
   if (typeof window === "undefined") {
@@ -72,7 +77,12 @@ export function liveSessionPinnedToOtherCase(caseId: string, sessionId: string):
   if (!current || !id) return false;
 
   for (const [pinnedCaseId, pinnedSessionId] of memoryPins) {
-    if (pinnedCaseId !== current && pinnedSessionId === id) return true;
+    if (
+      normalizeCaseLookupKey(pinnedCaseId) !== normalizeCaseLookupKey(current) &&
+      pinnedSessionId === id
+    ) {
+      return true;
+    }
   }
 
   if (typeof window === "undefined") return false;
@@ -82,7 +92,7 @@ export function liveSessionPinnedToOtherCase(caseId: string, sessionId: string):
       const key = storage.key(index);
       if (!key?.startsWith(LIVE_SESSION_STORAGE_PREFIX)) continue;
       const pinnedCaseId = key.slice(LIVE_SESSION_STORAGE_PREFIX.length);
-      if (!pinnedCaseId || pinnedCaseId === current) continue;
+      if (!pinnedCaseId || normalizeCaseLookupKey(pinnedCaseId) === normalizeCaseLookupKey(current)) continue;
       if (sanitizeLiveSessionId(storage.getItem(key)) === id) return true;
     }
   } catch {
@@ -113,7 +123,7 @@ export function pinLiveSessionId(
   caseId: string,
   sessionId: string | null | undefined,
 ): string | undefined {
-  const key = caseId.trim();
+  const key = pinKey(caseId);
   const id = sanitizeLiveSessionId(sessionId);
   if (!key || !id) return undefined;
 
@@ -129,9 +139,10 @@ export function pinLiveSessionId(
 }
 
 export function clearPinnedLiveSessionId(caseId: string): void {
-  const key = caseId.trim();
+  const key = pinKey(caseId);
   if (!key) return;
   memoryPins.delete(key);
+  memoryPins.delete(caseId.trim());
   if (typeof window === "undefined") return;
   try {
     window.sessionStorage.removeItem(storageKey(key));

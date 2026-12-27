@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { prisma } from "../../../../lib/prisma";
 import { getSessionUserId, unauthorizedJson } from "../../../../lib/api-session";
-import { userCanPlayCase, verifyLiveSessionOwner } from "../../../../lib/access";
+import { caseIdsReferToSameResolvedCase, userCanPlayCase, verifyLiveSessionOwner } from "../../../../lib/access";
 import { releaseShortLivedSession } from "../../../../lib/billing/session-credits";
 import { sanitizeLiveSessionId } from "../../../../lib/simulator/session-id";
 
@@ -45,7 +45,7 @@ export async function POST(req: Request) {
       where: { id: liveId },
       select: { caseId: true },
     });
-    if (live && live.caseId !== caseId) {
+    if (live && !(await caseIdsReferToSameResolvedCase(live.caseId, caseId))) {
       return Response.json({ error: "Session mismatch" }, { status: 400 });
     }
 

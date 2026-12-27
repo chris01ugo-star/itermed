@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { getSessionUserId, unauthorizedJson } from "@/lib/api-session";
-import { authorizeOwnedLiveSession } from "@/lib/access";
+import { authorizeOwnedLiveSession, caseIdsReferToSameResolvedCase } from "@/lib/access";
 import { detectMilestonesFromTurn } from "@/lib/simulator/milestone-tracker";
 import { lockCaseSessionForUpdate } from "@/lib/simulator/case-session-lock";
 import { appendStressTimeline, type StressTimelineEntry } from "@/lib/simulator/patient-stress-engine";
@@ -68,7 +68,7 @@ export async function POST(req: Request) {
       select: { caseId: true, requestedExamIds: true, completedGoldSteps: true, stressTimeline: true },
     });
     if (!session) return null;
-    if (body.caseId && session.caseId !== body.caseId && access.caseId !== body.caseId) {
+    if (body.caseId && !(await caseIdsReferToSameResolvedCase(session.caseId, body.caseId))) {
       return { forbiddenCase: true as const };
     }
 

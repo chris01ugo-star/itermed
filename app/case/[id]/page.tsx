@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { prisma } from "../../../lib/prisma";
 import { config, isUsableDatabase } from "../../../lib/config";
-import { caseIdsReferToSameCase, isRetiredClinicalCase, userCanPlayCase } from "../../../lib/access";
+import { caseIdsReferToSameResolvedCase, isRetiredClinicalCase, userCanPlayCase } from "../../../lib/access";
 import { requireUser, isDevAuthBypass } from "../../../lib/require-user";
 import { SimulatorClient } from "../../../components/simulator/SimulatorClient";
 import { LiveAequanClinicalWorkspace } from "@/components/aequan/LiveAequanClinicalWorkspace";
@@ -18,6 +18,24 @@ import {
 import { ensureRegisteredCaseInDb, findClinicalCaseForSimulation } from "@/lib/cases/ensure-registered-case";
 import { withLabFlow } from "@/lib/simulator/load-lab-flow";
 import { decodeCaseParam, getCaseById } from "@/lib/data/cases/registry";
+
+async function sessionIdForCase(
+  sessionId: string | undefined,
+  caseId: string,
+): Promise<string | undefined> {
+  if (!sessionId) return undefined;
+  const session = await prisma.caseSession
+    .findUnique({
+      where: { id: sessionId },
+      select: { caseId: true },
+    })
+    .catch(() => null);
+  if (!session || !(await caseIdsReferToSameResolvedCase(session.caseId, caseId))) {
+    return undefined;
+  }
+  return sessionId;
+}
+
 type CasePageProps = {
   params: Promise<{ id: string }> | { id: string };
   searchParams?:
@@ -87,9 +105,10 @@ export default async function CasePage(props: CasePageProps) {
     if (!canPlay) {
       const fallback = await getFallbackCase(rawId);
       if (fallback) {
+        const liveSessionId = await sessionIdForCase(sessionId, fallback.id);
         const initialCaseData = await withLabFlow(toSimulatorFallbackPayload(fallback), {
         baselineExamFindings: fallback.baselineExamFindings,
-        sessionId: sessionId ?? null,
+        sessionId: liveSessionId ?? null,
         startedAtIso: new Date().toISOString(),
       });
         return (
@@ -105,7 +124,7 @@ export default async function CasePage(props: CasePageProps) {
           >
             <SimulatorClient
               initialCaseData={initialCaseData}
-              sessionId={sessionId}
+              sessionId={liveSessionId}
               isAdmin={false}
               persistReports={false}
               examCatalog={EXAM_DEFAULT_VALUES}
@@ -123,9 +142,10 @@ export default async function CasePage(props: CasePageProps) {
     if (!caseData || !caseData.isActive) {
       const fallback = await getFallbackCase(rawId);
       if (fallback) {
+        const liveSessionId = await sessionIdForCase(sessionId, fallback.id);
         const initialCaseData = await withLabFlow(toSimulatorFallbackPayload(fallback), {
         baselineExamFindings: fallback.baselineExamFindings,
-        sessionId: sessionId ?? null,
+        sessionId: liveSessionId ?? null,
         startedAtIso: new Date().toISOString(),
       });
         return (
@@ -141,7 +161,7 @@ export default async function CasePage(props: CasePageProps) {
           >
             <SimulatorClient
               initialCaseData={initialCaseData}
-              sessionId={sessionId}
+              sessionId={liveSessionId}
               isAdmin={false}
               persistReports={false}
               examCatalog={EXAM_DEFAULT_VALUES}
@@ -175,12 +195,12 @@ export default async function CasePage(props: CasePageProps) {
     if (
       sessionId &&
       !isDevAuthBypass() &&
-      (!session || session.userId !== userId || !caseIdsReferToSameCase(session.caseId, caseData.id))
+      (!session || session.userId !== userId || !(await caseIdsReferToSameResolvedCase(session.caseId, caseData.id)))
     ) {
       redirect(`/case/${caseData.id}`);
     }
 
-    if (sessionId && isDevAuthBypass() && session && !caseIdsReferToSameCase(session.caseId, caseData.id)) {
+    if (sessionId && isDevAuthBypass() && session && !(await caseIdsReferToSameResolvedCase(session.caseId, caseData.id))) {
       redirect(`/case/${caseData.id}`);
     }
 

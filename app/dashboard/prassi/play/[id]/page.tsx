@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { config, isUsableDatabase } from "@/lib/config";
-import { caseIdsReferToSameCase, isRetiredClinicalCase, userCanPlayCase } from "@/lib/access";
+import { caseIdsReferToSameResolvedCase, isRetiredClinicalCase, userCanPlayCase } from "@/lib/access";
 import { requireUser, isDevAuthBypass } from "@/lib/require-user";
 import { SimulatorClient } from "@/components/simulator/SimulatorClient";
 import { LiveAequanClinicalWorkspace } from "@/components/aequan/LiveAequanClinicalWorkspace";
@@ -69,9 +69,22 @@ async function renderFallbackPlay(
   const fallback = await getFallbackCase(rawId);
   if (!fallback) return null;
 
+  let liveSessionId = sanitizeLiveSessionId(sessionId);
+  if (liveSessionId && isUsableDatabase(config.DATABASE_URL)) {
+    const session = await prisma.caseSession
+      .findUnique({
+        where: { id: liveSessionId },
+        select: { caseId: true },
+      })
+      .catch(() => null);
+    if (!session || !(await caseIdsReferToSameResolvedCase(session.caseId, fallback.id))) {
+      liveSessionId = undefined;
+    }
+  }
+
   const initialCaseData = await withLabFlow(toSimulatorFallbackPayload(fallback), {
     baselineExamFindings: fallback.baselineExamFindings,
-    sessionId: sanitizeLiveSessionId(sessionId) ?? null,
+    sessionId: liveSessionId ?? null,
     startedAtIso: new Date().toISOString(),
   });
   return (
@@ -87,7 +100,7 @@ async function renderFallbackPlay(
     >
       <SimulatorClient
         initialCaseData={initialCaseData}
-        sessionId={sanitizeLiveSessionId(sessionId)}
+        sessionId={liveSessionId}
         isAdmin={Boolean(opts?.isAdmin)}
         persistReports={Boolean(opts?.persistReports)}
         examCatalog={EXAM_DEFAULT_VALUES}
@@ -255,12 +268,12 @@ export default async function PrassiPlayPage(props: PlayPageProps) {
     if (
       liveSessionId &&
       !isDevAuthBypass() &&
-      (!session || session.userId !== userId || !caseIdsReferToSameCase(session.caseId, caseData.id))
+      (!session || session.userId !== userId || !(await caseIdsReferToSameResolvedCase(session.caseId, caseData.id)))
     ) {
       redirect(`/dashboard/prassi/play/${caseData.id}`);
     }
 
-    if (liveSessionId && isDevAuthBypass() && session && !caseIdsReferToSameCase(session.caseId, caseData.id)) {
+    if (liveSessionId && isDevAuthBypass() && session && !(await caseIdsReferToSameResolvedCase(session.caseId, caseData.id))) {
       redirect(`/dashboard/prassi/play/${caseData.id}`);
     }
 

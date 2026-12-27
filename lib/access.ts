@@ -10,6 +10,11 @@ import { getUserBillingProfile, type UserBillingProfile } from "./billing/user-b
 import { countSimulationsStartedAllTime } from "@/lib/billing/daily-sim-quota";
 import { getCaseById } from "@/lib/data/cases/registry";
 import {
+  compactCaseKey,
+  decodeCaseParam,
+  findAuthoredCase,
+  getCachedCaseById,
+  listCachedRegisteredCases,
   isKnowledgeBaseCaseIdShape,
   isRegisteredCaseId,
   knowledgeBaseIdCandidates,
@@ -170,17 +175,105 @@ export async function verifyLiveSessionOwner(
   }
 }
 
+function catalogCaseForLookup(codeOrId: string) {
+  return findAuthoredCase(codeOrId) ?? getCachedCaseById(codeOrId);
+}
+
+function caseIdMatchesCatalog(
+  raw: string,
+  catalog: { id: string; code: string },
+): boolean {
+  const key = normalizeCaseLookupKey(raw);
+  const compact = compactCaseKey(raw);
+  if (!key) return false;
+  return (
+    key === normalizeCaseLookupKey(catalog.id) ||
+    key === normalizeCaseLookupKey(catalog.code) ||
+    (compact.length > 0 &&
+      (compact === compactCaseKey(catalog.id) || compact === compactCaseKey(catalog.code)))
+  );
+}
+
+/** Sync alias check: slug, code, case, and compact forms of the same catalog case. */
 export function caseIdsReferToSameCase(left: string, right: string): boolean {
   if (left === right) return true;
   const a = normalizeCaseLookupKey(left);
   const b = normalizeCaseLookupKey(right);
   if (a && b && a === b) return true;
+  const compactLeft = compactCaseKey(left);
+  const compactRight = compactCaseKey(right);
+  if (compactLeft && compactRight && compactLeft === compactRight) return true;
   const leftIds = new Set(knowledgeBaseIdCandidates(left));
   const rightIds = new Set(knowledgeBaseIdCandidates(right));
   for (const id of leftIds) {
     if (rightIds.has(id)) return true;
   }
-  return leftIds.has(right) || rightIds.has(left);
+  if (leftIds.has(right) || rightIds.has(left)) return true;
+
+  const leftCase = catalogCaseForLookup(left);
+  const rightCase = catalogCaseForLookup(right);
+  if (leftCase && rightCase) {
+    return (
+      normalizeCaseLookupKey(leftCase.id) === normalizeCaseLookupKey(rightCase.id) ||
+      normalizeCaseLookupKey(leftCase.code) === normalizeCaseLookupKey(rightCase.code)
+    );
+  }
+  if (leftCase && caseIdMatchesCatalog(right, leftCase)) return true;
+  if (rightCase && caseIdMatchesCatalog(left, rightCase)) return true;
+  return false;
+}
+
+/**
+ * Canonical case id used by session rows and the play client.
+ * Registry cases resolve to the catalog id (`car-f01`). A Prisma cuid resolves
+ * through the catalog when the ClinicalCase title matches a disk case.
+ */
+export async function resolveCanonicalCaseId(raw: string): Promise<string> {
+  const trimmed = decodeCaseParam(raw);
+  if (!trimmed) return "";
+
+  const registered = await getCaseById(trimmed).catch(() => undefined);
+  if (registered?.id) return registered.id;
+
+  const catalog = catalogCaseForLookup(trimmed);
+  if (catalog?.id) return catalog.id;
+
+  try {
+    const row = await prisma.clinicalCase.findFirst({
+      where: { id: { in: knowledgeBaseIdCandidates(trimmed) } },
+      select: { id: true, title: true },
+    });
+    if (row) {
+      const byRowId = await getCaseById(row.id).catch(() => undefined);
+      if (byRowId?.id) return byRowId.id;
+      const title = row.title?.trim().toLowerCase();
+      if (title) {
+        const titled = listCachedRegisteredCases().find(
+          (item) => item.title.trim().toLowerCase() === title,
+        );
+        if (titled?.id) return titled.id;
+      }
+      return row.id;
+    }
+  } catch {
+    // Catalog comparison still works when the database lookup is unavailable.
+  }
+
+  return trimmed;
+}
+
+/** Resolve both identifiers, then compare the canonical catalog ids. */
+export async function caseIdsReferToSameResolvedCase(
+  left: string,
+  right: string,
+): Promise<boolean> {
+  if (caseIdsReferToSameCase(left, right)) return true;
+  const [canonicalLeft, canonicalRight] = await Promise.all([
+    resolveCanonicalCaseId(left),
+    resolveCanonicalCaseId(right),
+  ]);
+  if (!canonicalLeft || !canonicalRight) return false;
+  return caseIdsReferToSameCase(canonicalLeft, canonicalRight);
 }
 
 /**
@@ -214,7 +307,7 @@ export async function authorizeOwnedLiveSession(params: {
       return { ok: false, status: 403, error: "Forbidden", code: "FORBIDDEN_SESSION" };
     }
     const expected = params.expectedCaseId?.trim();
-    if (expected && !caseIdsReferToSameCase(expected, row.caseId)) {
+    if (expected && !(await caseIdsReferToSameResolvedCase(expected, row.caseId))) {
       return { ok: false, status: 403, error: "Forbidden", code: "FORBIDDEN_CASE" };
     }
     return { ok: true, liveSessionId, caseId: row.caseId };
