@@ -110,10 +110,13 @@ import {
 } from "@/lib/simulator/live-session-pin";
 import {
   fetchChatWithTimeout,
+  formatChatErrorCode,
   mapChatError,
+  readChatHttpFailure,
   type ChatErrorPresentation,
   type ChatHttpFailure,
 } from "@/lib/simulator/chat-error";
+import { buildPatientChatRequestBody } from "@/lib/simulator/chat-request";
 import { sanitizeLiveSessionId } from "@/lib/simulator/session-id";
 import { pingReleaseShortSession } from "@/lib/billing/release-short-session-client";
 import { clinicalNarrativeFromAudit } from "@/lib/mappers/clinical-audit-mapper";
@@ -1045,10 +1048,7 @@ export function SimulatorClient({
     fetch: async (input, init) => {
       lastChatHttpRef.current = null;
       const response = await fetchChatWithTimeout(input, init);
-      if (!response.ok) {
-        const body = await response.clone().text().catch(() => "");
-        lastChatHttpRef.current = { status: response.status, body };
-      }
+      lastChatHttpRef.current = await readChatHttpFailure(response);
       return response;
     },
     body: {
@@ -1062,19 +1062,27 @@ export function SimulatorClient({
       abnormalExams: abnormalExamsForChat,
       // Never send gold diagnosis from the browser — server loads it only for owned live sessions.
     },
-    experimental_prepareRequestBody: ({ messages: chatMessages, requestBody }) => ({
-      ...(requestBody ?? {}),
-      // Never send offline/registry tokens — they 403'd chat before soft-allow.
-      sessionId: sanitizeLiveSessionId(effectiveSessionIdRef.current),
-      patientStressBefore: stressBeforeRef.current,
-      patientStress: patientStressRef.current,
-      requestedExamIds: selectedExamIdsRef.current,
-      messages: chatMessages.map((m) => ({
-        role: m.role,
-        content: typeof m.content === "string" ? m.content : "",
-      })),
-    }),
-    onResponse: (response) => {
+    experimental_prepareRequestBody: ({ messages: chatMessages }) =>
+      // useChat 4.3.19 passes only append() options.body here, and append() sends none.
+      // Write caseId and the chart fields explicitly so turn 1 matches the opened case.
+      buildPatientChatRequestBody({
+        casePrompt: initialCaseData.patientPrompt,
+        caseId: initialCaseData.id,
+        patientAge: chartProfile.age,
+        patientSex: chartProfile.sex,
+        patientName: chartProfile.name,
+        chiefComplaint: chartProfile.triageAnamnesis,
+        vitalSigns: vitalSignsForChat,
+        abnormalExams: abnormalExamsForChat,
+        sessionId: effectiveSessionIdRef.current,
+        patientStressBefore: stressBeforeRef.current,
+        patientStress: patientStressRef.current,
+        requestedExamIds: selectedExamIdsRef.current,
+        messages: chatMessages,
+      }),
+    onResponse: async (response) => {
+      const failure = await readChatHttpFailure(response);
+      if (failure) lastChatHttpRef.current = failure;
       const raw = response.headers.get("x-aequan-stress");
       if (raw == null) return;
       const stress = Number(raw);
@@ -4396,6 +4404,10 @@ function HistoryChat({
   const atTurnLimit = userTurnCount >= maxTurns;
   const isAnamnesisComplete =
     atTurnLimit || /anamnesi completata/i.test(chatError?.message ?? "");
+  const chatFailureView = chatError
+    ? (chatFailure ?? mapChatError({ message: chatError.message }))
+    : null;
+  const chatTechnicalCode = chatFailureView ? formatChatErrorCode(chatFailureView) : null;
 
   const messageText = (message: HistoryChatProps["messages"][number]): string =>
     getChatMessageText(message);
@@ -4550,16 +4562,19 @@ function HistoryChat({
             className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-[12px] text-rose-900"
           >
             <p className="min-w-0 flex-1 leading-snug">
-              {(chatFailure ?? mapChatError({ message: chatError.message })).message}
+              {chatFailureView?.message}
             </p>
-            {(chatFailure ?? mapChatError({ message: chatError.message })).action === "login" ? (
+            {chatTechnicalCode ? (
+              <p className="w-full text-[10px] leading-snug text-rose-800/80">{chatTechnicalCode}</p>
+            ) : null}
+            {chatFailureView?.action === "login" ? (
               <Link
                 href="/login"
                 className="inline-flex shrink-0 items-center rounded-md border border-rose-300 bg-white px-2.5 py-1 text-xs font-medium text-rose-900 hover:bg-rose-100"
               >
                 Accedi di nuovo
               </Link>
-            ) : (chatFailure ?? mapChatError({ message: chatError.message })).action === "new_session" &&
+            ) : chatFailureView?.action === "new_session" &&
               onStartNewSession ? (
               <Button
                 type="button"

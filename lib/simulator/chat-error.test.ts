@@ -8,6 +8,7 @@ import { afterEach, describe, it } from "node:test";
 import {
   CHAT_CLIENT_TIMEOUT_MS,
   CHAT_SERVER_TIMEOUT_MS,
+  formatChatErrorCode,
   mapChatError,
   parseChatErrorBody,
 } from "@/lib/simulator/chat-error";
@@ -120,6 +121,35 @@ describe("chat error mapping", () => {
     assert.equal(mapChatError({ status: 504, body: JSON.stringify({ code: "CHAT_TIMEOUT" }) }).kind, "timeout");
     assert.equal(mapChatError({ network: true, message: "Failed to fetch" }).kind, "network");
     assert.match(mapChatError({ message: "Failed to fetch" }).message, /timeout o rete/);
+  });
+
+  it("keeps a captured 500 HTML body off the timeout banner", () => {
+    const mapped = mapChatError({
+      status: 500,
+      body: "<!DOCTYPE html><html><body>Internal Server Error</body></html>",
+      message: "<!DOCTYPE html><html><body>Internal Server Error</body></html>",
+    });
+    assert.equal(mapped.kind, "internal");
+    assert.equal(mapped.status, 500);
+    assert.equal(mapped.code, "CHAT_INTERNAL_ERROR");
+    assert.doesNotMatch(mapped.message, /timeout o rete/);
+    assert.equal(formatChatErrorCode(mapped), "[codice: 500/CHAT_INTERNAL_ERROR]");
+  });
+
+  it("maps 400 CHAT_BAD_REQUEST and 403 FORBIDDEN_CASE with technical codes", () => {
+    const bad = mapChatError({
+      status: 400,
+      body: JSON.stringify({ error: "Invalid JSON body", code: "CHAT_BAD_REQUEST" }),
+    });
+    assert.equal(bad.kind, "bad_request");
+    assert.equal(formatChatErrorCode(bad), "[codice: 400/CHAT_BAD_REQUEST]");
+
+    const forbidden = mapChatError({
+      status: 403,
+      body: JSON.stringify({ error: "Forbidden", code: "FORBIDDEN_CASE" }),
+    });
+    assert.equal(forbidden.kind, "forbidden_case");
+    assert.equal(formatChatErrorCode(forbidden), "[codice: 403/FORBIDDEN_CASE]");
   });
 
   it("reads the error code from a JSON body", () => {
