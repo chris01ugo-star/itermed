@@ -837,6 +837,7 @@ export async function POST(req: Request) {
     : null;
   caseData = {
     ...caseData,
+    caseId: clinicalCase?.id ?? (typeof caseId === "string" ? caseId : null),
     roleplayScript: roleplayScript || clinicalCase?.patientPrompt || "",
     elapsedMinutes,
     completedExamLabels: labelsForExamIds(mergedExamIds),

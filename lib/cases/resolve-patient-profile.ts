@@ -195,7 +195,7 @@ function normalizeSetting(raw: string | null | undefined, corpus: string): strin
   if (SETTING_LABEL[key]) return SETTING_LABEL[key];
   const lower = corpus.toLowerCase();
   if (/guardia medica/.test(lower)) return "Guardia Medica";
-  if (/pronto soccorso/.test(lower)) return "Pronto Soccorso";
+  if (/pronto soccorso|\bps\b/.test(lower)) return "Pronto Soccorso";
   if (/ambulatorio/.test(lower)) return "Ambulatorio";
   if (/reparto/.test(lower)) return "Reparto";
   return "Setting non indicato";

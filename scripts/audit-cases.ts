@@ -14,7 +14,9 @@
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { AUTHORED_CASE_REGISTRY } from "@/lib/data/cases/registry-store";
+import { resolvePatientProfile } from "@/lib/cases/resolve-patient-profile";
 import { titlePromptCoherenceIssues } from "@/lib/cases/title-prompt-coherence";
+import { buildPatientSystemPrompt } from "@/lib/simulator/patient-system-prompt";
 import { flattenCatalogExams } from "@/lib/exam-catalog-structure";
 import type { ClinicalCase } from "@/lib/data/cases/types";
 
@@ -48,6 +50,7 @@ type AuditableCase = {
   title: string;
   description: string;
   presentation: string;
+  pastMedicalHistory: string;
   patientPrompt: string;
   setting: string;
   diagnosis: string;
@@ -230,6 +233,7 @@ function caseFromJson(file: string, raw: Record<string, unknown>): AuditableCase
     title: asString(raw.title),
     description: asString(raw.description),
     presentation: asString(raw.presentation),
+    pastMedicalHistory: asString(raw.pastMedicalHistory),
     patientPrompt: asString(raw.patientPrompt),
     setting: asString(raw.setting),
     diagnosis: asString(raw.diagnosis),
@@ -255,6 +259,7 @@ function caseFromAuthored(clinical: ClinicalCase): AuditableCase {
     title: clinical.title,
     description: clinical.description,
     presentation: clinical.presentation ?? "",
+    pastMedicalHistory: clinical.pastMedicalHistory ?? "",
     patientPrompt: clinical.patientPrompt,
     setting: clinical.setting ?? "",
     diagnosis: clinical.diagnosis,
@@ -823,6 +828,58 @@ function printSummary(reports: CaseReport[]): void {
   }
 }
 
+function promptAgeFailures(catalog: AuditableCase[]): string[] {
+  const failures: string[] = [];
+  for (const clinical of catalog) {
+    const profile = resolvePatientProfile({
+      id: clinical.id,
+      title: clinical.title,
+      description: clinical.description,
+      patientPrompt: clinical.patientPrompt,
+      pastMedicalHistory: clinical.pastMedicalHistory,
+      presentation: clinical.presentation,
+      setting: clinical.setting,
+      baselineExamFindings: clinical.baseline,
+      diagnosis: clinical.diagnosis,
+      condition: clinical.condition,
+    });
+    const prompt = buildPatientSystemPrompt({
+      caseId: clinical.id,
+      patientAge: profile.age != null ? String(profile.age) : "(non specificata)",
+      patientName: profile.name,
+      patientSex: profile.sex ?? "",
+      chiefComplaint: profile.triageAnamnesis,
+      clinicalStory: profile.triageAnamnesis,
+      caseTitle: clinical.title,
+      pastMedicalHistory: clinical.pastMedicalHistory,
+      presentation: clinical.presentation,
+      sourceDescription: clinical.description,
+      setting: profile.setting,
+      condition: clinical.condition,
+      vitalSigns: "{}",
+      patientStress: 20,
+      trueDiagnosis: "",
+      abnormalExams: "",
+      clinicalSignsJson: "[]",
+      painNrs: null,
+      roleplayScript: clinical.patientPrompt,
+      baselineExamFindings: clinical.baseline,
+    });
+    if (!prompt.includes("IDENTITÀ E DATI ANAGRAFICI")) {
+      failures.push(`${clinical.code}: blocco identità assente`);
+      continue;
+    }
+    if (/\bundefined\b/.test(prompt) || /Età: (undefined|NaN|null)/.test(prompt)) {
+      failures.push(`${clinical.code}: età undefined nel prompt`);
+      continue;
+    }
+    if (profile.age != null && !prompt.includes(`Età: ${profile.age} anni`)) {
+      failures.push(`${clinical.code}: età cartella ${profile.age} assente dal prompt`);
+    }
+  }
+  return failures;
+}
+
 function main(): void {
   const catalog = loadCatalog();
   const reports = catalog.map(auditCase);
@@ -849,6 +906,27 @@ function main(): void {
   console.log(`Report MD:   ${REPORT_MD}`);
   if (payload.totals.dirty > 0) {
     console.error(`Audit fallito: ${payload.totals.dirty} casi con errori nelle categorie 1-6.`);
+    process.exit(1);
+  }
+  const ageFailures = promptAgeFailures(catalog);
+  const withAge = catalog.filter((clinical) => {
+    const profile = resolvePatientProfile({
+      id: clinical.id,
+      title: clinical.title,
+      description: clinical.description,
+      patientPrompt: clinical.patientPrompt,
+      pastMedicalHistory: clinical.pastMedicalHistory,
+      presentation: clinical.presentation,
+      setting: clinical.setting,
+      baselineExamFindings: clinical.baseline,
+    });
+    return profile.age != null;
+  }).length;
+  console.log(
+    `Prompt anagrafico: ${withAge}/${catalog.length} casi con età in cartella, ${ageFailures.length} prompt incoerenti.`,
+  );
+  if (ageFailures.length > 0) {
+    for (const failure of ageFailures.slice(0, 20)) console.error(`  ${failure}`);
     process.exit(1);
   }
 }
