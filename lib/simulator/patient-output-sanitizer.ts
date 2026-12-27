@@ -21,6 +21,11 @@ const SPEAKER_LABEL =
 const LEAK_LINE =
   /\b(verit[aà]\s+anamnestica|ground_truth_constraints|system prompt|<\/?ground_truth)/i;
 
+const FOURTH_WALL =
+  /\b(scheda|copione|prompt|simulazione|caso clinico)\b|non (?:è|e') indicato nella scheda|nella scheda non (?:è|e') indicato/i;
+
+const IN_CHARACTER_FALLBACK = "Non saprei dirle con precisione, dottore.";
+
 const STAGE_DIRECTION =
   /\[(?:geme|urla|brividi|batte i denti|stringe i pugni|tiene il ginocchio|si tocca la tempia|mostra il polpastrello|mostra il metotrexato)\]/gi;
 
@@ -61,6 +66,7 @@ export function sanitizePatientUtterance(
     .join("\n");
   value = value.replace(STAGE_DIRECTION, " ");
   value = value.replace(UNFILLED_SLOT, (token) => fillSlot(token, options));
+  if (FOURTH_WALL.test(value)) return IN_CHARACTER_FALLBACK;
   return tidy(value);
 }
 
