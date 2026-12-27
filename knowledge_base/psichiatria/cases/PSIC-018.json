@@ -106,14 +106,14 @@
     {
       "examId": "glicemia",
       "name": "Glucosio a digiuno",
-      "finding": "90.27.1 GLUCOSIO, tariffa 2,00 euro. La circolare lo mette all'avvio, a 3 mesi e poi ogni anno, insieme all'emoglobina glicata 90.28.1 da 11,00 euro.",
+      "finding": "Glicemia 89 mg/dL.",
       "isAbnormal": false,
       "priceEuro": 2.0
     },
     {
       "examId": "emocromo",
       "name": "Emocromo",
-      "finding": "90.62.2 EMOCROMO, tariffa 4,00 euro. Il testo APA sul delirium include, tra i fattori da correggere, l'anemia severa insieme a glicemia, elettroliti e equilibrio acido-base.",
+      "finding": "Hb 12,9 g/dL, leucociti 6.500/mmc, piastrine 255.000/mmc.",
       "isAbnormal": false,
       "priceEuro": 4.0
     }
@@ -122,7 +122,7 @@
     {
       "examId": "tc",
       "name": "TC cranio-encefalo",
-      "finding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 87.03 TC CRANIO-ENCEFALO, tariffa 86,10 euro; 87.03.1 TC CRANIO-ENCEFALO SENZA E CON MDC, tariffa 138,50 euro. Si prescrive solo se il testo del caso la colloca in questo passo.",
+      "finding": "TC cranio non indicata nella depressione senza segni neurologici.",
       "isAbnormal": false,
       "priceEuro": 86.1,
       "inappropriate": true,
@@ -142,20 +142,20 @@
     "advancedExams": {
       "values": {
         "glicemia": {
-          "finding": "90.27.1 GLUCOSIO, tariffa 2,00 euro. La circolare lo mette all'avvio, a 3 mesi e poi ogni anno, insieme all'emoglobina glicata 90.28.1 da 11,00 euro.",
-          "normalFinding": "90.27.1 GLUCOSIO, tariffa 2,00 euro. La circolare lo mette all'avvio, a 3 mesi e poi ogni anno, insieme all'emoglobina glicata 90.28.1 da 11,00 euro.",
+          "finding": "Glicemia 89 mg/dL.",
+          "normalFinding": "Glicemia a digiuno 70-99 mg/dL.",
           "isAbnormal": false,
           "price": 2.0
         },
         "emocromo": {
-          "finding": "90.62.2 EMOCROMO, tariffa 4,00 euro. Il testo APA sul delirium include, tra i fattori da correggere, l'anemia severa insieme a glicemia, elettroliti e equilibrio acido-base.",
-          "normalFinding": "90.62.2 EMOCROMO, tariffa 4,00 euro. Il testo APA sul delirium include, tra i fattori da correggere, l'anemia severa insieme a glicemia, elettroliti e equilibrio acido-base.",
+          "finding": "Hb 12,9 g/dL, leucociti 6.500/mmc, piastrine 255.000/mmc.",
+          "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
           "isAbnormal": false,
           "price": 4.0
         },
         "tc": {
-          "finding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 87.03 TC CRANIO-ENCEFALO, tariffa 86,10 euro; 87.03.1 TC CRANIO-ENCEFALO SENZA E CON MDC, tariffa 138,50 euro. Si prescrive solo se il testo del caso la colloca in questo passo.",
-          "normalFinding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 87.03 TC CRANIO-ENCEFALO, tariffa 86,10 euro; 87.03.1 TC CRANIO-ENCEFALO SENZA E CON MDC, tariffa 138,50 euro. Si prescrive solo se il testo del caso la colloca in questo passo.",
+          "finding": "TC cranio non indicata nella depressione senza segni neurologici.",
+          "normalFinding": "TC del torace senza noduli, infiltrati o versamento.",
           "isAbnormal": false,
           "price": 86.1
         }

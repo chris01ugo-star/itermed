@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono G. Dopo quell'episodio il fiato non e' tornato. Non sospendete il sangue sottile se la guida dice per sempre. Voglio il centro giusto, non un farmaco a caso.",
+  "patientPrompt": "Sono G. Dopo quell'episodio ho ancora affanno e il fiato non e' tornato. Non sospendete il sangue sottile se la guida dice per sempre. Voglio il centro giusto, non un farmaco a caso.",
   "correctSolution": "Considerare CTEPH. Completare il percorso diagnostico, cateterismo se si conferma il sospetto di PH. Team CTEPH per la multimodalita'. Anticoagulazione a vita, non la sospensione. Endarterectomia se il team la indica. Non un farmaco PAH al posto del team. Informazione. Dolore in cartella se ricoverato.",
   "goldStandardPath": [
     "ecocardio",
@@ -120,14 +120,14 @@
     {
       "examId": "ecocardio",
       "name": "Ecocardiogramma",
-      "finding": "Segni di pressione polmonare non normalizzati mesi dopo l'embolia. Non chiude la CTEPH da solo.",
+      "finding": "PAPs stimata 46 mmHg, non normalizzata a sei mesi dall'embolia. Non chiude da sola la forma cronica.",
       "isAbnormal": true,
       "priceEuro": 43.9
     },
     {
       "examId": "ecg",
       "name": "ECG",
-      "finding": "Segni destri possibili. 12,50 euro. Non sostituisce il team.",
+      "finding": "QTc 416 ms, segni destri possibili. Non sostituisce la valutazione del team.",
       "isAbnormal": false,
       "priceEuro": 12.5
     }
@@ -136,7 +136,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC FDG globale",
-      "finding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro. Non e' il passo della CTEPH al posto del team.",
+      "finding": "PET-TC non diagnostica l'ipertensione polmonare cronica post-embolica.",
       "isAbnormal": false,
       "priceEuro": 1071.7,
       "inappropriate": true,
@@ -184,20 +184,20 @@
     "advancedExams": {
       "values": {
         "ecocardio": {
-          "finding": "Segni di pressione polmonare non normalizzati mesi dopo l'embolia. Non chiude la CTEPH da solo.",
-          "normalFinding": "Segni di pressione polmonare non normalizzati mesi dopo l'embolia. Non chiude la CTEPH da solo.",
+          "finding": "PAPs stimata 46 mmHg, non normalizzata a sei mesi dall'embolia. Non chiude da sola la forma cronica.",
+          "normalFinding": "Ventricolo destro di dimensioni regolari, PAPs stimata sotto 35 mmHg.",
           "isAbnormal": true,
           "price": 43.9
         },
         "ecg": {
-          "finding": "Segni destri possibili. 12,50 euro. Non sostituisce il team.",
-          "normalFinding": "Segni destri possibili. 12,50 euro. Non sostituisce il team.",
+          "finding": "QTc 416 ms, segni destri possibili. Non sostituisce la valutazione del team.",
+          "normalFinding": "ECG con QTc sotto 440 ms e senza segni di sovraccarico destro.",
           "isAbnormal": false,
           "price": 12.5
         },
         "pet-tc": {
-          "finding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro. Non e' il passo della CTEPH al posto del team.",
-          "normalFinding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro. Non e' il passo della CTEPH al posto del team.",
+          "finding": "PET-TC non diagnostica l'ipertensione polmonare cronica post-embolica.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 1071.7
         }

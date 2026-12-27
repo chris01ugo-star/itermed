@@ -110,14 +110,14 @@
     {
       "examId": "ecg",
       "name": "Elettrocardiogramma",
-      "finding": "89.52 ELETTROCARDIOGRAMMA, tariffa 12,50 euro. La circolare lo raccomanda prima di iniziare o modificare un antipsicotico se il foglietto, l'obiettivita' o l'anamnesi di QT lo chiedono. AIFA: cautela particolare per aloperidolo, droperidolo e pimozide.",
+      "finding": "QTc 422 ms, PR 160 ms. Controllo prima di qualsiasi aumento di dose.",
       "isAbnormal": false,
       "priceEuro": 12.5
     },
     {
       "examId": "glicemia",
       "name": "Glucosio a digiuno",
-      "finding": "90.27.1 GLUCOSIO, tariffa 2,00 euro. La circolare lo mette all'avvio, a 3 mesi e poi ogni anno, insieme all'emoglobina glicata 90.28.1 da 11,00 euro.",
+      "finding": "Glicemia 96 mg/dL.",
       "isAbnormal": false,
       "priceEuro": 2.0
     }
@@ -126,7 +126,7 @@
     {
       "examId": "tc",
       "name": "TC cranio-encefalo",
-      "finding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 87.03 TC CRANIO-ENCEFALO, tariffa 86,10 euro; 87.03.1 TC CRANIO-ENCEFALO SENZA E CON MDC, tariffa 138,50 euro. Si prescrive solo se il testo del caso la colloca in questo passo.",
+      "finding": "TC cranio senza emorragia né effetto massa. Non spiega le voci persistenti a cinque giorni.",
       "isAbnormal": false,
       "priceEuro": 86.1,
       "inappropriate": true,
@@ -146,20 +146,20 @@
     "advancedExams": {
       "values": {
         "ecg": {
-          "finding": "89.52 ELETTROCARDIOGRAMMA, tariffa 12,50 euro. La circolare lo raccomanda prima di iniziare o modificare un antipsicotico se il foglietto, l'obiettivita' o l'anamnesi di QT lo chiedono. AIFA: cautela particolare per aloperidolo, droperidolo e pimozide.",
-          "normalFinding": "89.52 ELETTROCARDIOGRAMMA, tariffa 12,50 euro. La circolare lo raccomanda prima di iniziare o modificare un antipsicotico se il foglietto, l'obiettivita' o l'anamnesi di QT lo chiedono. AIFA: cautela particolare per aloperidolo, droperidolo e pimozide.",
+          "finding": "QTc 422 ms, PR 160 ms. Controllo prima di qualsiasi aumento di dose.",
+          "normalFinding": "ECG con QTc sotto 440 ms e senza segni di sovraccarico destro.",
           "isAbnormal": false,
           "price": 12.5
         },
         "glicemia": {
-          "finding": "90.27.1 GLUCOSIO, tariffa 2,00 euro. La circolare lo mette all'avvio, a 3 mesi e poi ogni anno, insieme all'emoglobina glicata 90.28.1 da 11,00 euro.",
-          "normalFinding": "90.27.1 GLUCOSIO, tariffa 2,00 euro. La circolare lo mette all'avvio, a 3 mesi e poi ogni anno, insieme all'emoglobina glicata 90.28.1 da 11,00 euro.",
+          "finding": "Glicemia 96 mg/dL.",
+          "normalFinding": "Glicemia a digiuno 70-99 mg/dL.",
           "isAbnormal": false,
           "price": 2.0
         },
         "tc": {
-          "finding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 87.03 TC CRANIO-ENCEFALO, tariffa 86,10 euro; 87.03.1 TC CRANIO-ENCEFALO SENZA E CON MDC, tariffa 138,50 euro. Si prescrive solo se il testo del caso la colloca in questo passo.",
-          "normalFinding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 87.03 TC CRANIO-ENCEFALO, tariffa 86,10 euro; 87.03.1 TC CRANIO-ENCEFALO SENZA E CON MDC, tariffa 138,50 euro. Si prescrive solo se il testo del caso la colloca in questo passo.",
+          "finding": "TC cranio senza emorragia né effetto massa. Non spiega le voci persistenti a cinque giorni.",
+          "normalFinding": "TC del torace senza noduli, infiltrati o versamento.",
           "isAbnormal": false,
           "price": 86.1
         }

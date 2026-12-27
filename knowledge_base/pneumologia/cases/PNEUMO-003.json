@@ -13,14 +13,14 @@
   "guidelineRef": "GOLD_2024_COPD_Guidelines.pdf; nota-99; L.219/2017; L.38/2010",
   "diagnosis": "Gruppo E. In chi gia' prende LABA+LAMA e riacutizza, GOLD suggerisce la triplice. La Nota 99 riserva la triplice in unico erogatore alla proposta dello specialista. LABA+ICS da solo non e' la scelta incoraggiata.",
   "pastMedicalHistory": "BPCO con FEV1 48% dopo broncodilatatore, gia' valutata dallo specialista. Bronchite cronica. Non fuma piu'. Dolore alla spalla da artrosi.",
-  "presentation": "S., 72 anni, in ambulatorio, è già in due broncodilatatori ed è stato ricoverato due volte. Non vuole che gli tolgano i broncodilatatori per lasciare solo il cortisone.",
+  "presentation": "S., 72 anni, in ambulatorio, ha fiato corto, è già in due broncodilatatori ed è stato ricoverato due volte. Non vuole che gli tolgano i broncodilatatori per lasciare solo il cortisone.",
   "redHerrings": [
     "Il figlio cita il gruppo C della Nota 99, che mette un solo LAMA.",
     "Chiedono roflumilast subito, prima della triplice."
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono S. Sono gia' in due broncodilatatori e sono stato ricoverato due volte. Gli eosinofili sono alti. Non toglietemi i broncodilatatori per lasciare solo il cortisone. Il dolore alla spalla va scritto se resto in reparto.",
+  "patientPrompt": "Sono S. Ho ancora il fiato corto. Sono gia' in due broncodilatatori e sono stato ricoverato due volte. Gli eosinofili sono alti. Non toglietemi i broncodilatatori per lasciare solo il cortisone. Il dolore alla spalla va scritto se resto in reparto.",
   "correctSolution": "Con tecnica gia' verificata e due ricoveri, passare a LABA+LAMA+ICS perche' gli eosinofili sono almeno 300 e c'e' il gruppo E. La triplice in unico device e' su proposta dello specialista, e lui e' gia' in carico. Non tornare a LABA+ICS da solo. Roflumilast solo se la triplice non basta, con FEV1 sotto il 50% e bronchite cronica. Consenso. Dolore in cartella se ricoverato.",
   "goldStandardPath": [
     "spirometria",
@@ -120,14 +120,14 @@
     {
       "examId": "emocromo",
       "name": "Emocromo con eosinofili",
-      "finding": "Eosinofili 340/µL. Sopra la soglia di 300 che GOLD usa per considerare la triplice gia' nel gruppo E, e sopra 100 per l'aggiunta di ICS nel follow-up.",
+      "finding": "Hb 14,9 g/dL, leucociti 8.200/mmc, eosinofili 340/mmc. Sopra la soglia di 300.",
       "isAbnormal": true,
       "priceEuro": 4.5
     },
     {
       "examId": "spirometria",
       "name": "Spirometria di controllo",
-      "finding": "FEV1 48% del predetto, rapporto sotto 0,70. Il broncodilatatore in corso non va sospeso per l'esame annuale.",
+      "finding": "FEV1/FVC 0,58, FEV1 48% del predetto. Ostruzione grave, broncodilatatore da non sospendere per l'esame.",
       "isAbnormal": true,
       "priceEuro": 37.15
     }
@@ -136,7 +136,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC globale corporea",
-      "finding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro.",
+      "finding": "PET-TC non indicata nel follow-up della BPCO: nessun accumulo focale.",
       "isAbnormal": false,
       "priceEuro": 1071.7,
       "inappropriate": true,
@@ -184,20 +184,20 @@
     "advancedExams": {
       "values": {
         "emocromo": {
-          "finding": "Eosinofili 340/µL. Sopra la soglia di 300 che GOLD usa per considerare la triplice gia' nel gruppo E, e sopra 100 per l'aggiunta di ICS nel follow-up.",
-          "normalFinding": "Eosinofili 340/µL. Sopra la soglia di 300 che GOLD usa per considerare la triplice gia' nel gruppo E, e sopra 100 per l'aggiunta di ICS nel follow-up.",
+          "finding": "Hb 14,9 g/dL, leucociti 8.200/mmc, eosinofili 340/mmc. Sopra la soglia di 300.",
+          "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
           "isAbnormal": true,
           "price": 4.5
         },
         "spirometria": {
-          "finding": "FEV1 48% del predetto, rapporto sotto 0,70. Il broncodilatatore in corso non va sospeso per l'esame annuale.",
-          "normalFinding": "FEV1 48% del predetto, rapporto sotto 0,70. Il broncodilatatore in corso non va sospeso per l'esame annuale.",
+          "finding": "FEV1/FVC 0,58, FEV1 48% del predetto. Ostruzione grave, broncodilatatore da non sospendere per l'esame.",
+          "normalFinding": "FEV1/FVC sopra 0,70, FEV1 e FVC sopra l'80% del predetto.",
           "isAbnormal": true,
           "price": 37.15
         },
         "pet-tc": {
-          "finding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro.",
-          "normalFinding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro.",
+          "finding": "PET-TC non indicata nel follow-up della BPCO: nessun accumulo focale.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 1071.7
         }

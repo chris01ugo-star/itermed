@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono A. Mi fa un po' male ma respiro. Non voglio un tubo se la guida dice che si puo' aspettare. Se poi serve, ditelo. Scrivete il dolore.",
+  "patientPrompt": "Sono A. Ho un dolore lieve al petto ma respiro. Non voglio un tubo se la guida dice che si puo' aspettare. Se poi serve, ditelo. Scrivete il dolore.",
   "correctSolution": "Distinguere primario e secondario. Qui primario, minimo sintomo, niente compromissione: considerare la gestione conservativa qualunque sia la grandezza, oppure l'ambulatoriale dove c'e' expertise. Non il grosso drenaggio di default. TC non come primo atto. Consenso. Dolore in cartella.",
   "goldStandardPath": [
     "rx-torace"
@@ -113,14 +113,14 @@
     {
       "examId": "rx-torace",
       "name": "RX del torace",
-      "finding": "Pneumotorace. 87.44.1, 18,60 euro. Basta a porre il quesito in questo primario stabile.",
+      "finding": "Pneumotorace apicale destro di circa 2 cm, senza deviazione mediastinica. Paziente stabile.",
       "isAbnormal": true,
       "priceEuro": 18.6
     },
     {
       "examId": "rx-torace",
       "name": "Lettura della grandezza sulla stessa lastra",
-      "finding": "BTS: la gestione conservativa del pneumotorace primario minimamente sintomatico si puo' considerare a prescindere dalla grandezza. Non e' una seconda RX e non e' la TC 87.41.",
+      "finding": "Pneumotorace apicale destro di circa 2 cm, senza deviazione mediastinica. Paziente stabile.",
       "isAbnormal": true,
       "priceEuro": 0
     }
@@ -129,7 +129,7 @@
     {
       "examId": "tc",
       "name": "TC del torace immediata",
-      "finding": "87.41, 89,30 euro. Non e' richiesta per scegliere la conservativa in questo primario stabile.",
+      "finding": "TC non richiesta per scegliere la gestione conservativa in questo pneumotorace primario stabile.",
       "isAbnormal": false,
       "priceEuro": 89.3,
       "inappropriate": true,
@@ -177,14 +177,14 @@
     "advancedExams": {
       "values": {
         "rx-torace": {
-          "finding": "Pneumotorace. 87.44.1, 18,60 euro. Basta a porre il quesito in questo primario stabile.",
-          "normalFinding": "Pneumotorace. 87.44.1, 18,60 euro. Basta a porre il quesito in questo primario stabile.",
+          "finding": "Pneumotorace apicale destro di circa 2 cm, senza deviazione mediastinica. Paziente stabile.",
+          "normalFinding": "Campi polmonari senza infiltrati, seni costofrenici liberi, ombra cardiaca nei limiti di riferimento.",
           "isAbnormal": true,
           "price": 18.6
         },
         "tc": {
-          "finding": "87.41, 89,30 euro. Non e' richiesta per scegliere la conservativa in questo primario stabile.",
-          "normalFinding": "87.41, 89,30 euro. Non e' richiesta per scegliere la conservativa in questo primario stabile.",
+          "finding": "TC non richiesta per scegliere la gestione conservativa in questo pneumotorace primario stabile.",
+          "normalFinding": "TC del torace senza noduli, infiltrati o versamento.",
           "isAbnormal": false,
           "price": 89.3
         }

@@ -120,14 +120,14 @@
     {
       "examId": "ecografia",
       "name": "Ecografia toracica",
-      "finding": "Versamento accessibile. Guida l'aspirato: la toracentesi deve essere image-guided. Voce di orientamento, non una PET.",
+      "finding": "Versamento pleurico destro accessibile, setti sottili, guida per la toracentesi.",
       "isAbnormal": true,
       "priceEuro": 35
     },
     {
       "examId": "rx-torace",
       "name": "RX del torace",
-      "finding": "Versamento basale. 87.44.1, 18,60 euro.",
+      "finding": "Versamento basale destro che cancella il seno costofrenico.",
       "isAbnormal": true,
       "priceEuro": 18.6
     }
@@ -136,7 +136,7 @@
     {
       "examId": "tc",
       "name": "TC con mezzo di contrasto di prima intenzione",
-      "finding": "87.41.1, 142,70 euro. Il primo passo scritto e' l'aspirato con pH, non questa TC.",
+      "finding": "TC non è il primo passo: prima aspirato e pH del liquido.",
       "isAbnormal": false,
       "priceEuro": 142.7,
       "inappropriate": true,
@@ -184,20 +184,20 @@
     "advancedExams": {
       "values": {
         "ecografia": {
-          "finding": "Versamento accessibile. Guida l'aspirato: la toracentesi deve essere image-guided. Voce di orientamento, non una PET.",
-          "normalFinding": "Versamento accessibile. Guida l'aspirato: la toracentesi deve essere image-guided. Voce di orientamento, non una PET.",
+          "finding": "Versamento pleurico destro accessibile, setti sottili, guida per la toracentesi.",
+          "normalFinding": "Ecografia toracica senza versamento pleurico.",
           "isAbnormal": true,
           "price": 35
         },
         "rx-torace": {
-          "finding": "Versamento basale. 87.44.1, 18,60 euro.",
-          "normalFinding": "Versamento basale. 87.44.1, 18,60 euro.",
+          "finding": "Versamento basale destro che cancella il seno costofrenico.",
+          "normalFinding": "Campi polmonari senza infiltrati, seni costofrenici liberi, ombra cardiaca nei limiti di riferimento.",
           "isAbnormal": true,
           "price": 18.6
         },
         "tc": {
-          "finding": "87.41.1, 142,70 euro. Il primo passo scritto e' l'aspirato con pH, non questa TC.",
-          "normalFinding": "87.41.1, 142,70 euro. Il primo passo scritto e' l'aspirato con pH, non questa TC.",
+          "finding": "TC non è il primo passo: prima aspirato e pH del liquido.",
+          "normalFinding": "TC del torace senza noduli, infiltrati o versamento.",
           "isAbnormal": false,
           "price": 142.7
         }

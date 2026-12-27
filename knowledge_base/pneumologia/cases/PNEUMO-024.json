@@ -110,14 +110,14 @@
     {
       "examId": "spirometria",
       "name": "Spirometria",
-      "finding": "FVC in calo. E' l'esito che la raccomandazione vuole preservare.",
+      "finding": "FVC 72% del predetto, in calo di 12 punti rispetto a sei mesi fa. DLCO 64%.",
       "isAbnormal": true,
       "priceEuro": 37.15
     },
     {
       "examId": "rx-torace",
       "name": "RX del torace",
-      "finding": "Ili ingranditi e interstizio. 18,60 euro. Non sostituisce la decisione terapeutica.",
+      "finding": "Ili ingranditi bilateralmente e reticolazione interstiziale.",
       "isAbnormal": true,
       "priceEuro": 18.6
     }
@@ -126,7 +126,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC prima di ogni steroide",
-      "finding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro.",
+      "finding": "PET-TC non sostituisce la funzione respiratoria nella decisione sul glucocorticoide.",
       "isAbnormal": false,
       "priceEuro": 1071.7,
       "inappropriate": true,
@@ -174,20 +174,20 @@
     "advancedExams": {
       "values": {
         "spirometria": {
-          "finding": "FVC in calo. E' l'esito che la raccomandazione vuole preservare.",
-          "normalFinding": "FVC in calo. E' l'esito che la raccomandazione vuole preservare.",
+          "finding": "FVC 72% del predetto, in calo di 12 punti rispetto a sei mesi fa. DLCO 64%.",
+          "normalFinding": "FEV1/FVC sopra 0,70, FEV1 e FVC sopra l'80% del predetto.",
           "isAbnormal": true,
           "price": 37.15
         },
         "rx-torace": {
-          "finding": "Ili ingranditi e interstizio. 18,60 euro. Non sostituisce la decisione terapeutica.",
-          "normalFinding": "Ili ingranditi e interstizio. 18,60 euro. Non sostituisce la decisione terapeutica.",
+          "finding": "Ili ingranditi bilateralmente e reticolazione interstiziale.",
+          "normalFinding": "Campi polmonari senza infiltrati, seni costofrenici liberi, ombra cardiaca nei limiti di riferimento.",
           "isAbnormal": true,
           "price": 18.6
         },
         "pet-tc": {
-          "finding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro.",
-          "normalFinding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro.",
+          "finding": "PET-TC non sostituisce la funzione respiratoria nella decisione sul glucocorticoide.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 1071.7
         }

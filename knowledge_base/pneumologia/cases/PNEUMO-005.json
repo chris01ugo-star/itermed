@@ -115,14 +115,14 @@
     {
       "examId": "spirometria",
       "name": "Spirometria",
-      "finding": "Ostruzione lieve reversibile dopo sospensione del SABA da almeno 4 ore, come il testo GINA ricorda per i test. Non e' il solo SABA la terapia.",
+      "finding": "FEV1 78% del predetto, FEV1/FVC 0,68, reversibilità +14% e +240 mL dopo salbutamolo sospeso da 4 ore.",
       "isAbnormal": true,
       "priceEuro": 37.15
     },
     {
       "examId": "emocromo",
       "name": "Emocromo con formula, eosinofili",
-      "finding": "GINA summary: blood eosinophils can support a diagnosis of Type 2 asthma. Lower levels do not rule out asthma. Nomenclatore 90.62.2 EMOCROMO, tariffa 4,00 euro. Non sostituisce la spirometria con test di broncodilatazione 89.37.4.",
+      "finding": "Hb 13,2 g/dL, leucociti 6.400/mmc, eosinofili 280/mmc. Supporta un tratto di tipo 2, non lo esclude se più basso.",
       "isAbnormal": false,
       "priceEuro": 4.0
     }
@@ -131,7 +131,7 @@
     {
       "examId": "tc",
       "name": "TC del torace",
-      "finding": "Codice 87.41, 89,30 euro. Non sostituisce la Track 1.",
+      "finding": "TC del torace senza bronchiectasie né infiltrati. Non sostituisce la spirometria.",
       "isAbnormal": false,
       "priceEuro": 89.3,
       "inappropriate": true,
@@ -179,16 +179,22 @@
     "advancedExams": {
       "values": {
         "spirometria": {
-          "finding": "Ostruzione lieve reversibile dopo sospensione del SABA da almeno 4 ore, come il testo GINA ricorda per i test. Non e' il solo SABA la terapia.",
-          "normalFinding": "Ostruzione lieve reversibile dopo sospensione del SABA da almeno 4 ore, come il testo GINA ricorda per i test. Non e' il solo SABA la terapia.",
+          "finding": "FEV1 78% del predetto, FEV1/FVC 0,68, reversibilità +14% e +240 mL dopo salbutamolo sospeso da 4 ore.",
+          "normalFinding": "FEV1/FVC sopra 0,70, FEV1 e FVC sopra l'80% del predetto.",
           "isAbnormal": true,
           "price": 37.15
         },
         "tc": {
-          "finding": "Codice 87.41, 89,30 euro. Non sostituisce la Track 1.",
-          "normalFinding": "Codice 87.41, 89,30 euro. Non sostituisce la Track 1.",
+          "finding": "TC del torace senza bronchiectasie né infiltrati. Non sostituisce la spirometria.",
+          "normalFinding": "TC del torace senza noduli, infiltrati o versamento.",
           "isAbnormal": false,
           "price": 89.3
+        },
+        "emocromo": {
+          "price": 0,
+          "finding": "Hb 13,2 g/dL, leucociti 6.400/mmc, eosinofili 280/mmc. Supporta un tratto di tipo 2, non lo esclude se più basso.",
+          "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
+          "isAbnormal": false
         }
       }
     }
