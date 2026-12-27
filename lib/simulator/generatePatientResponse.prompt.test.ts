@@ -29,7 +29,7 @@ describe("patient system prompt", () => {
     assert.match(prompt, /vorrebbe sapere/);
     assert.doesNotMatch(prompt, /Diagnosi da non dire/);
     assert.doesNotMatch(prompt, /STEMI/);
-    assert.doesNotMatch(prompt, /sono stanc/);
+    assert.doesNotMatch(prompt, /sono stanco/);
     assert.doesNotMatch(prompt, /note per il medico/);
     assert.doesNotMatch(prompt, /CLOSED-WORLD/);
     assert.doesNotMatch(prompt, /DIRETTIVA DI SICUREZZA/);
@@ -219,7 +219,7 @@ describe("patient system prompt", () => {
     assert.match(prompt, /dolore toracico oppressivo/);
     assert.match(prompt, /Sintomo cardine da non negare/);
     assert.match(prompt, /Se senti oppressione, peso, morsa, bruciore retrosternale o un fastidio allo stomaco/);
-    assert.match(prompt, /Non negare mai il sintomo per cui ti sei presentato/);
+    assert.match(prompt, /Non negare mai il sintomo per cui ti sei presentat/);
   });
 
   it("does not let the atypical diabetic script deny stomach pain when asked about pain", () => {

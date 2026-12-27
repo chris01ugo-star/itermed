@@ -929,9 +929,74 @@ function promptSymptomFailures(catalog: AuditableCase[]): string[] {
     if (/Nomina il disturbo della scheda|SCHEDA PERSONA/.test(prompt)) {
       failures.push(`${clinical.code}: il prompt invita a citare la scheda`);
     }
+    const triageNeedle = profile.triageAnamnesis.replace(/\s+/g, " ").trim().slice(0, 32);
+    if (
+      !/FATTI GIÀ NOTI AL TRIAGE \/ ANAMNESI INIZIALE/.test(prompt) ||
+      (triageNeedle.length >= 12 && !prompt.replace(/\s+/g, " ").includes(triageNeedle))
+    ) {
+      failures.push(`${clinical.code}: anamnesi iniziale assente dal prompt`);
+    }
+    const triage = `${profile.triageAnamnesis} ${clinical.presentation}`;
+    for (const item of CARDINAL_AUDIT) {
+      if (!item.pattern.test(triage)) continue;
+      if (!item.pattern.test(prompt)) failures.push(`${clinical.code}: il prompt perde ${item.label}`);
+      const spoken =
+        item.label === "dolore toracico"
+          ? /dolore (?:toracico|al petto|da infarto)|peso dietro lo sterno/i
+          : item.pattern;
+      if (!spoken.test(opening) && !spoken.test(clinical.patientPrompt) && !item.pattern.test(opening)) {
+        failures.push(`${clinical.code}: l'apertura perde ${item.label}`);
+      }
+    }
+    if (!/diarrea|scariche diarro/i.test(triage) && /per esempio diarrea/i.test(prompt)) {
+      failures.push(`${clinical.code}: il prompt introduce diarrea come esempio`);
+    }
+    if (!/diarrea|scariche diarro/i.test(`${triage} ${clinical.patientPrompt}`) && /\bdiarrea\b/i.test(opening)) {
+      failures.push(`${clinical.code}: l'apertura introduce diarrea assente dall'anamnesi`);
+    }
+    const demoSex = (() => {
+      const demo = clinical.baseline?.demographics;
+      if (!demo || typeof demo !== "object" || Array.isArray(demo)) return null;
+      const raw = String((demo as { sex?: unknown }).sex ?? "").toUpperCase();
+      if (raw === "F" || raw === "DONNA" || raw === "FEMMINA") return "F";
+      if (raw === "M" || raw === "UOMO" || raw === "MASCHIO") return "M";
+      return null;
+    })();
+    if (demoSex && profile.sex && demoSex !== profile.sex) {
+      failures.push(`${clinical.code}: sesso profilo ${profile.sex} diverso da demographics ${demoSex}`);
+    }
+    if (profile.sex === "F") {
+      if (/Sesso: UOMO\/MASCHIO/.test(prompt) || /Sei lucido e orientato/.test(prompt) || /ti sei presentato\b/.test(prompt)) {
+        failures.push(`${clinical.code}: prompt al maschile per una donna`);
+      }
+      if (/\b(sono venuto|sono preoccupato|sono stanco)\b/i.test(opening)) {
+        failures.push(`${clinical.code}: apertura al maschile per una donna`);
+      }
+      if (!/sono venuta/.test(prompt) || !/sono preoccupata/.test(prompt)) {
+        failures.push(`${clinical.code}: manca la concordanza femminile`);
+      }
+    }
+    if (profile.sex === "M") {
+      if (/Sesso: DONNA\/FEMMINA/.test(prompt) || /Sei lucida e orientata/.test(prompt) || /ti sei presentata\b/.test(prompt)) {
+        failures.push(`${clinical.code}: prompt al femminile per un uomo`);
+      }
+      if (/\b(sono venuta|sono preoccupata|sono stanca)\b/i.test(opening)) {
+        failures.push(`${clinical.code}: apertura al femminile per un uomo`);
+      }
+    }
   }
   return failures;
 }
+
+const CARDINAL_AUDIT: Array<{ label: string; pattern: RegExp }> = [
+  { label: "vomito di sangue", pattern: /vomit\w*.{0,24}sangue|sangue.{0,24}vomit|ematemesi/i },
+  { label: "feci scure", pattern: /feci scure|melena/i },
+  { label: "diarrea", pattern: /diarrea|scariche diarro/i },
+  { label: "dolore toracico", pattern: /(?<!non )dolore (?:toracico|al petto)|peso dietro lo sterno/i },
+  { label: "dispnea", pattern: /dispnea|affanno|fiato|fatica a respir|difficolt[aà] a respir/i },
+  { label: "febbre", pattern: /febbre/i },
+  { label: "sincope", pattern: /sincope|svenut|svenimento/i },
+];
 
 function promptAgeFailures(catalog: AuditableCase[]): string[] {
   const failures: string[] = [];

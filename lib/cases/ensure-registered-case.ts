@@ -61,10 +61,13 @@ export async function ensureRegisteredCaseInDb(
   const safeDescription = anonymizePatientText(registered.description, rawName);
   const safeHistory = anonymizePatientText(registered.pastMedicalHistory, rawName);
   const safePrompt = anonymizePatientText(registered.patientPrompt, rawName);
+  const safePresentation = anonymizePatientText(registered.presentation ?? "", rawName);
   const safeBaseline = anonymizeUnknownStrings(baseline, rawName);
   if (safeBaseline && typeof safeBaseline === "object" && !Array.isArray(safeBaseline)) {
-    const demo = (safeBaseline as { demographics?: Record<string, unknown> }).demographics;
+    const record = safeBaseline as { demographics?: Record<string, unknown>; presentation?: unknown };
+    const demo = record.demographics;
     if (demo && typeof demo.name === "string") demo.name = patientInitials(demo.name) || demo.name;
+    if (safePresentation) record.presentation = safePresentation;
   }
 
   try {
@@ -93,7 +96,11 @@ export async function ensureRegisteredCaseInDb(
             {
               order: 0,
               type: "HISTORY",
-              content: { casePrompt: safePrompt },
+              content: {
+                casePrompt: safePrompt,
+                presentation: safePresentation,
+                anamnesis: safePresentation,
+              },
             },
           ],
         },
@@ -134,7 +141,11 @@ export async function ensureRegisteredCaseInDb(
           caseId: row.id,
           order: 0,
           type: "HISTORY",
-          content: { casePrompt: safePrompt },
+          content: {
+            casePrompt: safePrompt,
+            presentation: safePresentation,
+            anamnesis: safePresentation,
+          },
         },
       });
     } else {
@@ -144,7 +155,14 @@ export async function ensureRegisteredCaseInDb(
           : {};
       await prisma.caseNode.update({
         where: { id: historyNode.id },
-        data: { content: { ...previous, casePrompt: safePrompt } },
+        data: {
+          content: {
+            ...previous,
+            casePrompt: safePrompt,
+            presentation: safePresentation,
+            anamnesis: safePresentation,
+          },
+        },
       });
     }
 

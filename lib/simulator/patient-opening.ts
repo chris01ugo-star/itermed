@@ -105,8 +105,21 @@ function asLivedClause(sentence: string, sex: "M" | "F" | null): string {
   if (!/\b(io|ho|mi|sono|sento|sto)\b/i.test(text) && /\bha\b/i.test(text)) {
     text = text.replace(/\bha\b/i, "ho");
   }
-  if (sex === "F") text = text.replace(/\bsono pallido\b/gi, "sono pallida");
-  if (sex === "M") text = text.replace(/\bsono pallida\b/gi, "sono pallido");
+  if (sex === "F") {
+    text = text
+      .replace(/\bsono pallido\b/gi, "sono pallida")
+      .replace(/\bsono venuto\b/gi, "sono venuta")
+      .replace(/\bsono preoccupato\b/gi, "sono preoccupata")
+      .replace(/\bsono stanco\b/gi, "sono stanca")
+      .replace(/\bstanco\b/gi, "stanca");
+  }
+  if (sex === "M") {
+    text = text
+      .replace(/\bsono pallida\b/gi, "sono pallido")
+      .replace(/\bsono venuta\b/gi, "sono venuto")
+      .replace(/\bsono preoccupata\b/gi, "sono preoccupato")
+      .replace(/\bsono stanca\b/gi, "sono stanco");
+  }
   text = text.replace(/(?<!sono )\bpallida\b/gi, sex === "M" ? "sono pallido" : "sono pallida");
   return tidy(text).replace(/[.…]+$/g, "");
 }
@@ -185,8 +198,30 @@ export function buildPatientOpeningMessage(input: PatientOpeningInput): string {
     unique.push(row.text);
     if (unique.length >= 2) break;
   }
-  return finishOpening(unique.join(". "));
+  const opening = finishOpening(unique.join(". "));
+  const triage = `${input.chiefComplaint ?? ""} ${input.presentation ?? ""}`;
+  const missing = CARDINAL_SYMPTOMS.filter(
+    (item) => item.pattern.test(triage) && !item.negated?.test(triage) && !item.pattern.test(opening) && !item.spoken?.test(opening),
+  );
+  if (missing.length === 0) return opening;
+  const lived = asLivedClause(patientSafeProse(input.chiefComplaint) || patientSafeProse(input.presentation), sex);
+  if (!lived || lived.length < 12 || /raccomandazione|proposta|collega/i.test(lived)) return opening;
+  return finishOpening([opening, lived].filter(Boolean).join(". "));
 }
+
+const CARDINAL_SYMPTOMS: Array<{ pattern: RegExp; spoken?: RegExp; negated?: RegExp }> = [
+  { pattern: /vomit\w*.{0,24}sangue|sangue.{0,24}vomit|ematemesi/i },
+  { pattern: /feci scure|melena/i },
+  { pattern: /diarrea|scariche diarro/i },
+  {
+    pattern: /dolore (?:toracico|al petto|dietro lo sterno)|peso dietro lo sterno/i,
+    spoken: /dolore da infarto|dolore al petto|peso dietro lo sterno/i,
+    negated: /non dolore toracico|dolore toracico assente|senza dolore toracico/i,
+  },
+  { pattern: /dispnea|affanno|fiato|fatica a respir|difficolt[aà] a respir/i },
+  { pattern: /febbre/i },
+  { pattern: /sincope|svenut|svenimento/i },
+];
 
 /** Lived complaint extracted from a director script, without stage directions. */
 export function extractLivedComplaint(script: string | null | undefined): string {

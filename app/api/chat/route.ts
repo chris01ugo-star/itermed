@@ -197,7 +197,14 @@ function richFieldsFromCase(disk: ClinicalCase | undefined): Pick<
   return {
     setting: disk?.setting ?? null,
     condition: disk?.condition ?? null,
-    presentation: disk?.presentation ?? null,
+    presentation:
+      disk?.presentation ??
+      (disk?.baselineExamFindings &&
+      typeof disk.baselineExamFindings === "object" &&
+      !Array.isArray(disk.baselineExamFindings) &&
+      typeof (disk.baselineExamFindings as { presentation?: unknown }).presentation === "string"
+        ? (disk.baselineExamFindings as { presentation: string }).presentation
+        : null),
     pastMedicalHistory: disk?.pastMedicalHistory ?? null,
     redHerrings: disk?.redHerrings ?? [],
     anamnesisClues: anamnesisCluesFrom(disk?.anamnesisQuestions),
@@ -351,6 +358,14 @@ async function loadClinicalCaseForChat(
     patientDeteriorationThreshold:
       row?.patientDeteriorationThreshold ?? disk?.patientDeteriorationThreshold ?? null,
     ...rich,
+    presentation:
+      rich.presentation ||
+      (row?.baselineExamFindings &&
+      typeof row.baselineExamFindings === "object" &&
+      !Array.isArray(row.baselineExamFindings) &&
+      typeof (row.baselineExamFindings as { presentation?: unknown }).presentation === "string"
+        ? (row.baselineExamFindings as { presentation: string }).presentation
+        : null),
     pastMedicalHistory: rich.pastMedicalHistory || row?.pastMedicalHistory || null,
     anamnesisClues: rich.anamnesisClues?.length ? rich.anamnesisClues : baselineClues,
     patientPrompt: rich.patientPrompt || null,
@@ -850,7 +865,16 @@ export async function POST(req: Request) {
     setting: chartProfile?.setting || clinicalCase?.setting,
     condition: clinicalCase?.condition,
     caseTitle: clinicalCase?.title || chartProfile?.displayTitle || "",
-    presentation: clinicalCase?.presentation || chartProfile?.triageAnamnesis || "",
+    presentation:
+      clinicalCase?.presentation ||
+      (clinicalCase?.baselineExamFindings &&
+      typeof clinicalCase.baselineExamFindings === "object" &&
+      !Array.isArray(clinicalCase.baselineExamFindings) &&
+      typeof (clinicalCase.baselineExamFindings as { presentation?: unknown }).presentation === "string"
+        ? (clinicalCase.baselineExamFindings as { presentation: string }).presentation
+        : "") ||
+      chartProfile?.triageAnamnesis ||
+      "",
     pastMedicalHistory: clinicalCase?.pastMedicalHistory || "",
     sourceDescription: clinicalCase?.description || "",
     redHerrings: clinicalCase?.redHerrings,
