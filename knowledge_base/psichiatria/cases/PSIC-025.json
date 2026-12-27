@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono R. Sono giu', ma capisco. Prima le cose senza pastiglia. Se serve una pastiglia, non quella vecchia che secca la bocca.",
+  "patientPrompt": "Sono R. Sono giu', ma capisco. Prima le cose senza pastiglia. Se serve una pastiglia, non quella vecchia che secca la bocca. Adesso non prendo antidepressivi. Se ti chiedono i farmaci, di' che non prendi una terapia fissa.",
   "correctSolution": "Escludere apatia e delirium ipocinetico. Non farmacologico prima, perche' non c'e' una depressione maggiore accertata. Antidepressivo solo con indicazione psichiatrica precisa. Allora SSRI, preferendo citalopram, escitalopram, sertralina o vortioxetina rispetto a paroxetina, fluoxetina, fluvoxamina. Niente triciclici. Nessuna dose in milligrammi: il manuale non la fissa. Niente TC.",
   "goldStandardPath": [
     "glicemia",

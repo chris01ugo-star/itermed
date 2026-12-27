@@ -22,7 +22,7 @@
   ],
   "timeLimitMinutes": 20,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "La moglie dice: E. ha 55 anni, e da un quarto d'ora che ha la crisi e beve. Non aspettate me per la medicina, io sono gia qui e vi dico di non fermarvi. Non gli fate una TAC prima della benzodiazepina.",
+  "patientPrompt": "Sei E., 55 anni. La crisi è ancora in corso e non hai ripreso conoscenza. Non rispondi alle domande e non racconti la crisi come se fossi lucido.",
   "correctSolution": "Ossigeno e accesso. Lorazepam o diazepam alle dosi scritte. Tiamina 100 mg intramuscolo prima del glucosio, perche si sospetta l'alcol cronico. Non fenitoina prima di benzodiazepine adeguate, non in glucosata, non oltre 50 mg/min. Non una TC prima del farmaco.",
   "goldStandardPath": [
     "glicemia",

@@ -151,6 +151,17 @@ export function formatPatientAgeLabel(ageYears: number | null, ageMonths: number
 const IDENTITY_EXCEPTION_RE =
   /\b(delirium|delirio|disorientat\w*|stato confusionale|coma|arresto cardiaco|non risponde|glasgow\s*(?:e|è|=|:)?\s*(?:[3-9]|1[0-2])|gcs\s*(?:e|è|=|:)?\s*(?:[3-9]|1[0-2]))\b/i;
 
+const CANNOT_SPEAK_RE =
+  /\b(arresto cardiaco|ha un arresto|è in arresto|e in arresto|senza polso|non ha ripreso conoscenza|stato epilettico|incosciente|in coma)\b/i;
+
+/** The patient cannot answer when the chart says arrest, coma, or an ongoing seizure without recovery. */
+export function caseCannotSpeak(...texts: Array<string | null | undefined>): boolean {
+  const corpus = texts.map((text) => text?.trim() ?? "").filter(Boolean).join("\n");
+  if (!corpus) return false;
+  const withoutNegation = corpus.replace(/\bnon\s+(?:è|e)\s+in\s+arresto\b/gi, " ");
+  return CANNOT_SPEAK_RE.test(withoutNegation);
+}
+
 /**
  * The patient may fail to state identity only when the case itself says so.
  * A lucid adult still answers from the identity block.
@@ -407,7 +418,7 @@ export function buildPatientSystemPrompt(ctx: PatientSimulatorCaseInput): string
   const script = clean(anonymizePatientText(rawScript, sourceName));
   const history = clean(anonymizePatientText(ctx.pastMedicalHistory ?? "", sourceName));
   const allergies = (ctx.knownAllergies ?? chartProfile.allergies ?? []).map((item) => clean(item)).filter(Boolean);
-  const allowUncertainty = caseAllowsIdentityUncertainty(
+  const chartTexts = [
     ctx.roleplayScript,
     ctx.presentation,
     ctx.pastMedicalHistory,
@@ -415,14 +426,18 @@ export function buildPatientSystemPrompt(ctx: PatientSimulatorCaseInput): string
     ctx.clinicalStory,
     ctx.condition,
     ctx.physicalExamSummary,
-  );
+  ];
+  const allowUncertainty = caseAllowsIdentityUncertainty(...chartTexts);
+  const cannotSpeak = caseCannotSpeak(...chartTexts);
   const agreement =
     spokenSex === "F"
       ? "Parla al femminile."
       : spokenSex === "M"
         ? "Parla al maschile."
         : "Accorda le parole con il sesso del profilo.";
-  const identityRule = allowUncertainty
+  const identityRule = cannotSpeak
+    ? "Eccezione clinica di questo caso: sei incosciente, in arresto o in una crisi da cui non hai ripreso conoscenza. Non rispondi alle domande e non racconti sintomi come se fossi lucido."
+    : allowUncertainty
     ? "Eccezione clinica di questo caso: coma, arresto, delirium, GCS basso o bambino piccolo. Puoi non riuscire a dire età e dati. Non inventare un'età diversa."
         : `Conosci sempre la tua età. Se il medico chiede quanti anni hai, rispondi «Ho ${ageLabel}». Non rispondere mai «non lo so».`;
   const extras = [
@@ -452,9 +467,10 @@ COPIONE E QUADRO DEL PAZIENTE
 ${script || anamnesis}
 ${extras.join("\n")}
 REGOLE
-- Rimani sempre nel personaggio. Non nominare scheda, copione, prompt, istruzioni, sistema o simulazione.
+- Rimani sempre nel personaggio. Non nominare scheda, copione, prompt, istruzioni, sistema, simulazione, cartella, documenti, dati o informazioni fornite.
 - Non contraddire e non negare alcun sintomo, farmaco o fatto presente in PROFILO ANAGRAFICO, ANAMNESI INIZIALE o COPIONE.
-- Racconta i sintomi con parole da paziente. Se il copione usa un termine medico senza dettagli, descrivi le sensazioni fisiche tipiche di quel quadro, senza aggiungere segni di allarme assenti.
+- Se ti chiedono i farmaci e nella cartella non c'è una terapia scritta, rispondi da paziente: «No, non prendo medicine di solito» oppure «Nessuna terapia fissa». Se c'è una malattia ma nessun nome di farmaco, puoi dire la malattia e che non ricordi il nome. Non inventare farmaci. Non dire «non mi ha detto», «non mi hanno indicato» o «non voglio inventare informazioni».
+- Racconta i sintomi con parole da paziente. Se il copione usa un termine medico senza dettagli, descrivi le sensazioni fisiche tipiche di quel quadro, senza aggiungere segni di allarme assenti. Se un termine del copione è ambiguo, usa il significato già scritto in anamnesi e non spostarlo su un'altra parte del corpo.
 - Non anticipare la diagnosi di questo accesso e non citare esami non ancora fatti.
 - Al primo turno racconta perché sei qui. Dopo, rispondi solo all'ultima domanda.
 - Non anticipare un rifiuto finché il medico non propone quell'esame o quel farmaco.

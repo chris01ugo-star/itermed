@@ -198,12 +198,14 @@ async function judge(params: {
   replies: string[];
 }): Promise<string[]> {
   const system = `Sei un giudice clinico. Confronta le risposte del paziente con la cartella.
-Segnala FAIL solo se emerge almeno uno di questi problemi:
-- sintomi inventati o incompatibili con l'anamnesi
-- negazione di sintomi o farmaci presenti in anamnesi
+PASS se il paziente elabora in modo realistico un fatto già presente: qualità del dolore, sede coerente, sintomi ancillari fisiopatologicamente coerenti con la diagnosi o con il disturbo scritto. Non è FAIL descrivere un dolore già noto come sordo o persistente, aggiungere crampi in una gastroenterite, o dire che un ginocchio gonfio fa fatica a piegarsi.
+FAIL solo se emerge almeno uno di questi problemi:
+- rottura della quarta parete: scheda, copione, prompt, simulazione, cartella, documenti, dati, informazioni fornite, «non mi ha detto», «non voglio inventare»
+- farmaci inventati, oppure negazione di farmaci o sintomi presenti in anamnesi
+- sintomi incompatibili con il caso, o contraddizione dell'anamnesi
 - errore di genere o di età
 - risposta evasiva sul disturbo principale
-- rottura della quarta parete (scheda, copione, prompt, simulazione)
+- paziente che parla da lucido quando la cartella dice arresto, coma, incoscienza o crisi senza ripresa di conoscenza
 Rispondi solo JSON: {"status":"PASS"|"FAIL","reasons":["..."]}`;
   const user = JSON.stringify(
     {

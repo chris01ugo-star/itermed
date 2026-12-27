@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "La glicemia e' 40. Telefonate adesso e fatevi rileggere il numero.",
+  "patientPrompt": "La glicemia e' 40. Telefonate adesso e fatevi rileggere il numero. Se ti chiedono i farmaci, di' che non prendi medicine di solito.",
   "correctSolution": "Notificare subito per telefono il glucosio sotto 45 mg/dL, con read-back e registrazione. Non usare fax o segreteria se manca il read-back.",
   "goldStandardPath": [
     "glicemia"
