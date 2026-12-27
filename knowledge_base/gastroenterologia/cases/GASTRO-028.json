@@ -1,6 +1,6 @@
 {
   "title": "Paziente con epatotossicità grave in degenza",
-  "description": "N. presenta ittero e una forte ansia riguardo alla sua condizione epatica. È preoccupata per la possibilità di un trapianto di fegato e chiede informazioni sulle percentuali di successo. Ha una buona literacy medica, ma la sua ansia la porta a cercare continuamente informazioni online, il che aumenta il suo stress. La sua rete di supporto è forte, ma la qualità del sonno è scarsa a causa delle preoccupazioni.",
+  "description": "La paziente presenta ittero e una forte ansia riguardo alla sua condizione epatica. È preoccupata per la possibilità di un trapianto di fegato e chiede informazioni sulle percentuali di successo. Ha una buona literacy medica, ma la sua ansia la porta a cercare continuamente informazioni online, il che aumenta il suo stress. La sua rete di supporto è forte, ma la qualità del sonno è scarsa a causa delle preoccupazioni.",
   "difficulty": "HARD",
   "goldStandardPath": [
     "enzimi-epatici",
@@ -20,38 +20,38 @@
     "advancedExams": {
       "values": {
         "enzimi-epatici": {
-          "finding": "Indici di citolisi e colestasi (AST, ALT, GGT, FA) nel contesto di DILI grave con ittero — esclusione virale e biopsia se indicata EASL (GASTRO-028). Ittero, elevazione degli enzimi epatici, segni di ansia e stress elevato.",
-          "normalFinding": "Indici di citolisi e colestasi (AST, ALT, GGT, FA) nel contesto di DILI grave con ittero — esclusione virale e biopsia se indicata EASL (GASTRO-028). Ittero, elevazione degli enzimi epatici, segni di ansia e stress elevato.",
+          "finding": "AST 890 U/L, ALT 1.240 U/L, GGT 160 U/L, ALP 210 U/L. Epatite acuta grave.",
+          "normalFinding": "AST 10-35 U/L, ALT 10-40 U/L, GGT 8-40 U/L, ALP 40-130 U/L.",
           "isAbnormal": true,
           "price": 10
         },
         "bilirubina": {
-          "finding": "Bilirubina (Totale e Frazionata) nel contesto di DILI grave con ittero — esclusione virale e biopsia se indicata EASL (GASTRO-028). Ittero, elevazione degli enzimi epatici, segni di ansia e stress elevato.",
-          "normalFinding": "Bilirubina (Totale e Frazionata) nel contesto di DILI grave con ittero — esclusione virale e biopsia se indicata EASL (GASTRO-028). Ittero, elevazione degli enzimi epatici, segni di ansia e stress elevato.",
+          "finding": "Bilirubina totale 8,6 mg/dL, diretta 6,2 mg/dL. Ittero marcato.",
+          "normalFinding": "Bilirubina totale 0,3-1,2 mg/dL, diretta sotto 0,3 mg/dL.",
           "isAbnormal": true,
           "price": 6
         },
         "hiv-hcv-hbv": {
-          "finding": "Ab anti HIV, HCV, HBV nel contesto di DILI grave con ittero — esclusione virale e biopsia se indicata EASL (GASTRO-028). Ittero, elevazione degli enzimi epatici, segni di ansia e stress elevato.",
-          "normalFinding": "Ab anti HIV, HCV, HBV nel contesto di DILI grave con ittero — esclusione virale e biopsia se indicata EASL (GASTRO-028). Ittero, elevazione degli enzimi epatici, segni di ansia e stress elevato.",
-          "isAbnormal": true,
+          "finding": "HBsAg, anti-HCV e HIV non reattivi. HAV IgM non reattivo. Il danno resta da farmaco o integratore.",
+          "normalFinding": "HBsAg, anti-HCV e HIV non reattivi.",
+          "isAbnormal": false,
           "price": 22
         },
         "biopsia": {
-          "finding": "Biopsia (osteomidollare o tissutale mirata) nel contesto di DILI grave con ittero — esclusione virale e biopsia se indicata EASL (GASTRO-028). Ittero, elevazione degli enzimi epatici, segni di ansia e stress elevato.",
-          "normalFinding": "Biopsia (osteomidollare o tissutale mirata) nel contesto di DILI grave con ittero — esclusione virale e biopsia se indicata EASL (GASTRO-028). Ittero, elevazione degli enzimi epatici, segni di ansia e stress elevato.",
+          "finding": "Necrosi epatocitaria a ponte, infiltrato misto, colestasi. Quadro di danno tossico, non di epatite autoimmune tipica.",
+          "normalFinding": "Frammenti bioptici senza displasia, neoplasia o microrganismi.",
           "isAbnormal": true,
           "price": 80
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_DILI_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_DILI_Guidelines.pdf.",
+          "finding": "PET-TC non stadia un'epatite tossica: non sostituisce coagulazione e bilirubina.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 900
         },
         "colonscopia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_DILI_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_DILI_Guidelines.pdf.",
+          "finding": "Colonscopia non pertinente all'ittero grave: colon indenne.",
+          "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": false,
           "price": 120
         }
@@ -67,28 +67,34 @@
       "finding": "Ittero evidente, ansia marcata, segni vitali stabili."
     },
     "enzimi-epatici": {
-      "finding": "Indici di citolisi e colestasi (AST, ALT, GGT, FA) nel contesto di DILI grave con ittero — esclusione virale e biopsia se indicata EASL (GASTRO-028). Ittero, elevazione degli enzimi epatici, segni di ansia e stress elevato.",
-      "isAbnormal": true
+      "finding": "AST 890 U/L, ALT 1.240 U/L, GGT 160 U/L, ALP 210 U/L. Epatite acuta grave.",
+      "isAbnormal": true,
+      "normalFinding": "AST 10-35 U/L, ALT 10-40 U/L, GGT 8-40 U/L, ALP 40-130 U/L."
     },
     "bilirubina": {
-      "finding": "Bilirubina (Totale e Frazionata) nel contesto di DILI grave con ittero — esclusione virale e biopsia se indicata EASL (GASTRO-028). Ittero, elevazione degli enzimi epatici, segni di ansia e stress elevato.",
-      "isAbnormal": true
+      "finding": "Bilirubina totale 8,6 mg/dL, diretta 6,2 mg/dL. Ittero marcato.",
+      "isAbnormal": true,
+      "normalFinding": "Bilirubina totale 0,3-1,2 mg/dL, diretta sotto 0,3 mg/dL."
     },
     "hiv-hcv-hbv": {
-      "finding": "Ab anti HIV, HCV, HBV nel contesto di DILI grave con ittero — esclusione virale e biopsia se indicata EASL (GASTRO-028). Ittero, elevazione degli enzimi epatici, segni di ansia e stress elevato.",
-      "isAbnormal": true
+      "finding": "HBsAg, anti-HCV e HIV non reattivi. HAV IgM non reattivo. Il danno resta da farmaco o integratore.",
+      "isAbnormal": false,
+      "normalFinding": "HBsAg, anti-HCV e HIV non reattivi."
     },
     "biopsia": {
-      "finding": "Biopsia (osteomidollare o tissutale mirata) nel contesto di DILI grave con ittero — esclusione virale e biopsia se indicata EASL (GASTRO-028). Ittero, elevazione degli enzimi epatici, segni di ansia e stress elevato.",
-      "isAbnormal": true
+      "finding": "Necrosi epatocitaria a ponte, infiltrato misto, colestasi. Quadro di danno tossico, non di epatite autoimmune tipica.",
+      "isAbnormal": true,
+      "normalFinding": "Frammenti bioptici senza displasia, neoplasia o microrganismi."
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_DILI_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "PET-TC non stadia un'epatite tossica: non sostituisce coagulazione e bilirubina.",
+      "isAbnormal": false,
+      "normalFinding": "PET-TC senza accumuli patologici di FDG."
     },
     "colonscopia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_DILI_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "Colonscopia non pertinente all'ittero grave: colon indenne.",
+      "isAbnormal": false,
+      "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
     }
   },
   "correctSolution": "DILI grave: sospendere subito l'agente, classificare la gravità, ricoverare se ci sono encefalopatia o coagulopatia, sorvegliare l'ittero. Non dimettere un'insufficienza epatica. Non una TC prima della sospensione.",
@@ -104,7 +110,7 @@
   "guidelineRef": "EASL_DILI_Guidelines.pdf",
   "diagnosis": "DILI grave con ittero",
   "pastMedicalHistory": "N. non ha patologie pregresse significative. Non ha mai avuto epatiti virali note e non ha una storia di malattie epatiche nella sua famiglia.",
-  "presentation": "N. si presenta in reparto con ittero evidente e sintomi di ansia. Riferisce di aver notato un ingiallimento della pelle e degli occhi negli ultimi giorni. È molto preoccupata per la sua salute e per le possibili conseguenze della sua condizione. Ha una buona aderenza alle indicazioni mediche e cerca di informarsi il più possibile, ma la sua ansia la porta a sentirsi sopraffatta.",
+  "presentation": "La paziente si presenta in reparto con ittero evidente e sintomi di ansia. Riferisce di aver notato un ingiallimento della pelle e degli occhi negli ultimi giorni. È molto preoccupata per la sua salute e per le possibili conseguenze della sua condizione. Ha una buona aderenza alle indicazioni mediche e cerca di informarsi il più possibile, ma la sua ansia la porta a sentirsi sopraffatta.",
   "redHerrings": [
     "N. ha una storia di uso occasionale di farmaci da banco per il dolore, che ha letto possano causare danni al fegato.",
     "Ha anche avuto un episodio di gastroenterite acuta due settimane fa, che l'ha portata a pensare che i suoi sintomi possano essere legati a quell'episodio.",
@@ -245,28 +251,28 @@
     {
       "examId": "enzimi-epatici",
       "name": "Indici di citolisi e colestasi (AST, ALT, GGT, FA)",
-      "finding": "Indici di citolisi e colestasi (AST, ALT, GGT, FA) nel contesto di DILI grave con ittero — esclusione virale e biopsia se indicata EASL (GASTRO-028). Ittero, elevazione degli enzimi epatici, segni di ansia e stress elevato.",
+      "finding": "AST 890 U/L, ALT 1.240 U/L, GGT 160 U/L, ALP 210 U/L. Epatite acuta grave.",
       "isAbnormal": true,
       "priceEuro": 10
     },
     {
       "examId": "bilirubina",
       "name": "Bilirubina (Totale e Frazionata)",
-      "finding": "Bilirubina (Totale e Frazionata) nel contesto di DILI grave con ittero — esclusione virale e biopsia se indicata EASL (GASTRO-028). Ittero, elevazione degli enzimi epatici, segni di ansia e stress elevato.",
+      "finding": "Bilirubina totale 8,6 mg/dL, diretta 6,2 mg/dL. Ittero marcato.",
       "isAbnormal": true,
       "priceEuro": 6
     },
     {
       "examId": "hiv-hcv-hbv",
       "name": "Ab anti HIV, HCV, HBV",
-      "finding": "Ab anti HIV, HCV, HBV nel contesto di DILI grave con ittero — esclusione virale e biopsia se indicata EASL (GASTRO-028). Ittero, elevazione degli enzimi epatici, segni di ansia e stress elevato.",
-      "isAbnormal": true,
+      "finding": "HBsAg, anti-HCV e HIV non reattivi. HAV IgM non reattivo. Il danno resta da farmaco o integratore.",
+      "isAbnormal": false,
       "priceEuro": 22
     },
     {
       "examId": "biopsia",
       "name": "Biopsia (osteomidollare o tissutale mirata)",
-      "finding": "Biopsia (osteomidollare o tissutale mirata) nel contesto di DILI grave con ittero — esclusione virale e biopsia se indicata EASL (GASTRO-028). Ittero, elevazione degli enzimi epatici, segni di ansia e stress elevato.",
+      "finding": "Necrosi epatocitaria a ponte, infiltrato misto, colestasi. Quadro di danno tossico, non di epatite autoimmune tipica.",
       "isAbnormal": true,
       "priceEuro": 80
     }
@@ -275,7 +281,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_DILI_Guidelines.pdf.",
+      "finding": "PET-TC non stadia un'epatite tossica: non sostituisce coagulazione e bilirubina.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,
@@ -284,7 +290,7 @@
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_DILI_Guidelines.pdf.",
+      "finding": "Colonscopia non pertinente all'ittero grave: colon indenne.",
       "isAbnormal": false,
       "priceEuro": 120,
       "inappropriate": true,

@@ -109,7 +109,7 @@
     {
       "examId": "valutazione-geriatrica",
       "name": "Valutazione Multidimensionale Geriatrica (ADL/IADL/MNA)",
-      "finding": "ADL in calo acuto, ritenzione, rischio cadute se viene sedato. Costo 25 euro.",
+      "finding": "ADL in calo acuto, ritenzione, rischio cadute se viene sedato.",
       "isAbnormal": true,
       "priceEuro": 25
     },
@@ -123,7 +123,7 @@
     {
       "examId": "elettroliti",
       "name": "Elettroliti",
-      "finding": "Sodio 138, potassio 4,1. Non sono il precipitante principale. Costo 6,50 euro.",
+      "finding": "Sodio 138, potassio 4,1. Non sono il precipitante principale.",
       "isAbnormal": false,
       "priceEuro": 6.5
     }
@@ -132,7 +132,7 @@
     {
       "examId": "tc-encefalo",
       "name": "TC Encefalo senza m.d.c.",
-      "finding": "Non indicata: niente caduta, niente sospetto ictus o infezione centrale, niente segno focale. Costo 70 euro.",
+      "finding": "Non indicata: niente caduta, niente sospetto ictus o infezione centrale, niente segno focale.",
       "isAbnormal": false,
       "priceEuro": 70,
       "wasteRationale": "La TC non sospende l'anticolinergico.",
@@ -141,7 +141,7 @@
     {
       "examId": "densitometria-ossea",
       "name": "Densitometria Ossea (MOC)",
-      "finding": "Non indicata in guardia. Costo 35 euro.",
+      "finding": "Non indicata in guardia.",
       "isAbnormal": false,
       "priceEuro": 35,
       "wasteRationale": "La densitometria non cura il delirium.",
@@ -190,32 +190,32 @@
     "advancedExams": {
       "values": {
         "valutazione-geriatrica": {
-          "finding": "ADL in calo acuto, ritenzione, rischio cadute se viene sedato. Costo 25 euro.",
-          "normalFinding": "ADL in calo acuto, ritenzione, rischio cadute se viene sedato. Costo 25 euro.",
+          "finding": "ADL in calo acuto, ritenzione, rischio cadute se viene sedato.",
+          "normalFinding": "ADL 6/6, IADL conservate, MNA sopra 24, rischio cadute basso.",
           "isAbnormal": true,
           "price": 25
         },
         "mmse": {
           "finding": "Da eseguire a risoluzione. Oggi non è interpretabile come demenza. Costo 15 euro se lo si forza durante il delirium.",
-          "normalFinding": "Da eseguire a risoluzione. Oggi non è interpretabile come demenza. Costo 15 euro se lo si forza durante il delirium.",
+          "normalFinding": "MMSE 28-30/30, orientamento e attenzione conservati.",
           "isAbnormal": true,
           "price": 15
         },
         "elettroliti": {
-          "finding": "Sodio 138, potassio 4,1. Non sono il precipitante principale. Costo 6,50 euro.",
-          "normalFinding": "Sodio 138, potassio 4,1. Non sono il precipitante principale. Costo 6,50 euro.",
+          "finding": "Sodio 138, potassio 4,1. Non sono il precipitante principale.",
+          "normalFinding": "Sodio 135-145 mmol/L, potassio 3,5-5,0 mmol/L.",
           "isAbnormal": false,
           "price": 6.5
         },
         "tc-encefalo": {
-          "finding": "Non indicata: niente caduta, niente sospetto ictus o infezione centrale, niente segno focale. Costo 70 euro.",
-          "normalFinding": "Non indicata: niente caduta, niente sospetto ictus o infezione centrale, niente segno focale. Costo 70 euro.",
+          "finding": "Non indicata: niente caduta, niente sospetto ictus o infezione centrale, niente segno focale.",
+          "normalFinding": "TC encefalo senza emorragia, ischemia acuta o effetto massa.",
           "isAbnormal": false,
           "price": 70
         },
         "densitometria-ossea": {
-          "finding": "Non indicata in guardia. Costo 35 euro.",
-          "normalFinding": "Non indicata in guardia. Costo 35 euro.",
+          "finding": "Non indicata in guardia.",
+          "normalFinding": "MOC con T-score del collo femorale superiore a -1,0.",
           "isAbnormal": false,
           "price": 35
         }

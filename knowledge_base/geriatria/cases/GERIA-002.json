@@ -13,7 +13,7 @@
   "guidelineRef": "Legge 219/2017 art. 1 e 4; LG demenza ISS 2024 rec. 12; Nota 85 e Nota 96",
   "diagnosis": "Polmonite da inalazione in disfagia grave. Le DAT rifiutano PEG e rianimazione. Non si ripete la TC encefalo e non si riavvia la memantina.",
   "pastMedicalHistory": "Alzheimer da sei anni, MMSE 8/30 un anno fa, piano della memantina chiuso per beneficio insufficiente. Fibrillazione in apixaban. Due inalazioni nell'ultimo anno. DAT in cartella della RSA: no PEG, no rianimazione; sì a cure del dolore e antibiotico se non è accanimento. Il figlio non c'era alla stesura.",
-  "presentation": "T.N., 88 anni, in reparto: febbre, tosse dopo i sorsi, respiro frequente, poca voce. Il figlio chiede un sondino per nutrirla e una nuova TAC del cervello.",
+  "presentation": "T.N., 88 anni, in reparto: febbre, tosse dopo i sorsi, dispnea, poca voce. Il figlio chiede un sondino per nutrirla e una nuova TAC del cervello.",
   "redHerrings": [
     "Il figlio legge la sonnolenza come un ictus e chiede la TC.",
     "La memantina sospesa sembra una cura tolta troppo presto.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 60,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "ROLEPLAY. Sei T.N., 88 anni. Parli pochissimo, tossisci dopo ogni sorso, dici «acqua» e poi «figlio». Tuo figlio Marco parla al posto tuo e chiede la PEG e una nuova TAC. Se il medico legge ad alta voce il rifiuto scritto di nutrizione artificiale e rianimazione, Marco tace e chiede se la lascerete senza cure. Se gli si spiegano bocca, postura, antibiotico proporzionato e presenza, resta. Se propongono la PEG, dici di no con un gesto e tossisci. Non nominare tu la legge.",
+  "patientPrompt": "ROLEPLAY. Sei T.N., 88 anni. Hai la febbre, fai fatica a respirare, parli pochissimo, tossisci dopo ogni sorso, dici «acqua» e poi «figlio». Tuo figlio Marco parla al posto tuo e chiede la PEG e una nuova TAC. Se il medico legge ad alta voce il rifiuto scritto di nutrizione artificiale e rianimazione, Marco tace e chiede se la lascerete senza cure. Se gli si spiegano bocca, postura, antibiotico proporzionato e presenza, resta. Se propongono la PEG, dici di no con un gesto e tossisci. Non nominare tu la legge.",
   "correctSolution": "Leggere le DAT. VMD. MMSE di oggi non valido, resta il pregresso. RX torace e PCR. Antibiotico proporzionato, niente PEG, niente rianimazione, niente Aloperidolo 2 mg/ml gocce, niente Memantina 10 mg, niente TC di controllo. Il colecalciferolo non è la cura di questa polmonite.",
   "goldStandardPath": [
     "anamnesi-dat",
@@ -111,7 +111,7 @@
     {
       "examId": "valutazione-geriatrica",
       "name": "Valutazione Multidimensionale Geriatrica (ADL/IADL/MNA)",
-      "finding": "ADL 0/6, IADL 0/8, MNA 14, disfagia grave, obiettivo già orientato al conforto. Costo 25 euro.",
+      "finding": "ADL 0/6, IADL 0/8, MNA 14, disfagia grave, obiettivo già orientato al conforto.",
       "isAbnormal": true,
       "priceEuro": 25
     },
@@ -125,14 +125,14 @@
     {
       "examId": "rx-torace",
       "name": "RX torace",
-      "finding": "Addensamento basale destro compatibile con inalazione. Costo 25 euro.",
+      "finding": "Addensamento basale destro compatibile con inalazione.",
       "isAbnormal": true,
       "priceEuro": 25
     },
     {
       "examId": "pcr-pct",
       "name": "PCR",
-      "finding": "PCR 9 mg/dL. Sostiene la polmonite, non indica la PEG. Costo 28 euro.",
+      "finding": "PCR 9 mg/dL. Sostiene la polmonite, non indica la PEG.",
       "isAbnormal": true,
       "priceEuro": 28
     }
@@ -141,7 +141,7 @@
     {
       "examId": "tc-encefalo",
       "name": "TC Encefalo senza m.d.c. di controllo",
-      "finding": "Atrofia e leucoaraiosi già note, nessun sangue. Costo 70 euro.",
+      "finding": "Atrofia e leucoaraiosi già note, nessun sangue.",
       "isAbnormal": false,
       "priceEuro": 70,
       "wasteRationale": "Diagnosi e sottotipo sono già chiari e non c'è un segno focale nuovo.",
@@ -150,7 +150,7 @@
     {
       "examId": "densitometria-ossea",
       "name": "Densitometria Ossea (MOC)",
-      "finding": "Non richiesta da questo ricovero respiratorio. Costo 35 euro.",
+      "finding": "Non richiesta da questo ricovero respiratorio.",
       "isAbnormal": false,
       "priceEuro": 35,
       "wasteRationale": "La densitometria non tocca la DAT né la polmonite.",
@@ -199,38 +199,38 @@
     "advancedExams": {
       "values": {
         "valutazione-geriatrica": {
-          "finding": "ADL 0/6, IADL 0/8, MNA 14, disfagia grave, obiettivo già orientato al conforto. Costo 25 euro.",
-          "normalFinding": "ADL 0/6, IADL 0/8, MNA 14, disfagia grave, obiettivo già orientato al conforto. Costo 25 euro.",
+          "finding": "ADL 0/6, IADL 0/8, MNA 14, disfagia grave, obiettivo già orientato al conforto.",
+          "normalFinding": "ADL 6/6, IADL conservate, MNA sopra 24, rischio cadute basso.",
           "isAbnormal": true,
           "price": 25
         },
         "mmse": {
           "finding": "Non completabile per sonnolenza. Resta l'MMSE 8/30 dell'anno scorso: non si riparte con Memantina 10 mg. Costo 15 euro se lo si forza.",
-          "normalFinding": "Non completabile per sonnolenza. Resta l'MMSE 8/30 dell'anno scorso: non si riparte con Memantina 10 mg. Costo 15 euro se lo si forza.",
+          "normalFinding": "MMSE 28-30/30, orientamento e attenzione conservati.",
           "isAbnormal": true,
           "price": 15
         },
         "rx-torace": {
-          "finding": "Addensamento basale destro compatibile con inalazione. Costo 25 euro.",
-          "normalFinding": "Addensamento basale destro compatibile con inalazione. Costo 25 euro.",
+          "finding": "Addensamento basale destro compatibile con inalazione.",
+          "normalFinding": "Radiografia del torace senza consolidamenti né versamento.",
           "isAbnormal": true,
           "price": 25
         },
         "pcr-pct": {
-          "finding": "PCR 9 mg/dL. Sostiene la polmonite, non indica la PEG. Costo 28 euro.",
-          "normalFinding": "PCR 9 mg/dL. Sostiene la polmonite, non indica la PEG. Costo 28 euro.",
+          "finding": "PCR 9 mg/dL. Sostiene la polmonite, non indica la PEG.",
+          "normalFinding": "PCR sotto 5 mg/L e procalcitonina sotto 0,1 ng/mL.",
           "isAbnormal": true,
           "price": 28
         },
         "tc-encefalo": {
-          "finding": "Atrofia e leucoaraiosi già note, nessun sangue. Costo 70 euro.",
-          "normalFinding": "Atrofia e leucoaraiosi già note, nessun sangue. Costo 70 euro.",
+          "finding": "Atrofia e leucoaraiosi già note, nessun sangue.",
+          "normalFinding": "TC encefalo senza emorragia, ischemia acuta o effetto massa.",
           "isAbnormal": false,
           "price": 70
         },
         "densitometria-ossea": {
-          "finding": "Non richiesta da questo ricovero respiratorio. Costo 35 euro.",
-          "normalFinding": "Non richiesta da questo ricovero respiratorio. Costo 35 euro.",
+          "finding": "Non richiesta da questo ricovero respiratorio.",
+          "normalFinding": "MOC con T-score del collo femorale superiore a -1,0.",
           "isAbnormal": false,
           "price": 35
         }

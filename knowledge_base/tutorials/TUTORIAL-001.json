@@ -41,7 +41,11 @@
       "id": "anamnesi_alimentare",
       "prompt": "Ha mangiato qualcosa di insolito o fuori casa di recente?",
       "critical": true,
-      "expectedKeywords": ["pollo", "fast food", "crudo"],
+      "expectedKeywords": [
+        "pollo",
+        "fast food",
+        "crudo"
+      ],
       "rationale": "Identificare il veicolo dell'infezione alimentare."
     }
   ],
@@ -73,7 +77,7 @@
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
-      "finding": "Leucocitosi neutrofila (WBC 12.500/mmc).",
+      "finding": "Leucociti 12.500/mmc con neutrofilia, Hb 14,2 g/dL, piastrine 230.000/mmc. Leucocitosi da gastroenterite.",
       "isAbnormal": true,
       "isFatal": false,
       "priceEuro": 4.8
@@ -81,7 +85,7 @@
     {
       "examId": "coprocultura",
       "name": "Coprocoltura",
-      "finding": "In corso di processazione. Si attende sviluppo.",
+      "finding": "Coprocoltura seminata: crescita in corso, identificazione non ancora disponibile.",
       "isAbnormal": false,
       "isFatal": false,
       "priceEuro": 25
@@ -91,7 +95,7 @@
     {
       "examId": "tc",
       "name": "TC Addome",
-      "finding": "Non alterazioni di rilievo.",
+      "finding": "TC addome senza aria libera, senza raccolta e senza appendice patologica.",
       "isAbnormal": false,
       "isFatal": false,
       "inappropriate": true,
@@ -115,33 +119,38 @@
     "advancedExams": {
       "values": {
         "emocromo": {
-          "finding": "Leucocitosi neutrofila (WBC 12.500/mmc).",
+          "finding": "Leucociti 12.500/mmc con neutrofilia, Hb 14,2 g/dL, piastrine 230.000/mmc. Leucocitosi da gastroenterite.",
           "isAbnormal": true,
           "price": 4.8,
           "parameters": {
             "wbc": "12.5",
             "neutrofili": "aumentati"
-          }
+          },
+          "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc."
         },
         "coprocultura": {
-          "finding": "In corso di processazione. Si attende sviluppo.",
+          "finding": "Coprocoltura seminata: crescita in corso, identificazione non ancora disponibile.",
           "isAbnormal": false,
-          "price": 25
+          "price": 25,
+          "normalFinding": "Coprocoltura senza crescita di patogeni enterici dopo 72 ore."
         },
         "coprocoltura": {
-          "finding": "In corso di processazione. Si attende sviluppo.",
+          "finding": "Esame colturale delle feci accettato in laboratorio; referto definitivo atteso dopo incubazione.",
           "isAbnormal": false,
-          "price": 25
+          "price": 25,
+          "normalFinding": "Esame colturale delle feci senza Salmonella, Shigella o Campylobacter."
         },
         "tc": {
-          "finding": "Non alterazioni di rilievo.",
+          "finding": "TC addome senza aria libera, senza raccolta e senza appendice patologica.",
           "isAbnormal": false,
-          "price": 120
+          "price": 120,
+          "normalFinding": "TC senza raccolte, masse o aria libera."
         },
         "tc-addome": {
-          "finding": "Non alterazioni di rilievo.",
+          "finding": "Tomografia dell'addome: anse senza livelli idroaerei ostruttivi, pareti non ispessite.",
           "isAbnormal": false,
-          "price": 120
+          "price": 120,
+          "normalFinding": "TC addome senza versamento, perforazione o ispessimenti di parete."
         }
       }
     }

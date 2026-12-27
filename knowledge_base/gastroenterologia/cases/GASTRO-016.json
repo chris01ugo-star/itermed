@@ -18,26 +18,26 @@
     "advancedExams": {
       "values": {
         "emocromo": {
-          "finding": "Emocromo completo con formula nel contesto di MRGE con uso prolungato di IPP — appropriatezza Nota AIFA N01 e Lyon (GASTRO-016). Nessuna anomalia evidente all'esame fisico, ma necessità di esami strumentali per una valutazione completa.",
-          "normalFinding": "Emocromo completo con formula nel contesto di MRGE con uso prolungato di IPP — appropriatezza Nota AIFA N01 e Lyon (GASTRO-016). Nessuna anomalia evidente all'esame fisico, ma necessità di esami strumentali per una valutazione completa.",
-          "isAbnormal": true,
+          "finding": "Hb 13,6 g/dL, leucociti 5.900/mmc, piastrine 245.000/mmc. Nessuna anemia da uso cronico di IPP.",
+          "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
+          "isAbnormal": false,
           "price": 4.5
         },
         "egds": {
-          "finding": "Esofagogastroduodenoscopia (EGDS) nel contesto di MRGE con uso prolungato di IPP — appropriatezza Nota AIFA N01 e Lyon (GASTRO-016). Nessuna anomalia evidente all'esame fisico, ma necessità di esami strumentali per una valutazione completa.",
-          "normalFinding": "Esofagogastroduodenoscopia (EGDS) nel contesto di MRGE con uso prolungato di IPP — appropriatezza Nota AIFA N01 e Lyon (GASTRO-016). Nessuna anomalia evidente all'esame fisico, ma necessità di esami strumentali per una valutazione completa.",
-          "isAbnormal": true,
+          "finding": "Esofago senza erosioni in corso di IPP, linea Z regolare. Stomaco senza atrofia evidente. Quadro da rivalutare dopo sospensione.",
+          "normalFinding": "Esofago, stomaco e duodeno senza lesioni sanguinanti, ulcere o varici.",
+          "isAbnormal": false,
           "price": 90
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Lyon_Consensus_GERD_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Lyon_Consensus_GERD_Guidelines.pdf.",
+          "finding": "PET-TC non serve a decidere se sospendere un IPP: nessun accumulo.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 900
         },
         "colonscopia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Lyon_Consensus_GERD_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Lyon_Consensus_GERD_Guidelines.pdf.",
+          "finding": "Colonscopia non indicata per la sola terapia antiacida prolungata: colon indenne.",
+          "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": false,
           "price": 120
         }
@@ -53,20 +53,24 @@
       "finding": "Paziente in buone condizioni generali, senza segni di distress respiratorio o addominale acuto."
     },
     "emocromo": {
-      "finding": "Emocromo completo con formula nel contesto di MRGE con uso prolungato di IPP — appropriatezza Nota AIFA N01 e Lyon (GASTRO-016). Nessuna anomalia evidente all'esame fisico, ma necessità di esami strumentali per una valutazione completa.",
-      "isAbnormal": true
+      "finding": "Hb 13,6 g/dL, leucociti 5.900/mmc, piastrine 245.000/mmc. Nessuna anemia da uso cronico di IPP.",
+      "isAbnormal": false,
+      "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc."
     },
     "egds": {
-      "finding": "Esofagogastroduodenoscopia (EGDS) nel contesto di MRGE con uso prolungato di IPP — appropriatezza Nota AIFA N01 e Lyon (GASTRO-016). Nessuna anomalia evidente all'esame fisico, ma necessità di esami strumentali per una valutazione completa.",
-      "isAbnormal": true
+      "finding": "Esofago senza erosioni in corso di IPP, linea Z regolare. Stomaco senza atrofia evidente. Quadro da rivalutare dopo sospensione.",
+      "isAbnormal": false,
+      "normalFinding": "Esofago, stomaco e duodeno senza lesioni sanguinanti, ulcere o varici."
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Lyon_Consensus_GERD_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "PET-TC non serve a decidere se sospendere un IPP: nessun accumulo.",
+      "isAbnormal": false,
+      "normalFinding": "PET-TC senza accumuli patologici di FDG."
     },
     "colonscopia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Lyon_Consensus_GERD_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "Colonscopia non indicata per la sola terapia antiacida prolungata: colon indenne.",
+      "isAbnormal": false,
+      "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
     }
   },
   "correctSolution": "IPP da molti mesi per sintomi che erano tipici: Nota N01, il primo ciclo è 4-8 settimane poi stop o al bisogno. Il mantenimento solo se le recidive sono frequenti, i sintomi tornano alla sospensione o c'è malattia complicata, al dosaggio minimo, rivalutato ogni 6-12 mesi. Lyon: prima di un mantenimento lungo in chi non ha una diagnosi conclusiva serve il test.",
@@ -82,7 +86,7 @@
   "guidelineRef": "Lyon_Consensus_GERD_Guidelines.pdf",
   "diagnosis": "MRGE con uso prolungato di IPP",
   "pastMedicalHistory": "Nessuna patologia pregressa significativa, non fuma e consuma alcol occasionalmente.",
-  "presentation": "M. riferisce di avere sintomi di reflusso gastroesofageo, ma non ha mai effettuato esami specifici per confermare la diagnosi. È preoccupata per gli effetti a lungo termine dell'uso degli IPP e desidera sapere se è necessario continuare il trattamento. Inoltre, è difensiva riguardo alla sua decisione di auto-medicarsi e ha bisogno di rassicurazioni.",
+  "presentation": "La paziente riferisce di avere sintomi di reflusso gastroesofageo, ma non ha mai effettuato esami specifici per confermare la diagnosi. È preoccupata per gli effetti a lungo termine dell'uso degli IPP e desidera sapere se è necessario continuare il trattamento. Inoltre, è difensiva riguardo alla sua decisione di auto-medicarsi e ha bisogno di rassicurazioni.",
   "redHerrings": [
     "M. ha avuto episodi di reflusso acido, ma non ha mai avuto difficoltà a deglutire.",
     "Riferisce di avere occasionali dolori addominali, ma non sono mai stati associati a nausea o vomito.",
@@ -221,15 +225,15 @@
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
-      "finding": "Emocromo completo con formula nel contesto di MRGE con uso prolungato di IPP — appropriatezza Nota AIFA N01 e Lyon (GASTRO-016). Nessuna anomalia evidente all'esame fisico, ma necessità di esami strumentali per una valutazione completa.",
-      "isAbnormal": true,
+      "finding": "Hb 13,6 g/dL, leucociti 5.900/mmc, piastrine 245.000/mmc. Nessuna anemia da uso cronico di IPP.",
+      "isAbnormal": false,
       "priceEuro": 4.5
     },
     {
       "examId": "egds",
       "name": "Esofagogastroduodenoscopia (EGDS)",
-      "finding": "Esofagogastroduodenoscopia (EGDS) nel contesto di MRGE con uso prolungato di IPP — appropriatezza Nota AIFA N01 e Lyon (GASTRO-016). Nessuna anomalia evidente all'esame fisico, ma necessità di esami strumentali per una valutazione completa.",
-      "isAbnormal": true,
+      "finding": "Esofago senza erosioni in corso di IPP, linea Z regolare. Stomaco senza atrofia evidente. Quadro da rivalutare dopo sospensione.",
+      "isAbnormal": false,
       "priceEuro": 90
     }
   ],
@@ -237,7 +241,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Lyon_Consensus_GERD_Guidelines.pdf.",
+      "finding": "PET-TC non serve a decidere se sospendere un IPP: nessun accumulo.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,
@@ -246,7 +250,7 @@
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Lyon_Consensus_GERD_Guidelines.pdf.",
+      "finding": "Colonscopia non indicata per la sola terapia antiacida prolungata: colon indenne.",
       "isAbnormal": false,
       "priceEuro": 120,
       "inappropriate": true,

@@ -112,28 +112,28 @@
     {
       "examId": "valutazione-geriatrica",
       "name": "Valutazione Multidimensionale Geriatrica (ADL/IADL/MNA)",
-      "finding": "ADL 2/6 nell'acuto, IADL dipendenti, MNA 18, rischio cadute alto per benzodiazepina. Costo 25 euro.",
+      "finding": "ADL 2/6 nell'acuto, IADL dipendenti, MNA 18, rischio cadute alto per benzodiazepina.",
       "isAbnormal": true,
       "priceEuro": 25
     },
     {
       "examId": "mmse",
       "name": "Mini-Mental State Examination (MMSE)",
-      "finding": "Al quarto giorno, a delirium risolto: 23/30. Non andava fatto durante l'agitazione e non autorizza il Donepezil 5 mg. Costo 15 euro.",
+      "finding": "Al quarto giorno, a delirium risolto: 23/30. Non andava fatto durante l'agitazione e non autorizza il Donepezil 5 mg.",
       "isAbnormal": true,
       "priceEuro": 15
     },
     {
       "examId": "urine-sed",
       "name": "Esame urine",
-      "finding": "Leucocituria lieve, nitriti negativi. Non è la causa unica. Costo 6 euro.",
+      "finding": "Leucocituria lieve, nitriti negativi. Non è la causa unica.",
       "isAbnormal": false,
       "priceEuro": 6
     },
     {
       "examId": "elettroliti",
       "name": "Elettroliti",
-      "finding": "Sodio 132 mmol/L, potassio 3,6. Contribuisce, non spiega da solo. Costo 6,50 euro.",
+      "finding": "Sodio 132 mmol/L, potassio 3,6. Contribuisce, non spiega da solo.",
       "isAbnormal": true,
       "priceEuro": 6.5
     }
@@ -142,7 +142,7 @@
     {
       "examId": "tc-encefalo",
       "name": "TC Encefalo senza m.d.c. ripetuta",
-      "finding": "Seconda TC ancora negativa, identica a quella dopo la caduta. Costo 70 euro.",
+      "finding": "Seconda TC ancora negativa, identica a quella dopo la caduta.",
       "isAbnormal": false,
       "priceEuro": 70,
       "wasteRationale": "Senza un segno focale nuovo la TC non si ripete: 70 euro che non cambiano la cura.",
@@ -151,7 +151,7 @@
     {
       "examId": "densitometria-ossea",
       "name": "Densitometria Ossea (MOC) in acuto",
-      "finding": "T-score non decide il delirium di questa notte. Costo 35 euro.",
+      "finding": "T-score non decide il delirium di questa notte.",
       "isAbnormal": true,
       "priceEuro": 35,
       "wasteRationale": "La densitometria nell'agitazione acuta non evita la contenzione.",
@@ -210,38 +210,38 @@
     "advancedExams": {
       "values": {
         "valutazione-geriatrica": {
-          "finding": "ADL 2/6 nell'acuto, IADL dipendenti, MNA 18, rischio cadute alto per benzodiazepina. Costo 25 euro.",
-          "normalFinding": "ADL 2/6 nell'acuto, IADL dipendenti, MNA 18, rischio cadute alto per benzodiazepina. Costo 25 euro.",
+          "finding": "ADL 2/6 nell'acuto, IADL dipendenti, MNA 18, rischio cadute alto per benzodiazepina.",
+          "normalFinding": "ADL 6/6, IADL conservate, MNA sopra 24, rischio cadute basso.",
           "isAbnormal": true,
           "price": 25
         },
         "mmse": {
-          "finding": "Al quarto giorno, a delirium risolto: 23/30. Non andava fatto durante l'agitazione e non autorizza il Donepezil 5 mg. Costo 15 euro.",
-          "normalFinding": "Al quarto giorno, a delirium risolto: 23/30. Non andava fatto durante l'agitazione e non autorizza il Donepezil 5 mg. Costo 15 euro.",
+          "finding": "Al quarto giorno, a delirium risolto: 23/30. Non andava fatto durante l'agitazione e non autorizza il Donepezil 5 mg.",
+          "normalFinding": "MMSE 28-30/30, orientamento e attenzione conservati.",
           "isAbnormal": true,
           "price": 15
         },
         "urine-sed": {
-          "finding": "Leucocituria lieve, nitriti negativi. Non è la causa unica. Costo 6 euro.",
-          "normalFinding": "Leucocituria lieve, nitriti negativi. Non è la causa unica. Costo 6 euro.",
+          "finding": "Leucocituria lieve, nitriti negativi. Non è la causa unica.",
+          "normalFinding": "Urine senza leucociti, nitriti o batteri.",
           "isAbnormal": false,
           "price": 6
         },
         "elettroliti": {
-          "finding": "Sodio 132 mmol/L, potassio 3,6. Contribuisce, non spiega da solo. Costo 6,50 euro.",
-          "normalFinding": "Sodio 132 mmol/L, potassio 3,6. Contribuisce, non spiega da solo. Costo 6,50 euro.",
+          "finding": "Sodio 132 mmol/L, potassio 3,6. Contribuisce, non spiega da solo.",
+          "normalFinding": "Sodio 135-145 mmol/L, potassio 3,5-5,0 mmol/L.",
           "isAbnormal": true,
           "price": 6.5
         },
         "tc-encefalo": {
-          "finding": "Seconda TC ancora negativa, identica a quella dopo la caduta. Costo 70 euro.",
-          "normalFinding": "Seconda TC ancora negativa, identica a quella dopo la caduta. Costo 70 euro.",
+          "finding": "Seconda TC ancora negativa, identica a quella dopo la caduta.",
+          "normalFinding": "TC encefalo senza emorragia, ischemia acuta o effetto massa.",
           "isAbnormal": false,
           "price": 70
         },
         "densitometria-ossea": {
-          "finding": "T-score non decide il delirium di questa notte. Costo 35 euro.",
-          "normalFinding": "T-score non decide il delirium di questa notte. Costo 35 euro.",
+          "finding": "T-score non decide il delirium di questa notte.",
+          "normalFinding": "MOC con T-score del collo femorale superiore a -1,0.",
           "isAbnormal": true,
           "price": 35
         }

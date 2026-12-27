@@ -1,6 +1,6 @@
 {
   "title": "Uomo 67 anni con alterazione dell'alvo e calo ponderale",
-  "description": "G. è un uomo di 67 anni che si presenta con una preoccupazione per la presenza di sangue occulto nelle feci. Ha una storia familiare di cancro al colon, avendo perso il padre a causa di questa malattia. È ansioso riguardo alla sua condizione e teme di avere una malattia simile. Nonostante l'ansia, ha dimostrato di seguire le indicazioni mediche in modo adeguato. La sua rete di supporto è buona, ma la preoccupazione per la salute lo tiene sveglio la notte.",
+  "description": "Il paziente è un uomo di 67 anni che si presenta con una preoccupazione per la presenza di sangue occulto nelle feci. Ha una storia familiare di cancro al colon, avendo perso il padre a causa di questa malattia. È ansioso riguardo alla sua condizione e teme di avere una malattia simile. Nonostante l'ansia, ha dimostrato di seguire le indicazioni mediche in modo adeguato. La sua rete di supporto è buona, ma la preoccupazione per la salute lo tiene sveglio la notte.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "colonscopia",
@@ -19,32 +19,32 @@
     "advancedExams": {
       "values": {
         "colonscopia": {
-          "finding": "Colonscopia nel contesto di Neoplasia del colon-retto — colonscopia e staging ESMO (GASTRO-023). Sangue occulto positivo nelle feci, nessun altro reperto anomalo evidente all'esame obiettivo.",
-          "normalFinding": "Colonscopia nel contesto di Neoplasia del colon-retto — colonscopia e staging ESMO (GASTRO-023). Sangue occulto positivo nelle feci, nessun altro reperto anomalo evidente all'esame obiettivo.",
+          "finding": "Lesione vegetante del sigma, stenosante ma superabile, sanguinante al contatto. Biopsie multiple.",
+          "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": true,
           "price": 120
         },
         "biopsia": {
-          "finding": "Biopsia (osteomidollare o tissutale mirata) nel contesto di Neoplasia del colon-retto — colonscopia e staging ESMO (GASTRO-023). Sangue occulto positivo nelle feci, nessun altro reperto anomalo evidente all'esame obiettivo.",
-          "normalFinding": "Biopsia (osteomidollare o tissutale mirata) nel contesto di Neoplasia del colon-retto — colonscopia e staging ESMO (GASTRO-023). Sangue occulto positivo nelle feci, nessun altro reperto anomalo evidente all'esame obiettivo.",
+          "finding": "Adenocarcinoma intestinale moderatamente differenziato. Frammenti vitali sufficienti.",
+          "normalFinding": "Frammenti bioptici senza displasia, neoplasia o microrganismi.",
           "isAbnormal": true,
           "price": 80
         },
         "cea": {
-          "finding": "CEA nel contesto di Neoplasia del colon-retto — colonscopia e staging ESMO (GASTRO-023). Sangue occulto positivo nelle feci, nessun altro reperto anomalo evidente all'esame obiettivo.",
-          "normalFinding": "CEA nel contesto di Neoplasia del colon-retto — colonscopia e staging ESMO (GASTRO-023). Sangue occulto positivo nelle feci, nessun altro reperto anomalo evidente all'esame obiettivo.",
+          "finding": "CEA 28 ng/mL. Marcatore elevato, utile al follow-up, non diagnostico da solo.",
+          "normalFinding": "CEA sotto 5 ng/mL.",
           "isAbnormal": true,
           "price": 18
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Colorectal_Cancer_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Colorectal_Cancer_Guidelines.pdf.",
+          "finding": "PET-TC non è il primo esame prima dell'istologia: la colonscopia ha già la lesione.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 900
         },
         "moc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Colorectal_Cancer_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Colorectal_Cancer_Guidelines.pdf.",
+          "finding": "MOC non pertinente al sospetto di neoplasia colica: T-score -1,1.",
+          "normalFinding": "Densitometria con T-score superiore a -1,0.",
           "isAbnormal": false,
           "price": 40
         }
@@ -60,24 +60,29 @@
       "finding": "Esame obiettivo addominale senza segni di rigidità o dolore acuto. Nessuna massa palpabile. Segni vitali stabili."
     },
     "colonscopia": {
-      "finding": "Colonscopia nel contesto di Neoplasia del colon-retto — colonscopia e staging ESMO (GASTRO-023). Sangue occulto positivo nelle feci, nessun altro reperto anomalo evidente all'esame obiettivo.",
-      "isAbnormal": true
+      "finding": "Lesione vegetante del sigma, stenosante ma superabile, sanguinante al contatto. Biopsie multiple.",
+      "isAbnormal": true,
+      "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
     },
     "biopsia": {
-      "finding": "Biopsia (osteomidollare o tissutale mirata) nel contesto di Neoplasia del colon-retto — colonscopia e staging ESMO (GASTRO-023). Sangue occulto positivo nelle feci, nessun altro reperto anomalo evidente all'esame obiettivo.",
-      "isAbnormal": true
+      "finding": "Adenocarcinoma intestinale moderatamente differenziato. Frammenti vitali sufficienti.",
+      "isAbnormal": true,
+      "normalFinding": "Frammenti bioptici senza displasia, neoplasia o microrganismi."
     },
     "cea": {
-      "finding": "CEA nel contesto di Neoplasia del colon-retto — colonscopia e staging ESMO (GASTRO-023). Sangue occulto positivo nelle feci, nessun altro reperto anomalo evidente all'esame obiettivo.",
-      "isAbnormal": true
+      "finding": "CEA 28 ng/mL. Marcatore elevato, utile al follow-up, non diagnostico da solo.",
+      "isAbnormal": true,
+      "normalFinding": "CEA sotto 5 ng/mL."
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Colorectal_Cancer_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "PET-TC non è il primo esame prima dell'istologia: la colonscopia ha già la lesione.",
+      "isAbnormal": false,
+      "normalFinding": "PET-TC senza accumuli patologici di FDG."
     },
     "moc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Colorectal_Cancer_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "MOC non pertinente al sospetto di neoplasia colica: T-score -1,1.",
+      "isAbnormal": false,
+      "normalFinding": "Densitometria con T-score superiore a -1,0."
     }
   },
   "correctSolution": "Sospetto di carcinoma del colon-retto, nel perimetro del documento ESMO sul metastatico: istologia prima di qualunque terapia antitumorale, biopsia in genere entro 2 settimane, TC con contrasto di torace, addome e pelvi per la stadiazione. Non una scintigrafia corporea al posto della biopsia.",
@@ -93,7 +98,7 @@
   "guidelineRef": "ESMO_Colorectal_Cancer_Guidelines.pdf",
   "diagnosis": "Sospetto di neoplasia del colon-retto",
   "pastMedicalHistory": "Nessuna patologia pregressa significativa, non fuma e non consuma alcol.",
-  "presentation": "G. riferisce di aver notato sangue occulto nelle feci negli ultimi mesi. Ha paura di avere un cancro al colon, soprattutto dopo aver perso il padre per la stessa malattia. È molto ansioso e ha difficoltà a dormire, il che aumenta il suo stress. Ha fatto ricerche online, ma questo ha solo aumentato la sua ansia. È determinato a seguire il percorso diagnostico proposto dal medico.",
+  "presentation": "Il paziente riferisce di aver notato sangue occulto nelle feci negli ultimi mesi. Ha paura di avere un cancro al colon, soprattutto dopo aver perso il padre per la stessa malattia. È molto ansioso e ha difficoltà a dormire, il che aumenta il suo stress. Ha fatto ricerche online, ma questo ha solo aumentato la sua ansia. È determinato a seguire il percorso diagnostico proposto dal medico.",
   "redHerrings": [
     "G. ha avuto episodi di stitichezza, che lo preoccupano ma non sono necessariamente indicativi di una neoplasia.",
     "Ha anche notato un leggero cambiamento nell'appetito, ma non ha perso peso significativo.",
@@ -233,21 +238,21 @@
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Colonscopia nel contesto di Neoplasia del colon-retto — colonscopia e staging ESMO (GASTRO-023). Sangue occulto positivo nelle feci, nessun altro reperto anomalo evidente all'esame obiettivo.",
+      "finding": "Lesione vegetante del sigma, stenosante ma superabile, sanguinante al contatto. Biopsie multiple.",
       "isAbnormal": true,
       "priceEuro": 120
     },
     {
       "examId": "biopsia",
       "name": "Biopsia (osteomidollare o tissutale mirata)",
-      "finding": "Biopsia (osteomidollare o tissutale mirata) nel contesto di Neoplasia del colon-retto — colonscopia e staging ESMO (GASTRO-023). Sangue occulto positivo nelle feci, nessun altro reperto anomalo evidente all'esame obiettivo.",
+      "finding": "Adenocarcinoma intestinale moderatamente differenziato. Frammenti vitali sufficienti.",
       "isAbnormal": true,
       "priceEuro": 80
     },
     {
       "examId": "cea",
       "name": "CEA",
-      "finding": "CEA nel contesto di Neoplasia del colon-retto — colonscopia e staging ESMO (GASTRO-023). Sangue occulto positivo nelle feci, nessun altro reperto anomalo evidente all'esame obiettivo.",
+      "finding": "CEA 28 ng/mL. Marcatore elevato, utile al follow-up, non diagnostico da solo.",
       "isAbnormal": true,
       "priceEuro": 18
     }
@@ -256,7 +261,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Colorectal_Cancer_Guidelines.pdf.",
+      "finding": "PET-TC non è il primo esame prima dell'istologia: la colonscopia ha già la lesione.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,
@@ -265,7 +270,7 @@
     {
       "examId": "moc",
       "name": "MOC (DEXA)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Colorectal_Cancer_Guidelines.pdf.",
+      "finding": "MOC non pertinente al sospetto di neoplasia colica: T-score -1,1.",
       "isAbnormal": false,
       "priceEuro": 40,
       "inappropriate": true,

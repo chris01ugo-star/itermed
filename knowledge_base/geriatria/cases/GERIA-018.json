@@ -109,7 +109,7 @@
     {
       "examId": "valutazione-geriatrica",
       "name": "Valutazione Multidimensionale Geriatrica (ADL/IADL/MNA)",
-      "finding": "ADL in calo acuto, catetere, febbre. Costo 25 euro.",
+      "finding": "ADL in calo acuto, catetere, febbre.",
       "isAbnormal": true,
       "priceEuro": 25
     },
@@ -123,14 +123,14 @@
     {
       "examId": "urine-sed",
       "name": "Esame urine",
-      "finding": "Leucocituria e nitriti positivi. Costo 6 euro.",
+      "finding": "Leucocituria e nitriti positivi.",
       "isAbnormal": true,
       "priceEuro": 6
     },
     {
       "examId": "pcr-pct",
       "name": "PCR",
-      "finding": "PCR 8 mg/dL. Costo 28 euro.",
+      "finding": "PCR 8 mg/dL.",
       "isAbnormal": true,
       "priceEuro": 28
     }
@@ -139,7 +139,7 @@
     {
       "examId": "tc-encefalo",
       "name": "TC Encefalo senza m.d.c.",
-      "finding": "Non indicata. Costo 70 euro.",
+      "finding": "Non indicata.",
       "isAbnormal": false,
       "priceEuro": 70,
       "wasteRationale": "La TC non toglie il catetere.",
@@ -148,7 +148,7 @@
     {
       "examId": "densitometria-ossea",
       "name": "Densitometria Ossea (MOC)",
-      "finding": "Non indicata. Costo 35 euro.",
+      "finding": "Non indicata.",
       "isAbnormal": false,
       "priceEuro": 35,
       "wasteRationale": "La densitometria non cura l'infezione.",
@@ -197,38 +197,38 @@
     "advancedExams": {
       "values": {
         "valutazione-geriatrica": {
-          "finding": "ADL in calo acuto, catetere, febbre. Costo 25 euro.",
-          "normalFinding": "ADL in calo acuto, catetere, febbre. Costo 25 euro.",
+          "finding": "ADL in calo acuto, catetere, febbre.",
+          "normalFinding": "ADL 6/6, IADL conservate, MNA sopra 24, rischio cadute basso.",
           "isAbnormal": true,
           "price": 25
         },
         "mmse": {
           "finding": "Non valido oggi. A risoluzione 25/30. Costo 15 euro se forzato nel delirium.",
-          "normalFinding": "Non valido oggi. A risoluzione 25/30. Costo 15 euro se forzato nel delirium.",
+          "normalFinding": "MMSE 28-30/30, orientamento e attenzione conservati.",
           "isAbnormal": true,
           "price": 15
         },
         "urine-sed": {
-          "finding": "Leucocituria e nitriti positivi. Costo 6 euro.",
-          "normalFinding": "Leucocituria e nitriti positivi. Costo 6 euro.",
+          "finding": "Leucocituria e nitriti positivi.",
+          "normalFinding": "Urine senza leucociti, nitriti o batteri.",
           "isAbnormal": true,
           "price": 6
         },
         "pcr-pct": {
-          "finding": "PCR 8 mg/dL. Costo 28 euro.",
-          "normalFinding": "PCR 8 mg/dL. Costo 28 euro.",
+          "finding": "PCR 8 mg/dL.",
+          "normalFinding": "PCR sotto 5 mg/L e procalcitonina sotto 0,1 ng/mL.",
           "isAbnormal": true,
           "price": 28
         },
         "tc-encefalo": {
-          "finding": "Non indicata. Costo 70 euro.",
-          "normalFinding": "Non indicata. Costo 70 euro.",
+          "finding": "Non indicata.",
+          "normalFinding": "TC encefalo senza emorragia, ischemia acuta o effetto massa.",
           "isAbnormal": false,
           "price": 70
         },
         "densitometria-ossea": {
-          "finding": "Non indicata. Costo 35 euro.",
-          "normalFinding": "Non indicata. Costo 35 euro.",
+          "finding": "Non indicata.",
+          "normalFinding": "MOC con T-score del collo femorale superiore a -1,0.",
           "isAbnormal": false,
           "price": 35
         }

@@ -109,14 +109,14 @@
     {
       "examId": "tc-encefalo",
       "name": "TC Encefalo senza m.d.c.",
-      "finding": "Ipodesità vascolare recente compatibile con ischemia. Nessun sangue. Costo 70 euro. Indicata per il segno focale.",
+      "finding": "Ipodesità vascolare recente compatibile con ischemia. Nessun sangue. Indicata per il segno focale.",
       "isAbnormal": true,
       "priceEuro": 70
     },
     {
       "examId": "valutazione-geriatrica",
       "name": "Valutazione Multidimensionale Geriatrica (ADL/IADL/MNA)",
-      "finding": "ADL crollate nell'ultima ora, rischio allettamento. Costo 25 euro.",
+      "finding": "ADL crollate nell'ultima ora, rischio allettamento.",
       "isAbnormal": true,
       "priceEuro": 25
     },
@@ -130,7 +130,7 @@
     {
       "examId": "elettroliti",
       "name": "Elettroliti",
-      "finding": "Sodio 132 mmol/L. Contribuisce al delirium, non spiega l'emiparesi. Costo 6,50 euro.",
+      "finding": "Sodio 132 mmol/L. Contribuisce al delirium, non spiega l'emiparesi.",
       "isAbnormal": true,
       "priceEuro": 6.5
     }
@@ -139,7 +139,7 @@
     {
       "examId": "densitometria-ossea",
       "name": "Densitometria Ossea (MOC)",
-      "finding": "Non indicata nel deficit focale acuto. Costo 35 euro.",
+      "finding": "Non indicata nel deficit focale acuto.",
       "isAbnormal": false,
       "priceEuro": 35,
       "wasteRationale": "La densitometria non sostituisce la TC encefalo.",
@@ -188,32 +188,32 @@
     "advancedExams": {
       "values": {
         "tc-encefalo": {
-          "finding": "Ipodesità vascolare recente compatibile con ischemia. Nessun sangue. Costo 70 euro. Indicata per il segno focale.",
-          "normalFinding": "Ipodesità vascolare recente compatibile con ischemia. Nessun sangue. Costo 70 euro. Indicata per il segno focale.",
+          "finding": "Ipodesità vascolare recente compatibile con ischemia. Nessun sangue. Indicata per il segno focale.",
+          "normalFinding": "TC encefalo senza emorragia, ischemia acuta o effetto massa.",
           "isAbnormal": true,
           "price": 70
         },
         "valutazione-geriatrica": {
-          "finding": "ADL crollate nell'ultima ora, rischio allettamento. Costo 25 euro.",
-          "normalFinding": "ADL crollate nell'ultima ora, rischio allettamento. Costo 25 euro.",
+          "finding": "ADL crollate nell'ultima ora, rischio allettamento.",
+          "normalFinding": "ADL 6/6, IADL conservate, MNA sopra 24, rischio cadute basso.",
           "isAbnormal": true,
           "price": 25
         },
         "mmse": {
           "finding": "Non valido durante afasia e inattenzione. Da ripetere a risoluzione. Costo 15 euro se forzato ora.",
-          "normalFinding": "Non valido durante afasia e inattenzione. Da ripetere a risoluzione. Costo 15 euro se forzato ora.",
+          "normalFinding": "MMSE 28-30/30, orientamento e attenzione conservati.",
           "isAbnormal": true,
           "price": 15
         },
         "elettroliti": {
-          "finding": "Sodio 132 mmol/L. Contribuisce al delirium, non spiega l'emiparesi. Costo 6,50 euro.",
-          "normalFinding": "Sodio 132 mmol/L. Contribuisce al delirium, non spiega l'emiparesi. Costo 6,50 euro.",
+          "finding": "Sodio 132 mmol/L. Contribuisce al delirium, non spiega l'emiparesi.",
+          "normalFinding": "Sodio 135-145 mmol/L, potassio 3,5-5,0 mmol/L.",
           "isAbnormal": true,
           "price": 6.5
         },
         "densitometria-ossea": {
-          "finding": "Non indicata nel deficit focale acuto. Costo 35 euro.",
-          "normalFinding": "Non indicata nel deficit focale acuto. Costo 35 euro.",
+          "finding": "Non indicata nel deficit focale acuto.",
+          "normalFinding": "MOC con T-score del collo femorale superiore a -1,0.",
           "isAbnormal": false,
           "price": 35
         }

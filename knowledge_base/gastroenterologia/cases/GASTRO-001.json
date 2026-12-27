@@ -21,38 +21,38 @@
     "advancedExams": {
       "values": {
         "emocromo": {
-          "finding": "Emocromo completo con formula nel contesto di Emorragia digestiva alta acuta (UGIB) — stratificazione e EGDS urgente ESGE (GASTRO-001). Tachicardia, ipotensione, pallore, segni di emorragia attiva.",
-          "normalFinding": "Emocromo completo con formula nel contesto di Emorragia digestiva alta acuta (UGIB) — stratificazione e EGDS urgente ESGE (GASTRO-001). Tachicardia, ipotensione, pallore, segni di emorragia attiva.",
+          "finding": "Hb 8,1 g/dL, Ht 25%, MCV 88 fL, leucociti 11.200/mmc, piastrine 198.000/mmc. Anemia acuta da perdita.",
+          "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
           "isAbnormal": true,
           "price": 4.5
         },
         "pt-ptt-inr": {
-          "finding": "Coagulazione (PT, PTT, INR) nel contesto di Emorragia digestiva alta acuta (UGIB) — stratificazione e EGDS urgente ESGE (GASTRO-001). Tachicardia, ipotensione, pallore, segni di emorragia attiva.",
-          "normalFinding": "Coagulazione (PT, PTT, INR) nel contesto di Emorragia digestiva alta acuta (UGIB) — stratificazione e EGDS urgente ESGE (GASTRO-001). Tachicardia, ipotensione, pallore, segni di emorragia attiva.",
-          "isAbnormal": true,
+          "finding": "INR 1,1, PT 86%, PTT 32 secondi. Coagulazione sufficiente per l'emostasi endoscopica.",
+          "normalFinding": "INR 0,8-1,2, PT 70-120%, PTT 25-35 secondi.",
+          "isAbnormal": false,
           "price": 8
         },
         "gruppo-rh": {
-          "finding": "Gruppo sanguigno e fattore Rh nel contesto di Emorragia digestiva alta acuta (UGIB) — stratificazione e EGDS urgente ESGE (GASTRO-001). Tachicardia, ipotensione, pallore, segni di emorragia attiva.",
-          "normalFinding": "Gruppo sanguigno e fattore Rh nel contesto di Emorragia digestiva alta acuta (UGIB) — stratificazione e EGDS urgente ESGE (GASTRO-001). Tachicardia, ipotensione, pallore, segni di emorragia attiva.",
-          "isAbnormal": true,
+          "finding": "Gruppo 0 Rh positivo. Ricerca anticorpi irregolari assente. Due unità da riservare.",
+          "normalFinding": "Referto di gruppo e Rh senza anticorpi irregolari, da confrontare prima della trasfusione.",
+          "isAbnormal": false,
           "price": 12
         },
         "egds": {
-          "finding": "Esofagogastroduodenoscopia (EGDS) nel contesto di Emorragia digestiva alta acuta (UGIB) — stratificazione e EGDS urgente ESGE (GASTRO-001). Tachicardia, ipotensione, pallore, segni di emorragia attiva.",
-          "normalFinding": "Esofagogastroduodenoscopia (EGDS) nel contesto di Emorragia digestiva alta acuta (UGIB) — stratificazione e EGDS urgente ESGE (GASTRO-001). Tachicardia, ipotensione, pallore, segni di emorragia attiva.",
+          "finding": "Ulcera duodenale Forrest Ib con sanguinamento a nappo. Emostasi con adrenalina e clip. Stomaco senza varici.",
+          "normalFinding": "Esofago, stomaco e duodeno senza lesioni sanguinanti, ulcere o varici.",
           "isAbnormal": true,
           "price": 90
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESGE_2022_Upper_GI_Bleeding.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESGE_2022_Upper_GI_Bleeding.pdf.",
+          "finding": "PET-TC non eseguita come percorso: se richiesta, non mostra una lesione che spieghi l'ematemesi in atto.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 900
         },
         "colonscopia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESGE_2022_Upper_GI_Bleeding.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESGE_2022_Upper_GI_Bleeding.pdf.",
+          "finding": "Colonscopia non di prima linea nell'ematemesi: mucosa colica senza fonte di sanguinamento alto.",
+          "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": false,
           "price": 120
         }
@@ -64,31 +64,37 @@
       "context": "Pronto Soccorso"
     },
     "physicalExam": {
-      "finding": "M. presenta segni di emorragia attiva, tachicardia, ipotensione e pallore."
+      "finding": "Il paziente presenta segni di emorragia attiva, tachicardia, ipotensione e pallore."
     },
     "emocromo": {
-      "finding": "Emocromo completo con formula nel contesto di Emorragia digestiva alta acuta (UGIB) — stratificazione e EGDS urgente ESGE (GASTRO-001). Tachicardia, ipotensione, pallore, segni di emorragia attiva.",
-      "isAbnormal": true
+      "finding": "Hb 8,1 g/dL, Ht 25%, MCV 88 fL, leucociti 11.200/mmc, piastrine 198.000/mmc. Anemia acuta da perdita.",
+      "isAbnormal": true,
+      "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc."
     },
     "pt-ptt-inr": {
-      "finding": "Coagulazione (PT, PTT, INR) nel contesto di Emorragia digestiva alta acuta (UGIB) — stratificazione e EGDS urgente ESGE (GASTRO-001). Tachicardia, ipotensione, pallore, segni di emorragia attiva.",
-      "isAbnormal": true
+      "finding": "INR 1,1, PT 86%, PTT 32 secondi. Coagulazione sufficiente per l'emostasi endoscopica.",
+      "isAbnormal": false,
+      "normalFinding": "INR 0,8-1,2, PT 70-120%, PTT 25-35 secondi."
     },
     "gruppo-rh": {
-      "finding": "Gruppo sanguigno e fattore Rh nel contesto di Emorragia digestiva alta acuta (UGIB) — stratificazione e EGDS urgente ESGE (GASTRO-001). Tachicardia, ipotensione, pallore, segni di emorragia attiva.",
-      "isAbnormal": true
+      "finding": "Gruppo 0 Rh positivo. Ricerca anticorpi irregolari assente. Due unità da riservare.",
+      "isAbnormal": false,
+      "normalFinding": "Referto di gruppo e Rh senza anticorpi irregolari, da confrontare prima della trasfusione."
     },
     "egds": {
-      "finding": "Esofagogastroduodenoscopia (EGDS) nel contesto di Emorragia digestiva alta acuta (UGIB) — stratificazione e EGDS urgente ESGE (GASTRO-001). Tachicardia, ipotensione, pallore, segni di emorragia attiva.",
-      "isAbnormal": true
+      "finding": "Ulcera duodenale Forrest Ib con sanguinamento a nappo. Emostasi con adrenalina e clip. Stomaco senza varici.",
+      "isAbnormal": true,
+      "normalFinding": "Esofago, stomaco e duodeno senza lesioni sanguinanti, ulcere o varici."
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESGE_2022_Upper_GI_Bleeding.pdf.",
-      "isAbnormal": false
+      "finding": "PET-TC non eseguita come percorso: se richiesta, non mostra una lesione che spieghi l'ematemesi in atto.",
+      "isAbnormal": false,
+      "normalFinding": "PET-TC senza accumuli patologici di FDG."
     },
     "colonscopia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESGE_2022_Upper_GI_Bleeding.pdf.",
-      "isAbnormal": false
+      "finding": "Colonscopia non di prima linea nell'ematemesi: mucosa colica senza fonte di sanguinamento alto.",
+      "isAbnormal": false,
+      "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
     }
   },
   "correctSolution": "Emorragia digestiva alta non varicosa: rianimazione con cristalloidi se instabile, trasfusione restrittiva con emoglobina tra 7 e 9 g/dL, Glasgow-Blatchford, IPP endovena ad alto dosaggio senza ritardare l'EGDS, endoscopia entro 24 ore e prima se l'instabilità persiste. Non lavanda nasogastrica di routine. In emergenza non si attende la firma dei familiari.",
@@ -201,7 +207,7 @@
     }
   ],
   "physicalExam": {
-    "summary": "M. presenta segni di emorragia attiva, tachicardia, ipotensione e pallore."
+    "summary": "Il paziente presenta segni di emorragia attiva, tachicardia, ipotensione e pallore."
   },
   "goldPathNarrative": "1) Stato emodinamico e cristalloidi. 2) Trasfusione restrittiva. 3) Glasgow-Blatchford. 4) IPP endovena senza ritardare la sala. 5) EGDS entro 24 ore, prima se resta instabile. 6) Non la capsula da 863,75 euro. 7) Emostasi delle lesioni Forrest ad alto rischio e consenso d'emergenza.",
   "escCitations": [
@@ -246,28 +252,28 @@
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
-      "finding": "Emocromo completo con formula nel contesto di Emorragia digestiva alta acuta (UGIB) — stratificazione e EGDS urgente ESGE (GASTRO-001). Tachicardia, ipotensione, pallore, segni di emorragia attiva.",
+      "finding": "Hb 8,1 g/dL, Ht 25%, MCV 88 fL, leucociti 11.200/mmc, piastrine 198.000/mmc. Anemia acuta da perdita.",
       "isAbnormal": true,
       "priceEuro": 4.5
     },
     {
       "examId": "pt-ptt-inr",
       "name": "Coagulazione (PT, PTT, INR)",
-      "finding": "Coagulazione (PT, PTT, INR) nel contesto di Emorragia digestiva alta acuta (UGIB) — stratificazione e EGDS urgente ESGE (GASTRO-001). Tachicardia, ipotensione, pallore, segni di emorragia attiva.",
-      "isAbnormal": true,
+      "finding": "INR 1,1, PT 86%, PTT 32 secondi. Coagulazione sufficiente per l'emostasi endoscopica.",
+      "isAbnormal": false,
       "priceEuro": 8
     },
     {
       "examId": "gruppo-rh",
       "name": "Gruppo sanguigno e fattore Rh",
-      "finding": "Gruppo sanguigno e fattore Rh nel contesto di Emorragia digestiva alta acuta (UGIB) — stratificazione e EGDS urgente ESGE (GASTRO-001). Tachicardia, ipotensione, pallore, segni di emorragia attiva.",
-      "isAbnormal": true,
+      "finding": "Gruppo 0 Rh positivo. Ricerca anticorpi irregolari assente. Due unità da riservare.",
+      "isAbnormal": false,
       "priceEuro": 12
     },
     {
       "examId": "egds",
       "name": "Esofagogastroduodenoscopia (EGDS)",
-      "finding": "Esofagogastroduodenoscopia (EGDS) nel contesto di Emorragia digestiva alta acuta (UGIB) — stratificazione e EGDS urgente ESGE (GASTRO-001). Tachicardia, ipotensione, pallore, segni di emorragia attiva.",
+      "finding": "Ulcera duodenale Forrest Ib con sanguinamento a nappo. Emostasi con adrenalina e clip. Stomaco senza varici.",
       "isAbnormal": true,
       "priceEuro": 90
     }
@@ -276,7 +282,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESGE_2022_Upper_GI_Bleeding.pdf.",
+      "finding": "PET-TC non eseguita come percorso: se richiesta, non mostra una lesione che spieghi l'ematemesi in atto.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,
@@ -285,7 +291,7 @@
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESGE_2022_Upper_GI_Bleeding.pdf.",
+      "finding": "Colonscopia non di prima linea nell'ematemesi: mucosa colica senza fonte di sanguinamento alto.",
       "isAbnormal": false,
       "priceEuro": 120,
       "inappropriate": true,

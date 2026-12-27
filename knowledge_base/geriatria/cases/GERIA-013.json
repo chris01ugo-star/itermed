@@ -109,14 +109,14 @@
     {
       "examId": "valutazione-geriatrica",
       "name": "Valutazione Multidimensionale Geriatrica (ADL/IADL/MNA)",
-      "finding": "ADL ridotte dall'emiparesi, MNA 18, capacità decisionale presente. Costo 25 euro.",
+      "finding": "ADL ridotte dall'emiparesi, MNA 18, capacità decisionale presente.",
       "isAbnormal": true,
       "priceEuro": 25
     },
     {
       "examId": "mmse",
       "name": "Mini-Mental State Examination (MMSE)",
-      "finding": "25/30, afasia lieve che va annotata. Non è una demenza che cancella il rifiuto. Costo 15 euro.",
+      "finding": "25/30, afasia lieve che va annotata. Non è una demenza che cancella il rifiuto.",
       "isAbnormal": true,
       "priceEuro": 15
     }
@@ -125,7 +125,7 @@
     {
       "examId": "tc-encefalo",
       "name": "Nuova TC Encefalo senza m.d.c.",
-      "finding": "Ictus già studiato, nessun segno nuovo. Costo 70 euro.",
+      "finding": "Ictus già studiato, nessun segno nuovo.",
       "isAbnormal": false,
       "priceEuro": 70,
       "wasteRationale": "La TC non revoca il rifiuto della paziente.",
@@ -134,7 +134,7 @@
     {
       "examId": "densitometria-ossea",
       "name": "Densitometria Ossea (MOC)",
-      "finding": "Non indicata. Costo 35 euro.",
+      "finding": "Non indicata.",
       "isAbnormal": false,
       "priceEuro": 35,
       "wasteRationale": "La densitometria non riguarda la PEG.",
@@ -183,26 +183,26 @@
     "advancedExams": {
       "values": {
         "valutazione-geriatrica": {
-          "finding": "ADL ridotte dall'emiparesi, MNA 18, capacità decisionale presente. Costo 25 euro.",
-          "normalFinding": "ADL ridotte dall'emiparesi, MNA 18, capacità decisionale presente. Costo 25 euro.",
+          "finding": "ADL ridotte dall'emiparesi, MNA 18, capacità decisionale presente.",
+          "normalFinding": "ADL 6/6, IADL conservate, MNA sopra 24, rischio cadute basso.",
           "isAbnormal": true,
           "price": 25
         },
         "mmse": {
-          "finding": "25/30, afasia lieve che va annotata. Non è una demenza che cancella il rifiuto. Costo 15 euro.",
-          "normalFinding": "25/30, afasia lieve che va annotata. Non è una demenza che cancella il rifiuto. Costo 15 euro.",
+          "finding": "25/30, afasia lieve che va annotata. Non è una demenza che cancella il rifiuto.",
+          "normalFinding": "MMSE 28-30/30, orientamento e attenzione conservati.",
           "isAbnormal": true,
           "price": 15
         },
         "tc-encefalo": {
-          "finding": "Ictus già studiato, nessun segno nuovo. Costo 70 euro.",
-          "normalFinding": "Ictus già studiato, nessun segno nuovo. Costo 70 euro.",
+          "finding": "Ictus già studiato, nessun segno nuovo.",
+          "normalFinding": "TC encefalo senza emorragia, ischemia acuta o effetto massa.",
           "isAbnormal": false,
           "price": 70
         },
         "densitometria-ossea": {
-          "finding": "Non indicata. Costo 35 euro.",
-          "normalFinding": "Non indicata. Costo 35 euro.",
+          "finding": "Non indicata.",
+          "normalFinding": "MOC con T-score del collo femorale superiore a -1,0.",
           "isAbnormal": false,
           "price": 35
         }

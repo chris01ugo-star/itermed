@@ -1,6 +1,6 @@
 {
   "title": "Paziente con pirosi e cybercondria da ricerca online",
-  "description": "V. si presenta in ambulatorio con un forte senso di ansia. Ha portato con sé uno screenshot di una conversazione con un chatbot, dove ha letto informazioni sul Barrett e chiede insistentemente una pH-impedenzometria. È evidente che ha fatto ricerche online e ha sviluppato una certa cybercondria, temendo il peggio per la sua salute. La sua rete sociale è forte, ma la sua ansia la porta a auto-medicarsi e a non seguire sempre le indicazioni mediche. Il sonno è scarso e lo stress è elevato.",
+  "description": "La paziente si presenta in ambulatorio con un forte senso di ansia. Ha portato con sé uno screenshot di una conversazione con un chatbot, dove ha letto informazioni sul Barrett e chiede insistentemente una pH-impedenzometria. È evidente che ha fatto ricerche online e ha sviluppato una certa cybercondria, temendo il peggio per la sua salute. La sua rete sociale è forte, ma la sua ansia la porta a auto-medicarsi e a non seguire sempre le indicazioni mediche. Il sonno è scarso e lo stress è elevato.",
   "difficulty": "EASY",
   "goldStandardPath": [
     "emocromo",
@@ -19,26 +19,26 @@
     "advancedExams": {
       "values": {
         "emocromo": {
-          "finding": "Emocromo completo con formula nel contesto di Malattia da reflusso gastroesofageo — diagnosi Lyon Consensus (GASTRO-011). Nessuna anomalia significativa all'esame obiettivo; si richiede emocromo ed EGDS per ulteriori valutazioni.",
-          "normalFinding": "Emocromo completo con formula nel contesto di Malattia da reflusso gastroesofageo — diagnosi Lyon Consensus (GASTRO-011). Nessuna anomalia significativa all'esame obiettivo; si richiede emocromo ed EGDS per ulteriori valutazioni.",
-          "isAbnormal": true,
+          "finding": "Hb 13,4 g/dL, leucociti 6.800/mmc, piastrine 230.000/mmc. Nessun calo che suggerisca sanguinamento occulto.",
+          "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
+          "isAbnormal": false,
           "price": 4.5
         },
         "egds": {
-          "finding": "Esofagogastroduodenoscopia (EGDS) nel contesto di Malattia da reflusso gastroesofageo — diagnosi Lyon Consensus (GASTRO-011). Nessuna anomalia significativa all'esame obiettivo; si richiede emocromo ed EGDS per ulteriori valutazioni.",
-          "normalFinding": "Esofagogastroduodenoscopia (EGDS) nel contesto di Malattia da reflusso gastroesofageo — diagnosi Lyon Consensus (GASTRO-011). Nessuna anomalia significativa all'esame obiettivo; si richiede emocromo ed EGDS per ulteriori valutazioni.",
+          "finding": "Esofagite erosiva di Los Angeles grado B al terzo distale. Stomaco e duodeno senza ulcera. Biopsie non necessarie per Barrett assente.",
+          "normalFinding": "Esofago, stomaco e duodeno senza lesioni sanguinanti, ulcere o varici.",
           "isAbnormal": true,
           "price": 90
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Lyon_Consensus_GERD_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Lyon_Consensus_GERD_Guidelines.pdf.",
+          "finding": "PET-TC non indicata nella pirosi tipica: nessun accumulo esofageo.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 900
         },
         "colonscopia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Lyon_Consensus_GERD_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Lyon_Consensus_GERD_Guidelines.pdf.",
+          "finding": "Colonscopia non indicata senza anemia né rettorragia: colon indenne.",
+          "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": false,
           "price": 120
         }
@@ -54,20 +54,24 @@
       "finding": "Esame obiettivo nella norma, nessun segno di malattia acuta evidente."
     },
     "emocromo": {
-      "finding": "Emocromo completo con formula nel contesto di Malattia da reflusso gastroesofageo — diagnosi Lyon Consensus (GASTRO-011). Nessuna anomalia significativa all'esame obiettivo; si richiede emocromo ed EGDS per ulteriori valutazioni.",
-      "isAbnormal": true
+      "finding": "Hb 13,4 g/dL, leucociti 6.800/mmc, piastrine 230.000/mmc. Nessun calo che suggerisca sanguinamento occulto.",
+      "isAbnormal": false,
+      "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc."
     },
     "egds": {
-      "finding": "Esofagogastroduodenoscopia (EGDS) nel contesto di Malattia da reflusso gastroesofageo — diagnosi Lyon Consensus (GASTRO-011). Nessuna anomalia significativa all'esame obiettivo; si richiede emocromo ed EGDS per ulteriori valutazioni.",
-      "isAbnormal": true
+      "finding": "Esofagite erosiva di Los Angeles grado B al terzo distale. Stomaco e duodeno senza ulcera. Biopsie non necessarie per Barrett assente.",
+      "isAbnormal": true,
+      "normalFinding": "Esofago, stomaco e duodeno senza lesioni sanguinanti, ulcere o varici."
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Lyon_Consensus_GERD_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "PET-TC non indicata nella pirosi tipica: nessun accumulo esofageo.",
+      "isAbnormal": false,
+      "normalFinding": "PET-TC senza accumuli patologici di FDG."
     },
     "colonscopia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Lyon_Consensus_GERD_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "Colonscopia non indicata senza anemia né rettorragia: colon indenne.",
+      "isAbnormal": false,
+      "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
     }
   },
   "correctSolution": "Sintomi tipici di reflusso: un ciclo di IPP di 4-8 settimane è coerente con Lyon e con la Nota N01, poi sospensione o regime al bisogno. La diagnosi conclusiva richiede endoscopia e/o pH-metria. L'esofagite di grado B è evidenza conclusiva. Non un PPI cronico senza rivalutazione ogni 6-12 mesi.",
@@ -223,14 +227,14 @@
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
-      "finding": "Emocromo completo con formula nel contesto di Malattia da reflusso gastroesofageo — diagnosi Lyon Consensus (GASTRO-011). Nessuna anomalia significativa all'esame obiettivo; si richiede emocromo ed EGDS per ulteriori valutazioni.",
-      "isAbnormal": true,
+      "finding": "Hb 13,4 g/dL, leucociti 6.800/mmc, piastrine 230.000/mmc. Nessun calo che suggerisca sanguinamento occulto.",
+      "isAbnormal": false,
       "priceEuro": 4.5
     },
     {
       "examId": "egds",
       "name": "Esofagogastroduodenoscopia (EGDS)",
-      "finding": "Esofagogastroduodenoscopia (EGDS) nel contesto di Malattia da reflusso gastroesofageo — diagnosi Lyon Consensus (GASTRO-011). Nessuna anomalia significativa all'esame obiettivo; si richiede emocromo ed EGDS per ulteriori valutazioni.",
+      "finding": "Esofagite erosiva di Los Angeles grado B al terzo distale. Stomaco e duodeno senza ulcera. Biopsie non necessarie per Barrett assente.",
       "isAbnormal": true,
       "priceEuro": 90
     }
@@ -239,7 +243,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Lyon_Consensus_GERD_Guidelines.pdf.",
+      "finding": "PET-TC non indicata nella pirosi tipica: nessun accumulo esofageo.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,
@@ -248,7 +252,7 @@
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Lyon_Consensus_GERD_Guidelines.pdf.",
+      "finding": "Colonscopia non indicata senza anemia né rettorragia: colon indenne.",
       "isAbnormal": false,
       "priceEuro": 120,
       "inappropriate": true,

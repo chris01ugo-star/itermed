@@ -1,6 +1,6 @@
 {
   "title": "Donna 85 anni con massa colorettale e metastasi",
-  "description": "G. presenta dolore addominale diffuso, con particolare sensibilità nella parte superiore dell'addome. Ha perso peso negli ultimi mesi e riferisce di sentirsi stanca e debole. La valutazione clinica evidenzia segni di disidratazione e affaticamento. Non ci sono segni di ittero, ma la palpazione dell'addome rivela una massa palpabile nella regione epigastrica. I suoi esami del sangue mostrano un aumento dei marcatori infiammatori.",
+  "description": "La paziente presenta dolore addominale diffuso, più marcato sul fianco destro. Ha perso peso negli ultimi mesi e riferisce di sentirsi stanca e debole. La valutazione clinica evidenzia segni di disidratazione e affaticamento. Non ci sono segni di ittero, ma la palpazione dell'addome rivela una massa sul fianco destro. I suoi esami del sangue mostrano un aumento dei marcatori infiammatori.",
   "difficulty": "HARD",
   "goldStandardPath": [
     "colonscopia",
@@ -19,32 +19,32 @@
     "advancedExams": {
       "values": {
         "colonscopia": {
-          "finding": "Colonscopia nel contesto di Carcinoma colorettale metastatico — bilancio geriatrico e ESMO (GASTRO-030). Dolore addominale diffuso, massa palpabile, segni di disidratazione, aumento dei marcatori infiammatori.",
-          "normalFinding": "Colonscopia nel contesto di Carcinoma colorettale metastatico — bilancio geriatrico e ESMO (GASTRO-030). Dolore addominale diffuso, massa palpabile, segni di disidratazione, aumento dei marcatori infiammatori.",
+          "finding": "Massa ulcerata del colon destro, stenosante, sanguinante. Biopsie. Resto del colon esplorabile.",
+          "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": true,
           "price": 120
         },
         "cea": {
-          "finding": "CEA nel contesto di Carcinoma colorettale metastatico — bilancio geriatrico e ESMO (GASTRO-030). Dolore addominale diffuso, massa palpabile, segni di disidratazione, aumento dei marcatori infiammatori.",
-          "normalFinding": "CEA nel contesto di Carcinoma colorettale metastatico — bilancio geriatrico e ESMO (GASTRO-030). Dolore addominale diffuso, massa palpabile, segni di disidratazione, aumento dei marcatori infiammatori.",
+          "finding": "CEA 64 ng/mL. Marcatore molto elevato, da seguire dopo l'istologia.",
+          "normalFinding": "CEA sotto 5 ng/mL.",
           "isAbnormal": true,
           "price": 18
         },
         "tc": {
-          "finding": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc) nel contesto di Carcinoma colorettale metastatico — bilancio geriatrico e ESMO (GASTRO-030). Dolore addominale diffuso, massa palpabile, segni di disidratazione, aumento dei marcatori infiammatori.",
-          "normalFinding": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc) nel contesto di Carcinoma colorettale metastatico — bilancio geriatrico e ESMO (GASTRO-030). Dolore addominale diffuso, massa palpabile, segni di disidratazione, aumento dei marcatori infiammatori.",
+          "finding": "TC: massa del colon ascendente, linfonodi locoregionali, tre lesioni epatiche e un nodulo polmonare di 9 mm.",
+          "normalFinding": "TC senza raccolte, masse o aria libera.",
           "isAbnormal": true,
           "price": 180
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Colorectal_Cancer_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Colorectal_Cancer_Guidelines.pdf.",
+          "finding": "PET-TC non precede istologia e TC di stadiazione in questa paziente di 85 anni.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 900
         },
         "moc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Colorectal_Cancer_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Colorectal_Cancer_Guidelines.pdf.",
+          "finding": "MOC non cambia il bilancio della massa colorettale: T-score femorale -2,1, da rivalutare dopo.",
+          "normalFinding": "Densitometria con T-score superiore a -1,0.",
           "isAbnormal": false,
           "price": 40
         }
@@ -53,30 +53,35 @@
     "demographics": {
       "age": 85,
       "sex": "F",
-      "context": "G. è una donna di 85 anni che si presenta al pronto soccorso con lamentele di dolore addominale e perdita di peso. È accompagnata dalla nipote, che la sostiene e la aiuta a comunicare. G. ha una storia di ansia e ha difficol"
+      "context": "G. è una donna di 85 anni ricoverata in reparto per dolore addominale e perdita di peso. È accompagnata dalla nipote, che la sostiene e la aiuta a comunicare. G. ha una storia di ansia e ha difficol"
     },
     "physicalExam": {
-      "finding": "Addome disteso e dolente, massa palpabile in epigastrio, segni di disidratazione, affaticamento evidente."
+      "finding": "Addome disteso e dolente, massa palpabile sul fianco destro, segni di disidratazione, affaticamento evidente."
     },
     "colonscopia": {
-      "finding": "Colonscopia nel contesto di Carcinoma colorettale metastatico — bilancio geriatrico e ESMO (GASTRO-030). Dolore addominale diffuso, massa palpabile, segni di disidratazione, aumento dei marcatori infiammatori.",
-      "isAbnormal": true
+      "finding": "Massa ulcerata del colon destro, stenosante, sanguinante. Biopsie. Resto del colon esplorabile.",
+      "isAbnormal": true,
+      "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
     },
     "cea": {
-      "finding": "CEA nel contesto di Carcinoma colorettale metastatico — bilancio geriatrico e ESMO (GASTRO-030). Dolore addominale diffuso, massa palpabile, segni di disidratazione, aumento dei marcatori infiammatori.",
-      "isAbnormal": true
+      "finding": "CEA 64 ng/mL. Marcatore molto elevato, da seguire dopo l'istologia.",
+      "isAbnormal": true,
+      "normalFinding": "CEA sotto 5 ng/mL."
     },
     "tc": {
-      "finding": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc) nel contesto di Carcinoma colorettale metastatico — bilancio geriatrico e ESMO (GASTRO-030). Dolore addominale diffuso, massa palpabile, segni di disidratazione, aumento dei marcatori infiammatori.",
-      "isAbnormal": true
+      "finding": "TC: massa del colon ascendente, linfonodi locoregionali, tre lesioni epatiche e un nodulo polmonare di 9 mm.",
+      "isAbnormal": true,
+      "normalFinding": "TC senza raccolte, masse o aria libera."
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Colorectal_Cancer_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "PET-TC non precede istologia e TC di stadiazione in questa paziente di 85 anni.",
+      "isAbnormal": false,
+      "normalFinding": "PET-TC senza accumuli patologici di FDG."
     },
     "moc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Colorectal_Cancer_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "MOC non cambia il bilancio della massa colorettale: T-score femorale -2,1, da rivalutare dopo.",
+      "isAbnormal": false,
+      "normalFinding": "Densitometria con T-score superiore a -1,0."
     }
   },
   "correctSolution": "Carcinoma colorettale metastatico: istologia prima della terapia antitumorale, TC con contrasto di torace addome e pelvi, test molecolari, DPYD prima di una fluoropirimidina. A 85 anni si informano alternative, cure palliative e si evita l'ostinazione. Il dolore si tratta sempre.",
@@ -187,7 +192,7 @@
     }
   ],
   "physicalExam": {
-    "summary": "Addome disteso e dolente, massa palpabile in epigastrio, segni di disidratazione, affaticamento evidente."
+    "summary": "Addome disteso e dolente, massa palpabile sul fianco destro, segni di disidratazione, affaticamento evidente."
   },
   "goldPathNarrative": "1) Istologia. 2) TC di stadiazione, non la scintigrafia. 3) RAS, BRAF, MSI. 4) DPYD se si usa una fluoropirimidina. 5) Informazione. 6) Niente trattamento sproporzionato. 7) Pianificazione condivisa e terapia del dolore.",
   "escCitations": [
@@ -232,21 +237,21 @@
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Colonscopia nel contesto di Carcinoma colorettale metastatico — bilancio geriatrico e ESMO (GASTRO-030). Dolore addominale diffuso, massa palpabile, segni di disidratazione, aumento dei marcatori infiammatori.",
+      "finding": "Massa ulcerata del colon destro, stenosante, sanguinante. Biopsie. Resto del colon esplorabile.",
       "isAbnormal": true,
       "priceEuro": 120
     },
     {
       "examId": "cea",
       "name": "CEA",
-      "finding": "CEA nel contesto di Carcinoma colorettale metastatico — bilancio geriatrico e ESMO (GASTRO-030). Dolore addominale diffuso, massa palpabile, segni di disidratazione, aumento dei marcatori infiammatori.",
+      "finding": "CEA 64 ng/mL. Marcatore molto elevato, da seguire dopo l'istologia.",
       "isAbnormal": true,
       "priceEuro": 18
     },
     {
       "examId": "tc",
       "name": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc)",
-      "finding": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc) nel contesto di Carcinoma colorettale metastatico — bilancio geriatrico e ESMO (GASTRO-030). Dolore addominale diffuso, massa palpabile, segni di disidratazione, aumento dei marcatori infiammatori.",
+      "finding": "TC: massa del colon ascendente, linfonodi locoregionali, tre lesioni epatiche e un nodulo polmonare di 9 mm.",
       "isAbnormal": true,
       "priceEuro": 180
     }
@@ -255,7 +260,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Colorectal_Cancer_Guidelines.pdf.",
+      "finding": "PET-TC non precede istologia e TC di stadiazione in questa paziente di 85 anni.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,
@@ -264,7 +269,7 @@
     {
       "examId": "moc",
       "name": "MOC (DEXA)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Colorectal_Cancer_Guidelines.pdf.",
+      "finding": "MOC non cambia il bilancio della massa colorettale: T-score femorale -2,1, da rivalutare dopo.",
       "isAbnormal": false,
       "priceEuro": 40,
       "inappropriate": true,

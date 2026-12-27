@@ -1,6 +1,6 @@
 {
   "title": "Paziente con massa gastrica avanzata in degenza",
-  "description": "F., un uomo di 64 anni, si presenta con un significativo calo ponderale e difficoltà a comunicare. Il caregiver è presente e sembra prendere decisioni per lui. F. appare ansioso e stressato riguardo alla sua condizione, e la sua rete di supporto è limitata.",
+  "description": "F., un uomo di 64 anni, si presenta con un significativo calo ponderale e difficoltà a comunicare. Il caregiver è presente e sembra prendere decisioni per lui. Il paziente appare ansioso e stressato riguardo alla sua condizione, e la sua rete di supporto è limitata.",
   "difficulty": "HARD",
   "goldStandardPath": [
     "egds",
@@ -20,38 +20,38 @@
     "advancedExams": {
       "values": {
         "egds": {
-          "finding": "Esofagogastroduodenoscopia (EGDS) nel contesto di Carcinoma gastrico avanzato — staging multimodale ESMO (GASTRO-029). Calo ponderale significativo, possibile massa addominale palpabile, segni di malnutrizione, comunicazione limitata.",
-          "normalFinding": "Esofagogastroduodenoscopia (EGDS) nel contesto di Carcinoma gastrico avanzato — staging multimodale ESMO (GASTRO-029). Calo ponderale significativo, possibile massa addominale palpabile, segni di malnutrizione, comunicazione limitata.",
+          "finding": "Massa vegetante e ulcerata dell'antro, stenosi parziale del piloro. Biopsie multiple.",
+          "normalFinding": "Esofago, stomaco e duodeno senza lesioni sanguinanti, ulcere o varici.",
           "isAbnormal": true,
           "price": 90
         },
         "biopsia": {
-          "finding": "Biopsia (osteomidollare o tissutale mirata) nel contesto di Carcinoma gastrico avanzato — staging multimodale ESMO (GASTRO-029). Calo ponderale significativo, possibile massa addominale palpabile, segni di malnutrizione, comunicazione limitata.",
-          "normalFinding": "Biopsia (osteomidollare o tissutale mirata) nel contesto di Carcinoma gastrico avanzato — staging multimodale ESMO (GASTRO-029). Calo ponderale significativo, possibile massa addominale palpabile, segni di malnutrizione, comunicazione limitata.",
+          "finding": "Adenocarcinoma gastrico scarsamente differenziato. HER2 da determinare sul pezzo.",
+          "normalFinding": "Frammenti bioptici senza displasia, neoplasia o microrganismi.",
           "isAbnormal": true,
           "price": 80
         },
         "tc": {
-          "finding": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc) nel contesto di Carcinoma gastrico avanzato — staging multimodale ESMO (GASTRO-029). Calo ponderale significativo, possibile massa addominale palpabile, segni di malnutrizione, comunicazione limitata.",
-          "normalFinding": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc) nel contesto di Carcinoma gastrico avanzato — staging multimodale ESMO (GASTRO-029). Calo ponderale significativo, possibile massa addominale palpabile, segni di malnutrizione, comunicazione limitata.",
+          "finding": "TC torace-addome: ispessimento antrale, linfonodi perigastrici, lesioni epatiche sospette di 18 e 22 mm.",
+          "normalFinding": "TC senza raccolte, masse o aria libera.",
           "isAbnormal": true,
           "price": 180
         },
         "ca-markers": {
-          "finding": "CA 125, CA 15-3, CA 19-9 nel contesto di Carcinoma gastrico avanzato — staging multimodale ESMO (GASTRO-029). Calo ponderale significativo, possibile massa addominale palpabile, segni di malnutrizione, comunicazione limitata.",
-          "normalFinding": "CA 125, CA 15-3, CA 19-9 nel contesto di Carcinoma gastrico avanzato — staging multimodale ESMO (GASTRO-029). Calo ponderale significativo, possibile massa addominale palpabile, segni di malnutrizione, comunicazione limitata.",
+          "finding": "CA 19-9 86 U/mL, CEA 16 ng/mL. Marcatori elevati, non diagnostici da soli.",
+          "normalFinding": "CA 19-9 sotto 37 U/mL e CEA sotto 5 ng/mL.",
           "isAbnormal": true,
           "price": 28
         },
         "colonscopia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Gastric_Cancer_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Gastric_Cancer_Guidelines.pdf.",
+          "finding": "Colonscopia: colon senza una seconda neoplasia. Non sostituisce l'EGDS.",
+          "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": false,
           "price": 120
         },
         "coronarografia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Gastric_Cancer_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Gastric_Cancer_Guidelines.pdf.",
+          "finding": "Coronarografia non indicata dalla massa gastrica: coronarie senza stenosi.",
+          "normalFinding": "Coronarie epicardiche senza stenosi significative.",
           "isAbnormal": false,
           "price": 800
         }
@@ -63,31 +63,37 @@
       "context": "F. è un paziente di 64 anni, ricoverato nel reparto di gastroenterologia per un sospetto carcinoma gastrico avanzato. Presenta un calo ponderale significativo e ha difficoltà a comunicare, lasciando che il caregiver prenda decisioni per"
     },
     "physicalExam": {
-      "finding": "F. presenta un evidente calo ponderale, segni di malnutrizione, e la palpazione addominale rivela una certa sensibilità. La comunicazione è limitata e il caregiver sembra essere la figura principale nel prendere decisioni."
+      "finding": "Il paziente presenta un evidente calo ponderale, segni di malnutrizione, e la palpazione addominale rivela una certa sensibilità. La comunicazione è limitata e il caregiver sembra essere la figura principale nel prendere decisioni."
     },
     "egds": {
-      "finding": "Esofagogastroduodenoscopia (EGDS) nel contesto di Carcinoma gastrico avanzato — staging multimodale ESMO (GASTRO-029). Calo ponderale significativo, possibile massa addominale palpabile, segni di malnutrizione, comunicazione limitata.",
-      "isAbnormal": true
+      "finding": "Massa vegetante e ulcerata dell'antro, stenosi parziale del piloro. Biopsie multiple.",
+      "isAbnormal": true,
+      "normalFinding": "Esofago, stomaco e duodeno senza lesioni sanguinanti, ulcere o varici."
     },
     "biopsia": {
-      "finding": "Biopsia (osteomidollare o tissutale mirata) nel contesto di Carcinoma gastrico avanzato — staging multimodale ESMO (GASTRO-029). Calo ponderale significativo, possibile massa addominale palpabile, segni di malnutrizione, comunicazione limitata.",
-      "isAbnormal": true
+      "finding": "Adenocarcinoma gastrico scarsamente differenziato. HER2 da determinare sul pezzo.",
+      "isAbnormal": true,
+      "normalFinding": "Frammenti bioptici senza displasia, neoplasia o microrganismi."
     },
     "tc": {
-      "finding": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc) nel contesto di Carcinoma gastrico avanzato — staging multimodale ESMO (GASTRO-029). Calo ponderale significativo, possibile massa addominale palpabile, segni di malnutrizione, comunicazione limitata.",
-      "isAbnormal": true
+      "finding": "TC torace-addome: ispessimento antrale, linfonodi perigastrici, lesioni epatiche sospette di 18 e 22 mm.",
+      "isAbnormal": true,
+      "normalFinding": "TC senza raccolte, masse o aria libera."
     },
     "ca-markers": {
-      "finding": "CA 125, CA 15-3, CA 19-9 nel contesto di Carcinoma gastrico avanzato — staging multimodale ESMO (GASTRO-029). Calo ponderale significativo, possibile massa addominale palpabile, segni di malnutrizione, comunicazione limitata.",
-      "isAbnormal": true
+      "finding": "CA 19-9 86 U/mL, CEA 16 ng/mL. Marcatori elevati, non diagnostici da soli.",
+      "isAbnormal": true,
+      "normalFinding": "CA 19-9 sotto 37 U/mL e CEA sotto 5 ng/mL."
     },
     "colonscopia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Gastric_Cancer_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "Colonscopia: colon senza una seconda neoplasia. Non sostituisce l'EGDS.",
+      "isAbnormal": false,
+      "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
     },
     "coronarografia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Gastric_Cancer_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "Coronarografia non indicata dalla massa gastrica: coronarie senza stenosi.",
+      "isAbnormal": false,
+      "normalFinding": "Coronarie epicardiche senza stenosi significative."
     }
   },
   "correctSolution": "Carcinoma gastrico in degenza: diagnosi con 5-8 biopsie, stadiazione prima di un intervento, FDG-PET-TC non di routine, laparoscopia se è IB-III e sembra resecabile. Nessun antitumorale senza istologia. Informazione e, se la prognosi è infausta, niente ostinazione.",
@@ -102,8 +108,8 @@
   "setting": "REPARTO",
   "guidelineRef": "ESMO_Gastric_Cancer_Guidelines.pdf",
   "diagnosis": "Carcinoma gastrico avanzato",
-  "pastMedicalHistory": "F. ha una storia di gastrite cronica e ha avuto episodi di indigestione in passato.",
-  "presentation": "F. si presenta in reparto con un evidente calo ponderale e una comunicazione limitata. Il caregiver è presente e sembra essere la figura decisionale. F. mostra segni di ansia e stress, e la situazione è delicata.",
+  "pastMedicalHistory": "Il paziente ha una storia di gastrite cronica e ha avuto episodi di indigestione in passato.",
+  "presentation": "Il paziente si presenta in reparto con un evidente calo ponderale e una comunicazione limitata. Il caregiver è presente e sembra essere la figura decisionale. F. mostra segni di ansia e stress, e la situazione è delicata.",
   "redHerrings": [
     "F. ha anche una storia di gastrite cronica, che potrebbe confondere il quadro clinico.",
     "Recentemente ha avuto episodi di indigestione, che non sono correlati alla sua attuale condizione.",
@@ -199,7 +205,7 @@
     }
   ],
   "physicalExam": {
-    "summary": "F. presenta un evidente calo ponderale, segni di malnutrizione, e la palpazione addominale rivela una certa sensibilità. La comunicazione è limitata e il caregiver sembra essere la figura principale nel prendere decisioni."
+    "summary": "Il paziente presenta un evidente calo ponderale, segni di malnutrizione, e la palpazione addominale rivela una certa sensibilità. La comunicazione è limitata e il caregiver sembra essere la figura principale nel prendere decisioni."
   },
   "goldPathNarrative": "1) Sintomi e endoscopia. 2) Biopsie multiple. 3) Non PET di routine. 4) Staging e, se resecabile, laparoscopia. 5) Non la scintigrafia da 310 euro come primo esame. 6) Biomarcatori prima del bersaglio. 7) Consenso e terapia del dolore.",
   "escCitations": [
@@ -244,28 +250,28 @@
     {
       "examId": "egds",
       "name": "Esofagogastroduodenoscopia (EGDS)",
-      "finding": "Esofagogastroduodenoscopia (EGDS) nel contesto di Carcinoma gastrico avanzato — staging multimodale ESMO (GASTRO-029). Calo ponderale significativo, possibile massa addominale palpabile, segni di malnutrizione, comunicazione limitata.",
+      "finding": "Massa vegetante e ulcerata dell'antro, stenosi parziale del piloro. Biopsie multiple.",
       "isAbnormal": true,
       "priceEuro": 90
     },
     {
       "examId": "biopsia",
       "name": "Biopsia (osteomidollare o tissutale mirata)",
-      "finding": "Biopsia (osteomidollare o tissutale mirata) nel contesto di Carcinoma gastrico avanzato — staging multimodale ESMO (GASTRO-029). Calo ponderale significativo, possibile massa addominale palpabile, segni di malnutrizione, comunicazione limitata.",
+      "finding": "Adenocarcinoma gastrico scarsamente differenziato. HER2 da determinare sul pezzo.",
       "isAbnormal": true,
       "priceEuro": 80
     },
     {
       "examId": "tc",
       "name": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc)",
-      "finding": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc) nel contesto di Carcinoma gastrico avanzato — staging multimodale ESMO (GASTRO-029). Calo ponderale significativo, possibile massa addominale palpabile, segni di malnutrizione, comunicazione limitata.",
+      "finding": "TC torace-addome: ispessimento antrale, linfonodi perigastrici, lesioni epatiche sospette di 18 e 22 mm.",
       "isAbnormal": true,
       "priceEuro": 180
     },
     {
       "examId": "ca-markers",
       "name": "CA 125, CA 15-3, CA 19-9",
-      "finding": "CA 125, CA 15-3, CA 19-9 nel contesto di Carcinoma gastrico avanzato — staging multimodale ESMO (GASTRO-029). Calo ponderale significativo, possibile massa addominale palpabile, segni di malnutrizione, comunicazione limitata.",
+      "finding": "CA 19-9 86 U/mL, CEA 16 ng/mL. Marcatori elevati, non diagnostici da soli.",
       "isAbnormal": true,
       "priceEuro": 28
     }
@@ -274,7 +280,7 @@
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Gastric_Cancer_Guidelines.pdf.",
+      "finding": "Colonscopia: colon senza una seconda neoplasia. Non sostituisce l'EGDS.",
       "isAbnormal": false,
       "priceEuro": 120,
       "inappropriate": true,
@@ -283,7 +289,7 @@
     {
       "examId": "coronarografia",
       "name": "Coronarografia (Invasiva)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Gastric_Cancer_Guidelines.pdf.",
+      "finding": "Coronarografia non indicata dalla massa gastrica: coronarie senza stenosi.",
       "isAbnormal": false,
       "priceEuro": 800,
       "inappropriate": true,

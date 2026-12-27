@@ -109,14 +109,14 @@
     {
       "examId": "valutazione-geriatrica",
       "name": "Valutazione Multidimensionale Geriatrica (ADL/IADL/MNA)",
-      "finding": "ADL 3/6, IADL 1/8, MNA 20, deambulazione possibile, rischio cadute moderato. Costo 25 euro.",
+      "finding": "ADL 3/6, IADL 1/8, MNA 20, deambulazione possibile, rischio cadute moderato.",
       "isAbnormal": true,
       "priceEuro": 25
     },
     {
       "examId": "mmse",
       "name": "Mini-Mental State Examination (MMSE)",
-      "finding": "16/30, stabile rispetto a sei mesi. Resta la fascia moderata del piano già in corso. Costo 15 euro.",
+      "finding": "16/30, stabile rispetto a sei mesi. Resta la fascia moderata del piano già in corso.",
       "isAbnormal": true,
       "priceEuro": 15
     }
@@ -125,7 +125,7 @@
     {
       "examId": "tc-encefalo",
       "name": "TC Encefalo senza m.d.c. di controllo",
-      "finding": "Atrofia già nota, nessun segno focale. Costo 70 euro.",
+      "finding": "Atrofia già nota, nessun segno focale.",
       "isAbnormal": false,
       "priceEuro": 70,
       "wasteRationale": "Sottotipo già chiaro e nessun segno nuovo: la TC non tratta il cammino.",
@@ -134,7 +134,7 @@
     {
       "examId": "densitometria-ossea",
       "name": "Densitometria Ossea (MOC)",
-      "finding": "Non indicata da questo sintomo. Costo 35 euro.",
+      "finding": "Non indicata da questo sintomo.",
       "isAbnormal": false,
       "priceEuro": 35,
       "wasteRationale": "La densitometria non sostituisce gli interventi ambientali.",
@@ -183,26 +183,26 @@
     "advancedExams": {
       "values": {
         "valutazione-geriatrica": {
-          "finding": "ADL 3/6, IADL 1/8, MNA 20, deambulazione possibile, rischio cadute moderato. Costo 25 euro.",
-          "normalFinding": "ADL 3/6, IADL 1/8, MNA 20, deambulazione possibile, rischio cadute moderato. Costo 25 euro.",
+          "finding": "ADL 3/6, IADL 1/8, MNA 20, deambulazione possibile, rischio cadute moderato.",
+          "normalFinding": "ADL 6/6, IADL conservate, MNA sopra 24, rischio cadute basso.",
           "isAbnormal": true,
           "price": 25
         },
         "mmse": {
-          "finding": "16/30, stabile rispetto a sei mesi. Resta la fascia moderata del piano già in corso. Costo 15 euro.",
-          "normalFinding": "16/30, stabile rispetto a sei mesi. Resta la fascia moderata del piano già in corso. Costo 15 euro.",
+          "finding": "16/30, stabile rispetto a sei mesi. Resta la fascia moderata del piano già in corso.",
+          "normalFinding": "MMSE 28-30/30, orientamento e attenzione conservati.",
           "isAbnormal": true,
           "price": 15
         },
         "tc-encefalo": {
-          "finding": "Atrofia già nota, nessun segno focale. Costo 70 euro.",
-          "normalFinding": "Atrofia già nota, nessun segno focale. Costo 70 euro.",
+          "finding": "Atrofia già nota, nessun segno focale.",
+          "normalFinding": "TC encefalo senza emorragia, ischemia acuta o effetto massa.",
           "isAbnormal": false,
           "price": 70
         },
         "densitometria-ossea": {
-          "finding": "Non indicata da questo sintomo. Costo 35 euro.",
-          "normalFinding": "Non indicata da questo sintomo. Costo 35 euro.",
+          "finding": "Non indicata da questo sintomo.",
+          "normalFinding": "MOC con T-score del collo femorale superiore a -1,0.",
           "isAbnormal": false,
           "price": 35
         }

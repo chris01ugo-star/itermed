@@ -20,32 +20,32 @@
     "advancedExams": {
       "values": {
         "emocromo": {
-          "finding": "Emocromo completo con formula nel contesto di Emorragia digestiva alta da lesione FANS — rianimazione, coagulazione, EGDS (GASTRO-002). Emocromo con anemia, PT e PTT nella norma, segni di disidratazione, tachicardia.",
-          "normalFinding": "Emocromo completo con formula nel contesto di Emorragia digestiva alta da lesione FANS — rianimazione, coagulazione, EGDS (GASTRO-002). Emocromo con anemia, PT e PTT nella norma, segni di disidratazione, tachicardia.",
+          "finding": "Hb 7,6 g/dL, Ht 23%, MCV 84 fL, leucociti 9.800/mmc, piastrine 240.000/mmc. Anemia da perdita in donna che usa FANS.",
+          "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
           "isAbnormal": true,
           "price": 4.5
         },
         "pt-ptt-inr": {
-          "finding": "Coagulazione (PT, PTT, INR) nel contesto di Emorragia digestiva alta da lesione FANS — rianimazione, coagulazione, EGDS (GASTRO-002). Emocromo con anemia, PT e PTT nella norma, segni di disidratazione, tachicardia.",
-          "normalFinding": "Coagulazione (PT, PTT, INR) nel contesto di Emorragia digestiva alta da lesione FANS — rianimazione, coagulazione, EGDS (GASTRO-002). Emocromo con anemia, PT e PTT nella norma, segni di disidratazione, tachicardia.",
-          "isAbnormal": true,
+          "finding": "INR 1,0, PT 92%, PTT 30 secondi. Nessuna coagulopatia che spieghi il sanguinamento da FANS.",
+          "normalFinding": "INR 0,8-1,2, PT 70-120%, PTT 25-35 secondi.",
+          "isAbnormal": false,
           "price": 8
         },
         "egds": {
-          "finding": "Esofagogastroduodenoscopia (EGDS) nel contesto di Emorragia digestiva alta da lesione FANS — rianimazione, coagulazione, EGDS (GASTRO-002). Emocromo con anemia, PT e PTT nella norma, segni di disidratazione, tachicardia.",
-          "normalFinding": "Esofagogastroduodenoscopia (EGDS) nel contesto di Emorragia digestiva alta da lesione FANS — rianimazione, coagulazione, EGDS (GASTRO-002). Emocromo con anemia, PT e PTT nella norma, segni di disidratazione, tachicardia.",
+          "finding": "Ulcera gastrica antrale Forrest IIa con vaso visibile. Emostasi combinata. Duodeno indenne.",
+          "normalFinding": "Esofago, stomaco e duodeno senza lesioni sanguinanti, ulcere o varici.",
           "isAbnormal": true,
           "price": 90
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESGE_2022_Upper_GI_Bleeding.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESGE_2022_Upper_GI_Bleeding.pdf.",
+          "finding": "PET-TC fuori percorso nell'emorragia da FANS: nessun focolaio che sostituisca l'EGDS.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 900
         },
         "coronarografia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESGE_2022_Upper_GI_Bleeding.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESGE_2022_Upper_GI_Bleeding.pdf.",
+          "finding": "Coronarografia non indicata: albero coronarico senza stenosi, il quadro è digestivo.",
+          "normalFinding": "Coronarie epicardiche senza stenosi significative.",
           "isAbnormal": false,
           "price": 800
         }
@@ -60,24 +60,29 @@
       "finding": "Pallore, tachicardia, segni di disidratazione, ansia evidente, addome non doloroso alla palpazione."
     },
     "emocromo": {
-      "finding": "Emocromo completo con formula nel contesto di Emorragia digestiva alta da lesione FANS — rianimazione, coagulazione, EGDS (GASTRO-002). Emocromo con anemia, PT e PTT nella norma, segni di disidratazione, tachicardia.",
-      "isAbnormal": true
+      "finding": "Hb 7,6 g/dL, Ht 23%, MCV 84 fL, leucociti 9.800/mmc, piastrine 240.000/mmc. Anemia da perdita in donna che usa FANS.",
+      "isAbnormal": true,
+      "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc."
     },
     "pt-ptt-inr": {
-      "finding": "Coagulazione (PT, PTT, INR) nel contesto di Emorragia digestiva alta da lesione FANS — rianimazione, coagulazione, EGDS (GASTRO-002). Emocromo con anemia, PT e PTT nella norma, segni di disidratazione, tachicardia.",
-      "isAbnormal": true
+      "finding": "INR 1,0, PT 92%, PTT 30 secondi. Nessuna coagulopatia che spieghi il sanguinamento da FANS.",
+      "isAbnormal": false,
+      "normalFinding": "INR 0,8-1,2, PT 70-120%, PTT 25-35 secondi."
     },
     "egds": {
-      "finding": "Esofagogastroduodenoscopia (EGDS) nel contesto di Emorragia digestiva alta da lesione FANS — rianimazione, coagulazione, EGDS (GASTRO-002). Emocromo con anemia, PT e PTT nella norma, segni di disidratazione, tachicardia.",
-      "isAbnormal": true
+      "finding": "Ulcera gastrica antrale Forrest IIa con vaso visibile. Emostasi combinata. Duodeno indenne.",
+      "isAbnormal": true,
+      "normalFinding": "Esofago, stomaco e duodeno senza lesioni sanguinanti, ulcere o varici."
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESGE_2022_Upper_GI_Bleeding.pdf.",
-      "isAbnormal": false
+      "finding": "PET-TC fuori percorso nell'emorragia da FANS: nessun focolaio che sostituisca l'EGDS.",
+      "isAbnormal": false,
+      "normalFinding": "PET-TC senza accumuli patologici di FDG."
     },
     "coronarografia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESGE_2022_Upper_GI_Bleeding.pdf.",
-      "isAbnormal": false
+      "finding": "Coronarografia non indicata: albero coronarico senza stenosi, il quadro è digestivo.",
+      "isAbnormal": false,
+      "normalFinding": "Coronarie epicardiche senza stenosi significative."
     }
   },
   "correctSolution": "Emorragia alta da FANS: stessa rianimazione ESGE e EGDS precoce. Dopo l'ulcera, Nota AIFA N01: profilassi secondaria con IPP per tutta la durata del FANS, al dosaggio più basso utile, con rivalutazione ogni 6-12 mesi. Non una terapia cronica senza indicazione.",
@@ -234,21 +239,21 @@
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
-      "finding": "Emocromo completo con formula nel contesto di Emorragia digestiva alta da lesione FANS — rianimazione, coagulazione, EGDS (GASTRO-002). Emocromo con anemia, PT e PTT nella norma, segni di disidratazione, tachicardia.",
+      "finding": "Hb 7,6 g/dL, Ht 23%, MCV 84 fL, leucociti 9.800/mmc, piastrine 240.000/mmc. Anemia da perdita in donna che usa FANS.",
       "isAbnormal": true,
       "priceEuro": 4.5
     },
     {
       "examId": "pt-ptt-inr",
       "name": "Coagulazione (PT, PTT, INR)",
-      "finding": "Coagulazione (PT, PTT, INR) nel contesto di Emorragia digestiva alta da lesione FANS — rianimazione, coagulazione, EGDS (GASTRO-002). Emocromo con anemia, PT e PTT nella norma, segni di disidratazione, tachicardia.",
-      "isAbnormal": true,
+      "finding": "INR 1,0, PT 92%, PTT 30 secondi. Nessuna coagulopatia che spieghi il sanguinamento da FANS.",
+      "isAbnormal": false,
       "priceEuro": 8
     },
     {
       "examId": "egds",
       "name": "Esofagogastroduodenoscopia (EGDS)",
-      "finding": "Esofagogastroduodenoscopia (EGDS) nel contesto di Emorragia digestiva alta da lesione FANS — rianimazione, coagulazione, EGDS (GASTRO-002). Emocromo con anemia, PT e PTT nella norma, segni di disidratazione, tachicardia.",
+      "finding": "Ulcera gastrica antrale Forrest IIa con vaso visibile. Emostasi combinata. Duodeno indenne.",
       "isAbnormal": true,
       "priceEuro": 90
     }
@@ -257,7 +262,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESGE_2022_Upper_GI_Bleeding.pdf.",
+      "finding": "PET-TC fuori percorso nell'emorragia da FANS: nessun focolaio che sostituisca l'EGDS.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,
@@ -266,7 +271,7 @@
     {
       "examId": "coronarografia",
       "name": "Coronarografia (Invasiva)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESGE_2022_Upper_GI_Bleeding.pdf.",
+      "finding": "Coronarografia non indicata: albero coronarico senza stenosi, il quadro è digestivo.",
       "isAbnormal": false,
       "priceEuro": 800,
       "inappropriate": true,

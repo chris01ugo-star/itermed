@@ -1,6 +1,6 @@
 {
   "title": "Paziente con fistole perianali e dolore",
-  "description": "L. si presenta in ambulatorio con una storia di dolore e fastidio perianale. Riferisce di avere una fistola che lo preoccupa molto, avendo già sperimentato episodi di infiammazione. È ansioso riguardo alla sua condizione e si vergogna di parlarne. Ha una buona comprensione della sua malattia, ma la sua aderenza alle terapie non è ottimale. Dorme abbastanza, ma spesso si sveglia preoccupato per la sua salute. Ha un supporto sociale adeguato, ma tende a isolarsi a causa della sua condizione.",
+  "description": "Il paziente si presenta in ambulatorio con una storia di dolore e fastidio perianale. Riferisce di avere una fistola che lo preoccupa molto, avendo già sperimentato episodi di infiammazione. È ansioso riguardo alla sua condizione e si vergogna di parlarne. Ha una buona comprensione della sua malattia, ma la sua aderenza alle terapie non è ottimale. Dorme abbastanza, ma spesso si sveglia preoccupato per la sua salute. Ha un supporto sociale adeguato, ma tende a isolarsi a causa della sua condizione.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "pcr-pct",
@@ -19,32 +19,32 @@
     "advancedExams": {
       "values": {
         "pcr-pct": {
-          "finding": "Proteina C Reattiva (PCR) e Procalcitonina (PCT) nel contesto di Malattia di Crohn con malattia perianale — work-up ECCO 2023 (GASTRO-020). Dolore perianale, segni di infiammazione, assenza di ascessi palpabili.",
-          "normalFinding": "Proteina C Reattiva (PCR) e Procalcitonina (PCT) nel contesto di Malattia di Crohn con malattia perianale — work-up ECCO 2023 (GASTRO-020). Dolore perianale, segni di infiammazione, assenza di ascessi palpabili.",
+          "finding": "PCR 42 mg/L, procalcitonina 0,08 ng/mL. Flogosi cronica, non sepsi.",
+          "normalFinding": "PCR sotto 5 mg/L e procalcitonina sotto 0,1 ng/mL.",
           "isAbnormal": true,
           "price": 12
         },
         "rm": {
-          "finding": "RM Addome/Pelvi/Encefalo/Colonna/Articolare nel contesto di Malattia di Crohn con malattia perianale — work-up ECCO 2023 (GASTRO-020). Dolore perianale, segni di infiammazione, assenza di ascessi palpabili.",
-          "normalFinding": "RM Addome/Pelvi/Encefalo/Colonna/Articolare nel contesto di Malattia di Crohn con malattia perianale — work-up ECCO 2023 (GASTRO-020). Dolore perianale, segni di infiammazione, assenza di ascessi palpabili.",
+          "finding": "Tramite fistoloso transfinterico con piccolo ascesso di 12 mm in sede perianale. Retto ispessito.",
+          "normalFinding": "Risonanza pelvica senza tramiti fistolosi né ascessi.",
           "isAbnormal": true,
           "price": 200
         },
         "colonscopia": {
-          "finding": "Colonscopia nel contesto di Malattia di Crohn con malattia perianale — work-up ECCO 2023 (GASTRO-020). Dolore perianale, segni di infiammazione, assenza di ascessi palpabili.",
-          "normalFinding": "Colonscopia nel contesto di Malattia di Crohn con malattia perianale — work-up ECCO 2023 (GASTRO-020). Dolore perianale, segni di infiammazione, assenza di ascessi palpabili.",
+          "finding": "Ileite aftosa e ulcere longitudinali. Colon sinistro relativamente risparmiato. Biopsie per istologia.",
+          "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": true,
           "price": 120
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ECCO_2023_IBD_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ECCO_2023_IBD_Guidelines.pdf.",
+          "finding": "PET-TC non mappa una fistola perianale: la risonanza pelvica è l'esame adatto.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 900
         },
         "moc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ECCO_2023_IBD_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ECCO_2023_IBD_Guidelines.pdf.",
+          "finding": "MOC non urgente nella fistola attiva: T-score lombare -0,8.",
+          "normalFinding": "Densitometria con T-score superiore a -1,0.",
           "isAbnormal": false,
           "price": 40
         }
@@ -59,24 +59,29 @@
       "finding": "Esame obiettivo mostra dolore alla palpazione della regione perianale, segni di infiammazione locale, ma senza evidenza di ascessi evidenti."
     },
     "pcr-pct": {
-      "finding": "Proteina C Reattiva (PCR) e Procalcitonina (PCT) nel contesto di Malattia di Crohn con malattia perianale — work-up ECCO 2023 (GASTRO-020). Dolore perianale, segni di infiammazione, assenza di ascessi palpabili.",
-      "isAbnormal": true
+      "finding": "PCR 42 mg/L, procalcitonina 0,08 ng/mL. Flogosi cronica, non sepsi.",
+      "isAbnormal": true,
+      "normalFinding": "PCR sotto 5 mg/L e procalcitonina sotto 0,1 ng/mL."
     },
     "rm": {
-      "finding": "RM Addome/Pelvi/Encefalo/Colonna/Articolare nel contesto di Malattia di Crohn con malattia perianale — work-up ECCO 2023 (GASTRO-020). Dolore perianale, segni di infiammazione, assenza di ascessi palpabili.",
-      "isAbnormal": true
+      "finding": "Tramite fistoloso transfinterico con piccolo ascesso di 12 mm in sede perianale. Retto ispessito.",
+      "isAbnormal": true,
+      "normalFinding": "Risonanza pelvica senza tramiti fistolosi né ascessi."
     },
     "colonscopia": {
-      "finding": "Colonscopia nel contesto di Malattia di Crohn con malattia perianale — work-up ECCO 2023 (GASTRO-020). Dolore perianale, segni di infiammazione, assenza di ascessi palpabili.",
-      "isAbnormal": true
+      "finding": "Ileite aftosa e ulcere longitudinali. Colon sinistro relativamente risparmiato. Biopsie per istologia.",
+      "isAbnormal": true,
+      "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ECCO_2023_IBD_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "PET-TC non mappa una fistola perianale: la risonanza pelvica è l'esame adatto.",
+      "isAbnormal": false,
+      "normalFinding": "PET-TC senza accumuli patologici di FDG."
     },
     "moc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ECCO_2023_IBD_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "MOC non urgente nella fistola attiva: T-score lombare -0,8.",
+      "isAbnormal": false,
+      "normalFinding": "Densitometria con T-score superiore a -1,0."
     }
   },
   "correctSolution": "Fistola perianale complessa di Crohn: prima si controlla la sepsi con esplorazione in anestesia e setone. Infliximab e adalimumab sono controindicati se c'è sepsi attiva. L'approccio è combinato medico e chirurgico. Il setone cronico da solo non è il trattamento superiore.",
@@ -232,21 +237,21 @@
     {
       "examId": "pcr-pct",
       "name": "Proteina C Reattiva (PCR) e Procalcitonina (PCT)",
-      "finding": "Proteina C Reattiva (PCR) e Procalcitonina (PCT) nel contesto di Malattia di Crohn con malattia perianale — work-up ECCO 2023 (GASTRO-020). Dolore perianale, segni di infiammazione, assenza di ascessi palpabili.",
+      "finding": "PCR 42 mg/L, procalcitonina 0,08 ng/mL. Flogosi cronica, non sepsi.",
       "isAbnormal": true,
       "priceEuro": 12
     },
     {
       "examId": "rm",
       "name": "RM Addome/Pelvi/Encefalo/Colonna/Articolare",
-      "finding": "RM Addome/Pelvi/Encefalo/Colonna/Articolare nel contesto di Malattia di Crohn con malattia perianale — work-up ECCO 2023 (GASTRO-020). Dolore perianale, segni di infiammazione, assenza di ascessi palpabili.",
+      "finding": "Tramite fistoloso transfinterico con piccolo ascesso di 12 mm in sede perianale. Retto ispessito.",
       "isAbnormal": true,
       "priceEuro": 200
     },
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Colonscopia nel contesto di Malattia di Crohn con malattia perianale — work-up ECCO 2023 (GASTRO-020). Dolore perianale, segni di infiammazione, assenza di ascessi palpabili.",
+      "finding": "Ileite aftosa e ulcere longitudinali. Colon sinistro relativamente risparmiato. Biopsie per istologia.",
       "isAbnormal": true,
       "priceEuro": 120
     }
@@ -255,7 +260,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ECCO_2023_IBD_Guidelines.pdf.",
+      "finding": "PET-TC non mappa una fistola perianale: la risonanza pelvica è l'esame adatto.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,
@@ -264,7 +269,7 @@
     {
       "examId": "moc",
       "name": "MOC (DEXA)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ECCO_2023_IBD_Guidelines.pdf.",
+      "finding": "MOC non urgente nella fistola attiva: T-score lombare -0,8.",
       "isAbnormal": false,
       "priceEuro": 40,
       "inappropriate": true,

@@ -1,6 +1,6 @@
 {
   "title": "Ragazzo 18 anni con disturbo funzionale intestinale senza red flag",
-  "description": "S. è un giovane di 18 anni che si presenta in ambulatorio con sintomi di gonfiore addominale e alterazioni delle abitudini intestinali. È ansioso riguardo alla sua salute e ha cercato informazioni online, temendo che i suoi sintomi possano essere indicativi di malattie gravi come il morbo di Crohn o il cancro. Non ha segni di allerta, ma è molto preoccupato e desidera sottoporsi a esami invasivi come la colonscopia e la risonanza magnetica.",
+  "description": "Il paziente è un giovane di 18 anni che si presenta in ambulatorio con sintomi di gonfiore addominale e alterazioni delle abitudini intestinali. È ansioso riguardo alla sua salute e ha cercato informazioni online, temendo che i suoi sintomi possano essere indicativi di malattie gravi come il morbo di Crohn o il cancro. Non ha segni di allerta, ma è molto preoccupato e desidera sottoporsi a esami invasivi come la colonscopia e la risonanza magnetica.",
   "difficulty": "EASY",
   "goldStandardPath": [
     "emocromo",
@@ -18,26 +18,26 @@
     "advancedExams": {
       "values": {
         "emocromo": {
-          "finding": "Emocromo completo con formula nel contesto di IBS Roma IV in giovane senza allarmi — evitare colonscopia di prima intenzione (GASTRO-025). Nessuna anomalia significativa riscontrata all'esame obiettivo. Emocromo e coprocultura in attesa di risultati.",
-          "normalFinding": "Emocromo completo con formula nel contesto di IBS Roma IV in giovane senza allarmi — evitare colonscopia di prima intenzione (GASTRO-025). Nessuna anomalia significativa riscontrata all'esame obiettivo. Emocromo e coprocultura in attesa di risultati.",
-          "isAbnormal": true,
+          "finding": "Hb 14,6 g/dL, leucociti 6.100/mmc, piastrine 255.000/mmc. Nessuna anemia.",
+          "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
+          "isAbnormal": false,
           "price": 4.5
         },
         "coprocultura": {
-          "finding": "Coprocultura e ricerca parassiti/uova nel contesto di IBS Roma IV in giovane senza allarmi — evitare colonscopia di prima intenzione (GASTRO-025). Nessuna anomalia significativa riscontrata all'esame obiettivo. Emocromo e coprocultura in attesa di risultati.",
-          "normalFinding": "Coprocultura e ricerca parassiti/uova nel contesto di IBS Roma IV in giovane senza allarmi — evitare colonscopia di prima intenzione (GASTRO-025). Nessuna anomalia significativa riscontrata all'esame obiettivo. Emocromo e coprocultura in attesa di risultati.",
-          "isAbnormal": true,
+          "finding": "Coprocoltura senza patogeni. Calprotectina non eseguita in questo pannello.",
+          "normalFinding": "Coprocoltura senza crescita di patogeni enterici dopo 72 ore.",
+          "isAbnormal": false,
           "price": 16
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Rome_IV_IBS_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Rome_IV_IBS_Guidelines.pdf.",
+          "finding": "PET-TC non indicata nel disturbo funzionale senza red flag: nessun focolaio.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 900
         },
         "colonscopia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Rome_IV_IBS_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Rome_IV_IBS_Guidelines.pdf.",
+          "finding": "Colonscopia non di prima linea a 18 anni senza allarme: se eseguita, mucosa indenne.",
+          "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": false,
           "price": 120
         }
@@ -53,20 +53,24 @@
       "finding": "Esame obiettivo addominale: addome soffice, non dolente alla palpazione, peristalsi presente. Nessun segno di emorragia o massa palpabile. Nessun segno di ittero o ascite."
     },
     "emocromo": {
-      "finding": "Emocromo completo con formula nel contesto di IBS Roma IV in giovane senza allarmi — evitare colonscopia di prima intenzione (GASTRO-025). Nessuna anomalia significativa riscontrata all'esame obiettivo. Emocromo e coprocultura in attesa di risultati.",
-      "isAbnormal": true
+      "finding": "Hb 14,6 g/dL, leucociti 6.100/mmc, piastrine 255.000/mmc. Nessuna anemia.",
+      "isAbnormal": false,
+      "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc."
     },
     "coprocultura": {
-      "finding": "Coprocultura e ricerca parassiti/uova nel contesto di IBS Roma IV in giovane senza allarmi — evitare colonscopia di prima intenzione (GASTRO-025). Nessuna anomalia significativa riscontrata all'esame obiettivo. Emocromo e coprocultura in attesa di risultati.",
-      "isAbnormal": true
+      "finding": "Coprocoltura senza patogeni. Calprotectina non eseguita in questo pannello.",
+      "isAbnormal": false,
+      "normalFinding": "Coprocoltura senza crescita di patogeni enterici dopo 72 ore."
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Rome_IV_IBS_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "PET-TC non indicata nel disturbo funzionale senza red flag: nessun focolaio.",
+      "isAbnormal": false,
+      "normalFinding": "PET-TC senza accumuli patologici di FDG."
     },
     "colonscopia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Rome_IV_IBS_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "Colonscopia non di prima linea a 18 anni senza allarme: se eseguita, mucosa indenne.",
+      "isAbnormal": false,
+      "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
     }
   },
   "correctSolution": "IBS a 18 anni, senza segni di allarme: criteri di Roma IV e strategia positiva. Il documento raccomanda di non fare una colonscopia di routine sotto i 45 anni senza warning signs. Se c'è diarrea: sierologia per celiachia, calprotectina e PCR.",
@@ -82,7 +86,7 @@
   "guidelineRef": "Rome_IV_IBS_Guidelines.pdf",
   "diagnosis": "Sindrome dell'intestino irritabile (IBS) secondo i criteri di Roma IV.",
   "pastMedicalHistory": "Nessuna storia medica significativa. Non ha mai subito interventi chirurgici e non assume farmaci.",
-  "presentation": "S. riferisce di avvertire gonfiore addominale e occasionali crampi. Ha notato che i suoi sintomi si aggravano in periodi di stress, come durante gli esami scolastici. Non ha mai avuto emorragie, perdita di peso involontaria o cambiamenti significativi nelle sue abitudini intestinali. Ha una rete di supporto forte, ma la sua ansia influisce sulla qualità del sonno e sulla sua aderenza alle raccomandazioni mediche.",
+  "presentation": "Il paziente riferisce di avvertire gonfiore addominale e occasionali crampi. Ha notato che i suoi sintomi si aggravano in periodi di stress, come durante gli esami scolastici. Non ha mai avuto emorragie, perdita di peso involontaria o cambiamenti significativi nelle sue abitudini intestinali. Ha una rete di supporto forte, ma la sua ansia influisce sulla qualità del sonno e sulla sua aderenza alle raccomandazioni mediche.",
   "redHerrings": [
     "Ha recentemente iniziato a seguire una dieta restrittiva per cercare di migliorare i suoi sintomi.",
     "Riferisce di avere una storia familiare di allergie alimentari, ma non di malattie gastrointestinali.",
@@ -221,15 +225,15 @@
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
-      "finding": "Emocromo completo con formula nel contesto di IBS Roma IV in giovane senza allarmi — evitare colonscopia di prima intenzione (GASTRO-025). Nessuna anomalia significativa riscontrata all'esame obiettivo. Emocromo e coprocultura in attesa di risultati.",
-      "isAbnormal": true,
+      "finding": "Hb 14,6 g/dL, leucociti 6.100/mmc, piastrine 255.000/mmc. Nessuna anemia.",
+      "isAbnormal": false,
       "priceEuro": 4.5
     },
     {
       "examId": "coprocultura",
       "name": "Coprocultura e ricerca parassiti/uova",
-      "finding": "Coprocultura e ricerca parassiti/uova nel contesto di IBS Roma IV in giovane senza allarmi — evitare colonscopia di prima intenzione (GASTRO-025). Nessuna anomalia significativa riscontrata all'esame obiettivo. Emocromo e coprocultura in attesa di risultati.",
-      "isAbnormal": true,
+      "finding": "Coprocoltura senza patogeni. Calprotectina non eseguita in questo pannello.",
+      "isAbnormal": false,
       "priceEuro": 16
     }
   ],
@@ -237,7 +241,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Rome_IV_IBS_Guidelines.pdf.",
+      "finding": "PET-TC non indicata nel disturbo funzionale senza red flag: nessun focolaio.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,
@@ -246,7 +250,7 @@
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Rome_IV_IBS_Guidelines.pdf.",
+      "finding": "Colonscopia non di prima linea a 18 anni senza allarme: se eseguita, mucosa indenne.",
       "isAbnormal": false,
       "priceEuro": 120,
       "inappropriate": true,
