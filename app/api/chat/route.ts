@@ -42,6 +42,10 @@ import type { ClinicalCase, PatientProfile } from "@/lib/data/cases/types";
 import { flattenCatalogExams } from "@/lib/exam-catalog-structure";
 import { isDevAuthBypass } from "@/lib/require-user";
 import { persistChatTurn } from "@/lib/simulator/persist-chat-turn";
+import {
+  CHAT_SERVER_TIMEOUT_MS,
+  isChatTimeoutError,
+} from "@/lib/simulator/chat-error";
 import { lockCaseSessionForUpdate } from "@/lib/simulator/case-session-lock";
 import {
   appendStressTimeline,
@@ -464,27 +468,62 @@ function resolveMaxUserMessagesOverride(body: ChatBody): unknown {
   return undefined;
 }
 
+function logChatAccessDenied(params: {
+  sessionId: string | null;
+  requestedCaseId: string | null;
+  sessionCaseId: string | null;
+  code: string;
+}): void {
+  chatLogger.warn("Patient chat access denied", {
+    sessionId: params.sessionId,
+    requestedCaseId: params.requestedCaseId,
+    sessionCaseId: params.sessionCaseId,
+    code: params.code,
+  });
+}
+
 export async function POST(req: Request) {
   const userId = await getSessionUserId();
-  if (!userId) return unauthorizedJson();
 
-  // Overlaps the body parse. The limit is still applied before any model call.
+  let body: ChatBody;
+  try {
+    body = (await req.json()) as ChatBody;
+  } catch {
+    if (!userId) {
+      logChatAccessDenied({
+        sessionId: null,
+        requestedCaseId: null,
+        sessionCaseId: null,
+        code: "UNAUTHORIZED",
+      });
+      return unauthorizedJson();
+    }
+    return new Response(JSON.stringify({ error: "Invalid JSON body" }), {
+      status: 400,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+
+  const unauthorizedSessionId =
+    typeof body.sessionId === "string" ? sanitizeLiveSessionId(body.sessionId) ?? body.sessionId.trim() : "";
+  const unauthorizedCaseId = typeof body.caseId === "string" ? body.caseId.trim() : "";
+  if (!userId) {
+    logChatAccessDenied({
+      sessionId: unauthorizedSessionId || null,
+      requestedCaseId: unauthorizedCaseId || null,
+      sessionCaseId: null,
+      code: "UNAUTHORIZED",
+    });
+    return unauthorizedJson();
+  }
+
+  // The limit is still applied before any model call.
   const rateLimitPromise = enforceRateLimit(req, {
     namespace: "api-chat",
     limit: CHAT_MESSAGES_PER_MINUTE ?? AI_RATE_LIMITS.chat,
     userId,
   });
   const billingPromise = getUserBillingProfile(userId);
-
-  let body: ChatBody;
-  try {
-    body = (await req.json()) as ChatBody;
-  } catch {
-    return new Response(JSON.stringify({ error: "Invalid JSON body" }), {
-      status: 400,
-      headers: { "Content-Type": "application/json" },
-    });
-  }
 
   const { messages, casePrompt, sessionId, patientStress, patientStressBefore, caseId, requestedExamIds, completedGoldSteps, model } = body;
   const stressClamped = clampStress(patientStress);
@@ -548,6 +587,12 @@ export async function POST(req: Request) {
     if (!liveCandidate) {
       const canPlay = await userCanPlayCase(userId, resolvedCaseId);
       if (!canPlay) {
+        logChatAccessDenied({
+          sessionId: liveCandidate ?? null,
+          requestedCaseId: resolvedCaseId || null,
+          sessionCaseId: null,
+          code: "FORBIDDEN_CASE",
+        });
         return new Response(JSON.stringify({ error: "Forbidden", code: "FORBIDDEN_CASE" }), {
           status: 403,
           headers: { "Content-Type": "application/json" },
@@ -608,6 +653,14 @@ export async function POST(req: Request) {
     session,
   });
   if (!access.ok) {
+    if (access.code === "FORBIDDEN_CASE") {
+      logChatAccessDenied({
+        sessionId: liveCandidate ?? (rawSessionId || null),
+        requestedCaseId: resolvedCaseId || null,
+        sessionCaseId: session?.caseId ?? null,
+        code: access.code,
+      });
+    }
     return new Response(JSON.stringify({ error: access.error, code: access.code }), {
       status: access.status,
       headers: { "Content-Type": "application/json" },
@@ -621,9 +674,28 @@ export async function POST(req: Request) {
     if (!simGate.allowed) return gateToResponse(simGate);
   }
 
-  if (playDenied) return playDenied;
+  if (playDenied) {
+    if (playDenied.status === 403) {
+      const deniedBody = await playDenied.clone().json().catch(() => null) as { code?: string } | null;
+      if (deniedBody?.code === "FORBIDDEN_CASE") {
+        logChatAccessDenied({
+          sessionId: liveSessionId,
+          requestedCaseId: resolvedCaseId || null,
+          sessionCaseId: session?.caseId ?? null,
+          code: "FORBIDDEN_CASE",
+        });
+      }
+    }
+    return playDenied;
+  }
 
   if (liveSessionId && session && resolvedCaseId && !caseIdsReferToSameCase(session.caseId, resolvedCaseId)) {
+    logChatAccessDenied({
+      sessionId: liveSessionId,
+      requestedCaseId: resolvedCaseId,
+      sessionCaseId: session.caseId,
+      code: "FORBIDDEN_CASE",
+    });
     return new Response(JSON.stringify({ error: "Forbidden", code: "FORBIDDEN_CASE" }), {
       status: 403,
       headers: { "Content-Type": "application/json" },
@@ -925,11 +997,13 @@ export async function POST(req: Request) {
   });
 
   let stream: Awaited<ReturnType<typeof generatePatientResponse>>;
+  const openAiAbort = AbortSignal.timeout(CHAT_SERVER_TIMEOUT_MS);
   try {
     stream = await generatePatientResponse({
       caseData,
       messages: windowed.messages,
       model: chatModel,
+      abortSignal: openAiAbort,
       onFinish: liveSessionId
         ? async ({ text }) => {
             try {
@@ -955,6 +1029,21 @@ export async function POST(req: Request) {
         : undefined,
     });
   } catch (error) {
+    if (openAiAbort.aborted || isChatTimeoutError(error)) {
+      chatLogger.error("[CHAT_TIMEOUT]", {
+        sessionId: liveSessionId,
+        caseId: typeof caseId === "string" ? caseId : undefined,
+        timeoutMs: CHAT_SERVER_TIMEOUT_MS,
+        code: "CHAT_TIMEOUT",
+      });
+      return new Response(
+        JSON.stringify({
+          error: "Il paziente non riesce a rispondere in questo momento. Riprova.",
+          code: "CHAT_TIMEOUT",
+        }),
+        { status: 504, headers: { "Content-Type": "application/json" } },
+      );
+    }
     const described = logOpenAIStreamError(error);
     chatLogger.error("[CHAT_LLM_ERROR]", {
       status: described.status ?? null,
@@ -979,9 +1068,17 @@ export async function POST(req: Request) {
       "x-aequan-stress-severity": stressEvent.severity,
     },
     getErrorMessage: (error) => {
-      const described = logOpenAIStreamError(error);
-      const status = described.status != null ? `HTTP ${described.status}` : "HTTP n/d";
-      return `${status}: ${described.message}`;
+      if (openAiAbort.aborted || isChatTimeoutError(error)) {
+        chatLogger.error("[CHAT_TIMEOUT]", {
+          sessionId: liveSessionId,
+          caseId: typeof caseId === "string" ? caseId : undefined,
+          timeoutMs: CHAT_SERVER_TIMEOUT_MS,
+          code: "CHAT_TIMEOUT",
+        });
+        return JSON.stringify({ code: "CHAT_TIMEOUT" });
+      }
+      logOpenAIStreamError(error);
+      return JSON.stringify({ code: "CHAT_LLM_ERROR" });
     },
   });
 }

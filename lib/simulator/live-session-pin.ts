@@ -7,9 +7,10 @@ import { sanitizeLiveSessionId } from "@/lib/simulator/session-id";
  * empty). This pin survives that remount for the lifetime of the tab.
  */
 const memoryPins = new Map<string, string>();
+const LIVE_SESSION_STORAGE_PREFIX = "aequan:live-session:";
 
 function storageKey(caseId: string): string {
-  return `aequan:live-session:${caseId}`;
+  return `${LIVE_SESSION_STORAGE_PREFIX}${caseId}`;
 }
 
 /**
@@ -49,6 +50,62 @@ export function readLiveSessionIdFromLocation(): string | undefined {
   } catch {
     return undefined;
   }
+}
+
+/** Drop `?sessionId=` without a Next.js navigation. */
+export function clearSessionIdFromUrl(): void {
+  if (typeof window === "undefined") return;
+  try {
+    const url = new URL(window.location.href);
+    if (!url.searchParams.has("sessionId")) return;
+    url.searchParams.delete("sessionId");
+    window.history.replaceState(window.history.state, "", `${url.pathname}${url.search}${url.hash}`);
+  } catch {
+    /* ignore malformed URL edge cases */
+  }
+}
+
+/** True when this session id is pinned to a different case in the same tab. */
+export function liveSessionPinnedToOtherCase(caseId: string, sessionId: string): boolean {
+  const current = caseId.trim();
+  const id = sanitizeLiveSessionId(sessionId);
+  if (!current || !id) return false;
+
+  for (const [pinnedCaseId, pinnedSessionId] of memoryPins) {
+    if (pinnedCaseId !== current && pinnedSessionId === id) return true;
+  }
+
+  if (typeof window === "undefined") return false;
+  try {
+    const storage = window.sessionStorage;
+    for (let index = 0; index < storage.length; index += 1) {
+      const key = storage.key(index);
+      if (!key?.startsWith(LIVE_SESSION_STORAGE_PREFIX)) continue;
+      const pinnedCaseId = key.slice(LIVE_SESSION_STORAGE_PREFIX.length);
+      if (!pinnedCaseId || pinnedCaseId === current) continue;
+      if (sanitizeLiveSessionId(storage.getItem(key)) === id) return true;
+    }
+  } catch {
+    /* private mode or blocked storage */
+  }
+  return false;
+}
+
+/**
+ * URL session for this case. A `?sessionId=` pinned to another case is ignored
+ * so changing case cannot reuse the previous encounter.
+ */
+export function readLiveSessionIdFromLocationForCase(caseId: string): string | undefined {
+  const fromUrl = readLiveSessionIdFromLocation();
+  if (!fromUrl) return undefined;
+  if (liveSessionPinnedToOtherCase(caseId, fromUrl)) return undefined;
+  return fromUrl;
+}
+
+/** Forget the live session for this case and remove it from the address bar. */
+export function resetLiveSessionForCase(caseId: string): void {
+  clearPinnedLiveSessionId(caseId);
+  clearSessionIdFromUrl();
 }
 
 /** Remember a live CaseSession id. Offline/registry tokens are ignored. */
@@ -94,7 +151,7 @@ export function resolveAnchoredLiveSessionId(
   return (
     sanitizeLiveSessionId(refValue) ??
     readLiveSessionIdFromSessionStorage(caseId) ??
-    readLiveSessionIdFromLocation()
+    readLiveSessionIdFromLocationForCase(caseId)
   );
 }
 
@@ -110,5 +167,5 @@ export function resolvePersistedLiveSessionId(
     const id = sanitizeLiveSessionId(candidate);
     if (id) return id;
   }
-  return readLiveSessionIdFromSessionStorage(caseId) ?? readLiveSessionIdFromLocation();
+  return readLiveSessionIdFromSessionStorage(caseId) ?? readLiveSessionIdFromLocationForCase(caseId);
 }
