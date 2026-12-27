@@ -9,14 +9,24 @@ import {
 import { shouldConsumeCredits } from "@/lib/billing/credit-policy";
 import { isSessionTooShort } from "@/lib/billing/short-session";
 import type { UserBillingProfile } from "@/lib/billing/user-billing";
+import { knowledgeBaseIdCandidates } from "@/lib/data/cases/registry-store";
+import { resolveCanonicalCaseId } from "@/lib/access";
 import { sanitizeLiveSessionId } from "@/lib/simulator/session-id";
 
 export async function findResumableCaseSession(
   userId: string,
   caseId: string,
 ): Promise<{ id: string } | null> {
+  const canonicalCaseId = await resolveCanonicalCaseId(caseId);
+  const caseIds = [
+    ...new Set(
+      [caseId, canonicalCaseId, ...knowledgeBaseIdCandidates(caseId), ...knowledgeBaseIdCandidates(canonicalCaseId)].filter(
+        Boolean,
+      ),
+    ),
+  ];
   const sessions = await prisma.caseSession.findMany({
-    where: { userId, caseId },
+    where: { userId, caseId: { in: caseIds } },
     orderBy: { updatedAt: "desc" },
     take: 8,
     select: { id: true, createdAt: true },
@@ -26,7 +36,7 @@ export async function findResumableCaseSession(
     const report = await prisma.sessionReport.findFirst({
       where: {
         userId,
-        caseId,
+        caseId: { in: caseIds },
         OR: [
           { rawTrace: { path: ["jobQueue", "liveSessionId"], equals: session.id } },
           { createdAt: { gte: session.createdAt } },

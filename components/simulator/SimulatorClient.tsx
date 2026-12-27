@@ -727,6 +727,7 @@ export function SimulatorClient({
   const lastChatHttpRef = useRef<ChatHttpFailure | null>(null);
   const boundCaseIdRef = useRef(initialCaseData.id);
   const [chatFailure, setChatFailure] = useState<ChatErrorPresentation | null>(null);
+  const [chatErrorDismissed, setChatErrorDismissed] = useState(false);
 
   const commitLiveSessionId = useCallback(
     (raw: string | null | undefined): string | undefined => {
@@ -1107,6 +1108,7 @@ export function SimulatorClient({
         timeout: error.name === "ChatTimeoutError",
         network: !http && /failed to fetch|networkerror|load failed/i.test(error.message),
       });
+      setChatErrorDismissed(false);
       setChatFailure(mapped);
       if (mapped.kind === "forbidden_case") {
         resetLiveSessionForCase(initialCaseData.id);
@@ -1136,7 +1138,10 @@ export function SimulatorClient({
   });
 
   useEffect(() => {
-    if (!chatError) setChatFailure(null);
+    if (!chatError) {
+      setChatFailure(null);
+      setChatErrorDismissed(false);
+    }
   }, [chatError]);
 
   // Activity timestamp for session UX (no passive coaching nudges).
@@ -1207,11 +1212,29 @@ export function SimulatorClient({
     setEffectiveSessionId(undefined);
     sessionStartPromiseRef.current = null;
     setChatFailure(null);
+    setChatErrorDismissed(true);
     lastChatHttpRef.current = null;
-    const sid = await ensureSessionId();
-    if (!sid) return;
-    await reloadChat();
-  }, [ensureSessionId, initialCaseData.id, reloadChat]);
+    try {
+      const res = await fetch("/api/session/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          caseId: initialCaseData.id,
+          mode: "original",
+          fresh: true,
+        }),
+      });
+      const data = await res.json().catch(() => null);
+      const sid = sanitizeLiveSessionId(
+        typeof data?.sessionId === "string" ? data.sessionId : undefined,
+      );
+      if (!sid) return;
+      commitLiveSessionId(sid);
+      await reloadChat();
+    } catch (err) {
+      console.error("[SimulatorClient] startNewSessionForCurrentCase failed", err);
+    }
+  }, [commitLiveSessionId, initialCaseData.id, reloadChat]);
 
   const acceptMedicalDisclaimer = useCallback(async () => {
     if (disclaimerBusy || disclaimerAccepted) return;
@@ -2922,7 +2945,7 @@ export function SimulatorClient({
                     onInputChange={handleInputChange}
                     onSubmit={handleSubmit}
                     isLoading={isChatLoading}
-                    chatError={chatError}
+                    chatError={chatErrorDismissed ? undefined : chatError}
                     chatFailure={chatFailure}
                     onRetryChat={() => void reloadChat()}
                     onStartNewSession={() => void startNewSessionForCurrentCase()}
@@ -3061,7 +3084,7 @@ export function SimulatorClient({
                       onInputChange={handleInputChange}
                       onSubmit={handleSubmit}
                       isLoading={isChatLoading}
-                      chatError={chatError}
+                      chatError={chatErrorDismissed ? undefined : chatError}
                       chatFailure={chatFailure}
                       onRetryChat={() => void reloadChat()}
                       onStartNewSession={() => void startNewSessionForCurrentCase()}
@@ -4405,9 +4428,20 @@ function HistoryChat({
   const isAnamnesisComplete =
     atTurnLimit || /anamnesi completata/i.test(chatError?.message ?? "");
   const chatFailureView = chatError
-    ? (chatFailure ?? mapChatError({ message: chatError.message }))
+    ? chatFailure?.status != null || chatFailure?.code
+      ? chatFailure
+      : mapChatError({ body: chatError.message, message: chatError.message })
     : null;
-  const chatTechnicalCode = chatFailureView ? formatChatErrorCode(chatFailureView) : null;
+  const chatTechnicalCode = chatFailureView
+    ? formatChatErrorCode({
+        status:
+          chatFailureView.status ??
+          (chatFailureView.kind === "forbidden_case" ? 403 : null),
+        code:
+          chatFailureView.code ??
+          (chatFailureView.kind === "forbidden_case" ? "FORBIDDEN_CASE" : null),
+      })
+    : null;
 
   const messageText = (message: HistoryChatProps["messages"][number]): string =>
     getChatMessageText(message);

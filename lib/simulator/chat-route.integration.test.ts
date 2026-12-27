@@ -14,6 +14,7 @@ const state = {
   userId: "user-chat-1" as string | null,
   streamMode: "ok" as StreamMode,
   sessionCaseId: "TUTORIAL-001",
+  clinicalCaseById: null as null | { id: string; title: string },
   dbThrows: false,
 };
 
@@ -112,8 +113,31 @@ mock.module("@/lib/prisma", {
         update: async () => ({ id: "sess-live-1" }),
       },
       clinicalCase: {
-        findUnique: async () => null,
-        findFirst: async () => null,
+        findUnique: async (args?: { where?: { id?: string } }) => {
+          const id = args?.where?.id;
+          if (state.clinicalCaseById && id === state.clinicalCaseById.id) {
+            return {
+              id: state.clinicalCaseById.id,
+              title: state.clinicalCaseById.title,
+              description: "Caso clinico",
+              correctSolution: null,
+              pastMedicalHistory: null,
+              baselineExamFindings: null,
+              examLatencies: null,
+              goldStandardPath: null,
+              patientDeteriorationThreshold: null,
+            };
+          }
+          return null;
+        },
+        findFirst: async (args?: { where?: { id?: { in?: string[] } | string } }) => {
+          const wanted = args?.where?.id;
+          const ids = typeof wanted === "string" ? [wanted] : wanted?.in ?? [];
+          if (state.clinicalCaseById && ids.includes(state.clinicalCaseById.id)) {
+            return { id: state.clinicalCaseById.id, title: state.clinicalCaseById.title };
+          }
+          return null;
+        },
         upsert: async () => ({ id: "TUTORIAL-001" }),
       },
       caseNode: {
@@ -192,13 +216,44 @@ describe("POST /api/chat turn 1", () => {
     assert.doesNotMatch(mapped.message, /timeout o rete/);
   });
 
+  it("streams 200 when the same case is sent as slug and stored as code", async () => {
+    state.userId = "user-chat-1";
+    state.streamMode = "ok";
+    state.dbThrows = false;
+    state.sessionCaseId = "car-f01";
+    state.clinicalCaseById = null;
+
+    const response = await POST(jsonRequest(turn1Payload({ caseId: "CAR-F01" })));
+    assert.equal(response.status, 200);
+    const text = await response.text();
+    assert.match(text, /Buongiorno/);
+  });
+
+  it("streams 200 when the session stores a Prisma cuid for the same catalog case", async () => {
+    state.userId = "user-chat-1";
+    state.streamMode = "ok";
+    state.dbThrows = false;
+    state.sessionCaseId = "clcasecuidcarf01alias01";
+    state.clinicalCaseById = {
+      id: "clcasecuidcarf01alias01",
+      title: "Uomo 58 anni con dolore toracico oppressivo e sudorazione",
+    };
+
+    const response = await POST(jsonRequest(turn1Payload({ caseId: "car-f01" })));
+    assert.equal(response.status, 200);
+    const text = await response.text();
+    assert.match(text, /Buongiorno/);
+    state.clinicalCaseById = null;
+    state.sessionCaseId = "TUTORIAL-001";
+  });
+
   it("returns 403 FORBIDDEN_CASE when the live session belongs to another case", async () => {
     state.userId = "user-chat-1";
     state.sessionCaseId = "CARDIO-003";
     state.streamMode = "ok";
     state.dbThrows = false;
 
-    const response = await POST(jsonRequest(turn1Payload({ caseId: "TUTORIAL-001" })));
+    const response = await POST(jsonRequest(turn1Payload({ caseId: "CAR-F01" })));
     assert.equal(response.status, 403);
     const body = await response.text();
     const parsed = JSON.parse(body) as { code: string };

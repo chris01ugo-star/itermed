@@ -45,6 +45,8 @@ const bodySchema = z.object({
   mode: z.enum(["original", "variant"]),
   /** Honored only when NODE_ENV === "development"; otherwise 403. */
   devBypass: z.boolean().optional(),
+  /** Skip resume and open a clean CaseSession for this case. */
+  fresh: z.boolean().optional(),
 });
 
 const variantSchema = z.object({
@@ -62,8 +64,9 @@ async function createSession(params: {
   sponsoredLimit?: number | null;
   lifetimeCap?: number | null;
   billingProfile: UserBillingProfile;
+  fresh?: boolean;
 }): Promise<Response> {
-  if (!params.isVariant) {
+  if (!params.isVariant && !params.fresh) {
     const resumable = await findResumableCaseSession(params.userId, params.caseId);
     if (resumable) {
       return new Response(
@@ -212,7 +215,7 @@ export async function POST(req: Request) {
     });
   }
 
-  const { caseId: rawCaseId, mode, devBypass } = parsed.data;
+  const { caseId: rawCaseId, mode, devBypass, fresh } = parsed.data;
   const forbiddenBypass = rejectNonDevelopmentDevBypass(devBypass);
   if (forbiddenBypass) return forbiddenBypass;
 
@@ -360,6 +363,7 @@ export async function POST(req: Request) {
         sponsoredLimit,
         lifetimeCap,
         billingProfile,
+        fresh: Boolean(fresh),
       });
     } catch {
       // Keep navigation unblocked: client can open play with registry/offline token.
