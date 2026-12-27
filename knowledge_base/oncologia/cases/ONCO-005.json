@@ -105,7 +105,7 @@
     {
       "examId": "brca",
       "name": "BRCA1/2",
-      "finding": "Mutazione somatica o germinale da documentare prima del PARP.",
+      "finding": "BRCA2 mutazione patogenica germinale. BRCA1 non mutato. Il referto precede olaparib.",
       "isAbnormal": true
     }
   ],
@@ -130,7 +130,7 @@
     "demographics": {
       "age": 71,
       "sex": "M",
-      "context": "Reparto di oncologia"
+      "context": "Ambulatorio di oncologia"
     },
     "advancedExams": {
       "values": {
@@ -139,7 +139,7 @@
           "isAbnormal": true
         },
         "brca": {
-          "finding": "Mutazione somatica o germinale da documentare prima del PARP.",
+          "finding": "BRCA2 mutazione patogenica germinale. BRCA1 non mutato. Il referto precede olaparib.",
           "isAbnormal": true
         },
         "pet-total": {

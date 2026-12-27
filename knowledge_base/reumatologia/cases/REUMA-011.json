@@ -183,25 +183,25 @@
       "values": {
         "ves": {
           "finding": "VES 18 mm/h, nel limite per l'età. Costo 3,50 euro. Non esclude la polimialgia.",
-          "normalFinding": "VES 18 mm/h, nel limite per l'età. Costo 3,50 euro. Non esclude la polimialgia.",
+          "normalFinding": "VES sotto 20 mm/h nell'adulto, da correggere per età.",
           "isAbnormal": false,
           "price": 3.5
         },
         "pcr-pct": {
           "finding": "PCR 1,1 mg/dL, mossa poco. Costo 28 euro. Non è un argomento per negare la clinica.",
-          "normalFinding": "PCR 1,1 mg/dL, mossa poco. Costo 28 euro. Non è un argomento per negare la clinica.",
+          "normalFinding": "PCR sotto 0,5 mg/dL.",
           "isAbnormal": true,
           "price": 28
         },
         "emg": {
           "finding": "Conduzione e tracciato muscolare normali. Costo 70 euro. Non c'era debolezza da studiare.",
-          "normalFinding": "Conduzione e tracciato muscolare normali. Costo 70 euro. Non c'era debolezza da studiare.",
+          "normalFinding": "Conduzione nervosa e tracciato muscolare senza denervazione.",
           "isAbnormal": false,
           "price": 70
         },
         "ana": {
           "finding": "ANA negativi. Costo 12 euro.",
-          "normalFinding": "ANA negativi. Costo 12 euro.",
+          "normalFinding": "ANA sotto 1:80.",
           "isAbnormal": false,
           "price": 12
         }

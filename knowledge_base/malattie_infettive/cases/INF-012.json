@@ -212,7 +212,7 @@
               "label": "Desametasone",
               "aliases": [
                 "desametasone",
-                "decadron"
+                "desametasone"
               ],
               "priceEuro": 6
             }
@@ -226,7 +226,7 @@
               "label": "Ceftriaxone ev",
               "aliases": [
                 "ceftriaxone",
-                "rocefin"
+                "ceftriaxone"
               ],
               "priceEuro": 12
             }
@@ -252,9 +252,21 @@
       "fatalIfOmitted": [
         [
           "ceftriaxon",
-          "rocefin"
+          "ceftriaxone"
         ]
       ]
+    },
+    "desametasone": {
+      "finding": "Desametasone 10 mg endovena prima o insieme alla prima dose antibiotica.",
+      "isAbnormal": false
+    },
+    "ceftriaxone": {
+      "finding": "Ceftriaxone 2 g endovena ogni 12 ore, avviato senza attendere la TC.",
+      "isAbnormal": false
+    },
+    "vancomicina": {
+      "finding": "Vancomicina endovena associata per la copertura del pneumococco resistente, dose sul peso e sul rene.",
+      "isAbnormal": false
     }
   },
   "patientProfile": {

@@ -183,25 +183,25 @@
       "values": {
         "uricemia": {
           "finding": "Uricemia 6,4 mg/dL, nel range. In acuto non esclude la gotta. Costo 3 euro. L'anno scorso era 8,2.",
-          "normalFinding": "Uricemia 6,4 mg/dL, nel range. In acuto non esclude la gotta. Costo 3 euro. L'anno scorso era 8,2.",
+          "normalFinding": "Uricemia 3,5-7,2 mg/dL.",
           "isAbnormal": false,
           "price": 3
         },
         "creat-urea-gfr": {
           "finding": "Creatinina 0,9 mg/dL. Costo 4,50 euro. Il rene consente la colchicina senza un pannello ulteriore.",
-          "normalFinding": "Creatinina 0,9 mg/dL. Costo 4,50 euro. Il rene consente la colchicina senza un pannello ulteriore.",
+          "normalFinding": "Creatinina 0,6-1,2 mg/dL, GFR sopra 90.",
           "isAbnormal": false,
           "price": 4.5
         },
         "rm": {
           "finding": "RM senza frattura, edema aspecifico. Costo 220 euro. Non diagnostica i cristalli e sfora il budget di 40.",
-          "normalFinding": "RM senza frattura, edema aspecifico. Costo 220 euro. Non diagnostica i cristalli e sfora il budget di 40.",
+          "normalFinding": "Risonanza senza sinovite, edema midollare né lesioni acute.",
           "isAbnormal": false,
           "price": 220
         },
         "ana": {
           "finding": "ANA negativi. Costo 12 euro. Non c'è un sospetto di connettivite.",
-          "normalFinding": "ANA negativi. Costo 12 euro. Non c'è un sospetto di connettivite.",
+          "normalFinding": "ANA sotto 1:80.",
           "isAbnormal": false,
           "price": 12
         }

@@ -81,14 +81,14 @@
     {
       "examId": "goccia-spessa",
       "name": "goccia-spessa",
-      "finding": "Goccia spessa e striscio da leggere entro due ore. La PCR non è l'esame di primo livello.",
+      "finding": "Goccia spessa e striscio, letti entro due ore: trofozoiti di Plasmodium falciparum, parassitemia 1,2%. La PCR non è l'esame di primo livello.",
       "isAbnormal": true,
       "priceEuro": 0
     },
     {
       "examId": "emocromo",
       "name": "Emocromo",
-      "finding": "Emocromo coerente con il quadro descritto. Non sostituisce la coltura o il test indicato dal documento.",
+      "finding": "Hb 11,8 g/dL, leucociti 3.800/mmc, piastrine 78.000/mmc. Piastrinopenia, coerente con malaria.",
       "isAbnormal": true,
       "priceEuro": 4.8
     }

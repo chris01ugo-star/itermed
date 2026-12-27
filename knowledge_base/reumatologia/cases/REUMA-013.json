@@ -115,7 +115,7 @@
     {
       "examId": "ena",
       "name": "ENA",
-      "finding": "Anti-SSA positivi, anti-SSB negativi. Costo 25 euro. La biopsia non serve più come primo passo.",
+      "finding": "Anti-SSA reattivi, anti-SSB non reattivi. La biopsia non serve più come primo passo.",
       "isAbnormal": true,
       "priceEuro": 25
     }
@@ -183,25 +183,25 @@
       "values": {
         "ana": {
           "finding": "ANA positivi, titolo 1:320. Costo 12 euro. È il primo esame, insieme all'ENA.",
-          "normalFinding": "ANA positivi, titolo 1:320. Costo 12 euro. È il primo esame, insieme all'ENA.",
+          "normalFinding": "ANA sotto 1:80.",
           "isAbnormal": true,
           "price": 12
         },
         "ena": {
-          "finding": "Anti-SSA positivi, anti-SSB negativi. Costo 25 euro. La biopsia non serve più come primo passo.",
-          "normalFinding": "Anti-SSA positivi, anti-SSB negativi. Costo 25 euro. La biopsia non serve più come primo passo.",
+          "finding": "Anti-SSA reattivi, anti-SSB non reattivi. La biopsia non serve più come primo passo.",
+          "normalFinding": "Pannello ENA non reattivo.",
           "isAbnormal": true,
           "price": 25
         },
         "biopsia": {
           "finding": "Infiltrato linfocitario, informazione vera ma tardiva: gli anticorpi c'erano già. Costo 180 euro e un gesto invasivo non necessario in apertura.",
-          "normalFinding": "Infiltrato linfocitario, informazione vera ma tardiva: gli anticorpi c'erano già. Costo 180 euro e un gesto invasivo non necessario in apertura.",
+          "normalFinding": "Ghiandola salivare senza infiltrato linfocitario focale.",
           "isAbnormal": true,
           "price": 180
         },
         "rm": {
           "finding": "RM delle parotidi senza una massa da caratterizzare. Costo 220 euro.",
-          "normalFinding": "RM delle parotidi senza una massa da caratterizzare. Costo 220 euro.",
+          "normalFinding": "RM delle parotidi senza masse né raccolte.",
           "isAbnormal": false,
           "price": 220
         }

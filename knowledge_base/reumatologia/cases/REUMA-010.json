@@ -193,31 +193,31 @@
       "values": {
         "rx-ossa": {
           "finding": "Restringimento della rima mediale, osteofiti. Costo 30 euro. È l'imaging indicato.",
-          "normalFinding": "Restringimento della rima mediale, osteofiti. Costo 30 euro. È l'imaging indicato.",
+          "normalFinding": "Radiografia articolare senza osteopenia, erosioni né condrocalcinosi.",
           "isAbnormal": true,
           "price": 30
         },
         "azione-carico": {
           "finding": "Il trattamento dell'artrosi è il carico, non un anticorpo. Nessun costo di nomenclatore.",
-          "normalFinding": "Il trattamento dell'artrosi è il carico, non un anticorpo. Nessun costo di nomenclatore.",
+          "normalFinding": "Il carico riabilitativo non è un esame di laboratorio.",
           "isAbnormal": false,
           "price": 0
         },
         "fr": {
           "finding": "FR negativo. Costo 8 euro. Inutile.",
-          "normalFinding": "FR negativo. Costo 8 euro. Inutile.",
+          "normalFinding": "Fattore reumatoide sotto 14 UI/mL.",
           "isAbnormal": false,
           "price": 8
         },
         "anti-ccp": {
           "finding": "Anti-CCP negativo. Costo 15 euro.",
-          "normalFinding": "Anti-CCP negativo. Costo 15 euro.",
+          "normalFinding": "Anti-CCP sotto 20 U/mL.",
           "isAbnormal": false,
           "price": 15
         },
         "ana": {
           "finding": "ANA negativi. Costo 12 euro.",
-          "normalFinding": "ANA negativi. Costo 12 euro.",
+          "normalFinding": "ANA sotto 1:80.",
           "isAbnormal": false,
           "price": 12
         }

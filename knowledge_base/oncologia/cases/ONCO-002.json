@@ -125,7 +125,7 @@
     {
       "examId": "ras",
       "name": "RAS BRAF MSI",
-      "finding": "KRAS e NRAS codoni 12, 13, 59, 61, 117 e 146, BRAF, e MSI/MMR.",
+      "finding": "KRAS, NRAS e BRAF wild-type. MSS, MMR conservato. Cetuximab solo dopo questo referto.",
       "isAbnormal": true
     }
   ],
@@ -159,7 +159,7 @@
           "isAbnormal": true
         },
         "ras": {
-          "finding": "KRAS e NRAS codoni 12, 13, 59, 61, 117 e 146, BRAF, e MSI/MMR.",
+          "finding": "KRAS, NRAS e BRAF wild-type. MSS, MMR conservato. Cetuximab solo dopo questo referto.",
           "isAbnormal": true
         },
         "pet-total": {

@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
-  "patientPrompt": "Sei F.G., 71 anni. Sei ricoverata per febbre e tosse. Prendi l'anticoagulante per il cuore. Chiedi se l'antibiotico forte è necessario.",
+  "patientPrompt": "Sei F.G., 71 anni. Sei ricoverata per febbre, tosse e affanno. Prendi l'anticoagulante per il cuore. Chiedi se l'antibiotico forte è necessario.",
   "correctSolution": "Ceftriaxone 2 g al giorno o ampicillina/sulbactam 3 g ogni 6 ore per 7 giorni, più doxiciclina. Eviti il macrolide per la cardiopatia. Non usi il meropenem senza ESBL. Passi all'orale quando è stabile.",
   "goldStandardPath": [
     "emocolture",
@@ -81,14 +81,14 @@
     {
       "examId": "emocolture",
       "name": "emocolture",
-      "finding": "Emocolture prelevate. Nessuna colonizzazione ESBL. CURB-65 superiore a 1, non in terapia intensiva.",
+      "finding": "Emocolture prelevate, incubazione in corso. Nessuna colonizzazione ESBL. CURB-65 superiore a 1, non in terapia intensiva.",
       "isAbnormal": true,
       "priceEuro": 25.95
     },
     {
       "examId": "emocromo",
       "name": "Emocromo",
-      "finding": "Emocromo coerente con il quadro descritto. Non sostituisce la coltura o il test indicato dal documento.",
+      "finding": "Hb 11,9 g/dL, leucociti 14.100/mmc, piastrine 280.000/mmc. Leucocitosi.",
       "isAbnormal": true,
       "priceEuro": 4.8
     }

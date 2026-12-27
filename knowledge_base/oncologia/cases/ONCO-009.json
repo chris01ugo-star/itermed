@@ -110,7 +110,7 @@
     {
       "examId": "tc",
       "name": "TC con mezzo di contrasto",
-      "finding": "Gold standard per grado di ostruzione, causa e trombi.",
+      "finding": "TC torace con contrasto: restringimento della vena cava superiore da massa mediastinica, circoli collaterali. Nessun trombo occludente descritto oltre la compressione.",
       "isAbnormal": true
     }
   ],
@@ -126,16 +126,16 @@
   ],
   "baselineExamFindings": {
     "vitals": {
-      "heartRate": 88,
-      "bloodPressure": "128/76",
-      "spo2": 97,
-      "temperature": 36.6,
-      "respiratoryRate": 16
+      "heartRate": 108,
+      "bloodPressure": "138/84",
+      "spo2": 93,
+      "temperature": 36.8,
+      "respiratoryRate": 24
     },
     "demographics": {
       "age": 63,
       "sex": "M",
-      "context": "Reparto di oncologia"
+      "context": "Pronto soccorso"
     },
     "advancedExams": {
       "values": {
@@ -144,7 +144,7 @@
           "isAbnormal": true
         },
         "tc": {
-          "finding": "Gold standard per grado di ostruzione, causa e trombi.",
+          "finding": "TC torace con contrasto: restringimento della vena cava superiore da massa mediastinica, circoli collaterali. Nessun trombo occludente descritto oltre la compressione.",
           "isAbnormal": true
         },
         "pet-total": {

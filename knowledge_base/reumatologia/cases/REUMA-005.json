@@ -2,7 +2,7 @@
   "id": "REUMA-005",
   "code": "REUMA-005",
   "title": "Arterite di Horton",
-  "description": "G.C., 74 anni, ha da dieci giorni una cefalea temporale nuova, claudicatio masticatoria e dolore al cingolo. La vista è ancora integra, la VES è alta. Lo steroide 40-60 mg parte subito. L'eco-Doppler delle temporali si esegue presto, ma non si attende il referto. Attendere la biopsia o una RM encefalo è la trappola.",
+  "description": "G.C., 74 anni, ha da dieci giorni una cefalea temporale nuova, claudicatio masticatoria e dolore al cingolo. Da stamattina ha avuto un velo visivo transitorio a sinistra; la VES è alta. Lo steroide 40-60 mg parte subito. L'eco-Doppler delle temporali si esegue presto, ma non si attende il referto. Attendere la biopsia o una RM encefalo è la trappola.",
   "difficulty": "HARD",
   "specialty": "reumatologia",
   "specialtyLabel": "Reumatologia",
@@ -184,25 +184,25 @@
       "values": {
         "ves": {
           "finding": "VES 92 mm/h. Costo 3,50 euro. Alta, coerente. Non si attende questo numero per dare lo steroide se i sintomi visivi ci sono già.",
-          "normalFinding": "VES 92 mm/h. Costo 3,50 euro. Alta, coerente. Non si attende questo numero per dare lo steroide se i sintomi visivi ci sono già.",
+          "normalFinding": "VES sotto 20 mm/h nell'adulto, da correggere per età.",
           "isAbnormal": true,
           "price": 3.5
         },
         "pcr-pct": {
           "finding": "PCR 8 mg/dL. Costo 28 euro. Alta. Conferma, non ritarda.",
-          "normalFinding": "PCR 8 mg/dL. Costo 28 euro. Alta. Conferma, non ritarda.",
+          "normalFinding": "PCR sotto 0,5 mg/dL.",
           "isAbnormal": true,
           "price": 28
         },
         "ecocolordoppler": {
-          "finding": "Alone ipoecogeno della temporale sinistra. L'esame conferma, ma il prednisone è già partito.",
-          "normalFinding": "Alone ipoecogeno della temporale sinistra. L'esame conferma, ma il prednisone è già partito.",
+          "finding": "Alone ipoecogeno della temporale sinistra. L'esame si esegue presto. Il prednisone 40-60 mg è già stato dato, senza attendere questo referto.",
+          "normalFinding": "Arterie temporali senza alone ipoecogeno.",
           "isAbnormal": true,
           "price": 65
         },
         "rm": {
           "finding": "RM encefalo senza lesioni acute. Costo 220 euro. Non vede l'arterite temporale e fa scadere le ore utili.",
-          "normalFinding": "RM encefalo senza lesioni acute. Costo 220 euro. Non vede l'arterite temporale e fa scadere le ore utili.",
+          "normalFinding": "RM encefalo senza lesioni acute.",
           "isAbnormal": false,
           "price": 220
         }

@@ -13,7 +13,7 @@
   "guidelineRef": "Artrite settica — prelievo sinoviale prima dell'antibiotico empirico",
   "diagnosis": "Artrite settica del ginocchio destro. L'artrocentesi precede l'antibiotico. FR, anti-CCP, ANA ed ENA non diagnosticano l'infezione.",
   "pastMedicalHistory": "Diabete di tipo 2 in metformina, glicemie ballerane. Artrosi nota del ginocchio destro, mai operato. Non assume immunosoppressori. Una settimana fa un'iniezione intra-articolare di cortisone dal medico di famiglia. Allergie: nessuna. Non ha gotta documentata, uricemia mai alta. Prostata ingrossata, nessuna ferita cutanea attiva oltre al punto dell'infiltrazione.",
-  "presentation": "Non appoggia il piede. Il ginocchio è caldo, teso, con versamento. Se le si propone di «dare subito la flebo e poi si vede», accetta perché ha paura. Se le si spiega che l'ago serve prima dell'antibiotico, ha timore dell'ago ma resta. Temperatura 38,7 °C.",
+  "presentation": "Non appoggia il piede. Il ginocchio è caldo, teso, con versamento. Se gli si propone di «dare subito la flebo e poi si vede», accetta perché ha paura. Se gli si spiega che l'ago serve prima dell'antibiotico, ha timore dell'ago ma resta. Temperatura 38,7 °C.",
   "redHerrings": [
     "L'artrosi nota fa sembrare il dolore una riacutizzazione meccanica.",
     "Il cortisone della settimana scorsa viene scambiato per la causa di tutto, e si rinvia il prelievo.",
@@ -222,49 +222,49 @@
       "values": {
         "artrocentesi": {
           "finding": "Liquido torbido, 72.000 globuli bianchi, Gram con cocchi Gram positivi, cristalli assenti. Costo 55 euro. Va fatto prima dell'antibiotico.",
-          "normalFinding": "Liquido torbido, 72.000 globuli bianchi, Gram con cocchi Gram positivi, cristalli assenti. Costo 55 euro. Va fatto prima dell'antibiotico.",
+          "normalFinding": "Liquido chiaro, meno di 2000 globuli bianchi, Gram senza germi, cristalli assenti.",
           "isAbnormal": true,
           "price": 55
         },
         "emocromo": {
           "finding": "Leucociti 16.400/mm3, neutrofilia. Costo 4,80 euro. Conferma l'infiammazione sistemica, non sostituisce il liquido.",
-          "normalFinding": "Leucociti 16.400/mm3, neutrofilia. Costo 4,80 euro. Conferma l'infiammazione sistemica, non sostituisce il liquido.",
+          "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
           "isAbnormal": true,
           "price": 4.8
         },
         "pcr-pct": {
           "finding": "PCR 14 mg/dL. Costo 28 euro. Alta, come atteso in un'infezione articolare, non discriminante da sola.",
-          "normalFinding": "PCR 14 mg/dL. Costo 28 euro. Alta, come atteso in un'infezione articolare, non discriminante da sola.",
+          "normalFinding": "PCR sotto 0,5 mg/dL.",
           "isAbnormal": true,
           "price": 28
         },
         "fr": {
           "finding": "FR 18 UI/mL, debolmente sopra soglia. Costo 8 euro. Non spiega la febbre e non autorizza a saltare l'ago.",
-          "normalFinding": "FR 18 UI/mL, debolmente sopra soglia. Costo 8 euro. Non spiega la febbre e non autorizza a saltare l'ago.",
+          "normalFinding": "Fattore reumatoide sotto 14 UI/mL.",
           "isAbnormal": true,
           "price": 8
         },
         "anti-ccp": {
           "finding": "Anti-CCP negativo. Costo 15 euro. Inutile in acuto su un ginocchio settico.",
-          "normalFinding": "Anti-CCP negativo. Costo 15 euro. Inutile in acuto su un ginocchio settico.",
+          "normalFinding": "Anti-CCP sotto 20 U/mL.",
           "isAbnormal": false,
           "price": 15
         },
         "ana": {
           "finding": "ANA negativi. Costo 12 euro.",
-          "normalFinding": "ANA negativi. Costo 12 euro.",
+          "normalFinding": "ANA sotto 1:80.",
           "isAbnormal": false,
           "price": 12
         },
         "ena": {
           "finding": "ENA negativo. Costo 25 euro.",
-          "normalFinding": "ENA negativo. Costo 25 euro.",
+          "normalFinding": "Pannello ENA non reattivo.",
           "isAbnormal": false,
           "price": 25
         },
         "anca": {
           "finding": "ANCA negativi. Costo 20 euro.",
-          "normalFinding": "ANCA negativi. Costo 20 euro.",
+          "normalFinding": "ANCA non reattivi.",
           "isAbnormal": false,
           "price": 20
         }

@@ -118,7 +118,7 @@
     {
       "examId": "emocromo",
       "name": "Emocromo",
-      "finding": "Emoglobina 11,8 in gravidanza, piastrine normali. Costo 4,80 euro.",
+      "finding": "Emoglobina 11,8 g/dL, compatibile con la gravidanza. Piastrine 210.000/mmc. Costo 4,80 euro.",
       "isAbnormal": false,
       "priceEuro": 4.8
     },
@@ -193,31 +193,31 @@
       "values": {
         "urine-sed": {
           "finding": "Nessuna proteinuria. Costo 6 euro. Il rene, oggi, è quieto.",
-          "normalFinding": "Nessuna proteinuria. Costo 6 euro. Il rene, oggi, è quieto.",
+          "normalFinding": "Urine senza proteine, emazie né cilindri.",
           "isAbnormal": false,
           "price": 6
         },
         "emocromo": {
-          "finding": "Emoglobina 11,8 in gravidanza, piastrine normali. Costo 4,80 euro.",
-          "normalFinding": "Emoglobina 11,8 in gravidanza, piastrine normali. Costo 4,80 euro.",
+          "finding": "Emoglobina 11,8 g/dL, compatibile con la gravidanza. Piastrine 210.000/mmc. Costo 4,80 euro.",
+          "normalFinding": "In gravidanza emoglobina sopra 11 g/dL, leucociti fino a 15.000/mmc, piastrine sopra 150.000/mmc.",
           "isAbnormal": false,
           "price": 4.8
         },
         "c3-c4": {
           "finding": "C3 e C4 nei limiti. Costo 14 euro. Nessuna riacutizzazione sierologica.",
-          "normalFinding": "C3 e C4 nei limiti. Costo 14 euro. Nessuna riacutizzazione sierologica.",
+          "normalFinding": "C3 90-180 mg/dL, C4 10-40 mg/dL.",
           "isAbnormal": false,
           "price": 14
         },
         "rx-ossa": {
           "finding": "RX del rachide lombare chiesta per il dolore di gravidanza, senza schermatura. Costo 30 euro. Non cambia la cura del lupus e irradia.",
-          "normalFinding": "RX del rachide lombare chiesta per il dolore di gravidanza, senza schermatura. Costo 30 euro. Non cambia la cura del lupus e irradia.",
+          "normalFinding": "Radiografia articolare senza osteopenia, erosioni né condrocalcinosi.",
           "isAbnormal": false,
           "price": 30
         },
         "rm": {
           "finding": "RM non indicata per un lupus quieto. Costo 220 euro.",
-          "normalFinding": "RM non indicata per un lupus quieto. Costo 220 euro.",
+          "normalFinding": "RM senza lesioni che cambino la cura del lupus in gravidanza.",
           "isAbnormal": false,
           "price": 220
         }

@@ -110,7 +110,7 @@
     {
       "examId": "rm",
       "name": "RM con contrasto",
-      "finding": "Esame di scelta per vedere la compressione del midollo.",
+      "finding": "RM dorsale con contrasto: compressione midollare da massa epidurale a D8, midollo deformato.",
       "isAbnormal": true
     }
   ],
@@ -135,7 +135,7 @@
     "demographics": {
       "age": 68,
       "sex": "F",
-      "context": "Reparto di oncologia"
+      "context": "Pronto soccorso"
     },
     "advancedExams": {
       "values": {
@@ -144,7 +144,7 @@
           "isAbnormal": true
         },
         "rm": {
-          "finding": "Esame di scelta per vedere la compressione del midollo.",
+          "finding": "RM dorsale con contrasto: compressione midollare da massa epidurale a D8, midollo deformato.",
           "isAbnormal": true
         },
         "rx-colonna": {

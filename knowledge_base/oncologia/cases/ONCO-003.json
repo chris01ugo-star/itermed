@@ -109,13 +109,13 @@
     {
       "examId": "istologia",
       "name": "Istologia",
-      "finding": "Melanoma. Stadio IV. Non acrale e non mucosale.",
+      "finding": "Melanoma cutaneo, stadio IV, non acrale e non mucosale. Lesione epatica già documentata.",
       "isAbnormal": true
     },
     {
       "examId": "braf",
       "name": "BRAF",
-      "finding": "Stato mutazionale di BRAF, da avere prima della target therapy.",
+      "finding": "BRAF V600E presente. Il referto precede dabrafenib e trametinib.",
       "isAbnormal": true
     }
   ],
@@ -140,16 +140,16 @@
     "demographics": {
       "age": 52,
       "sex": "M",
-      "context": "Reparto di oncologia"
+      "context": "Ambulatorio di oncologia"
     },
     "advancedExams": {
       "values": {
         "istologia": {
-          "finding": "Melanoma. Stadio IV. Non acrale e non mucosale.",
+          "finding": "Melanoma cutaneo, stadio IV, non acrale e non mucosale. Lesione epatica già documentata.",
           "isAbnormal": true
         },
         "braf": {
-          "finding": "Stato mutazionale di BRAF, da avere prima della target therapy.",
+          "finding": "BRAF V600E presente. Il referto precede dabrafenib e trametinib.",
           "isAbnormal": true
         },
         "pet-total": {

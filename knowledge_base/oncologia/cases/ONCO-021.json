@@ -104,14 +104,14 @@
     {
       "examId": "istologia",
       "name": "Referto",
-      "finding": "HER2 negativo, linfonodi positivi, operata.",
+      "finding": "Carcinoma mammario operato, HER2 score 0, non amplificato, linfonodi positivi.",
       "isAbnormal": true
     },
     {
       "examId": "fe",
       "name": "Frazione di eiezione",
-      "finding": "Da fare prima dell'antraciclina. Ancora assente.",
-      "isAbnormal": true
+      "finding": "Frazione di eiezione 58%, misurata prima dell'antraciclina.",
+      "isAbnormal": false
     }
   ],
   "inappropriateExams": [
@@ -135,17 +135,17 @@
     "demographics": {
       "age": 52,
       "sex": "F",
-      "context": "Reparto di oncologia"
+      "context": "Ambulatorio di oncologia"
     },
     "advancedExams": {
       "values": {
         "istologia": {
-          "finding": "HER2 negativo, linfonodi positivi, operata.",
+          "finding": "Carcinoma mammario operato, HER2 score 0, non amplificato, linfonodi positivi.",
           "isAbnormal": true
         },
         "fe": {
-          "finding": "Da fare prima dell'antraciclina. Ancora assente.",
-          "isAbnormal": true
+          "finding": "Frazione di eiezione 58%, misurata prima dell'antraciclina.",
+          "isAbnormal": false
         },
         "pet-total": {
           "finding": "Fasdac 780 euro. Non sceglie lo schema adiuvante.",

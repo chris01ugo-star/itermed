@@ -2,7 +2,7 @@
   "id": "INF-015",
   "code": "INF-015",
   "title": "Uomo di 70 anni con bruciore a urinare e febbricola in ambulatorio",
-  "description": "M.T., 70 anni, diabetico, è in ambulatorio con bruciore a urinare e febbricola. Sta in piedi e non è confuso. La coltura è arrivata. Chiede se deve essere ricoverato.",
+  "description": "M.T., 70 anni, diabetico, è in ambulatorio con bruciore a urinare e febbricola. Sta in piedi e non è confuso. La coltura è pronta. Chiede se deve essere ricoverato.",
   "difficulty": "HARD",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
-  "patientPrompt": "Sei M.T., 70 anni, diabetico. La coltura è arrivata e il germe è difficile da trattare. Stai in piedi e non hai la pressione bassa. Chiedi se devi essere ricoverato.",
+  "patientPrompt": "Sei M.T., 70 anni, diabetico. La coltura è pronta e il germe è difficile da trattare. Stai in piedi e non hai la pressione bassa. Chiedi se devi essere ricoverato.",
   "correctSolution": "Senza sepsi e con funzione renale conservata: cotrimossazolo o amikacina o gentamicina, al massimo 7 giorni. Non un carbapenemico. Se non potessi usare queste opzioni, valuteresti il ricovero.",
   "goldStandardPath": [
     "urinocoltura",
@@ -88,8 +88,8 @@
     {
       "examId": "emocromo",
       "name": "Emocromo",
-      "finding": "Emocromo coerente con il quadro descritto. Non sostituisce la coltura o il test indicato dal documento.",
-      "isAbnormal": true,
+      "finding": "Hb 13,6 g/dL, leucociti 9.100/mmc, piastrine 220.000/mmc. Nessuna sepsi.",
+      "isAbnormal": false,
       "priceEuro": 4.8
     }
   ],

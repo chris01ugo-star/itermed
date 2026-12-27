@@ -212,43 +212,43 @@
       "values": {
         "emocromo": {
           "finding": "Leucociti 6.200, piastrine 240.000, emoglobina stabile. Costo 4,80 euro. Il metotrexato si può continuare.",
-          "normalFinding": "Leucociti 6.200, piastrine 240.000, emoglobina stabile. Costo 4,80 euro. Il metotrexato si può continuare.",
+          "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
           "isAbnormal": false,
           "price": 4.8
         },
         "enzimi-epatici": {
           "finding": "AST 28, ALT 31, normali. Costo 10 euro. Quattro mesi senza questo numero erano il buco della cartella.",
-          "normalFinding": "AST 28, ALT 31, normali. Costo 10 euro. Quattro mesi senza questo numero erano il buco della cartella.",
+          "normalFinding": "AST 10-35 U/L, ALT 10-40 U/L.",
           "isAbnormal": false,
           "price": 10
         },
         "creat-urea-gfr": {
           "finding": "Creatinina 0,8 mg/dL. Costo 4,50 euro. Funzione renale adatta al farmaco.",
-          "normalFinding": "Creatinina 0,8 mg/dL. Costo 4,50 euro. Funzione renale adatta al farmaco.",
+          "normalFinding": "Creatinina 0,6-1,2 mg/dL, GFR sopra 90.",
           "isAbnormal": false,
           "price": 4.5
         },
         "fr": {
           "finding": "FR ancora positivo, titolo simile. Costo 8 euro. Non misura l'attività.",
-          "normalFinding": "FR ancora positivo, titolo simile. Costo 8 euro. Non misura l'attività.",
+          "normalFinding": "Fattore reumatoide sotto 14 UI/mL.",
           "isAbnormal": true,
           "price": 8
         },
         "anti-ccp": {
           "finding": "Anti-CCP ancora positivo. Costo 15 euro.",
-          "normalFinding": "Anti-CCP ancora positivo. Costo 15 euro.",
+          "normalFinding": "Anti-CCP sotto 20 U/mL.",
           "isAbnormal": true,
           "price": 15
         },
         "ana": {
           "finding": "ANA negativi. Costo 12 euro.",
-          "normalFinding": "ANA negativi. Costo 12 euro.",
+          "normalFinding": "ANA sotto 1:80.",
           "isAbnormal": false,
           "price": 12
         },
         "ena": {
           "finding": "ENA negativo. Costo 25 euro.",
-          "normalFinding": "ENA negativo. Costo 25 euro.",
+          "normalFinding": "Pannello ENA non reattivo.",
           "isAbnormal": false,
           "price": 25
         }

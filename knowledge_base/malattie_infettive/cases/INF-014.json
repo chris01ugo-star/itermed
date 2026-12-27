@@ -219,7 +219,7 @@
               "label": "Daptomicina",
               "aliases": [
                 "daptomicina",
-                "cubicin"
+                "daptomicina"
               ],
               "priceEuro": 180
             }
@@ -237,6 +237,10 @@
           "catetere rimosso"
         ]
       ]
+    },
+    "vancomicina-o-daptomicina": {
+      "finding": "Vancomicina endovena avviata dopo le emocolture, in attesa dell'antibiogramma del catetere.",
+      "isAbnormal": false
     }
   },
   "patientProfile": {

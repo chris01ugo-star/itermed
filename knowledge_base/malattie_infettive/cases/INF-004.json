@@ -81,15 +81,15 @@
     {
       "examId": "urinocoltura",
       "name": "urinocoltura",
-      "finding": "Urinocoltura in corso. In gravidanza la terapia empirica parte dopo il prelievo, senza attendere il referto.",
+      "finding": "Urina raccolta prima della terapia. Escherichia coli in crescita, antibiogramma in corso. In gravidanza l'empirico parte dopo il prelievo.",
       "isAbnormal": true,
       "priceEuro": 12.91
     },
     {
       "examId": "emocromo",
       "name": "Emocromo",
-      "finding": "Emocromo coerente con il quadro descritto. Non sostituisce la coltura o il test indicato dal documento.",
-      "isAbnormal": true,
+      "finding": "Hb 11,6 g/dL, leucociti 9.400/mmc, piastrine 210.000/mmc. Emocromo gravidico, non decide la terapia.",
+      "isAbnormal": false,
       "priceEuro": 4.8
     }
   ],

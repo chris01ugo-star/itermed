@@ -13,7 +13,7 @@
   "guidelineRef": "IDSA fascite necrotizzante: sbrigliamento immediato",
   "diagnosis": "Fascite necrotizzante. Consulenza chirurgica urgentissima per sbrigliamento, più meropenem e clindamicina. La sola terapia medica non basta: senza sala operatoria il paziente muore.",
   "pastMedicalHistory": "Diabete in metformina, ultimo controllo trascurato. Ieri un piccolo taglio sul polpaccio in giardino. Nessuna allergia. Non tossicodipendente. Ha preso ibuprofene a casa, il dolore è aumentato. Non ha febbre da molti giorni: è iniziata stamattina insieme al dolore «che non è della pelle».",
-  "presentation": "Agitato, non si fa toccare il polpaccio, urla quando la mano si appoggia. Rossore modesto, bordi sfumati, crepitio sottocutaneo, dolore molto oltre l'area rossa. Temperatura 38,9, pressione che scende. Se gli danno solo antibiotici e lo lasciano in barella, il dolore cresce e le risposte diventano singulti. Parametri: PA 96/58, FC 128, SpO2 95%, FR 26.",
+  "presentation": "Agitato, non si fa toccare il polpaccio, urla quando la mano si appoggia. Rossore modesto, bordi sfumati, crepitio sottocutaneo, dolore molto oltre l'area rossa. Temperatura 38,9, pressione che scende. Se gli danno solo antibiotici e lo lasciano in barella, il dolore cresce e le risposte diventano singulti. Ha dispnea. Parametri: PA 96/58, FC 128, SpO2 95%, FR 26.",
   "redHerrings": [
     "Il rossore scarso fa pensare a una cellulite da antibiotico e dimissione. Il crepitio e il dolore sproporzionato dicono altro.",
     "TC o RM per «essere sicuri» spostano la sala operatoria.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 36,
-  "patientPrompt": "ROLEPLAY RIGIDO E SINTOMATOLOGIA FISICA. Registro: AGONIA. Sei S.M., 52 anni. Urli. Non fai discorsi. Alla «Come sta?»: «Sotto. Brucia. Non toccare.» Se ti palpano la gamba: «Ah— scricchiola. Basta.» Il taglio in giardino e il diabete solo se chiedono, in due parole. Non proporre tu alcun gesto. Non nominare sale, ferri, tagli da medico. Se passano i minuti senza che qualcuno ti porti via dalla barella, le urla diventano più corte e la voce si spegne. Esempio: Medico: «È solo un arrossamento, le do l'antibiotico.» S.M.: «No. Sotto.»",
+  "patientPrompt": "ROLEPLAY RIGIDO E SINTOMATOLOGIA FISICA. Registro: AGONIA. Sei S.M., 52 anni. Urli. Non fai discorsi. Alla «Come sta?»: «Sotto. Brucia. Non toccare. Ho l'affanno.» Se ti palpano la gamba: «Ah— scricchiola. Basta.» Il taglio in giardino e il diabete solo se chiedono, in due parole. Non proporre tu alcun gesto. Non nominare sale, ferri, tagli da medico. Se passano i minuti senza che qualcuno ti porti via dalla barella, le urla diventano più corte e la voce si spegne. Esempio: Medico: «È solo un arrossamento, le do l'antibiotico.» S.M.: «No. Sotto.»",
   "correctSolution": "Fascite necrotizzante in diabetico instabile: controllo della fonte subito, non una stabilizzazione medica al posto della sala. Schema dello shock o dell'infezione necrotizzante: daptomicina più clindamicina per 72 ore più meropenem o piperacillina/tazobactam perché il diabete è un fattore per i Gram negativi. Emocolture se non ritardano.",
   "goldStandardPath": [
     "sbrigliamento",
@@ -238,7 +238,7 @@
               "label": "Clindamicina",
               "aliases": [
                 "clindamicina",
-                "dalacin"
+                "clindamicina"
               ],
               "priceEuro": 12
             }
@@ -255,6 +255,14 @@
           "sala operatoria"
         ]
       ]
+    },
+    "meropenem": {
+      "finding": "Meropenem endovena avviato subito, insieme alla sala, senza attendere l'imaging.",
+      "isAbnormal": false
+    },
+    "clindamicina": {
+      "finding": "Clindamicina endovena associata per l'effetto antitossinico nella fascite.",
+      "isAbnormal": false
     }
   },
   "patientProfile": {
