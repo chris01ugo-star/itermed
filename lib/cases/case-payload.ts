@@ -5,7 +5,7 @@ import {
   patientNameForAnonymity,
 } from "@/lib/cases/patient-anonymity";
 import {
-  resolvePatientProfile,
+  resolvePlayableChart,
   type ResolvedPatientProfile,
 } from "@/lib/cases/resolve-patient-profile";
 
@@ -261,7 +261,7 @@ export function buildSimulatorCasePayload(
       params.title,
     ) || storedName;
   const baseline = sanitizeBaselineForClient(params.baselineExamFindings, rawName);
-  const profile = resolvePatientProfile({
+  const profile = resolvePlayableChart({
     id: params.id,
     title: params.title,
     description: params.description,

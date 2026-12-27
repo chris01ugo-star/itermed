@@ -3,6 +3,7 @@ import { getSessionUserId, unauthorizedJson } from "@/lib/api-session";
 import {
   accessFromLoadedSession,
   assertUserCanPlayCase,
+  caseIdsReferToSameCase,
   userCanPlayCase,
 } from "@/lib/access";
 import { sanitizeLiveSessionId } from "@/lib/simulator/session-id";
@@ -33,7 +34,7 @@ import {
   generatePatientResponse,
   logOpenAIStreamError,
 } from "@/lib/simulator/generatePatientResponse";
-import { resolvePatientProfile } from "@/lib/cases/resolve-patient-profile";
+import { resolvePlayableChart } from "@/lib/cases/resolve-patient-profile";
 import { getCaseById } from "@/lib/data/cases/registry";
 import { ensureRegisteredCaseInDb } from "@/lib/cases/ensure-registered-case";
 import { isKnowledgeBaseCaseIdShape } from "@/lib/data/cases/registry-store";
@@ -622,6 +623,13 @@ export async function POST(req: Request) {
 
   if (playDenied) return playDenied;
 
+  if (liveSessionId && session && resolvedCaseId && !caseIdsReferToSameCase(session.caseId, resolvedCaseId)) {
+    return new Response(JSON.stringify({ error: "Forbidden", code: "FORBIDDEN_CASE" }), {
+      status: 403,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+
   const sessionVariantPrompt: string | null = session?.variantPrompt ?? null;
   let elapsedMinutes = 0;
   let deteriorationInstruction: string | null = null;
@@ -839,7 +847,7 @@ export async function POST(req: Request) {
     ? `Variante di scenario: ${sessionVariantPrompt.trim()}`
     : "";
   const chartProfile = clinicalCase
-    ? resolvePatientProfile({
+    ? resolvePlayableChart({
         id: clinicalCase.id ?? (typeof caseId === "string" ? caseId : null),
         title: clinicalCase.title,
         description: clinicalCase.description,
@@ -905,7 +913,9 @@ export async function POST(req: Request) {
   chatLogger.info("Patient chat stream started", {
     userId,
     sessionId: liveSessionId ?? undefined,
-    caseId: typeof caseId === "string" ? caseId : undefined,
+    caseId: clinicalCase?.id ?? resolvedCaseId ?? undefined,
+    presentationPreview: (chartProfile?.triageAnamnesis || caseData.chiefComplaint || "").slice(0, 160),
+    promptSource: casePack?.fromDisk ? "disk" : clinicalCase ? "db" : "client",
     messageCount: chatMessages.length,
     patientStress: stressEvent.stress,
     chatModel,

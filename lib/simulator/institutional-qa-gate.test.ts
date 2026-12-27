@@ -82,7 +82,7 @@ describe("institutional qa gate", () => {
       if (/\[sintomi attuali\]/i.test(prompt) || /non sto bene, e per questo sono venut/i.test(prompt)) {
         failures.push(item.id);
       }
-      if (!prompt.includes("VERITÀ ANAMNESTICA VINCOLANTE") || !prompt.includes("STATO ATTUALE DELLA VISITA")) {
+      if (!prompt.includes("ANAMNESI INIZIALE (FATTI GIÀ NOTI IN CARTELLA)") || !prompt.includes("STATO ATTUALE DELLA VISITA")) {
         failures.push(`${item.id}:anchor`);
       }
       const later = sanitizePatientUtterance(

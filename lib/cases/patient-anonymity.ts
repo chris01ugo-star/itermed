@@ -117,6 +117,8 @@ export function extractNarrativePatientName(...texts: Array<string | null | unde
     const token = match?.[1]?.replace(/[,.:;]+$/g, "") ?? "";
     if (!token || NARRATIVE_STOP.has(token.toLowerCase())) continue;
     if (isAnonymousInitials(token)) continue;
+    // The `i` flag would otherwise treat ordinary words such as "settimane" as a name.
+    if (token[0] !== token[0]?.toUpperCase()) continue;
     return token;
   }
   return null;

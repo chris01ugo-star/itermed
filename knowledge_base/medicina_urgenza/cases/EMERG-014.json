@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 20,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono L., ho 35 anni. Ho preso cocaina, la testa scoppia e la pressione e altissima. Non datemi un beta-bloccante per primo. Non inventate i milligrammi.",
+  "patientPrompt": "Sono L., ho 35 anni. Ho preso cocaina, la testa scoppia, ho dolore al petto e la pressione e altissima. Non datemi un beta-bloccante per primo. Non inventate i milligrammi.",
   "correctSolution": "Benzodiazepine, vasodilatatori e alfa-antagonisti puri. Per l'ipertensione da cocaina: alfa-bloccanti, calcio-antagonisti, nitroglicerina. Non un beta-bloccante di prima linea. Non inventare i milligrammi della benzodiazepina. Non una TC prima del trattamento della pressione.",
   "goldStandardPath": [
     "pressione",

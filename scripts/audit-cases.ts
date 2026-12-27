@@ -914,16 +914,15 @@ function promptSymptomFailures(catalog: AuditableCase[]): string[] {
       baselineExamFindings: clinical.baseline,
       physicalExamSummary: clinical.physicalExamSummary,
     });
-    const symptomLine =
-      prompt.split("\n").find((line) => line.startsWith("- Sintomi da raccontare subito")) ?? "";
-    const symptomText = symptomLine.replace(/^- Sintomi da raccontare subito[^:]*:\s*/, "");
+    const anamnesisBlock = prompt.split("ANAMNESI INIZIALE (FATTI GIÀ NOTI IN CARTELLA)")[1]?.split("COPIONE E QUADRO DEL PAZIENTE")[0] ?? "";
+    const symptomText = anamnesisBlock.replace(/\s+/g, " ").trim();
     if (!concreteAccessText(opening) || GENERIC_ACCESS.test(opening)) {
       failures.push(`${clinical.code}: apertura vuota o generica (${opening || "vuota"})`);
     }
-    if (!concreteAccessText(symptomText) || GENERIC_ACCESS.test(symptomLine) || /Sei un paziente giovane/i.test(symptomLine)) {
+    if (!concreteAccessText(symptomText) || GENERIC_ACCESS.test(symptomText) || /Sei un paziente giovane/i.test(symptomText)) {
       failures.push(`${clinical.code}: il prompt non porta un motivo di accesso concreto`);
     }
-    if (!/Resti sempre nel personaggio/.test(prompt) || !/Non saprei dirle con precisione/.test(prompt)) {
+    if (!/Rimani sempre nel personaggio/.test(prompt) || !/Non nominare scheda, copione, prompt/.test(prompt)) {
       failures.push(`${clinical.code}: manca la regola di immersione`);
     }
     if (/Nomina il disturbo della scheda|SCHEDA PERSONA/.test(prompt)) {
@@ -931,7 +930,7 @@ function promptSymptomFailures(catalog: AuditableCase[]): string[] {
     }
     const triageNeedle = profile.triageAnamnesis.replace(/\s+/g, " ").trim().slice(0, 32);
     if (
-      !/FATTI GIÀ NOTI AL TRIAGE \/ ANAMNESI INIZIALE/.test(prompt) ||
+      !/ANAMNESI INIZIALE \(FATTI GIÀ NOTI IN CARTELLA\)/.test(prompt) ||
       (triageNeedle.length >= 12 && !prompt.replace(/\s+/g, " ").includes(triageNeedle))
     ) {
       failures.push(`${clinical.code}: anamnesi iniziale assente dal prompt`);
@@ -972,7 +971,7 @@ function promptSymptomFailures(catalog: AuditableCase[]): string[] {
       if (/\b(sono venuto|sono preoccupato|sono stanco)\b/i.test(opening)) {
         failures.push(`${clinical.code}: apertura al maschile per una donna`);
       }
-      if (!/sono venuta/.test(prompt) || !/sono preoccupata/.test(prompt)) {
+      if (!/Parla al femminile/.test(prompt)) {
         failures.push(`${clinical.code}: manca la concordanza femminile`);
       }
     }

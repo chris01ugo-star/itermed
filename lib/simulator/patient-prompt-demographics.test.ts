@@ -103,7 +103,7 @@ function chatPrompt(file: CatalogCase): { age: number | null; sex: string | null
 
 function identityBlock(prompt: string): string {
   const start = prompt.indexOf("IDENTITÀ E DATI ANAGRAFICI");
-  const end = prompt.indexOf("PERSONA E VOCE DEL PAZIENTE");
+  const end = prompt.indexOf("ANAMNESI INIZIALE");
   assert.ok(start >= 0, "identity block missing");
   assert.ok(end > start, "identity block is not before the persona card");
   return prompt.slice(start, end);

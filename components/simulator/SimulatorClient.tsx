@@ -1556,7 +1556,7 @@ export function SimulatorClient({
       try {
         const explicit = sanitizeLiveSessionId(effectiveSessionIdRef.current);
         const url = explicit
-          ? `/api/session/state?sessionId=${encodeURIComponent(explicit)}`
+          ? `/api/session/state?sessionId=${encodeURIComponent(explicit)}&caseId=${encodeURIComponent(initialCaseData.id)}`
           : `/api/session/current?caseId=${encodeURIComponent(initialCaseData.id)}`;
         const res = await fetch(url);
         const data = await res.json().catch(() => null);
@@ -1586,7 +1586,7 @@ export function SimulatorClient({
     if (!isAdmin || !effectiveSessionId) return;
     let cancelled = false;
     (async () => {
-      const res = await fetch(`/api/session/state?sessionId=${effectiveSessionId}`);
+      const res = await fetch(`/api/session/state?sessionId=${encodeURIComponent(effectiveSessionId)}&caseId=${encodeURIComponent(initialCaseData.id)}`);
       const data = await res.json().catch(() => null);
       if (!cancelled && data?.targetCondition) {
         setDebugTargetCondition(String(data.targetCondition));

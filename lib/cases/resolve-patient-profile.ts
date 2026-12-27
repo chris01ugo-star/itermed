@@ -368,6 +368,11 @@ export function sanitizeCluesForPatient(clues: PatientClueInput[] | null | undef
   return out;
 }
 
+/** Same chart profile used by the play UI and the patient chat. */
+export function resolvePlayableChart(input: ResolvePatientProfileInput): ResolvedPatientProfile {
+  return resolvePatientProfile(input);
+}
+
 export function resolvePatientProfile(input: ResolvePatientProfileInput): ResolvedPatientProfile {
   const baseline = asRecord(input.baselineExamFindings);
   const demo = asRecord(baseline?.demographics);

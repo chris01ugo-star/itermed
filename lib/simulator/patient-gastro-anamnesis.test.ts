@@ -70,12 +70,11 @@ describe("GASTRO-002 anamnesis and gender", () => {
     assert.doesNotMatch(opening, /diarrea/i);
     assert.doesNotMatch(opening, /\b(venuto|preoccupato|stanco)\b/);
     assert.match(prompt, /Sesso: DONNA\/FEMMINA/);
-    assert.match(prompt, /sono venuta/);
-    assert.match(prompt, /sono preoccupata/);
-    assert.match(prompt, /FATTI GIÀ NOTI AL TRIAGE \/ ANAMNESI INIZIALE/);
+    assert.match(prompt, /Parla al femminile/);
+    assert.match(prompt, /ANAMNESI INIZIALE \(FATTI GIÀ NOTI IN CARTELLA\)/);
     assert.match(prompt, /ha vomitato sangue e ha feci scure/);
     assert.match(prompt, /farmaci per l'artrosi/);
-    assert.match(prompt, /Non negare e non contraddire/);
+    assert.match(prompt, /Non contraddire e non negare/);
     assert.doesNotMatch(prompt, /per esempio diarrea/);
     assert.doesNotMatch(prompt, /\bdiarrea\b/i);
     assert.doesNotMatch(prompt, /Sei lucido e orientato/);
