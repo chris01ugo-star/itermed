@@ -63,7 +63,7 @@
       "context": "Ambulatorio di Cardiologia"
     },
     "physicalExam": {
-      "finding": "All'esame obiettivo, G. appare in buone condizioni generali. La pressione arteriosa è controllata, il ritmo cardiaco è regolare e non ci sono segni di insufficienza cardiaca. I polsi periferici sono presenti e simmetrici.",
+      "finding": "All'esame obiettivo la paziente appare in buone condizioni generali. La pressione arteriosa è controllata, il ritmo cardiaco è irregolare e non ci sono segni di insufficienza cardiaca. I polsi periferici sono presenti e simmetrici.",
       "killipClass": "I"
     },
     "ecg": {
@@ -92,7 +92,7 @@
     }
   },
   "correctSolution": "Fibrillazione e decisione anticoagulante: ECG, rene, emocromo, coagulazione. Informazione su benefici e rischi. Se il paziente capace rifiuta, il rifiuto si rispetta. Non PET per decidere.",
-  "patientPrompt": "Mi chiamo G. e Ho 82 anni. Sono qui per un controllo del cuore. Ho sentito parlare della terapia anticoagulante, ma ho alcune domande e preoccupazioni. Ho avvertito delle palpitazioni e mi sento un po' più stanca del solito. Vorrei sapere come posso stare più tranquilla.",
+  "patientPrompt": "Mi chiamo G. Ho 82 anni. Sono qui per un controllo del cuore. Ho sentito parlare della terapia anticoagulante, ma ho alcune domande e preoccupazioni. Ho avvertito delle palpitazioni e mi sento un po' più stanca del solito. Vorrei sapere come posso stare più tranquilla.",
   "id": "CARDIO-010",
   "code": "CARDIO-010",
   "specialty": "cardiologia",
@@ -200,7 +200,7 @@
   ],
   "physicalExam": {
     "killipClass": "I",
-    "summary": "All'esame obiettivo, G. appare in buone condizioni generali. La pressione arteriosa è controllata, il ritmo cardiaco è regolare e non ci sono segni di insufficienza cardiaca. I polsi periferici sono presenti e simmetrici."
+    "summary": "All'esame obiettivo la paziente appare in buone condizioni generali. La pressione arteriosa è controllata, il ritmo cardiaco è irregolare e non ci sono segni di insufficienza cardiaca. I polsi periferici sono presenti e simmetrici."
   },
   "goldPathNarrative": "1) Storia di ictus e sanguinamenti. 2) ECG. 3) Rene ed emocromo. 4) Informazione. 5) Rispetto del rifiuto. 6) Non PET. 7) Controllo di funzione renale e aderenza.",
   "escCitations": [

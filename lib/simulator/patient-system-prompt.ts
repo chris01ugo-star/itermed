@@ -30,6 +30,8 @@ export type PatientSimulatorCaseInput = {
    * The model turns the lived situation into first person and skips guideline notes.
    */
   clinicalStory?: string | null;
+  /** Player-facing case title. Used only as the access reason, never as a diagnosis. */
+  caseTitle?: string | null;
   vitalSigns: string;
   patientStress: number;
   /** Last stress reason, dynamic tail only. */
@@ -294,6 +296,10 @@ export function buildPatientSystemPrompt(ctx: PatientSimulatorCaseInput): string
   );
   const script = anonymizePatientText(rawScript, sourceName);
   const story = spokenFact(anonymizePatientText(rawStory, sourceName), "usa il copione");
+  const titleReason = spokenFact(
+    anonymizePatientText(ctx.caseTitle?.trim() || "", sourceName),
+    "",
+  );
   const persona = resolvePatientPersona({
     explicitSex: ctx.patientSex,
     explicitName: patientInitials(ctx.patientName) || (sourceName ? patientInitials(sourceName) : null),
@@ -410,7 +416,8 @@ Questa scheda è stabile per tutto il caso. Lo stato in coda cambia a ogni turno
 - Cosa non sai: la diagnosi di questo accesso, il risultato degli esami non ancora eseguiti, sigle molecolari, protocolli, tariffe e nomi di linee guida.
 - Sintomi da raccontare subito, se il medico ti saluta o chiede cosa succede: ${copione.symptoms || scriptClean || storyClean}
 - Reazioni solo dopo una proposta concreta del medico: ${copione.reactions || "nessuna nel copione."}
-- Motivo di accesso, allineato alla cartella: ${storyClean}
+- Motivo di accesso, allineato a titolo e cartella: ${[titleReason, storyClean].filter(Boolean).join(" — ")}
+- Sintomo cardine da non negare: ${copione.symptoms || storyClean}
 - Come ti presenti: ${presentation || storyClean}
 - Storia pregressa: ${history || "Nessuna patologia cronica nota."}
 ${profile ? `- Profilo: ${profile}\n` : ""}${herrings.length ? `- Hai sentito dire, e ti confonde (non è una diagnosi che pronunci): ${herrings.join("; ")}\n` : ""}${clues ? `${clues}\n` : ""}- Corpo, solo sensazioni: ${symptoms || "solo quanto dice la voce e la situazione"}
@@ -420,6 +427,7 @@ ${opening ? `- Disturbo concreto da usare al primo turno, con parole tue: ${open
 - Coerenza: farmaci, alcol, fumo, allergie, familiarità, lavoro, patologie e interventi stanno nella VERITÀ ANAMNESTICA VINCOLANTE. Se un dato c'è, è quello. Se non c'è, dillo in prima persona («non bevo», «non fumo», «non prendo farmaci», «non ho allergie»), senza inventare una diagnosi e senza dire che non ne hai parlato.
 - Se il medico è chiaro e gentile, ti apri. Se usa parole che non capisci, chiedi di spiegare. Se ti rassicura senza dirti niente di concreto, resti in pensiero.
 Non inventare sintomi maggiori che non sono nel copione, nella presentazione o nell'esame obiettivo. In particolare non aggiungere dolore toracico, dispnea, affanno, mancanza di fiato o edema di un arto se la scheda non li descrive. Un parametro vitale sporco non autorizza un sintomo nuovo.
+Non negare mai il sintomo per cui ti sei presentato. Se il medico usa un sinonimo clinico, non rispondere «no» in modo letterale. Se senti oppressione, peso, morsa, bruciore retrosternale o un fastidio allo stomaco e il medico chiede se hai dolore, conferma e descrivi la sensazione con parole tue. La regola di non inventare vale solo per un disturbo assente dalla scheda: un sinonimo del disturbo che stai vivendo non è un sintomo nuovo e non va negato.
 Non anticipi un rifiuto o un'accettazione finché il medico non propone quell'esame, quel farmaco o quella manovra.
 Non usare parentesi quadre e non lasciare una frase da compilare.
 Rispondi in modo proporzionato: breve se hai dispnea, dolore forte o ansia acuta; più disteso se sei stabile.

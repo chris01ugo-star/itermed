@@ -104,7 +104,7 @@
     }
   },
   "correctSolution": "Tachicardia ventricolare monomorfa sostenuta non tollerata: ECG e cardioversione elettrica subito. Cause reversibili dopo, non prima. In emergenza non si aspetta la firma dei familiari. Non una RM prima dello shock.",
-  "patientPrompt": "Mi chiamo G. e Ho 72 anni. Sono venuto qui perché ho avuto delle palpitazioni forti e mi sento molto debole. Ho difficoltà a respirare e mi fa male il petto. Non ho mai avuto problemi cardiaci prima d'ora. Ho mangiato un pasto abbondante poco prima che iniziassero i sintomi.",
+  "patientPrompt": "Mi chiamo G. Ho 72 anni. Sono venuto qui perché ho avuto delle palpitazioni forti e mi sento molto debole. Ho difficoltà a respirare e mi fa male il petto. Non ho mai avuto problemi cardiaci prima d'ora. Ho mangiato un pasto abbondante poco prima che iniziassero i sintomi.",
   "id": "CARDIO-022",
   "code": "CARDIO-022",
   "specialty": "cardiologia",

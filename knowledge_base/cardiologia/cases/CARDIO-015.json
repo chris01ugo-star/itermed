@@ -1,6 +1,6 @@
 {
-  "title": "Uomo 70 anni con angina cronica e scelta tra terapia e rivascolarizzazione",
-  "description": "G. si presenta all'ambulatorio con una storia di angina stabile che si è aggravata negli ultimi mesi. Riferisce episodi di dolore toracico durante sforzi moderati, che si risolvono con il riposo. Ha una storia di ipertensione e dislipidemia, trattata con farmaci.",
+  "title": "Uomo 70 anni con dolore al petto da sforzo in ambulatorio",
+  "description": "G. si presenta all'ambulatorio con dolore al petto da sforzo che si è aggravato negli ultimi mesi. Riferisce episodi di dolore toracico durante sforzi moderati, che si risolvono con il riposo. Ha una storia di ipertensione e dislipidemia, trattata con farmaci.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "ecg",
@@ -50,7 +50,7 @@
           "price": 900
         },
         "colonscopia": {
-          "finding": "Colonscopia di screening: mucosa integra, nessun sanguinamento che spieghi l'angina.",
+          "finding": "Colonscopia di screening: mucosa integra, nessun sanguinamento che spieghi il dolore al petto.",
           "normalFinding": "Mucosa del colon integra",
           "isAbnormal": false,
           "price": 0
@@ -88,7 +88,7 @@
       "isAbnormal": false
     },
     "colonscopia": {
-      "finding": "Colonscopia di screening: mucosa integra, nessun sanguinamento che spieghi l'angina.",
+      "finding": "Colonscopia di screening: mucosa integra, nessun sanguinamento che spieghi il dolore al petto.",
       "isAbnormal": false
     }
   },
@@ -104,8 +104,8 @@
   "setting": "AMBULATORIO",
   "guidelineRef": "ESC_2024_Chronic_Coronary_Syndromes_Guidelines.pdf",
   "diagnosis": "Sindrome coronarica cronica",
-  "pastMedicalHistory": "G. ha una storia di ipertensione e dislipidemia. Ha subito un intervento di angioplastica coronarica 70 anni fa e ha un familiare con storia di malattie cardiache.",
-  "presentation": "Il paziente è un uomo di 70 anni, con una storia di sindrome coronarica cronica, che lamenta un aumento della frequenza e dell'intensità degli episodi di angina. È ansioso riguardo alla sua condizione e desidera discutere le opzioni di trattamento.",
+  "pastMedicalHistory": "G. ha una storia di ipertensione e dislipidemia. Ha subito un intervento di angioplastica coronarica alcuni anni fa e ha un familiare con storia di malattie cardiache.",
+  "presentation": "Il paziente è un uomo di 70 anni, che lamenta un aumento della frequenza e dell'intensità degli episodi di dolore al petto sotto sforzo. È ansioso riguardo alla sua condizione e desidera discutere le opzioni di trattamento.",
   "redHerrings": [
     "Il paziente ha anche un dolore lombare che lo preoccupa.",
     "Riferisce di avere un leggero mal di testa che attribuisce alla tensione.",
@@ -285,7 +285,7 @@
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Colonscopia di screening: mucosa integra, nessun sanguinamento che spieghi l'angina.",
+      "finding": "Colonscopia di screening: mucosa integra, nessun sanguinamento che spieghi il dolore al petto.",
       "isAbnormal": false,
       "priceEuro": 0,
       "inappropriate": true,

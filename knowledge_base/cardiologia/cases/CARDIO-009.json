@@ -103,7 +103,7 @@
     }
   },
   "correctSolution": "Fibrillazione con risposta rapida: ECG, stabilità, controllo della frequenza o cardioversione se non tollerata. In instabilità non si aspetta la firma dei familiari.",
-  "patientPrompt": "Mi chiamo G. e Ho 78 anni. Sono venuto qui perché ho un battito cardiaco molto veloce e mi sento ansioso. Ho difficoltà a respirare e mi sento debole. Ho avuto episodi simili in passato, ma mai così gravi. Ho una storia di ipertensione e diabete, ma non ho mai avuto problemi cardiaci prima d'ora.",
+  "patientPrompt": "Mi chiamo G. Ho 78 anni. Sono venuto qui perché ho un battito cardiaco molto veloce e mi sento ansioso. Ho difficoltà a respirare e mi sento debole. Ho avuto episodi simili in passato, ma mai così gravi. Ho una storia di ipertensione e diabete.",
   "id": "CARDIO-009",
   "code": "CARDIO-009",
   "specialty": "cardiologia",

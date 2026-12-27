@@ -114,7 +114,7 @@
     }
   },
   "correctSolution": "HFpEF congesto: diuretico per i sintomi, ECG, peptide, radiografia, eco, rene. Non la quadruplice dell'HFrEF al posto della diagnosi. Non PET.",
-  "patientPrompt": "Mi chiamo G. e Ho 84 anni. Sono venuta in ospedale perché ho avuto difficoltà a respirare e mi sento molto stanca. Ho notato che il mio peso è aumentato e ho gonfiore alle gambe. Non ho mai avuto problemi di cuore gravi prima d'ora, ma ho una storia di pressione alta e diabete. Ho avuto un raffreddore di recente, ma non penso che sia la causa dei miei sintomi.",
+  "patientPrompt": "Mi chiamo G. Ho 84 anni. Sono venuta in ospedale perché ho avuto difficoltà a respirare e mi sento molto stanca. Ho notato che il mio peso è aumentato e ho gonfiore alle gambe. Non ho mai avuto problemi di cuore gravi prima d'ora, ma ho una storia di pressione alta e diabete. Ho avuto un raffreddore di recente, ma non penso che sia la causa dei miei sintomi.",
   "id": "CARDIO-013",
   "code": "CARDIO-013",
   "specialty": "cardiologia",

@@ -13,6 +13,7 @@
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { AUTHORED_CASE_REGISTRY } from "@/lib/data/cases/registry-store";
+import { titlePromptCoherenceIssues } from "@/lib/cases/title-prompt-coherence";
 import { flattenCatalogExams } from "@/lib/exam-catalog-structure";
 import type { ClinicalCase } from "@/lib/data/cases/types";
 
@@ -21,7 +22,8 @@ type IssueCategory =
   | "vitals"
   | "demographics"
   | "goldPath"
-  | "spoilers";
+  | "spoilers"
+  | "promptCoherence";
 
 type AuditIssue = {
   category: IssueCategory;
@@ -145,6 +147,7 @@ const CATEGORY_LABEL: Record<IssueCategory, string> = {
   demographics: "3. Incoerenze anagrafiche / setting",
   goldPath: "4. Gold path vs latenze / ancore",
   spoilers: "5. Spoiler diagnostici",
+  promptCoherence: "6. Coerenza Titolo/Triage ↔ Prompt Paziente AI",
 };
 
 const CATEGORY_WEIGHT: Record<IssueCategory, number> = {
@@ -153,6 +156,7 @@ const CATEGORY_WEIGHT: Record<IssueCategory, number> = {
   goldPath: 4,
   demographics: 3,
   spoilers: 2,
+  promptCoherence: 4,
 };
 
 function asRecord(value: unknown): Record<string, unknown> | null {
@@ -642,6 +646,21 @@ function auditSpoilers(clinical: AuditableCase, issues: AuditIssue[]): void {
   }
 }
 
+function auditPromptCoherence(clinical: AuditableCase, issues: AuditIssue[]): void {
+  for (const issue of titlePromptCoherenceIssues({
+    title: clinical.title,
+    presentation: clinical.presentation,
+    description: clinical.description,
+    patientPrompt: clinical.patientPrompt,
+  })) {
+    issues.push({
+      category: "promptCoherence",
+      code: issue.code,
+      detail: issue.detail,
+    });
+  }
+}
+
 function auditCase(clinical: AuditableCase): CaseReport {
   const issues: AuditIssue[] = [];
   auditReports(clinical, issues);
@@ -649,6 +668,7 @@ function auditCase(clinical: AuditableCase): CaseReport {
   auditDemographics(clinical, issues);
   auditGoldPath(clinical, issues);
   auditSpoilers(clinical, issues);
+  auditPromptCoherence(clinical, issues);
   const categories = [...new Set(issues.map((issue) => issue.category))];
   const score = issues.reduce((sum, issue) => sum + CATEGORY_WEIGHT[issue.category], 0);
   return {
@@ -767,6 +787,18 @@ function printSummary(reports: CaseReport[]): void {
   console.log("Per specialità:");
   for (const [specialty, stats] of [...bySpecialty.entries()].sort((a, b) => a[0].localeCompare(b[0]))) {
     console.log(`  ${specialty}: ${stats.dirty}/${stats.total} con problemi`);
+  }
+
+  console.log("");
+  console.log("Errori residui per specialità (categorie 1–6):");
+  console.log("specialità | casi | cat1 | cat2 | cat3 | cat4 | cat5 | cat6");
+  const specialties = [...new Set(reports.map((row) => row.specialty))].sort((a, b) => a.localeCompare(b));
+  for (const specialty of specialties) {
+    const rows = reports.filter((row) => row.specialty === specialty);
+    const count = (category: IssueCategory) => rows.filter((row) => row.categories.includes(category)).length;
+    console.log(
+      `${specialty} | ${rows.length} | ${count("reports")} | ${count("vitals")} | ${count("demographics")} | ${count("goldPath")} | ${count("spoilers")} | ${count("promptCoherence")}`,
+    );
   }
 
   const priority = reports

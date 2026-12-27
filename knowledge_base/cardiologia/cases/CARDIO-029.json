@@ -1,5 +1,5 @@
 {
-  "title": "Uomo 46 anni con febbre e sospetto coinvolgimento valvolare",
+  "title": "Uomo 46 anni con febbre e stanchezza in reparto",
   "description": "G. è un uomo di 46 anni che si presenta in reparto con febbre alta, sudorazione notturna e stanchezza persistente. Riferisce di avere avuto un'infezione dentale qualche settimana fa, trattata con antibiotici, ma i sintomi non sono migliorati. Inoltre, ha notato un gonfiore alle gambe e una leggera difficoltà respiratoria.",
   "difficulty": "HARD",
   "goldStandardPath": [
@@ -15,7 +15,7 @@
       "heartRate": 102,
       "bloodPressure": "110/70",
       "spo2": 88,
-      "temperature": 37.8,
+      "temperature": 38.8,
       "respiratoryRate": 24
     },
     "examBudgetEuro": 160,

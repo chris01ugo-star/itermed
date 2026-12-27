@@ -62,7 +62,7 @@ export const CAR_D02: ClinicalCase = {
   timeLimitMinutes: 30,
   patientDeteriorationThreshold: 6,
   patientPrompt: [
-    "Sei F., 68 anni. Da circa 45 minuti il cuore batte fortissimo e regolare, ti senti debolissimo, hai un peso al petto e giramenti se stai in piedi.",
+    "Sei F., 68 anni. Da circa 45 minuti il cuore batte fortissimo e regolare, ti senti debolissimo, hai un peso al petto e giramenti se stai in piedi. Se il medico chiede se hai dolore, conferma questo peso al petto.",
     "Hai avuto un infarto anteriore anni fa, FE bassa. Non dare diagnosi né valori vitali numerici.",
     "Rispondi in prima persona, ansioso e affaticato. Se chiedono: pregresso STEMI, magari ICD o arresti da chiarire, " +
       "beta-bloccante/amiodarone a casa, a volte potassio basso, aderenza non sempre perfetta.",

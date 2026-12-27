@@ -114,7 +114,7 @@
     }
   },
   "correctSolution": "Emergenza ipertensiva con encefalopatia: riduzione endovenosa monitorata, non un calo brusco, cure d'emergenza senza attendere la firma.",
-  "patientPrompt": "Mi chiamo G. e Ho 71 anni. Sono venuta in pronto soccorso perché ho un mal di testa molto forte e mi sento confusa. Ho avuto anche problemi di vista. Ho una storia di pressione alta, ma non ho mai seguito un trattamento.",
+  "patientPrompt": "Mi chiamo G. Ho 71 anni. Sono venuta in pronto soccorso perché ho un mal di testa molto forte e mi sento confusa. Ho avuto anche problemi di vista. Ho una storia di pressione alta, ma non ho mai seguito un trattamento.",
   "id": "CARDIO-007",
   "code": "CARDIO-007",
   "specialty": "cardiologia",
