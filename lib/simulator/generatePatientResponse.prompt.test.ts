@@ -33,7 +33,8 @@ describe("patient system prompt", () => {
     assert.doesNotMatch(prompt, /note per il medico/);
     assert.doesNotMatch(prompt, /CLOSED-WORLD/);
     assert.doesNotMatch(prompt, /DIRETTIVA DI SICUREZZA/);
-    assert.ok(prompt.indexOf("Dolore al petto da un'ora") > prompt.indexOf("SCHEDA PERSONA & VOCE DEL PAZIENTE"));
+    assert.ok(prompt.indexOf("Dolore al petto da un'ora") >= 0);
+    assert.ok(prompt.indexOf("IDENTITÀ E DATI ANAGRAFICI") < prompt.indexOf("SCHEDA PERSONA & VOCE DEL PAZIENTE"));
     const groundTruth = prompt.indexOf("<GROUND_TRUTH_CONSTRAINTS>");
     assert.ok(groundTruth >= 0);
     assert.equal(prompt.indexOf("<GROUND_TRUTH_CONSTRAINTS>", groundTruth + 1), -1);
@@ -163,13 +164,14 @@ describe("patient system prompt", () => {
         "Ho più fiato corto e il catarro è giallo. Non voglio la PET. Se mi date l'ossigeno, non portatemi al 98%.",
     });
 
-    const symptoms = prompt.slice(
-      prompt.indexOf("Sintomi da raccontare subito"),
-      prompt.indexOf("Reazioni solo dopo"),
+    const persona = prompt.slice(prompt.indexOf("SCHEDA PERSONA & VOCE DEL PAZIENTE"));
+    const symptoms = persona.slice(
+      persona.indexOf("Sintomi da raccontare subito"),
+      persona.indexOf("Reazioni solo dopo"),
     );
-    const reactions = prompt.slice(
-      prompt.indexOf("Reazioni solo dopo"),
-      prompt.indexOf("Motivo di accesso"),
+    const reactions = persona.slice(
+      persona.indexOf("Reazioni solo dopo"),
+      persona.indexOf("Motivo di accesso"),
     );
     assert.match(symptoms, /catarro è giallo/);
     assert.doesNotMatch(symptoms, /PET/);
