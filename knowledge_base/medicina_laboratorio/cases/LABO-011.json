@@ -345,6 +345,10 @@
     }
   ],
   "baselineExamFindings": {
+    "demographics": {
+      "age": 52,
+      "context": "Reparto, chimica su siero lipemico"
+    },
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "122/74",

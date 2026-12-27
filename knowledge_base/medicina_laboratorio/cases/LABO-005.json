@@ -331,6 +331,10 @@
     }
   ],
   "baselineExamFindings": {
+    "demographics": {
+      "age": 72,
+      "context": "Reparto, PT"
+    },
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "122/74",

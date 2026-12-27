@@ -149,7 +149,7 @@ describe("patient prompt demographics", () => {
     }
   });
 
-  it("keeps the chart age in the chat prompt for every catalog case that has one", () => {
+  it("puts an explicit chart age in the chat prompt for all 327 catalog cases", () => {
     const catalog = loadCatalog();
     assert.equal(catalog.length, 327);
     const missingChartAge: string[] = [];
@@ -159,18 +159,17 @@ describe("patient prompt demographics", () => {
       const block = identityBlock(built.prompt);
       assert.match(block, /IDENTITÀ E DATI ANAGRAFICI/);
       assert.doesNotMatch(built.prompt, /\bundefined\b/);
-      assert.doesNotMatch(block, /Età: undefined|Età: NaN|Età: null/);
-      if (built.age == null) {
+      assert.doesNotMatch(block, /Età: undefined|Età: NaN|Età: null|non indicata in cartella/);
+      if (built.age == null || built.age < 1 || built.age > 110) {
         missingChartAge.push(file.code);
-        assert.match(block, /Età: non indicata in cartella/);
         continue;
       }
       if (!block.includes(`Età: ${built.age} anni`)) missingPromptAge.push(file.code);
       assert.match(block, /Sesso:/);
       assert.match(block, /Conosci sempre la tua età|Eccezione clinica di questo caso/);
     }
+    assert.deepEqual(missingChartAge, []);
     assert.deepEqual(missingPromptAge, []);
-    assert.equal(catalog.length - missingChartAge.length + missingChartAge.length, 327);
   });
 
   it("recovers the chart age when the caller passes a blank age", () => {

@@ -337,6 +337,10 @@
     }
   ],
   "baselineExamFindings": {
+    "demographics": {
+      "age": 41,
+      "context": "Ambulatorio, febbre da due giorni"
+    },
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "122/74",

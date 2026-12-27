@@ -360,6 +360,10 @@
     }
   ],
   "baselineExamFindings": {
+    "demographics": {
+      "age": 51,
+      "context": "Ambulatorio, TSH reflex"
+    },
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "122/74",

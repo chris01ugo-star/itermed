@@ -330,6 +330,10 @@
     }
   ],
   "baselineExamFindings": {
+    "demographics": {
+      "age": 57,
+      "context": "Reparto, chimica su siero itterico"
+    },
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "122/74",

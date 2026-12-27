@@ -356,6 +356,10 @@
     }
   ],
   "baselineExamFindings": {
+    "demographics": {
+      "age": 68,
+      "context": "Reparto di medicina, richiesta di potassio"
+    },
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "122/74",

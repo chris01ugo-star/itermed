@@ -530,6 +530,25 @@ function auditDemographics(clinical: AuditableCase, issues: AuditIssue[]): void 
       detail: `Titolo indica ${expectedAge} anni ma demographics.age è ${age}`,
     });
   }
+  const profile = resolvePatientProfile({
+    id: clinical.id,
+    title: clinical.title,
+    description: clinical.description,
+    patientPrompt: clinical.patientPrompt,
+    pastMedicalHistory: clinical.pastMedicalHistory,
+    presentation: clinical.presentation,
+    setting: clinical.setting,
+    baselineExamFindings: clinical.baseline,
+    diagnosis: clinical.diagnosis,
+    condition: clinical.condition,
+  });
+  if (profile.age == null || profile.age < 1 || profile.age > 110) {
+    issues.push({
+      category: "demographics",
+      code: "age_missing",
+      detail: "Età assente o non valida: resolvePatientProfile non risolve un'età di cartella",
+    });
+  }
 
   const declared = clinical.setting.trim().toUpperCase();
   const narrativeSettings = mentionedSettings(
@@ -873,7 +892,11 @@ function promptAgeFailures(catalog: AuditableCase[]): string[] {
       failures.push(`${clinical.code}: età undefined nel prompt`);
       continue;
     }
-    if (profile.age != null && !prompt.includes(`Età: ${profile.age} anni`)) {
+    if (profile.age == null) {
+      failures.push(`${clinical.code}: età assente dal profilo di cartella`);
+      continue;
+    }
+    if (!prompt.includes(`Età: ${profile.age} anni`) || prompt.includes("Età: non indicata in cartella")) {
       failures.push(`${clinical.code}: età cartella ${profile.age} assente dal prompt`);
     }
   }

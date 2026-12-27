@@ -331,6 +331,10 @@
     }
   ],
   "baselineExamFindings": {
+    "demographics": {
+      "age": 34,
+      "context": "Ambulatorio, screening"
+    },
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "122/74",

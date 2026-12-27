@@ -336,6 +336,10 @@
     }
   ],
   "baselineExamFindings": {
+    "demographics": {
+      "age": 61,
+      "context": "Reparto, emocromo"
+    },
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "122/74",
