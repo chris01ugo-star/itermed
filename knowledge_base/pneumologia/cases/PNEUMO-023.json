@@ -120,14 +120,14 @@
     {
       "examId": "tc",
       "name": "TC del torace",
-      "finding": "Bronchiectasie. 87.41, 89,30 euro. Definisce la malattia insieme ai sintomi.",
+      "finding": "Bronchiectasie cilindriche ai lobi inferiori, senza massa.",
       "isAbnormal": true,
       "priceEuro": 89.3
     },
     {
       "examId": "spirometria",
       "name": "Spirometria",
-      "finding": "Nessun quadro ostruttivo da BPCO. Serve a non incollare l'ICS della BPCO.",
+      "finding": "FEV1/FVC 0,76, FEV1 84% del predetto. Nessuna ostruzione da BPCO.",
       "isAbnormal": false,
       "priceEuro": 37.15
     }
@@ -136,7 +136,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro.",
+      "finding": "PET-TC non indicata nelle bronchiectasie: non guida la fisioterapia.",
       "isAbnormal": false,
       "priceEuro": 1071.7,
       "inappropriate": true,
@@ -184,20 +184,20 @@
     "advancedExams": {
       "values": {
         "tc": {
-          "finding": "Bronchiectasie. 87.41, 89,30 euro. Definisce la malattia insieme ai sintomi.",
-          "normalFinding": "Bronchiectasie. 87.41, 89,30 euro. Definisce la malattia insieme ai sintomi.",
+          "finding": "Bronchiectasie cilindriche ai lobi inferiori, senza massa.",
+          "normalFinding": "TC del torace senza noduli, infiltrati o versamento.",
           "isAbnormal": true,
           "price": 89.3
         },
         "spirometria": {
-          "finding": "Nessun quadro ostruttivo da BPCO. Serve a non incollare l'ICS della BPCO.",
-          "normalFinding": "Nessun quadro ostruttivo da BPCO. Serve a non incollare l'ICS della BPCO.",
+          "finding": "FEV1/FVC 0,76, FEV1 84% del predetto. Nessuna ostruzione da BPCO.",
+          "normalFinding": "FEV1/FVC sopra 0,70, FEV1 e FVC sopra l'80% del predetto.",
           "isAbnormal": false,
           "price": 37.15
         },
         "pet-tc": {
-          "finding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro.",
-          "normalFinding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro.",
+          "finding": "PET-TC non indicata nelle bronchiectasie: non guida la fisioterapia.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 1071.7
         }

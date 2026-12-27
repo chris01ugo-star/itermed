@@ -112,21 +112,21 @@
     {
       "examId": "glicemia",
       "name": "Glucosio a digiuno",
-      "finding": "90.27.1 GLUCOSIO, tariffa 2,00 euro. La circolare lo mette all'avvio, a 3 mesi e poi ogni anno, insieme all'emoglobina glicata 90.28.1 da 11,00 euro.",
-      "isAbnormal": false,
+      "finding": "Glicemia 108 mg/dL. Sopra il digiuno di riferimento, da ripetere con il profilo metabolico.",
+      "isAbnormal": true,
       "priceEuro": 2.0
     },
     {
       "examId": "assetto-lipidico",
       "name": "Assetto lipidico",
-      "finding": "Colesterolo totale 90.14.3 tariffa 2,00 euro, HDL 90.14.1 tariffa 2,00 euro, trigliceridi 90.43.2 tariffa 2,00 euro, LDL indiretto 90.13.B tariffa 1,75 euro solo in associazione. La circolare li prevede all'avvio, a 3 mesi e ogni anno.",
-      "isAbnormal": false,
+      "finding": "Colesterolo totale 228 mg/dL, HDL 38 mg/dL, trigliceridi 186 mg/dL.",
+      "isAbnormal": true,
       "priceEuro": 2.0
     },
     {
       "examId": "ecg",
       "name": "Elettrocardiogramma",
-      "finding": "89.52 ELETTROCARDIOGRAMMA, tariffa 12,50 euro. La circolare lo raccomanda prima di iniziare o modificare un antipsicotico se il foglietto, l'obiettivita' o l'anamnesi di QT lo chiedono. AIFA: cautela particolare per aloperidolo, droperidolo e pimozide.",
+      "finding": "QTc 414 ms. Nessun allungamento.",
       "isAbnormal": false,
       "priceEuro": 12.5
     }
@@ -135,7 +135,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC globale corporea",
-      "finding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro.",
+      "finding": "PET-TC non sostituisce peso, glicemia e lipidi.",
       "isAbnormal": false,
       "priceEuro": 1071.7,
       "inappropriate": true,
@@ -155,26 +155,26 @@
     "advancedExams": {
       "values": {
         "glicemia": {
-          "finding": "90.27.1 GLUCOSIO, tariffa 2,00 euro. La circolare lo mette all'avvio, a 3 mesi e poi ogni anno, insieme all'emoglobina glicata 90.28.1 da 11,00 euro.",
-          "normalFinding": "90.27.1 GLUCOSIO, tariffa 2,00 euro. La circolare lo mette all'avvio, a 3 mesi e poi ogni anno, insieme all'emoglobina glicata 90.28.1 da 11,00 euro.",
-          "isAbnormal": false,
+          "finding": "Glicemia 108 mg/dL. Sopra il digiuno di riferimento, da ripetere con il profilo metabolico.",
+          "normalFinding": "Glicemia a digiuno 70-99 mg/dL.",
+          "isAbnormal": true,
           "price": 2.0
         },
         "assetto-lipidico": {
-          "finding": "Colesterolo totale 90.14.3 tariffa 2,00 euro, HDL 90.14.1 tariffa 2,00 euro, trigliceridi 90.43.2 tariffa 2,00 euro, LDL indiretto 90.13.B tariffa 1,75 euro solo in associazione. La circolare li prevede all'avvio, a 3 mesi e ogni anno.",
-          "normalFinding": "Colesterolo totale 90.14.3 tariffa 2,00 euro, HDL 90.14.1 tariffa 2,00 euro, trigliceridi 90.43.2 tariffa 2,00 euro, LDL indiretto 90.13.B tariffa 1,75 euro solo in associazione. La circolare li prevede all'avvio, a 3 mesi e ogni anno.",
-          "isAbnormal": false,
+          "finding": "Colesterolo totale 228 mg/dL, HDL 38 mg/dL, trigliceridi 186 mg/dL.",
+          "normalFinding": "Colesterolo totale sotto 200 mg/dL, HDL sopra 40 mg/dL, trigliceridi sotto 150 mg/dL.",
+          "isAbnormal": true,
           "price": 2.0
         },
         "ecg": {
-          "finding": "89.52 ELETTROCARDIOGRAMMA, tariffa 12,50 euro. La circolare lo raccomanda prima di iniziare o modificare un antipsicotico se il foglietto, l'obiettivita' o l'anamnesi di QT lo chiedono. AIFA: cautela particolare per aloperidolo, droperidolo e pimozide.",
-          "normalFinding": "89.52 ELETTROCARDIOGRAMMA, tariffa 12,50 euro. La circolare lo raccomanda prima di iniziare o modificare un antipsicotico se il foglietto, l'obiettivita' o l'anamnesi di QT lo chiedono. AIFA: cautela particolare per aloperidolo, droperidolo e pimozide.",
+          "finding": "QTc 414 ms. Nessun allungamento.",
+          "normalFinding": "ECG con QTc sotto 440 ms e senza segni di sovraccarico destro.",
           "isAbnormal": false,
           "price": 12.5
         },
         "pet-tc": {
-          "finding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro.",
-          "normalFinding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro.",
+          "finding": "PET-TC non sostituisce peso, glicemia e lipidi.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 1071.7
         }

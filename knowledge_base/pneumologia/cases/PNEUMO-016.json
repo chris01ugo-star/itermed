@@ -105,15 +105,15 @@
     {
       "examId": "ecocardio",
       "name": "Ecocardiogramma",
-      "finding": "Segni indiretti di pressione polmonare aumentata. Non conferma la PH: serve il cateterismo.",
+      "finding": "Ventricolo destro dilatato, PAPs stimata 58 mmHg. Segno indiretto, non conferma da solo l'ipertensione polmonare.",
       "isAbnormal": true,
       "priceEuro": 43.9
     },
     {
       "examId": "ecg",
       "name": "ECG",
-      "finding": "Onda P polmonare possibile. Non sostituisce il cateterismo. Codice orientativo di visita, tariffa ECG 89.52: 12,50 euro.",
-      "isAbnormal": false,
+      "finding": "QTc 424 ms, onda P polmonare e asse destro. Non sostituisce il cateterismo.",
+      "isAbnormal": true,
       "priceEuro": 12.5
     }
   ],
@@ -121,7 +121,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro.",
+      "finding": "PET-TC non conferma l'ipertensione polmonare: serve il cateterismo destro.",
       "isAbnormal": false,
       "priceEuro": 1071.7,
       "inappropriate": true,
@@ -169,20 +169,20 @@
     "advancedExams": {
       "values": {
         "ecocardio": {
-          "finding": "Segni indiretti di pressione polmonare aumentata. Non conferma la PH: serve il cateterismo.",
-          "normalFinding": "Segni indiretti di pressione polmonare aumentata. Non conferma la PH: serve il cateterismo.",
+          "finding": "Ventricolo destro dilatato, PAPs stimata 58 mmHg. Segno indiretto, non conferma da solo l'ipertensione polmonare.",
+          "normalFinding": "Ventricolo destro di dimensioni regolari, PAPs stimata sotto 35 mmHg.",
           "isAbnormal": true,
           "price": 43.9
         },
         "ecg": {
-          "finding": "Onda P polmonare possibile. Non sostituisce il cateterismo. Codice orientativo di visita, tariffa ECG 89.52: 12,50 euro.",
-          "normalFinding": "Onda P polmonare possibile. Non sostituisce il cateterismo. Codice orientativo di visita, tariffa ECG 89.52: 12,50 euro.",
-          "isAbnormal": false,
+          "finding": "QTc 424 ms, onda P polmonare e asse destro. Non sostituisce il cateterismo.",
+          "normalFinding": "ECG con QTc sotto 440 ms e senza segni di sovraccarico destro.",
+          "isAbnormal": true,
           "price": 12.5
         },
         "pet-tc": {
-          "finding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro.",
-          "normalFinding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro.",
+          "finding": "PET-TC non conferma l'ipertensione polmonare: serve il cateterismo destro.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 1071.7
         }

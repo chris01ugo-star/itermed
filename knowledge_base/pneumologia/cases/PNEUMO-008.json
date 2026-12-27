@@ -115,14 +115,14 @@
     {
       "examId": "rx-torace",
       "name": "RX del torace",
-      "finding": "Infiltrato nuovo. Codice 87.44.1, 18,60 euro. Senza infiltrato non c'e' la definizione letta.",
+      "finding": "Infiltrato nuovo nel lobo inferiore destro, seno costofrenico destro velato.",
       "isAbnormal": true,
       "priceEuro": 18.6
     },
     {
       "examId": "emocromo",
       "name": "Emocromo",
-      "finding": "Leucocitosi. E' uno degli elementi della definizione, non sostituisce l'infiltrato.",
+      "finding": "Hb 13,9 g/dL, leucociti 15.600/mmc con neutrofilia, piastrine 280.000/mmc.",
       "isAbnormal": true,
       "priceEuro": 4.5
     }
@@ -131,7 +131,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC globale corporea",
-      "finding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro.",
+      "finding": "PET-TC non precede l'antibiotico nella polmonite comunitaria: l'infiltrato c'è già.",
       "isAbnormal": false,
       "priceEuro": 1071.7,
       "inappropriate": true,
@@ -179,20 +179,20 @@
     "advancedExams": {
       "values": {
         "rx-torace": {
-          "finding": "Infiltrato nuovo. Codice 87.44.1, 18,60 euro. Senza infiltrato non c'e' la definizione letta.",
-          "normalFinding": "Infiltrato nuovo. Codice 87.44.1, 18,60 euro. Senza infiltrato non c'e' la definizione letta.",
+          "finding": "Infiltrato nuovo nel lobo inferiore destro, seno costofrenico destro velato.",
+          "normalFinding": "Campi polmonari senza infiltrati, seni costofrenici liberi, ombra cardiaca nei limiti di riferimento.",
           "isAbnormal": true,
           "price": 18.6
         },
         "emocromo": {
-          "finding": "Leucocitosi. E' uno degli elementi della definizione, non sostituisce l'infiltrato.",
-          "normalFinding": "Leucocitosi. E' uno degli elementi della definizione, non sostituisce l'infiltrato.",
+          "finding": "Hb 13,9 g/dL, leucociti 15.600/mmc con neutrofilia, piastrine 280.000/mmc.",
+          "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
           "isAbnormal": true,
           "price": 4.5
         },
         "pet-tc": {
-          "finding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro.",
-          "normalFinding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro.",
+          "finding": "PET-TC non precede l'antibiotico nella polmonite comunitaria: l'infiltrato c'è già.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 1071.7
         }

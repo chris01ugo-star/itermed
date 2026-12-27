@@ -115,15 +115,15 @@
     {
       "examId": "polisonnografia",
       "name": "Monitoraggio cardiorespiratorio notturno",
-      "finding": "Da eseguire per primo: codice 89.17.3, 139,00 euro. Il laboratorio 89.17 a 139,40 euro solo se questo o il portatile sono dubbi.",
+      "finding": "Monitoraggio cardiorespiratorio: AHI 28 eventi/ora, saturazione minima 84%. OSAS moderata-grave.",
       "isAbnormal": true,
       "priceEuro": 139
     },
     {
       "examId": "ecg",
       "name": "ECG",
-      "finding": "Nel documento ministeriale, se e' presente ipertensione arteriosa, l'ECG (segni di ipertrofia ventricolare sinistra e altre alterazioni) entra negli indicatori di cartella. Codice 89.52, tariffa 12,50 euro. Non sostituisce il monitoraggio cardiorespiratorio e non autorizza la TC.",
-      "isAbnormal": false,
+      "finding": "Ritmo da registrazione ambulatoriale, QTc 418 ms, segni di ipertrofia ventricolare sinistra da ipertensione.",
+      "isAbnormal": true,
       "priceEuro": 12.5
     }
   ],
@@ -131,7 +131,7 @@
     {
       "examId": "tc",
       "name": "TC del torace",
-      "finding": "87.41, 89,30 euro. Non diagnostica l'OSAS.",
+      "finding": "TC del torace senza lesioni. Non diagnostica l'OSAS.",
       "isAbnormal": false,
       "priceEuro": 89.3,
       "inappropriate": true,
@@ -179,16 +179,22 @@
     "advancedExams": {
       "values": {
         "polisonnografia": {
-          "finding": "Da eseguire per primo: codice 89.17.3, 139,00 euro. Il laboratorio 89.17 a 139,40 euro solo se questo o il portatile sono dubbi.",
-          "normalFinding": "Da eseguire per primo: codice 89.17.3, 139,00 euro. Il laboratorio 89.17 a 139,40 euro solo se questo o il portatile sono dubbi.",
+          "finding": "Monitoraggio cardiorespiratorio: AHI 28 eventi/ora, saturazione minima 84%. OSAS moderata-grave.",
+          "normalFinding": "Indice di apnea-ipopnea sotto 5 eventi/ora.",
           "isAbnormal": true,
           "price": 139
         },
         "tc": {
-          "finding": "87.41, 89,30 euro. Non diagnostica l'OSAS.",
-          "normalFinding": "87.41, 89,30 euro. Non diagnostica l'OSAS.",
+          "finding": "TC del torace senza lesioni. Non diagnostica l'OSAS.",
+          "normalFinding": "TC del torace senza noduli, infiltrati o versamento.",
           "isAbnormal": false,
           "price": 89.3
+        },
+        "ecg": {
+          "price": 0,
+          "finding": "Ritmo da registrazione ambulatoriale, QTc 418 ms, segni di ipertrofia ventricolare sinistra da ipertensione.",
+          "normalFinding": "ECG con QTc sotto 440 ms e senza segni di sovraccarico destro.",
+          "isAbnormal": true
         }
       }
     }

@@ -13,14 +13,14 @@
   "guidelineRef": "GINA summary; L.219/2017; L.38/2010",
   "diagnosis": "Riacutizzazione moderata. SABA, ossigeno a saturazione 92-95%, ipratropio se la risposta e' incompleta, prednisolone 40-50 mg al mattino per 5-7 giorni. Non radiografia, gas o antibiotico di routine. Non sedativi. Dopo, Track 1 step 4 se disponibile.",
   "pastMedicalHistory": "Asma in solo SABA. Nessuna DAT. Dolore toracico da tosse.",
-  "presentation": "L., 34 anni, in guardia medica, non respira bene e non è confuso. Non vuole calmanti. Non vuole l'antibiotico se non serve.",
+  "presentation": "L., 34 anni, in guardia medica, ha dispnea, non respira bene e non è confuso. Non vuole calmanti. Non vuole l'antibiotico se non serve.",
   "redHerrings": [
     "Chiede antibiotico perche' ha un po' di raffreddore.",
     "Vogliono i gas arteriosi di routine."
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono L. Non respiro bene, non sono confuso. Non datemi calmanti. Non voglio l'antibiotico se non serve. Dopo datemi la cura che evita un altro attacco. Scrivete il dolore.",
+  "patientPrompt": "Sono L. Ho dispnea e non respiro bene, non sono confuso. Non datemi calmanti. Non voglio l'antibiotico se non serve. Dopo datemi la cura che evita un altro attacco. Scrivete il dolore.",
   "correctSolution": "Valutare la gravita' mentre si inizia SABA e ossigeno. Bersaglio 92-95%. Ipratropio se moderata o risposta incompleta. Prednisolone 40-50 mg per 5-7 giorni. Niente sedativi. Niente radiografia, gas o antibiotico di routine. Trasferire se peggiora. Alla dimissione, ICS-formoterolo MART allo step 4 se disponibile, tecnica e piano, controllo in 2-7 giorni.",
   "goldStandardPath": [
     "spirometria"
@@ -118,14 +118,14 @@
     {
       "examId": "spirometria",
       "name": "Picco di flusso o spirometria dopo un'ora",
-      "finding": "Funzione ancora ridotta a un'ora, sopra la soglia che GINA usa per non mandare subito in rianimazione: non e' soporoso e il torace non e' silente.",
+      "finding": "Dopo un'ora di terapia FEV1 62% del predetto. Funzione ancora ridotta, sopra la soglia per non trasferire subito.",
       "isAbnormal": true,
       "priceEuro": 27.9
     },
     {
       "examId": "spirometria",
       "name": "Funzione respiratoria a un'ora",
-      "finding": "GINA: Measure lung function after 1 hour. E' lo stesso esame funzionale gia' indicato, non un secondo codice e non l'emogasanalisi, che GINA dice di non fare di routine.",
+      "finding": "Dopo un'ora di terapia FEV1 62% del predetto. Funzione ancora ridotta, sopra la soglia per non trasferire subito.",
       "isAbnormal": true,
       "priceEuro": 0
     }
@@ -134,7 +134,7 @@
     {
       "examId": "rx-torace",
       "name": "RX del torace di routine",
-      "finding": "GINA: do not routinely perform chest X-ray. Codice 87.44.1, 18,60 euro, non di routine in questa riacutizzazione.",
+      "finding": "Radiografia senza pneumotorace né infiltrato. Non di routine in questa riacutizzazione.",
       "isAbnormal": false,
       "priceEuro": 18.6,
       "inappropriate": true,
@@ -182,14 +182,14 @@
     "advancedExams": {
       "values": {
         "spirometria": {
-          "finding": "Funzione ancora ridotta a un'ora, sopra la soglia che GINA usa per non mandare subito in rianimazione: non e' soporoso e il torace non e' silente.",
-          "normalFinding": "Funzione ancora ridotta a un'ora, sopra la soglia che GINA usa per non mandare subito in rianimazione: non e' soporoso e il torace non e' silente.",
+          "finding": "Dopo un'ora di terapia FEV1 62% del predetto. Funzione ancora ridotta, sopra la soglia per non trasferire subito.",
+          "normalFinding": "FEV1/FVC sopra 0,70, FEV1 e FVC sopra l'80% del predetto.",
           "isAbnormal": true,
           "price": 27.9
         },
         "rx-torace": {
-          "finding": "GINA: do not routinely perform chest X-ray. Codice 87.44.1, 18,60 euro, non di routine in questa riacutizzazione.",
-          "normalFinding": "GINA: do not routinely perform chest X-ray. Codice 87.44.1, 18,60 euro, non di routine in questa riacutizzazione.",
+          "finding": "Radiografia senza pneumotorace né infiltrato. Non di routine in questa riacutizzazione.",
+          "normalFinding": "Campi polmonari senza infiltrati, seni costofrenici liberi, ombra cardiaca nei limiti di riferimento.",
           "isAbnormal": false,
           "price": 18.6
         }

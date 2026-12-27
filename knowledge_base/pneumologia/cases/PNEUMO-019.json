@@ -120,14 +120,14 @@
     {
       "examId": "broncoscopia",
       "name": "Prelievo tissutale",
-      "finding": "Adenocarcinoma. Materiale sufficiente per il molecolare: e' il passo ESMO. Codice 33.24 se con prelievo, 64,95 euro.",
+      "finding": "Prelievo bronchiale: adenocarcinoma. Materiale sufficiente per istologia e test molecolari. EGFR non ancora refertato.",
       "isAbnormal": true,
       "priceEuro": 64.95
     },
     {
       "examId": "tc",
       "name": "TC gia' fatta",
-      "finding": "Malattia avanzata. Non sostituisce EGFR.",
+      "finding": "Massa ilare destra di 42 mm, linfonodi mediastinici e lesione surrenalica di 18 mm.",
       "isAbnormal": true,
       "priceEuro": 89.3
     }
@@ -136,7 +136,7 @@
     {
       "examId": "pet-tc",
       "name": "PET di follow-up di routine a 8 settimane",
-      "finding": "ESMO: follow-up with a PET scan is not routinely recommended. Tariffa 1.071,70 euro.",
+      "finding": "PET di follow-up non di routine prima del test molecolare.",
       "isAbnormal": false,
       "priceEuro": 1071.7,
       "inappropriate": true,
@@ -184,20 +184,20 @@
     "advancedExams": {
       "values": {
         "broncoscopia": {
-          "finding": "Adenocarcinoma. Materiale sufficiente per il molecolare: e' il passo ESMO. Codice 33.24 se con prelievo, 64,95 euro.",
-          "normalFinding": "Adenocarcinoma. Materiale sufficiente per il molecolare: e' il passo ESMO. Codice 33.24 se con prelievo, 64,95 euro.",
+          "finding": "Prelievo bronchiale: adenocarcinoma. Materiale sufficiente per istologia e test molecolari. EGFR non ancora refertato.",
+          "normalFinding": "Albero bronchiale pervio, senza secrezioni purulente né lesioni.",
           "isAbnormal": true,
           "price": 64.95
         },
         "tc": {
-          "finding": "Malattia avanzata. Non sostituisce EGFR.",
-          "normalFinding": "Malattia avanzata. Non sostituisce EGFR.",
+          "finding": "Massa ilare destra di 42 mm, linfonodi mediastinici e lesione surrenalica di 18 mm.",
+          "normalFinding": "TC del torace senza noduli, infiltrati o versamento.",
           "isAbnormal": true,
           "price": 89.3
         },
         "pet-tc": {
-          "finding": "ESMO: follow-up with a PET scan is not routinely recommended. Tariffa 1.071,70 euro.",
-          "normalFinding": "ESMO: follow-up with a PET scan is not routinely recommended. Tariffa 1.071,70 euro.",
+          "finding": "PET di follow-up non di routine prima del test molecolare.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 1071.7
         }

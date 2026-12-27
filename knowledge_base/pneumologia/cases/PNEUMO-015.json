@@ -115,14 +115,14 @@
     {
       "examId": "ecografia",
       "name": "Ecografia",
-      "finding": "Versamento abbondante, polmone che si espande alla prova. Guida il gesto.",
+      "finding": "Versamento abbondante, polmone che si riespande dopo aspirazione di prova.",
       "isAbnormal": true,
       "priceEuro": 35
     },
     {
       "examId": "rx-torace",
       "name": "RX",
-      "finding": "Versamento. 18,60 euro. Non sostituisce la scelta IPC/pleurodesi.",
+      "finding": "Versamento pleurico sinistro che occupa metà emitorace.",
       "isAbnormal": true,
       "priceEuro": 18.6
     }
@@ -131,7 +131,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro.",
+      "finding": "PET-TC non sceglie tra catetere permanente e pleurodesi: la citologia è già maligna.",
       "isAbnormal": false,
       "priceEuro": 1071.7,
       "inappropriate": true,
@@ -179,20 +179,20 @@
     "advancedExams": {
       "values": {
         "ecografia": {
-          "finding": "Versamento abbondante, polmone che si espande alla prova. Guida il gesto.",
-          "normalFinding": "Versamento abbondante, polmone che si espande alla prova. Guida il gesto.",
+          "finding": "Versamento abbondante, polmone che si riespande dopo aspirazione di prova.",
+          "normalFinding": "Ecografia toracica senza versamento pleurico.",
           "isAbnormal": true,
           "price": 35
         },
         "rx-torace": {
-          "finding": "Versamento. 18,60 euro. Non sostituisce la scelta IPC/pleurodesi.",
-          "normalFinding": "Versamento. 18,60 euro. Non sostituisce la scelta IPC/pleurodesi.",
+          "finding": "Versamento pleurico sinistro che occupa metà emitorace.",
+          "normalFinding": "Campi polmonari senza infiltrati, seni costofrenici liberi, ombra cardiaca nei limiti di riferimento.",
           "isAbnormal": true,
           "price": 18.6
         },
         "pet-tc": {
-          "finding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro.",
-          "normalFinding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro.",
+          "finding": "PET-TC non sceglie tra catetere permanente e pleurodesi: la citologia è già maligna.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 1071.7
         }

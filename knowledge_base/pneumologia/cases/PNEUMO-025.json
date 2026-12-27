@@ -113,14 +113,14 @@
     {
       "examId": "spirometria",
       "name": "Spirometria e picco di flusso seriale",
-      "finding": "Variabilita' maggiore nei giorni di forno. Puo' essere normale fuori dal lavoro: il testo lo ammette.",
+      "finding": "Nei giorni di forno FEV1 74% del predetto; in ferie FEV1 94%. Variabilità legata al lavoro.",
       "isAbnormal": true,
       "priceEuro": 37.15
     },
     {
       "examId": "spirometria",
       "name": "Picco di flusso seriale al lavoro e a casa",
-      "finding": "ERS work-related asthma: serial measurement of PEF on days at and away from work is the best validated method and is recommended in all guidelines. Minimo 3 settimane di esposizione abituale con misure almeno quattro volte al giorno, oppure 8 giorni di lavoro e 3 di riposo con misure ogni 2 ore, terapia tenuta costante. Non e' la TC 87.41.",
+      "finding": "Nei giorni di forno FEV1 74% del predetto; in ferie FEV1 94%. Variabilità legata al lavoro.",
       "isAbnormal": true,
       "priceEuro": 0
     }
@@ -129,7 +129,7 @@
     {
       "examId": "tc",
       "name": "TC del torace per l'asma da farina",
-      "finding": "87.41, 89,30 euro. Non toglie l'esposizione e non sostituisce spirometria e PEF.",
+      "finding": "TC del torace senza bronchiectasie. Non toglie l'esposizione alla farina.",
       "isAbnormal": false,
       "priceEuro": 89.3,
       "inappropriate": true,
@@ -177,14 +177,14 @@
     "advancedExams": {
       "values": {
         "spirometria": {
-          "finding": "Variabilita' maggiore nei giorni di forno. Puo' essere normale fuori dal lavoro: il testo lo ammette.",
-          "normalFinding": "Variabilita' maggiore nei giorni di forno. Puo' essere normale fuori dal lavoro: il testo lo ammette.",
+          "finding": "Nei giorni di forno FEV1 74% del predetto; in ferie FEV1 94%. Variabilità legata al lavoro.",
+          "normalFinding": "FEV1/FVC sopra 0,70, FEV1 e FVC sopra l'80% del predetto.",
           "isAbnormal": true,
           "price": 37.15
         },
         "tc": {
-          "finding": "87.41, 89,30 euro. Non toglie l'esposizione e non sostituisce spirometria e PEF.",
-          "normalFinding": "87.41, 89,30 euro. Non toglie l'esposizione e non sostituisce spirometria e PEF.",
+          "finding": "TC del torace senza bronchiectasie. Non toglie l'esposizione alla farina.",
+          "normalFinding": "TC del torace senza noduli, infiltrati o versamento.",
           "isAbnormal": false,
           "price": 89.3
         }

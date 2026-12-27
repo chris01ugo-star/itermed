@@ -114,14 +114,14 @@
     {
       "examId": "tc",
       "name": "TC gia' eseguita",
-      "finding": "Nodulo solido 4 mm. Sotto la soglia dei 5 mm: non si offre follow-up. La TC 87.41 costa 89,30 euro ma qui e' gia' stata fatta.",
+      "finding": "Nodulo solido di 4 mm nel lobo superiore destro, senza altri noduli. Sotto la soglia dei 5 mm.",
       "isAbnormal": true,
       "priceEuro": 89.3
     },
     {
       "examId": "tc",
       "name": "Stessa TC, nessun follow-up",
-      "finding": "BTS: do not offer nodule follow-up for people with nodules <5 mm in maximum diameter or <80 mm3 volume. Non si aggiunge una seconda TC, ne' la PET 92.18.C a 1.071,70 euro.",
+      "finding": "Nodulo solido di 4 mm nel lobo superiore destro, senza altri noduli. Sotto la soglia dei 5 mm.",
       "isAbnormal": true,
       "priceEuro": 0
     }
@@ -130,7 +130,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC su nodulo di 4 mm",
-      "finding": "92.18.C, 1.071,70 euro. Il nodulo e' sotto 5 mm e sotto la soglia per offrire la PET.",
+      "finding": "PET-TC non offerta: il nodulo è sotto 5 mm e sotto la soglia di rilevazione.",
       "isAbnormal": false,
       "priceEuro": 1071.7,
       "inappropriate": true,
@@ -139,7 +139,7 @@
     {
       "examId": "broncoscopia",
       "name": "Broncoscopia sul nodulo di 4 mm",
-      "finding": "33.22, 82,63 euro. Non e' il passo di un nodulo che non va neanche seguito.",
+      "finding": "Broncoscopia non indicata per un nodulo di 4 mm che non va seguito.",
       "isAbnormal": false,
       "priceEuro": 82.63,
       "inappropriate": true,
@@ -187,20 +187,20 @@
     "advancedExams": {
       "values": {
         "tc": {
-          "finding": "Nodulo solido 4 mm. Sotto la soglia dei 5 mm: non si offre follow-up. La TC 87.41 costa 89,30 euro ma qui e' gia' stata fatta.",
-          "normalFinding": "Nodulo solido 4 mm. Sotto la soglia dei 5 mm: non si offre follow-up. La TC 87.41 costa 89,30 euro ma qui e' gia' stata fatta.",
+          "finding": "Nodulo solido di 4 mm nel lobo superiore destro, senza altri noduli. Sotto la soglia dei 5 mm.",
+          "normalFinding": "TC del torace senza noduli, infiltrati o versamento.",
           "isAbnormal": true,
           "price": 89.3
         },
         "pet-tc": {
-          "finding": "92.18.C, 1.071,70 euro. Il nodulo e' sotto 5 mm e sotto la soglia per offrire la PET.",
-          "normalFinding": "92.18.C, 1.071,70 euro. Il nodulo e' sotto 5 mm e sotto la soglia per offrire la PET.",
+          "finding": "PET-TC non offerta: il nodulo è sotto 5 mm e sotto la soglia di rilevazione.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 1071.7
         },
         "broncoscopia": {
-          "finding": "33.22, 82,63 euro. Non e' il passo di un nodulo che non va neanche seguito.",
-          "normalFinding": "33.22, 82,63 euro. Non e' il passo di un nodulo che non va neanche seguito.",
+          "finding": "Broncoscopia non indicata per un nodulo di 4 mm che non va seguito.",
+          "normalFinding": "Albero bronchiale pervio, senza secrezioni purulente né lesioni.",
           "isAbnormal": false,
           "price": 82.63
         }

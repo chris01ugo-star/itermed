@@ -115,14 +115,14 @@
     {
       "examId": "polisonnografia",
       "name": "Dato del monitoraggio gia' fatto",
-      "finding": "OSAS gia' diagnosticata. Non serve un nuovo laboratorio se non c'e' un risultato dubbio.",
+      "finding": "Studio precedente: AHI 32 eventi/ora. Non serve un nuovo laboratorio se il risultato non è dubbio.",
       "isAbnormal": true,
       "priceEuro": 139
     },
     {
       "examId": "spirometria",
       "name": "Prove di funzionalita' respiratoria",
-      "finding": "Il documento ministeriale intitola il paragrafo 'Prove di funzionalita' respiratoria e polisonnografia' e chiede di diagnosticare l'OSAS prima di un trattamento invasivo dell'obesita'. La spirometria semplice 89.37.1 costa 27,90 euro. Non sostituisce la CPAP e non e' un via libera all'intervento.",
+      "finding": "FEV1/FVC 0,78, FEV1 92% del predetto. Nessuna ostruzione.",
       "isAbnormal": false,
       "priceEuro": 27.9
     }
@@ -131,7 +131,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro.",
+      "finding": "PET-TC non indicata nell'OSAS già diagnosticata: nessun accumulo.",
       "isAbnormal": false,
       "priceEuro": 1071.7,
       "inappropriate": true,
@@ -179,16 +179,22 @@
     "advancedExams": {
       "values": {
         "polisonnografia": {
-          "finding": "OSAS gia' diagnosticata. Non serve un nuovo laboratorio se non c'e' un risultato dubbio.",
-          "normalFinding": "OSAS gia' diagnosticata. Non serve un nuovo laboratorio se non c'e' un risultato dubbio.",
+          "finding": "Studio precedente: AHI 32 eventi/ora. Non serve un nuovo laboratorio se il risultato non è dubbio.",
+          "normalFinding": "Indice di apnea-ipopnea sotto 5 eventi/ora.",
           "isAbnormal": true,
           "price": 139
         },
         "pet-tc": {
-          "finding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro.",
-          "normalFinding": "Nomenclatore tariffario valido dal 14 ottobre 2026: 92.18.C TOMOGRAFIA AD EMISSIONE DI POSITRONI [PET-TC] GLOBALE CORPOREA CON FDG, tariffa 1.071,70 euro. Non sostituisce il passo scritto in questo quadro.",
+          "finding": "PET-TC non indicata nell'OSAS già diagnosticata: nessun accumulo.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 1071.7
+        },
+        "spirometria": {
+          "price": 0,
+          "finding": "FEV1/FVC 0,78, FEV1 92% del predetto. Nessuna ostruzione.",
+          "normalFinding": "FEV1/FVC sopra 0,70, FEV1 e FVC sopra l'80% del predetto.",
+          "isAbnormal": false
         }
       }
     }

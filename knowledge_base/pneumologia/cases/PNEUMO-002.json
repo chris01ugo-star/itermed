@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono L. Mi manca il fiato se cammino svelta. Non ho mai fatto la prova del soffio. Non voglio il cortisone spray se non e' quello scritto. La TAC non la voglio al posto della spirometria.",
+  "patientPrompt": "Sono L. Ho affanno e fiato corto se cammino svelta. Non ho mai fatto la prova del soffio. Non voglio il cortisone spray se non e' quello scritto. La TAC non la voglio al posto della spirometria.",
   "correctSolution": "Confermare l'ostruzione con spirometria post-broncodilatatore, FEV1/FVC < 0,70. Classificare gruppo B. Avviare LABA+LAMA, non LABA+ICS. Istruire il device. Controllare tecnica e aderenza. Consenso. Non eseguire la TC con mezzo di contrasto come primo esame.",
   "goldStandardPath": [
     "spirometria",
@@ -115,14 +115,14 @@
     {
       "examId": "spirometria",
       "name": "Spirometria con test di broncodilatazione",
-      "finding": "FEV1/FVC dopo broncodilatazione 0,62. Ostruzione persistente. Il test 89.37.4 costa 37,15 euro e non si associa alla semplice 89.37.1.",
+      "finding": "Dopo broncodilatazione FEV1/FVC 0,62, FEV1 68% del predetto. Ostruzione persistente.",
       "isAbnormal": true,
       "priceEuro": 37.15
     },
     {
       "examId": "emocromo",
       "name": "Emocromo con eosinofili",
-      "finding": "Eosinofili 120/µL. Nel gruppo B l'avvio resta LABA+LAMA: la triplice iniziale e' una considerazione del gruppo E se gli eosinofili sono almeno 300.",
+      "finding": "Hb 13,6 g/dL, leucociti 7.100/mmc, eosinofili 120/mmc. Eosinofili sotto 300.",
       "isAbnormal": false,
       "priceEuro": 4.5
     }
@@ -131,7 +131,7 @@
     {
       "examId": "tc",
       "name": "TC del torace senza e con mezzo di contrasto",
-      "finding": "Codice 87.41.1, tariffa 142,70 euro. Non conferma il rapporto FEV1/FVC e non sceglie l'inalatore.",
+      "finding": "TC del torace senza massa né interstiziopatia. Non conferma il rapporto FEV1/FVC.",
       "isAbnormal": false,
       "priceEuro": 142.7,
       "inappropriate": true,
@@ -179,20 +179,20 @@
     "advancedExams": {
       "values": {
         "spirometria": {
-          "finding": "FEV1/FVC dopo broncodilatazione 0,62. Ostruzione persistente. Il test 89.37.4 costa 37,15 euro e non si associa alla semplice 89.37.1.",
-          "normalFinding": "FEV1/FVC dopo broncodilatazione 0,62. Ostruzione persistente. Il test 89.37.4 costa 37,15 euro e non si associa alla semplice 89.37.1.",
+          "finding": "Dopo broncodilatazione FEV1/FVC 0,62, FEV1 68% del predetto. Ostruzione persistente.",
+          "normalFinding": "FEV1/FVC sopra 0,70, FEV1 e FVC sopra l'80% del predetto.",
           "isAbnormal": true,
           "price": 37.15
         },
         "emocromo": {
-          "finding": "Eosinofili 120/µL. Nel gruppo B l'avvio resta LABA+LAMA: la triplice iniziale e' una considerazione del gruppo E se gli eosinofili sono almeno 300.",
-          "normalFinding": "Eosinofili 120/µL. Nel gruppo B l'avvio resta LABA+LAMA: la triplice iniziale e' una considerazione del gruppo E se gli eosinofili sono almeno 300.",
+          "finding": "Hb 13,6 g/dL, leucociti 7.100/mmc, eosinofili 120/mmc. Eosinofili sotto 300.",
+          "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
           "isAbnormal": false,
           "price": 4.5
         },
         "tc": {
-          "finding": "Codice 87.41.1, tariffa 142,70 euro. Non conferma il rapporto FEV1/FVC e non sceglie l'inalatore.",
-          "normalFinding": "Codice 87.41.1, tariffa 142,70 euro. Non conferma il rapporto FEV1/FVC e non sceglie l'inalatore.",
+          "finding": "TC del torace senza massa né interstiziopatia. Non conferma il rapporto FEV1/FVC.",
+          "normalFinding": "TC del torace senza noduli, infiltrati o versamento.",
           "isAbnormal": false,
           "price": 142.7
         }
