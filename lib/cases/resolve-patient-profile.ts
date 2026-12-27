@@ -144,6 +144,11 @@ function sexFromProse(text: string): PatientSex | null {
   const lower = text.toLowerCase();
   if (/\b(donna|femmina|signora)\b/.test(lower)) return "F";
   if (/\b(uomo|maschio|signore)\b/.test(lower)) return "M";
+  const cleaned = lower.replace(/\bsi stanca\b/g, " ");
+  const female = (cleaned.match(/\b(stanca|preoccupata|spaventata|venuta|andata|pallida|ansiosa)\b/g) ?? []).length;
+  const male = (cleaned.match(/\b(stanco|preoccupato|spaventato|venuto|andato|pallido|ansioso)\b/g) ?? []).length;
+  if (female > male) return "F";
+  if (male > female) return "M";
   return null;
 }
 

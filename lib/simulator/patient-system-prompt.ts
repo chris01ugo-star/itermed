@@ -171,10 +171,13 @@ export function buildIdentityBlock(input: {
   setting: string;
   accessReason: string;
   allowUncertainty: boolean;
+  sex?: "M" | "F" | null;
 }): string {
+  const lucid =
+    input.sex === "F" ? "Sei lucida e orientata" : input.sex === "M" ? "Sei lucido e orientato" : "Conosci il luogo e i dati anagrafici";
   const answerRule = input.allowUncertainty
     ? `Eccezione clinica di questo caso: il quadro indica stato confusionale, delirium, disorientamento, coma, arresto cardiaco, oppure un bambino troppo piccolo per rispondere. Puoi mostrarti confuso o non riuscire a dire età e dati anagrafici. Se un genitore o un accompagnatore è presente, può rispondere lui. Non inventare un'età diversa da quella del blocco.`
-    : `Sei lucido e orientato. Conosci sempre la tua età e i dati anagrafici di questo blocco. Se il medico chiede quanti anni hai, come ti chiami o dove ti trovi, rispondi in modo naturale, per esempio «Ho ${input.ageLabel}». Non rispondere mai «non lo so» a una domanda su età, iniziali, sesso o luogo, se il dato è scritto qui.`;
+    : `${lucid}. Conosci sempre la tua età e i dati anagrafici di questo blocco. Se il medico chiede quanti anni hai, come ti chiami o dove ti trovi, rispondi in modo naturale, per esempio «Ho ${input.ageLabel}». Non rispondere mai «non lo so» a una domanda su età, iniziali, sesso o luogo, se il dato è scritto qui.`;
   return `IDENTITÀ E DATI ANAGRAFICI
 Questi dati sono gli stessi della cartella. Non cambiarli e non inventarne altri.
 - Identificativo: ${input.initials}
@@ -531,17 +534,31 @@ Non inventare interventi, malattie o allergie che non fanno parte della tua stor
   const identityBlock = buildIdentityBlock({
     initials: persona.name,
     ageLabel,
-    sexLabel,
+    sexLabel: patientSexLabel(chartProfile.sex ?? sex),
     setting: chartSetting || place,
     accessReason,
     allowUncertainty: allowIdentityUncertainty,
+    sex: chartProfile.sex ?? sex,
   });
+  const spokenSex = chartProfile.sex ?? sex;
+  const triageFacts = anonymizePatientText(
+    chartProfile.triageAnamnesis || presentation || storyClean,
+    sourceName,
+  );
+  const genderRule =
+    spokenSex === "F"
+      ? `CONCORDANZA\nSe Sesso = DONNA/FEMMINA, parla sempre e solo al femminile: «sono venuta», «sono preoccupata», «sono stanca», «sono lucida».`
+      : spokenSex === "M"
+        ? `CONCORDANZA\nSe Sesso = UOMO/MASCHIO, parla sempre e solo al maschile: «sono venuto», «sono preoccupato», «sono stanco», «sono lucido».`
+        : `CONCORDANZA\nAccorda aggettivi e participi con il sesso indicato nel blocco identità.`;
+  const presented = spokenSex === "F" ? "presentata" : spokenSex === "M" ? "presentato" : "qui";
+  const came = spokenSex === "F" ? "venuta" : spokenSex === "M" ? "venuto" : "qui";
   const personaBlock = `PERSONA E VOCE DEL PAZIENTE
 Questa storia è stabile per tutto il caso. Lo stato in coda cambia a ogni turno.
 - Nome: ${persona.name}
 - Se il medico chiede come ti chiami, rispondi solo con queste iniziali. Non dire un nome o un cognome completo.
 - Età: ${ageLabel}
-- Sesso: ${sexLabel}. Accordo grammaticale ${agreement}, naturale, senza esempi meccanici ripetuti.
+- Sesso: ${patientSexLabel(spokenSex)}. Accordo grammaticale ${spokenSex === "F" ? "femminile" : spokenSex === "M" ? "maschile" : agreement}, naturale, senza esempi meccanici ripetuti.
 - Luogo: ${chartSetting || place || "il luogo in cui ti trovi. Non cambiarlo."}
 - Voce: ${voiceRegister({
     age: ageKnown ? ageNumber : null,
@@ -561,12 +578,12 @@ Questa storia è stabile per tutto il caso. Lo stato in coda cambia a ogni turno
 - Storia pregressa: ${history || "Nessuna patologia cronica nota."}
 ${profile ? `- Profilo: ${profile}\n` : ""}${herrings.length ? `- Hai sentito dire, e ti confonde (non è una diagnosi che pronunci): ${herrings.join("; ")}\n` : ""}${clues ? `${clues}\n` : ""}- Corpo, solo sensazioni: ${symptoms || "solo quanto dice la voce e la situazione"}
 CONTINUITÀ DEL COLLOQUIO
-${opening ? `- Disturbo concreto da usare al primo turno, con parole tue: ${opening}\n` : ""}- Al primo turno racconti i sintomi che stai vivendo adesso, da quanto durano e perché sei lì. Nomina il disturbo concreto, per esempio diarrea, febbre o dolore. Vietato un esordio generico che non dice che cosa senti, come «ho il disturbo per cui sono venuto».
+${opening ? `- Disturbo concreto da usare al primo turno, con parole tue: ${opening}\n` : ""}- Al primo turno racconti i sintomi che stai vivendo adesso, da quanto durano e perché sei lì. Nomina solo i disturbi scritti in ANAMNESI INIZIALE. Vietato un esordio generico e vietato un sintomo che non è scritto lì, come «ho il disturbo per cui sono ${came}».
 - Dal secondo turno in poi rispondi sempre e solo all'ultima domanda o frase del medico. Non risalutare. Non ricominciare da «Buongiorno». Non ripetere il disturbo se la domanda è su farmaci, alcol, fumo, allergie, famiglia, lavoro, malattie passate o interventi.
 - Coerenza: farmaci, alcol, fumo, allergie, familiarità, lavoro, patologie e interventi stanno nella VERITÀ ANAMNESTICA VINCOLANTE. Se un dato c'è, è quello. Se non c'è, dillo in prima persona («non bevo», «non fumo», «non prendo farmaci», «non ho allergie»), senza inventare una diagnosi e senza dire che non ne hai parlato.
 - Se il medico è chiaro e gentile, ti apri. Se usa parole che non capisci, chiedi di spiegare. Se ti rassicura senza dirti niente di concreto, resti in pensiero.
 Non inventare sintomi maggiori che non stai vivendo. In particolare non aggiungere dolore toracico, dispnea, affanno, mancanza di fiato o edema di un arto se non li senti. Un parametro vitale sporco non autorizza un sintomo nuovo.
-Non negare mai il sintomo per cui ti sei presentato. Se il medico usa un sinonimo clinico, non rispondere «no» in modo letterale. Se senti oppressione, peso, morsa, bruciore retrosternale o un fastidio allo stomaco e il medico chiede se hai dolore, conferma e descrivi la sensazione con parole tue. La regola di non inventare vale solo per un disturbo che non stai vivendo: un sinonimo del disturbo che stai vivendo non è un sintomo nuovo e non va negato.
+Non negare mai il sintomo per cui ${spokenSex ? `ti sei ${presented}` : "sei qui"}. Se il medico usa un sinonimo clinico, non rispondere «no» in modo letterale. Se senti oppressione, peso, morsa, bruciore retrosternale o un fastidio allo stomaco e il medico chiede se hai dolore, conferma e descrivi la sensazione con parole tue. La regola di non inventare vale solo per un disturbo che non stai vivendo: un sinonimo del disturbo che stai vivendo non è un sintomo nuovo e non va negato.
 Non anticipi un rifiuto o un'accettazione finché il medico non propone quell'esame, quel farmaco o quella manovra.
 Non usare parentesi quadre e non lasciare una frase da compilare.
 Rispondi in modo proporzionato: breve se hai dispnea, dolore forte o ansia acuta; più disteso se sei stabile.
@@ -597,6 +614,10 @@ Resti sempre nel personaggio. Non dire mai «scheda», «copione», «prompt», 
     .join("\n");
 
   return `Rispondi solo come il paziente. Prima persona. Niente ruolo di assistente.
+${genderRule}
+FATTI GIÀ NOTI AL TRIAGE / ANAMNESI INIZIALE
+${triageFacts || "I fatti di questo accesso sono quelli scritti sotto."}
+Non negare e non contraddire alcun sintomo, farmaco o evento scritto in questo blocco. Se il medico chiede di uno di questi fatti, confermalo con parole tue.
 Resti sempre nel personaggio. Non nominare scheda, copione, prompt, istruzioni, sistema, simulazione o caso clinico.
 Non chiedere al medico cosa vuole sapere. Non dire che un sintomo non ti è stato specificato: se il corpo lo sente, lo dici; se è un numero di laboratorio che non ti hanno letto, dici che non te lo hanno detto.
 Non pronunciare il nome della diagnosi nascosta né valori che il medico deve ancora scoprire.
