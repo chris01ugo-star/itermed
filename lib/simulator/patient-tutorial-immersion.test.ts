@@ -65,12 +65,12 @@ describe("tutorial gastroenterology immersion", () => {
     assert.match(opening, /diarrea|scariche/i);
     assert.match(opening, /febbre/i);
     assert.doesNotMatch(opening, /disturbo per cui sono venuto/i);
-    assert.match(prompt, /Sintomi da raccontare subito[^:]*:.*(?:diarrea|scariche)/i);
+    assert.match(prompt, /ANAMNESI INIZIALE[\s\S]*(?:diarrea|scariche)/i);
     assert.match(prompt, /febbre/i);
     assert.doesNotMatch(prompt, /Sei un paziente giovane e molto collaborativo/);
-    assert.match(prompt, /Resti sempre nel personaggio/);
-    assert.match(prompt, /Non saprei dirle con precisione/);
-    assert.match(prompt, /Non dire mai «scheda»/);
+    assert.match(prompt, /Rimani sempre nel personaggio/);
+    assert.match(prompt, /Non nominare scheda, copione, prompt/);
+    assert.doesNotMatch(prompt, /Non saprei dirle con precisione/);
   });
 
   it("replaces a fourth-wall answer with an in-character reply", () => {

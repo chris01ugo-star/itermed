@@ -6,7 +6,7 @@ import { describe, it } from "node:test";
 import { buildPatientSystemPrompt } from "@/lib/simulator/patient-system-prompt";
 
 describe("patient system prompt", () => {
-  it("puts identity and the four golden rules in one short prompt", () => {
+  it("puts identity and the chart blocks in one short prompt", () => {
     const prompt = buildPatientSystemPrompt({
       patientAge: "58",
       patientSex: "F",
@@ -20,29 +20,28 @@ describe("patient system prompt", () => {
       painNrs: 9,
     });
 
-    assert.match(prompt, /PERSONA E VOCE DEL PAZIENTE/);
+    assert.match(prompt, /PROFILO ANAGRAFICO/);
     assert.match(prompt, /DONNA\/FEMMINA/);
     assert.match(prompt, /femminile/);
     assert.match(prompt, /Dolore al petto da un'ora/);
     assert.match(prompt, /Dolore: 9\/10/);
-    assert.match(prompt, /Al primo turno racconti i sintomi/);
-    assert.match(prompt, /vorrebbe sapere/);
+    assert.match(prompt, /Al primo turno racconta perché sei qui/);
+    assert.match(prompt, /Non chiedere al medico cosa vuole sapere/);
     assert.doesNotMatch(prompt, /Diagnosi da non dire/);
     assert.doesNotMatch(prompt, /STEMI/);
     assert.doesNotMatch(prompt, /sono stanco/);
     assert.doesNotMatch(prompt, /note per il medico/);
     assert.doesNotMatch(prompt, /CLOSED-WORLD/);
     assert.doesNotMatch(prompt, /DIRETTIVA DI SICUREZZA/);
+    assert.doesNotMatch(prompt, /Nessun farmaco domiciliare/);
+    assert.doesNotMatch(prompt, /<GROUND_TRUTH_CONSTRAINTS>/);
     assert.ok(prompt.indexOf("Dolore al petto da un'ora") >= 0);
-    assert.ok(prompt.indexOf("IDENTITÀ E DATI ANAGRAFICI") < prompt.indexOf("PERSONA E VOCE DEL PAZIENTE"));
-    const groundTruth = prompt.indexOf("<GROUND_TRUTH_CONSTRAINTS>");
-    assert.ok(groundTruth >= 0);
-    assert.equal(prompt.indexOf("<GROUND_TRUTH_CONSTRAINTS>", groundTruth + 1), -1);
-    assert.ok(prompt.indexOf("FASCIA STRESS") > prompt.indexOf("PERSONA E VOCE DEL PAZIENTE"));
-    assert.ok(prompt.indexOf("Parametri attuali:") > prompt.indexOf("PERSONA E VOCE DEL PAZIENTE"));
+    assert.ok(prompt.indexOf("IDENTITÀ E DATI ANAGRAFICI") < prompt.indexOf("ANAMNESI INIZIALE"));
+    assert.ok(prompt.indexOf("FASCIA STRESS") > prompt.indexOf("COPIONE E QUADRO DEL PAZIENTE"));
+    assert.ok(prompt.indexOf("Parametri attuali:") > prompt.indexOf("COPIONE E QUADRO DEL PAZIENTE"));
   });
 
-  it("turns a third-person ward story into lived experience and keeps the script", () => {
+  it("keeps the chart story and the script without leaking the full name", () => {
     const prompt = buildPatientSystemPrompt({
       patientAge: "87",
       patientName: "Ettore Barbieri",
@@ -61,12 +60,10 @@ describe("patient system prompt", () => {
     });
 
     assert.match(prompt, /Nome: E\.B\./);
-    assert.match(prompt, /E\.B\., 87 anni/);
     assert.doesNotMatch(prompt, /Ettore|Barbieri/);
     assert.match(prompt, /UOMO\/MASCHIO/);
     assert.match(prompt, /Dici che sei a letto da giorni/);
     assert.match(prompt, /in reparto da cinque giorni/);
-    assert.match(prompt, /eritema sacrale/);
     assert.doesNotMatch(prompt, /note per il medico/);
     assert.doesNotMatch(prompt, /nota di regia/);
   });
@@ -93,7 +90,7 @@ describe("patient system prompt", () => {
     assert.doesNotMatch(prompt, /NON inventare un punteggio/);
   });
 
-  it("embodies a guideline-only hematology case as lived symptoms", () => {
+  it("keeps the hematology script and does not inject the hidden diagnosis", () => {
     const prompt = buildPatientSystemPrompt({
       patientAge: "57",
       patientName: "Sara",
@@ -132,23 +129,19 @@ describe("patient system prompt", () => {
       roleplayScript: "Sono Sara. Mi hanno trovato tanti blasti.",
     });
 
-    assert.match(prompt, /Reparto di degenza/);
-    assert.match(prompt, /PERSONA E VOCE DEL PAZIENTE/);
+    assert.match(prompt, /Setting di presentazione: Reparto/);
+    assert.match(prompt, /COPIONE E QUADRO DEL PAZIENTE/);
     assert.match(prompt, /Nome: S\./);
     assert.doesNotMatch(prompt, /\bSara\b/);
-    assert.match(prompt, /Pallida, niente sanguinamento maggiore/);
-    assert.match(prompt, /in ansia/);
-    assert.match(prompt, /ti manca il fiato/);
-    assert.doesNotMatch(prompt, /leucemia/);
-    assert.doesNotMatch(prompt, /midostaurin/);
-    assert.doesNotMatch(prompt, /NON conosci la parola/);
-    const rulesEnd = prompt.indexOf("PERSONA E VOCE DEL PAZIENTE");
+    assert.match(prompt, /Mi hanno trovato tanti blasti/);
+    assert.doesNotMatch(prompt, /AML al 20%/);
+    assert.doesNotMatch(prompt, /ti manca il fiato/);
+    const rulesEnd = prompt.indexOf("COPIONE E QUADRO DEL PAZIENTE");
     assert.ok(rulesEnd > 0);
-    assert.ok(prompt.indexOf("Pallida, niente sanguinamento maggiore") > rulesEnd);
     assert.ok(prompt.indexOf("FASCIA STRESS") > rulesEnd);
   });
 
-  it("keeps refusals out of the opening script and saves them as reactions", () => {
+  it("keeps the authored script intact, including a later refusal", () => {
     const prompt = buildPatientSystemPrompt({
       patientAge: "60",
       patientSex: "M",
@@ -164,20 +157,11 @@ describe("patient system prompt", () => {
         "Ho più fiato corto e il catarro è giallo. Non voglio la PET. Se mi date l'ossigeno, non portatemi al 98%.",
     });
 
-    const persona = prompt.slice(prompt.indexOf("PERSONA E VOCE DEL PAZIENTE"));
-    const symptoms = persona.slice(
-      persona.indexOf("Sintomi da raccontare subito"),
-      persona.indexOf("Reazioni solo dopo"),
-    );
-    const reactions = persona.slice(
-      persona.indexOf("Reazioni solo dopo"),
-      persona.indexOf("Motivo di accesso"),
-    );
-    assert.match(symptoms, /catarro è giallo/);
-    assert.doesNotMatch(symptoms, /PET/);
-    assert.match(reactions, /Non voglio la PET/);
-    assert.match(reactions, /ossigeno/);
-    assert.match(prompt, /Non anticipi un rifiuto/);
+    const script = prompt.slice(prompt.indexOf("COPIONE E QUADRO DEL PAZIENTE"));
+    assert.match(script, /catarro è giallo/);
+    assert.match(script, /Non voglio la PET/);
+    assert.match(script, /ossigeno/);
+    assert.match(prompt, /Non anticipare un rifiuto/);
   });
 
   it("does not inject dyspnea from a dirty SpO2 when the script denies breathlessness", () => {
@@ -196,10 +180,10 @@ describe("patient system prompt", () => {
       roleplayScript: "Mi fa male il polpaccio. Non mi manca il fiato.",
     });
     assert.doesNotMatch(prompt, /ti manca il fiato/);
-    assert.match(prompt, /Non inventare sintomi maggiori/);
+    assert.match(prompt, /Non contraddire e non negare/);
   });
 
-  it("injects the access reason and forbids denying chest pain asked as a synonym", () => {
+  it("keeps the chest-pain chart and forbids denying a fact already in the anamnesis", () => {
     const prompt = buildPatientSystemPrompt({
       patientAge: "58",
       patientSex: "M",
@@ -215,14 +199,13 @@ describe("patient system prompt", () => {
       painNrs: 8,
       roleplayScript: "Da circa 40 minuti hai un peso oppressivo dietro lo sterno.",
     });
-    assert.match(prompt, /Motivo di accesso, allineato a titolo e cartella/);
-    assert.match(prompt, /dolore toracico oppressivo/);
-    assert.match(prompt, /Sintomo cardine da non negare/);
-    assert.match(prompt, /Se senti oppressione, peso, morsa, bruciore retrosternale o un fastidio allo stomaco/);
-    assert.match(prompt, /Non negare mai il sintomo per cui ti sei presentat/);
+    assert.match(prompt, /Motivo di accesso:/);
+    assert.match(prompt, /peso retrosternale|peso oppressivo dietro lo sterno/);
+    assert.match(prompt, /Non contraddire e non negare alcun sintomo/);
+    assert.doesNotMatch(prompt, /Se senti oppressione, peso, morsa, bruciore retrosternale o un fastidio allo stomaco/);
   });
 
-  it("does not let the atypical diabetic script deny stomach pain when asked about pain", () => {
+  it("keeps the atypical stomach discomfort in the script", () => {
     const prompt = buildPatientSystemPrompt({
       patientAge: "66",
       patientSex: "F",
@@ -239,7 +222,7 @@ describe("patient system prompt", () => {
         "Da circa 3 ore hai mancanza d'aria, nausea e un fastidio allo stomaco. Se il medico chiede se hai dolore, conferma il fastidio allo stomaco.",
     });
     assert.match(prompt, /fastidio allo stomaco/);
-    assert.match(prompt, /conferma e descrivi la sensazione con parole tue/);
+    assert.match(prompt, /Non contraddire e non negare/);
     assert.doesNotMatch(prompt, /dolore toracico atipico/);
   });
 });

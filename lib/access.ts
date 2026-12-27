@@ -170,7 +170,7 @@ export async function verifyLiveSessionOwner(
   }
 }
 
-function caseIdsReferToSameCase(left: string, right: string): boolean {
+export function caseIdsReferToSameCase(left: string, right: string): boolean {
   if (left === right) return true;
   const a = normalizeCaseLookupKey(left);
   const b = normalizeCaseLookupKey(right);
@@ -258,7 +258,7 @@ export function accessFromLoadedSession(params: {
     if (!row || row.userId !== params.userId) {
       return { ok: false, status: 403, error: "Forbidden", code: "FORBIDDEN_SESSION" };
     }
-    if (caseIdRaw && !caseIdsReferToSameCase(caseIdRaw, row.caseId)) {
+    if (!caseIdRaw || !caseIdsReferToSameCase(caseIdRaw, row.caseId)) {
       return { ok: false, status: 403, error: "Forbidden", code: "FORBIDDEN_CASE" };
     }
     return { ok: true, liveSessionId, caseId: row.caseId };

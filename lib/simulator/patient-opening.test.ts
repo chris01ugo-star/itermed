@@ -174,7 +174,7 @@ describe("patient opening placeholder", () => {
       if (hasPatientPlaceholder(prompt) || /\[sintomi attuali\]/i.test(prompt) || ROBOTIC.test(prompt)) {
         failures.push(`${item.id} [${item.source}] prompt contains a slot or the robotic greeting`);
       }
-      if (!/VERITÀ ANAMNESTICA VINCOLANTE/.test(prompt) || !/STATO ATTUALE DELLA VISITA/.test(prompt)) {
+      if (!/ANAMNESI INIZIALE \(FATTI GIÀ NOTI IN CARTELLA\)/.test(prompt) || !/STATO ATTUALE DELLA VISITA/.test(prompt)) {
         failures.push(`${item.id} [${item.source}] missing visit or anamnesis anchor`);
       }
     }

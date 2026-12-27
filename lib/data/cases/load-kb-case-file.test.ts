@@ -52,15 +52,14 @@ describe("disk case realism", () => {
       assert.ok(loaded.physicalExam.summary);
 
       const prompt = promptFor(loaded);
-      assert.match(prompt, /COME GESTIRE IL TUO COPIONE/);
-      assert.match(prompt, /racconta SOLO come ti senti/);
-      assert.match(prompt, /vorrebbe sapere/);
-      assert.match(prompt, /ADESSO SEI SOLO QUESTO PAZIENTE/);
+      assert.match(prompt, /PROFILO ANAGRAFICO/);
+      assert.match(prompt, /ANAMNESI INIZIALE \(FATTI GIÀ NOTI IN CARTELLA\)/);
+      assert.match(prompt, /COPIONE E QUADRO DEL PAZIENTE/);
+      assert.match(prompt, /Rimani sempre nel personaggio/);
       assert.doesNotMatch(prompt, /NON conosci la parola/);
-      assert.match(prompt, new RegExp(loaded.condition!.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
+      assert.doesNotMatch(prompt, new RegExp(loaded.condition!.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")));
       assert.match(prompt, /Reparto di degenza|Ambulatorio|Pronto Soccorso|Guardia medica/);
-      const personaAt = prompt.lastIndexOf("ADESSO SEI SOLO QUESTO PAZIENTE");
-      assert.ok(personaAt > prompt.indexOf("Rispondi solo come il paziente"));
+      assert.ok(prompt.indexOf("COPIONE E QUADRO DEL PAZIENTE") > prompt.indexOf("Rispondi solo come il paziente"));
     });
   }
 

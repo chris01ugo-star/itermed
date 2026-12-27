@@ -72,7 +72,7 @@ describe("patient chat window", () => {
         dialogueMemorySummary: history.memorySummary,
       });
       assert.match(prompt, /STATO ATTUALE DELLA VISITA/);
-      assert.match(prompt, /VERITÀ ANAMNESTICA VINCOLANTE/);
+      assert.match(prompt, /ANAMNESI INIZIALE \(FATTI GIÀ NOTI IN CARTELLA\)/);
       assert.match(prompt, new RegExp(`Turno del medico: ${turn}`));
       assert.match(prompt, /Elettrocardiogramma/);
       assert.match(prompt, /Acido acetilsalicilico/);

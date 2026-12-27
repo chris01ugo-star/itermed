@@ -51,6 +51,7 @@ skills-lock.json
 # read-only case audit outputs
 /audit-cases-report.json
 /audit-cases-report.md
+/audit-live-report.json
 
 # typescript
 *.tsbuildinfo

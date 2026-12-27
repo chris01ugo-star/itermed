@@ -74,7 +74,7 @@
     }
   },
   "correctSolution": "IPP da molti mesi per sintomi che erano tipici: Nota N01, il primo ciclo è 4-8 settimane poi stop o al bisogno. Il mantenimento solo se le recidive sono frequenti, i sintomi tornano alla sospensione o c'è malattia complicata, al dosaggio minimo, rivalutato ogni 6-12 mesi. Lyon: prima di un mantenimento lungo in chi non ha una diagnosi conclusiva serve il test.",
-  "patientPrompt": "Ho 50 anni e da tre anni prendo un inibitore della pompa protonica perché ho trovato su Google che avevo una gastrite cronica. Non mi sento a mio agio a smettere di prenderlo, anche se il medico mi ha detto che dovremmo valutare se è davvero necessario. Ho sintomi di reflusso, ma non ho mai fatto esami per confermare la diagnosi. Sono preoccupata per gli effetti collaterali a lungo termine e voglio capire meglio la Nota AIFA N01.",
+  "patientPrompt": "Ho 50 anni. Da tre anni prendo da sola un inibitore della pompa protonica, un gastroprotettore, perché su Google avevo letto di una gastrite. Ho bruciore alla bocca dello stomaco e acidità che mi risale, soprattutto dopo mangiato e quando mi sdraio. Non ho mai fatto esami. Non mi sento a mio agio a smetterlo. Sono preoccupata per gli effetti a lungo termine e sono un po' sulla difensiva perché l'ho preso di mia iniziativa.",
   "id": "GASTRO-016",
   "code": "GASTRO-016",
   "specialty": "gastroenterologia",
@@ -86,7 +86,7 @@
   "guidelineRef": "Lyon_Consensus_GERD_Guidelines.pdf",
   "diagnosis": "MRGE con uso prolungato di IPP",
   "pastMedicalHistory": "Nessuna patologia pregressa significativa, non fuma e consuma alcol occasionalmente.",
-  "presentation": "La paziente riferisce di avere sintomi di reflusso gastroesofageo, ma non ha mai effettuato esami specifici per confermare la diagnosi. È preoccupata per gli effetti a lungo termine dell'uso degli IPP e desidera sapere se è necessario continuare il trattamento. Inoltre, è difensiva riguardo alla sua decisione di auto-medicarsi e ha bisogno di rassicurazioni.",
+  "presentation": "M., 50 anni, in ambulatorio. Ho bruciore alla bocca dello stomaco e acidità che mi risale, soprattutto dopo i pasti e quando mi sdraio. Non ho mai fatto esami. Da tre anni prendo da sola un IPP, un gastroprotettore. Sono preoccupata per gli effetti a lungo termine dell'uso degli IPP e voglio sapere se devo continuare. Sono sulla difensiva perché mi sono auto-medicata.",
   "redHerrings": [
     "M. ha avuto episodi di reflusso acido, ma non ha mai avuto difficoltà a deglutire.",
     "Riferisce di avere occasionali dolori addominali, ma non sono mai stati associati a nausea o vomito.",

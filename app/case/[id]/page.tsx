@@ -1,7 +1,7 @@
 import { notFound, redirect } from "next/navigation";
 import { prisma } from "../../../lib/prisma";
 import { config, isUsableDatabase } from "../../../lib/config";
-import { isRetiredClinicalCase, userCanPlayCase } from "../../../lib/access";
+import { caseIdsReferToSameCase, isRetiredClinicalCase, userCanPlayCase } from "../../../lib/access";
 import { requireUser, isDevAuthBypass } from "../../../lib/require-user";
 import { SimulatorClient } from "../../../components/simulator/SimulatorClient";
 import { LiveAequanClinicalWorkspace } from "@/components/aequan/LiveAequanClinicalWorkspace";
@@ -175,12 +175,12 @@ export default async function CasePage(props: CasePageProps) {
     if (
       sessionId &&
       !isDevAuthBypass() &&
-      (!session || session.userId !== userId || session.caseId !== caseData.id)
+      (!session || session.userId !== userId || !caseIdsReferToSameCase(session.caseId, caseData.id))
     ) {
       redirect(`/case/${caseData.id}`);
     }
 
-    if (sessionId && isDevAuthBypass() && session && session.caseId !== caseData.id) {
+    if (sessionId && isDevAuthBypass() && session && !caseIdsReferToSameCase(session.caseId, caseData.id)) {
       redirect(`/case/${caseData.id}`);
     }
 
@@ -198,7 +198,7 @@ export default async function CasePage(props: CasePageProps) {
     const initialCaseData = await withLabFlow(buildSimulatorCasePayload({
       id: caseData.id,
       title: caseData.title,
-      description: caseData.description,
+      description: narrative?.description || caseData.description,
       specialty: caseData.specialty ?? null,
       difficulty: caseData.difficulty,
       estimatedDurationMinutes: caseData.estimatedDurationMinutes ?? null,

@@ -24,7 +24,14 @@ export async function GET(req: Request) {
 
   const url = new URL(req.url);
   const sessionId = url.searchParams.get("sessionId");
-  const access = await authorizeOwnedLiveSession({ userId, sessionId });
+  const caseId = url.searchParams.get("caseId");
+  if (!caseId?.trim()) {
+    return new Response(JSON.stringify({ error: "caseId required", code: "CASE_REQUIRED" }), {
+      status: 400,
+      headers: { "Content-Type": "application/json" },
+    });
+  }
+  const access = await authorizeOwnedLiveSession({ userId, sessionId, expectedCaseId: caseId });
   if (!access.ok) {
     return new Response(JSON.stringify({ error: access.error, code: access.code }), {
       status: access.status,

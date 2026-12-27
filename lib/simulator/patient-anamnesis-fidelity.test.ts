@@ -168,8 +168,8 @@ describe("patient anamnesis fidelity", () => {
       const item = catalog.find((row) => row.id === id);
       assert.ok(item, `caso ${id} assente dal catalogo JSON`);
       const prompt = promptFor(item);
-      assert.match(prompt, /VERITÀ ANAMNESTICA VINCOLANTE/);
-      assert.match(prompt, /Non negare MAI un fatto presente nello storico del caso/);
+      assert.match(prompt, /ANAMNESI INIZIALE \(FATTI GIÀ NOTI IN CARTELLA\)/);
+      assert.match(prompt, /Non contraddire e non negare alcun sintomo, farmaco o fatto/);
       assert.doesNotMatch(prompt, /Nessuna familiarità esplicitata/);
       assert.doesNotMatch(prompt, /puoi raccontare solo questo/i);
       for (const clue of item.anamnesisQuestions ?? []) {
