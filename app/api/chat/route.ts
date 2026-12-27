@@ -35,6 +35,7 @@ import {
 } from "@/lib/simulator/generatePatientResponse";
 import { resolvePatientProfile } from "@/lib/cases/resolve-patient-profile";
 import { getCaseById } from "@/lib/data/cases/registry";
+import { ensureRegisteredCaseInDb } from "@/lib/cases/ensure-registered-case";
 import { isKnowledgeBaseCaseIdShape } from "@/lib/data/cases/registry-store";
 import type { ClinicalCase, PatientProfile } from "@/lib/data/cases/types";
 import { flattenCatalogExams } from "@/lib/exam-catalog-structure";
@@ -513,6 +514,8 @@ export async function POST(req: Request) {
   const clientGoldSteps = parseStringArray(completedGoldSteps);
 
   const sessionPromise = liveCandidate ? loadChatSession(liveCandidate) : Promise.resolve(null);
+  // Refresh the Postgres mirror, including tutorial cases, without blocking the reply.
+  if (resolvedCaseId) void ensureRegisteredCaseInDb(resolvedCaseId, userId);
   const casePackPromise = resolvedCaseId
     ? loadChatCasePack(resolvedCaseId, Boolean(liveCandidate))
     : Promise.resolve(null);

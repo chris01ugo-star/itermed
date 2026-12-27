@@ -10,7 +10,9 @@ export const PATIENT_PLACEHOLDER_SOURCE = "\\[[A-Za-zÀ-ÿ0-9_ \\t/-]{3,40}\\]";
 
 const PLACEHOLDER = new RegExp(PATIENT_PLACEHOLDER_SOURCE, "g");
 const SYMPTOM =
-  /\b(dolore|male|fa male|brucia|febbre|febbr|fiato|affanno|dispnea|sangue|sanguin|emorrag|gonfi|nausea|vomit|tosse|catarro|vertigin|sven|confus|debole|stanc|prurit|eruzion|diarrea|stitichezz|palpit|petto|addome|testa|cefalea|nuca|brivid|freddo|caldo|vista|velo|rigid|formicol|intorpid|urina|peso|pallid|luce|mamma|collo)\b/i;
+  /\b(dolore|male|fa male|brucia|bruci\w*|febbre|febbr\w*|fiato|affanno|affann\w*|dispnea|sangue|sanguin\w*|emorrag\w*|gonfi\w*|nausea|vomit\w*|tosse|catarro|vertigin\w*|sven\w*|confus\w*|debole|debolezza|stanc\w*|prurit\w*|eruzion\w*|diarrea|diarroic\w*|scariche|stitichezz\w*|palpit\w*|petto|addome|testa|cefalea|nuca|brivid\w*|freddo|caldo|vista|velo|rigid\w*|formicol\w*|intorpid\w*|urina|peso|pallid\w*|luce|mamma|collo|dimentic\w*|smemor\w*|memoria|tubo|coagulo|provetta|campione|catetere|ittero|edema|zopp\w*|frattur\w*|convuls\w*|allucin\w*|delir\w*|insonni\w*|triste\w*|suicid\w*|agitaz\w*|ansia|piang\w*)\b/i;
+const DIRECTOR_LINE =
+  /^(roleplay\b|registro:|sei [A-ZÀ-Ÿ]\.|sei un paziente\b|sei una paziente\b|rispondi in prima persona\b)/i;
 const INSTRUCTION =
   /\b(roleplay|registro:|non dire tu|non nominare|esempio:|se chiedono|se insistono|se ti |se propongono|se lasciano|se passano|se arriva|rispondi come|senza diagnosi|prima persona|massimo quattro|non fare discorsi|non fai discorsi|frasi di |poi ti perdi|la madre parla|va prefissata|non proporre)\b/i;
 const REACTION =
@@ -65,7 +67,7 @@ export function scrubPatientBrackets(text: string | null | undefined): string {
 
 function sentencesOf(text: string): string[] {
   return text
-    .split(/\n+|(?<=[.!?])\s+|»\s+/)
+    .split(/\n+|(?<=[.!?])\s+/)
     .map((part) => tidy(part.replace(/^«+|»+$/g, "")))
     .filter((part) => part.length >= 8);
 }
@@ -75,6 +77,8 @@ function quotedLines(text: string): string[] {
   const pattern = /«([^»]+)»/g;
   let match: RegExpExecArray | null;
   while ((match = pattern.exec(text)) !== null) {
+    const before = text.slice(Math.max(0, match.index - 56), match.index);
+    if (/\bse\s+(?:mi\s+)?(?:propone|proponi|propongono|offri|offre)\b/i.test(before)) continue;
     const line = scrubPatientBrackets(match[1] ?? "");
     if (line.length >= 8 && !INSTRUCTION.test(line) && !EMPTY_FACT.test(line)) out.push(line);
   }
@@ -90,7 +94,14 @@ function asLivedClause(sentence: string, sex: "M" | "F" | null): string {
     .replace(/\b(?:il|la)\s+paziente\s+ha\b/gi, "ho")
     .replace(/\briferisce di avere\b/gi, "ho")
     .replace(/\briferisce di\b/gi, "")
-    .replace(/\briferisce\b/gi, "");
+    .replace(/\briferisce\b/gi, "")
+    .replace(/\blamenta\b/gi, "ho")
+    .replace(/\bhai\b/gi, "ho")
+    .replace(/\bdimentichi\b/gi, "dimentico")
+    .replace(/\bti fa male\b/gi, "mi fa male")
+    .replace(/\bti senti\b/gi, "mi sento")
+    .replace(/\bfai fatica\b/gi, "faccio fatica")
+    .replace(/[«»]/g, "");
   if (!/\b(io|ho|mi|sono|sento|sto)\b/i.test(text) && /\bha\b/i.test(text)) {
     text = text.replace(/\bha\b/i, "ho");
   }
@@ -101,11 +112,13 @@ function asLivedClause(sentence: string, sex: "M" | "F" | null): string {
 }
 
 function scoreSentence(sentence: string, quoted: boolean): number {
-  if (EMPTY_FACT.test(sentence) || INSTRUCTION.test(sentence) || REACTION.test(sentence)) return -5;
+  if (EMPTY_FACT.test(sentence)) return -5;
+  if (!quoted && (INSTRUCTION.test(sentence) || REACTION.test(sentence) || DIRECTOR_LINE.test(sentence))) return -5;
   let score = quoted ? 5 : 0;
   if (/\b(ho|mi|sono|sento|sto)\b/i.test(sentence)) score += 2;
   if (SYMPTOM.test(sentence)) score += 3;
   if (sentence.length < 12) score -= 2;
+  if (/\bsto bene\b/i.test(sentence)) score += 3;
   return score;
 }
 
@@ -137,11 +150,17 @@ export function buildPatientOpeningMessage(input: PatientOpeningInput): string {
   for (const source of sources) {
     const safe = patientSafeProse(source);
     if (!safe) continue;
-    const quotes = new Set(quotedLines(safe).map((line) => line.toLowerCase()));
+    for (const quote of quotedLines(safe)) {
+      const lived = asLivedClause(quote, sex);
+      if (lived.length < 8) continue;
+      if (lived.length < 16 && !SYMPTOM.test(lived)) continue;
+      const score = scoreSentence(lived, true);
+      if (score >= 3) ranked.push({ score, text: lived });
+    }
     for (const sentence of sentencesOf(safe)) {
       const lived = asLivedClause(sentence, sex);
       if (lived.length < 8) continue;
-      const score = scoreSentence(lived, quotes.has(lived.toLowerCase()) || quotes.has(sentence.toLowerCase()));
+      const score = scoreSentence(lived, false);
       if (score >= 3) ranked.push({ score, text: lived });
     }
     if (ranked.length > 0) break;
@@ -149,10 +168,12 @@ export function buildPatientOpeningMessage(input: PatientOpeningInput): string {
   if (ranked.length === 0) {
     for (const source of sources) {
       const safe = patientSafeProse(source);
-      for (const sentence of sentencesOf(safe)) {
+      for (const sentence of [...quotedLines(safe), ...sentencesOf(safe)]) {
         const lived = asLivedClause(sentence, sex);
-        const score = scoreSentence(lived, false);
-        if (score >= 1) ranked.push({ score, text: lived });
+        if (lived.length < 8 || EMPTY_FACT.test(lived) || DIRECTOR_LINE.test(lived)) continue;
+        if (lived.length < 12 && !/\b(ho|sono|sto|mi)\b/i.test(lived) && !SYMPTOM.test(lived)) continue;
+        if (INSTRUCTION.test(sentence) || REACTION.test(sentence)) continue;
+        ranked.push({ score: SYMPTOM.test(lived) ? 2 : 1, text: lived });
       }
       if (ranked.length > 0) break;
     }
@@ -165,4 +186,18 @@ export function buildPatientOpeningMessage(input: PatientOpeningInput): string {
     if (unique.length >= 2) break;
   }
   return finishOpening(unique.join(". "));
+}
+
+/** Lived complaint extracted from a director script, without stage directions. */
+export function extractLivedComplaint(script: string | null | undefined): string {
+  const safe = patientSafeProse(usablePatientPrompt(script));
+  if (!safe) return "";
+  const kept = sentencesOf(safe).filter((sentence) => {
+    if (EMPTY_FACT.test(sentence) || INSTRUCTION.test(sentence) || REACTION.test(sentence)) return false;
+    if (DIRECTOR_LINE.test(sentence) && !SYMPTOM.test(sentence)) return false;
+    return sentence.length >= 12 || SYMPTOM.test(sentence);
+  });
+  if (kept.length > 0) return kept.slice(0, 3).join(" ");
+  const quotes = quotedLines(safe).filter((line) => line.length >= 16 || SYMPTOM.test(line));
+  return quotes.slice(0, 2).join(". ");
 }

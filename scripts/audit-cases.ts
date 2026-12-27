@@ -17,6 +17,7 @@ import { AUTHORED_CASE_REGISTRY } from "@/lib/data/cases/registry-store";
 import { resolvePatientProfile } from "@/lib/cases/resolve-patient-profile";
 import { titlePromptCoherenceIssues } from "@/lib/cases/title-prompt-coherence";
 import { buildPatientSystemPrompt } from "@/lib/simulator/patient-system-prompt";
+import { buildPatientOpeningMessage } from "@/lib/simulator/patient-opening";
 import { flattenCatalogExams } from "@/lib/exam-catalog-structure";
 import type { ClinicalCase } from "@/lib/data/cases/types";
 
@@ -58,6 +59,7 @@ type AuditableCase = {
   goldStandardPath: string[];
   examLatencies: Record<string, number>;
   baseline: Record<string, unknown>;
+  physicalExamSummary: string;
   mandatoryExams: Array<{ examId?: string; finding?: string }>;
   inappropriateExams: Array<{ examId?: string; finding?: string }>;
 };
@@ -241,6 +243,7 @@ function caseFromJson(file: string, raw: Record<string, unknown>): AuditableCase
     goldStandardPath: readGoldPath(raw.goldStandardPath),
     examLatencies: readLatencies(raw.examLatencies),
     baseline: asRecord(raw.baselineExamFindings) ?? {},
+    physicalExamSummary: asString(asRecord(raw.physicalExam)?.summary),
     mandatoryExams: Array.isArray(raw.mandatoryExams)
       ? (raw.mandatoryExams as Array<{ examId?: string; finding?: string }>)
       : [],
@@ -267,6 +270,7 @@ function caseFromAuthored(clinical: ClinicalCase): AuditableCase {
     goldStandardPath: clinical.goldStandardPath,
     examLatencies: readLatencies(clinical.examLatencies),
     baseline: clinical.baselineExamFindings ?? {},
+    physicalExamSummary: clinical.physicalExam?.summary ?? "",
     mandatoryExams: clinical.mandatoryExams ?? [],
     inappropriateExams: clinical.inappropriateExams ?? [],
   };
@@ -847,6 +851,88 @@ function printSummary(reports: CaseReport[]): void {
   }
 }
 
+const GENERIC_ACCESS =
+  /disturbo per cui sono venuto|sintomi da inquadrare|motivo di accesso da raccogliere|non (?:è|e') indicato nella scheda|nella scheda non (?:è|e') indicato|\[sintomi attuali\]/i;
+const DIRECTOR_ONLY =
+  /^(?:[-*]\s*)?(?:roleplay\b|sei un paziente\b|sei una paziente\b|sei [a-zà-ÿ]\.,?\s*\d+\s*anni\.?\s*$)/i;
+const PLACEHOLDER_OPENING = /non sto bene, e per questo sono venut/i;
+
+function concreteAccessText(value: string): boolean {
+  const text = value.replace(/\s+/g, " ").trim();
+  if (text.length < 8) return false;
+  if (GENERIC_ACCESS.test(text) || PLACEHOLDER_OPENING.test(text) || DIRECTOR_ONLY.test(text)) return false;
+  return true;
+}
+
+function promptSymptomFailures(catalog: AuditableCase[]): string[] {
+  const failures: string[] = [];
+  if (!catalog.some((row) => row.id.toUpperCase() === "TUTORIAL-001" || row.code.toUpperCase() === "TUTORIAL-001")) {
+    failures.push("TUTORIAL-001: caso tutorial assente dal catalogo giocabile");
+  }
+  for (const clinical of catalog) {
+    const profile = resolvePatientProfile({
+      id: clinical.id,
+      title: clinical.title,
+      description: clinical.description,
+      patientPrompt: clinical.patientPrompt,
+      pastMedicalHistory: clinical.pastMedicalHistory,
+      presentation: clinical.presentation,
+      setting: clinical.setting,
+      baselineExamFindings: clinical.baseline,
+      diagnosis: clinical.diagnosis,
+      condition: clinical.condition,
+    });
+    const opening = buildPatientOpeningMessage({
+      chiefComplaint: profile.triageAnamnesis,
+      presentation: clinical.presentation,
+      patientPrompt: clinical.patientPrompt,
+      clinicalStory: clinical.description,
+      physicalExamSummary: clinical.physicalExamSummary,
+      patientName: profile.name,
+      patientSex: profile.sex,
+    });
+    const prompt = buildPatientSystemPrompt({
+      caseId: clinical.id,
+      patientAge: profile.age != null ? String(profile.age) : "(non specificata)",
+      patientName: profile.name,
+      patientSex: profile.sex ?? "",
+      chiefComplaint: profile.triageAnamnesis,
+      clinicalStory: profile.triageAnamnesis,
+      caseTitle: clinical.title,
+      pastMedicalHistory: clinical.pastMedicalHistory,
+      presentation: clinical.presentation,
+      sourceDescription: clinical.description,
+      setting: profile.setting,
+      condition: clinical.condition,
+      vitalSigns: "{}",
+      patientStress: 20,
+      trueDiagnosis: "",
+      abnormalExams: "",
+      clinicalSignsJson: "[]",
+      painNrs: null,
+      roleplayScript: clinical.patientPrompt,
+      baselineExamFindings: clinical.baseline,
+      physicalExamSummary: clinical.physicalExamSummary,
+    });
+    const symptomLine =
+      prompt.split("\n").find((line) => line.startsWith("- Sintomi da raccontare subito")) ?? "";
+    const symptomText = symptomLine.replace(/^- Sintomi da raccontare subito[^:]*:\s*/, "");
+    if (!concreteAccessText(opening) || GENERIC_ACCESS.test(opening)) {
+      failures.push(`${clinical.code}: apertura vuota o generica (${opening || "vuota"})`);
+    }
+    if (!concreteAccessText(symptomText) || GENERIC_ACCESS.test(symptomLine) || /Sei un paziente giovane/i.test(symptomLine)) {
+      failures.push(`${clinical.code}: il prompt non porta un motivo di accesso concreto`);
+    }
+    if (!/Resti sempre nel personaggio/.test(prompt) || !/Non saprei dirle con precisione/.test(prompt)) {
+      failures.push(`${clinical.code}: manca la regola di immersione`);
+    }
+    if (/Nomina il disturbo della scheda|SCHEDA PERSONA/.test(prompt)) {
+      failures.push(`${clinical.code}: il prompt invita a citare la scheda`);
+    }
+  }
+  return failures;
+}
+
 function promptAgeFailures(catalog: AuditableCase[]): string[] {
   const failures: string[] = [];
   for (const clinical of catalog) {
@@ -905,6 +991,10 @@ function promptAgeFailures(catalog: AuditableCase[]): string[] {
 
 function main(): void {
   const catalog = loadCatalog();
+  if (catalog.length < 327) {
+    console.error(`Audit fallito: catalogo giocabile incompleto (${catalog.length} casi).`);
+    process.exit(1);
+  }
   const reports = catalog.map(auditCase);
   const payload = {
     generatedAt: new Date().toISOString(),
@@ -950,6 +1040,14 @@ function main(): void {
   );
   if (ageFailures.length > 0) {
     for (const failure of ageFailures.slice(0, 20)) console.error(`  ${failure}`);
+    process.exit(1);
+  }
+  const symptomFailures = promptSymptomFailures(catalog);
+  console.log(
+    `Prompt sintomi: ${catalog.length - new Set(symptomFailures.map((row) => row.split(":")[0])).size}/${catalog.length} casi con motivo di accesso concreto, ${symptomFailures.length} rilievi.`,
+  );
+  if (symptomFailures.length > 0) {
+    for (const failure of symptomFailures.slice(0, 30)) console.error(`  ${failure}`);
     process.exit(1);
   }
 }

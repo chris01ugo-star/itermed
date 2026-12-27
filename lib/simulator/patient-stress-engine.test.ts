@@ -111,7 +111,7 @@ describe("contextual patient stress", () => {
     });
     assert.match(crisis, /FASCIA STRESS 80\/100 — Crisi/);
     assert.match(crisis, /Motivo stato attuale: Peggioramento clinico per ritardo negli interventi/);
-    assert.ok(crisis.indexOf("Motivo stato attuale") > crisis.indexOf("SCHEDA PERSONA"));
+    assert.ok(crisis.indexOf("Motivo stato attuale") > crisis.indexOf("PERSONA E VOCE"));
     assert.ok(crisis.indexOf("Parametri attuali") > crisis.indexOf("Motivo stato attuale"));
     assert.doesNotMatch(tense, /FASCIA STRESS 79\/100 — Crisi/);
   });

@@ -20,7 +20,7 @@ describe("patient system prompt", () => {
       painNrs: 9,
     });
 
-    assert.match(prompt, /SCHEDA PERSONA & VOCE DEL PAZIENTE/);
+    assert.match(prompt, /PERSONA E VOCE DEL PAZIENTE/);
     assert.match(prompt, /DONNA\/FEMMINA/);
     assert.match(prompt, /femminile/);
     assert.match(prompt, /Dolore al petto da un'ora/);
@@ -34,12 +34,12 @@ describe("patient system prompt", () => {
     assert.doesNotMatch(prompt, /CLOSED-WORLD/);
     assert.doesNotMatch(prompt, /DIRETTIVA DI SICUREZZA/);
     assert.ok(prompt.indexOf("Dolore al petto da un'ora") >= 0);
-    assert.ok(prompt.indexOf("IDENTITÀ E DATI ANAGRAFICI") < prompt.indexOf("SCHEDA PERSONA & VOCE DEL PAZIENTE"));
+    assert.ok(prompt.indexOf("IDENTITÀ E DATI ANAGRAFICI") < prompt.indexOf("PERSONA E VOCE DEL PAZIENTE"));
     const groundTruth = prompt.indexOf("<GROUND_TRUTH_CONSTRAINTS>");
     assert.ok(groundTruth >= 0);
     assert.equal(prompt.indexOf("<GROUND_TRUTH_CONSTRAINTS>", groundTruth + 1), -1);
-    assert.ok(prompt.indexOf("FASCIA STRESS") > prompt.indexOf("SCHEDA PERSONA & VOCE DEL PAZIENTE"));
-    assert.ok(prompt.indexOf("Parametri attuali:") > prompt.indexOf("SCHEDA PERSONA & VOCE DEL PAZIENTE"));
+    assert.ok(prompt.indexOf("FASCIA STRESS") > prompt.indexOf("PERSONA E VOCE DEL PAZIENTE"));
+    assert.ok(prompt.indexOf("Parametri attuali:") > prompt.indexOf("PERSONA E VOCE DEL PAZIENTE"));
   });
 
   it("turns a third-person ward story into lived experience and keeps the script", () => {
@@ -133,7 +133,7 @@ describe("patient system prompt", () => {
     });
 
     assert.match(prompt, /Reparto di degenza/);
-    assert.match(prompt, /SCHEDA PERSONA & VOCE DEL PAZIENTE/);
+    assert.match(prompt, /PERSONA E VOCE DEL PAZIENTE/);
     assert.match(prompt, /Nome: S\./);
     assert.doesNotMatch(prompt, /\bSara\b/);
     assert.match(prompt, /Pallida, niente sanguinamento maggiore/);
@@ -142,7 +142,7 @@ describe("patient system prompt", () => {
     assert.doesNotMatch(prompt, /leucemia/);
     assert.doesNotMatch(prompt, /midostaurin/);
     assert.doesNotMatch(prompt, /NON conosci la parola/);
-    const rulesEnd = prompt.indexOf("SCHEDA PERSONA & VOCE DEL PAZIENTE");
+    const rulesEnd = prompt.indexOf("PERSONA E VOCE DEL PAZIENTE");
     assert.ok(rulesEnd > 0);
     assert.ok(prompt.indexOf("Pallida, niente sanguinamento maggiore") > rulesEnd);
     assert.ok(prompt.indexOf("FASCIA STRESS") > rulesEnd);
@@ -164,7 +164,7 @@ describe("patient system prompt", () => {
         "Ho più fiato corto e il catarro è giallo. Non voglio la PET. Se mi date l'ossigeno, non portatemi al 98%.",
     });
 
-    const persona = prompt.slice(prompt.indexOf("SCHEDA PERSONA & VOCE DEL PAZIENTE"));
+    const persona = prompt.slice(prompt.indexOf("PERSONA E VOCE DEL PAZIENTE"));
     const symptoms = persona.slice(
       persona.indexOf("Sintomi da raccontare subito"),
       persona.indexOf("Reazioni solo dopo"),
