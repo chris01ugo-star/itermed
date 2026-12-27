@@ -114,7 +114,7 @@
     }
   },
   "correctSolution": "HFrEF: ECG, NT-proBNP, radiografia, rene, elettroliti, ecocardio. Terapia di fondo con ACE-inibitore o ARNI, betabloccante, antialdosteronico e SGLT2, diuretico dell'ansa se c'è congestione. Informazione. Non coronarografia di primo livello.",
-  "patientPrompt": "Mi chiamo G. e Ho 69 anni. Sono qui perché mi sento molto affaticato e ho difficoltà a respirare. Ho notato che le mie gambe sono gonfie e ho tosse secca, soprattutto di notte. Ho già avuto fiato corto e gambe gonfie e prendo dei farmaci per la pressione alta.",
+  "patientPrompt": "Mi chiamo G. Ho 69 anni. Sono qui perché mi sento molto affaticato e ho difficoltà a respirare. Ho notato che le mie gambe sono gonfie e ho tosse secca, soprattutto di notte. Ho già avuto fiato corto e gambe gonfie e prendo dei farmaci per la pressione alta.",
   "id": "CARDIO-011",
   "code": "CARDIO-011",
   "specialty": "cardiologia",

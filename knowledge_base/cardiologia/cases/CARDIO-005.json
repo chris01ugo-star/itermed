@@ -85,7 +85,7 @@
       "name": "G."
     },
     "physicalExam": {
-      "finding": "All'esame obiettivo, G. presenta una pressione arteriosa di 160/100 mmHg. Non ci sono segni di edema periferico e il cuore è auscultato senza soffi. La respirazione è regolare, ma la saturazione di ossigeno è al 98%.",
+      "finding": "All'esame obiettivo il paziente presenta una pressione arteriosa di 160/100 mmHg. Non ci sono segni di edema periferico e il cuore è auscultato senza soffi. La respirazione è regolare, ma la saturazione di ossigeno è al 98%.",
       "killipClass": "I"
     },
     "ecg": {
@@ -237,7 +237,7 @@
   ],
   "physicalExam": {
     "killipClass": "I",
-    "summary": "All'esame obiettivo, G. presenta una pressione arteriosa di 160/100 mmHg. Non ci sono segni di edema periferico e il cuore è auscultato senza soffi. La respirazione è regolare, ma la saturazione di ossigeno è al 98%."
+    "summary": "All'esame obiettivo il paziente presenta una pressione arteriosa di 160/100 mmHg. Non ci sono segni di edema periferico e il cuore è auscultato senza soffi. La respirazione è regolare, ma la saturazione di ossigeno è al 98%."
   },
   "goldPathNarrative": "1) Valori e aderenza. 2) Danno d'organo con ECG, rene, urine. 3) Lipidi e glicemia. 4) Terapia orale spiegata. 5) Consenso e alternative. 6) Non RM da 222 euro. 7) Controllo ambulatoriale.",
   "escCitations": [

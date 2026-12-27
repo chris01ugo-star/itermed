@@ -1,5 +1,5 @@
 {
-  "title": "Uomo 38 anni con dilatazione ventricolare di sospetta origine genetica",
+  "title": "Uomo 38 anni con affanno, stanchezza e caviglie gonfie in reparto",
   "description": "M. è un uomo di 38 anni che si presenta in reparto con affaticamento marcato e difficoltà respiratorie. Riferisce di avere avuto episodi di palpitazioni e di sentirsi stanco anche dopo sforzi minimi. Negli ultimi mesi ha notato un aumento di peso e un gonfiore alle caviglie. Non ha una storia di malattie cardiache in famiglia, ma ha una storia di ipertensione controllata.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
@@ -114,7 +114,7 @@
     }
   },
   "correctSolution": "Cardiomiopatia dilatativa: ECG, NT-proBNP, eco, rene, elettroliti, radiografia. Informazione su evoluzione e cure. Non colonscopia e non PET.",
-  "patientPrompt": "Mi chiamo M. e Ho 38 anni. Sono venuto qui perché mi sento molto stanco e ho difficoltà a respirare. Ho notato che mi gonfio alle caviglie e che il mio cuore batte in modo strano. Non so cosa mi stia succedendo.",
+  "patientPrompt": "Mi chiamo M. Ho 38 anni. Sono venuto qui perché mi sento molto stanco e ho difficoltà a respirare. Ho notato che mi gonfio alle caviglie e che il mio cuore batte in modo strano. Non so cosa mi stia succedendo.",
   "id": "CARDIO-024",
   "code": "CARDIO-024",
   "specialty": "cardiologia",
@@ -125,7 +125,7 @@
   "setting": "REPARTO",
   "guidelineRef": "ESC_2023_Cardiomyopathies_Guidelines.pdf",
   "diagnosis": "Cardiomiopatia dilatativa di sospetta origine genetica",
-  "pastMedicalHistory": "Ipertensione controllata, nessuna storia di malattie cardiache in famiglia, allergie alimentari.",
+  "pastMedicalHistory": "Ipertensione controllata. Il padre ha avuto una malattia del muscolo cardiaco. Nessuna allergia nota.",
   "presentation": "Il paziente si presenta con una storia di affaticamento e dispnea, aggravata negli ultimi mesi. Ha notato un aumento di peso e un gonfiore alle caviglie. Durante l'esame fisico, si rileva tachicardia e una saturazione di ossigeno bassa. M. sembra ansioso e affaticato, e riferisce che i sintomi sono peggiorati negli ultimi giorni.",
   "redHerrings": [
     "Il paziente ha recentemente iniziato a prendere un nuovo farmaco per l'ipertensione, che potrebbe causare effetti collaterali.",

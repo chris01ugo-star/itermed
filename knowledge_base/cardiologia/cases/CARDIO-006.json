@@ -1,6 +1,6 @@
 {
-  "title": "Donna 48 anni con crisi ipertensiva senza danno d'organo",
-  "description": "Sono stata portata qui perché ho avuto un forte mal di testa e mi sento molto ansiosa. Ho anche la vista offuscata e un forte dolore al petto che si irradia alla schiena. Non riesco a respirare bene e mi sento debole.",
+  "title": "Donna 48 anni con mal di testa e pressione alta in guardia medica",
+  "description": "L. è stata portata in guardia medica per un forte mal di testa e una forte ansia. Non ha dolore al petto, non ha la vista offuscata e non ha confusione.",
   "difficulty": "EASY",
   "goldStandardPath": [
     "ecg",
@@ -14,7 +14,7 @@
       "heartRate": 102,
       "bloodPressure": "220/120",
       "spo2": 97,
-      "temperature": 37.8,
+      "temperature": 36.8,
       "respiratoryRate": 18
     },
     "examBudgetEuro": 85,
@@ -103,7 +103,7 @@
     }
   },
   "correctSolution": "Urgenza ipertensiva senza danno acuto: work-up per escluderlo, poi terapia orale, di solito senza ricovero. Non labetalolo endovenoso. Non RM encefalo.",
-  "patientPrompt": "Mi chiamo L. e Ho 48 anni. Sono qui perché ho avuto un forte mal di testa e mi sento molto ansiosa. Ho anche la vista offuscata e un forte dolore al petto che si irradia alla schiena. Non riesco a respirare bene e mi sento debole. Cosa mi sta succedendo?",
+  "patientPrompt": "Mi chiamo L. Ho 48 anni. Sono qui perché ho un forte mal di testa e mi sento molto ansiosa. Non ho dolore al petto e non vedo offuscato. Mi sento debole e agitata. Cosa mi sta succedendo?",
   "id": "CARDIO-006",
   "code": "CARDIO-006",
   "specialty": "cardiologia",
@@ -115,7 +115,7 @@
   "guidelineRef": "ESC_2024_Hypertension_Guidelines.pdf",
   "diagnosis": "Urgenza ipertensiva senza danno d'organo acuto.",
   "pastMedicalHistory": "Nessuna patologia pregressa nota. Non sono in trattamento per ipertensione e non ho mai avuto problemi cardiaci.",
-  "presentation": "La paziente si presenta con un evidente stato ansioso, pallore e sudorazione. Riferisce di aver avuto un episodio di mal di testa intenso e di sentirsi debole. Durante la visita, mostra segni di difficoltà respiratoria e tachicardia.",
+  "presentation": "La paziente è ansiosa, pallida e sudata. Riferisce un mal di testa intenso e debolezza. Non riferisce dolore al petto, disturbi della vista né difficoltà a respirare. La frequenza cardiaca è elevata.",
   "redHerrings": [
     "Ho mangiato molto sale negli ultimi giorni e credo che questo possa aver influito.",
     "Ho avuto un episodio simile qualche mese fa, ma pensavo fosse solo stress.",

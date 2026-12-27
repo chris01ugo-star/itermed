@@ -1,5 +1,5 @@
 {
-  "title": "Uomo 68 anni con extrasistolia ventricolare in cardiopatia nota",
+  "title": "Uomo 68 anni con palpitazioni e stanchezza in reparto",
   "description": "G. è un uomo di 68 anni con una storia di cardiopatia ischemica. Si presenta in reparto con palpitazioni e affaticamento. Riferisce che le palpitazioni sono iniziate improvvisamente mentre stava guardando la televisione. Negli ultimi giorni ha notato un aumento della fatica durante le attività quotidiane e ha avuto episodi di sudorazione eccessiva. Non ha avuto dolore toracico, ma ha una storia di angina stabile. Ha anche una storia di ipertensione e dislipidemia, trattata con farmaci.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
@@ -92,7 +92,7 @@
     }
   },
   "correctSolution": "Tachicardia ventricolare non sostenuta su cardiopatia ischemica: ECG, elettroliti, troponina, eco. Non una PET. Non un defibrillatore impiantato senza informazione e senza l'indicazione documentata.",
-  "patientPrompt": "Mi chiamo G. e Ho 68 anni. Sono venuto in ospedale perché ho avuto delle palpitazioni e mi sento molto affaticato. Le palpitazioni sono iniziate mentre stavo guardando la televisione e mi sono sentito sudato e ansioso. Ho una storia di cardiopatia ischemica, ma non ho avuto dolore toracico. Negli ultimi giorni ho notato che mi stanco facilmente.",
+  "patientPrompt": "Mi chiamo G. Ho 68 anni. Sono venuto in ospedale perché ho avuto delle palpitazioni e mi sento molto affaticato. Le palpitazioni sono iniziate mentre stavo guardando la televisione e mi sono sentito sudato e ansioso. Ho una storia di cardiopatia ischemica, ma non ho avuto dolore toracico. Negli ultimi giorni ho notato che mi stanco facilmente.",
   "id": "CARDIO-021",
   "code": "CARDIO-021",
   "specialty": "cardiologia",

@@ -196,4 +196,48 @@ describe("patient system prompt", () => {
     assert.doesNotMatch(prompt, /ti manca il fiato/);
     assert.match(prompt, /Non inventare sintomi maggiori/);
   });
+
+  it("injects the access reason and forbids denying chest pain asked as a synonym", () => {
+    const prompt = buildPatientSystemPrompt({
+      patientAge: "58",
+      patientSex: "M",
+      caseTitle: "Uomo 58 anni con dolore toracico oppressivo e sudorazione",
+      chiefComplaint: "Peso oppressivo dietro lo sterno da 40 minuti",
+      clinicalStory: "Peso oppressivo dietro lo sterno da 40 minuti, irradiato al braccio sinistro.",
+      presentation: "Uomo di 58 anni con peso retrosternale e sudorazione.",
+      vitalSigns: JSON.stringify({ heartRate: 98, bloodPressure: "130/85" }),
+      patientStress: 70,
+      trueDiagnosis: "nascosta",
+      abnormalExams: "",
+      clinicalSignsJson: "[]",
+      painNrs: 8,
+      roleplayScript: "Da circa 40 minuti hai un peso oppressivo dietro lo sterno.",
+    });
+    assert.match(prompt, /Motivo di accesso, allineato a titolo e cartella/);
+    assert.match(prompt, /dolore toracico oppressivo/);
+    assert.match(prompt, /Sintomo cardine da non negare/);
+    assert.match(prompt, /Se senti oppressione, peso, morsa, bruciore retrosternale o un fastidio allo stomaco/);
+    assert.match(prompt, /Non negare mai il sintomo per cui ti sei presentato/);
+  });
+
+  it("does not let the atypical diabetic script deny stomach pain when asked about pain", () => {
+    const prompt = buildPatientSystemPrompt({
+      patientAge: "66",
+      patientSex: "F",
+      caseTitle: "Donna di 66 anni con affanno, nausea e fastidio allo stomaco",
+      chiefComplaint: "Affanno, nausea e fastidio allo stomaco",
+      clinicalStory: "Dispnea da sforzo lieve, nausea ed epigastralgia da circa 3 ore.",
+      vitalSigns: JSON.stringify({ heartRate: 88 }),
+      patientStress: 60,
+      trueDiagnosis: "nascosta",
+      abnormalExams: "",
+      clinicalSignsJson: "[]",
+      painNrs: null,
+      roleplayScript:
+        "Da circa 3 ore hai mancanza d'aria, nausea e un fastidio allo stomaco. Se il medico chiede se hai dolore, conferma il fastidio allo stomaco.",
+    });
+    assert.match(prompt, /fastidio allo stomaco/);
+    assert.match(prompt, /conferma e descrivi la sensazione con parole tue/);
+    assert.doesNotMatch(prompt, /dolore toracico atipico/);
+  });
 });

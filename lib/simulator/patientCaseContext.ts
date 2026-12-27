@@ -269,6 +269,7 @@ export function buildPatientSimulatorCaseInput(params: {
     patientSex: serverProfile?.sex ?? persona.gender ?? (patientSexRaw || "(non specificato)"),
     chiefComplaint: serverProfile?.triageAnamnesis || chiefComplaint || "(non specificato)",
     clinicalStory: serverProfile?.triageAnamnesis || firstNonEmpty(clinicalCase?.description, chiefComplaint) || "(non specificata)",
+    caseTitle: clinicalCase?.title ?? (typeof body.caseTitle === "string" ? body.caseTitle : null),
     vitalSigns,
     patientStress,
     trueDiagnosis,

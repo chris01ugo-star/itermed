@@ -124,7 +124,7 @@
     }
   },
   "correctSolution": "Dolore lacerante e ipotensione: ADD-RS almeno 2. ECG per escludere lo STEMI, poi angio-TC dal collo al bacino senza attendere il D-dimero. Riparazione chirurgica immediata del tipo A. In emergenza non si aspettano i familiari.",
-  "patientPrompt": "Mi chiamo G. e Ho 86 anni. Sono venuto al pronto soccorso perché ho un dolore toracico molto forte che si irradia alla schiena. È iniziato all'improvviso mentre facevo esercizio. Ho difficoltà a respirare e mi sento molto debole. Ho una storia di ipertensione e ho subito un intervento chirurgico al cuore qualche anno fa.",
+  "patientPrompt": "Mi chiamo G. Ho 86 anni. Sono venuto al pronto soccorso perché ho un dolore toracico molto forte che si irradia alla schiena. È iniziato all'improvviso mentre facevo esercizio. Ho difficoltà a respirare e mi sento molto debole. Ho una storia di ipertensione e ho subito un intervento chirurgico al cuore qualche anno fa.",
   "id": "CARDIO-030",
   "code": "CARDIO-030",
   "specialty": "cardiologia",
@@ -135,7 +135,7 @@
   "setting": "PRONTO_SOCCORSO",
   "guidelineRef": "ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf",
   "diagnosis": "Dissezione aortica acuta tipo A",
-  "pastMedicalHistory": "Ipertensione, intervento chirurgico cardiaco (valvola aortica) 86 anni fa. Non fuma, non beve alcolici.",
+  "pastMedicalHistory": "Ipertensione, intervento chirurgico cardiaco (valvola aortica) alcuni anni fa. Non fuma, non beve alcolici.",
   "presentation": "G. riferisce di avere un dolore toracico acuto, descritto come un dolore lancinante, che si irradia verso la schiena. Ha difficoltà a respirare e si sente molto debole. Al momento dell'esame, presenta un pallore evidente e una sudorazione profusa. La sua storia medica include ipertensione e un intervento chirurgico cardiaco precedente. Non ha mai avuto problemi di coagulazione o malattie polmonari.",
   "redHerrings": [
     "G. ha riferito di aver avuto un episodio di reflusso gastroesofageo qualche giorno fa.",

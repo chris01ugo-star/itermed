@@ -51,7 +51,7 @@ const EXAM_BUDGET_EURO = 110;
 export const CAR_M01: ClinicalCase = {
   code: "CAR-M01",
   id: "car-m01",
-  title: "Paziente diabetico con dolore toracico atipico",
+  title: "Donna di 66 anni con affanno, nausea e fastidio allo stomaco",
   description:
     "Donna, 66 anni, Diabete Mellito Tipo 2 da 15 anni in scarso controllo (HbA1c 8.8%), giunge in PS per " +
     "insorgenza improvvisa di profonda dispnea da sforzo lieve, nausea ed epigastralgia sfumata da circa 3 ore. " +
@@ -67,8 +67,8 @@ export const CAR_M01: ClinicalCase = {
   timeLimitMinutes: 25,
   patientDeteriorationThreshold: 12,
   patientPrompt: [
-    "Sei M., 66 anni. Da circa 3 ore hai una forte mancanza d'aria anche per sforzi lievi, nausea e un fastidio allo stomaco.",
-    "Non descrivere un dolore toracico tipico: sei diabetica da anni e spesso i sintomi sono «strani». Non dare diagnosi né valori vitali numerici.",
+    "Sei M., 66 anni. Da circa 3 ore hai una forte mancanza d'aria anche per sforzi lievi, nausea e un fastidio allo stomaco. Se il medico chiede se hai dolore, conferma il fastidio allo stomaco e descrivilo con parole tue.",
+    "Non descrivere una morsa tipica al petto: il disturbo che senti è allo stomaco, con affanno e nausea. Non dare diagnosi né valori vitali numerici.",
     "Rispondi in prima persona, ansiosa ma collaborante. Se il medico chiede, conferma scarsa aderenza agli ipoglicemizzanti, HbA1c alta, " +
       "ipertensione, dislipidemia e creatinina già alterata in passato.",
     "Se ritarda l'ECG, salta la troponina seriale, propone subito Angio-TC senza Wells o EGDS prima di escludere il cuore, aumenta ansia e dispnea.",

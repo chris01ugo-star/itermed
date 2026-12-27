@@ -27,6 +27,7 @@ import { enforceRateLimit } from "@/lib/security/rate-limit";
 import { AI_RATE_LIMITS, CHAT_MESSAGES_PER_MINUTE } from "@/lib/security/ai-rate-limits";
 import { applyPatientChatWindow } from "@/lib/simulator/chat-context-window";
 import { extractPatientPromptFromNode, usablePatientPrompt } from "@/lib/cases/case-payload";
+import { selectRoleplayScript } from "@/lib/cases/roleplay-script";
 import { buildPatientSimulatorCaseInput } from "@/lib/simulator/patientCaseContext";
 import {
   generatePatientResponse,
@@ -365,6 +366,7 @@ type LoadedChatSession = {
   id: string;
   userId: string;
   caseId: string;
+  isVariant: boolean;
   variantPrompt: string | null;
   requestedExamIds: unknown;
   completedGoldSteps: unknown;
@@ -411,6 +413,7 @@ async function loadChatSession(sessionId: string): Promise<LoadedChatSession | n
       id: true,
       userId: true,
       caseId: true,
+      isVariant: true,
       variantPrompt: true,
       requestedExamIds: true,
       completedGoldSteps: true,
@@ -614,8 +617,12 @@ export async function POST(req: Request) {
   } | null = null;
 
   if (liveSessionId && session?.case) {
-    const examLatencies = parseExamLatencies(session.case.examLatencies);
-    const goldPath = parseGoldStandardPath(session.case.goldStandardPath);
+    const examLatencies = parseExamLatencies(
+      casePack?.fromDisk ? casePack.clinicalCase?.examLatencies ?? session.case.examLatencies : session.case.examLatencies,
+    );
+    const goldPath = parseGoldStandardPath(
+      casePack?.fromDisk ? casePack.clinicalCase?.goldStandardPath ?? session.case.goldStandardPath : session.case.goldStandardPath,
+    );
     const sessionRequestedExamIds = Array.isArray(session.requestedExamIds)
       ? session.requestedExamIds.filter((id): id is string => typeof id === "string")
       : [];
@@ -683,13 +690,12 @@ export async function POST(req: Request) {
     });
   }
 
-  let roleplayScript = usablePatientPrompt(sessionVariantPrompt);
-  if (!roleplayScript && casePack?.roleplayScript) {
-    roleplayScript = casePack.roleplayScript;
-  }
-  if (!roleplayScript) {
-    roleplayScript = usablePatientPrompt(casePrompt);
-  }
+  const roleplayScript = selectRoleplayScript({
+    isVariant: Boolean(session?.isVariant),
+    variantPrompt: sessionVariantPrompt,
+    catalogPrompt: casePack?.roleplayScript,
+    clientPrompt: typeof casePrompt === "string" ? casePrompt : "",
+  });
 
   const stressBaseline =
     clinicalCase?.baselineExamFindings && typeof clinicalCase.baselineExamFindings === "object"
@@ -839,6 +845,7 @@ export async function POST(req: Request) {
       .join("\n\n"),
     setting: chartProfile?.setting || clinicalCase?.setting,
     condition: clinicalCase?.condition,
+    caseTitle: clinicalCase?.title || chartProfile?.displayTitle || "",
     presentation: clinicalCase?.presentation || chartProfile?.triageAnamnesis || "",
     pastMedicalHistory: clinicalCase?.pastMedicalHistory || "",
     sourceDescription: clinicalCase?.description || "",

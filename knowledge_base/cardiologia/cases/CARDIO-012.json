@@ -77,7 +77,7 @@
       "context": "Pronto Soccorso"
     },
     "physicalExam": {
-      "finding": "All'esame obiettivo, G. presenta tachicardia, tachipnea e segni di distress respiratorio. I polmoni mostrano crepitii bilaterali e ronchi. La pressione arteriosa è bassa e la saturazione di ossigeno è ridotta. È pallido e sudato.",
+      "finding": "All'esame obiettivo il paziente presenta tachicardia, tachipnea e segni di distress respiratorio. I polmoni mostrano crepitii bilaterali e ronchi. La pressione arteriosa è bassa e la saturazione di ossigeno è ridotta. È pallido e sudato.",
       "killipClass": "III"
     },
     "ecg": {
@@ -114,7 +114,7 @@
     }
   },
   "correctSolution": "Edema polmonare: ossigeno, diuretico dell'ansa endovenoso, ECG, emogas, peptide, radiografia, troponina, eco. Cure d'emergenza senza attendere i familiari. Non colonscopia.",
-  "patientPrompt": "Mi chiamo G. e Ho 76 anni. Sono venuto al pronto soccorso perché ho difficoltà a respirare. Negli ultimi giorni ho notato che la mia tosse è aumentata e ho espettorato del materiale schiumoso. Mi sento molto stanco e ansioso. Ho una storia di problemi cardiaci e ipertensione, ma non ho mai avuto problemi respiratori così gravi prima d'ora.",
+  "patientPrompt": "Mi chiamo G. Ho 76 anni. Sono venuto al pronto soccorso perché ho difficoltà a respirare. Negli ultimi giorni ho notato che la mia tosse è aumentata e ho espettorato del materiale schiumoso. Mi sento molto stanco e ansioso. Ho una storia di problemi cardiaci e ipertensione, ma non ho mai avuto problemi respiratori così gravi prima d'ora.",
   "id": "CARDIO-012",
   "code": "CARDIO-012",
   "specialty": "cardiologia",
@@ -224,7 +224,7 @@
   ],
   "physicalExam": {
     "killipClass": "III",
-    "summary": "All'esame obiettivo, G. presenta tachicardia, tachipnea e segni di distress respiratorio. I polmoni mostrano crepitii bilaterali e ronchi. La pressione arteriosa è bassa e la saturazione di ossigeno è ridotta. È pallido e sudato."
+    "summary": "All'esame obiettivo il paziente presenta tachicardia, tachipnea e segni di distress respiratorio. I polmoni mostrano crepitii bilaterali e ronchi. La pressione arteriosa è bassa e la saturazione di ossigeno è ridotta. È pallido e sudato."
   },
   "goldPathNarrative": "1) Ortopnea. 2) Ossigeno. 3) Diuretico endovenoso. 4) Esami senza ritardare il diuretico. 5) Emergenza. 6) Non colonscopia. 7) Causa e passaggio alla terapia orale.",
   "escCitations": [

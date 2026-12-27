@@ -126,7 +126,7 @@
     }
   },
   "correctSolution": "ECG entro 10 minuti, riperfusione immediata per STEMI, consenso d'emergenza annotato. Non PET e non attesa della firma dei familiari.",
-  "patientPrompt": "Mi chiamo M. e Ho 67 anni. Sono venuto al pronto soccorso perché ho un dolore toracico che non riesco a tollerare. Sento come se qualcuno mi stesse stringendo il petto e ho anche un po' di difficoltà a respirare. Ho avuto episodi di dolore in passato, ma mai così intensi. Ho paura che ci sia qualcosa di serio.",
+  "patientPrompt": "Mi chiamo M. Ho 67 anni. Sono venuto al pronto soccorso perché ho un dolore toracico che non riesco a tollerare. Sento come se qualcuno mi stesse stringendo il petto e ho anche un po' di difficoltà a respirare. Ho avuto episodi di dolore in passato, ma mai così intensi. Ho paura che ci sia qualcosa di serio.",
   "id": "CARDIO-001",
   "code": "CARDIO-001",
   "specialty": "cardiologia",

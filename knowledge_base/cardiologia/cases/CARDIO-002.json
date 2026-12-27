@@ -1,6 +1,6 @@
 {
   "title": "Uomo 74 anni diabetico con dolore toracico atipico",
-  "description": "G. è un uomo di 74 anni, diabetico da 74 anni, che si presenta al pronto soccorso per dolore toracico persistente da circa 2 ore. Descrive il dolore come una sensazione di oppressione al centro del petto, che si irradia verso il braccio sinistro e la mandibola. Ha anche difficoltà a respirare e si sente ansioso. Riferisce di aver avuto episodi simili in passato, ma mai così intensi. Non ha mai avuto un infarto in precedenza e non è in trattamento con anticoagulanti.",
+  "description": "G. è un uomo di 74 anni, diabetico da dieci anni, che si presenta al pronto soccorso per dolore toracico persistente da circa 2 ore. Descrive il dolore come una sensazione di oppressione al centro del petto, che si irradia verso il braccio sinistro e la mandibola. Ha anche difficoltà a respirare e si sente ansioso. Riferisce di aver avuto episodi simili in passato, ma mai così intensi. Non ha mai avuto un infarto in precedenza e non è in trattamento con anticoagulanti.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "ecg",
@@ -125,7 +125,7 @@
     }
   },
   "correctSolution": "NSTEMI: ECG, troponina ad alta sensibilità seriata, strategia invasiva precoce se alto rischio. Consenso informato prima dell'angiografia non emergente. Non PET.",
-  "patientPrompt": "Mi chiamo G. e Ho 74 anni. Sono diabetico da dieci anni. Oggi sono venuto al pronto soccorso perché ho un forte dolore al petto che dura da circa due ore. Il dolore è oppressivo e si irradia al braccio sinistro. Ho anche difficoltà a respirare e mi sento molto ansioso. Ho avuto episodi simili in passato, ma mai così intensi. Non ho mai avuto un infarto prima d'ora.",
+  "patientPrompt": "Mi chiamo G. Ho 74 anni. Sono diabetico da dieci anni. Oggi sono venuto al pronto soccorso perché ho un forte dolore al petto che dura da circa due ore. Il dolore è oppressivo e si irradia al braccio sinistro. Ho anche difficoltà a respirare e mi sento molto ansioso. Ho avuto episodi simili in passato, ma mai così intensi. Non ho mai avuto un infarto prima d'ora.",
   "id": "CARDIO-002",
   "code": "CARDIO-002",
   "specialty": "cardiologia",

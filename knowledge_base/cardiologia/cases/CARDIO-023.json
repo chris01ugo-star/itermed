@@ -57,7 +57,7 @@
       "name": "L."
     },
     "physicalExam": {
-      "finding": "All'esame obiettivo, L. appare in buone condizioni generali. I suoni cardiaci sono regolari, senza soffi. Non si osservano segni di congestione venosa o edema periferico. La pressione arteriosa è nella norma. La frequenza respiratoria è regolare.",
+      "finding": "All'esame obiettivo il paziente appare in buone condizioni generali. I suoni cardiaci sono regolari, senza soffi. Non si osservano segni di congestione venosa o edema periferico. La pressione arteriosa è nella norma. La frequenza respiratoria è regolare.",
       "killipClass": "I"
     },
     "ecg": {
@@ -189,7 +189,7 @@
   ],
   "physicalExam": {
     "killipClass": "I",
-    "summary": "All'esame obiettivo, L. appare in buone condizioni generali. I suoni cardiaci sono regolari, senza soffi. Non si osservano segni di congestione venosa o edema periferico. La pressione arteriosa è nella norma. La frequenza respiratoria è regolare."
+    "summary": "All'esame obiettivo il paziente appare in buone condizioni generali. I suoni cardiaci sono regolari, senza soffi. Non si osservano segni di congestione venosa o edema periferico. La pressione arteriosa è nella norma. La frequenza respiratoria è regolare."
   },
   "goldPathNarrative": "1) Familiarità. 2) Sintomi e sincope. 3) ECG. 4) Eco. 5) Non coronarografia di screening. 6) Informazione. 7) Follow-up familiare.",
   "escCitations": [

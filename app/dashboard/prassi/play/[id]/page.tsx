@@ -139,8 +139,12 @@ export default async function PrassiPlayPage(props: PlayPageProps) {
       );
     }
 
-    // Best-effort materialize — never block the play UI on a slow/dead Neon pool.
-    void ensureRegisteredCaseInDb(rawId, userId).catch(() => undefined);
+    // Refresh the Postgres mirror before play. A timeout still leaves the disk catalog usable.
+    try {
+      await withTimeout(ensureRegisteredCaseInDb(rawId, userId), DB_LOOKUP_TIMEOUT_MS, "ensureRegisteredCaseInDb");
+    } catch {
+      // Disk registry still opens if the database mirror is slow.
+    }
 
     const canPlay = await userCanPlayCase(userId, rawId).catch(async () => {
       return Boolean((await getCaseById(rawId)) || (await getFallbackCase(rawId)));

@@ -116,7 +116,7 @@
     }
   },
   "correctSolution": "STEMI inferiore con blocco di alto grado: ECG con derivazioni destre, riperfusione, pacing se serve, cure d'emergenza senza attendere i familiari.",
-  "patientPrompt": "Mi chiamo G. e Ho 79 anni. Sono qui perché ho un dolore al petto che si irradia al braccio sinistro, è molto forte e mi sento debole. Ho anche sudore freddo e mi sembra di non riuscire a respirare bene. Ho una storia di pressione alta e diabete, ma non ho mai avuto problemi cardiaci prima d'ora.",
+  "patientPrompt": "Mi chiamo G. Ho 79 anni. Sono qui perché ho un dolore al petto che si irradia al braccio sinistro, è molto forte e mi sento debole. Ho anche sudore freddo e mi sembra di non riuscire a respirare bene. Ho una storia di pressione alta e diabete, ma non ho mai avuto problemi cardiaci prima d'ora.",
   "id": "CARDIO-003",
   "code": "CARDIO-003",
   "specialty": "cardiologia",
