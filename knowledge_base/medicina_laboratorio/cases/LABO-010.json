@@ -346,6 +346,10 @@
     }
   ],
   "baselineExamFindings": {
+    "demographics": {
+      "age": 63,
+      "context": "Ambulatorio, troponina"
+    },
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "122/74",

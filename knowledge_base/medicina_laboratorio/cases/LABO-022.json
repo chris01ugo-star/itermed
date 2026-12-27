@@ -348,6 +348,10 @@
     }
   ],
   "baselineExamFindings": {
+    "demographics": {
+      "age": 69,
+      "context": "Ambulatorio, proteine del sangue"
+    },
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "122/74",

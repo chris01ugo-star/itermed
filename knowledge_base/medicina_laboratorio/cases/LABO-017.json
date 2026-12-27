@@ -352,6 +352,10 @@
     }
   ],
   "baselineExamFindings": {
+    "demographics": {
+      "age": 56,
+      "context": "Ambulatorio, curva da carico"
+    },
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "122/74",

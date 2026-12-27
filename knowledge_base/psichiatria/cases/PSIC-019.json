@@ -136,6 +136,11 @@
     }
   ],
   "baselineExamFindings": {
+    "demographics": {
+      "age": 37,
+      "sex": "M",
+      "context": "Reparto, agitazione"
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "128/78",

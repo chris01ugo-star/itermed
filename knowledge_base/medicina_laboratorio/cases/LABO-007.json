@@ -356,6 +356,10 @@
     }
   ],
   "baselineExamFindings": {
+    "demographics": {
+      "age": 71,
+      "context": "Reparto di medicina, potassio critico"
+    },
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "122/74",

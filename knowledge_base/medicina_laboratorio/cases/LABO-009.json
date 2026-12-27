@@ -341,6 +341,10 @@
     }
   ],
   "baselineExamFindings": {
+    "demographics": {
+      "age": 58,
+      "context": "Pronto soccorso, glicemia"
+    },
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "122/74",

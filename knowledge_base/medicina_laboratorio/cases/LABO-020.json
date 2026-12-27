@@ -345,6 +345,10 @@
     }
   ],
   "baselineExamFindings": {
+    "demographics": {
+      "age": 42,
+      "context": "Ambulatorio, LDL"
+    },
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "122/74",

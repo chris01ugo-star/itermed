@@ -345,6 +345,10 @@
     }
   ],
   "baselineExamFindings": {
+    "demographics": {
+      "age": 36,
+      "context": "Ambulatorio, immunodosaggio"
+    },
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "122/74",

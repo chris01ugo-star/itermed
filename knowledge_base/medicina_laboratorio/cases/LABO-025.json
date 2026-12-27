@@ -355,6 +355,10 @@
     }
   ],
   "baselineExamFindings": {
+    "demographics": {
+      "age": 45,
+      "context": "Ambulatorio, check-up"
+    },
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "122/74",

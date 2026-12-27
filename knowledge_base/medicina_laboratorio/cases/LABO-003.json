@@ -334,6 +334,10 @@
     }
   ],
   "baselineExamFindings": {
+    "demographics": {
+      "age": 54,
+      "context": "Reparto, sodio e potassio"
+    },
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "122/74",

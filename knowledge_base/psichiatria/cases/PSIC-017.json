@@ -125,6 +125,11 @@
     }
   ],
   "baselineExamFindings": {
+    "demographics": {
+      "age": 43,
+      "sex": "M",
+      "context": "Reparto, nono giorno di ricovero"
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "128/78",

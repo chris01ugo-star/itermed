@@ -341,6 +341,11 @@
     }
   ],
   "baselineExamFindings": {
+    "demographics": {
+      "age": 31,
+      "sex": "F",
+      "context": "Ambulatorio, curva in gravidanza"
+    },
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "122/74",

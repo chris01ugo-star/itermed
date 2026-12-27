@@ -340,6 +340,10 @@
     }
   ],
   "baselineExamFindings": {
+    "demographics": {
+      "age": 82,
+      "context": "Struttura, anziano istituzionalizzato"
+    },
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "122/74",
