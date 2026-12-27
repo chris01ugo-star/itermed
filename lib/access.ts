@@ -258,7 +258,9 @@ export function accessFromLoadedSession(params: {
     if (!row || row.userId !== params.userId) {
       return { ok: false, status: 403, error: "Forbidden", code: "FORBIDDEN_SESSION" };
     }
-    if (!caseIdRaw || !caseIdsReferToSameCase(caseIdRaw, row.caseId)) {
+    // Owned live sessions stay playable when the client omits caseId.
+    // An explicit caseId for a different case is rejected.
+    if (caseIdRaw && !caseIdsReferToSameCase(caseIdRaw, row.caseId)) {
       return { ok: false, status: 403, error: "Forbidden", code: "FORBIDDEN_CASE" };
     }
     return { ok: true, liveSessionId, caseId: row.caseId };

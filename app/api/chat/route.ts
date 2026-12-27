@@ -482,7 +482,36 @@ function logChatAccessDenied(params: {
   });
 }
 
+function chatJsonError(status: number, error: string, code: string): Response {
+  return new Response(JSON.stringify({ error, code }), {
+    status,
+    headers: { "Content-Type": "application/json" },
+  });
+}
+
 export async function POST(req: Request) {
+  try {
+    return await handleChatPost(req);
+  } catch (error) {
+    chatLogger.error("Patient chat failed", {
+      error,
+      code: "CHAT_INTERNAL_ERROR",
+      cause:
+        error instanceof Error && error.cause != null
+          ? error.cause instanceof Error
+            ? error.cause.message
+            : String(error.cause)
+          : undefined,
+    });
+    return chatJsonError(
+      500,
+      "La chat non è riuscita a rispondere. Riprova.",
+      "CHAT_INTERNAL_ERROR",
+    );
+  }
+}
+
+async function handleChatPost(req: Request) {
   const userId = await getSessionUserId();
 
   let body: ChatBody;
@@ -498,10 +527,7 @@ export async function POST(req: Request) {
       });
       return unauthorizedJson();
     }
-    return new Response(JSON.stringify({ error: "Invalid JSON body" }), {
-      status: 400,
-      headers: { "Content-Type": "application/json" },
-    });
+    return chatJsonError(400, "Invalid JSON body", "CHAT_BAD_REQUEST");
   }
 
   const unauthorizedSessionId =
@@ -563,7 +589,7 @@ export async function POST(req: Request) {
   const chatMessages = sanitizeUserMessagesForAI(chatMessagesPreview);
 
   const rawSessionId = typeof sessionId === "string" ? sessionId : "";
-  const resolvedCaseId = typeof caseId === "string" ? caseId.trim() : "";
+  let resolvedCaseId = typeof caseId === "string" ? caseId.trim() : "";
   const liveCandidate = sanitizeLiveSessionId(rawSessionId);
   const clientRequestedExams = parseStringArray(requestedExamIds);
   const clientGoldSteps = parseStringArray(completedGoldSteps);
@@ -602,7 +628,7 @@ export async function POST(req: Request) {
     return assertUserCanPlayCase(userId, resolvedCaseId, { profile });
   })();
 
-  const [rateLimited, billingProfile, session, casePack, quota, playDenied] = await Promise.all([
+  const [rateLimited, billingProfile, session, loadedCasePack, quota, playDenied] = await Promise.all([
     rateLimitPromise,
     billingPromise,
     sessionPromise,
@@ -611,17 +637,28 @@ export async function POST(req: Request) {
     playGatePromise,
   ]).catch((error: unknown) => {
     chatLogger.error("Patient chat pre-stream failed", {
+      error,
       message: error instanceof Error ? error.message : String(error),
     });
     throw error;
   });
 
+  // Turn-1 clients that omit caseId still own the live session. Bind the chart
+  // to that session so the reply stays on the opened case.
+  const caseIdWasMissing = !resolvedCaseId;
+  if (!resolvedCaseId && session?.caseId) {
+    resolvedCaseId = session.caseId;
+  }
+  const casePack =
+    loadedCasePack ??
+    (resolvedCaseId ? await loadChatCasePack(resolvedCaseId, Boolean(liveCandidate)) : null);
+  if (caseIdWasMissing && resolvedCaseId) {
+    void ensureRegisteredCaseInDb(resolvedCaseId, userId);
+  }
+
   if (rateLimited) return rateLimited;
   if (!billingProfile) {
-    return new Response(JSON.stringify({ error: "User not found" }), {
-      status: 404,
-      headers: { "Content-Type": "application/json" },
-    });
+    return chatJsonError(404, "User not found", "CHAT_USER_NOT_FOUND");
   }
 
   const maxUserMessagesOverride = resolveMaxUserMessagesOverride(body);
@@ -687,6 +724,18 @@ export async function POST(req: Request) {
       }
     }
     return playDenied;
+  }
+
+  if (
+    caseIdWasMissing &&
+    resolvedCaseId &&
+    !isDevAuthBypass() &&
+    !casePack?.fromDisk
+  ) {
+    const recoveredDenied = await assertUserCanPlayCase(userId, resolvedCaseId, {
+      profile: billingProfile,
+    });
+    if (recoveredDenied) return recoveredDenied;
   }
 
   if (liveSessionId && session && resolvedCaseId && !caseIdsReferToSameCase(session.caseId, resolvedCaseId)) {
