@@ -1,6 +1,6 @@
 {
   "title": "Donna 68 anni con dolore addominale alto e ittero",
-  "description": "L. si presenta al pronto soccorso con dolore addominale acuto e nausea. Riferisce che il dolore è localizzato nella parte superiore dell'addome e si irradia verso la schiena. È ansiosa riguardo alla possibilità di dover subire un intervento chirurgico alla cistifellea e chiede chiarimenti sul piano diagnostico e terapeutico.",
+  "description": "La paziente si presenta al pronto soccorso con dolore addominale acuto e nausea. Riferisce che il dolore è localizzato nella parte superiore dell'addome e si irradia verso la schiena. È ansiosa riguardo alla possibilità di dover subire un intervento chirurgico alla cistifellea e chiede chiarimenti sul piano diagnostico e terapeutico.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "amilasi-lipasi",
@@ -19,32 +19,32 @@
     "advancedExams": {
       "values": {
         "amilasi-lipasi": {
-          "finding": "Amilasemia e Lipasemia nel contesto di Pancreatite acuta biliare — ecografia, colangio-RM, timing colecistectomia TG18/IAP (GASTRO-008). Aumento di amilasi e lipasi, ecografia con calcoli biliari, colangio-RM con ostruzione del dotto biliare comune.",
-          "normalFinding": "Amilasemia e Lipasemia nel contesto di Pancreatite acuta biliare — ecografia, colangio-RM, timing colecistectomia TG18/IAP (GASTRO-008). Aumento di amilasi e lipasi, ecografia con calcoli biliari, colangio-RM con ostruzione del dotto biliare comune.",
+          "finding": "Lipasi 980 U/L, amilasi 540 U/L. Pancreatite biochimica in donna con dolore e ittero.",
+          "normalFinding": "Lipasi sotto 60 U/L e amilasi sotto 100 U/L.",
           "isAbnormal": true,
           "price": 9
         },
         "ecografia": {
-          "finding": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica) nel contesto di Pancreatite acuta biliare — ecografia, colangio-RM, timing colecistectomia TG18/IAP (GASTRO-008). Aumento di amilasi e lipasi, ecografia con calcoli biliari, colangio-RM con ostruzione del dotto biliare comune.",
-          "normalFinding": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica) nel contesto di Pancreatite acuta biliare — ecografia, colangio-RM, timing colecistectomia TG18/IAP (GASTRO-008). Aumento di amilasi e lipasi, ecografia con calcoli biliari, colangio-RM con ostruzione del dotto biliare comune.",
+          "finding": "Calcoli in colecisti, coledoco 9 mm, pancreas edematoso. Sospetto calcolo migrato.",
+          "normalFinding": "Fegato, vie biliari, colecisti e pancreas senza dilatazioni né raccolte.",
           "isAbnormal": true,
           "price": 35
         },
         "colangio-rm": {
-          "finding": "Colangio-RM nel contesto di Pancreatite acuta biliare — ecografia, colangio-RM, timing colecistectomia TG18/IAP (GASTRO-008). Aumento di amilasi e lipasi, ecografia con calcoli biliari, colangio-RM con ostruzione del dotto biliare comune.",
-          "normalFinding": "Colangio-RM nel contesto di Pancreatite acuta biliare — ecografia, colangio-RM, timing colecistectomia TG18/IAP (GASTRO-008). Aumento di amilasi e lipasi, ecografia con calcoli biliari, colangio-RM con ostruzione del dotto biliare comune.",
+          "finding": "Calcolo di 6 mm nel coledoco distale, via biliare dilatata a monte. Pancreas senza necrosi.",
+          "normalFinding": "Vie biliari di calibro regolare, senza calcoli nel coledoco.",
           "isAbnormal": true,
           "price": 220
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf.",
+          "finding": "PET-TC non indicata nella pancreatite biliare acuta: non sostituisce ecografia e colangio-RM.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 900
         },
         "coronarografia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf.",
+          "finding": "Coronarografia non indicata: coronarie senza stenosi, il dolore è bilio-pancreatico.",
+          "normalFinding": "Coronarie epicardiche senza stenosi significative.",
           "isAbnormal": false,
           "price": 800
         }
@@ -59,24 +59,29 @@
       "finding": "Addome dolente alla palpazione, segni di difesa addominale, febbre, tachicardia."
     },
     "amilasi-lipasi": {
-      "finding": "Amilasemia e Lipasemia nel contesto di Pancreatite acuta biliare — ecografia, colangio-RM, timing colecistectomia TG18/IAP (GASTRO-008). Aumento di amilasi e lipasi, ecografia con calcoli biliari, colangio-RM con ostruzione del dotto biliare comune.",
-      "isAbnormal": true
+      "finding": "Lipasi 980 U/L, amilasi 540 U/L. Pancreatite biochimica in donna con dolore e ittero.",
+      "isAbnormal": true,
+      "normalFinding": "Lipasi sotto 60 U/L e amilasi sotto 100 U/L."
     },
     "ecografia": {
-      "finding": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica) nel contesto di Pancreatite acuta biliare — ecografia, colangio-RM, timing colecistectomia TG18/IAP (GASTRO-008). Aumento di amilasi e lipasi, ecografia con calcoli biliari, colangio-RM con ostruzione del dotto biliare comune.",
-      "isAbnormal": true
+      "finding": "Calcoli in colecisti, coledoco 9 mm, pancreas edematoso. Sospetto calcolo migrato.",
+      "isAbnormal": true,
+      "normalFinding": "Fegato, vie biliari, colecisti e pancreas senza dilatazioni né raccolte."
     },
     "colangio-rm": {
-      "finding": "Colangio-RM nel contesto di Pancreatite acuta biliare — ecografia, colangio-RM, timing colecistectomia TG18/IAP (GASTRO-008). Aumento di amilasi e lipasi, ecografia con calcoli biliari, colangio-RM con ostruzione del dotto biliare comune.",
-      "isAbnormal": true
+      "finding": "Calcolo di 6 mm nel coledoco distale, via biliare dilatata a monte. Pancreas senza necrosi.",
+      "isAbnormal": true,
+      "normalFinding": "Vie biliari di calibro regolare, senza calcoli nel coledoco."
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "PET-TC non indicata nella pancreatite biliare acuta: non sostituisce ecografia e colangio-RM.",
+      "isAbnormal": false,
+      "normalFinding": "PET-TC senza accumuli patologici di FDG."
     },
     "coronarografia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "Coronarografia non indicata: coronarie senza stenosi, il dolore è bilio-pancreatico.",
+      "isAbnormal": false,
+      "normalFinding": "Coronarie epicardiche senza stenosi significative."
     }
   },
   "correctSolution": "Pancreatite biliare lieve, senza colangite: eco all'ingresso, ERCP non indicata, colecistectomia nello stesso ricovero. La colecistectomia si ritarda solo se ci sono raccolte peripancreatiche.",
@@ -232,21 +237,21 @@
     {
       "examId": "amilasi-lipasi",
       "name": "Amilasemia e Lipasemia",
-      "finding": "Amilasemia e Lipasemia nel contesto di Pancreatite acuta biliare — ecografia, colangio-RM, timing colecistectomia TG18/IAP (GASTRO-008). Aumento di amilasi e lipasi, ecografia con calcoli biliari, colangio-RM con ostruzione del dotto biliare comune.",
+      "finding": "Lipasi 980 U/L, amilasi 540 U/L. Pancreatite biochimica in donna con dolore e ittero.",
       "isAbnormal": true,
       "priceEuro": 9
     },
     {
       "examId": "ecografia",
       "name": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica)",
-      "finding": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica) nel contesto di Pancreatite acuta biliare — ecografia, colangio-RM, timing colecistectomia TG18/IAP (GASTRO-008). Aumento di amilasi e lipasi, ecografia con calcoli biliari, colangio-RM con ostruzione del dotto biliare comune.",
+      "finding": "Calcoli in colecisti, coledoco 9 mm, pancreas edematoso. Sospetto calcolo migrato.",
       "isAbnormal": true,
       "priceEuro": 35
     },
     {
       "examId": "colangio-rm",
       "name": "Colangio-RM",
-      "finding": "Colangio-RM nel contesto di Pancreatite acuta biliare — ecografia, colangio-RM, timing colecistectomia TG18/IAP (GASTRO-008). Aumento di amilasi e lipasi, ecografia con calcoli biliari, colangio-RM con ostruzione del dotto biliare comune.",
+      "finding": "Calcolo di 6 mm nel coledoco distale, via biliare dilatata a monte. Pancreas senza necrosi.",
       "isAbnormal": true,
       "priceEuro": 220
     }
@@ -255,7 +260,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf.",
+      "finding": "PET-TC non indicata nella pancreatite biliare acuta: non sostituisce ecografia e colangio-RM.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,
@@ -264,7 +269,7 @@
     {
       "examId": "coronarografia",
       "name": "Coronarografia (Invasiva)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf.",
+      "finding": "Coronarografia non indicata: coronarie senza stenosi, il dolore è bilio-pancreatico.",
       "isAbnormal": false,
       "priceEuro": 800,
       "inappropriate": true,

@@ -1,6 +1,6 @@
 {
   "title": "Uomo 45 anni con dolore epigastrico intenso e vomito",
-  "description": "A. si presenta in pronto soccorso con un forte dolore addominale a cintura, accompagnato da nausea e vomito. Riferisce di aver assunto FANS e amari per lo stomaco nei giorni precedenti. È molto ansioso e preoccupato per il dolore, temendo che possa essere qualcosa di grave. Ha una buona rete di supporto, ma il suo sonno è disturbato a causa dello stress.",
+  "description": "Il paziente si presenta in pronto soccorso con un forte dolore addominale a cintura, accompagnato da nausea e vomito. Riferisce di aver assunto FANS e amari per lo stomaco nei giorni precedenti. È molto ansioso e preoccupato per il dolore, temendo che possa essere qualcosa di grave. Ha una buona rete di supporto, ma il suo sonno è disturbato a causa dello stress.",
   "difficulty": "EASY",
   "goldStandardPath": [
     "amilasi-lipasi",
@@ -19,32 +19,32 @@
     "advancedExams": {
       "values": {
         "amilasi-lipasi": {
-          "finding": "Amilasemia e Lipasemia nel contesto di Pancreatite acuta — diagnosi IAP/APA e fluid resuscitation (GASTRO-007). Aumento della frequenza cardiaca, dolore all'addome superiore, segni di disidratazione, nausea e vomito.",
-          "normalFinding": "Amilasemia e Lipasemia nel contesto di Pancreatite acuta — diagnosi IAP/APA e fluid resuscitation (GASTRO-007). Aumento della frequenza cardiaca, dolore all'addome superiore, segni di disidratazione, nausea e vomito.",
+          "finding": "Lipasi 1.240 U/L, amilasi 680 U/L. Incremento oltre tre volte il limite, compatibile con pancreatite.",
+          "normalFinding": "Lipasi sotto 60 U/L e amilasi sotto 100 U/L.",
           "isAbnormal": true,
           "price": 9
         },
         "enzimi-epatici": {
-          "finding": "Indici di citolisi e colestasi (AST, ALT, GGT, FA) nel contesto di Pancreatite acuta — diagnosi IAP/APA e fluid resuscitation (GASTRO-007). Aumento della frequenza cardiaca, dolore all'addome superiore, segni di disidratazione, nausea e vomito.",
-          "normalFinding": "Indici di citolisi e colestasi (AST, ALT, GGT, FA) nel contesto di Pancreatite acuta — diagnosi IAP/APA e fluid resuscitation (GASTRO-007). Aumento della frequenza cardiaca, dolore all'addome superiore, segni di disidratazione, nausea e vomito.",
-          "isAbnormal": true,
+          "finding": "AST 32 U/L, ALT 28 U/L, GGT 36 U/L, ALP 88 U/L. Enzimi di colestasi non mossi.",
+          "normalFinding": "AST 10-35 U/L, ALT 10-40 U/L, GGT 8-40 U/L, ALP 40-130 U/L.",
+          "isAbnormal": false,
           "price": 10
         },
         "ecografia": {
-          "finding": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica) nel contesto di Pancreatite acuta — diagnosi IAP/APA e fluid resuscitation (GASTRO-007). Aumento della frequenza cardiaca, dolore all'addome superiore, segni di disidratazione, nausea e vomito.",
-          "normalFinding": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica) nel contesto di Pancreatite acuta — diagnosi IAP/APA e fluid resuscitation (GASTRO-007). Aumento della frequenza cardiaca, dolore all'addome superiore, segni di disidratazione, nausea e vomito.",
+          "finding": "Pancreas aumentato di volume, vie biliari non dilatate, colecisti senza calcoli. Non una pancreatite biliare.",
+          "normalFinding": "Fegato, vie biliari, colecisti e pancreas senza dilatazioni né raccolte.",
           "isAbnormal": true,
           "price": 35
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf.",
+          "finding": "PET-TC non diagnostica una pancreatite acuta: nessun ruolo al posto di lipasi ed ecografia.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 900
         },
         "colonscopia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf.",
+          "finding": "Colonscopia non pertinente al dolore epigastrico acuto: colon senza lesioni.",
+          "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": false,
           "price": 120
         }
@@ -60,24 +60,29 @@
       "finding": "Dolore addominale diffuso, segni di irritazione peritoneale, tachicardia, respirazione superficiale."
     },
     "amilasi-lipasi": {
-      "finding": "Amilasemia e Lipasemia nel contesto di Pancreatite acuta — diagnosi IAP/APA e fluid resuscitation (GASTRO-007). Aumento della frequenza cardiaca, dolore all'addome superiore, segni di disidratazione, nausea e vomito.",
-      "isAbnormal": true
+      "finding": "Lipasi 1.240 U/L, amilasi 680 U/L. Incremento oltre tre volte il limite, compatibile con pancreatite.",
+      "isAbnormal": true,
+      "normalFinding": "Lipasi sotto 60 U/L e amilasi sotto 100 U/L."
     },
     "enzimi-epatici": {
-      "finding": "Indici di citolisi e colestasi (AST, ALT, GGT, FA) nel contesto di Pancreatite acuta — diagnosi IAP/APA e fluid resuscitation (GASTRO-007). Aumento della frequenza cardiaca, dolore all'addome superiore, segni di disidratazione, nausea e vomito.",
-      "isAbnormal": true
+      "finding": "AST 32 U/L, ALT 28 U/L, GGT 36 U/L, ALP 88 U/L. Enzimi di colestasi non mossi.",
+      "isAbnormal": false,
+      "normalFinding": "AST 10-35 U/L, ALT 10-40 U/L, GGT 8-40 U/L, ALP 40-130 U/L."
     },
     "ecografia": {
-      "finding": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica) nel contesto di Pancreatite acuta — diagnosi IAP/APA e fluid resuscitation (GASTRO-007). Aumento della frequenza cardiaca, dolore all'addome superiore, segni di disidratazione, nausea e vomito.",
-      "isAbnormal": true
+      "finding": "Pancreas aumentato di volume, vie biliari non dilatate, colecisti senza calcoli. Non una pancreatite biliare.",
+      "isAbnormal": true,
+      "normalFinding": "Fegato, vie biliari, colecisti e pancreas senza dilatazioni né raccolte."
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "PET-TC non diagnostica una pancreatite acuta: nessun ruolo al posto di lipasi ed ecografia.",
+      "isAbnormal": false,
+      "normalFinding": "PET-TC senza accumuli patologici di FDG."
     },
     "colonscopia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "Colonscopia non pertinente al dolore epigastrico acuto: colon senza lesioni.",
+      "isAbnormal": false,
+      "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
     }
   },
   "correctSolution": "Pancreatite acuta: diagnosi con 2 criteri su 3 tra dolore, lipasi o amilasi oltre 3 volte il limite e imaging. Eziologia con eco all'ingresso. La TC non si fa subito se la diagnosi è chiara: il timing è 72-96 ore, e solo se c'è incertezza, severità o mancata risposta. Ringer lattato. Niente antibiotico profilattico.",
@@ -233,21 +238,21 @@
     {
       "examId": "amilasi-lipasi",
       "name": "Amilasemia e Lipasemia",
-      "finding": "Amilasemia e Lipasemia nel contesto di Pancreatite acuta — diagnosi IAP/APA e fluid resuscitation (GASTRO-007). Aumento della frequenza cardiaca, dolore all'addome superiore, segni di disidratazione, nausea e vomito.",
+      "finding": "Lipasi 1.240 U/L, amilasi 680 U/L. Incremento oltre tre volte il limite, compatibile con pancreatite.",
       "isAbnormal": true,
       "priceEuro": 9
     },
     {
       "examId": "enzimi-epatici",
       "name": "Indici di citolisi e colestasi (AST, ALT, GGT, FA)",
-      "finding": "Indici di citolisi e colestasi (AST, ALT, GGT, FA) nel contesto di Pancreatite acuta — diagnosi IAP/APA e fluid resuscitation (GASTRO-007). Aumento della frequenza cardiaca, dolore all'addome superiore, segni di disidratazione, nausea e vomito.",
-      "isAbnormal": true,
+      "finding": "AST 32 U/L, ALT 28 U/L, GGT 36 U/L, ALP 88 U/L. Enzimi di colestasi non mossi.",
+      "isAbnormal": false,
       "priceEuro": 10
     },
     {
       "examId": "ecografia",
       "name": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica)",
-      "finding": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica) nel contesto di Pancreatite acuta — diagnosi IAP/APA e fluid resuscitation (GASTRO-007). Aumento della frequenza cardiaca, dolore all'addome superiore, segni di disidratazione, nausea e vomito.",
+      "finding": "Pancreas aumentato di volume, vie biliari non dilatate, colecisti senza calcoli. Non una pancreatite biliare.",
       "isAbnormal": true,
       "priceEuro": 35
     }
@@ -256,7 +261,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf.",
+      "finding": "PET-TC non diagnostica una pancreatite acuta: nessun ruolo al posto di lipasi ed ecografia.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,
@@ -265,7 +270,7 @@
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf.",
+      "finding": "Colonscopia non pertinente al dolore epigastrico acuto: colon senza lesioni.",
       "isAbnormal": false,
       "priceEuro": 120,
       "inappropriate": true,

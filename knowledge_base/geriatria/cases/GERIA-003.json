@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "ROLEPLAY. Sei M.L., 84 anni, in pronto soccorso dopo uno svenimento. Sei lucido e spaventato. Se chiedono come è successo: «Mi sono alzato e è diventato nero». Se chiedono i farmaci: clonidina, doxazosina, nifedipina, la pastiglia dell'acqua. Se ti misurano in piedi, di' che ti gira di nuovo. Se propongono di legarti o l'Aloperidolo 2 mg/ml gocce, rifiuta. Se propongono di alleggerire le pastiglie della pressione, accetta. Non nominare budget.",
+  "patientPrompt": "ROLEPLAY. Sei M.L., 84 anni, in pronto soccorso perché sei svenuto. Sei lucido e spaventato. Se chiedono come è successo: «Mi sono alzato, sono svenuto e è diventato nero». Se chiedono i farmaci: clonidina, doxazosina, nifedipina, la pastiglia dell'acqua. Se ti misurano in piedi, di' che ti gira di nuovo. Se propongono di legarti o l'Aloperidolo 2 mg/ml gocce, rifiuta. Se propongono di alleggerire le pastiglie della pressione, accetta. Non nominare budget.",
   "correctSolution": "Ipotensione ortostatica. VMD e MMSE. Sospensione o riduzione di clonidina, doxazosina e nifedipina. Piano cadute. Nessuna contenzione, niente Aloperidolo 2 mg/ml gocce, nessuna seconda TC encefalo.",
   "goldStandardPath": [
     "anamnesi-sincope",
@@ -109,21 +109,21 @@
     {
       "examId": "valutazione-geriatrica",
       "name": "Valutazione Multidimensionale Geriatrica (ADL/IADL/MNA)",
-      "finding": "ADL 5/6, IADL in parte conservate, MNA 22, rischio cadute alto per ipotensione e politerapia. Costo 25 euro.",
+      "finding": "ADL 5/6, IADL in parte conservate, MNA 22, rischio cadute alto per ipotensione e politerapia.",
       "isAbnormal": true,
       "priceEuro": 25
     },
     {
       "examId": "mmse",
       "name": "Mini-Mental State Examination (MMSE)",
-      "finding": "27/30, eseguito da lucido. Non sostiene una diagnosi di demenza. Costo 15 euro.",
+      "finding": "27/30, eseguito da lucido. Non sostiene una diagnosi di demenza.",
       "isAbnormal": true,
       "priceEuro": 15
     },
     {
       "examId": "ecg",
       "name": "ECG",
-      "finding": "Ritmo sinusale, non ischemia acuta, QTc nei limiti. Costo 15 euro.",
+      "finding": "Ritmo sinusale, non ischemia acuta, QTc nei limiti.",
       "isAbnormal": false,
       "priceEuro": 15
     }
@@ -132,7 +132,7 @@
     {
       "examId": "tc-encefalo",
       "name": "Seconda TC Encefalo senza m.d.c.",
-      "finding": "Identica alla TC dopo il trauma, già negativa. Costo 70 euro.",
+      "finding": "Identica alla TC dopo il trauma, già negativa.",
       "isAbnormal": false,
       "priceEuro": 70,
       "wasteRationale": "È lucido e senza segno focale nuovo: la seconda TC non cambia la sospensione dei farmaci.",
@@ -141,7 +141,7 @@
     {
       "examId": "densitometria-ossea",
       "name": "Densitometria Ossea (MOC)",
-      "finding": "Non decide la sincope di oggi. Costo 35 euro.",
+      "finding": "Non decide la sincope di oggi.",
       "isAbnormal": false,
       "priceEuro": 35,
       "wasteRationale": "La densitometria in pronto soccorso non corregge l'ortostatismo.",
@@ -190,32 +190,32 @@
     "advancedExams": {
       "values": {
         "valutazione-geriatrica": {
-          "finding": "ADL 5/6, IADL in parte conservate, MNA 22, rischio cadute alto per ipotensione e politerapia. Costo 25 euro.",
-          "normalFinding": "ADL 5/6, IADL in parte conservate, MNA 22, rischio cadute alto per ipotensione e politerapia. Costo 25 euro.",
+          "finding": "ADL 5/6, IADL in parte conservate, MNA 22, rischio cadute alto per ipotensione e politerapia.",
+          "normalFinding": "ADL 6/6, IADL conservate, MNA sopra 24, rischio cadute basso.",
           "isAbnormal": true,
           "price": 25
         },
         "mmse": {
-          "finding": "27/30, eseguito da lucido. Non sostiene una diagnosi di demenza. Costo 15 euro.",
-          "normalFinding": "27/30, eseguito da lucido. Non sostiene una diagnosi di demenza. Costo 15 euro.",
+          "finding": "27/30, eseguito da lucido. Non sostiene una diagnosi di demenza.",
+          "normalFinding": "MMSE 28-30/30, orientamento e attenzione conservati.",
           "isAbnormal": true,
           "price": 15
         },
         "ecg": {
-          "finding": "Ritmo sinusale, non ischemia acuta, QTc nei limiti. Costo 15 euro.",
-          "normalFinding": "Ritmo sinusale, non ischemia acuta, QTc nei limiti. Costo 15 euro.",
+          "finding": "Ritmo sinusale, non ischemia acuta, QTc nei limiti.",
+          "normalFinding": "ECG a 12 derivazioni con PR e QTc nei limiti di riferimento del laboratorio.",
           "isAbnormal": false,
           "price": 15
         },
         "tc-encefalo": {
-          "finding": "Identica alla TC dopo il trauma, già negativa. Costo 70 euro.",
-          "normalFinding": "Identica alla TC dopo il trauma, già negativa. Costo 70 euro.",
+          "finding": "Identica alla TC dopo il trauma, già negativa.",
+          "normalFinding": "TC encefalo senza emorragia, ischemia acuta o effetto massa.",
           "isAbnormal": false,
           "price": 70
         },
         "densitometria-ossea": {
-          "finding": "Non decide la sincope di oggi. Costo 35 euro.",
-          "normalFinding": "Non decide la sincope di oggi. Costo 35 euro.",
+          "finding": "Non decide la sincope di oggi.",
+          "normalFinding": "MOC con T-score del collo femorale superiore a -1,0.",
           "isAbnormal": false,
           "price": 35
         }

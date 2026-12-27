@@ -1,6 +1,6 @@
 {
   "title": "Paziente epatopatico con ascite e discomfort addominale",
-  "description": "P. presenta un addome notevolmente disteso e doloroso al tatto, con segni di ascite evidente. È visibilmente ansioso e preoccupato per la sua condizione, chiedendo se il gonfiore sia causato da acqua o da un tumore. La sua rete sociale è limitata e il supporto emotivo è scarso, il che contribuisce al suo stato d'ansia. La qualità del sonno è discreta, ma il livello di stress è elevato.",
+  "description": "Il paziente presenta un addome notevolmente disteso e doloroso al tatto, con segni di ascite evidente. È visibilmente ansioso e preoccupato per la sua condizione, chiedendo se il gonfiore sia causato da acqua o da un tumore. La sua rete sociale è limitata e il supporto emotivo è scarso, il che contribuisce al suo stato d'ansia. La qualità del sonno è discreta, ma il livello di stress è elevato.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "enzimi-epatici",
@@ -20,38 +20,38 @@
     "advancedExams": {
       "values": {
         "enzimi-epatici": {
-          "finding": "Indici di citolisi e colestasi (AST, ALT, GGT, FA) nel contesto di Ascite in cirrosi scompensata — paracentesi e gestione EASL 2018 (GASTRO-006). Ascite, segni di cirrosi, possibile infezione peritoneale, stato di ansia elevato.",
-          "normalFinding": "Indici di citolisi e colestasi (AST, ALT, GGT, FA) nel contesto di Ascite in cirrosi scompensata — paracentesi e gestione EASL 2018 (GASTRO-006). Ascite, segni di cirrosi, possibile infezione peritoneale, stato di ansia elevato.",
+          "finding": "AST 78 U/L, ALT 52 U/L, GGT 96 U/L, ALP 140 U/L. Pattern di epatopatia cronica.",
+          "normalFinding": "AST 10-35 U/L, ALT 10-40 U/L, GGT 8-40 U/L, ALP 40-130 U/L.",
           "isAbnormal": true,
           "price": 10
         },
         "bilirubina": {
-          "finding": "Bilirubina (Totale e Frazionata) nel contesto di Ascite in cirrosi scompensata — paracentesi e gestione EASL 2018 (GASTRO-006). Ascite, segni di cirrosi, possibile infezione peritoneale, stato di ansia elevato.",
-          "normalFinding": "Bilirubina (Totale e Frazionata) nel contesto di Ascite in cirrosi scompensata — paracentesi e gestione EASL 2018 (GASTRO-006). Ascite, segni di cirrosi, possibile infezione peritoneale, stato di ansia elevato.",
+          "finding": "Bilirubina totale 2,8 mg/dL, diretta 1,6 mg/dL. Ittero lieve da scompenso.",
+          "normalFinding": "Bilirubina totale 0,3-1,2 mg/dL, diretta sotto 0,3 mg/dL.",
           "isAbnormal": true,
           "price": 6
         },
         "ecografia": {
-          "finding": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica) nel contesto di Ascite in cirrosi scompensata — paracentesi e gestione EASL 2018 (GASTRO-006). Ascite, segni di cirrosi, possibile infezione peritoneale, stato di ansia elevato.",
-          "normalFinding": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica) nel contesto di Ascite in cirrosi scompensata — paracentesi e gestione EASL 2018 (GASTRO-006). Ascite, segni di cirrosi, possibile infezione peritoneale, stato di ansia elevato.",
+          "finding": "Fegato a margini nodulari, milza 15 cm, ascite abbondante. Vene sovraepatiche pervie. Colecisti senza calcoli.",
+          "normalFinding": "Fegato, vie biliari, colecisti e pancreas senza dilatazioni né raccolte.",
           "isAbnormal": true,
           "price": 35
         },
         "liquidi": {
-          "finding": "Liquidi biologici (liquor/pleurico/ascitico/sinoviale) nel contesto di Ascite in cirrosi scompensata — paracentesi e gestione EASL 2018 (GASTRO-006). Ascite, segni di cirrosi, possibile infezione peritoneale, stato di ansia elevato.",
-          "normalFinding": "Liquidi biologici (liquor/pleurico/ascitico/sinoviale) nel contesto di Ascite in cirrosi scompensata — paracentesi e gestione EASL 2018 (GASTRO-006). Ascite, segni di cirrosi, possibile infezione peritoneale, stato di ansia elevato.",
+          "finding": "Liquido paglierino, PMN 90/mmc, albumina 0,9 g/dL, SAAG 1,6 g/dL. Ascite da ipertensione portale, non infetta.",
+          "normalFinding": "Liquido chiaro, PMN sotto 250/mmc, albumina e proteine da interpretare col siero.",
           "isAbnormal": true,
           "price": 40
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_2018_Decompensated_Cirrhosis.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_2018_Decompensated_Cirrhosis.pdf.",
+          "finding": "PET-TC non stadia un'ascite di nuova comparsa: nessun focolaio che sostituisca ecografia e paracentesi.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 900
         },
         "colonscopia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_2018_Decompensated_Cirrhosis.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_2018_Decompensated_Cirrhosis.pdf.",
+          "finding": "Colonscopia non indicata per l'ascite: mucosa colica senza lesioni.",
+          "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": false,
           "price": 120
         }
@@ -67,28 +67,34 @@
       "finding": "Addome disteso, doloroso alla palpazione, segni di ascite evidente, ansioso, stato generale compromesso."
     },
     "enzimi-epatici": {
-      "finding": "Indici di citolisi e colestasi (AST, ALT, GGT, FA) nel contesto di Ascite in cirrosi scompensata — paracentesi e gestione EASL 2018 (GASTRO-006). Ascite, segni di cirrosi, possibile infezione peritoneale, stato di ansia elevato.",
-      "isAbnormal": true
+      "finding": "AST 78 U/L, ALT 52 U/L, GGT 96 U/L, ALP 140 U/L. Pattern di epatopatia cronica.",
+      "isAbnormal": true,
+      "normalFinding": "AST 10-35 U/L, ALT 10-40 U/L, GGT 8-40 U/L, ALP 40-130 U/L."
     },
     "bilirubina": {
-      "finding": "Bilirubina (Totale e Frazionata) nel contesto di Ascite in cirrosi scompensata — paracentesi e gestione EASL 2018 (GASTRO-006). Ascite, segni di cirrosi, possibile infezione peritoneale, stato di ansia elevato.",
-      "isAbnormal": true
+      "finding": "Bilirubina totale 2,8 mg/dL, diretta 1,6 mg/dL. Ittero lieve da scompenso.",
+      "isAbnormal": true,
+      "normalFinding": "Bilirubina totale 0,3-1,2 mg/dL, diretta sotto 0,3 mg/dL."
     },
     "ecografia": {
-      "finding": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica) nel contesto di Ascite in cirrosi scompensata — paracentesi e gestione EASL 2018 (GASTRO-006). Ascite, segni di cirrosi, possibile infezione peritoneale, stato di ansia elevato.",
-      "isAbnormal": true
+      "finding": "Fegato a margini nodulari, milza 15 cm, ascite abbondante. Vene sovraepatiche pervie. Colecisti senza calcoli.",
+      "isAbnormal": true,
+      "normalFinding": "Fegato, vie biliari, colecisti e pancreas senza dilatazioni né raccolte."
     },
     "liquidi": {
-      "finding": "Liquidi biologici (liquor/pleurico/ascitico/sinoviale) nel contesto di Ascite in cirrosi scompensata — paracentesi e gestione EASL 2018 (GASTRO-006). Ascite, segni di cirrosi, possibile infezione peritoneale, stato di ansia elevato.",
-      "isAbnormal": true
+      "finding": "Liquido paglierino, PMN 90/mmc, albumina 0,9 g/dL, SAAG 1,6 g/dL. Ascite da ipertensione portale, non infetta.",
+      "isAbnormal": true,
+      "normalFinding": "Liquido chiaro, PMN sotto 250/mmc, albumina e proteine da interpretare col siero."
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_2018_Decompensated_Cirrhosis.pdf.",
-      "isAbnormal": false
+      "finding": "PET-TC non stadia un'ascite di nuova comparsa: nessun focolaio che sostituisca ecografia e paracentesi.",
+      "isAbnormal": false,
+      "normalFinding": "PET-TC senza accumuli patologici di FDG."
     },
     "colonscopia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_2018_Decompensated_Cirrhosis.pdf.",
-      "isAbnormal": false
+      "finding": "Colonscopia non indicata per l'ascite: mucosa colica senza lesioni.",
+      "isAbnormal": false,
+      "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
     }
   },
   "correctSolution": "Ascite di nuova comparsa di grado 2 o 3: paracentesi diagnostica con neutrofili, coltura al letto in flaconi per emocoltura e proteine. Restrizione sodica moderata 80-120 mmol/die. Antimineralocorticoide, senza calo di peso oltre 0,5 kg/die se non c'è edema. Non una TC al posto della paracentesi.",
@@ -103,8 +109,8 @@
   "setting": "PRONTO_SOCCORSO",
   "guidelineRef": "EASL_2018_Decompensated_Cirrhosis.pdf",
   "diagnosis": "Ascite da cirrosi scompensata",
-  "pastMedicalHistory": "P. ha una storia di epatopatia cronica e ha recentemente iniziato a notare un aumento di peso e gonfiore addominale.",
-  "presentation": "P. si presenta al pronto soccorso con un addome disteso e dolente. Riferisce di sentirsi molto ansioso riguardo alla sua condizione e chiede se il gonfiore sia dovuto a liquidi o a un tumore. Ha difficoltà a dormire a causa della preoccupazione e la sua aderenza alle terapie è parziale. Ha una rete sociale limitata e questo lo rende ancora più ansioso.",
+  "pastMedicalHistory": "Il paziente ha una storia di epatopatia cronica e ha recentemente iniziato a notare un aumento di peso e gonfiore addominale.",
+  "presentation": "Il paziente si presenta al pronto soccorso con un addome disteso e dolente. Riferisce di sentirsi molto ansioso riguardo alla sua condizione e chiede se il gonfiore sia dovuto a liquidi o a un tumore. Ha difficoltà a dormire a causa della preoccupazione e la sua aderenza alle terapie è parziale. Ha una rete sociale limitata e questo lo rende ancora più ansioso.",
   "redHerrings": [
     "P. ha avuto episodi di reflusso gastroesofageo negli ultimi mesi.",
     "Riferisce di aver avuto un'infezione respiratoria leggera due settimane fa.",
@@ -245,28 +251,28 @@
     {
       "examId": "enzimi-epatici",
       "name": "Indici di citolisi e colestasi (AST, ALT, GGT, FA)",
-      "finding": "Indici di citolisi e colestasi (AST, ALT, GGT, FA) nel contesto di Ascite in cirrosi scompensata — paracentesi e gestione EASL 2018 (GASTRO-006). Ascite, segni di cirrosi, possibile infezione peritoneale, stato di ansia elevato.",
+      "finding": "AST 78 U/L, ALT 52 U/L, GGT 96 U/L, ALP 140 U/L. Pattern di epatopatia cronica.",
       "isAbnormal": true,
       "priceEuro": 10
     },
     {
       "examId": "bilirubina",
       "name": "Bilirubina (Totale e Frazionata)",
-      "finding": "Bilirubina (Totale e Frazionata) nel contesto di Ascite in cirrosi scompensata — paracentesi e gestione EASL 2018 (GASTRO-006). Ascite, segni di cirrosi, possibile infezione peritoneale, stato di ansia elevato.",
+      "finding": "Bilirubina totale 2,8 mg/dL, diretta 1,6 mg/dL. Ittero lieve da scompenso.",
       "isAbnormal": true,
       "priceEuro": 6
     },
     {
       "examId": "ecografia",
       "name": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica)",
-      "finding": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica) nel contesto di Ascite in cirrosi scompensata — paracentesi e gestione EASL 2018 (GASTRO-006). Ascite, segni di cirrosi, possibile infezione peritoneale, stato di ansia elevato.",
+      "finding": "Fegato a margini nodulari, milza 15 cm, ascite abbondante. Vene sovraepatiche pervie. Colecisti senza calcoli.",
       "isAbnormal": true,
       "priceEuro": 35
     },
     {
       "examId": "liquidi",
       "name": "Liquidi biologici (liquor/pleurico/ascitico/sinoviale)",
-      "finding": "Liquidi biologici (liquor/pleurico/ascitico/sinoviale) nel contesto di Ascite in cirrosi scompensata — paracentesi e gestione EASL 2018 (GASTRO-006). Ascite, segni di cirrosi, possibile infezione peritoneale, stato di ansia elevato.",
+      "finding": "Liquido paglierino, PMN 90/mmc, albumina 0,9 g/dL, SAAG 1,6 g/dL. Ascite da ipertensione portale, non infetta.",
       "isAbnormal": true,
       "priceEuro": 40
     }
@@ -275,7 +281,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_2018_Decompensated_Cirrhosis.pdf.",
+      "finding": "PET-TC non stadia un'ascite di nuova comparsa: nessun focolaio che sostituisca ecografia e paracentesi.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,
@@ -284,7 +290,7 @@
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_2018_Decompensated_Cirrhosis.pdf.",
+      "finding": "Colonscopia non indicata per l'ascite: mucosa colica senza lesioni.",
       "isAbnormal": false,
       "priceEuro": 120,
       "inappropriate": true,

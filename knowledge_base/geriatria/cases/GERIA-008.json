@@ -109,14 +109,14 @@
     {
       "examId": "valutazione-geriatrica",
       "name": "Valutazione Multidimensionale Geriatrica (ADL/IADL/MNA)",
-      "finding": "ADL 5/6, IADL 4/8, MNA 22, tre cadute, diazepam in corso. Costo 25 euro.",
+      "finding": "ADL 5/6, IADL 4/8, MNA 22, tre cadute, diazepam in corso.",
       "isAbnormal": true,
       "priceEuro": 25
     },
     {
       "examId": "mmse",
       "name": "Mini-Mental State Examination (MMSE)",
-      "finding": "26/30 da lucida. Non è un delirium. Costo 15 euro.",
+      "finding": "26/30 da lucida. Non è un delirium.",
       "isAbnormal": true,
       "priceEuro": 15
     }
@@ -125,7 +125,7 @@
     {
       "examId": "tc-encefalo",
       "name": "TC Encefalo senza m.d.c. ripetuta",
-      "finding": "Terza TC negativa, come quella dopo l'ultimo trauma. Costo 70 euro.",
+      "finding": "Terza TC negativa, come quella dopo l'ultimo trauma.",
       "isAbnormal": false,
       "priceEuro": 70,
       "wasteRationale": "Lucida e senza segno focale nuovo: la ripetizione non previene la prossima caduta.",
@@ -134,7 +134,7 @@
     {
       "examId": "densitometria-ossea",
       "name": "Densitometria Ossea (MOC) in pronto soccorso",
-      "finding": "Utile in seguito per l'osteoporosi, non decide la sospensione del diazepam stanotte. Costo 35 euro.",
+      "finding": "Utile in seguito per l'osteoporosi, non decide la sospensione del diazepam stanotte.",
       "isAbnormal": true,
       "priceEuro": 35,
       "wasteRationale": "Farla al posto della sospensione del diazepam sposta il problema.",
@@ -183,26 +183,26 @@
     "advancedExams": {
       "values": {
         "valutazione-geriatrica": {
-          "finding": "ADL 5/6, IADL 4/8, MNA 22, tre cadute, diazepam in corso. Costo 25 euro.",
-          "normalFinding": "ADL 5/6, IADL 4/8, MNA 22, tre cadute, diazepam in corso. Costo 25 euro.",
+          "finding": "ADL 5/6, IADL 4/8, MNA 22, tre cadute, diazepam in corso.",
+          "normalFinding": "ADL 6/6, IADL conservate, MNA sopra 24, rischio cadute basso.",
           "isAbnormal": true,
           "price": 25
         },
         "mmse": {
-          "finding": "26/30 da lucida. Non è un delirium. Costo 15 euro.",
-          "normalFinding": "26/30 da lucida. Non è un delirium. Costo 15 euro.",
+          "finding": "26/30 da lucida. Non è un delirium.",
+          "normalFinding": "MMSE 28-30/30, orientamento e attenzione conservati.",
           "isAbnormal": true,
           "price": 15
         },
         "tc-encefalo": {
-          "finding": "Terza TC negativa, come quella dopo l'ultimo trauma. Costo 70 euro.",
-          "normalFinding": "Terza TC negativa, come quella dopo l'ultimo trauma. Costo 70 euro.",
+          "finding": "Terza TC negativa, come quella dopo l'ultimo trauma.",
+          "normalFinding": "TC encefalo senza emorragia, ischemia acuta o effetto massa.",
           "isAbnormal": false,
           "price": 70
         },
         "densitometria-ossea": {
-          "finding": "Utile in seguito per l'osteoporosi, non decide la sospensione del diazepam stanotte. Costo 35 euro.",
-          "normalFinding": "Utile in seguito per l'osteoporosi, non decide la sospensione del diazepam stanotte. Costo 35 euro.",
+          "finding": "Utile in seguito per l'osteoporosi, non decide la sospensione del diazepam stanotte.",
+          "normalFinding": "MOC con T-score del collo femorale superiore a -1,0.",
           "isAbnormal": true,
           "price": 35
         }

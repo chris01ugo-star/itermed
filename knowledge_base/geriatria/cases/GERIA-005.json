@@ -109,28 +109,28 @@
     {
       "examId": "valutazione-geriatrica",
       "name": "Valutazione Multidimensionale Geriatrica (ADL/IADL/MNA)",
-      "finding": "ADL 6/6, IADL 5/8, MNA 21, cammina, vive a casa. Costo 25 euro.",
+      "finding": "ADL 6/6, IADL 5/8, MNA 21, cammina, vive a casa.",
       "isAbnormal": true,
       "priceEuro": 25
     },
     {
       "examId": "mmse",
       "name": "Mini-Mental State Examination (MMSE)",
-      "finding": "28/30. Il consenso è affidabile. Costo 15 euro.",
+      "finding": "28/30. Il consenso è affidabile.",
       "isAbnormal": true,
       "priceEuro": 15
     },
     {
       "examId": "densitometria-ossea",
       "name": "Densitometria Ossea (MOC)",
-      "finding": "T-score lombare -2,8. Osteoporosi. Costo 35 euro.",
+      "finding": "T-score lombare -2,8. Osteoporosi.",
       "isAbnormal": true,
       "priceEuro": 35
     },
     {
       "examId": "rx-colonna",
       "name": "RX colonna",
-      "finding": "Crollo vertebrale lombare senza segni di instabilità neurologica. Costo 35 euro.",
+      "finding": "Crollo vertebrale lombare senza segni di instabilità neurologica.",
       "isAbnormal": true,
       "priceEuro": 35
     }
@@ -139,7 +139,7 @@
     {
       "examId": "tc-encefalo",
       "name": "TC Encefalo senza m.d.c.",
-      "finding": "Esame non indicato: nessun trauma cranico e nessun segno focale. Costo 70 euro.",
+      "finding": "Esame non indicato: nessun trauma cranico e nessun segno focale.",
       "isAbnormal": false,
       "priceEuro": 70,
       "wasteRationale": "La TC encefalo non stadia la frattura vertebrale.",
@@ -188,32 +188,32 @@
     "advancedExams": {
       "values": {
         "valutazione-geriatrica": {
-          "finding": "ADL 6/6, IADL 5/8, MNA 21, cammina, vive a casa. Costo 25 euro.",
-          "normalFinding": "ADL 6/6, IADL 5/8, MNA 21, cammina, vive a casa. Costo 25 euro.",
+          "finding": "ADL 6/6, IADL 5/8, MNA 21, cammina, vive a casa.",
+          "normalFinding": "ADL 6/6, IADL conservate, MNA sopra 24, rischio cadute basso.",
           "isAbnormal": true,
           "price": 25
         },
         "mmse": {
-          "finding": "28/30. Il consenso è affidabile. Costo 15 euro.",
-          "normalFinding": "28/30. Il consenso è affidabile. Costo 15 euro.",
+          "finding": "28/30. Il consenso è affidabile.",
+          "normalFinding": "MMSE 28-30/30, orientamento e attenzione conservati.",
           "isAbnormal": true,
           "price": 15
         },
         "densitometria-ossea": {
-          "finding": "T-score lombare -2,8. Osteoporosi. Costo 35 euro.",
-          "normalFinding": "T-score lombare -2,8. Osteoporosi. Costo 35 euro.",
+          "finding": "T-score lombare -2,8. Osteoporosi.",
+          "normalFinding": "MOC con T-score del collo femorale superiore a -1,0.",
           "isAbnormal": true,
           "price": 35
         },
         "rx-colonna": {
-          "finding": "Crollo vertebrale lombare senza segni di instabilità neurologica. Costo 35 euro.",
-          "normalFinding": "Crollo vertebrale lombare senza segni di instabilità neurologica. Costo 35 euro.",
+          "finding": "Crollo vertebrale lombare senza segni di instabilità neurologica.",
+          "normalFinding": "Corpi vertebrali di altezza conservata, senza crolli.",
           "isAbnormal": true,
           "price": 35
         },
         "tc-encefalo": {
-          "finding": "Esame non indicato: nessun trauma cranico e nessun segno focale. Costo 70 euro.",
-          "normalFinding": "Esame non indicato: nessun trauma cranico e nessun segno focale. Costo 70 euro.",
+          "finding": "Esame non indicato: nessun trauma cranico e nessun segno focale.",
+          "normalFinding": "TC encefalo senza emorragia, ischemia acuta o effetto massa.",
           "isAbnormal": false,
           "price": 70
         }

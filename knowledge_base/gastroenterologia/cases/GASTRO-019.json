@@ -1,6 +1,6 @@
 {
   "title": "Paziente ascitico con febbre e dolore addominale",
-  "description": "A. si presenta con confusione, febbre e tachicardia, segni che possono indicare un'infezione grave. È ansiosa e ha difficoltà a comprendere la gravità della sua condizione. La figlia chiede chiarimenti sulla situazione.",
+  "description": "La paziente si presenta con confusione, febbre e tachicardia, segni che possono indicare un'infezione grave. È ansiosa e ha difficoltà a comprendere la gravità della sua condizione. La figlia chiede chiarimenti sulla situazione.",
   "difficulty": "HARD",
   "goldStandardPath": [
     "liquidi",
@@ -19,32 +19,32 @@
     "advancedExams": {
       "values": {
         "liquidi": {
-          "finding": "Liquidi biologici (liquor/pleurico/ascitico/sinoviale) nel contesto di SBP su ascite cirrotica — paracentesi diagnostica EASL 2018 (GASTRO-019). Confusione mentale, febbre, battito cardiaco accelerato, bassa pressione arteriosa, segni di ascite, ansia elevata.",
-          "normalFinding": "Liquidi biologici (liquor/pleurico/ascitico/sinoviale) nel contesto di SBP su ascite cirrotica — paracentesi diagnostica EASL 2018 (GASTRO-019). Confusione mentale, febbre, battito cardiaco accelerato, bassa pressione arteriosa, segni di ascite, ansia elevata.",
+          "finding": "Liquido torbido, PMN 1.450/mmc, proteine 0,8 g/dL. Peritonite batterica spontanea.",
+          "normalFinding": "Liquido chiaro, PMN sotto 250/mmc, albumina e proteine da interpretare col siero.",
           "isAbnormal": true,
           "price": 40
         },
         "pcr-pct": {
-          "finding": "Proteina C Reattiva (PCR) e Procalcitonina (PCT) nel contesto di SBP su ascite cirrotica — paracentesi diagnostica EASL 2018 (GASTRO-019). Confusione mentale, febbre, battito cardiaco accelerato, bassa pressione arteriosa, segni di ascite, ansia elevata.",
-          "normalFinding": "Proteina C Reattiva (PCR) e Procalcitonina (PCT) nel contesto di SBP su ascite cirrotica — paracentesi diagnostica EASL 2018 (GASTRO-019). Confusione mentale, febbre, battito cardiaco accelerato, bassa pressione arteriosa, segni di ascite, ansia elevata.",
+          "finding": "PCR 186 mg/L, procalcitonina 2,4 ng/mL. Infezione batterica in cirrotica ascitica.",
+          "normalFinding": "PCR sotto 5 mg/L e procalcitonina sotto 0,1 ng/mL.",
           "isAbnormal": true,
           "price": 12
         },
         "emocolture": {
-          "finding": "Emocoltura (da due o più siti) nel contesto di SBP su ascite cirrotica — paracentesi diagnostica EASL 2018 (GASTRO-019). Confusione mentale, febbre, battito cardiaco accelerato, bassa pressione arteriosa, segni di ascite, ansia elevata.",
-          "normalFinding": "Emocoltura (da due o più siti) nel contesto di SBP su ascite cirrotica — paracentesi diagnostica EASL 2018 (GASTRO-019). Confusione mentale, febbre, battito cardiaco accelerato, bassa pressione arteriosa, segni di ascite, ansia elevata.",
+          "finding": "Emocolture in incubazione. Gram del liquido ascitico: bacilli Gram.",
+          "normalFinding": "Emocolture senza crescita dopo incubazione.",
           "isAbnormal": true,
           "price": 22
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_2018_Decompensated_Cirrhosis.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_2018_Decompensated_Cirrhosis.pdf.",
+          "finding": "PET-TC non diagnostica un'infezione del liquido ascitico: la paracentesi viene prima.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 900
         },
         "colonscopia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_2018_Decompensated_Cirrhosis.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_2018_Decompensated_Cirrhosis.pdf.",
+          "finding": "Colonscopia controindicata in addome settico con ascite: non è il primo esame.",
+          "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": false,
           "price": 120
         }
@@ -59,28 +59,33 @@
       "finding": "Confusione, febbre, tachicardia, ipotensione, segni di ascite."
     },
     "liquidi": {
-      "finding": "Liquidi biologici (liquor/pleurico/ascitico/sinoviale) nel contesto di SBP su ascite cirrotica — paracentesi diagnostica EASL 2018 (GASTRO-019). Confusione mentale, febbre, battito cardiaco accelerato, bassa pressione arteriosa, segni di ascite, ansia elevata.",
-      "isAbnormal": true
+      "finding": "Liquido torbido, PMN 1.450/mmc, proteine 0,8 g/dL. Peritonite batterica spontanea.",
+      "isAbnormal": true,
+      "normalFinding": "Liquido chiaro, PMN sotto 250/mmc, albumina e proteine da interpretare col siero."
     },
     "pcr-pct": {
-      "finding": "Proteina C Reattiva (PCR) e Procalcitonina (PCT) nel contesto di SBP su ascite cirrotica — paracentesi diagnostica EASL 2018 (GASTRO-019). Confusione mentale, febbre, battito cardiaco accelerato, bassa pressione arteriosa, segni di ascite, ansia elevata.",
-      "isAbnormal": true
+      "finding": "PCR 186 mg/L, procalcitonina 2,4 ng/mL. Infezione batterica in cirrotica ascitica.",
+      "isAbnormal": true,
+      "normalFinding": "PCR sotto 5 mg/L e procalcitonina sotto 0,1 ng/mL."
     },
     "emocolture": {
-      "finding": "Emocoltura (da due o più siti) nel contesto di SBP su ascite cirrotica — paracentesi diagnostica EASL 2018 (GASTRO-019). Confusione mentale, febbre, battito cardiaco accelerato, bassa pressione arteriosa, segni di ascite, ansia elevata.",
-      "isAbnormal": true
+      "finding": "Emocolture in incubazione. Gram del liquido ascitico: bacilli Gram.",
+      "isAbnormal": true,
+      "normalFinding": "Emocolture senza crescita dopo incubazione."
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_2018_Decompensated_Cirrhosis.pdf.",
-      "isAbnormal": false
+      "finding": "PET-TC non diagnostica un'infezione del liquido ascitico: la paracentesi viene prima.",
+      "isAbnormal": false,
+      "normalFinding": "PET-TC senza accumuli patologici di FDG."
     },
     "colonscopia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_2018_Decompensated_Cirrhosis.pdf.",
-      "isAbnormal": false
+      "finding": "Colonscopia controindicata in addome settico con ascite: non è il primo esame.",
+      "isAbnormal": false,
+      "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
     }
   },
   "correctSolution": "SBP: paracentesi, neutrofili sopra 250, coltura al letto. Antibiotico endovena subito. In comunità, con resistenze basse, cefalosporina di terza generazione. Albumina 1,5 g/kg alla diagnosi e 1 g/kg al giorno 3. Seconda paracentesi a 48 ore. Durata almeno 5-7 giorni.",
-  "patientPrompt": "Mi chiamo A. e ho 70 anni. Sono molto confusa e ho caldo. Sento il cuore che batte forte e ho paura di non capire cosa mi sta succedendo. Ho sentito che potrei avere un'infezione, ma non so cosa significhi. Ho bisogno di aiuto, ma mi sento anche molto ansiosa. La mia famiglia è preoccupata e non so come spiegare loro quello che sento.",
+  "patientPrompt": "Mi chiamo A. e ho 70 anni. Sono molto confusa, ho la febbre e un dolore addominale. Faccio fatica a respirare. Sento il cuore che batte forte e ho paura di non capire cosa mi sta succedendo. Ho sentito che potrei avere un'infezione, ma non so cosa significhi. Ho bisogno di aiuto, ma mi sento anche molto ansiosa. La mia famiglia è preoccupata e non so come spiegare loro quello che sento.",
   "id": "GASTRO-019",
   "code": "GASTRO-019",
   "specialty": "gastroenterologia",
@@ -92,7 +97,7 @@
   "guidelineRef": "EASL_2018_Decompensated_Cirrhosis.pdf",
   "diagnosis": "Peritonite batterica spontanea",
   "pastMedicalHistory": "Cirrosi epatica con ascite, ipertensione portale, diabete di tipo 2.",
-  "presentation": "A. è confusa e febbrile, con un battito cardiaco accelerato e bassa pressione arteriosa. Mostra segni di ansia e ha difficoltà a seguire le spiegazioni. La figlia chiede se si tratta di peritonite, evidenziando la preoccupazione per la salute di A.",
+  "presentation": "La paziente è confusa e febbrile, con dolore addominale, dispnea, battito accelerato e bassa pressione arteriosa. Mostra segni di ansia e ha difficoltà a seguire le spiegazioni. La figlia chiede se si tratta di peritonite, evidenziando la preoccupazione per la salute di A.",
   "redHerrings": [
     "A. ha recentemente avuto un episodio di diarrea, che potrebbe essere interpretato come causa della febbre.",
     "È stata in contatto con un familiare che ha avuto un'infezione respiratoria, aumentando la preoccupazione per una possibile infezione virale.",
@@ -232,21 +237,21 @@
     {
       "examId": "liquidi",
       "name": "Liquidi biologici (liquor/pleurico/ascitico/sinoviale)",
-      "finding": "Liquidi biologici (liquor/pleurico/ascitico/sinoviale) nel contesto di SBP su ascite cirrotica — paracentesi diagnostica EASL 2018 (GASTRO-019). Confusione mentale, febbre, battito cardiaco accelerato, bassa pressione arteriosa, segni di ascite, ansia elevata.",
+      "finding": "Liquido torbido, PMN 1.450/mmc, proteine 0,8 g/dL. Peritonite batterica spontanea.",
       "isAbnormal": true,
       "priceEuro": 40
     },
     {
       "examId": "pcr-pct",
       "name": "Proteina C Reattiva (PCR) e Procalcitonina (PCT)",
-      "finding": "Proteina C Reattiva (PCR) e Procalcitonina (PCT) nel contesto di SBP su ascite cirrotica — paracentesi diagnostica EASL 2018 (GASTRO-019). Confusione mentale, febbre, battito cardiaco accelerato, bassa pressione arteriosa, segni di ascite, ansia elevata.",
+      "finding": "PCR 186 mg/L, procalcitonina 2,4 ng/mL. Infezione batterica in cirrotica ascitica.",
       "isAbnormal": true,
       "priceEuro": 12
     },
     {
       "examId": "emocolture",
       "name": "Emocoltura (da due o più siti)",
-      "finding": "Emocoltura (da due o più siti) nel contesto di SBP su ascite cirrotica — paracentesi diagnostica EASL 2018 (GASTRO-019). Confusione mentale, febbre, battito cardiaco accelerato, bassa pressione arteriosa, segni di ascite, ansia elevata.",
+      "finding": "Emocolture in incubazione. Gram del liquido ascitico: bacilli Gram.",
       "isAbnormal": true,
       "priceEuro": 22
     }
@@ -255,7 +260,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_2018_Decompensated_Cirrhosis.pdf.",
+      "finding": "PET-TC non diagnostica un'infezione del liquido ascitico: la paracentesi viene prima.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,
@@ -264,7 +269,7 @@
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_2018_Decompensated_Cirrhosis.pdf.",
+      "finding": "Colonscopia controindicata in addome settico con ascite: non è il primo esame.",
       "isAbnormal": false,
       "priceEuro": 120,
       "inappropriate": true,

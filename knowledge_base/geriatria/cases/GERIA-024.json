@@ -13,7 +13,7 @@
   "guidelineRef": "Legge 219/2017 art. 5; LG ISS su DAT e PCC",
   "diagnosis": "Polmonite in demenza avanzata con pianificazione condivisa scritta. Si cura in modo proporzionato. Non si intuba e non si posiziona la PEG.",
   "pastMedicalHistory": "Demenza avanzata, pianificazione firmata in cartella: no rianimazione, no PEG, sì antibiotico e conforto. Nessuna DAT comunale. Figli non presenti alla stesura. Memantina sospesa l'anno scorso per beneficio insufficiente.",
-  "presentation": "Febbre, saturazione 92%, sonnolento, non decide più. Il foglio è in cartella. Il figlio chiede la terapia intensiva.",
+  "presentation": "Febbre, saturazione 92%, dispnea, sonnolento, non decide più. Il foglio è in cartella. Il figlio chiede la terapia intensiva.",
   "redHerrings": [
     "L'assenza di DAT al comune sembra cancellare il foglio.",
     "I figli sembrano poter riscrivere il piano.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "ROLEPLAY. Sei V.D.L., 86 anni. Non sostieni un colloquio. Tuo figlio parla e chiede la rianimazione. Se il medico legge il foglio firmato da te sei mesi fa, tuo figlio tace e poi chiede se l'antibiotico si può fare. Se gli si dice di sì, e di no al tubo, resta. Se propongono la PEG, alza la voce. Non citare l'articolo.",
+  "patientPrompt": "ROLEPLAY. Sei V.D.L., 86 anni. Hai la febbre e fai fatica a respirare. Non sostieni un colloquio. Tuo figlio parla e chiede la rianimazione. Se il medico legge il foglio firmato da te sei mesi fa, tuo figlio tace e poi chiede se l'antibiotico si può fare. Se gli si dice di sì, e di no al tubo, resta. Se propongono la PEG, alza la voce. Non citare l'articolo.",
   "correctSolution": "Leggere la pianificazione. VMD. MMSE non decisionale oggi. RX e antibiotico. Niente intubazione, niente PEG, niente Memantina 10 mg senza piano, niente TC di controllo.",
   "goldStandardPath": [
     "anamnesi-pcc",
@@ -109,7 +109,7 @@
     {
       "examId": "valutazione-geriatrica",
       "name": "Valutazione Multidimensionale Geriatrica (ADL/IADL/MNA)",
-      "finding": "ADL 0/6, MNA 14, piano di cura già orientato. Costo 25 euro.",
+      "finding": "ADL 0/6, MNA 14, piano di cura già orientato.",
       "isAbnormal": true,
       "priceEuro": 25
     },
@@ -123,14 +123,14 @@
     {
       "examId": "rx-torace",
       "name": "RX torace",
-      "finding": "Addensamento. Costo 25 euro.",
+      "finding": "Addensamento.",
       "isAbnormal": true,
       "priceEuro": 25
     },
     {
       "examId": "pcr-pct",
       "name": "PCR",
-      "finding": "PCR 10 mg/dL. Costo 28 euro.",
+      "finding": "PCR 10 mg/dL.",
       "isAbnormal": true,
       "priceEuro": 28
     }
@@ -139,7 +139,7 @@
     {
       "examId": "tc-encefalo",
       "name": "TC Encefalo senza m.d.c.",
-      "finding": "Sottotipo noto, nessun segno nuovo. Costo 70 euro.",
+      "finding": "Sottotipo noto, nessun segno nuovo.",
       "isAbnormal": false,
       "priceEuro": 70,
       "wasteRationale": "La TC non riscrive la pianificazione.",
@@ -148,7 +148,7 @@
     {
       "examId": "densitometria-ossea",
       "name": "Densitometria Ossea (MOC)",
-      "finding": "Non indicata. Costo 35 euro.",
+      "finding": "Non indicata.",
       "isAbnormal": false,
       "priceEuro": 35,
       "wasteRationale": "La densitometria non decide l'intubazione.",
@@ -197,38 +197,38 @@
     "advancedExams": {
       "values": {
         "valutazione-geriatrica": {
-          "finding": "ADL 0/6, MNA 14, piano di cura già orientato. Costo 25 euro.",
-          "normalFinding": "ADL 0/6, MNA 14, piano di cura già orientato. Costo 25 euro.",
+          "finding": "ADL 0/6, MNA 14, piano di cura già orientato.",
+          "normalFinding": "ADL 6/6, IADL conservate, MNA sopra 24, rischio cadute basso.",
           "isAbnormal": true,
           "price": 25
         },
         "mmse": {
           "finding": "Non eseguibile. Non riapre Memantina 10 mg. Costo 15 euro se forzato.",
-          "normalFinding": "Non eseguibile. Non riapre Memantina 10 mg. Costo 15 euro se forzato.",
+          "normalFinding": "MMSE 28-30/30, orientamento e attenzione conservati.",
           "isAbnormal": true,
           "price": 15
         },
         "rx-torace": {
-          "finding": "Addensamento. Costo 25 euro.",
-          "normalFinding": "Addensamento. Costo 25 euro.",
+          "finding": "Addensamento.",
+          "normalFinding": "Radiografia del torace senza consolidamenti né versamento.",
           "isAbnormal": true,
           "price": 25
         },
         "pcr-pct": {
-          "finding": "PCR 10 mg/dL. Costo 28 euro.",
-          "normalFinding": "PCR 10 mg/dL. Costo 28 euro.",
+          "finding": "PCR 10 mg/dL.",
+          "normalFinding": "PCR sotto 5 mg/L e procalcitonina sotto 0,1 ng/mL.",
           "isAbnormal": true,
           "price": 28
         },
         "tc-encefalo": {
-          "finding": "Sottotipo noto, nessun segno nuovo. Costo 70 euro.",
-          "normalFinding": "Sottotipo noto, nessun segno nuovo. Costo 70 euro.",
+          "finding": "Sottotipo noto, nessun segno nuovo.",
+          "normalFinding": "TC encefalo senza emorragia, ischemia acuta o effetto massa.",
           "isAbnormal": false,
           "price": 70
         },
         "densitometria-ossea": {
-          "finding": "Non indicata. Costo 35 euro.",
-          "normalFinding": "Non indicata. Costo 35 euro.",
+          "finding": "Non indicata.",
+          "normalFinding": "MOC con T-score del collo femorale superiore a -1,0.",
           "isAbnormal": false,
           "price": 35
         }

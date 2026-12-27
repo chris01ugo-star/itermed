@@ -19,32 +19,32 @@
     "advancedExams": {
       "values": {
         "amilasi-lipasi": {
-          "finding": "Amilasemia e Lipasemia nel contesto di Pancreatite acuta severa — imaging tardivo e supporto IAP/APA (GASTRO-018). Tachicardia, febbre, dolore addominale severo, sensibilità addominale, segni di stress.",
-          "normalFinding": "Amilasemia e Lipasemia nel contesto di Pancreatite acuta severa — imaging tardivo e supporto IAP/APA (GASTRO-018). Tachicardia, febbre, dolore addominale severo, sensibilità addominale, segni di stress.",
+          "finding": "Lipasi 2.100 U/L, amilasi 1.150 U/L. Pancreatite acuta biochimica.",
+          "normalFinding": "Lipasi sotto 60 U/L e amilasi sotto 100 U/L.",
           "isAbnormal": true,
           "price": 9
         },
         "lattati": {
-          "finding": "Acido lattico (Lattati) nel contesto di Pancreatite acuta severa — imaging tardivo e supporto IAP/APA (GASTRO-018). Tachicardia, febbre, dolore addominale severo, sensibilità addominale, segni di stress.",
-          "normalFinding": "Acido lattico (Lattati) nel contesto di Pancreatite acuta severa — imaging tardivo e supporto IAP/APA (GASTRO-018). Tachicardia, febbre, dolore addominale severo, sensibilità addominale, segni di stress.",
+          "finding": "Lattato 4,2 mmol/L. Ipoperfusione, da correggere con fluidi prima di ogni imaging tardivo.",
+          "normalFinding": "Lattato arterioso sotto 2 mmol/L.",
           "isAbnormal": true,
           "price": 7
         },
         "tc": {
-          "finding": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc) nel contesto di Pancreatite acuta severa — imaging tardivo e supporto IAP/APA (GASTRO-018). Tachicardia, febbre, dolore addominale severo, sensibilità addominale, segni di stress.",
-          "normalFinding": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc) nel contesto di Pancreatite acuta severa — imaging tardivo e supporto IAP/APA (GASTRO-018). Tachicardia, febbre, dolore addominale severo, sensibilità addominale, segni di stress.",
+          "finding": "TC con contrasto dopo 72 ore: necrosi pancreatica sotto il 30%, raccolte peripancreatiche acute, nessuna aria.",
+          "normalFinding": "TC senza raccolte, masse o aria libera.",
           "isAbnormal": true,
           "price": 180
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf.",
+          "finding": "PET-TC non indicata nella pancreatite acuta severa: non sostituisce lattati e TC tardiva.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 900
         },
         "colonscopia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf.",
+          "finding": "Colonscopia non pertinente al dolore pancreatico: colon indenne.",
+          "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": false,
           "price": 120
         }
@@ -56,31 +56,36 @@
       "context": "Reparto di Gastroenterologia"
     },
     "physicalExam": {
-      "finding": "R. presenta dolore addominale severo, segni di tachicardia e febbre. L'esame fisico rivela una sensibilità addominale diffusa, specialmente nella regione epigastrica."
+      "finding": "Il paziente presenta dolore addominale severo, tachicardia, febbre e respiro corto. L'esame fisico rivela una sensibilità addominale diffusa, specialmente nella regione epigastrica."
     },
     "amilasi-lipasi": {
-      "finding": "Amilasemia e Lipasemia nel contesto di Pancreatite acuta severa — imaging tardivo e supporto IAP/APA (GASTRO-018). Tachicardia, febbre, dolore addominale severo, sensibilità addominale, segni di stress.",
-      "isAbnormal": true
+      "finding": "Lipasi 2.100 U/L, amilasi 1.150 U/L. Pancreatite acuta biochimica.",
+      "isAbnormal": true,
+      "normalFinding": "Lipasi sotto 60 U/L e amilasi sotto 100 U/L."
     },
     "lattati": {
-      "finding": "Acido lattico (Lattati) nel contesto di Pancreatite acuta severa — imaging tardivo e supporto IAP/APA (GASTRO-018). Tachicardia, febbre, dolore addominale severo, sensibilità addominale, segni di stress.",
-      "isAbnormal": true
+      "finding": "Lattato 4,2 mmol/L. Ipoperfusione, da correggere con fluidi prima di ogni imaging tardivo.",
+      "isAbnormal": true,
+      "normalFinding": "Lattato arterioso sotto 2 mmol/L."
     },
     "tc": {
-      "finding": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc) nel contesto di Pancreatite acuta severa — imaging tardivo e supporto IAP/APA (GASTRO-018). Tachicardia, febbre, dolore addominale severo, sensibilità addominale, segni di stress.",
-      "isAbnormal": true
+      "finding": "TC con contrasto dopo 72 ore: necrosi pancreatica sotto il 30%, raccolte peripancreatiche acute, nessuna aria.",
+      "isAbnormal": true,
+      "normalFinding": "TC senza raccolte, masse o aria libera."
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "PET-TC non indicata nella pancreatite acuta severa: non sostituisce lattati e TC tardiva.",
+      "isAbnormal": false,
+      "normalFinding": "PET-TC senza accumuli patologici di FDG."
     },
     "colonscopia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "Colonscopia non pertinente al dolore pancreatico: colon indenne.",
+      "isAbnormal": false,
+      "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
     }
   },
   "correctSolution": "Pancreatite severa: niente TC prima di 72-96 ore se la diagnosi è nota, niente antibiotico profilattico, nutrizione enterale se serve un supporto, intervento sulla necrosi infetta rinviato se possibile ad almeno 4 settimane, centro specialistico. Il drenaggio percutaneo o endoscopico viene prima della necrosectomia.",
-  "patientPrompt": "Mi chiamo R., ho 51 anni e oggi sono venuto qui per un forte dolore all'addome. Ho pensato fosse solo una colica, ma il dolore è davvero intenso. Ho mangiato cibi grassi recentemente e mi sento molto ansioso. Non voglio rimanere in ospedale, penso che sia esagerato. Non ho nessuno qui con me e mi sento un po' perso. A volte ho difficoltà a capire cosa mi dicono i medici, e questo mi fa sentire ancora più stressato.",
+  "patientPrompt": "Mi chiamo R., ho 51 anni e oggi sono venuto qui per un forte dolore all'addome e il fiato corto. Ho pensato fosse solo una colica, ma il dolore è davvero intenso. Ho mangiato cibi grassi recentemente e mi sento molto ansioso. Non voglio rimanere in ospedale, penso che sia esagerato. Non ho nessuno qui con me e mi sento un po' perso. A volte ho difficoltà a capire cosa mi dicono i medici, e questo mi fa sentire ancora più stressato.",
   "id": "GASTRO-018",
   "code": "GASTRO-018",
   "specialty": "gastroenterologia",
@@ -91,8 +96,8 @@
   "setting": "REPARTO",
   "guidelineRef": "IAP_APA_Acute_Pancreatitis_Guidelines.pdf",
   "diagnosis": "Pancreatite acuta severa",
-  "pastMedicalHistory": "R. ha una storia di gastrite e occasionali episodi di indigestione, ma non ha mai avuto problemi gravi di salute. Non segue regolarmente controlli medici e tende a trascurare i sintomi.",
-  "presentation": "R., 51 anni, ha dolore addominale forte, battito accelerato e febbre. Dice che è solo una colica e vorrebbe non restare. È ansioso.",
+  "pastMedicalHistory": "Il paziente ha una storia di gastrite e occasionali episodi di indigestione, ma non ha mai avuto problemi gravi di salute. Non segue regolarmente controlli medici e tende a trascurare i sintomi.",
+  "presentation": "R., 51 anni, ha dolore addominale forte, battito accelerato, febbre e respiro corto. Dice che è solo una colica e vorrebbe non restare. È ansioso.",
   "redHerrings": [
     "R. ha recentemente avuto un episodio di indigestione.",
     "R. riferisce di aver avuto una leggera febbre nei giorni precedenti, ma non la considera significativa.",
@@ -187,7 +192,7 @@
     }
   ],
   "physicalExam": {
-    "summary": "R. presenta dolore addominale severo, segni di tachicardia e febbre. L'esame fisico rivela una sensibilità addominale diffusa, specialmente nella regione epigastrica."
+    "summary": "Il paziente presenta dolore addominale severo, tachicardia, febbre e respiro corto. L'esame fisico rivela una sensibilità addominale diffusa, specialmente nella regione epigastrica."
   },
   "goldPathNarrative": "1) Severità e SIRS. 2) TC non prima di 72-96 ore. 3) Niente antibiotico profilattico. 4) Nutrizione enterale. 5) Centro specialistico. 6) Intervento non prima di 4 settimane se la necrosi può diventare capsulata. 7) Consenso o urgenza.",
   "escCitations": [
@@ -232,21 +237,21 @@
     {
       "examId": "amilasi-lipasi",
       "name": "Amilasemia e Lipasemia",
-      "finding": "Amilasemia e Lipasemia nel contesto di Pancreatite acuta severa — imaging tardivo e supporto IAP/APA (GASTRO-018). Tachicardia, febbre, dolore addominale severo, sensibilità addominale, segni di stress.",
+      "finding": "Lipasi 2.100 U/L, amilasi 1.150 U/L. Pancreatite acuta biochimica.",
       "isAbnormal": true,
       "priceEuro": 9
     },
     {
       "examId": "lattati",
       "name": "Acido lattico (Lattati)",
-      "finding": "Acido lattico (Lattati) nel contesto di Pancreatite acuta severa — imaging tardivo e supporto IAP/APA (GASTRO-018). Tachicardia, febbre, dolore addominale severo, sensibilità addominale, segni di stress.",
+      "finding": "Lattato 4,2 mmol/L. Ipoperfusione, da correggere con fluidi prima di ogni imaging tardivo.",
       "isAbnormal": true,
       "priceEuro": 7
     },
     {
       "examId": "tc",
       "name": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc)",
-      "finding": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc) nel contesto di Pancreatite acuta severa — imaging tardivo e supporto IAP/APA (GASTRO-018). Tachicardia, febbre, dolore addominale severo, sensibilità addominale, segni di stress.",
+      "finding": "TC con contrasto dopo 72 ore: necrosi pancreatica sotto il 30%, raccolte peripancreatiche acute, nessuna aria.",
       "isAbnormal": true,
       "priceEuro": 180
     }
@@ -255,7 +260,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf.",
+      "finding": "PET-TC non indicata nella pancreatite acuta severa: non sostituisce lattati e TC tardiva.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,
@@ -264,7 +269,7 @@
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf.",
+      "finding": "Colonscopia non pertinente al dolore pancreatico: colon indenne.",
       "isAbnormal": false,
       "priceEuro": 120,
       "inappropriate": true,

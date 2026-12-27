@@ -19,32 +19,32 @@
     "advancedExams": {
       "values": {
         "emocromo": {
-          "finding": "Emocromo completo con formula nel contesto di Colecistite acuta — diagnosi e grading Tokyo Guidelines TG18 (GASTRO-014). Leucocitosi, aumento degli enzimi epatici, segni ecografici di colecistite (parete ispessita, presenza di calcoli).",
-          "normalFinding": "Emocromo completo con formula nel contesto di Colecistite acuta — diagnosi e grading Tokyo Guidelines TG18 (GASTRO-014). Leucocitosi, aumento degli enzimi epatici, segni ecografici di colecistite (parete ispessita, presenza di calcoli).",
+          "finding": "Hb 14,0 g/dL, leucociti 14.800/mmc con neutrofilia, piastrine 270.000/mmc. Leucocitosi da flogosi.",
+          "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
           "isAbnormal": true,
           "price": 4.5
         },
         "enzimi-epatici": {
-          "finding": "Indici di citolisi e colestasi (AST, ALT, GGT, FA) nel contesto di Colecistite acuta — diagnosi e grading Tokyo Guidelines TG18 (GASTRO-014). Leucocitosi, aumento degli enzimi epatici, segni ecografici di colecistite (parete ispessita, presenza di calcoli).",
-          "normalFinding": "Indici di citolisi e colestasi (AST, ALT, GGT, FA) nel contesto di Colecistite acuta — diagnosi e grading Tokyo Guidelines TG18 (GASTRO-014). Leucocitosi, aumento degli enzimi epatici, segni ecografici di colecistite (parete ispessita, presenza di calcoli).",
+          "finding": "AST 48 U/L, ALT 62 U/L, GGT 88 U/L, ALP 156 U/L, bilirubina 1,4 mg/dL. Colestasi lieve.",
+          "normalFinding": "AST 10-35 U/L, ALT 10-40 U/L, GGT 8-40 U/L, ALP 40-130 U/L.",
           "isAbnormal": true,
           "price": 10
         },
         "ecografia": {
-          "finding": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica) nel contesto di Colecistite acuta — diagnosi e grading Tokyo Guidelines TG18 (GASTRO-014). Leucocitosi, aumento degli enzimi epatici, segni ecografici di colecistite (parete ispessita, presenza di calcoli).",
-          "normalFinding": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica) nel contesto di Colecistite acuta — diagnosi e grading Tokyo Guidelines TG18 (GASTRO-014). Leucocitosi, aumento degli enzimi epatici, segni ecografici di colecistite (parete ispessita, presenza di calcoli).",
+          "finding": "Colecisti a parete 5 mm, calcoli, Murphy ecografico, falda pericolecistica. Vie biliari non dilatate.",
+          "normalFinding": "Fegato, vie biliari, colecisti e pancreas senza dilatazioni né raccolte.",
           "isAbnormal": true,
           "price": 35
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Tokyo_Guidelines_TG18_Cholecystitis.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Tokyo_Guidelines_TG18_Cholecystitis.pdf.",
+          "finding": "PET-TC non diagnostica una colecistite acuta: l'ecografia resta il primo esame.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 900
         },
         "colonscopia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Tokyo_Guidelines_TG18_Cholecystitis.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Tokyo_Guidelines_TG18_Cholecystitis.pdf.",
+          "finding": "Colonscopia non pertinente al dolore in ipocondrio destro: colon indenne.",
+          "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": false,
           "price": 120
         }
@@ -60,24 +60,29 @@
       "finding": "Dolore palpatorio nell'ipocondrio destro, segno di Murphy positivo, lieve rigidità addominale."
     },
     "emocromo": {
-      "finding": "Emocromo completo con formula nel contesto di Colecistite acuta — diagnosi e grading Tokyo Guidelines TG18 (GASTRO-014). Leucocitosi, aumento degli enzimi epatici, segni ecografici di colecistite (parete ispessita, presenza di calcoli).",
-      "isAbnormal": true
+      "finding": "Hb 14,0 g/dL, leucociti 14.800/mmc con neutrofilia, piastrine 270.000/mmc. Leucocitosi da flogosi.",
+      "isAbnormal": true,
+      "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc."
     },
     "enzimi-epatici": {
-      "finding": "Indici di citolisi e colestasi (AST, ALT, GGT, FA) nel contesto di Colecistite acuta — diagnosi e grading Tokyo Guidelines TG18 (GASTRO-014). Leucocitosi, aumento degli enzimi epatici, segni ecografici di colecistite (parete ispessita, presenza di calcoli).",
-      "isAbnormal": true
+      "finding": "AST 48 U/L, ALT 62 U/L, GGT 88 U/L, ALP 156 U/L, bilirubina 1,4 mg/dL. Colestasi lieve.",
+      "isAbnormal": true,
+      "normalFinding": "AST 10-35 U/L, ALT 10-40 U/L, GGT 8-40 U/L, ALP 40-130 U/L."
     },
     "ecografia": {
-      "finding": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica) nel contesto di Colecistite acuta — diagnosi e grading Tokyo Guidelines TG18 (GASTRO-014). Leucocitosi, aumento degli enzimi epatici, segni ecografici di colecistite (parete ispessita, presenza di calcoli).",
-      "isAbnormal": true
+      "finding": "Colecisti a parete 5 mm, calcoli, Murphy ecografico, falda pericolecistica. Vie biliari non dilatate.",
+      "isAbnormal": true,
+      "normalFinding": "Fegato, vie biliari, colecisti e pancreas senza dilatazioni né raccolte."
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Tokyo_Guidelines_TG18_Cholecystitis.pdf.",
-      "isAbnormal": false
+      "finding": "PET-TC non diagnostica una colecistite acuta: l'ecografia resta il primo esame.",
+      "isAbnormal": false,
+      "normalFinding": "PET-TC senza accumuli patologici di FDG."
     },
     "colonscopia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Tokyo_Guidelines_TG18_Cholecystitis.pdf.",
-      "isAbnormal": false
+      "finding": "Colonscopia non pertinente al dolore in ipocondrio destro: colon indenne.",
+      "isAbnormal": false,
+      "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
     }
   },
   "correctSolution": "Colecistite: appena la diagnosi è fatta, liquidi, digiuno, analgesia endovena e antimicrobico a dose piena. L'ecografia viene prima di TC e risonanza. Colecistectomia laparoscopica urgente o precoce secondo gravità e rischio, con consenso. Se il centro non può farla, si trasferisce.",
@@ -233,21 +238,21 @@
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
-      "finding": "Emocromo completo con formula nel contesto di Colecistite acuta — diagnosi e grading Tokyo Guidelines TG18 (GASTRO-014). Leucocitosi, aumento degli enzimi epatici, segni ecografici di colecistite (parete ispessita, presenza di calcoli).",
+      "finding": "Hb 14,0 g/dL, leucociti 14.800/mmc con neutrofilia, piastrine 270.000/mmc. Leucocitosi da flogosi.",
       "isAbnormal": true,
       "priceEuro": 4.5
     },
     {
       "examId": "enzimi-epatici",
       "name": "Indici di citolisi e colestasi (AST, ALT, GGT, FA)",
-      "finding": "Indici di citolisi e colestasi (AST, ALT, GGT, FA) nel contesto di Colecistite acuta — diagnosi e grading Tokyo Guidelines TG18 (GASTRO-014). Leucocitosi, aumento degli enzimi epatici, segni ecografici di colecistite (parete ispessita, presenza di calcoli).",
+      "finding": "AST 48 U/L, ALT 62 U/L, GGT 88 U/L, ALP 156 U/L, bilirubina 1,4 mg/dL. Colestasi lieve.",
       "isAbnormal": true,
       "priceEuro": 10
     },
     {
       "examId": "ecografia",
       "name": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica)",
-      "finding": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica) nel contesto di Colecistite acuta — diagnosi e grading Tokyo Guidelines TG18 (GASTRO-014). Leucocitosi, aumento degli enzimi epatici, segni ecografici di colecistite (parete ispessita, presenza di calcoli).",
+      "finding": "Colecisti a parete 5 mm, calcoli, Murphy ecografico, falda pericolecistica. Vie biliari non dilatate.",
       "isAbnormal": true,
       "priceEuro": 35
     }
@@ -256,7 +261,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Tokyo_Guidelines_TG18_Cholecystitis.pdf.",
+      "finding": "PET-TC non diagnostica una colecistite acuta: l'ecografia resta il primo esame.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,
@@ -265,7 +270,7 @@
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Tokyo_Guidelines_TG18_Cholecystitis.pdf.",
+      "finding": "Colonscopia non pertinente al dolore in ipocondrio destro: colon indenne.",
       "isAbnormal": false,
       "priceEuro": 120,
       "inappropriate": true,

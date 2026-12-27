@@ -1,6 +1,6 @@
 {
   "title": "Paziente con persistenza di sintomi dopo eradicazione fallita",
-  "description": "E. si presenta con sintomi gastrointestinali persistenti e una storia di fallimento della terapia per H. pylori. È ansiosa riguardo alla sua condizione e ha dubbi sulla competenza del medico.",
+  "description": "La paziente si presenta con sintomi gastrointestinali persistenti e una storia di fallimento della terapia per H. pylori. È ansiosa riguardo alla sua condizione e ha dubbi sulla competenza del medico.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "egds",
@@ -18,26 +18,26 @@
     "advancedExams": {
       "values": {
         "egds": {
-          "finding": "Esofagogastroduodenoscopia (EGDS) nel contesto di H. pylori after failed eradication — Maastricht VI rescue (GASTRO-027). Nessuna anomalia significativa all'esame fisico, ma sintomi gastrointestinali persistenti.",
-          "normalFinding": "Esofagogastroduodenoscopia (EGDS) nel contesto di H. pylori after failed eradication — Maastricht VI rescue (GASTRO-027). Nessuna anomalia significativa all'esame fisico, ma sintomi gastrointestinali persistenti.",
+          "finding": "Gastrite antrale persistente. Test rapido all'ureasi ancora positivo dopo due cicli.",
+          "normalFinding": "Esofago, stomaco e duodeno senza lesioni sanguinanti, ulcere o varici.",
           "isAbnormal": true,
           "price": 90
         },
         "biopsia": {
-          "finding": "Biopsia (osteomidollare o tissutale mirata) nel contesto di H. pylori after failed eradication — Maastricht VI rescue (GASTRO-027). Nessuna anomalia significativa all'esame fisico, ma sintomi gastrointestinali persistenti.",
-          "normalFinding": "Biopsia (osteomidollare o tissutale mirata) nel contesto di H. pylori after failed eradication — Maastricht VI rescue (GASTRO-027). Nessuna anomalia significativa all'esame fisico, ma sintomi gastrointestinali persistenti.",
+          "finding": "Helicobacter pylori ancora presente. Coltura con resistenza a claritromicina. Nessuna displasia.",
+          "normalFinding": "Frammenti bioptici senza displasia, neoplasia o microrganismi.",
           "isAbnormal": true,
           "price": 80
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Maastricht_VI_H_Pylori_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Maastricht_VI_H_Pylori_Guidelines.pdf.",
+          "finding": "PET-TC non verifica l'eradicazione: servono biopsia o breath test, non il tracciante.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 900
         },
         "colonscopia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Maastricht_VI_H_Pylori_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Maastricht_VI_H_Pylori_Guidelines.pdf.",
+          "finding": "Colonscopia non indicata per la persistenza di dispepsia da H. pylori: colon indenne.",
+          "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": false,
           "price": 120
         }
@@ -53,20 +53,24 @@
       "finding": "Esame fisico nei limiti della norma, senza segni di anemia o disidratazione."
     },
     "egds": {
-      "finding": "Esofagogastroduodenoscopia (EGDS) nel contesto di H. pylori after failed eradication — Maastricht VI rescue (GASTRO-027). Nessuna anomalia significativa all'esame fisico, ma sintomi gastrointestinali persistenti.",
-      "isAbnormal": true
+      "finding": "Gastrite antrale persistente. Test rapido all'ureasi ancora positivo dopo due cicli.",
+      "isAbnormal": true,
+      "normalFinding": "Esofago, stomaco e duodeno senza lesioni sanguinanti, ulcere o varici."
     },
     "biopsia": {
-      "finding": "Biopsia (osteomidollare o tissutale mirata) nel contesto di H. pylori after failed eradication — Maastricht VI rescue (GASTRO-027). Nessuna anomalia significativa all'esame fisico, ma sintomi gastrointestinali persistenti.",
-      "isAbnormal": true
+      "finding": "Helicobacter pylori ancora presente. Coltura con resistenza a claritromicina. Nessuna displasia.",
+      "isAbnormal": true,
+      "normalFinding": "Frammenti bioptici senza displasia, neoplasia o microrganismi."
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Maastricht_VI_H_Pylori_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "PET-TC non verifica l'eradicazione: servono biopsia o breath test, non il tracciante.",
+      "isAbnormal": false,
+      "normalFinding": "PET-TC senza accumuli patologici di FDG."
     },
     "colonscopia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Maastricht_VI_H_Pylori_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "Colonscopia non indicata per la persistenza di dispepsia da H. pylori: colon indenne.",
+      "isAbnormal": false,
+      "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
     }
   },
   "correctSolution": "Fallimento della triplice con claritromicina: seconda linea con quadruplice con bismuto, oppure schema con fluorochinolone, oppure duplice ad alto dosaggio con IPP e amoxicillina. Il controllo con breath test si fa a 4-6 settimane, senza antibiotici né bismuto e con IPP sospeso da 14 giorni.",
@@ -221,14 +225,14 @@
     {
       "examId": "egds",
       "name": "Esofagogastroduodenoscopia (EGDS)",
-      "finding": "Esofagogastroduodenoscopia (EGDS) nel contesto di H. pylori after failed eradication — Maastricht VI rescue (GASTRO-027). Nessuna anomalia significativa all'esame fisico, ma sintomi gastrointestinali persistenti.",
+      "finding": "Gastrite antrale persistente. Test rapido all'ureasi ancora positivo dopo due cicli.",
       "isAbnormal": true,
       "priceEuro": 90
     },
     {
       "examId": "biopsia",
       "name": "Biopsia (osteomidollare o tissutale mirata)",
-      "finding": "Biopsia (osteomidollare o tissutale mirata) nel contesto di H. pylori after failed eradication — Maastricht VI rescue (GASTRO-027). Nessuna anomalia significativa all'esame fisico, ma sintomi gastrointestinali persistenti.",
+      "finding": "Helicobacter pylori ancora presente. Coltura con resistenza a claritromicina. Nessuna displasia.",
       "isAbnormal": true,
       "priceEuro": 80
     }
@@ -237,7 +241,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Maastricht_VI_H_Pylori_Guidelines.pdf.",
+      "finding": "PET-TC non verifica l'eradicazione: servono biopsia o breath test, non il tracciante.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,
@@ -246,7 +250,7 @@
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Maastricht_VI_H_Pylori_Guidelines.pdf.",
+      "finding": "Colonscopia non indicata per la persistenza di dispepsia da H. pylori: colon indenne.",
       "isAbnormal": false,
       "priceEuro": 120,
       "inappropriate": true,

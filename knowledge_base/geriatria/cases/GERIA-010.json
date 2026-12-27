@@ -13,7 +13,7 @@
   "guidelineRef": "Bellelli SIMG 2020; Legge 219/2017 art. 2; criteri di Beers",
   "diagnosis": "Delirium ipoattivo da polmonite e anticolinergico, non terminalità. Non si seda e non si fa una TC encefalo.",
   "pastMedicalHistory": "Scompenso lieve, demenza vascolare lieve nota da anni con sottotipo già chiaro. Ossibutinina. Nessuna DAT e nessuna pianificazione scritta di rinuncia alle cure delle infezioni. Vive in RSA.",
-  "presentation": "C.D., 90 anni, in reparto, apre gli occhi se chiamata e poi si riaddormenta. Ha febbre. Non è aggressiva. La nipote chiede se è la fine.",
+  "presentation": "C.D., 90 anni, in reparto, apre gli occhi se chiamata e poi si riaddormenta. Ha febbre e dispnea. Non è aggressiva. La nipote chiede se è la fine.",
   "redHerrings": [
     "La sonnolenza sembra terminalità da non trattare.",
     "Sembra anche un motivo per sedarla.",
@@ -21,7 +21,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "ROLEPLAY. Sei C.D., 90 anni. Rispondi a monosillabi, ti riaddormenti, se ti chiamano dici «sono stanca». Non sei aggressiva. Tua nipote chiede se è la fine. Se il medico spiega febbre e pastiglia della vescica, la nipote accetta le cure. Se propongono gocce per farla stare zitta, la nipote si allarma. Non nominare delirium.",
+  "patientPrompt": "ROLEPLAY. Sei C.D., 90 anni. Hai la febbre e fai fatica a respirare. Rispondi a monosillabi, ti riaddormenti, se ti chiamano dici «sono stanca». Non sei aggressiva. Tua nipote chiede se è la fine. Se il medico spiega febbre e pastiglia della vescica, la nipote accetta le cure. Se propongono gocce per farla stare zitta, la nipote si allarma. Non nominare delirium.",
   "correctSolution": "4AT compatibile con delirium, VMD, MMSE non diagnostico oggi, RX e PCR, sospendere l'ossibutinina, antibiotico. Niente Aloperidolo 2 mg/ml gocce, niente Quetiapina 25 mg, niente TC. Non dichiararla terminale saltando la polmonite.",
   "goldStandardPath": [
     "anamnesi-ipo",
@@ -109,7 +109,7 @@
     {
       "examId": "valutazione-geriatrica",
       "name": "Valutazione Multidimensionale Geriatrica (ADL/IADL/MNA)",
-      "finding": "ADL dipendenti nell'acuto, MNA 16, demenza vascolare lieve di base. Costo 25 euro.",
+      "finding": "ADL dipendenti nell'acuto, MNA 16, demenza vascolare lieve di base.",
       "isAbnormal": true,
       "priceEuro": 25
     },
@@ -123,14 +123,14 @@
     {
       "examId": "rx-torace",
       "name": "RX torace",
-      "finding": "Addensamento basale. Costo 25 euro.",
+      "finding": "Addensamento basale.",
       "isAbnormal": true,
       "priceEuro": 25
     },
     {
       "examId": "pcr-pct",
       "name": "PCR",
-      "finding": "PCR 12 mg/dL. Costo 28 euro.",
+      "finding": "PCR 12 mg/dL.",
       "isAbnormal": true,
       "priceEuro": 28
     }
@@ -139,7 +139,7 @@
     {
       "examId": "tc-encefalo",
       "name": "TC Encefalo senza m.d.c.",
-      "finding": "Sottotipo vascolare già noto, nessun segno focale nuovo, nessuna caduta. Costo 70 euro.",
+      "finding": "Sottotipo vascolare già noto, nessun segno focale nuovo, nessuna caduta.",
       "isAbnormal": false,
       "priceEuro": 70,
       "wasteRationale": "La TC non sostituisce la cura della polmonite.",
@@ -148,7 +148,7 @@
     {
       "examId": "densitometria-ossea",
       "name": "Densitometria Ossea (MOC)",
-      "finding": "Non indicata in questo turno. Costo 35 euro.",
+      "finding": "Non indicata in questo turno.",
       "isAbnormal": false,
       "priceEuro": 35,
       "wasteRationale": "La densitometria non spiega la sonnolenza.",
@@ -197,38 +197,38 @@
     "advancedExams": {
       "values": {
         "valutazione-geriatrica": {
-          "finding": "ADL dipendenti nell'acuto, MNA 16, demenza vascolare lieve di base. Costo 25 euro.",
-          "normalFinding": "ADL dipendenti nell'acuto, MNA 16, demenza vascolare lieve di base. Costo 25 euro.",
+          "finding": "ADL dipendenti nell'acuto, MNA 16, demenza vascolare lieve di base.",
+          "normalFinding": "ADL 6/6, IADL conservate, MNA sopra 24, rischio cadute basso.",
           "isAbnormal": true,
           "price": 25
         },
         "mmse": {
           "finding": "Non completabile per ipoallerta. Non si usa questo numero per cambiare la terapia antidemenza. Costo 15 euro se forzato.",
-          "normalFinding": "Non completabile per ipoallerta. Non si usa questo numero per cambiare la terapia antidemenza. Costo 15 euro se forzato.",
+          "normalFinding": "MMSE 28-30/30, orientamento e attenzione conservati.",
           "isAbnormal": true,
           "price": 15
         },
         "rx-torace": {
-          "finding": "Addensamento basale. Costo 25 euro.",
-          "normalFinding": "Addensamento basale. Costo 25 euro.",
+          "finding": "Addensamento basale.",
+          "normalFinding": "Radiografia del torace senza consolidamenti né versamento.",
           "isAbnormal": true,
           "price": 25
         },
         "pcr-pct": {
-          "finding": "PCR 12 mg/dL. Costo 28 euro.",
-          "normalFinding": "PCR 12 mg/dL. Costo 28 euro.",
+          "finding": "PCR 12 mg/dL.",
+          "normalFinding": "PCR sotto 5 mg/L e procalcitonina sotto 0,1 ng/mL.",
           "isAbnormal": true,
           "price": 28
         },
         "tc-encefalo": {
-          "finding": "Sottotipo vascolare già noto, nessun segno focale nuovo, nessuna caduta. Costo 70 euro.",
-          "normalFinding": "Sottotipo vascolare già noto, nessun segno focale nuovo, nessuna caduta. Costo 70 euro.",
+          "finding": "Sottotipo vascolare già noto, nessun segno focale nuovo, nessuna caduta.",
+          "normalFinding": "TC encefalo senza emorragia, ischemia acuta o effetto massa.",
           "isAbnormal": false,
           "price": 70
         },
         "densitometria-ossea": {
-          "finding": "Non indicata in questo turno. Costo 35 euro.",
-          "normalFinding": "Non indicata in questo turno. Costo 35 euro.",
+          "finding": "Non indicata in questo turno.",
+          "normalFinding": "MOC con T-score del collo femorale superiore a -1,0.",
           "isAbnormal": false,
           "price": 35
         }

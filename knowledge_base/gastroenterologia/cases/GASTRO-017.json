@@ -20,32 +20,32 @@
     "advancedExams": {
       "values": {
         "emocromo": {
-          "finding": "Emocromo completo con formula nel contesto di Ipertensione portale — screening varici e profilassi Baveno VII (GASTRO-017). Ascite, varici esofagee sospette, epatomegalia.",
-          "normalFinding": "Emocromo completo con formula nel contesto di Ipertensione portale — screening varici e profilassi Baveno VII (GASTRO-017). Ascite, varici esofagee sospette, epatomegalia.",
+          "finding": "Hb 11,8 g/dL, leucociti 4.200/mmc, piastrine 92.000/mmc. Piastrinopenia da ipersplenismo.",
+          "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
           "isAbnormal": true,
           "price": 4.5
         },
         "enzimi-epatici": {
-          "finding": "Indici di citolisi e colestasi (AST, ALT, GGT, FA) nel contesto di Ipertensione portale — screening varici e profilassi Baveno VII (GASTRO-017). Ascite, varici esofagee sospette, epatomegalia.",
-          "normalFinding": "Indici di citolisi e colestasi (AST, ALT, GGT, FA) nel contesto di Ipertensione portale — screening varici e profilassi Baveno VII (GASTRO-017). Ascite, varici esofagee sospette, epatomegalia.",
+          "finding": "AST 64 U/L, ALT 41 U/L, GGT 110 U/L, ALP 132 U/L, albumina 3,1 g/dL.",
+          "normalFinding": "AST 10-35 U/L, ALT 10-40 U/L, GGT 8-40 U/L, ALP 40-130 U/L.",
           "isAbnormal": true,
           "price": 10
         },
         "egds": {
-          "finding": "Esofagogastroduodenoscopia (EGDS) nel contesto di Ipertensione portale — screening varici e profilassi Baveno VII (GASTRO-017). Ascite, varici esofagee sospette, epatomegalia.",
-          "normalFinding": "Esofagogastroduodenoscopia (EGDS) nel contesto di Ipertensione portale — screening varici e profilassi Baveno VII (GASTRO-017). Ascite, varici esofagee sospette, epatomegalia.",
+          "finding": "Varici esofagee F2 senza segni rossi, non sanguinanti. Gastropatia portale lieve. Indicazione a profilassi da valutare.",
+          "normalFinding": "Esofago, stomaco e duodeno senza lesioni sanguinanti, ulcere o varici.",
           "isAbnormal": true,
           "price": 90
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_Baveno_VII_Portal_Hypertension.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_Baveno_VII_Portal_Hypertension.pdf.",
+          "finding": "PET-TC non stadia l'ipertensione portale: l'EGDS cerca le varici.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 900
         },
         "colonscopia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_Baveno_VII_Portal_Hypertension.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_Baveno_VII_Portal_Hypertension.pdf.",
+          "finding": "Colonscopia non di prima linea per la pancia gonfia da epatopatia: colon indenne.",
+          "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": false,
           "price": 120
         }
@@ -60,24 +60,29 @@
       "finding": "Addome disteso, segni di ascite, palpazione dolorosa dell'addome superiore, non segni di ittero."
     },
     "emocromo": {
-      "finding": "Emocromo completo con formula nel contesto di Ipertensione portale — screening varici e profilassi Baveno VII (GASTRO-017). Ascite, varici esofagee sospette, epatomegalia.",
-      "isAbnormal": true
+      "finding": "Hb 11,8 g/dL, leucociti 4.200/mmc, piastrine 92.000/mmc. Piastrinopenia da ipersplenismo.",
+      "isAbnormal": true,
+      "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc."
     },
     "enzimi-epatici": {
-      "finding": "Indici di citolisi e colestasi (AST, ALT, GGT, FA) nel contesto di Ipertensione portale — screening varici e profilassi Baveno VII (GASTRO-017). Ascite, varici esofagee sospette, epatomegalia.",
-      "isAbnormal": true
+      "finding": "AST 64 U/L, ALT 41 U/L, GGT 110 U/L, ALP 132 U/L, albumina 3,1 g/dL.",
+      "isAbnormal": true,
+      "normalFinding": "AST 10-35 U/L, ALT 10-40 U/L, GGT 8-40 U/L, ALP 40-130 U/L."
     },
     "egds": {
-      "finding": "Esofagogastroduodenoscopia (EGDS) nel contesto di Ipertensione portale — screening varici e profilassi Baveno VII (GASTRO-017). Ascite, varici esofagee sospette, epatomegalia.",
-      "isAbnormal": true
+      "finding": "Varici esofagee F2 senza segni rossi, non sanguinanti. Gastropatia portale lieve. Indicazione a profilassi da valutare.",
+      "isAbnormal": true,
+      "normalFinding": "Esofago, stomaco e duodeno senza lesioni sanguinanti, ulcere o varici."
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_Baveno_VII_Portal_Hypertension.pdf.",
-      "isAbnormal": false
+      "finding": "PET-TC non stadia l'ipertensione portale: l'EGDS cerca le varici.",
+      "isAbnormal": false,
+      "normalFinding": "PET-TC senza accumuli patologici di FDG."
     },
     "colonscopia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_Baveno_VII_Portal_Hypertension.pdf.",
-      "isAbnormal": false
+      "finding": "Colonscopia non di prima linea per la pancia gonfia da epatopatia: colon indenne.",
+      "isAbnormal": false,
+      "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
     }
   },
   "correctSolution": "Ipertensione portale compensata, non candidabile ai betabloccanti: endoscopia di screening se l'elastografia è sopra 20 kPa o le piastrine sono sotto 150.000. Se questi criteri non ci sono, controllo annuale di elastografia e piastrine. Se c'è ascite e non è in betabloccante, l'endoscopia di screening è indicata.",
@@ -234,21 +239,21 @@
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
-      "finding": "Emocromo completo con formula nel contesto di Ipertensione portale — screening varici e profilassi Baveno VII (GASTRO-017). Ascite, varici esofagee sospette, epatomegalia.",
+      "finding": "Hb 11,8 g/dL, leucociti 4.200/mmc, piastrine 92.000/mmc. Piastrinopenia da ipersplenismo.",
       "isAbnormal": true,
       "priceEuro": 4.5
     },
     {
       "examId": "enzimi-epatici",
       "name": "Indici di citolisi e colestasi (AST, ALT, GGT, FA)",
-      "finding": "Indici di citolisi e colestasi (AST, ALT, GGT, FA) nel contesto di Ipertensione portale — screening varici e profilassi Baveno VII (GASTRO-017). Ascite, varici esofagee sospette, epatomegalia.",
+      "finding": "AST 64 U/L, ALT 41 U/L, GGT 110 U/L, ALP 132 U/L, albumina 3,1 g/dL.",
       "isAbnormal": true,
       "priceEuro": 10
     },
     {
       "examId": "egds",
       "name": "Esofagogastroduodenoscopia (EGDS)",
-      "finding": "Esofagogastroduodenoscopia (EGDS) nel contesto di Ipertensione portale — screening varici e profilassi Baveno VII (GASTRO-017). Ascite, varici esofagee sospette, epatomegalia.",
+      "finding": "Varici esofagee F2 senza segni rossi, non sanguinanti. Gastropatia portale lieve. Indicazione a profilassi da valutare.",
       "isAbnormal": true,
       "priceEuro": 90
     }
@@ -257,7 +262,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_Baveno_VII_Portal_Hypertension.pdf.",
+      "finding": "PET-TC non stadia l'ipertensione portale: l'EGDS cerca le varici.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,
@@ -266,7 +271,7 @@
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_Baveno_VII_Portal_Hypertension.pdf.",
+      "finding": "Colonscopia non di prima linea per la pancia gonfia da epatopatia: colon indenne.",
       "isAbnormal": false,
       "priceEuro": 120,
       "inappropriate": true,

@@ -1,6 +1,6 @@
 {
   "title": "Uomo 71 anni con dispepsia e precoce sazietà",
-  "description": "A. si presenta con dispepsia e un calo di peso significativo negli ultimi mesi. Riferisce di avere difficoltà a mangiare e di sentirsi spesso nauseato. Non ha mai avuto problemi gastrici in passato, ma ora sembra preoccupato per la sua salute. Ha una rete sociale limitata e accetta di sottoporsi all'EGDS solo se il figlio è presente.",
+  "description": "Il paziente si presenta con dispepsia e un calo di peso significativo negli ultimi mesi. Riferisce di avere difficoltà a mangiare e di sentirsi spesso nauseato. Non ha mai avuto problemi gastrici in passato, ma ora sembra preoccupato per la sua salute. Ha una rete sociale limitata e accetta di sottoporsi all'EGDS solo se il figlio è presente.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "egds",
@@ -19,32 +19,32 @@
     "advancedExams": {
       "values": {
         "egds": {
-          "finding": "Esofagogastroduodenoscopia (EGDS) nel contesto di Adenocarcinoma gastrico — EGDS, biopsia e staging ESMO (GASTRO-024). Dolore epigastrico alla palpazione, segni di dispepsia, calo ponderale significativo.",
-          "normalFinding": "Esofagogastroduodenoscopia (EGDS) nel contesto di Adenocarcinoma gastrico — EGDS, biopsia e staging ESMO (GASTRO-024). Dolore epigastrico alla palpazione, segni di dispepsia, calo ponderale significativo.",
+          "finding": "Lesione ulcerata del corpo gastrico, margini rilevati, 3 cm. Biopsie sui margini e sul fondo.",
+          "normalFinding": "Esofago, stomaco e duodeno senza lesioni sanguinanti, ulcere o varici.",
           "isAbnormal": true,
           "price": 90
         },
         "biopsia": {
-          "finding": "Biopsia (osteomidollare o tissutale mirata) nel contesto di Adenocarcinoma gastrico — EGDS, biopsia e staging ESMO (GASTRO-024). Dolore epigastrico alla palpazione, segni di dispepsia, calo ponderale significativo.",
-          "normalFinding": "Biopsia (osteomidollare o tissutale mirata) nel contesto di Adenocarcinoma gastrico — EGDS, biopsia e staging ESMO (GASTRO-024). Dolore epigastrico alla palpazione, segni di dispepsia, calo ponderale significativo.",
+          "finding": "Adenocarcinoma gastrico di tipo intestinale. Helicobacter non valutabile sui soli frammenti tumorali.",
+          "normalFinding": "Frammenti bioptici senza displasia, neoplasia o microrganismi.",
           "isAbnormal": true,
           "price": 80
         },
         "cea": {
-          "finding": "CEA nel contesto di Adenocarcinoma gastrico — EGDS, biopsia e staging ESMO (GASTRO-024). Dolore epigastrico alla palpazione, segni di dispepsia, calo ponderale significativo.",
-          "normalFinding": "CEA nel contesto di Adenocarcinoma gastrico — EGDS, biopsia e staging ESMO (GASTRO-024). Dolore epigastrico alla palpazione, segni di dispepsia, calo ponderale significativo.",
+          "finding": "CEA 11 ng/mL. Elevazione modesta, da non usare come unico criterio di stadiazione.",
+          "normalFinding": "CEA sotto 5 ng/mL.",
           "isAbnormal": true,
           "price": 18
         },
         "colonscopia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Gastric_Cancer_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Gastric_Cancer_Guidelines.pdf.",
+          "finding": "Colonscopia di completamento: colon senza una seconda neoplasia sincrona.",
+          "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": false,
           "price": 120
         },
         "coronarografia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Gastric_Cancer_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Gastric_Cancer_Guidelines.pdf.",
+          "finding": "Coronarografia non indicata dalla dispepsia: coronarie senza stenosi.",
+          "normalFinding": "Coronarie epicardiche senza stenosi significative.",
           "isAbnormal": false,
           "price": 800
         }
@@ -60,24 +60,29 @@
       "finding": "Esame addominale con dolore moderato alla palpazione epigastrica, segni di dispepsia, ma senza segni di addome acuto."
     },
     "egds": {
-      "finding": "Esofagogastroduodenoscopia (EGDS) nel contesto di Adenocarcinoma gastrico — EGDS, biopsia e staging ESMO (GASTRO-024). Dolore epigastrico alla palpazione, segni di dispepsia, calo ponderale significativo.",
-      "isAbnormal": true
+      "finding": "Lesione ulcerata del corpo gastrico, margini rilevati, 3 cm. Biopsie sui margini e sul fondo.",
+      "isAbnormal": true,
+      "normalFinding": "Esofago, stomaco e duodeno senza lesioni sanguinanti, ulcere o varici."
     },
     "biopsia": {
-      "finding": "Biopsia (osteomidollare o tissutale mirata) nel contesto di Adenocarcinoma gastrico — EGDS, biopsia e staging ESMO (GASTRO-024). Dolore epigastrico alla palpazione, segni di dispepsia, calo ponderale significativo.",
-      "isAbnormal": true
+      "finding": "Adenocarcinoma gastrico di tipo intestinale. Helicobacter non valutabile sui soli frammenti tumorali.",
+      "isAbnormal": true,
+      "normalFinding": "Frammenti bioptici senza displasia, neoplasia o microrganismi."
     },
     "cea": {
-      "finding": "CEA nel contesto di Adenocarcinoma gastrico — EGDS, biopsia e staging ESMO (GASTRO-024). Dolore epigastrico alla palpazione, segni di dispepsia, calo ponderale significativo.",
-      "isAbnormal": true
+      "finding": "CEA 11 ng/mL. Elevazione modesta, da non usare come unico criterio di stadiazione.",
+      "isAbnormal": true,
+      "normalFinding": "CEA sotto 5 ng/mL."
     },
     "colonscopia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Gastric_Cancer_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "Colonscopia di completamento: colon senza una seconda neoplasia sincrona.",
+      "isAbnormal": false,
+      "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
     },
     "coronarografia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Gastric_Cancer_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "Coronarografia non indicata dalla dispepsia: coronarie senza stenosi.",
+      "isAbnormal": false,
+      "normalFinding": "Coronarie epicardiche senza stenosi significative."
     }
   },
   "correctSolution": "Sospetto carcinoma gastrico: l'endoscopia con 5-8 biopsie è il gold standard. La FDG-PET-TC non è raccomandata di routine per la stadiazione. Lo screening endoscopico di popolazione non è raccomandato nei Paesi a bassa incidenza.",
@@ -233,21 +238,21 @@
     {
       "examId": "egds",
       "name": "Esofagogastroduodenoscopia (EGDS)",
-      "finding": "Esofagogastroduodenoscopia (EGDS) nel contesto di Adenocarcinoma gastrico — EGDS, biopsia e staging ESMO (GASTRO-024). Dolore epigastrico alla palpazione, segni di dispepsia, calo ponderale significativo.",
+      "finding": "Lesione ulcerata del corpo gastrico, margini rilevati, 3 cm. Biopsie sui margini e sul fondo.",
       "isAbnormal": true,
       "priceEuro": 90
     },
     {
       "examId": "biopsia",
       "name": "Biopsia (osteomidollare o tissutale mirata)",
-      "finding": "Biopsia (osteomidollare o tissutale mirata) nel contesto di Adenocarcinoma gastrico — EGDS, biopsia e staging ESMO (GASTRO-024). Dolore epigastrico alla palpazione, segni di dispepsia, calo ponderale significativo.",
+      "finding": "Adenocarcinoma gastrico di tipo intestinale. Helicobacter non valutabile sui soli frammenti tumorali.",
       "isAbnormal": true,
       "priceEuro": 80
     },
     {
       "examId": "cea",
       "name": "CEA",
-      "finding": "CEA nel contesto di Adenocarcinoma gastrico — EGDS, biopsia e staging ESMO (GASTRO-024). Dolore epigastrico alla palpazione, segni di dispepsia, calo ponderale significativo.",
+      "finding": "CEA 11 ng/mL. Elevazione modesta, da non usare come unico criterio di stadiazione.",
       "isAbnormal": true,
       "priceEuro": 18
     }
@@ -256,7 +261,7 @@
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Gastric_Cancer_Guidelines.pdf.",
+      "finding": "Colonscopia di completamento: colon senza una seconda neoplasia sincrona.",
       "isAbnormal": false,
       "priceEuro": 120,
       "inappropriate": true,
@@ -265,7 +270,7 @@
     {
       "examId": "coronarografia",
       "name": "Coronarografia (Invasiva)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Gastric_Cancer_Guidelines.pdf.",
+      "finding": "Coronarografia non indicata dalla dispepsia: coronarie senza stenosi.",
       "isAbnormal": false,
       "priceEuro": 800,
       "inappropriate": true,

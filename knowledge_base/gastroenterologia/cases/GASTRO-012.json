@@ -1,6 +1,6 @@
 {
   "title": "Donna 38 anni con dolore addominale funzionale",
-  "description": "F. si presenta con sintomi di dolore addominale ricorrente e alterazioni nella frequenza e forma delle feci. Ha una storia di ansia e cybercondria, che la portano a temere che i suoi sintomi possano nascondere condizioni gravi come un tumore. Nonostante le rassicurazioni, esprime il desiderio di esami invasivi come RM e colonscopia.",
+  "description": "La paziente si presenta con sintomi di dolore addominale ricorrente e alterazioni nella frequenza e forma delle feci. Ha una storia di ansia e cybercondria, che la portano a temere che i suoi sintomi possano nascondere condizioni gravi come un tumore. Nonostante le rassicurazioni, esprime il desiderio di esami invasivi come RM e colonscopia.",
   "difficulty": "EASY",
   "goldStandardPath": [
     "emocromo",
@@ -18,26 +18,26 @@
     "advancedExams": {
       "values": {
         "emocromo": {
-          "finding": "Emocromo completo con formula nel contesto di Sindrome dell'intestino irritabile — criteri Roma IV, no over-testing (GASTRO-012). Dolore addominale alla palpazione, assenza di segni di allerta, esami ematici normali previsti.",
-          "normalFinding": "Emocromo completo con formula nel contesto di Sindrome dell'intestino irritabile — criteri Roma IV, no over-testing (GASTRO-012). Dolore addominale alla palpazione, assenza di segni di allerta, esami ematici normali previsti.",
-          "isAbnormal": true,
+          "finding": "Hb 13,1 g/dL, leucociti 6.200/mmc, piastrine 250.000/mmc, VES non richiesta. Nessun segno di allarme ematologico.",
+          "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
+          "isAbnormal": false,
           "price": 4.5
         },
         "coprocultura": {
-          "finding": "Coprocultura e ricerca parassiti/uova nel contesto di Sindrome dell'intestino irritabile — criteri Roma IV, no over-testing (GASTRO-012). Dolore addominale alla palpazione, assenza di segni di allerta, esami ematici normali previsti.",
-          "normalFinding": "Coprocultura e ricerca parassiti/uova nel contesto di Sindrome dell'intestino irritabile — criteri Roma IV, no over-testing (GASTRO-012). Dolore addominale alla palpazione, assenza di segni di allerta, esami ematici normali previsti.",
-          "isAbnormal": true,
+          "finding": "Coprocoltura senza Salmonella, Shigella, Campylobacter né tossina di Clostridioides.",
+          "normalFinding": "Coprocoltura senza crescita di patogeni enterici dopo 72 ore.",
+          "isAbnormal": false,
           "price": 16
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Rome_IV_IBS_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Rome_IV_IBS_Guidelines.pdf.",
+          "finding": "PET-TC non indicata nel dolore funzionale senza calo ponderale: nessun focolaio.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 900
         },
         "colonscopia": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Rome_IV_IBS_Guidelines.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Rome_IV_IBS_Guidelines.pdf.",
+          "finding": "Colonscopia non di prima linea in assenza di red flag: se eseguita, mucosa colica indenne.",
+          "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": false,
           "price": 120
         }
@@ -53,20 +53,24 @@
       "finding": "Esame obiettivo addominale con dolore localizzato, ma senza segni di difesa o rigidità. Nessun segno di anemia o disidratazione evidente."
     },
     "emocromo": {
-      "finding": "Emocromo completo con formula nel contesto di Sindrome dell'intestino irritabile — criteri Roma IV, no over-testing (GASTRO-012). Dolore addominale alla palpazione, assenza di segni di allerta, esami ematici normali previsti.",
-      "isAbnormal": true
+      "finding": "Hb 13,1 g/dL, leucociti 6.200/mmc, piastrine 250.000/mmc, VES non richiesta. Nessun segno di allarme ematologico.",
+      "isAbnormal": false,
+      "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc."
     },
     "coprocultura": {
-      "finding": "Coprocultura e ricerca parassiti/uova nel contesto di Sindrome dell'intestino irritabile — criteri Roma IV, no over-testing (GASTRO-012). Dolore addominale alla palpazione, assenza di segni di allerta, esami ematici normali previsti.",
-      "isAbnormal": true
+      "finding": "Coprocoltura senza Salmonella, Shigella, Campylobacter né tossina di Clostridioides.",
+      "isAbnormal": false,
+      "normalFinding": "Coprocoltura senza crescita di patogeni enterici dopo 72 ore."
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Rome_IV_IBS_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "PET-TC non indicata nel dolore funzionale senza calo ponderale: nessun focolaio.",
+      "isAbnormal": false,
+      "normalFinding": "PET-TC senza accumuli patologici di FDG."
     },
     "colonscopia": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Rome_IV_IBS_Guidelines.pdf.",
-      "isAbnormal": false
+      "finding": "Colonscopia non di prima linea in assenza di red flag: se eseguita, mucosa colica indenne.",
+      "isAbnormal": false,
+      "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
     }
   },
   "correctSolution": "IBS: criteri di Roma IV, strategia diagnostica positiva. Se c'è diarrea, sierologia per celiachia, calprotectina fecale e PCR. Niente coprocoltura di routine. Colonscopia non di routine sotto i 45 anni senza segni di allarme.",
@@ -221,15 +225,15 @@
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
-      "finding": "Emocromo completo con formula nel contesto di Sindrome dell'intestino irritabile — criteri Roma IV, no over-testing (GASTRO-012). Dolore addominale alla palpazione, assenza di segni di allerta, esami ematici normali previsti.",
-      "isAbnormal": true,
+      "finding": "Hb 13,1 g/dL, leucociti 6.200/mmc, piastrine 250.000/mmc, VES non richiesta. Nessun segno di allarme ematologico.",
+      "isAbnormal": false,
       "priceEuro": 4.5
     },
     {
       "examId": "coprocultura",
       "name": "Coprocultura e ricerca parassiti/uova",
-      "finding": "Coprocultura e ricerca parassiti/uova nel contesto di Sindrome dell'intestino irritabile — criteri Roma IV, no over-testing (GASTRO-012). Dolore addominale alla palpazione, assenza di segni di allerta, esami ematici normali previsti.",
-      "isAbnormal": true,
+      "finding": "Coprocoltura senza Salmonella, Shigella, Campylobacter né tossina di Clostridioides.",
+      "isAbnormal": false,
       "priceEuro": 16
     }
   ],
@@ -237,7 +241,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Rome_IV_IBS_Guidelines.pdf.",
+      "finding": "PET-TC non indicata nel dolore funzionale senza calo ponderale: nessun focolaio.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,
@@ -246,7 +250,7 @@
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Rome_IV_IBS_Guidelines.pdf.",
+      "finding": "Colonscopia non di prima linea in assenza di red flag: se eseguita, mucosa colica indenne.",
       "isAbnormal": false,
       "priceEuro": 120,
       "inappropriate": true,

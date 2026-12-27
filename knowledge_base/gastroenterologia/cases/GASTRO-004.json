@@ -1,6 +1,6 @@
 {
   "title": "Donna 81 anni con sanguinamento rettale acuto",
-  "description": "T. si presenta in pronto soccorso con una storia di sanguinamento rettale. È visibilmente ansiosa e ha difficoltà a comunicare a causa della sua paura della preparazione intestinale. Il suo caregiver, presente, parla per lei e cerca di rassicurarla. T. ha un forte supporto sociale, ma la sua literacy è bassa e ha difficoltà a comprendere le informazioni mediche. Ha dormito male nelle ultime notti, aumentando il suo livello di stress.",
+  "description": "La paziente si presenta in pronto soccorso con una storia di sanguinamento rettale. È visibilmente ansiosa e ha difficoltà a comunicare a causa della sua paura della preparazione intestinale. Il suo caregiver, presente, parla per lei e cerca di rassicurarla. La paziente ha un forte supporto sociale, ma la sua literacy è bassa e ha difficoltà a comprendere le informazioni mediche. Ha dormito male nelle ultime notti, aumentando il suo livello di stress.",
   "difficulty": "EASY",
   "goldStandardPath": [
     "emocromo",
@@ -19,26 +19,26 @@
     "advancedExams": {
       "values": {
         "emocromo": {
-          "finding": "Emocromo completo con formula nel contesto di Emorragia diverticolare del colon — gestione ACG lower GI bleeding (GASTRO-004). Emocromo da eseguire per valutare la gravità dell'emorragia, colonscopia programmata per identificare la fonte del sanguinamento.",
-          "normalFinding": "Emocromo completo con formula nel contesto di Emorragia diverticolare del colon — gestione ACG lower GI bleeding (GASTRO-004). Emocromo da eseguire per valutare la gravità dell'emorragia, colonscopia programmata per identificare la fonte del sanguinamento.",
+          "finding": "Hb 9,0 g/dL, Ht 28%, MCV 87 fL, leucociti 7.900/mmc, piastrine 260.000/mmc. Calo di emoglobina dopo rettorragia.",
+          "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
           "isAbnormal": true,
           "price": 4.5
         },
         "colonscopia": {
-          "finding": "Esplorazione condotta fino al cieco. Presenza di sangue scuro e coaguli nel colon discendente e sigma. Rilevati diverticoli multipli del sigma senza segni di sanguinamento attivo in atto. Non lesioni produttive evidenti.",
-          "normalFinding": "Esplorazione condotta fino al cieco. Presenza di sangue scuro e coaguli nel colon discendente e sigma. Rilevati diverticoli multipli del sigma senza segni di sanguinamento attivo in atto. Non lesioni produttive evidenti.",
+          "finding": "Diverticolosi del sigma con coagulo su un ostio diverticolare e sangue nel lume. Emostasi endoscopica riuscita.",
+          "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": true,
           "price": 120
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ACG_2023_Lower_GI_Bleeding.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ACG_2023_Lower_GI_Bleeding.pdf.",
+          "finding": "PET-TC non indicata nella rettorragia diverticolare: distribuzione del tracciante senza lesione colica nuova.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 900
         },
         "moc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ACG_2023_Lower_GI_Bleeding.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ACG_2023_Lower_GI_Bleeding.pdf.",
+          "finding": "MOC non pertinente al sanguinamento: T-score lombare -1,4, femorale -1,6, osteopenia.",
+          "normalFinding": "Densitometria con T-score superiore a -1,0.",
           "isAbnormal": false,
           "price": 40
         }
@@ -53,20 +53,24 @@
       "finding": "Paziente ansiosa, in buone condizioni generali, con addome morbido e non doloroso alla palpazione, segni vitali stabili."
     },
     "emocromo": {
-      "finding": "Emocromo completo con formula nel contesto di Emorragia diverticolare del colon — gestione ACG lower GI bleeding (GASTRO-004). Emocromo da eseguire per valutare la gravità dell'emorragia, colonscopia programmata per identificare la fonte del sanguinamento.",
-      "isAbnormal": true
+      "finding": "Hb 9,0 g/dL, Ht 28%, MCV 87 fL, leucociti 7.900/mmc, piastrine 260.000/mmc. Calo di emoglobina dopo rettorragia.",
+      "isAbnormal": true,
+      "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc."
     },
     "colonscopia": {
-      "finding": "Esplorazione condotta fino al cieco. Presenza di sangue scuro e coaguli nel colon discendente e sigma. Rilevati diverticoli multipli del sigma senza segni di sanguinamento attivo in atto. Non lesioni produttive evidenti.",
-      "isAbnormal": true
+      "finding": "Diverticolosi del sigma con coagulo su un ostio diverticolare e sangue nel lume. Emostasi endoscopica riuscita.",
+      "isAbnormal": true,
+      "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ACG_2023_Lower_GI_Bleeding.pdf.",
-      "isAbnormal": false
+      "finding": "PET-TC non indicata nella rettorragia diverticolare: distribuzione del tracciante senza lesione colica nuova.",
+      "isAbnormal": false,
+      "normalFinding": "PET-TC senza accumuli patologici di FDG."
     },
     "moc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ACG_2023_Lower_GI_Bleeding.pdf.",
-      "isAbnormal": false
+      "finding": "MOC non pertinente al sanguinamento: T-score lombare -1,4, femorale -1,6, osteopenia.",
+      "isAbnormal": false,
+      "normalFinding": "Densitometria con T-score superiore a -1,0."
     }
   },
   "correctSolution": "Sanguinamento diverticolare: è un'emorragia digestiva bassa. Rianimazione, esclusione del tratto alto se instabile, colonscopia dopo preparazione entro 24 ore se alto rischio. La diagnosi diverticolare la fa la colonscopia, non una scintigrafia di primo livello.",
@@ -82,7 +86,7 @@
   "guidelineRef": "ACG_2023_Lower_GI_Bleeding.pdf",
   "diagnosis": "Emorragia diverticolare del colon",
   "pastMedicalHistory": "Storia di diverticolosi del colon, ipertensione controllata, e lieve depressione.",
-  "presentation": "T. è un'anziana di 81 anni, che si presenta in pronto soccorso con un episodio di sanguinamento rettale. È accompagnata dal suo caregiver, che la aiuta a comunicare. T. appare ansiosa e preoccupata per la preparazione intestinale necessaria per gli esami. Ha una rete di supporto forte, ma la sua comprensione delle informazioni mediche è limitata. Ha riferito di avere difficoltà a dormire e di sentirsi stressata. La sua pressione arteriosa è 118/70, la frequenza cardiaca è 96 bpm, la saturazione di ossigeno è 94%, la temperatura è 36.3°C e la frequenza respiratoria è 18 atti al minuto.",
+  "presentation": "La paziente è un'anziana di 81 anni, che si presenta in pronto soccorso con un episodio di sanguinamento rettale. È accompagnata dal suo caregiver, che la aiuta a comunicare. La paziente appare ansiosa e preoccupata per la preparazione intestinale necessaria per gli esami. Ha una rete di supporto forte, ma la sua comprensione delle informazioni mediche è limitata. Ha riferito di avere difficoltà a dormire e di sentirsi stressata. La sua pressione arteriosa è 118/70, la frequenza cardiaca è 96 bpm, la saturazione di ossigeno è 94%, la temperatura è 36.3°C e la frequenza respiratoria è 18 atti al minuto.",
   "redHerrings": [
     "Dolore addominale acuto non localizzato.",
     "Storia di reflusso gastroesofageo.",
@@ -222,14 +226,14 @@
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
-      "finding": "Emocromo completo con formula nel contesto di Emorragia diverticolare del colon — gestione ACG lower GI bleeding (GASTRO-004). Emocromo da eseguire per valutare la gravità dell'emorragia, colonscopia programmata per identificare la fonte del sanguinamento.",
+      "finding": "Hb 9,0 g/dL, Ht 28%, MCV 87 fL, leucociti 7.900/mmc, piastrine 260.000/mmc. Calo di emoglobina dopo rettorragia.",
       "isAbnormal": true,
       "priceEuro": 4.5
     },
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Esplorazione condotta fino al cieco. Presenza di sangue scuro e coaguli nel colon discendente e sigma. Rilevati diverticoli multipli del sigma senza segni di sanguinamento attivo in atto. Non lesioni produttive evidenti.",
+      "finding": "Diverticolosi del sigma con coagulo su un ostio diverticolare e sangue nel lume. Emostasi endoscopica riuscita.",
       "isAbnormal": true,
       "priceEuro": 120
     }
@@ -238,7 +242,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ACG_2023_Lower_GI_Bleeding.pdf.",
+      "finding": "PET-TC non indicata nella rettorragia diverticolare: distribuzione del tracciante senza lesione colica nuova.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,
@@ -247,7 +251,7 @@
     {
       "examId": "moc",
       "name": "MOC (DEXA)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ACG_2023_Lower_GI_Bleeding.pdf.",
+      "finding": "MOC non pertinente al sanguinamento: T-score lombare -1,4, femorale -1,6, osteopenia.",
       "isAbnormal": false,
       "priceEuro": 40,
       "inappropriate": true,

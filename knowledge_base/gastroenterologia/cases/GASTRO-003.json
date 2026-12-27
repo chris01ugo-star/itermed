@@ -1,6 +1,6 @@
 {
   "title": "Uomo 76 anni con rettorragia e anemizzazione",
-  "description": "V. è un uomo di 76 anni che si presenta al pronto soccorso con una storia recente di sanguinamento rettale. Si lamenta di aver notato sangue rosso vivo nelle feci, il che lo ha preoccupato molto. È ansioso e si sente vulnerabile, soprattutto perché teme di essere giudicato per il suo consumo di vino. Nonostante la sua ansia, si mostra disposto a seguire le indicazioni mediche, purché venga spiegato il procedimento della colonscopia e il consenso.",
+  "description": "Il paziente è un uomo di 76 anni che si presenta al pronto soccorso con una storia recente di sanguinamento rettale. Si lamenta di aver notato sangue rosso vivo nelle feci, il che lo ha preoccupato molto. È ansioso e si sente vulnerabile, soprattutto perché teme di essere giudicato per il suo consumo di vino. Nonostante la sua ansia, si mostra disposto a seguire le indicazioni mediche, purché venga spiegato il procedimento della colonscopia e il consenso.",
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "emocromo",
@@ -20,32 +20,32 @@
     "advancedExams": {
       "values": {
         "emocromo": {
-          "finding": "Emocromo completo con formula nel contesto di Lower GI bleeding acuta — rianimazione e colonscopia ACG 2023 (GASTRO-003). Emocromo con anemia, PT e PTT nella norma, evidenza di sanguinamento attivo alla colonscopia.",
-          "normalFinding": "Emocromo completo con formula nel contesto di Lower GI bleeding acuta — rianimazione e colonscopia ACG 2023 (GASTRO-003). Emocromo con anemia, PT e PTT nella norma, evidenza di sanguinamento attivo alla colonscopia.",
+          "finding": "Hb 8,4 g/dL, Ht 26%, MCV 90 fL, leucociti 8.600/mmc, piastrine 220.000/mmc. Anemizzazione da rettorragia.",
+          "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
           "isAbnormal": true,
           "price": 4.5
         },
         "pt-ptt-inr": {
-          "finding": "Coagulazione (PT, PTT, INR) nel contesto di Lower GI bleeding acuta — rianimazione e colonscopia ACG 2023 (GASTRO-003). Emocromo con anemia, PT e PTT nella norma, evidenza di sanguinamento attivo alla colonscopia.",
-          "normalFinding": "Coagulazione (PT, PTT, INR) nel contesto di Lower GI bleeding acuta — rianimazione e colonscopia ACG 2023 (GASTRO-003). Emocromo con anemia, PT e PTT nella norma, evidenza di sanguinamento attivo alla colonscopia.",
-          "isAbnormal": true,
+          "finding": "INR 1,0, PT 90%, PTT 29 secondi. Coagulazione non responsabile della rettorragia.",
+          "normalFinding": "INR 0,8-1,2, PT 70-120%, PTT 25-35 secondi.",
+          "isAbnormal": false,
           "price": 8
         },
         "colonscopia": {
-          "finding": "Colonscopia nel contesto di Lower GI bleeding acuta — rianimazione e colonscopia ACG 2023 (GASTRO-003). Emocromo con anemia, PT e PTT nella norma, evidenza di sanguinamento attivo alla colonscopia.",
-          "normalFinding": "Colonscopia nel contesto di Lower GI bleeding acuta — rianimazione e colonscopia ACG 2023 (GASTRO-003). Emocromo con anemia, PT e PTT nella norma, evidenza di sanguinamento attivo alla colonscopia.",
+          "finding": "Dopo preparazione: sangue fresco nel sigma, diverticoli e un coagulo adeso su un diverticolo del sigma. Nessuna massa.",
+          "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": true,
           "price": 120
         },
         "pet-tc": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ACG_2023_Lower_GI_Bleeding.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ACG_2023_Lower_GI_Bleeding.pdf.",
+          "finding": "PET-TC non chiarisce una rettorragia acuta: nessun accumulo colico dirimente.",
+          "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 900
         },
         "egds": {
-          "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ACG_2023_Lower_GI_Bleeding.pdf.",
-          "normalFinding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ACG_2023_Lower_GI_Bleeding.pdf.",
+          "finding": "EGDS di esclusione: esofago e stomaco senza sangue né ulcera. La fonte resta bassa.",
+          "normalFinding": "Esofago, stomaco e duodeno senza lesioni sanguinanti, ulcere o varici.",
           "isAbnormal": false,
           "price": 90
         }
@@ -60,24 +60,29 @@
       "finding": "Paziente vigile, ma ansioso. Addome morbido, non doloroso alla palpazione. Segni vitali stabili ma con tachicardia. Non evidenti segni di shock."
     },
     "emocromo": {
-      "finding": "Emocromo completo con formula nel contesto di Lower GI bleeding acuta — rianimazione e colonscopia ACG 2023 (GASTRO-003). Emocromo con anemia, PT e PTT nella norma, evidenza di sanguinamento attivo alla colonscopia.",
-      "isAbnormal": true
+      "finding": "Hb 8,4 g/dL, Ht 26%, MCV 90 fL, leucociti 8.600/mmc, piastrine 220.000/mmc. Anemizzazione da rettorragia.",
+      "isAbnormal": true,
+      "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc."
     },
     "pt-ptt-inr": {
-      "finding": "Coagulazione (PT, PTT, INR) nel contesto di Lower GI bleeding acuta — rianimazione e colonscopia ACG 2023 (GASTRO-003). Emocromo con anemia, PT e PTT nella norma, evidenza di sanguinamento attivo alla colonscopia.",
-      "isAbnormal": true
+      "finding": "INR 1,0, PT 90%, PTT 29 secondi. Coagulazione non responsabile della rettorragia.",
+      "isAbnormal": false,
+      "normalFinding": "INR 0,8-1,2, PT 70-120%, PTT 25-35 secondi."
     },
     "colonscopia": {
-      "finding": "Colonscopia nel contesto di Lower GI bleeding acuta — rianimazione e colonscopia ACG 2023 (GASTRO-003). Emocromo con anemia, PT e PTT nella norma, evidenza di sanguinamento attivo alla colonscopia.",
-      "isAbnormal": true
+      "finding": "Dopo preparazione: sangue fresco nel sigma, diverticoli e un coagulo adeso su un diverticolo del sigma. Nessuna massa.",
+      "isAbnormal": true,
+      "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
     },
     "pet-tc": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ACG_2023_Lower_GI_Bleeding.pdf.",
-      "isAbnormal": false
+      "finding": "PET-TC non chiarisce una rettorragia acuta: nessun accumulo colico dirimente.",
+      "isAbnormal": false,
+      "normalFinding": "PET-TC senza accumuli patologici di FDG."
     },
     "egds": {
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ACG_2023_Lower_GI_Bleeding.pdf.",
-      "isAbnormal": false
+      "finding": "EGDS di esclusione: esofago e stomaco senza sangue né ulcera. La fonte resta bassa.",
+      "isAbnormal": false,
+      "normalFinding": "Esofago, stomaco e duodeno senza lesioni sanguinanti, ulcere o varici."
     }
   },
   "correctSolution": "Emorragia digestiva bassa: rianimazione insieme all'inquadramento. Se l'ematochezia si accompagna a instabilità, va considerata una fonte alta e fatta un'EGDS. La colonscopia, dopo preparazione, entro 24 ore se il rischio è alto e il sanguinamento è in atto.",
@@ -93,7 +98,7 @@
   "guidelineRef": "ACG_2023_Lower_GI_Bleeding.pdf",
   "diagnosis": "Emorragia gastrointestinale bassa acuta.",
   "pastMedicalHistory": "Ipertensione controllata con farmaci, storia di gastrite.",
-  "presentation": "V. è un uomo di 76 anni che si presenta al pronto soccorso con sanguinamento rettale. Riferisce di aver notato sangue rosso vivo nelle feci. È visibilmente ansioso e si vergogna di discutere del suo problema. Ha una rete sociale adeguata, ma il suo sonno è disturbato e la sua aderenza alle terapie è solo parziale. La sua literacy è media, il che significa che ha una comprensione sufficiente delle informazioni mediche, ma potrebbe avere bisogno di ulteriori spiegazioni.",
+  "presentation": "Il paziente è un uomo di 76 anni che si presenta al pronto soccorso con sanguinamento rettale. Riferisce di aver notato sangue rosso vivo nelle feci. È visibilmente ansioso e si vergogna di discutere del suo problema. Ha una rete sociale adeguata, ma il suo sonno è disturbato e la sua aderenza alle terapie è solo parziale. La sua literacy è media, il che significa che ha una comprensione sufficiente delle informazioni mediche, ma potrebbe avere bisogno di ulteriori spiegazioni.",
   "redHerrings": [
     "Dolore addominale intermittente che non sembra correlato al sanguinamento.",
     "Storia di stipsi cronica.",
@@ -234,21 +239,21 @@
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
-      "finding": "Emocromo completo con formula nel contesto di Lower GI bleeding acuta — rianimazione e colonscopia ACG 2023 (GASTRO-003). Emocromo con anemia, PT e PTT nella norma, evidenza di sanguinamento attivo alla colonscopia.",
+      "finding": "Hb 8,4 g/dL, Ht 26%, MCV 90 fL, leucociti 8.600/mmc, piastrine 220.000/mmc. Anemizzazione da rettorragia.",
       "isAbnormal": true,
       "priceEuro": 4.5
     },
     {
       "examId": "pt-ptt-inr",
       "name": "Coagulazione (PT, PTT, INR)",
-      "finding": "Coagulazione (PT, PTT, INR) nel contesto di Lower GI bleeding acuta — rianimazione e colonscopia ACG 2023 (GASTRO-003). Emocromo con anemia, PT e PTT nella norma, evidenza di sanguinamento attivo alla colonscopia.",
-      "isAbnormal": true,
+      "finding": "INR 1,0, PT 90%, PTT 29 secondi. Coagulazione non responsabile della rettorragia.",
+      "isAbnormal": false,
       "priceEuro": 8
     },
     {
       "examId": "colonscopia",
       "name": "Colonscopia",
-      "finding": "Colonscopia nel contesto di Lower GI bleeding acuta — rianimazione e colonscopia ACG 2023 (GASTRO-003). Emocromo con anemia, PT e PTT nella norma, evidenza di sanguinamento attivo alla colonscopia.",
+      "finding": "Dopo preparazione: sangue fresco nel sigma, diverticoli e un coagulo adeso su un diverticolo del sigma. Nessuna massa.",
       "isAbnormal": true,
       "priceEuro": 120
     }
@@ -257,7 +262,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ACG_2023_Lower_GI_Bleeding.pdf.",
+      "finding": "PET-TC non chiarisce una rettorragia acuta: nessun accumulo colico dirimente.",
       "isAbnormal": false,
       "priceEuro": 900,
       "inappropriate": true,
@@ -266,7 +271,7 @@
     {
       "examId": "egds",
       "name": "Esofagogastroduodenoscopia (EGDS)",
-      "finding": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ACG_2023_Lower_GI_Bleeding.pdf.",
+      "finding": "EGDS di esclusione: esofago e stomaco senza sangue né ulcera. La fonte resta bassa.",
       "isAbnormal": false,
       "priceEuro": 90,
       "inappropriate": true,
