@@ -22,7 +22,7 @@
   ],
   "timeLimitMinutes": 25,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono R., ho 61 anni. Il calcio è alto e i reni non vanno benissimo. Non voglio operarmi se una pastiglia basta. Se l'intervento è quello che il testo indica, spiegatemelo e lasciatemi decidere.",
+  "patientPrompt": "Sono R., ho 61 anni. Il calcio è alto e i reni non vanno benissimo. Non voglio operarmi se una pastiglia basta. Se l'intervento è quello che il testo indica, spiegatemelo e lasciatemi decidere. Non prendo il cinacalcet. Se ti chiedono gli altri farmaci, di' che non hai una terapia fissa.",
   "correctSolution": "Paratiroidectomia perché eGFR < 60. Il cinacalcet normalizza la calcemia in molti ma il PTH solo in una minoranza, e non ha dimostrato effetti sulle sequele, sulla densità ossea e sulla funzione renale. In Italia è RRL, per l'ipercalcemia quando la chirurgia sarebbe indicata ma non è appropriata o è controindicata. La dose iniziale scritta, 30 mg due volte al giorno, vale in quella condizione, non in un operabile. Le localizzazioni servono perché è candidato all'intervento; non si fanno al posto dell'intervento. Consenso.",
   "goldStandardPath": [
     "calcemia",

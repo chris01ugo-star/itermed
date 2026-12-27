@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono N. Ho un piano, resto in ospedale. Non fatemi il TSO se ho detto che resto.",
+  "patientPrompt": "Sono N. Ho un piano, resto in ospedale. Non fatemi il TSO se ho detto che resto. Ho la depressione e un problema di cuore, ma non prendo una terapia fissa. Se ti chiedono i farmaci, di' che non prendi medicine di solito e non inventare pastiglie.",
   "correctSolution": "Non dimettere: 7-10 hospitalize or commit. Ricovero volontario perche' accetta. TSO solo se revoca e i tre requisiti ci sono tutti. Diritto di essere informato. Niente TC al posto del ricovero.",
   "goldStandardPath": [
     "glicemia",

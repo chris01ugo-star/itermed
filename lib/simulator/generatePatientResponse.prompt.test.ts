@@ -27,6 +27,9 @@ describe("patient system prompt", () => {
     assert.match(prompt, /Dolore: 9\/10/);
     assert.match(prompt, /Al primo turno racconta perché sei qui/);
     assert.match(prompt, /Non chiedere al medico cosa vuole sapere/);
+    assert.match(prompt, /No, non prendo medicine di solito/);
+    assert.match(prompt, /informazioni fornite/);
+    assert.match(prompt, /Non inventare farmaci/);
     assert.doesNotMatch(prompt, /Diagnosi da non dire/);
     assert.doesNotMatch(prompt, /STEMI/);
     assert.doesNotMatch(prompt, /sono stanco/);

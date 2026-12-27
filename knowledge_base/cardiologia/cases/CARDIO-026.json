@@ -92,7 +92,7 @@
     }
   },
   "correctSolution": "Aneurisma addominale sintomatico: ecografia subito, poi valutazione dell'aorta, non una risonanza rinviata e non una colonscopia. Informazione. Se è instabile, cure d'emergenza.",
-  "patientPrompt": "Mi chiamo G. Ho 77 anni. Sono venuto qui perché ho un dolore addominale molto forte che non se ne va. Sento anche che è difficile respirare e mi sento molto ansioso. Ho avuto un po' di tosse di recente, ma non pensavo fosse grave.",
+  "patientPrompt": "Mi chiamo G. Ho 77 anni. Sono venuto qui perché ho un dolore addominale molto forte che non se ne va. Sento anche che è difficile respirare e mi sento molto ansioso. Ho avuto un po' di tosse di recente, ma non pensavo fosse grave. Ho la pressione alta. Se ti chiedono i farmaci, di' che prendi una pastiglia per la pressione ma non ricordi il nome.",
   "id": "CARDIO-026",
   "code": "CARDIO-026",
   "specialty": "cardiologia",

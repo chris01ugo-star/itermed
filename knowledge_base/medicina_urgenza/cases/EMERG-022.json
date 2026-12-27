@@ -20,7 +20,7 @@
   ],
   "timeLimitMinutes": 15,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Il soccorritore dice: A. ha 62 anni, è senza polso, non respira e il monitor mostra un ritmo da shock, non ha disposizioni. La moglie non e qui. Non dategli l'adrenalina prima del terzo shock.",
+  "patientPrompt": "Sei A., 62 anni. Sei senza polso e non respiri. Non puoi parlare e non rispondi alle domande.",
   "correctSolution": "Shock subito. Adrenalina 1 mg solo dopo il terzo shock, poi ogni 3-5 minuti. Amiodarone 300 mg dopo tre shock. Non aspettare la moglie. Non una TC prima del terzo shock.",
   "goldStandardPath": [
     "monitor",
