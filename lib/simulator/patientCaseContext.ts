@@ -308,7 +308,27 @@ const SURGERY_DENIAL =
 const FAMILY_CUE =
   /\b(familiarit[aà]|familiare|padre|madre|pap[àa]|mamma|fratell\w*|sorell\w*|nonn[oa]|zi[oa]|figli[oa]|genitori|ereditari\w*)\b/iu;
 const MED_CUE =
-  /\b(farmac\w*|pillol\w*|assume|prende|in\s+terapia|terapia\s+domiciliare|terapia\s+in\s+atto|antibiotico)\b/i;
+  /\b(farmac\w*|pillol\w*|pastigli\w*|prend\w*|pres[oaie]|assum\w*|assunt\w*|in\s+terapia|terapia\s+con|terapia\s+domiciliare|terapia\s+in\s+atto|antibiotico|IPP|inibitor\w*\s+della\s+pompa|gastroprotett\w*|FANS|ibuprofen\w*|anticoagul\w*|warfarin|eparin\w*|insulin\w*|metformin\w*|glargine|antipertensiv\w*|ACE-inibitor\w*|statin\w*|salbutamol\w*|biotina|auto-?medic\w*|automedic\w*)\b/i;
+const MED_DENIAL =
+  /\b(nessun\w*\s+(?:farmac\w*|terapia|anticoagul\w*|insulin\w*)|niente\s+(?:farmac\w*|anticoagul\w*|terapia)|non\s+(?:è|e'|sono|sei)\s+in\s+(?:terapia|trattamento|insulina|anticoagulante)|non\s+(?:è|e')\s+anticoagul\w*|non\s+anticoagul\w*|non\s+ha\s+(?:ancora\s+)?(?:preso|ricevuto|assunto)|non\s+(?:prendo|prende|prendi|assum\w*)\s+(?:farmac\w*|nessun\w*|anticoagul\w*|il\s+cortisone)|senza\s+(?:farmac\w*|terapia\s+domiciliare))\b/i;
+const NOT_HOME_MEDICATION =
+  /\b(non iniziate|prendere decisioni|prend[ea] decisioni|patente|terapia intensiva|allergi\w*\s+nota|nessuna indicazione|non ha gia ricevuto|ciclo adeguato|quantiferon|se\s+(?:propon\w*|ti danno|chiedono|gli si dice|riconoscono|gli si d[aà]|le si prescrive)|lo prende|la prende|figli chiedono|provett\w*|litio-eparina|caregiver|ho preso una botta|cocaina|che cosa prend\w*|cosa non devo prendere|a carico del percorso|CHA2DS2|da prendere da sola|non vuole solo|non voglio solo)\b/i;
+const HOME_INTAKE =
+  /\b((?:io\s+)?(?:prendo|prende|prendi|prendiamo)|pres[oaie]|assum(?:e|o|i|ono)|assunt\w*|in\s+terapia\s+con|terapia\s+con|terapia\s+domiciliare|terapia\s+in\s+atto|in\s+terapia\s+(?:orale|stabile|antipertensiva|remineralizzante)|uso\s+(?:solo|degli|di)|usa\s+solo|in\s+tasca|auto-?medic\w*|automedic\w*|compra\s+il|bomboletta|sbaglio le pastiglie|pastiglie che gia)\b/i;
+const NAMED_HOME_DRUG =
+  /\b(IPP|inibitor\w*\s+della\s+pompa|gastroprotett\w*|warfarin|salbutamol\w*|biotina|ibuprofen\w*|metformin\w*|glargine|insulin\w*|statina|ACE-inibitor\w*|FANS|diazepam|apixaban|metotrexato)\b/i;
+
+/** True when a sentence states a current home medicine rather than denying one. */
+export function sentenceStatesHomeMedication(sentence: string): boolean {
+  if (NOT_HOME_MEDICATION.test(sentence)) return false;
+  if (/\bnon\s+(?:sta\s+)?(?:assum\w*|prend\w*|ha\s+(?:ancora\s+)?(?:preso|assunto|ricevuto))\b/i.test(sentence)) {
+    return false;
+  }
+  if (!MED_CUE.test(sentence)) return false;
+  if (MED_DENIAL.test(sentence) || /\bnessun\w*\s+terapia\b/i.test(sentence)) return false;
+  if (HOME_INTAKE.test(sentence)) return true;
+  return NAMED_HOME_DRUG.test(sentence) && /\b(per|da|in|uso|usa|solo|tasca|nota|fibrillazione|corso)\b/i.test(sentence);
+}
 const HABIT_CUE =
   /\b(fum\w*|sigarett\w*|alcol\w*|vino|lavoro|lavorativ\w*|occupazion\w*|professione)\b/i;
 const FAMILY_DENIAL =
@@ -380,7 +400,7 @@ export function extractStructuredAnamnesisTruth(input: {
     24,
   );
   const medications = uniqueFacts(
-    sentences.filter((sentence) => MED_CUE.test(sentence)),
+    sentences.filter((sentence) => sentenceStatesHomeMedication(sentence)),
     16,
   );
   const habits = uniqueFacts(

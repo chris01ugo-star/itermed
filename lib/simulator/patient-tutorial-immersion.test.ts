@@ -69,7 +69,7 @@ describe("tutorial gastroenterology immersion", () => {
     assert.match(prompt, /febbre/i);
     assert.doesNotMatch(prompt, /Sei un paziente giovane e molto collaborativo/);
     assert.match(prompt, /Resti sempre nel personaggio/);
-    assert.match(prompt, /Non saprei dirle con precisione/);
+    assert.match(prompt, /dettaglio di contorno/);
     assert.match(prompt, /Non dire mai «scheda»/);
   });
 

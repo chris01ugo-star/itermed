@@ -74,7 +74,7 @@
     }
   },
   "correctSolution": "Dispepsia sotto i 50 anni, senza allarmi: test non invasivo per Helicobacter, non l'EGDS. Il test-and-treat è appropriato. L'IPP della Nota N01 dura 10-14 giorni insieme agli antibiotici e poi si sospende se non c'è ulcera attiva. Il controllo si fa con breath test, dopo 14 giorni senza IPP.",
-  "patientPrompt": "Ho 48 anni e da mesi soffro di dispepsia. Ho provato a seguire una dieta sana, ma i sintomi non migliorano. Vorrei sapere perché non è necessario un test PET subito e se il test per l'H. pylori è davvero utile. Vorrei anche un piano scritto per l'eradicazione, se necessario.",
+  "patientPrompt": "Ho 48 anni e da mesi ho bruciore di stomaco e gonfiore. Ho provato a seguire una dieta sana, ma il bruciore non passa. Vorrei sapere perché non è necessario un test PET subito e se il test per l'H. pylori è davvero utile. Vorrei anche un piano scritto per l'eradicazione, se necessario.",
   "id": "GASTRO-015",
   "code": "GASTRO-015",
   "specialty": "gastroenterologia",

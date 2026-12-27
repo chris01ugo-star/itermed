@@ -18,6 +18,10 @@ import { resolvePatientProfile } from "@/lib/cases/resolve-patient-profile";
 import { titlePromptCoherenceIssues } from "@/lib/cases/title-prompt-coherence";
 import { buildPatientSystemPrompt } from "@/lib/simulator/patient-system-prompt";
 import { buildPatientOpeningMessage } from "@/lib/simulator/patient-opening";
+import {
+  extractStructuredAnamnesisTruth,
+  sentenceStatesHomeMedication,
+} from "@/lib/simulator/patientCaseContext";
 import { flattenCatalogExams } from "@/lib/exam-catalog-structure";
 import type { ClinicalCase } from "@/lib/data/cases/types";
 
@@ -923,7 +927,7 @@ function promptSymptomFailures(catalog: AuditableCase[]): string[] {
     if (!concreteAccessText(symptomText) || GENERIC_ACCESS.test(symptomLine) || /Sei un paziente giovane/i.test(symptomLine)) {
       failures.push(`${clinical.code}: il prompt non porta un motivo di accesso concreto`);
     }
-    if (!/Resti sempre nel personaggio/.test(prompt) || !/Non saprei dirle con precisione/.test(prompt)) {
+    if (!/Resti sempre nel personaggio/.test(prompt) || !/dettaglio di contorno/.test(prompt)) {
       failures.push(`${clinical.code}: manca la regola di immersione`);
     }
     if (/Nomina il disturbo della scheda|SCHEDA PERSONA/.test(prompt)) {
@@ -997,6 +1001,79 @@ const CARDINAL_AUDIT: Array<{ label: string; pattern: RegExp }> = [
   { label: "febbre", pattern: /febbre/i },
   { label: "sincope", pattern: /sincope|svenut|svenimento/i },
 ];
+
+function promptMedicationFailures(catalog: AuditableCase[]): string[] {
+  const failures: string[] = [];
+  for (const clinical of catalog) {
+    const profile = resolvePatientProfile({
+      id: clinical.id,
+      title: clinical.title,
+      description: clinical.description,
+      patientPrompt: clinical.patientPrompt,
+      pastMedicalHistory: clinical.pastMedicalHistory,
+      presentation: clinical.presentation,
+      setting: clinical.setting,
+      baselineExamFindings: clinical.baseline,
+      diagnosis: clinical.diagnosis,
+      condition: clinical.condition,
+    });
+    const corpus = [clinical.presentation, clinical.patientPrompt, clinical.pastMedicalHistory, clinical.description]
+      .filter(Boolean)
+      .join("\n");
+    const cited = corpus
+      .split(/\n+|(?<=[.!?])\s+/)
+      .map((part) => part.replace(/\s+/g, " ").trim())
+      .filter((part) => part.length >= 8 && sentenceStatesHomeMedication(part));
+    if (cited.length === 0) continue;
+    const truth = profile.sex
+      ? extractStructuredAnamnesisTruth({
+          sex: profile.sex,
+          pastMedicalHistory: clinical.pastMedicalHistory,
+          presentation: clinical.presentation,
+          script: clinical.patientPrompt,
+          description: clinical.description,
+          baselineExamFindings: clinical.baseline,
+        })
+      : null;
+    const prompt = buildPatientSystemPrompt({
+      caseId: clinical.id,
+      patientAge: profile.age != null ? String(profile.age) : "(non specificata)",
+      patientName: profile.name,
+      patientSex: profile.sex ?? "",
+      chiefComplaint: profile.triageAnamnesis,
+      clinicalStory: profile.triageAnamnesis,
+      caseTitle: clinical.title,
+      pastMedicalHistory: clinical.pastMedicalHistory,
+      presentation: clinical.presentation,
+      sourceDescription: clinical.description,
+      setting: profile.setting,
+      condition: clinical.condition,
+      vitalSigns: "{}",
+      patientStress: 20,
+      trueDiagnosis: "",
+      abnormalExams: "",
+      clinicalSignsJson: "[]",
+      painNrs: null,
+      roleplayScript: clinical.patientPrompt,
+      baselineExamFindings: clinical.baseline,
+      physicalExamSummary: clinical.physicalExamSummary,
+    });
+    if (!profile.sex) {
+      if (cited.some((sentence) => !prompt.toLowerCase().includes(sentence.toLowerCase().slice(0, 24)))) {
+        failures.push(`${clinical.code}: terapia citata nel testo ma assente dal prompt`);
+      }
+      continue;
+    }
+    if (!truth || /Nessun farmaco domiciliare/i.test(truth.homeMedications)) {
+      failures.push(`${clinical.code}: terapia citata nel testo ma assente dai farmaci strutturati`);
+      continue;
+    }
+    if (/Nessun farmaco domiciliare/i.test(prompt) || /Farmaci di casa: nessun farmaco citato/i.test(prompt)) {
+      failures.push(`${clinical.code}: il prompt nega una terapia citata in cartella`);
+    }
+  }
+  return failures;
+}
 
 function promptAgeFailures(catalog: AuditableCase[]): string[] {
   const failures: string[] = [];
@@ -1105,6 +1182,14 @@ function main(): void {
   );
   if (ageFailures.length > 0) {
     for (const failure of ageFailures.slice(0, 20)) console.error(`  ${failure}`);
+    process.exit(1);
+  }
+  const medicationFailures = promptMedicationFailures(catalog);
+  console.log(
+    `Prompt farmaci: ${catalog.length - new Set(medicationFailures.map((row) => row.split(":")[0])).size}/${catalog.length} casi allineati, ${medicationFailures.length} rilievi.`,
+  );
+  if (medicationFailures.length > 0) {
+    for (const failure of medicationFailures.slice(0, 30)) console.error(`  ${failure}`);
     process.exit(1);
   }
   const symptomFailures = promptSymptomFailures(catalog);
