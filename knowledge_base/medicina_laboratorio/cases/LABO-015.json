@@ -91,9 +91,16 @@
   },
   "mandatoryExams": [
     {
+      "examId": "tsh",
+      "name": "TSH",
+      "finding": "5,8 microU/mL, sopra 3,50. Il reflex aggiunge FT4 e AbTPO.",
+      "isAbnormal": true,
+      "priceEuro": 9.6
+    },
+    {
       "examId": "ft4",
       "name": "FT4",
-      "finding": "Dovuta con TSH 5,8.",
+      "finding": "Eseguita per TSH 5,8. Risultato entro il riferimento del protocollo, non sopra 1,70 ng/dL.",
       "isAbnormal": false,
       "priceEuro": 8.4
     },
@@ -355,7 +362,15 @@
     },
     "examBudgetEuro": 40,
     "clinicalSigns": {},
-    "semeiotics": {}
+    "semeiotics": {},
+    "tsh": {
+      "finding": "5,8 microU/mL, sopra 3,50. Il reflex aggiunge FT4 e AbTPO.",
+      "isAbnormal": true
+    },
+    "ft4": {
+      "finding": "Eseguita per TSH 5,8. Risultato entro il riferimento del protocollo, non sopra 1,70 ng/dL.",
+      "isAbnormal": false
+    }
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

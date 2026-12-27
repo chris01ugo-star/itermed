@@ -16,13 +16,13 @@
   "guidelineRef": "LG-ERC-2021_Capitolo-6_CircSpeciali.pdf.pdf; L.219/2017 art.1 c.7; L.38/2010 art.7; Nomenclatore",
   "diagnosis": "Segni severi: non finisce la frase, FR sopra 25, FC sopra 100. Se ci sono segni di rischio vita si fa l'emogas e non servono altri test per iniziare. Subito: ossigeno per SpO2 94-98%, salbutamolo 5 mg e ipratropio 0,5 mg nebulizzati con ossigeno, prednisone 40-50 mg per os o idrocortisone 100 mg ev, nessuna sedazione. Se non migliora: magnesio 1,2-2 g in 20 minuti se non gia dato. Radiografia solo se si sospetta pneumotorace, consolidamento o serve la ventilazione meccanica.",
   "pastMedicalHistory": "Asma. Non fuma. Nessuna allergia ai farmaci scritti. Nessuna DAT.",
-  "presentation": "Non parla una frase intera. Non c'e pneumotorace clinico.",
+  "presentation": "Ha affanno e non parla una frase intera. Non c'e pneumotorace clinico.",
   "redHerrings": [
     "Propongono una sedazione per l'agitazione e la radiografia prima del nebulizzatore."
   ],
   "timeLimitMinutes": 20,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono G., ho 25 anni. Non riesco a finire la frase. Non sedatemi. Non mandatemi a fare la lastra prima di farmi respirare.",
+  "patientPrompt": "Sono G., ho 25 anni. Ho affanno e non riesco a finire la frase. Non sedatemi. Non mandatemi a fare la lastra prima di farmi respirare.",
   "correctSolution": "Trattamento immediato senza aspettare altri esami: ossigeno 94-98%, salbutamolo 5 mg, ipratropio 0,5 mg, steroide alle dosi scritte, niente sedazione. Emogas perche ci sono segni di rischio vita. Magnesio 1,2-2 g in 20 minuti se non migliora e non e gia stato dato. Niente radiografia: non c'e sospetto di pneumotorace, di consolidamento, ne indicazione immediata alla ventilazione meccanica.",
   "goldStandardPath": [
     "saturazione",

@@ -91,17 +91,31 @@
   },
   "mandatoryExams": [
     {
+      "examId": "tsh",
+      "name": "TSH",
+      "finding": "4,8 microU/mL, sopra 3,50. Il reflex aggiunge FT4 e AbTPO.",
+      "isAbnormal": true,
+      "priceEuro": 9.6
+    },
+    {
+      "examId": "ft4",
+      "name": "FT4",
+      "finding": "Eseguita per TSH 4,8. Risultato entro il riferimento del protocollo, non sopra 1,70 ng/dL.",
+      "isAbnormal": false,
+      "priceEuro": 8.4
+    },
+    {
       "examId": "abtg",
       "name": "Anti-tireoglobulina",
-      "finding": "Da aggiungere: AbTPO 18, sotto 34.",
+      "finding": "Eseguita perche' AbTPO 18 UI/mL e' sotto 34. Referto rilasciato, senza panic value.",
       "isAbnormal": false,
       "priceEuro": 8.4
     },
     {
       "examId": "abtpo",
       "name": "AbTPO",
-      "finding": "18 UI/mL, dentro il ramo che prosegue.",
-      "isAbnormal": true,
+      "finding": "18 UI/mL, sotto 34. Il reflex prosegue con l'anti-tireoglobulina.",
+      "isAbnormal": false,
       "priceEuro": 11.2
     }
   ],
@@ -355,7 +369,23 @@
     },
     "examBudgetEuro": 40,
     "clinicalSigns": {},
-    "semeiotics": {}
+    "semeiotics": {},
+    "tsh": {
+      "finding": "4,8 microU/mL, sopra 3,50. Il reflex aggiunge FT4 e AbTPO.",
+      "isAbnormal": true
+    },
+    "ft4": {
+      "finding": "Eseguita per TSH 4,8. Risultato entro il riferimento del protocollo, non sopra 1,70 ng/dL.",
+      "isAbnormal": false
+    },
+    "abtpo": {
+      "finding": "18 UI/mL, sotto 34. Il reflex prosegue con l'anti-tireoglobulina.",
+      "isAbnormal": false
+    },
+    "abtg": {
+      "finding": "Eseguita perche' AbTPO 18 UI/mL e' sotto 34. Referto rilasciato, senza panic value.",
+      "isAbnormal": false
+    }
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

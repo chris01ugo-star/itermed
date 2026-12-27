@@ -2,7 +2,7 @@
   "id": "EMERG-019",
   "code": "EMERG-019",
   "title": "Bambino di 6 anni, caduta, GCS 10",
-  "description": "P., 6 anni, caduta, GCS 10. Nessuna derivazione, nessuna coagulopatia. Parametri: PA 100/60 mmHg, FC 110 bpm, FR 24 atti/min, SpO2 96% in aria, temperatura 36.6. Un genitore e presente e chiede di non aspettare l'altro per stabilizzarlo.",
+  "description": "P., 6 anni, caduta, GCS 10. Nessuna derivazione, nessuna coagulopatia. Parametri: PA 100/60 mmHg, FC 118 bpm, FR 28 atti/min, SpO2 92% in aria, temperatura 36.6. Un genitore e presente e chiede di non aspettare l'altro per stabilizzarlo.",
   "difficulty": "HARD",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -16,13 +16,13 @@
   "guidelineRef": "17.newsletter_simyoung_traumacranico.pdf; L.219/2017 art.1 c.7; L.38/2010 art.7; Nomenclatore",
   "diagnosis": "GCS non superiore a 13: dopo la stabilizzazione ABCDE la TC e sempre indicata. Non e un trauma minore, che e GCS 14-15. La radiografia del cranio e l'ecografia transfontanellare non sono raccomandate per la diagnosi di emorragia intracranica. Se poi la TC mostrasse una lesione non rilevante e il GCS restasse 14-15 senza peggiorare, la TC di controllo routinaria non e indicata. I predittori PECARN sono in una tabella non leggibile come testo: non si inventano.",
   "pastMedicalHistory": "Nessuna derivazione ventricolo-peritoneale, nessuna coagulopatia. Un genitore presente.",
-  "presentation": "GCS 10 dopo una caduta. Non e il gruppo 14-15.",
+  "presentation": "GCS 10 dopo una caduta, respira male. Non e il gruppo 14-15.",
   "redHerrings": [
     "Propongono sei ore di osservazione al posto della TC, e una radiografia del cranio."
   ],
   "timeLimitMinutes": 20,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Il padre dice: P. ha 6 anni, e caduto, non parla bene, il Glasgow e 10. Non aspettate sua madre per stabilizzarlo. Non fategli una lastra del cranio al posto della TAC.",
+  "patientPrompt": "Il padre dice: P. ha 6 anni, e caduto, respira male e non parla bene, il Glasgow e 10. Non aspettate sua madre per stabilizzarlo. Non fategli una lastra del cranio al posto della TAC.",
   "correctSolution": "ABCDE, poi TC, sempre, perche il GCS e 10. Non l'osservazione di 6 ore, che e per il rischio intermedio, non per il GCS sotto o uguale a 13. Non la radiografia del cranio. Non aspettare l'altro genitore per l'ABCDE. Non inventare i predittori PECARN.",
   "goldStandardPath": [
     "gcs",
@@ -159,11 +159,11 @@
   ],
   "baselineExamFindings": {
     "vitals": {
-      "heartRate": 110,
+      "heartRate": 118,
       "bloodPressure": "100/60",
-      "spo2": 96,
+      "spo2": 92,
       "temperature": 36.6,
-      "respiratoryRate": 24
+      "respiratoryRate": 28
     },
     "demographics": {
       "age": 6,

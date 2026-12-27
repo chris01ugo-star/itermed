@@ -2,7 +2,7 @@
   "id": "EMERG-020",
   "code": "EMERG-020",
   "title": "Donna di 68 anni in PEA, senza DAT",
-  "description": "R., 68 anni, arresto testimoniato, attivita elettrica senza polso. Nessuna DAT. I familiari non sono in sala. Parametri all'ultimo rilievo: PA non rilevabile, FC sul monitor 40 bpm senza polso, FR assente, SpO2 non affidabile, temperatura 36.5.",
+  "description": "R., 68 anni, arresto testimoniato, attivita elettrica senza polso. Nessuna DAT. I familiari non sono in sala. Parametri: PA non rilevabile, FC sul monitor 40 bpm senza polso, FR assente, SpO2 non affidabile, temperatura 36.5.",
   "difficulty": "HARD",
   "specialty": "medicina_urgenza",
   "specialtyLabel": "Medicina d'Emergenza-Urgenza",
@@ -14,13 +14,13 @@
   "guidelineRef": "LG-ERC-2021_Capitolo-5_Supporto-vitale-avanzato.pdf; LG-ERC-2021_Capitolo-12_Etica.pdf; L.219/2017 art.1 c.7; L.38/2010 art.7; Nomenclatore",
   "diagnosis": "Nel ritmo non defibrillabile l'adrenalina e 1 mg endovena o intraossea prima possibile, poi ogni 3-5 minuti. Non si aspetta la famiglia: non ci sono criteri per non iniziare, e le informazioni si completano dopo. Se ci fosse una DAT valida e coerente che rifiuta la RCP, quello sarebbe un criterio per non iniziare. Qui non c'e.",
   "pastMedicalHistory": "Arresto testimoniato. Nessuna DAT. Nessun familiare in sala.",
-  "presentation": "Attivita elettrica senza polso. Non e un ritmo da defibrillare e non c'e una DAT.",
+  "presentation": "Attivita elettrica senza polso, non respira. Non e un ritmo da defibrillare e non c'e una DAT.",
   "redHerrings": [
     "Propongono di aspettare il figlio prima della prima adrenalina, e di darla solo dopo tre shock che questo ritmo non prevede."
   ],
   "timeLimitMinutes": 15,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "L'infermiere dice: R. ha 68 anni, non ha polso, sul monitor c'e un'attivita elettrica. Non ci sono disposizioni. Il figlio non e ancora qui. Non fermatevi.",
+  "patientPrompt": "L'infermiere dice: R. ha 68 anni, non ha polso e non respira, sul monitor c'e un'attivita elettrica. Non ci sono disposizioni. Il figlio non e ancora qui. Non fermatevi.",
   "correctSolution": "Inizi la RCP. Adrenalina 1 mg subito, poi ogni 3-5 minuti. Non dopo il terzo shock: quella frase e per il ritmo defibrillabile. Non aspetti il figlio. Se esistesse una DAT valida che rifiuta la RCP, non la inizieresti: qui non esiste.",
   "goldStandardPath": [
     "monitor",
@@ -158,9 +158,9 @@
     "vitals": {
       "heartRate": 40,
       "bloodPressure": "0/0",
-      "spo2": 70,
+      "spo2": 0,
       "temperature": 36.5,
-      "respiratoryRate": 6
+      "respiratoryRate": 0
     },
     "demographics": {
       "age": 68,

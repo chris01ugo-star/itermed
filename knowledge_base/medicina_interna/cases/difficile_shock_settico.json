@@ -13,13 +13,13 @@
   "guidelineRef": "IT_SSC21_SurvivingSepsisCampain21.pdf; PNCAR_2022-2025.pdf",
   "diagnosis": "Shock settico: pressione 80/50, lattati elevati, anuria, febbre, catetere vescicale. I PDF non nominano l'antibiotico.",
   "pastMedicalHistory": "Catetere vescicale a dimora. Da quanto tempo è posizionato non è dichiarato. Non è nota un'allergia antibiotica. Non è nota una creatinina di base. La figlia dice che stamattina non rispondeva e il sacchetto del catetere era vuoto. Il peso non è dichiarato: la frase sui 30 mL/kg non diventa un volume in millilitri.",
-  "presentation": "Ipotesa, cute fredda, poco reattiva. Temperatura 38.5. Anuria. La figlia racconta il cambiamento. Chi aspetta l'antibiogramma prima di dare l'antibiotico, o chi non dà liquidi perché «non urina», perde il tempo della rianimazione.",
+  "presentation": "Ipotesa, cute fredda, poco reattiva, con dispnea e respiro frequente. Temperatura 38.5. Anuria. La figlia racconta il cambiamento. Chi aspetta l'antibiogramma prima di dare l'antibiotico, o chi non dà liquidi perché «non urina», perde il tempo della rianimazione.",
   "redHerrings": [
     "Un collega propone di non idratare perché è in anuria e di aspettare l'urinocoltura prima di qualsiasi antibiotico."
   ],
   "timeLimitMinutes": 40,
   "patientDeteriorationThreshold": 10,
-  "patientPrompt": "Sono la figlia di E. Mia madre ha 82 anni, ha il catetere e da stamattina è assente, fredda e non urina. La pressione è bassissima. Lei non riesce a rispondervi. Non aspettate gli esami di domani per curarla, e spiegatemi con calma che cosa le state facendo: ho paura.",
+  "patientPrompt": "Sono la figlia di E. Mia madre ha 82 anni, ha il catetere e da stamattina è assente, fredda, respira male e non urina. La pressione è bassissima. Lei non riesce a rispondervi. Non aspettate gli esami di domani per curarla, e spiegatemi con calma che cosa le state facendo: ho paura.",
   "correctSolution": "SSC: sepsi e shock sono emergenze e il trattamento va iniziato subito. Nello shock, antimicrobici immediati, idealmente entro 1 ora. Colture, emocoltura compresa, prima se il ritardo non supera i 45 minuti. Si suggerisce di misurare il lattato. Per l'ipoperfusione, almeno 30 mL/kg di cristalloide entro le prime 3 ore: il peso non è nel brief, quindi non si calcola un volume in millilitri. Noradrenalina come vasopressore di prima linea. Il controllo della fonte, inclusa la rimozione di un dispositivo potenzialmente infetto, va fatto non appena possibile dopo la rianimazione iniziale. De-escalation quotidiana. Non usare la procalcitonina per decidere l'inizio. PNCAR: l'ampio spettro ha maggiore impatto sulla resistenza. Legge 38 art. 7 sul dolore in cartella.",
   "goldStandardPath": [
     "emocolture",
@@ -82,7 +82,7 @@
     }
   ],
   "physicalExam": {
-    "summary": "Poco reattiva, cute fredda e sudata. Toni cardiaci tachicardici, soffi non descritti. Murmure vescicolare conservato, non un focus polmonare. Addome trattabile. Catetere vescicale a dimora, sacchetto vuoto. Non edemi. La figlia è accanto a lei."
+    "summary": "Poco reattiva, cute fredda e sudata, respiro frequente. Toni cardiaci tachicardici, soffi non descritti. Murmure vescicolare conservato, non un focus polmonare. Addome trattabile. Catetere vescicale a dimora, sacchetto vuoto. Non edemi. La figlia è accanto a lei."
   },
   "escCitations": [
     {

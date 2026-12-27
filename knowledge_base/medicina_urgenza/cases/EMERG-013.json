@@ -14,13 +14,13 @@
   "guidelineRef": "LG-ERC-2021_Capitolo-6_CircSpeciali.pdf.pdf; L.219/2017 art.1 c.7; L.38/2010 art.7; Nomenclatore",
   "diagnosis": "Si riconosce l'anafilassi da edema delle vie aeree, sibili e ipotensione, anche senza storia di allergia. Adrenalina intramuscolo 0,5 mg (0,5 mL di 1 mg/mL) nella coscia anterolaterale appena si sospetta, da ripetere dopo circa 5 minuti se non migliora. Resta supina. Bolo di cristalloidi subito: possono servire grandi volumi. L'adrenalina endovena 20-50 mcg e per il caso refrattario o per un ambiente specialistico, non come prima dose. Non si aspetta un familiare.",
   "pastMedicalHistory": "Nessuna allergia nota prima di oggi. Non assume beta-bloccanti. Nessuna DAT.",
-  "presentation": "Edema, sibili e ipotensione insieme. Non e in arresto.",
+  "presentation": "Dispnea, edema, sibili e ipotensione insieme. Non e in arresto.",
   "redHerrings": [
     "Propongono 1 mg di adrenalina endovena come prima dose, e di aspettare il marito."
   ],
   "timeLimitMinutes": 15,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono A., ho 30 anni. Mi si chiude la gola e la pressione e bassa. Non aspettate mio marito. Non voglio una dose da arresto se ho ancora il polso.",
+  "patientPrompt": "Sono A., ho 30 anni. Ho dispnea, mi si chiude la gola e la pressione e bassa. Non aspettate mio marito. Non voglio una dose da arresto se ho ancora il polso.",
   "correctSolution": "Adrenalina 0,5 mg intramuscolo nella coscia, subito, da ripetere dopo circa 5 minuti se non migliora. Supina. Cristalloidi in bolo. Non 1 mg endovena come prima dose: i 20-50 mcg endovena sono per il refrattario o per un ambiente specialistico. Non aspettare il marito.",
   "goldStandardPath": [
     "pressione",

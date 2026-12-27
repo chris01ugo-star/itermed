@@ -2,7 +2,7 @@
   "id": "EMAT-014",
   "code": "EMAT-014",
   "title": "Uomo in ambulatorio per un controllo dopo la cura",
-  "description": "P. è in ambulatorio per un controllo dopo la cura. Gli hanno detto che il quadro non cattura il glucosio. Non vuole un esame costoso se non serve.",
+  "description": "Il paziente è in ambulatorio per un controllo dopo la cura. Gli hanno detto che il quadro non cattura il glucosio. Non vuole un esame costoso se non serve.",
   "difficulty": "HARD",
   "specialty": "ematologia",
   "specialtyLabel": "Ematologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "AIOM linfomi 2018; nomenclatore FASDAC 2026",
   "diagnosis": "Non si chiede la PET per leggere la risposta di una malattia non avida. Si puo' usare la TAC. Il dolore, se c'e', va in cartella.",
   "pastMedicalHistory": "Uomo di 70 anni, linfoma indolente non avido, controllo di fine terapia, dolore osseo notturno.",
-  "presentation": "P., in ambulatorio, è al controllo dopo la cura. Gli hanno detto che il quadro non cattura il glucosio e non vuole un esame costoso se non serve.",
+  "presentation": "Il paziente, in ambulatorio, è al controllo dopo la cura. Gli hanno detto che il quadro non cattura il glucosio e non vuole un esame costoso se non serve.",
   "redHerrings": [
     "PET di routine nel non avido.",
     "Dolore non scritto."

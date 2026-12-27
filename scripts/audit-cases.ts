@@ -9,6 +9,7 @@
  *
  * Writes audit-cases-report.json and audit-cases-report.md (gitignored).
  * Does not modify case files.
+ * Exits 1 if any case has an issue in categories 1-6.
  */
 import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -80,7 +81,7 @@ const STABLE_RE =
   /\bstabil[ei]\b|emodinamicamente stabile|senza dispnea|nega(?:re)? dispnea|non (?:ha|hai|riferisce) dispnea|non mi manca il fiato|eupnoic|respiro (?:regolare|normale|libero)|nessuna difficolt[aà] respiratoria/i;
 
 const DYSPNEA_RE =
-  /dispnea|affanno|fiato corto|manca(?:nza di)?(?: il)? fiato|fame d['’]aria|respiro corto|difficolt[aà] (?:a respirare|respirator\w*)|distress respiratorio|ortopnea|respira(?:re)? male/i;
+  /dispnea|affanno|fiato corto|manca(?:nza di)?(?: il)? fiato|fame d['’]aria|respiro corto|difficolt[aà] (?:a respirare|respirator\w*)|distress respiratorio|ortopnea|respira(?:re)? male|non respira|respira appena|apnea|respiro raro/i;
 
 const SETTING_PATTERNS: Array<{ setting: string; re: RegExp }> = [
   { setting: "PRONTO_SOCCORSO", re: /pronto\s+soccorso|\bps\b/i },
@@ -846,6 +847,10 @@ function main(): void {
   console.log("");
   console.log(`Report JSON: ${REPORT_JSON}`);
   console.log(`Report MD:   ${REPORT_MD}`);
+  if (payload.totals.dirty > 0) {
+    console.error(`Audit fallito: ${payload.totals.dirty} casi con errori nelle categorie 1-6.`);
+    process.exit(1);
+  }
 }
 
 main();

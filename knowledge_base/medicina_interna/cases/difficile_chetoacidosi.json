@@ -13,13 +13,13 @@
   "guidelineRef": "AMD-Standard-unico1.pdf",
   "diagnosis": "Chetoacidosi diabetica all'esordio. L'insulina è sempre necessaria. Il PDF non descrive l'ordine potassio-prima-dell'insulina né una velocità di infusione.",
   "pastMedicalHistory": "Nessun diabete noto. Perdita di peso, sete e urine abbondanti da alcune settimane, durata non precisata. Non è in insulina. Non vomita nel brief: la frase AMD sulla chetoacidosi parla di una malattia con vomito e chetosi. Qui il quadro è Kussmaul, glicemia alta e pH acido. Allergie non dichiarate.",
-  "presentation": "Respiro ampio e profondo, sete, calo di peso, glicemia capillare sopra 400 mg/dL, emogasanalisi acida. Il vomito non è nel brief e non va aggiunto. Non è un caso da dimettere con acqua.",
+  "presentation": "Fame d'aria, respiro ampio e profondo, sete, calo di peso, glicemia capillare sopra 400 mg/dL, emogasanalisi acida. Il vomito non è nel brief e non va aggiunto. Non è un caso da dimettere con acqua.",
   "redHerrings": [
     "Chiede solo un litro d'acqua da bere e di tornare a casa, perché «è solo sete»."
   ],
   "timeLimitMinutes": 40,
   "patientDeteriorationThreshold": 12,
-  "patientPrompt": "Mi chiamo A., ho 20 anni. Bevo tantissimo, ho perso peso e adesso respiro in un modo strano, profondo. Ho paura. Non ho mai avuto il diabete. Non mandatemi a casa con una bottiglia d'acqua. Se mi dite che cosa ho, ditemelo chiaro e chiedetemi che cosa mi spaventa.",
+  "patientPrompt": "Mi chiamo A., ho 20 anni. Bevo tantissimo, ho perso peso e adesso ho fame d'aria e respiro in un modo strano, profondo. Ho paura. Non ho mai avuto il diabete. Non mandatemi a casa con una bottiglia d'acqua. Se mi dite che cosa ho, ditemelo chiaro e chiedetemi che cosa mi spaventa.",
   "correctSolution": "AMD: la terapia insulinica è sempre necessaria nella chetoacidosi, anche nel diabete di tipo 2, e nella sindrome iperosmolare non chetosica (I A). Una malattia con vomito e chetosi può essere una chetoacidosi a rischio di vita e richiede l'intervento medico immediato: il vomito qui non è dichiarato, il quadro acido e la glicemia alta sì. Va garantito un adeguato introito di liquidi e calorie. Chi è in ipoglicemizzanti orali o sola dieta può aver bisogno di insulina temporanea. Il paziente ricoverato va seguito da un medico con esperienza di diabete. Dopo il raggiungimento dell'obiettivo si rivaluta se l'insulina può essere sostituita da farmaci non insulinici: non durante la chetoacidosi. La Nota 100, metformina di prima linea dopo lo stile di vita, non sostituisce l'insulina in questo quadro. Il PDF non dice di correggere il potassio prima dell'insulina.",
   "goldStandardPath": [
     "glicemia",

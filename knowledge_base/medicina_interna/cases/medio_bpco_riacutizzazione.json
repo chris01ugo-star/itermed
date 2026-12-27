@@ -2,7 +2,7 @@
   "id": "INTMED-006",
   "code": "INTMED-006",
   "title": "Uomo di 72 anni con affanno da tre giorni in pronto soccorso",
-  "description": "L., 72 anni, fumatore, arriva in pronto soccorso con più affanno e più tosse da tre giorni. Il catarro non è colorato. Parla a parole e usa i muscoli del collo. Ha scritto che non vuole il tubo.",
+  "description": "L., 72 anni, fumatore, arriva in pronto soccorso con più affanno e più tosse da tre giorni. Il catarro non è colorato. Parla a parole e usa i muscoli del collo. Ha scritto che non vuole il tubo. Parametri: PA 146/84 mmHg, FC 110 bpm, FR 28 atti/min, SpO2 88%, temperatura 36.8.",
   "difficulty": "MEDIUM",
   "specialty": "medicina_interna",
   "specialtyLabel": "Medicina Interna",
@@ -22,7 +22,7 @@
   ],
   "timeLimitMinutes": 30,
   "patientDeteriorationThreshold": 20,
-  "patientPrompt": "Sono L., ho 72 anni. Non respiro. Ho scritto che non voglio il tubo in gola. La maschera, se serve, sì. Ditemi che cosa fate e non parlate solo con mio figlio.",
+  "patientPrompt": "Sono L., ho 72 anni. Ho affanno e non respiro. Ho scritto che non voglio il tubo in gola. La maschera, se serve, sì. Ditemi che cosa fate e non parlate solo con mio figlio.",
   "correctSolution": "GOLD: SABA con o senza anticolinergico a breve azione come primo broncodilatatore. Corticosteroidi sistemici per 5 giorni nelle riacutizzazioni moderate o gravi. Antibiotici per 5 giorni solo con espettorato purulento, coltura positiva o necessità di ventilazione: qui l'espettorato non è purulento. Metilxantine non raccomandate. NIV se acidosi con PaCO2 almeno 45 mmHg e pH non superiore a 7,35, o se c'è fatica muscolare, salvo controindicazioni. Non si intuba contro la DAT: la NIV è accettata e indicata. Alla dimissione, LABD presto; l'ICS si aggiunge al doppio broncodilatatore se c'è stata almeno una riacutizzazione moderata o grave e gli eosinofili sono elevati: qui non lo sono. Consenso alla NIV. Dolore o dispnea annotati se resta ricoverato.",
   "goldStandardPath": [
     "emogas",

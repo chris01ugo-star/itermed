@@ -2,7 +2,7 @@
   "id": "LABO-009",
   "code": "LABO-009",
   "title": "Referto con glucosio molto basso, da comunicare subito",
-  "description": "Il referto è pronto e il glucosio è molto basso. Nessuno ha ancora chiamato il reparto. Propongono di lasciare il numero in segreteria.",
+  "description": "Il referto è pronto e il glucosio è molto basso. Nessuno ha ancora chiamato il pronto soccorso. Propongono di lasciare il numero in segreteria.",
   "difficulty": "HARD",
   "specialty": "medicina_laboratorio",
   "specialtyLabel": "Medicina di Laboratorio",
