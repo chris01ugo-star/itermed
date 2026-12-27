@@ -101,9 +101,19 @@ import { parsePainNrs } from "@/lib/simulator/patientCaseContext";
 import { isInvasiveExam } from "@/lib/simulator/exam-canonical-registry";
 import {
   clearPinnedLiveSessionId,
+  clearSessionIdFromUrl,
   pinLiveSessionId,
+  readLiveSessionIdFromLocation,
+  readPinnedLiveSessionId,
+  resetLiveSessionForCase,
   resolveAnchoredLiveSessionId,
 } from "@/lib/simulator/live-session-pin";
+import {
+  fetchChatWithTimeout,
+  mapChatError,
+  type ChatErrorPresentation,
+  type ChatHttpFailure,
+} from "@/lib/simulator/chat-error";
 import { sanitizeLiveSessionId } from "@/lib/simulator/session-id";
 import { pingReleaseShortSession } from "@/lib/billing/release-short-session-client";
 import { clinicalNarrativeFromAudit } from "@/lib/mappers/clinical-audit-mapper";
@@ -711,6 +721,9 @@ export function SimulatorClient({
     if (restored) effectiveSessionIdRef.current = restored;
   }
   const sessionStartPromiseRef = useRef<Promise<string | null> | null>(null);
+  const lastChatHttpRef = useRef<ChatHttpFailure | null>(null);
+  const boundCaseIdRef = useRef(initialCaseData.id);
+  const [chatFailure, setChatFailure] = useState<ChatErrorPresentation | null>(null);
 
   const commitLiveSessionId = useCallback(
     (raw: string | null | undefined): string | undefined => {
@@ -825,6 +838,39 @@ export function SimulatorClient({
     if (!resolved) return;
     commitLiveSessionId(resolved);
   }, [commitLiveSessionId, effectiveSessionId, initialCaseData.id]);
+
+  // Changing case must never keep the previous case's session id in state or the URL.
+  useEffect(() => {
+    const propSessionId = sanitizeLiveSessionId(sessionId);
+    const pinnedForCase = readPinnedLiveSessionId(initialCaseData.id);
+    const urlSessionId = readLiveSessionIdFromLocation();
+    const allowedSessionId = propSessionId ?? pinnedForCase;
+
+    if (boundCaseIdRef.current !== initialCaseData.id) {
+      boundCaseIdRef.current = initialCaseData.id;
+      effectiveSessionIdRef.current = allowedSessionId;
+      setEffectiveSessionId(allowedSessionId);
+      setChatFailure(null);
+      lastChatHttpRef.current = null;
+      if (allowedSessionId) syncSessionIdInUrl(allowedSessionId);
+      else clearSessionIdFromUrl();
+      return;
+    }
+
+    if (urlSessionId && allowedSessionId && urlSessionId !== allowedSessionId) {
+      clearSessionIdFromUrl();
+      syncSessionIdInUrl(allowedSessionId);
+    } else if (urlSessionId && !allowedSessionId) {
+      const anchored = resolveAnchoredLiveSessionId(initialCaseData.id, null);
+      if (anchored !== urlSessionId) {
+        clearSessionIdFromUrl();
+        if (effectiveSessionIdRef.current === urlSessionId) {
+          effectiveSessionIdRef.current = undefined;
+          setEffectiveSessionId(undefined);
+        }
+      }
+    }
+  }, [initialCaseData.id, sessionId]);
 
   useEffect(() => {
     selectedExamIdsRef.current = selectedExamIds;
@@ -996,6 +1042,15 @@ export function SimulatorClient({
     streamProtocol: "data",
     experimental_throttle: 30,
     keepLastMessageOnError: true,
+    fetch: async (input, init) => {
+      lastChatHttpRef.current = null;
+      const response = await fetchChatWithTimeout(input, init);
+      if (!response.ok) {
+        const body = await response.clone().text().catch(() => "");
+        lastChatHttpRef.current = { status: response.status, body };
+      }
+      return response;
+    },
     body: {
       casePrompt: initialCaseData.patientPrompt,
       caseId: initialCaseData.id,
@@ -1035,7 +1090,22 @@ export function SimulatorClient({
         severity: stress >= CRITICAL_STRESS_THRESHOLD ? "critical" : stress >= 50 ? "elevated" : "calm",
       });
     },
-    onError: () => {
+    onError: (error) => {
+      const http = lastChatHttpRef.current;
+      const mapped = mapChatError({
+        status: http?.status,
+        body: http?.body,
+        message: error.message,
+        timeout: error.name === "ChatTimeoutError",
+        network: !http && /failed to fetch|networkerror|load failed/i.test(error.message),
+      });
+      setChatFailure(mapped);
+      if (mapped.kind === "forbidden_case") {
+        resetLiveSessionForCase(initialCaseData.id);
+        effectiveSessionIdRef.current = undefined;
+        setEffectiveSessionId(undefined);
+        sessionStartPromiseRef.current = null;
+      }
       setMessages((prev) => {
         const last = prev[prev.length - 1];
         if (!last || last.role !== "assistant") {
@@ -1044,19 +1114,22 @@ export function SimulatorClient({
             {
               id: `chat-error-${Date.now()}`,
               role: "assistant" as const,
-              content:
-                "Connessione interrotta o timeout. Usa «Riprova invio» per ripetere l’ultimo messaggio.",
+              content: mapped.message,
             },
           ];
         }
         const existing =
           typeof last.content === "string" && last.content.length > 0
             ? last.content
-            : "Errore nella chat. Usa «Riprova invio» tra qualche secondo.";
+            : mapped.message;
         return [...prev.slice(0, -1), { ...last, content: existing }];
       });
     },
   });
+
+  useEffect(() => {
+    if (!chatError) setChatFailure(null);
+  }, [chatError]);
 
   // Activity timestamp for session UX (no passive coaching nudges).
   const userMessageCount = useMemo(
@@ -1119,6 +1192,18 @@ export function SimulatorClient({
     sessionStartPromiseRef.current = startPromise;
     return startPromise;
   }, [commitLiveSessionId, initialCaseData.id]);
+
+  const startNewSessionForCurrentCase = useCallback(async () => {
+    resetLiveSessionForCase(initialCaseData.id);
+    effectiveSessionIdRef.current = undefined;
+    setEffectiveSessionId(undefined);
+    sessionStartPromiseRef.current = null;
+    setChatFailure(null);
+    lastChatHttpRef.current = null;
+    const sid = await ensureSessionId();
+    if (!sid) return;
+    await reloadChat();
+  }, [ensureSessionId, initialCaseData.id, reloadChat]);
 
   const acceptMedicalDisclaimer = useCallback(async () => {
     if (disclaimerBusy || disclaimerAccepted) return;
@@ -2830,7 +2915,9 @@ export function SimulatorClient({
                     onSubmit={handleSubmit}
                     isLoading={isChatLoading}
                     chatError={chatError}
+                    chatFailure={chatFailure}
                     onRetryChat={() => void reloadChat()}
+                    onStartNewSession={() => void startNewSessionForCurrentCase()}
                     onRequestConsent={requestInformedConsent}
                     consentRequested={consentRequested}
                     consentBusy={isConsentBusy}
@@ -2967,7 +3054,9 @@ export function SimulatorClient({
                       onSubmit={handleSubmit}
                       isLoading={isChatLoading}
                       chatError={chatError}
+                      chatFailure={chatFailure}
                       onRetryChat={() => void reloadChat()}
+                      onStartNewSession={() => void startNewSessionForCurrentCase()}
                       onRequestConsent={requestInformedConsent}
                       consentRequested={consentRequested}
                       consentBusy={isConsentBusy}
@@ -4254,8 +4343,12 @@ type HistoryChatProps = {
   isLoading: boolean;
   /** Streaming / network failure from useChat. */
   chatError?: Error | undefined;
+  /** Status-aware banner copy for the last `/api/chat` failure. */
+  chatFailure?: ChatErrorPresentation | null;
   /** Re-send last message after stream failure. */
   onRetryChat?: () => void;
+  /** Drop an incoherent session and start a new one for this case. */
+  onStartNewSession?: () => void;
   /** Request informed consent module (user-initiated). */
   onRequestConsent?: () => void;
   consentRequested?: boolean;
@@ -4283,7 +4376,9 @@ function HistoryChat({
   onSubmit,
   isLoading,
   chatError,
+  chatFailure,
   onRetryChat,
+  onStartNewSession,
   onRequestConsent,
   consentRequested = false,
   consentBusy = false,
@@ -4455,9 +4550,28 @@ function HistoryChat({
             className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-[12px] text-rose-900"
           >
             <p className="min-w-0 flex-1 leading-snug">
-              Chat interrotta (timeout o rete). Puoi riprovare l&apos;ultimo invio.
+              {(chatFailure ?? mapChatError({ message: chatError.message })).message}
             </p>
-            {onRetryChat ? (
+            {(chatFailure ?? mapChatError({ message: chatError.message })).action === "login" ? (
+              <Link
+                href="/login"
+                className="inline-flex shrink-0 items-center rounded-md border border-rose-300 bg-white px-2.5 py-1 text-xs font-medium text-rose-900 hover:bg-rose-100"
+              >
+                Accedi di nuovo
+              </Link>
+            ) : (chatFailure ?? mapChatError({ message: chatError.message })).action === "new_session" &&
+              onStartNewSession ? (
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                className="shrink-0 border-rose-300 bg-white text-xs text-rose-900 hover:bg-rose-100"
+                onClick={onStartNewSession}
+                disabled={isLoading || disabled}
+              >
+                Avvia nuova sessione per questo caso
+              </Button>
+            ) : onRetryChat ? (
               <Button
                 type="button"
                 size="sm"

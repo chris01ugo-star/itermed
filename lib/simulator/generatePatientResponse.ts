@@ -1,6 +1,7 @@
 import { streamText } from "ai";
 import { withOpenAIRetry } from "@/lib/ai/openai-retry";
 import { createLogger } from "@/lib/logger";
+import { chatTimeoutError, isChatTimeoutError } from "@/lib/simulator/chat-error";
 import { MODEL_GPT_6_LUNA, openAIChatModel, type ChatModelId } from "@/lib/ai/models";
 import { anonymizePatientText, patientNameForAnonymity } from "@/lib/cases/patient-anonymity";
 import {
@@ -73,6 +74,8 @@ export type GeneratePatientResponseParams = {
   model?: ChatModelId;
   /** Runs after the stream completes — safe for async DB persistence. */
   onFinish?: (event: { text: string }) => void | Promise<void>;
+  /** Cancels the OpenAI call when the server chat budget expires. */
+  abortSignal?: AbortSignal;
 };
 
 /**
@@ -129,6 +132,7 @@ export async function generatePatientResponse(params: GeneratePatientResponsePar
       system: systemPrompt,
       maxTokens: 350,
       maxRetries: 0,
+      ...(params.abortSignal ? { abortSignal: params.abortSignal } : {}),
       ...(temperature != null ? { temperature } : {}),
       messages: dialogue,
       experimental_transform: () => {
@@ -172,9 +176,15 @@ export async function generatePatientResponse(params: GeneratePatientResponsePar
 
   return withOpenAIRetry(
     async () => {
+      if (params.abortSignal?.aborted || isChatTimeoutError(params.abortSignal?.reason)) {
+        throw chatTimeoutError();
+      }
       try {
         return await streamPatient(PATIENT_CHAT_TEMPERATURE);
       } catch (error) {
+        if (params.abortSignal?.aborted || isChatTimeoutError(error)) {
+          throw chatTimeoutError();
+        }
         const described = describeOpenAIError(error);
         if (!/temperature/i.test(described.message)) throw error;
         patientLogger.warn("Patient chat temperature rejected; retrying without temperature", {
