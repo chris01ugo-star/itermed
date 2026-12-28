@@ -147,6 +147,105 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Antidepressivo non anticolinergico",
+          "anyOf": [
+            {
+              "id": "sertralina",
+              "label": "Sertralina",
+              "aliases": [
+                "sertralina"
+              ]
+            },
+            {
+              "id": "escitalopram",
+              "label": "Escitalopram",
+              "aliases": [
+                "escitalopram"
+              ]
+            }
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "donepezil",
+          "label": "Donepezil",
+          "aliases": [
+            "donepezil"
+          ]
+        },
+        {
+          "id": "memantina",
+          "label": "Memantina",
+          "aliases": [
+            "memantina"
+          ]
+        },
+        {
+          "id": "aloperidolo",
+          "label": "Aloperidolo",
+          "aliases": [
+            "aloperidolo"
+          ]
+        },
+        {
+          "id": "quetiapina",
+          "label": "Quetiapina",
+          "aliases": [
+            "quetiapina"
+          ]
+        },
+        {
+          "id": "olanzapina",
+          "label": "Olanzapina",
+          "aliases": [
+            "olanzapina"
+          ]
+        },
+        {
+          "id": "risperidone",
+          "label": "Risperidone",
+          "aliases": [
+            "risperidone"
+          ]
+        },
+        {
+          "id": "diazepam",
+          "label": "Diazepam",
+          "aliases": [
+            "diazepam"
+          ]
+        },
+        {
+          "id": "lorazepam",
+          "label": "Lorazepam",
+          "aliases": [
+            "lorazepam"
+          ]
+        },
+        {
+          "id": "midazolam",
+          "label": "Midazolam",
+          "aliases": [
+            "midazolam"
+          ]
+        },
+        {
+          "id": "alprazolam",
+          "label": "Alprazolam",
+          "aliases": [
+            "alprazolam"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "context": "Ambulatorio, rallentamento dopo un lutto.",
     "vitals": {
       "heartRate": 70,

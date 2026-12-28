@@ -105,6 +105,52 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "amoxicillina-acido-clavulanico",
+          "label": "Amoxicillina/Acido clavulanico",
+          "aliases": [
+            "amoxicillina/acido clavulanico"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "levofloxacina",
+          "label": "Levofloxacina",
+          "aliases": [
+            "levofloxacina"
+          ]
+        },
+        {
+          "id": "meropenem",
+          "label": "Meropenem",
+          "aliases": [
+            "meropenem"
+          ]
+        },
+        {
+          "id": "piperacillina-tazobactam",
+          "label": "Piperacillina/Tazobactam",
+          "aliases": [
+            "piperacillina/tazobactam"
+          ]
+        },
+        {
+          "id": "ceftriaxone",
+          "label": "Ceftriaxone",
+          "aliases": [
+            "ceftriaxone"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 78,
       "bloodPressure": "118/72",

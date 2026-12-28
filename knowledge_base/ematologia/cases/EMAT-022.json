@@ -132,6 +132,36 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "ferro-solfato",
+          "label": "Ferro solfato",
+          "aliases": [
+            "ferro solfato"
+          ]
+        },
+        {
+          "id": "cianocobalamina",
+          "label": "Cianocobalamina",
+          "aliases": [
+            "cianocobalamina"
+          ]
+        },
+        {
+          "id": "acido-folico",
+          "label": "Acido folico",
+          "aliases": [
+            "acido folico"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 112,
       "bloodPressure": "104/68",

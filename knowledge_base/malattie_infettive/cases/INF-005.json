@@ -105,6 +105,49 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Cefalosporina di terza generazione",
+          "anyOf": [
+            {
+              "id": "ceftriaxone",
+              "label": "Ceftriaxone",
+              "aliases": [
+                "ceftriaxone"
+              ]
+            }
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "levofloxacina",
+          "label": "Levofloxacina",
+          "aliases": [
+            "levofloxacina"
+          ]
+        },
+        {
+          "id": "meropenem",
+          "label": "Meropenem",
+          "aliases": [
+            "meropenem"
+          ]
+        },
+        {
+          "id": "piperacillina-tazobactam",
+          "label": "Piperacillina/Tazobactam",
+          "aliases": [
+            "piperacillina/tazobactam"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 74,
       "bloodPressure": "138/80",

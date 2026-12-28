@@ -139,6 +139,107 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Prednisone ad alta dose",
+          "anyOf": [
+            {
+              "id": "prednisone",
+              "label": "Prednisone",
+              "aliases": [
+                "prednisone"
+              ]
+            },
+            {
+              "id": "metilprednisolone",
+              "label": "Metilprednisolone",
+              "aliases": [
+                "metilprednisolone"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "pantoprazolo",
+          "label": "Pantoprazolo",
+          "aliases": [
+            "pantoprazolo"
+          ]
+        },
+        {
+          "id": "omeprazolo",
+          "label": "Omeprazolo",
+          "aliases": [
+            "omeprazolo"
+          ]
+        },
+        {
+          "id": "esomeprazolo",
+          "label": "Esomeprazolo",
+          "aliases": [
+            "esomeprazolo"
+          ]
+        },
+        {
+          "id": "acido-acetilsalicilico",
+          "label": "Acido acetilsalicilico",
+          "aliases": [
+            "acido acetilsalicilico"
+          ]
+        },
+        {
+          "id": "colecalciferolo",
+          "label": "Colecalciferolo",
+          "aliases": [
+            "colecalciferolo"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "glucocorticoide ad alta dose subito",
+          "prednison",
+          "prednisolon",
+          "cortison",
+          "corticosteroid",
+          "glucocorticoid",
+          "steroid",
+          "desametason"
+        ]
+      ]
+    },
     "context": "Pronto soccorso. Cefalea temporale nuova e amaurosis fugace.",
     "vitals": {
       "heartRate": 88,

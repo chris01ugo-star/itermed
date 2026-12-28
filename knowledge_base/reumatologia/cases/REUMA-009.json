@@ -178,6 +178,101 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Calcio-antagonista",
+          "anyOf": [
+            {
+              "id": "amlodipina",
+              "label": "Amlodipina",
+              "aliases": [
+                "amlodipina"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "pantoprazolo",
+          "label": "Pantoprazolo",
+          "aliases": [
+            "pantoprazolo"
+          ]
+        },
+        {
+          "id": "omeprazolo",
+          "label": "Omeprazolo",
+          "aliases": [
+            "omeprazolo"
+          ]
+        },
+        {
+          "id": "esomeprazolo",
+          "label": "Esomeprazolo",
+          "aliases": [
+            "esomeprazolo"
+          ]
+        },
+        {
+          "id": "enalapril",
+          "label": "Enalapril",
+          "aliases": [
+            "enalapril"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "metotrexato",
+          "label": "Metotrexato",
+          "aliases": [
+            "metotrexato"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "prednisone",
+          "label": "Prednisone",
+          "aliases": [
+            "prednisone"
+          ]
+        },
+        {
+          "id": "metilprednisolone",
+          "label": "Metilprednisolone",
+          "aliases": [
+            "metilprednisolone"
+          ]
+        },
+        {
+          "id": "bisoprololo",
+          "label": "Bisoprololo",
+          "aliases": [
+            "bisoprololo"
+          ]
+        },
+        {
+          "id": "metoprololo",
+          "label": "Metoprololo",
+          "aliases": [
+            "metoprololo"
+          ]
+        },
+        {
+          "id": "propranololo",
+          "label": "Propranololo",
+          "aliases": [
+            "propranololo"
+          ]
+        }
+      ]
+    },
     "context": "Ambulatorio. Raynaud nuovo con ulcera digitale.",
     "vitals": {
       "heartRate": 84,

@@ -171,6 +171,73 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "metotrexato",
+          "label": "Metotrexato",
+          "aliases": [
+            "metotrexato"
+          ]
+        },
+        {
+          "id": "prednisone",
+          "label": "Prednisone",
+          "aliases": [
+            "prednisone"
+          ]
+        },
+        {
+          "id": "metilprednisolone",
+          "label": "Metilprednisolone",
+          "aliases": [
+            "metilprednisolone"
+          ]
+        },
+        {
+          "id": "adalimumab",
+          "label": "Adalimumab",
+          "aliases": [
+            "adalimumab"
+          ]
+        },
+        {
+          "id": "idrossiclorochina",
+          "label": "Idrossiclorochina",
+          "aliases": [
+            "idrossiclorochina"
+          ]
+        },
+        {
+          "id": "morfina",
+          "label": "Morfina",
+          "aliases": [
+            "morfina"
+          ]
+        },
+        {
+          "id": "fentanil",
+          "label": "Fentanil",
+          "aliases": [
+            "fentanil"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "context": "Ambulatorio. Dolore diffuso cronico senza sinovite.",
     "vitals": {
       "heartRate": 82,

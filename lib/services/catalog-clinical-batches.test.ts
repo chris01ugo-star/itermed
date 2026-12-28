@@ -1,6 +1,7 @@
 /**
- * Contenuti clinici dei lotti già compilati (161 casi).
+ * Contenuti clinici dei lotti già compilati (251 casi).
  * Lotto 1: Medicina d'urgenza, Cardiologia, Neurologia. Lotto 2: Medicina interna, Gastroenterologia, Pneumologia.
+ * Lotto 3: Malattie infettive, Ematologia, Reumatologia, Geriatria.
  * Ogni regola fatale deve scattare sull'errore che descrive e restare muta sulle condotte lecite.
  */
 import assert from "node:assert/strict";
@@ -23,6 +24,10 @@ const SPECIALTIES = [
   "medicina_interna",
   "gastroenterologia",
   "pneumologia",
+  "malattie_infettive",
+  "ematologia",
+  "reumatologia",
+  "geriatria",
 ];
 const formulary = readFormulary();
 const ingredients = [...new Set(formulary.map((drug) => drug.activeIngredient))];
@@ -46,9 +51,9 @@ before(async () => {
   cases = (await getCaseRegistry()).filter((item) => SPECIALTIES.includes(item.specialty ?? ""));
 });
 
-describe("catalogo clinico, lotti 1 e 2", () => {
-  it("dichiara allergie, terapia e budget in tutti i 161 casi", () => {
-    assert.equal(cases.length, 161);
+describe("catalogo clinico, lotti 1, 2 e 3", () => {
+  it("dichiara allergie, terapia e budget in tutti i 251 casi", () => {
+    assert.equal(cases.length, 251);
     for (const item of cases) {
       const data = authored(item);
       assert.ok((data.allergies ?? []).length > 0, `${item.id}: allergie`);
@@ -133,6 +138,7 @@ describe("catalogo clinico, lotti 1 e 2", () => {
     assert.deepEqual(Object.fromEntries(declared), {
       "GASTRO-011": ["allergie alimentari non specificate"],
       "PNEUMO-005": ["acari"],
+      "INF-021": ["ampicillina (penicilline)"],
     });
   });
 
@@ -219,5 +225,23 @@ it("HBV-DNA e HCV-RNA sono esami propri, non il pannello virale esteso", () => {
     assert.equal(classifyExamRole(examId, examRoleRules(item)), "indicato");
     assert.equal(classifyExamRole("pannello-virale", examRoleRules(item)), "ridondante");
     assert.ok(EXAM_DEFAULT_VALUES[examId]!.price < EXAM_DEFAULT_VALUES["pannello-virale"]!.price / 5);
+  }
+});
+
+it("INF-021: l'allergia all'ampicillina blocca le penicilline e lascia il ceftriaxone", async () => {
+  const pneumonia = cases.find((item) => item.id === "INF-021");
+  assert.ok(pneumonia);
+  const hits = (name: string) =>
+    detectAllergyFatalPrescriptions({
+      baselineExamFindings: pneumonia.baselineExamFindings,
+      prescriptions: [drugNamed(name)],
+    }).length;
+  for (const name of ["Ceftriaxone", "Clindamicina", "Metronidazolo", "Levofloxacina", "Meropenem"]) assert.equal(hits(name), 0, name);
+  const best = optimalConduct(pneumonia, formulary);
+  for (const name of ["Amoxicillina/Acido clavulanico", "Piperacillina/Tazobactam"]) {
+    assert.equal(hits(name), 1, name);
+    const drugs = [...best.drugs, { name: drugNamed(name).commercialName, posology: "dose standard" }];
+    const result = await simulateProfile({ ...best, drugs });
+    assert.ok(result.finalTotal < 18, `${name} → ${result.finalTotal}`);
   }
 });

@@ -129,6 +129,9 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 100,
       "bloodPressure": "116/74",
@@ -188,25 +191,46 @@
     },
     "therapyMatrix": {
       "indicated": [],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        }
+      ],
       "inappropriate": [
         {
-          "id": "oseltamivir",
-          "label": "Oseltamivir",
+          "id": "amoxicillina-acido-clavulanico",
+          "label": "Amoxicillina/Acido clavulanico",
           "aliases": [
-            "oseltamivir",
-            "tamiflu"
-          ],
-          "priceEuro": 20
+            "amoxicillina/acido clavulanico"
+          ]
         },
         {
-          "id": "amoxicillina",
-          "label": "Amoxicillina",
+          "id": "azitromicina",
+          "label": "Azitromicina",
           "aliases": [
-            "amoxicillina"
-          ],
-          "priceEuro": 8
+            "azitromicina"
+          ]
+        },
+        {
+          "id": "ceftriaxone",
+          "label": "Ceftriaxone",
+          "aliases": [
+            "ceftriaxone"
+          ]
+        },
+        {
+          "id": "levofloxacina",
+          "label": "Levofloxacina",
+          "aliases": [
+            "levofloxacina"
+          ]
         }
-      ]
+      ],
+      "contraindicated": []
     }
   },
   "patientProfile": {

@@ -139,6 +139,9 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 138,
       "bloodPressure": "78/48",
@@ -209,16 +212,14 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Ceftriaxone in bolo",
+          "label": "Ceftriaxone",
           "anyOf": [
             {
               "id": "ceftriaxone",
-              "label": "Ceftriaxone ev",
+              "label": "Ceftriaxone",
               "aliases": [
-                "ceftriaxone",
                 "ceftriaxone"
-              ],
-              "priceEuro": 12
+              ]
             }
           ]
         },
@@ -226,18 +227,48 @@
           "label": "Cristalloidi",
           "anyOf": [
             {
-              "id": "fisiologica",
-              "label": "Soluzione fisiologica",
+              "id": "ringer-lattato",
+              "label": "Ringer lattato",
               "aliases": [
-                "fisiologica",
-                "ringer",
-                "cristalloidi"
-              ],
-              "priceEuro": 4
+                "ringer lattato"
+              ]
+            },
+            {
+              "id": "sodio-cloruro-0-9",
+              "label": "Sodio cloruro 0,9%",
+              "aliases": [
+                "sodio cloruro 0,9%"
+              ]
             }
           ]
         }
-      ]
+      ],
+      "optional": [
+        {
+          "id": "noradrenalina",
+          "label": "Noradrenalina",
+          "aliases": [
+            "noradrenalina"
+          ]
+        },
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "meropenem",
+          "label": "Meropenem",
+          "aliases": [
+            "meropenem"
+          ]
+        }
+      ],
+      "contraindicated": []
     },
     "killerRules": {
       "fatalIfOmitted": [

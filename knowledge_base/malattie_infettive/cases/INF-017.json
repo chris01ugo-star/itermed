@@ -105,6 +105,65 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Antibiotico orale della CAP lieve",
+          "anyOf": [
+            {
+              "id": "amoxicillina-acido-clavulanico",
+              "label": "Amoxicillina/Acido clavulanico",
+              "aliases": [
+                "amoxicillina/acido clavulanico"
+              ]
+            },
+            {
+              "id": "azitromicina",
+              "label": "Azitromicina",
+              "aliases": [
+                "azitromicina"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "levofloxacina",
+          "label": "Levofloxacina",
+          "aliases": [
+            "levofloxacina"
+          ]
+        },
+        {
+          "id": "meropenem",
+          "label": "Meropenem",
+          "aliases": [
+            "meropenem"
+          ]
+        },
+        {
+          "id": "piperacillina-tazobactam",
+          "label": "Piperacillina/Tazobactam",
+          "aliases": [
+            "piperacillina/tazobactam"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 96,
       "bloodPressure": "124/76",

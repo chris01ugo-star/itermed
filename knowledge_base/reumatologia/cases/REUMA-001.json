@@ -184,6 +184,96 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Metotrexato",
+          "anyOf": [
+            {
+              "id": "metotrexato",
+              "label": "Metotrexato",
+              "aliases": [
+                "metotrexato"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Acido folico",
+          "anyOf": [
+            {
+              "id": "acido-folico",
+              "label": "Acido folico",
+              "aliases": [
+                "acido folico"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Glucocorticoide a breve termine",
+          "anyOf": [
+            {
+              "id": "prednisone",
+              "label": "Prednisone",
+              "aliases": [
+                "prednisone"
+              ]
+            },
+            {
+              "id": "metilprednisolone",
+              "label": "Metilprednisolone",
+              "aliases": [
+                "metilprednisolone"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "pantoprazolo",
+          "label": "Pantoprazolo",
+          "aliases": [
+            "pantoprazolo"
+          ]
+        },
+        {
+          "id": "omeprazolo",
+          "label": "Omeprazolo",
+          "aliases": [
+            "omeprazolo"
+          ]
+        },
+        {
+          "id": "esomeprazolo",
+          "label": "Esomeprazolo",
+          "aliases": [
+            "esomeprazolo"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "adalimumab",
+          "label": "Adalimumab",
+          "aliases": [
+            "adalimumab"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "context": "Ambulatorio di reumatologia. Sinovite delle mani da dieci settimane.",
     "vitals": {
       "heartRate": 78,

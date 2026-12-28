@@ -105,6 +105,77 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "ampicillina (penicilline)"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Ceftriaxone",
+          "anyOf": [
+            {
+              "id": "ceftriaxone",
+              "label": "Ceftriaxone",
+              "aliases": [
+                "ceftriaxone"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Copertura degli anaerobi",
+          "anyOf": [
+            {
+              "id": "clindamicina",
+              "label": "Clindamicina",
+              "aliases": [
+                "clindamicina"
+              ]
+            },
+            {
+              "id": "metronidazolo",
+              "label": "Metronidazolo",
+              "aliases": [
+                "metronidazolo"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "levofloxacina",
+          "label": "Levofloxacina",
+          "aliases": [
+            "levofloxacina"
+          ]
+        },
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "meropenem",
+          "label": "Meropenem",
+          "aliases": [
+            "meropenem"
+          ]
+        },
+        {
+          "id": "vancomicina",
+          "label": "Vancomicina",
+          "aliases": [
+            "vancomicina"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 100,
       "bloodPressure": "132/78",

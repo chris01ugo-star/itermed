@@ -148,6 +148,70 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Idrossiclorochina",
+          "anyOf": [
+            {
+              "id": "idrossiclorochina",
+              "label": "Idrossiclorochina",
+              "aliases": [
+                "idrossiclorochina"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Acido folico",
+          "anyOf": [
+            {
+              "id": "acido-folico",
+              "label": "Acido folico",
+              "aliases": [
+                "acido folico"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "prednisone",
+          "label": "Prednisone",
+          "aliases": [
+            "prednisone"
+          ]
+        },
+        {
+          "id": "metilprednisolone",
+          "label": "Metilprednisolone",
+          "aliases": [
+            "metilprednisolone"
+          ]
+        },
+        {
+          "id": "acido-acetilsalicilico",
+          "label": "Acido acetilsalicilico",
+          "aliases": [
+            "acido acetilsalicilico"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "metotrexato",
+          "label": "Metotrexato",
+          "aliases": [
+            "metotrexato"
+          ],
+          "critical": true
+        }
+      ]
+    },
     "context": "Ambulatorio. Lupus noto, gravidanza a 11 settimane, metotrexato ancora in corso.",
     "vitals": {
       "heartRate": 92,

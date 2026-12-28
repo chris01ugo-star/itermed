@@ -105,6 +105,196 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Piperacillina/tazobactam",
+          "anyOf": [
+            {
+              "id": "piperacillina-tazobactam",
+              "label": "Piperacillina/Tazobactam",
+              "aliases": [
+                "piperacillina/tazobactam"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Azitromicina",
+          "anyOf": [
+            {
+              "id": "azitromicina",
+              "label": "Azitromicina",
+              "aliases": [
+                "azitromicina"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Vancomicina",
+          "anyOf": [
+            {
+              "id": "vancomicina",
+              "label": "Vancomicina",
+              "aliases": [
+                "vancomicina"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "ringer-lattato",
+          "label": "Ringer lattato",
+          "aliases": [
+            "ringer lattato"
+          ]
+        },
+        {
+          "id": "sodio-cloruro-0-9",
+          "label": "Sodio cloruro 0,9%",
+          "aliases": [
+            "sodio cloruro 0,9%"
+          ]
+        },
+        {
+          "id": "noradrenalina",
+          "label": "Noradrenalina",
+          "aliases": [
+            "noradrenalina"
+          ]
+        },
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "salbutamolo",
+          "label": "Salbutamolo",
+          "aliases": [
+            "salbutamolo"
+          ]
+        },
+        {
+          "id": "ipratropio-bromuro",
+          "label": "Ipratropio bromuro",
+          "aliases": [
+            "ipratropio bromuro"
+          ]
+        },
+        {
+          "id": "prednisone",
+          "label": "Prednisone",
+          "aliases": [
+            "prednisone"
+          ]
+        },
+        {
+          "id": "metilprednisolone",
+          "label": "Metilprednisolone",
+          "aliases": [
+            "metilprednisolone"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "meropenem",
+          "label": "Meropenem",
+          "aliases": [
+            "meropenem"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "diazepam",
+          "label": "Diazepam",
+          "aliases": [
+            "diazepam"
+          ],
+          "rationale": "Sedazione o ansiolisi senza supporto ventilatorio in un'insufficienza respiratoria acuta: rischio di arresto respiratorio. Il divieto non riguarda l'induzione per intubazione.",
+          "unlessDone": [
+            "intub",
+            "sequenza rapida",
+            "rsi"
+          ]
+        },
+        {
+          "id": "lorazepam",
+          "label": "Lorazepam",
+          "aliases": [
+            "lorazepam"
+          ],
+          "rationale": "Sedazione o ansiolisi senza supporto ventilatorio in un'insufficienza respiratoria acuta: rischio di arresto respiratorio. Il divieto non riguarda l'induzione per intubazione.",
+          "unlessDone": [
+            "intub",
+            "sequenza rapida",
+            "rsi"
+          ]
+        },
+        {
+          "id": "midazolam",
+          "label": "Midazolam",
+          "aliases": [
+            "midazolam"
+          ],
+          "rationale": "Sedazione o ansiolisi senza supporto ventilatorio in un'insufficienza respiratoria acuta: rischio di arresto respiratorio. Il divieto non riguarda l'induzione per intubazione.",
+          "unlessDone": [
+            "intub",
+            "sequenza rapida",
+            "rsi"
+          ]
+        },
+        {
+          "id": "alprazolam",
+          "label": "Alprazolam",
+          "aliases": [
+            "alprazolam"
+          ],
+          "rationale": "Sedazione o ansiolisi senza supporto ventilatorio in un'insufficienza respiratoria acuta: rischio di arresto respiratorio. Il divieto non riguarda l'induzione per intubazione.",
+          "unlessDone": [
+            "intub",
+            "sequenza rapida",
+            "rsi"
+          ]
+        }
+      ]
+    },
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "terapia antibiotica",
+          "antibiotic",
+          "antimicrob",
+          "ceftriaxone",
+          "cefotaxim",
+          "ceftazidim",
+          "cefepime",
+          "piperacillina",
+          "tazobactam",
+          "meropenem",
+          "imipenem",
+          "ertapenem",
+          "vancomicina",
+          "linezolid",
+          "amoxicillina",
+          "levofloxacina",
+          "ciprofloxacina",
+          "gentamicina",
+          "amikacina",
+          "aztreonam"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 124,
       "bloodPressure": "88/54",
@@ -112,7 +302,7 @@
       "temperature": 39,
       "respiratoryRate": 32
     },
-    "examBudgetEuro": 80,
+    "examBudgetEuro": 90,
     "demographics": {
       "age": 66,
       "sex": "M",

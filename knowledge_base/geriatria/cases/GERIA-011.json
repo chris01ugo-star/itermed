@@ -147,6 +147,117 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Colecalciferolo",
+          "anyOf": [
+            {
+              "id": "colecalciferolo",
+              "label": "Colecalciferolo",
+              "aliases": [
+                "colecalciferolo"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Analgesia",
+          "anyOf": [
+            {
+              "id": "paracetamolo",
+              "label": "Paracetamolo",
+              "aliases": [
+                "paracetamolo"
+              ]
+            },
+            {
+              "id": "morfina",
+              "label": "Morfina",
+              "aliases": [
+                "morfina"
+              ]
+            },
+            {
+              "id": "fentanil",
+              "label": "Fentanil",
+              "aliases": [
+                "fentanil"
+              ]
+            },
+            {
+              "id": "tramadolo",
+              "label": "Tramadolo",
+              "aliases": [
+                "tramadolo"
+              ]
+            }
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "aloperidolo",
+          "label": "Aloperidolo",
+          "aliases": [
+            "aloperidolo"
+          ]
+        },
+        {
+          "id": "quetiapina",
+          "label": "Quetiapina",
+          "aliases": [
+            "quetiapina"
+          ]
+        },
+        {
+          "id": "olanzapina",
+          "label": "Olanzapina",
+          "aliases": [
+            "olanzapina"
+          ]
+        },
+        {
+          "id": "risperidone",
+          "label": "Risperidone",
+          "aliases": [
+            "risperidone"
+          ]
+        },
+        {
+          "id": "diazepam",
+          "label": "Diazepam",
+          "aliases": [
+            "diazepam"
+          ]
+        },
+        {
+          "id": "lorazepam",
+          "label": "Lorazepam",
+          "aliases": [
+            "lorazepam"
+          ]
+        },
+        {
+          "id": "midazolam",
+          "label": "Midazolam",
+          "aliases": [
+            "midazolam"
+          ]
+        },
+        {
+          "id": "alprazolam",
+          "label": "Alprazolam",
+          "aliases": [
+            "alprazolam"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "context": "Visita in RSA per dolore vertebrale.",
     "vitals": {
       "heartRate": 80,
