@@ -145,7 +145,7 @@
           "finding": "RX torace: redistribuzione vascolare e lieve congestione ilare bilaterale; seni costofrenici smussi.",
           "normalFinding": "Parenchima polmonare libero",
           "isAbnormal": true,
-          "price": 15.5
+          "price": 18.6
         },
         "elettroliti": {
           "finding": "Na 132 mmol/L, K 4.6 mmol/L: iponatriemia lieve da scompenso.",
@@ -175,7 +175,7 @@
           "finding": "PET-TC: nessun iperaccumulo; non pertinente allo scompenso cronico riacutizzato.",
           "normalFinding": "Assenza di iperaccumuli patologici",
           "isAbnormal": false,
-          "price": 900
+          "price": 1071.7
         }
       }
     },
@@ -393,7 +393,7 @@
       "name": "RX Torace (2 proiezioni)",
       "finding": "RX torace: redistribuzione vascolare e lieve congestione ilare bilaterale; seni costofrenici smussi.",
       "isAbnormal": true,
-      "priceEuro": 15.5
+      "priceEuro": 18.6
     },
     {
       "examId": "elettroliti",
@@ -432,7 +432,7 @@
       "name": "PET-TC",
       "finding": "PET-TC: nessun iperaccumulo; non pertinente allo scompenso cronico riacutizzato.",
       "isAbnormal": false,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2021_Heart_Failure_Guidelines.pdf."
     }

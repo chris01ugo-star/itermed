@@ -32,6 +32,18 @@
               ]
             }
           ]
+        },
+        {
+          "label": "Statina",
+          "anyOf": [
+            {
+              "id": "atorvastatina",
+              "label": "Atorvastatina",
+              "aliases": [
+                "atorvastatina"
+              ]
+            }
+          ]
         }
       ],
       "contraindicated": []
@@ -56,7 +68,7 @@
           "finding": "LDL 166 mg/dL, HDL 37 mg/dL, trigliceridi 210 mg/dL: dislipidemia aterogena non trattata a target.",
           "normalFinding": "Tot <200; LDL <130; HDL >50 mg/dL",
           "isAbnormal": true,
-          "price": 8
+          "price": 5.85
         },
         "glicemia": {
           "finding": "Glicemia a digiuno 142 mg/dL: iperglicemia a digiuno, sospetto diabete.",
@@ -282,7 +294,7 @@
       "name": "Assetto lipidico (Col Tot, HDL, LDL, TG)",
       "finding": "LDL 166 mg/dL, HDL 37 mg/dL, trigliceridi 210 mg/dL: dislipidemia aterogena non trattata a target.",
       "isAbnormal": true,
-      "priceEuro": 8
+      "priceEuro": 5.85
     },
     {
       "examId": "glicemia",

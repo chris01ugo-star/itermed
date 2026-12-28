@@ -23,13 +23,17 @@ export const EXAM_ACTION_ALIASES: Readonly<Record<string, readonly string[]>> = 
   tsh: ["tiroide"],
   ft3: ["tiroide"],
   ft4: ["tiroide"],
-  abtpo: ["anti-tpo-tg"],
-  abtg: ["anti-tpo-tg"],
+  "anti-tpo": ["anti-tpo-tg"],
+  abtpo: ["anti-tpo", "anti-tpo-tg"],
+  "anti-tg": ["anti-tpo-tg"],
+  abtg: ["anti-tg", "anti-tpo-tg"],
   potassio: ["elettroliti"],
-  potassiemia: ["elettroliti"],
-  sodiemia: ["elettroliti"],
+  potassiemia: ["potassio", "elettroliti"],
+  "potassio-lab": ["potassio", "elettroliti"],
+  sodio: ["elettroliti"],
+  sodiemia: ["sodio", "elettroliti"],
   calcio: ["elettroliti"],
-  calcemia: ["elettroliti"],
+  calcemia: ["calcio", "elettroliti"],
   pt: ["pt-ptt-inr"],
   inr: ["pt-ptt-inr"],
   pcr: ["pcr-pct"],
@@ -37,7 +41,7 @@ export const EXAM_ACTION_ALIASES: Readonly<Record<string, readonly string[]>> = 
   ldl: ["assetto-lipidico"],
   trigliceridi: ["assetto-lipidico"],
   "vitamina-d": ["vitamine"],
-  vitd: ["vitamine"],
+  vitd: ["vitamina-d", "vitamine"],
   b12: ["vitamine"],
   emogas: ["ega"],
   emocoltura: ["emocolture"],
@@ -45,21 +49,19 @@ export const EXAM_ACTION_ALIASES: Readonly<Record<string, readonly string[]>> = 
   "tossine-feci": ["cdiff"],
   "stick-urine": ["urine-sed"],
   hiv: ["hiv-ag-ab", "hiv-hcv-hbv"],
-  striscio: ["goccia-spessa"],
   tossicologico: ["tox-screen"],
   "tox-screen": ["tossicologico"],
   ngs: ["ngs-panel"],
   pannello: ["ngs-panel"],
   ras: ["ngs-panel"],
-  braf: ["ngs-panel"],
+  braf: ["ras", "ngs-panel"],
   brca: ["ngs-panel"],
   her2: ["biopsia", "ngs-panel"],
-  "covid-molecolare": ["tamponi"],
   "ittero-fotometrico": ["indici-siero"],
   "trombo-screening": ["antitrombina"],
   "neutrofili-ascite": ["liquidi"],
   paracentesi: ["liquidi"],
-  "azione-25oh": ["vitamine"],
+  "azione-25oh": ["vitamina-d", "vitamine"],
   // Criteri letti su un esame
   imdc: ["emocromo"],
   carico: ["ldh"],
@@ -69,13 +71,13 @@ export const EXAM_ACTION_ALIASES: Readonly<Record<string, readonly string[]>> = 
   "tc-cranio": ["tc", "tc-encefalo"],
   "tc-encefalo": ["tc", "tc-cranio"],
   perfusione: ["tc", "angio"],
+  "tc-colonna": ["tc"],
   "tc-torace": ["tc"],
   "tc-addome": ["tc"],
   "rm-encefalo": ["rm"],
   "rm-lombare": ["rm-rachide"],
   "rm-contrasto": ["rm", "rm-encefalo"],
   "angio-tc": ["angio"],
-  eco: ["ecografia"],
   "ecografia-addome": ["ecografia"],
   "ecografia-renale": ["ecografia"],
   "ecografia-reni": ["ecografia"],
@@ -183,7 +185,7 @@ export function examIdSatisfies(executed: string, required: string): boolean {
 /** Id di catalogo che coprono più esami diversi: da soli non provano un esame controindicato preciso. */
 const GENERIC_CATALOG_IDS = new Set([
   "tc", "rm", "angio", "ecografia", "ecocolordoppler", "biopsia", "tiroide", "elettroliti", "vitamine",
-  "pt-ptt-inr", "creat-urea-gfr", "enzimi-epatici", "assetto-lipidico", "hiv-hcv-hbv", "ecg", "ecocardio",
+  "anti-tpo-tg", "ngs-panel", "pt-ptt-inr", "creat-urea-gfr", "enzimi-epatici", "assetto-lipidico", "hiv-hcv-hbv", "ecg", "ecocardio",
 ]);
 
 /** Come `examIdSatisfies`, ma per gli esami da evitare: un pannello generico non basta ad accusare. */
@@ -211,6 +213,31 @@ const PERFORMABLE_IDS = new Set<string>([
   "informed-consent",
   "consenso-informato",
 ]);
+
+/** Pannelli che hanno anche i comandi singoli. Un componente fa parte di ciò che il pannello chiede. */
+const PANEL_COMPONENTS: Readonly<Record<string, readonly string[]>> = {
+  tiroide: ["tsh", "ft4", "ft3"],
+  "anti-tpo-tg": ["anti-tpo", "anti-tg"],
+  elettroliti: ["potassio", "sodio", "calcio"],
+  "assetto-lipidico": ["ldl", "trigliceridi"],
+};
+
+/** Pannelli che i comandi singoli, chiesti tutti, ricostruiscono. Al profilo lipidico manca l'HDL. */
+const REBUILDABLE_PANELS = new Set(["tiroide", "anti-tpo-tg", "elettroliti"]);
+
+/** Il pannello di cui il comando è un componente, se c'è. */
+export function panelOfComponent(id: string): string | null {
+  const canonical = canonicalExamId(id);
+  return Object.keys(PANEL_COMPONENTS).find((panel) => PANEL_COMPONENTS[panel]!.includes(canonical)) ?? null;
+}
+
+/** Chiedere TSH, FT4 e FT3 uno per uno equivale al profilo tiroideo. */
+export function isPanelRebuilt(panelId: string, executed: Iterable<string>): boolean {
+  const panel = canonicalExamId(panelId);
+  if (!REBUILDABLE_PANELS.has(panel)) return false;
+  const done = new Set([...executed].map(canonicalExamId));
+  return PANEL_COMPONENTS[panel]!.every((component) => done.has(component));
+}
 
 /** Lo studente ha un comando per questa azione? Se no, la sua assenza non è una colpa. */
 export function isPerformableAction(id: string): boolean {

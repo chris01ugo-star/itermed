@@ -29,7 +29,7 @@
     "urine-sed",
     "elettroliti"
   ],
-  "goldPathNarrative": "Si riconosce il delirium acuto e fluttuante. La VMD, 25 euro, documenta funzione, nutrizione e cadute: in ortogeriatria è raccomandata per ridurre il delirium. L'MMSE, 15 euro, si esegue a risoluzione. Si trattano dolore, ritenzione, urine ed elettroliti. Si sospende l'ossibutinina e si scala il diazepam poco alla volta, senza stop brusco. Non si contiene e non si seda il cammino. Non si ripete la TC encefalo da 70 euro.",
+  "goldPathNarrative": "Si riconosce il delirium acuto e fluttuante. La VMD, 25 euro, documenta funzione, nutrizione e cadute: in ortogeriatria è raccomandata per ridurre il delirium. L'MMSE, 15 euro, si esegue a risoluzione. Si trattano dolore, ritenzione, urine ed elettroliti. Si sospende l'ossibutinina e si scala il diazepam poco alla volta, senza stop brusco. Non si contiene e non si seda il cammino. Non si ripete la TC encefalo da 86,10 euro.",
   "examLatencies": {
     "anamnesi-delirium": 12,
     "valutazione-geriatrica": 45,
@@ -117,7 +117,7 @@
       "name": "Esame urine",
       "finding": "Leucocituria lieve, nitriti negativi. Non è la causa unica.",
       "isAbnormal": false,
-      "priceEuro": 6
+      "priceEuro": 2.55
     },
     {
       "examId": "elettroliti",
@@ -133,8 +133,8 @@
       "name": "TC Encefalo senza m.d.c. ripetuta",
       "finding": "Seconda TC ancora negativa, identica a quella dopo la caduta.",
       "isAbnormal": false,
-      "priceEuro": 70,
-      "wasteRationale": "Senza un segno focale nuovo la TC non si ripete: 70 euro che non cambiano la cura.",
+      "priceEuro": 86.1,
+      "wasteRationale": "Senza un segno focale nuovo la TC non si ripete: 86,10 euro che non cambiano la cura.",
       "inappropriate": true
     },
     {
@@ -259,6 +259,27 @@
           "aliases": [
             "memantina"
           ]
+        },
+        {
+          "id": "aripiprazolo",
+          "label": "Aripiprazolo",
+          "aliases": [
+            "aripiprazolo"
+          ]
+        },
+        {
+          "id": "paliperidone",
+          "label": "Paliperidone",
+          "aliases": [
+            "paliperidone"
+          ]
+        },
+        {
+          "id": "clozapina",
+          "label": "Clozapina",
+          "aliases": [
+            "clozapina"
+          ]
         }
       ],
       "contraindicated": [
@@ -337,7 +358,7 @@
           "finding": "Leucocituria lieve, nitriti negativi. Non è la causa unica.",
           "normalFinding": "Urine senza leucociti, nitriti o batteri.",
           "isAbnormal": false,
-          "price": 6
+          "price": 2.55
         },
         "elettroliti": {
           "finding": "Sodio 132 mmol/L, potassio 3,6. Contribuisce, non spiega da solo.",
@@ -349,7 +370,7 @@
           "finding": "Seconda TC ancora negativa, identica a quella dopo la caduta.",
           "normalFinding": "TC encefalo senza emorragia, ischemia acuta o effetto massa.",
           "isAbnormal": false,
-          "price": 70
+          "price": 86.1
         },
         "densitometria-ossea": {
           "finding": "T-score non decide il delirium di questa notte.",
@@ -583,7 +604,7 @@
       "id": "res-tc",
       "type": "resolution",
       "title": "Seconda TC encefalo inutile",
-      "prompt": "La TC dopo la caduta c'è già ed è negativa, e non è comparso un segno focale. Ripeterla costa 70 euro e non distingue il delirium dalla demenza.",
+      "prompt": "La TC dopo la caduta c'è già ed è negativa, e non è comparso un segno focale. Ripeterla costa 86,10 euro e non distingue il delirium dalla demenza.",
       "cost": 70,
       "score": 0,
       "outcome": "negative",

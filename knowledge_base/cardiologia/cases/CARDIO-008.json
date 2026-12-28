@@ -86,13 +86,13 @@
           "finding": "Troponina hs 9 ng/L (URL <14): nessun danno miocardico acuto associato.",
           "normalFinding": "< 14 ng/L",
           "isAbnormal": false,
-          "price": 8
+          "price": 8.15
         },
         "pt-ptt-inr": {
           "finding": "INR 1.01, aPTT 28 s: coagulazione di base prima di eventuale anticoagulazione.",
           "normalFinding": "INR 0.8 – 1.2",
           "isAbnormal": false,
-          "price": 9
+          "price": 4.8
         },
         "ecocardio": {
           "finding": "Eco TT: FE 58%, atrio sinistro 42 mm, disfunzione diastolica di grado I. Nessun trombo visibile in TT, valvole competenti.",
@@ -324,14 +324,14 @@
       "name": "Troponina (alta sensibilità)",
       "finding": "Troponina hs 9 ng/L (URL <14): nessun danno miocardico acuto associato.",
       "isAbnormal": false,
-      "priceEuro": 8
+      "priceEuro": 8.15
     },
     {
       "examId": "pt-ptt-inr",
       "name": "Coagulazione (PT, PTT, INR)",
       "finding": "INR 1.01, aPTT 28 s: coagulazione di base prima di eventuale anticoagulazione.",
       "isAbnormal": false,
-      "priceEuro": 9
+      "priceEuro": 4.8
     },
     {
       "examId": "ecocardio",

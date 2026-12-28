@@ -123,7 +123,7 @@
       "name": "Seconda TC Encefalo senza m.d.c.",
       "finding": "Ancora negativa.",
       "isAbnormal": false,
-      "priceEuro": 70,
+      "priceEuro": 86.1,
       "wasteRationale": "La prima TC dopo la caduta c'è già. È lucido e senza segno focale.",
       "inappropriate": true
     },
@@ -186,6 +186,27 @@
           "label": "Risperidone",
           "aliases": [
             "risperidone"
+          ]
+        },
+        {
+          "id": "aripiprazolo",
+          "label": "Aripiprazolo",
+          "aliases": [
+            "aripiprazolo"
+          ]
+        },
+        {
+          "id": "paliperidone",
+          "label": "Paliperidone",
+          "aliases": [
+            "paliperidone"
+          ]
+        },
+        {
+          "id": "clozapina",
+          "label": "Clozapina",
+          "aliases": [
+            "clozapina"
           ]
         }
       ],
@@ -297,7 +318,7 @@
           "finding": "Ancora negativa.",
           "normalFinding": "TC encefalo senza emorragia, ischemia acuta o effetto massa.",
           "isAbnormal": false,
-          "price": 70
+          "price": 86.1
         },
         "densitometria-ossea": {
           "finding": "Non decide il FANS di stanotte.",
@@ -513,7 +534,7 @@
       "id": "res-tc",
       "type": "resolution",
       "title": "Seconda TC",
-      "prompt": "La TC dopo la caduta recente è già stata fatta ed è negativa, e non c'è un segno focale nuovo. Ripeterla costa 70 euro.",
+      "prompt": "La TC dopo la caduta recente è già stata fatta ed è negativa, e non c'è un segno focale nuovo. Ripeterla costa 86,10 euro.",
       "cost": 70,
       "score": 0,
       "outcome": "negative",

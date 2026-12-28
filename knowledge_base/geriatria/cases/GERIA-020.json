@@ -133,7 +133,7 @@
       "name": "Seconda TC Encefalo senza m.d.c.",
       "finding": "La prima dopo la caduta è negativa.",
       "isAbnormal": false,
-      "priceEuro": 70,
+      "priceEuro": 86.1,
       "wasteRationale": "È lucido e senza segno focale nuovo.",
       "inappropriate": true
     },
@@ -210,6 +210,48 @@
           "label": "Amlodipina",
           "aliases": [
             "amlodipina"
+          ]
+        },
+        {
+          "id": "alendronato",
+          "label": "Alendronato",
+          "aliases": [
+            "alendronato"
+          ]
+        },
+        {
+          "id": "denosumab",
+          "label": "Denosumab",
+          "aliases": [
+            "denosumab"
+          ]
+        },
+        {
+          "id": "acido-zoledronico",
+          "label": "Acido zoledronico",
+          "aliases": [
+            "acido zoledronico"
+          ]
+        },
+        {
+          "id": "aripiprazolo",
+          "label": "Aripiprazolo",
+          "aliases": [
+            "aripiprazolo"
+          ]
+        },
+        {
+          "id": "paliperidone",
+          "label": "Paliperidone",
+          "aliases": [
+            "paliperidone"
+          ]
+        },
+        {
+          "id": "clozapina",
+          "label": "Clozapina",
+          "aliases": [
+            "clozapina"
           ]
         }
       ],
@@ -306,7 +348,7 @@
           "finding": "La prima dopo la caduta è negativa.",
           "normalFinding": "TC encefalo senza emorragia, ischemia acuta o effetto massa.",
           "isAbnormal": false,
-          "price": 70
+          "price": 86.1
         },
         "densitometria-ossea": {
           "finding": "Va programmata, non sostituisce la sospensione della doxazosina.",
@@ -522,7 +564,7 @@
       "id": "res-tc",
       "type": "resolution",
       "title": "Seconda TC",
-      "prompt": "La TC dopo la caduta è negativa e non c'è un segno focale nuovo. Ripeterla costa 70 euro.",
+      "prompt": "La TC dopo la caduta è negativa e non c'è un segno focale nuovo. Ripeterla costa 86,10 euro.",
       "cost": 70,
       "score": 0,
       "outcome": "negative",

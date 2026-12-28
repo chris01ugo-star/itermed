@@ -145,7 +145,7 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 180,
+    "examBudgetEuro": 190,
     "allergies": [
       "nessuna"
     ],
@@ -159,6 +159,13 @@
               "label": "Alteplase",
               "aliases": [
                 "alteplase"
+              ]
+            },
+            {
+              "id": "tenecteplase",
+              "label": "Tenecteplase",
+              "aliases": [
+                "tenecteplase"
               ]
             }
           ]
@@ -233,6 +240,14 @@
           "aliases": [
             "enoxaparina sodica"
           ]
+        },
+        {
+          "id": "warfarin",
+          "label": "Warfarin",
+          "aliases": [
+            "warfarin"
+          ],
+          "critical": true
         }
       ]
     },

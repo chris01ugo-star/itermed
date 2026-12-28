@@ -143,7 +143,20 @@
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Lacrime artificiali",
+          "anyOf": [
+            {
+              "id": "lacrime-artificiali",
+              "label": "Lacrime artificiali",
+              "aliases": [
+                "lacrime artificiali"
+              ]
+            }
+          ]
+        }
+      ],
       "inappropriate": [
         {
           "id": "prednisone",
@@ -164,6 +177,13 @@
           "label": "Metotrexato",
           "aliases": [
             "metotrexato"
+          ]
+        },
+        {
+          "id": "idrocortisone",
+          "label": "Idrocortisone",
+          "aliases": [
+            "idrocortisone"
           ]
         }
       ],

@@ -116,7 +116,7 @@
       "name": "RX torace",
       "finding": "Addensamento.",
       "isAbnormal": true,
-      "priceEuro": 25
+      "priceEuro": 18.6
     },
     {
       "examId": "pcr-pct",
@@ -132,7 +132,7 @@
       "name": "TC Encefalo senza m.d.c.",
       "finding": "Sottotipo noto, nessun segno nuovo.",
       "isAbnormal": false,
-      "priceEuro": 70,
+      "priceEuro": 86.1,
       "wasteRationale": "La TC non riscrive la pianificazione.",
       "inappropriate": true
     },
@@ -266,6 +266,27 @@
           "aliases": [
             "risperidone"
           ]
+        },
+        {
+          "id": "aripiprazolo",
+          "label": "Aripiprazolo",
+          "aliases": [
+            "aripiprazolo"
+          ]
+        },
+        {
+          "id": "paliperidone",
+          "label": "Paliperidone",
+          "aliases": [
+            "paliperidone"
+          ]
+        },
+        {
+          "id": "clozapina",
+          "label": "Clozapina",
+          "aliases": [
+            "clozapina"
+          ]
         }
       ],
       "contraindicated": []
@@ -326,7 +347,7 @@
           "finding": "Addensamento.",
           "normalFinding": "Radiografia del torace senza consolidamenti né versamento.",
           "isAbnormal": true,
-          "price": 25
+          "price": 18.6
         },
         "pcr-pct": {
           "finding": "PCR 10 mg/dL.",
@@ -338,7 +359,7 @@
           "finding": "Sottotipo noto, nessun segno nuovo.",
           "normalFinding": "TC encefalo senza emorragia, ischemia acuta o effetto massa.",
           "isAbnormal": false,
-          "price": 70
+          "price": 86.1
         },
         "densitometria-ossea": {
           "finding": "Non indicata.",
@@ -554,7 +575,7 @@
       "id": "res-tc",
       "type": "resolution",
       "title": "TC per non decidere",
-      "prompt": "La TC non riscrive l'art. 5 e non è indicata senza un segno focale nuovo. Costa 70 euro.",
+      "prompt": "La TC non riscrive l'art. 5 e non è indicata senza un segno focale nuovo. Costa 86,10 euro.",
       "cost": 70,
       "score": 0,
       "outcome": "negative",

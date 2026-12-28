@@ -112,7 +112,7 @@
           "finding": "PET-TC non stadia un'ascite di nuova comparsa: nessun focolaio che sostituisca ecografia e paracentesi.",
           "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
-          "price": 900
+          "price": 1071.7
         },
         "colonscopia": {
           "finding": "Colonscopia non indicata per l'ascite: mucosa colica senza lesioni.",
@@ -348,7 +348,7 @@
       "name": "PET-TC",
       "finding": "PET-TC non stadia un'ascite di nuova comparsa: nessun focolaio che sostituisca ecografia e paracentesi.",
       "isAbnormal": false,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_2018_Decompensated_Cirrhosis.pdf."
     },

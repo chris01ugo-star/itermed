@@ -96,7 +96,7 @@
       "name": "TSH",
       "finding": "Non definitivo: biotina sopra 5 mg/die, ultima dose oggi.",
       "isAbnormal": true,
-      "priceEuro": 9.6
+      "priceEuro": 4.75
     },
     {
       "examId": "tsh",
@@ -113,6 +113,33 @@
       "isAbnormal": false,
       "inappropriate": true,
       "wasteRationale": "La raccomandazione di quantificare la biotina in tutti i campioni e' di grado D. Non e' la condotta da adottare."
+    },
+    {
+      "examId": "ft4",
+      "name": "FT4",
+      "finding": "FT4 sullo stesso siero con biotina: anche questo immunodosaggio può risultare falsato.",
+      "isAbnormal": false,
+      "priceEuro": 4.8,
+      "inappropriate": true,
+      "wasteRationale": "FT4 4,80 euro. Sul campione con biotina non chiarisce nulla: si annota l'interferenza e, se serve, si ripete il prelievo."
+    },
+    {
+      "examId": "ft3",
+      "name": "FT3",
+      "finding": "FT3 sullo stesso siero con biotina: anche questo immunodosaggio può risultare falsato.",
+      "isAbnormal": false,
+      "priceEuro": 4.8,
+      "inappropriate": true,
+      "wasteRationale": "FT3 4,80 euro. Sul campione con biotina non chiarisce nulla: si annota l'interferenza e, se serve, si ripete il prelievo."
+    },
+    {
+      "examId": "tiroide",
+      "name": "Profilo tiroideo completo",
+      "finding": "Stesso siero con biotina: anche questi immunodosaggi possono risultare falsati.",
+      "isAbnormal": false,
+      "priceEuro": 14.35,
+      "inappropriate": true,
+      "wasteRationale": "Il profilo sullo stesso campione moltiplica l'interferenza, non la risolve."
     }
   ],
   "nodes": [
@@ -195,7 +222,7 @@
         },
         {
           "id": "d41",
-          "label": "Aggiungo FT4 e FT3, 8,40 euro l'uno.",
+          "label": "Aggiungo FT4 e FT3, 4,80 euro l'uno.",
           "next": "r-eco"
         }
       ]
@@ -298,7 +325,7 @@
       "id": "r-eco",
       "type": "resolution",
       "title": "FT4 e FT3 sul siero interferito",
-      "prompt": "Sedici euro e ottanta di reflex su un TSH non attendibile.",
+      "prompt": "Nove euro e sessanta di reflex su un TSH non attendibile.",
       "cost": 16.8,
       "score": -30,
       "outcome": "negative",

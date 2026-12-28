@@ -12,16 +12,18 @@ import { evaluateTherapyAppropriateness, resolveTherapyMatrix } from "@/lib/serv
 import { requiresInformedConsent } from "@/lib/services/informed-consent-policy";
 import type { SimulatedProfile } from "@/lib/services/testing/simulate-profile";
 
-export type FormularyDrug = { id: string; commercialName: string; activeIngredient: string; posology: string };
+export type FormularyDrug = { id: string; commercialName: string; activeIngredient: string; dosageForm: string; posology: string };
 
 /** Farmaci del ricettario, letti dal seed: il database non serve. */
 export function readFormulary(): FormularyDrug[] {
   const source = readFileSync("scripts/seed-medications.ts", "utf8");
-  return [...source.matchAll(/commercialName: "([^"]+)",\s*activeIngredient: "([^"]+)"/g)].map(
-    ([, commercialName, activeIngredient], index) => ({
+  const row = /commercialName: "([^"]+)",\s*activeIngredient: "([^"]+)",\s*searchAliases: \[[^\]]*\],\s*dosageForm: "([^"]+)"/g;
+  return [...source.matchAll(row)].map(
+    ([, commercialName, activeIngredient, dosageForm], index) => ({
       id: `formulary-${index}`,
       commercialName: commercialName!,
       activeIngredient: activeIngredient!,
+      dosageForm: dosageForm!,
       posology: "",
     }),
   );
@@ -63,8 +65,8 @@ function indicatedDrugs(item: ClinicalCase, formulary: readonly FormularyDrug[])
     });
     if (!usable) continue;
     const posology = slot.options.flatMap((option) => option.validDosages ?? [])[0] ?? "dose da protocollo";
-    if (!chosen.some((drug) => drug.name === usable.commercialName)) {
-      chosen.push({ name: usable.commercialName, posology });
+    if (!chosen.some((drug) => drug.name === usable.commercialName && drug.dosageForm === usable.dosageForm)) {
+      chosen.push({ name: usable.commercialName, posology, dosageForm: usable.dosageForm });
     }
   }
   return chosen;

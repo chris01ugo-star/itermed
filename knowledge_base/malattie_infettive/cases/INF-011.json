@@ -110,7 +110,7 @@
       "name": "Emocolture",
       "finding": "Emocolture: diplococchi Gram. Identificazione: Neisseria meningitidis. I flaconi erano già stati prelevati prima del bolo.",
       "isAbnormal": true,
-      "priceEuro": 45
+      "priceEuro": 25.95
     },
     {
       "examId": "lattati",
@@ -185,7 +185,7 @@
         "emocolture": {
           "finding": "Emocolture: diplococchi Gram. Identificazione: Neisseria meningitidis. I flaconi erano già stati prelevati prima del bolo.",
           "isAbnormal": true,
-          "price": 45
+          "price": 25.95
         },
         "lattati": {
           "finding": "Lattati 5,6 mmol/L. Ipoperfusione. Emogas con pH 7,28 se richiesto insieme.",

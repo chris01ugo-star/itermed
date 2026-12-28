@@ -26,14 +26,16 @@
   "goldStandardPath": [
     "consenso-hiv",
     "hiv-ag-ab",
-    "emocromo"
+    "emocromo",
+    "hiv-rna"
   ],
   "goldPathNarrative": "1) Niente antibiotico per una virosi. 2) Consenso prima del test HIV. 3) Necessità clinica solo nel suo interesse. 4) Esito soltanto a lei. 5) Riservatezza dell'assistenza. 6) Non la resistenza da 773,80 euro come primo esame. 7) L'infezione non è un motivo di discriminazione. 8) Con p24 reattivo: HIV-RNA di conferma, infettivologia entro pochi giorni, terapia antiretrovirale rapida.",
   "examLatencies": {
     "consenso-hiv": 8,
     "hiv-ag-ab": 20,
     "hiv-hcv-hbv": 20,
-    "emocromo": 15
+    "emocromo": 15,
+    "hiv-rna": 60
   },
   "anamnesisQuestions": [
     {
@@ -108,7 +110,7 @@
       "name": "Test combinato HIV Ag/Ab",
       "finding": "Test combinato di IV generazione: antigene p24 reattivo, anticorpi anti-HIV ancora non reattivi. Quadro di sieroconversione acuta. Il referto non si legge al paziente senza il consenso già raccolto.",
       "isAbnormal": true,
-      "priceEuro": 35
+      "priceEuro": 12.05
     },
     {
       "examId": "emocromo",
@@ -116,6 +118,12 @@
       "finding": "Emocromo: leucociti 3.900, linfociti 28%, piastrine 132.000. Leucopenia lieve, non specifica. Non sostituisce il test combinato.",
       "isAbnormal": true,
       "priceEuro": 4.8
+    },
+    {
+      "examId": "hiv-rna",
+      "name": "HIV-RNA quantitativo",
+      "finding": "HIV-RNA 2.400.000 copie/mL: conferma l'infezione acuta con anticorpi ancora assenti.",
+      "isAbnormal": true
     }
   ],
   "inappropriateExams": [
@@ -140,7 +148,7 @@
       "temperature": 38.1,
       "respiratoryRate": 16
     },
-    "examBudgetEuro": 50,
+    "examBudgetEuro": 90,
     "demographics": {
       "age": 28,
       "sex": "F",
@@ -176,7 +184,7 @@
         "hiv-ag-ab": {
           "finding": "Test combinato di IV generazione: antigene p24 reattivo, anticorpi anti-HIV ancora non reattivi. Quadro di sieroconversione acuta. Il referto non si legge al paziente senza il consenso già raccolto.",
           "isAbnormal": true,
-          "price": 35
+          "price": 12.05
         },
         "emocromo": {
           "finding": "Emocromo: leucociti 3.900, linfociti 28%, piastrine 132.000. Leucopenia lieve, non specifica. Non sostituisce il test combinato.",
@@ -187,11 +195,30 @@
           "finding": "Anticorpi anti-HIV negativi. Anticorpi anti-HCV negativi. HBsAg negativo. Il pannello anticorpale non vede l'antigene p24: in questa finestra è un falso negativo.",
           "isAbnormal": false,
           "price": 35
+        },
+        "hiv-rna": {
+          "finding": "HIV-RNA 2.400.000 copie/mL: conferma l'infezione acuta con anticorpi ancora assenti.",
+          "normalFinding": "HIV-RNA non rilevabile, sotto 20 copie/mL.",
+          "isAbnormal": true,
+          "price": 72
         }
       }
     },
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Terapia antiretrovirale rapida",
+          "anyOf": [
+            {
+              "id": "bictegravir-emtricitabina-taf",
+              "label": "Bictegravir/Emtricitabina/TAF",
+              "aliases": [
+                "bictegravir/emtricitabina/taf"
+              ]
+            }
+          ]
+        }
+      ],
       "optional": [
         {
           "id": "paracetamolo",
@@ -228,6 +255,28 @@
           "label": "Levofloxacina",
           "aliases": [
             "levofloxacina"
+          ]
+        },
+        {
+          "id": "claritromicina",
+          "label": "Claritromicina",
+          "aliases": [
+            "claritromicina"
+          ]
+        },
+        {
+          "id": "amoxicillina",
+          "label": "Amoxicillina",
+          "aliases": [
+            "amoxicillina"
+          ],
+          "exact": true
+        },
+        {
+          "id": "doxiciclina",
+          "label": "Doxiciclina",
+          "aliases": [
+            "doxiciclina"
           ]
         }
       ],
@@ -341,7 +390,7 @@
       "choices": [
         {
           "id": "d5-ok",
-          "label": "Non il saggio di resistenza da 773,80 euro. Nell'elenco il HIV DUO è indicato a 62,70",
+          "label": "Non il saggio di resistenza da 773,80 euro. Nell'elenco il HIV DUO è indicato a 12,05",
           "next": "d6"
         },
         {
@@ -446,7 +495,7 @@
       "id": "res-eco-5",
       "type": "resolution",
       "title": "Resistenza come primo test",
-      "prompt": "Elenco prestazioni: HIV DUO 62,70 euro; HIV-1 RNA quantitativo 221,10 euro; resistenza ai farmaci 773,80 euro. Partire dal saggio di resistenza moltiplica il costo senza un'infezione già accertata e senza il consenso.",
+      "prompt": "Elenco prestazioni: HIV DUO 12,05 euro; HIV-1 RNA quantitativo 72,00 euro; resistenza ai farmaci 773,80 euro. Partire dal saggio di resistenza moltiplica il costo senza un'infezione già accertata e senza il consenso.",
       "cost": 773.8,
       "score": 0,
       "outcome": "negative",

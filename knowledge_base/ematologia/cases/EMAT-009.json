@@ -120,7 +120,7 @@
     {
       "examId": "pt-ptt-inr",
       "name": "Coagulazione (PT, PTT)",
-      "finding": "PT 4,80 euro e PTT 4,80 euro nel nomenclatore FASDAC 2026. Serve dove il testo chiede la coagulazione, non per dosare un DOAC.",
+      "finding": "PT 2,30 euro e PTT 2,50 euro, tariffe SSN. Serve dove il testo chiede la coagulazione, non per dosare un DOAC.",
       "isAbnormal": false,
       "priceEuro": 4.8
     },
@@ -135,11 +135,11 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
+      "finding": "PET-TC, tariffa SSN 1.071,70 euro. Si sanziona se il testo non la mette in questo passo.",
       "isAbnormal": false,
-      "priceEuro": 1050.0,
+      "priceEuro": 1071.7,
       "inappropriate": true,
-      "wasteRationale": "PET-TC da 1.050 euro fuori dal passo scritto nel testo."
+      "wasteRationale": "PET-TC da 1.071,70 euro fuori dal passo scritto nel testo."
     }
   ],
   "baselineExamFindings": {
@@ -148,7 +148,37 @@
     ],
     "therapyMatrix": {
       "indicated": [],
-      "contraindicated": []
+      "contraindicated": [],
+      "inappropriate": [
+        {
+          "id": "midostaurina",
+          "label": "Midostaurina",
+          "aliases": [
+            "midostaurina"
+          ]
+        },
+        {
+          "id": "daunorubicina",
+          "label": "Daunorubicina",
+          "aliases": [
+            "daunorubicina"
+          ]
+        },
+        {
+          "id": "idarubicina",
+          "label": "Idarubicina",
+          "aliases": [
+            "idarubicina"
+          ]
+        },
+        {
+          "id": "citarabina",
+          "label": "Citarabina",
+          "aliases": [
+            "citarabina"
+          ]
+        }
+      ]
     },
     "vitals": {
       "heartRate": 88,
@@ -168,14 +198,14 @@
           "price": 4.8
         },
         "pt-ptt-inr": {
-          "finding": "PT 4,80 euro e PTT 4,80 euro nel nomenclatore FASDAC 2026. Serve dove il testo chiede la coagulazione, non per dosare un DOAC.",
+          "finding": "PT 2,30 euro e PTT 2,50 euro, tariffe SSN. Serve dove il testo chiede la coagulazione, non per dosare un DOAC.",
           "isAbnormal": false,
           "price": 4.8
         },
         "pet-tc": {
-          "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
+          "finding": "PET-TC, tariffa SSN 1.071,70 euro. Si sanziona se il testo non la mette in questo passo.",
           "isAbnormal": false,
-          "price": 1050.0
+          "price": 1071.7
         },
         "biopsia": {
           "finding": "Midollo con 15% di blasti. Cariotipo con t(9;22) senza altre alterazioni.",
@@ -392,8 +422,8 @@
       "id": "res-6",
       "type": "resolution",
       "phase": "diagnostica",
-      "title": "PET da 1.050 euro",
-      "prompt": "1.050 euro non contano i blasti.",
+      "title": "PET da 1.071,70 euro",
+      "prompt": "1.071,70 euro non contano i blasti.",
       "cost": 1050,
       "score": 0,
       "outcome": "negative",

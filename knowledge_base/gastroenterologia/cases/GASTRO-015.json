@@ -36,21 +36,53 @@
               ]
             }
           ]
+        },
+        {
+          "label": "Primo antibiotico eradicante",
+          "anyOf": [
+            {
+              "id": "amoxicillina",
+              "label": "Amoxicillina",
+              "aliases": [
+                "amoxicillina"
+              ],
+              "exact": true
+            },
+            {
+              "id": "tetraciclina",
+              "label": "Tetraciclina",
+              "aliases": [
+                "tetraciclina"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Secondo antibiotico eradicante",
+          "anyOf": [
+            {
+              "id": "claritromicina",
+              "label": "Claritromicina",
+              "aliases": [
+                "claritromicina"
+              ]
+            },
+            {
+              "id": "metronidazolo",
+              "label": "Metronidazolo",
+              "aliases": [
+                "metronidazolo"
+              ]
+            }
+          ]
         }
       ],
       "optional": [
         {
-          "id": "metronidazolo",
-          "label": "Metronidazolo",
+          "id": "bismuto-subcitrato-potassico",
+          "label": "Bismuto subcitrato potassico",
           "aliases": [
-            "metronidazolo"
-          ]
-        },
-        {
-          "id": "amoxicillina-acido-clavulanico",
-          "label": "Amoxicillina/Acido clavulanico",
-          "aliases": [
-            "amoxicillina/acido clavulanico"
+            "bismuto subcitrato potassico"
           ]
         }
       ],
@@ -76,7 +108,7 @@
           "finding": "PET-TC non indicata nella dispepsia senza calo ponderale: nessun focolaio gastrico.",
           "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
-          "price": 900
+          "price": 1071.7
         },
         "colonscopia": {
           "finding": "Colonscopia non indicata senza anemia né alterazione dell'alvo: colon indenne.",
@@ -93,6 +125,12 @@
           "finding": "Hb 14,8 g/dL, MCV 89 fL, piastrine 240.000/mmc. Nessuna anemia.",
           "normalFinding": "Hb 13 – 17 g/dL, MCV 80 – 98 fL.",
           "isAbnormal": false
+        },
+        "breath-test-hp": {
+          "finding": "Breath test con urea marcata positivo, delta 13C 18 per mille. Alternativa non invasiva all'antigene fecale: ne basta uno.",
+          "normalFinding": "Delta 13C sotto 4 per mille.",
+          "isAbnormal": true,
+          "price": 20.1
         }
       }
     },
@@ -131,7 +169,8 @@
       "normalFinding": "Hb 13 – 17 g/dL, MCV 80 – 98 fL."
     },
     "acceptableExams": [
-      "emocromo"
+      "emocromo",
+      "breath-test-hp"
     ]
   },
   "correctSolution": "Dispepsia sotto i 50 anni, senza allarmi: test non invasivo per Helicobacter, non l'EGDS. Il test-and-treat è appropriato. L'IPP della Nota N01 dura 10-14 giorni insieme agli antibiotici e poi si sospende se non c'è ulcera attiva. Il controllo si fa con lo stesso tipo di test non invasivo (breath test o antigene fecale), dopo 14 giorni senza IPP.",
@@ -160,7 +199,8 @@
     "pet-tc": 180,
     "colonscopia": 90,
     "hp-antigene-fecale": 60,
-    "emocromo": 30
+    "emocromo": 30,
+    "breath-test-hp": 60
   },
   "anamnesisQuestions": [
     {
@@ -297,7 +337,7 @@
       "name": "PET-TC",
       "finding": "PET-TC non indicata nella dispepsia senza calo ponderale: nessun focolaio gastrico.",
       "isAbnormal": false,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Maastricht_VI_H_Pylori_Guidelines.pdf."
     },

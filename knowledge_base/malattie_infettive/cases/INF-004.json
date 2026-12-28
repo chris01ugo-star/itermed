@@ -83,7 +83,7 @@
       "name": "urinocoltura",
       "finding": "Urina raccolta prima della terapia. Escherichia coli in crescita, antibiogramma in corso. In gravidanza l'empirico parte dopo il prelievo.",
       "isAbnormal": true,
-      "priceEuro": 12.91
+      "priceEuro": 16.4
     },
     {
       "examId": "emocromo",
@@ -119,6 +119,13 @@
               "aliases": [
                 "amoxicillina/acido clavulanico"
               ]
+            },
+            {
+              "id": "fosfomicina",
+              "label": "Fosfomicina",
+              "aliases": [
+                "fosfomicina"
+              ]
             }
           ]
         }
@@ -145,6 +152,20 @@
           "label": "Piperacillina/Tazobactam",
           "aliases": [
             "piperacillina/tazobactam"
+          ]
+        },
+        {
+          "id": "gentamicina",
+          "label": "Gentamicina",
+          "aliases": [
+            "gentamicina"
+          ]
+        },
+        {
+          "id": "amikacina",
+          "label": "Amikacina",
+          "aliases": [
+            "amikacina"
           ]
         }
       ],
@@ -175,6 +196,34 @@
           "label": "Diclofenac",
           "aliases": [
             "diclofenac"
+          ]
+        },
+        {
+          "id": "nitrofurantoina",
+          "label": "Nitrofurantoina",
+          "aliases": [
+            "nitrofurantoina"
+          ]
+        },
+        {
+          "id": "doxiciclina",
+          "label": "Doxiciclina",
+          "aliases": [
+            "doxiciclina"
+          ]
+        },
+        {
+          "id": "tetraciclina",
+          "label": "Tetraciclina",
+          "aliases": [
+            "tetraciclina"
+          ]
+        },
+        {
+          "id": "sulfametoxazolo-trimetoprim",
+          "label": "Sulfametoxazolo/Trimetoprim",
+          "aliases": [
+            "sulfametoxazolo/trimetoprim"
           ]
         }
       ]

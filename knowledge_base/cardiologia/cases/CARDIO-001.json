@@ -114,7 +114,7 @@
           "finding": "Troponina hs 486 ng/L (URL <14 ng/L), già elevata all'ingresso: danno miocardico acuto.",
           "normalFinding": "< 14 ng/L",
           "isAbnormal": true,
-          "price": 8
+          "price": 8.15
         },
         "elettroliti": {
           "finding": "Na 139 mmol/L, K 4.2 mmol/L, Mg 0.86 mmol/L: elettroliti di ingresso senza disionie critiche.",
@@ -132,7 +132,7 @@
           "finding": "INR 1.02, aPTT 29 s, PT 92%: coagulazione di ingresso utilizzabile prima della riperfusione.",
           "normalFinding": "INR 0.8 – 1.2",
           "isAbnormal": false,
-          "price": 9
+          "price": 4.8
         },
         "ecocardio": {
           "finding": "Eco TT: acinesia antero-settale e apicale, FE stimata 40%. Nessun versamento pericardico. Insufficienza mitralica lieve.",
@@ -348,7 +348,7 @@
       "name": "Troponina (alta sensibilità)",
       "finding": "Troponina hs 486 ng/L (URL <14 ng/L), già elevata all'ingresso: danno miocardico acuto.",
       "isAbnormal": true,
-      "priceEuro": 8
+      "priceEuro": 8.15
     },
     {
       "examId": "elettroliti",
@@ -369,7 +369,7 @@
       "name": "Coagulazione (PT, PTT, INR)",
       "finding": "INR 1.02, aPTT 29 s, PT 92%: coagulazione di ingresso utilizzabile prima della riperfusione.",
       "isAbnormal": false,
-      "priceEuro": 9
+      "priceEuro": 4.8
     },
     {
       "examId": "ecocardio",

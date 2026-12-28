@@ -32,7 +32,7 @@
     "beta-hcg",
     "creat-urea-gfr"
   ],
-  "goldPathNarrative": "1) Anamnesi: rash, sole, afte, artralgie, schiuma urinaria, rapporti non protetti. 2) ANA 12 euro, poi anti-DNA 15, complemento 14, urine 6, creatinina 4,50. 3) Beta-HCG 15 euro prima di qualunque farmaco teratogeno. 4) Idrossiclorochina 8 euro e contraccezione scritta. Non metotrexato. Non NGS da 1200 euro. 5) Follow-up di proteinuria e complemento, non un secondo test genetico.",
+  "goldPathNarrative": "1) Anamnesi: rash, sole, afte, artralgie, schiuma urinaria, rapporti non protetti. 2) ANA 12 euro, poi anti-DNA 15, complemento 14, urine 2,55, creatinina 4,50. 3) Beta-HCG 15 euro prima di qualunque farmaco teratogeno. 4) Idrossiclorochina 8 euro e contraccezione scritta. Non metotrexato. Non NGS da 1200 euro. 5) Follow-up di proteinuria e complemento, non un secondo test genetico.",
   "examLatencies": {
     "anamnesi-lupus": 10,
     "ana": 4320,
@@ -135,9 +135,9 @@
     {
       "examId": "urine-sed",
       "name": "Urine",
-      "finding": "Proteine 1+, emazie 10 per campo, nessun batterio. Costo 6 euro. Impegno renale da non ignorare.",
+      "finding": "Proteine 1+, emazie 10 per campo, nessun batterio. Costo 2,55 euro. Impegno renale da non ignorare.",
       "isAbnormal": true,
-      "priceEuro": 6
+      "priceEuro": 2.55
     },
     {
       "examId": "beta-hcg",
@@ -307,10 +307,10 @@
           "price": 14
         },
         "urine-sed": {
-          "finding": "Proteine 1+, emazie 10 per campo, nessun batterio. Costo 6 euro. Impegno renale da non ignorare.",
+          "finding": "Proteine 1+, emazie 10 per campo, nessun batterio. Costo 2,55 euro. Impegno renale da non ignorare.",
           "normalFinding": "Urine senza proteine, emazie né cilindri.",
           "isAbnormal": true,
-          "price": 6
+          "price": 2.55
         },
         "beta-hcg": {
           "finding": "Negativo. Costo 15 euro. Va documentato prima di parlare di immunosoppressori teratogeni.",

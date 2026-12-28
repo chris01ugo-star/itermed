@@ -82,7 +82,7 @@
       "name": "stick-urine",
       "finding": "Stick urine positivo per esterasi. L'episodio è a tre settimane dalla cura precedente, oltre la finestra delle due settimane.",
       "isAbnormal": true,
-      "priceEuro": 12.91
+      "priceEuro": 2.55
     }
   ],
   "inappropriateExams": [
@@ -101,7 +101,27 @@
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Antibiotico della cistite non complicata",
+          "anyOf": [
+            {
+              "id": "nitrofurantoina",
+              "label": "Nitrofurantoina",
+              "aliases": [
+                "nitrofurantoina"
+              ]
+            },
+            {
+              "id": "fosfomicina",
+              "label": "Fosfomicina",
+              "aliases": [
+                "fosfomicina"
+              ]
+            }
+          ]
+        }
+      ],
       "optional": [
         {
           "id": "amoxicillina-acido-clavulanico",
@@ -161,6 +181,13 @@
           "label": "Diclofenac",
           "aliases": [
             "diclofenac"
+          ]
+        },
+        {
+          "id": "sulfametoxazolo-trimetoprim",
+          "label": "Sulfametoxazolo/Trimetoprim",
+          "aliases": [
+            "sulfametoxazolo/trimetoprim"
           ]
         }
       ]

@@ -117,7 +117,51 @@
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Beta-lattamico antistafilococcico",
+          "anyOf": [
+            {
+              "id": "oxacillina",
+              "label": "Oxacillina",
+              "aliases": [
+                "oxacillina"
+              ]
+            },
+            {
+              "id": "cefazolina",
+              "label": "Cefazolina",
+              "aliases": [
+                "cefazolina"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Rifampicina",
+          "anyOf": [
+            {
+              "id": "rifampicina",
+              "label": "Rifampicina",
+              "aliases": [
+                "rifampicina"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Gentamicina",
+          "anyOf": [
+            {
+              "id": "gentamicina",
+              "label": "Gentamicina",
+              "aliases": [
+                "gentamicina"
+              ]
+            }
+          ]
+        }
+      ],
       "inappropriate": [
         {
           "id": "vancomicina",
@@ -155,7 +199,9 @@
           "oxacillina",
           "rifampicina",
           "cefazolina",
-          "flucloxacillina"
+          "flucloxacillina",
+          "ampicillina",
+          "benzilpenicillina"
         ]
       ]
     },

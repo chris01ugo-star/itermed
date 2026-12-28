@@ -272,6 +272,13 @@
           "aliases": [
             "edoxaban"
           ]
+        },
+        {
+          "id": "warfarin",
+          "label": "Warfarin",
+          "aliases": [
+            "warfarin"
+          ]
         }
       ],
       "contraindicated": [
@@ -308,6 +315,13 @@
           "label": "Propranololo",
           "aliases": [
             "propranololo"
+          ]
+        },
+        {
+          "id": "labetalolo",
+          "label": "Labetalolo",
+          "aliases": [
+            "labetalolo"
           ]
         }
       ]

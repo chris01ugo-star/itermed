@@ -112,9 +112,9 @@
     {
       "examId": "pet-total",
       "name": "PET total body",
-      "finding": "Fasdac 780 euro. Non cura la pressione.",
+      "finding": "Tariffa SSN 1.071,70 euro. Non cura la pressione.",
       "isAbnormal": true,
-      "priceEuro": 780,
+      "priceEuro": 1071.7,
       "wasteRationale": "PET al posto dell'antipertensivo."
     }
   ],
@@ -202,7 +202,7 @@
           "isAbnormal": true
         },
         "pet-total": {
-          "finding": "Fasdac 780 euro. Non cura la pressione.",
+          "finding": "Tariffa SSN 1.071,70 euro. Non cura la pressione.",
           "isAbnormal": true
         }
       }

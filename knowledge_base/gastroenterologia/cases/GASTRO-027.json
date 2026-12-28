@@ -37,6 +37,26 @@
               ]
             }
           ]
+        },
+        {
+          "label": "Antibiotico di seconda linea",
+          "anyOf": [
+            {
+              "id": "amoxicillina",
+              "label": "Amoxicillina",
+              "aliases": [
+                "amoxicillina"
+              ],
+              "exact": true
+            },
+            {
+              "id": "tetraciclina",
+              "label": "Tetraciclina",
+              "aliases": [
+                "tetraciclina"
+              ]
+            }
+          ]
         }
       ],
       "optional": [
@@ -55,10 +75,10 @@
           ]
         },
         {
-          "id": "amoxicillina-acido-clavulanico",
-          "label": "Amoxicillina/Acido clavulanico",
+          "id": "bismuto-subcitrato-potassico",
+          "label": "Bismuto subcitrato potassico",
           "aliases": [
-            "amoxicillina/acido clavulanico"
+            "bismuto subcitrato potassico"
           ]
         }
       ],
@@ -68,6 +88,13 @@
           "label": "Azitromicina",
           "aliases": [
             "azitromicina"
+          ]
+        },
+        {
+          "id": "claritromicina",
+          "label": "Claritromicina",
+          "aliases": [
+            "claritromicina"
           ]
         }
       ],
@@ -80,7 +107,7 @@
       "temperature": 36.5,
       "respiratoryRate": 14
     },
-    "examBudgetEuro": 180,
+    "examBudgetEuro": 190,
     "advancedExams": {
       "values": {
         "egds": {
@@ -99,13 +126,19 @@
           "finding": "PET-TC non verifica l'eradicazione: servono biopsia o breath test, non il tracciante.",
           "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
-          "price": 900
+          "price": 1071.7
         },
         "colonscopia": {
           "finding": "Colonscopia non indicata per la persistenza di dispepsia da H. pylori: colon indenne.",
           "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": false,
           "price": 120
+        },
+        "breath-test-hp": {
+          "finding": "Breath test positivo, delta 13C 14 per mille: l'infezione persiste. Non dà la coltura né le resistenze.",
+          "normalFinding": "Delta 13C sotto 4 per mille.",
+          "isAbnormal": true,
+          "price": 20.1
         }
       }
     },
@@ -137,7 +170,10 @@
       "finding": "Colonscopia non indicata per la persistenza di dispepsia da H. pylori: colon indenne.",
       "isAbnormal": false,
       "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
-    }
+    },
+    "acceptableExams": [
+      "breath-test-hp"
+    ]
   },
   "correctSolution": "Fallimento della triplice con claritromicina: seconda linea con quadruplice con bismuto, oppure schema con fluorochinolone, oppure duplice ad alto dosaggio con IPP e amoxicillina. Il controllo con breath test si fa a 4-6 settimane, senza antibiotici né bismuto e con IPP sospeso da 14 giorni.",
   "patientPrompt": "Ho 46 anni e mi chiamo E. Ho già provato due volte a curare l'infezione da H. pylori, ma senza successo. Sono preoccupata e non so se posso fidarmi del medico. Ho sintomi come bruciore di stomaco e nausea che non migliorano. Ho paura che ci sia qualcosa di più grave e non so cosa fare.",
@@ -164,7 +200,8 @@
     "egds": 60,
     "biopsia": 90,
     "pet-tc": 180,
-    "colonscopia": 90
+    "colonscopia": 90,
+    "breath-test-hp": 60
   },
   "anamnesisQuestions": [
     {
@@ -275,7 +312,7 @@
     "appropriatenessIndicators": [
       "Eseguire in sequenza il gold path: egds → biopsia.",
       "Non prescrivere di prima intenzione: pet-tc, colonscopia (Maastricht_VI_H_Pylori_Guidelines.pdf).",
-      "Budget SSN di riferimento: €180."
+      "Budget SSN di riferimento: €190."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Il piano di trattamento proposto segue il gold path e rispetta le normative L. 24/2017 Art. 5.",
@@ -309,7 +346,7 @@
       "name": "PET-TC",
       "finding": "PET-TC non verifica l'eradicazione: servono biopsia o breath test, non il tracciante.",
       "isAbnormal": false,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Maastricht_VI_H_Pylori_Guidelines.pdf."
     },

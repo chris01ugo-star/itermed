@@ -180,6 +180,13 @@
           "aliases": [
             "tramadolo"
           ]
+        },
+        {
+          "id": "trastuzumab",
+          "label": "Trastuzumab",
+          "aliases": [
+            "trastuzumab"
+          ]
         }
       ],
       "contraindicated": []

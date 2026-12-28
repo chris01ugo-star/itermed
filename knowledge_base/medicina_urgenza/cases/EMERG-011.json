@@ -154,8 +154,8 @@
       "isAbnormal": false,
       "isFatal": false,
       "inappropriate": true,
-      "wasteRationale": "RX torace due proiezioni a 40,00 euro senza pneumotorace, consolidamento o ventilazione. Tariffa del nomenclatore citata nel nodo.",
-      "priceEuro": 40
+      "wasteRationale": "RX torace due proiezioni a 18,60 euro senza pneumotorace, consolidamento o ventilazione. Tariffa del nomenclatore citata nel nodo.",
+      "priceEuro": 18.6
     }
   ],
   "baselineExamFindings": {
@@ -232,6 +232,13 @@
               "label": "Metilprednisolone",
               "aliases": [
                 "metilprednisolone"
+              ]
+            },
+            {
+              "id": "idrocortisone",
+              "label": "Idrocortisone",
+              "aliases": [
+                "idrocortisone"
               ]
             }
           ]
@@ -314,6 +321,23 @@
           "label": "Metoprololo",
           "aliases": [
             "metoprololo"
+          ]
+        },
+        {
+          "id": "labetalolo",
+          "label": "Labetalolo",
+          "aliases": [
+            "labetalolo"
+          ],
+          "critical": true
+        }
+      ],
+      "optional": [
+        {
+          "id": "magnesio-solfato",
+          "label": "Magnesio solfato",
+          "aliases": [
+            "magnesio solfato"
           ]
         }
       ]
@@ -492,7 +516,7 @@
         },
         {
           "id": "d5-bad",
-          "label": "RX torace due proiezioni a 40,00 euro senza pneumotorace, consolidamento o ventilazione",
+          "label": "RX torace due proiezioni a 18,60 euro senza pneumotorace, consolidamento o ventilazione",
           "next": "res-d5"
         }
       ]
@@ -502,7 +526,7 @@
       "type": "resolution",
       "phase": "diagnostica",
       "title": "Tariffa del nomenclatore",
-      "prompt": "Nomenclatore tariffario FASDAC, aggiornamento 01-01-2025: DI RX 000000701 RX torace (due proiezioni) 40,00. RX torace due proiezioni a 40,00 euro senza pneumotorace, consolidamento o ventilazione. La prestazione costa la tariffa scritta e, fatta prima della stabilizzazione o fuori indicazione, ritarda la cura.",
+      "prompt": "Nomenclatore tariffario FASDAC, aggiornamento 01-01-2025: DI RX 000000701 RX torace (due proiezioni) 40,00. RX torace due proiezioni a 18,60 euro senza pneumotorace, consolidamento o ventilazione. La prestazione costa la tariffa scritta e, fatta prima della stabilizzazione o fuori indicazione, ritarda la cura.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",

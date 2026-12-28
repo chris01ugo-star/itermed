@@ -91,7 +91,7 @@
       "name": "Potassiemia",
       "finding": "6,8 mmol/L da refertare, senza panic value generico.",
       "isAbnormal": true,
-      "priceEuro": 2.8
+      "priceEuro": 1.25
     },
     {
       "examId": "potassiemia",
@@ -106,9 +106,9 @@
       "name": "Troponina T",
       "finding": "Aggiunta senza quesito cardiaco.",
       "isAbnormal": false,
-      "priceEuro": 20.4,
+      "priceEuro": 8.15,
       "inappropriate": true,
-      "wasteRationale": "Troponina T cardiaca, FASDAC DL LB N000002958, 20,40 euro. Non e' nel quesito e non trasforma il 6,8 della nefrologia in un critico generico."
+      "wasteRationale": "Troponina, tariffa SSN 8,15 euro. Non e' nel quesito e non trasforma il 6,8 della nefrologia in un critico generico."
     }
   ],
   "nodes": [
@@ -128,7 +128,7 @@
         },
         {
           "id": "d11",
-          "label": "Aggiungo la troponina T, 20,40 euro.",
+          "label": "Aggiungo la troponina T, 8,15 euro.",
           "next": "r-eco"
         }
       ]
@@ -243,7 +243,7 @@
       "type": "decision",
       "phase": "diagnostica",
       "title": "Costo",
-      "prompt": "La troponina da 20,40 euro non e' nel quesito.",
+      "prompt": "La troponina da 8,15 euro non e' nel quesito.",
       "cost": 0,
       "score": 0,
       "choices": [
@@ -314,7 +314,7 @@
       "id": "r-eco",
       "type": "resolution",
       "title": "Troponina non richiesta",
-      "prompt": "Venti euro e quaranta di troponina T senza quesito cardiaco.",
+      "prompt": "Otto euro e quindici di troponina T senza quesito cardiaco.",
       "cost": 20.4,
       "score": -30,
       "outcome": "negative",

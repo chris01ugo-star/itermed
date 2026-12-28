@@ -53,7 +53,7 @@
           "finding": "PET-TC: nessun iperaccumulo; non sostituisce eco ed ECG nello screening familiare.",
           "normalFinding": "Assenza di iperaccumuli patologici",
           "isAbnormal": false,
-          "price": 900
+          "price": 1071.7
         }
       }
     },
@@ -275,7 +275,7 @@
       "name": "PET-TC",
       "finding": "PET-TC: nessun iperaccumulo; non sostituisce eco ed ECG nello screening familiare.",
       "isAbnormal": false,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Cardiomyopathies_Guidelines.pdf."
     }

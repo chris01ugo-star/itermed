@@ -222,6 +222,22 @@
           "aliases": [
             "enoxaparina sodica"
           ]
+        },
+        {
+          "id": "warfarin",
+          "label": "Warfarin",
+          "aliases": [
+            "warfarin"
+          ],
+          "critical": true
+        },
+        {
+          "id": "tenecteplase",
+          "label": "Tenecteplase",
+          "aliases": [
+            "tenecteplase"
+          ],
+          "critical": true
         }
       ]
     },

@@ -134,7 +134,7 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 180,
+    "examBudgetEuro": 200,
     "allergies": [
       "nessuna"
     ],
@@ -229,6 +229,22 @@
           "aliases": [
             "diclofenac"
           ]
+        },
+        {
+          "id": "warfarin",
+          "label": "Warfarin",
+          "aliases": [
+            "warfarin"
+          ],
+          "critical": true
+        },
+        {
+          "id": "tenecteplase",
+          "label": "Tenecteplase",
+          "aliases": [
+            "tenecteplase"
+          ],
+          "critical": true
         }
       ]
     },

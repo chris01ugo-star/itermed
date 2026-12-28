@@ -153,8 +153,8 @@
       "isAbnormal": false,
       "isFatal": false,
       "inappropriate": true,
-      "wasteRationale": "Potassiemia a 2,80 euro prima del calcio, con emogas ed ECG gia decisivi. Tariffa del nomenclatore citata nel nodo.",
-      "priceEuro": 2.8
+      "wasteRationale": "Potassiemia a 1,25 euro prima del calcio, con emogas ed ECG gia decisivi. Tariffa del nomenclatore citata nel nodo.",
+      "priceEuro": 1.25
     }
   ],
   "baselineExamFindings": {
@@ -210,6 +210,13 @@
               "aliases": [
                 "calcio gluconato"
               ]
+            },
+            {
+              "id": "calcio-cloruro",
+              "label": "Calcio cloruro",
+              "aliases": [
+                "calcio cloruro"
+              ]
             }
           ]
         },
@@ -233,6 +240,13 @@
               "label": "Glucosio 5%",
               "aliases": [
                 "glucosio 5%"
+              ]
+            },
+            {
+              "id": "glucosio-10",
+              "label": "Glucosio 10%",
+              "aliases": [
+                "glucosio 10%"
               ]
             }
           ]
@@ -288,6 +302,13 @@
           "label": "Propranololo",
           "aliases": [
             "propranololo"
+          ]
+        },
+        {
+          "id": "labetalolo",
+          "label": "Labetalolo",
+          "aliases": [
+            "labetalolo"
           ]
         }
       ]
@@ -466,7 +487,7 @@
         },
         {
           "id": "d5-bad",
-          "label": "Potassiemia a 2,80 euro prima del calcio, con emogas ed ECG gia decisivi",
+          "label": "Potassiemia a 1,25 euro prima del calcio, con emogas ed ECG gia decisivi",
           "next": "res-d5"
         }
       ]
@@ -476,7 +497,7 @@
       "type": "resolution",
       "phase": "diagnostica",
       "title": "Tariffa del nomenclatore",
-      "prompt": "Nomenclatore tariffario FASDAC, aggiornamento 01-01-2025: DL LB 000002612 Potassiemia 2,80. Potassiemia a 2,80 euro prima del calcio, con emogas ed ECG gia decisivi. La prestazione costa la tariffa scritta e, fatta prima della stabilizzazione o fuori indicazione, ritarda la cura.",
+      "prompt": "Nomenclatore tariffario FASDAC, aggiornamento 01-01-2025: DL LB 000002612 Potassiemia 2,80. Potassiemia a 1,25 euro prima del calcio, con emogas ed ECG gia decisivi. La prestazione costa la tariffa scritta e, fatta prima della stabilizzazione o fuori indicazione, ritarda la cura.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",

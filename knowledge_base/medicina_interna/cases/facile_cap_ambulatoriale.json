@@ -169,13 +169,26 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Antibiotico orale della CAP lieve",
+          "label": "Amoxicillina",
           "anyOf": [
             {
-              "id": "amoxicillina-acido-clavulanico",
-              "label": "Amoxicillina/Acido clavulanico",
+              "id": "amoxicillina",
+              "label": "Amoxicillina",
               "aliases": [
-                "amoxicillina/acido clavulanico"
+                "amoxicillina"
+              ],
+              "exact": true
+            }
+          ]
+        },
+        {
+          "label": "Macrolide",
+          "anyOf": [
+            {
+              "id": "claritromicina",
+              "label": "Claritromicina",
+              "aliases": [
+                "claritromicina"
               ]
             },
             {
@@ -194,6 +207,13 @@
           "label": "Paracetamolo",
           "aliases": [
             "paracetamolo"
+          ]
+        },
+        {
+          "id": "amoxicillina-acido-clavulanico",
+          "label": "Amoxicillina/Acido clavulanico",
+          "aliases": [
+            "amoxicillina/acido clavulanico"
           ]
         }
       ],

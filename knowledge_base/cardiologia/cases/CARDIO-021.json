@@ -70,7 +70,7 @@
           "finding": "Troponina hs 8 ng/L (URL <14): nessun danno miocardico acuto in corso.",
           "normalFinding": "< 14 ng/L",
           "isAbnormal": false,
-          "price": 8
+          "price": 8.15
         },
         "ecocardio": {
           "finding": "Eco TT: FE 38%, acinesia inferiore da pregresso infarto, VS lievemente dilatato. Substrato ischemico della TVNS.",
@@ -88,7 +88,7 @@
           "finding": "PET-TC: nessun iperaccumulo miocardico o sistemico dirimente; non esame di prima linea per TVNS.",
           "normalFinding": "Assenza di iperaccumuli patologici",
           "isAbnormal": false,
-          "price": 900
+          "price": 1071.7
         }
       }
     },
@@ -296,7 +296,7 @@
       "name": "Troponina (alta sensibilità)",
       "finding": "Troponina hs 8 ng/L (URL <14): nessun danno miocardico acuto in corso.",
       "isAbnormal": false,
-      "priceEuro": 8
+      "priceEuro": 8.15
     },
     {
       "examId": "ecocardio",
@@ -321,7 +321,7 @@
       "name": "PET-TC",
       "finding": "PET-TC: nessun iperaccumulo miocardico o sistemico dirimente; non esame di prima linea per TVNS.",
       "isAbnormal": false,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2022_Ventricular_Arrhythmias_Guidelines.pdf."
     }

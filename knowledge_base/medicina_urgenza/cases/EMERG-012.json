@@ -259,6 +259,13 @@
           "aliases": [
             "propranololo"
           ]
+        },
+        {
+          "id": "labetalolo",
+          "label": "Labetalolo",
+          "aliases": [
+            "labetalolo"
+          ]
         }
       ]
     },

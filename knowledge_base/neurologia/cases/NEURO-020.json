@@ -129,12 +129,35 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 60,
+    "examBudgetEuro": 80,
     "allergies": [
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Antiepilettico orale",
+          "anyOf": [
+            {
+              "id": "carbamazepina",
+              "label": "Carbamazepina",
+              "aliases": [
+                "carbamazepina"
+              ]
+            },
+            {
+              "id": "levetiracetam-compresse",
+              "label": "Levetiracetam",
+              "aliases": [
+                "levetiracetam"
+              ],
+              "dosageForms": [
+                "compresse"
+              ]
+            }
+          ]
+        }
+      ],
       "contraindicated": [
         {
           "id": "valproato-di-sodio",

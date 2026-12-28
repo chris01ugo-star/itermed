@@ -48,7 +48,16 @@
           ]
         }
       ],
-      "contraindicated": []
+      "contraindicated": [],
+      "optional": [
+        {
+          "id": "atorvastatina",
+          "label": "Atorvastatina",
+          "aliases": [
+            "atorvastatina"
+          ]
+        }
+      ]
     },
     "vitals": {
       "heartRate": 80,
@@ -70,7 +79,7 @@
           "finding": "Colesterolo totale 258 mg/dL, LDL 174 mg/dL, HDL 38 mg/dL, trigliceridi 190 mg/dL: dislipidemia non a target.",
           "normalFinding": "Tot <200; LDL <130; HDL >50 mg/dL",
           "isAbnormal": true,
-          "price": 8
+          "price": 5.85
         },
         "glicemia": {
           "finding": "Glicemia a digiuno 118 mg/dL: alterata glicemia a digiuno, da completare con HbA1c.",
@@ -94,7 +103,7 @@
           "finding": "PET-TC: nessun iperaccumulo oncologico; non stratifica l'ischemia da sforzo.",
           "normalFinding": "Assenza di iperaccumuli patologici",
           "isAbnormal": false,
-          "price": 900
+          "price": 1071.7
         }
       }
     },
@@ -295,7 +304,7 @@
       "name": "Assetto lipidico (Col Tot, HDL, LDL, TG)",
       "finding": "Colesterolo totale 258 mg/dL, LDL 174 mg/dL, HDL 38 mg/dL, trigliceridi 190 mg/dL: dislipidemia non a target.",
       "isAbnormal": true,
-      "priceEuro": 8
+      "priceEuro": 5.85
     },
     {
       "examId": "glicemia",
@@ -327,7 +336,7 @@
       "name": "PET-TC",
       "finding": "PET-TC: nessun iperaccumulo oncologico; non stratifica l'ischemia da sforzo.",
       "isAbnormal": false,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Chronic_Coronary_Syndromes_Guidelines.pdf."
     }

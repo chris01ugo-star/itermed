@@ -70,7 +70,7 @@
   "auditMetrics": {
     "appropriatenessIndicators": [
       "TSH 2,10: nessuno reflex.",
-      "FT4 e FT3 restano fuori, 8,40 euro ciascuno."
+      "FT4 e FT3 restano fuori, 4,80 euro ciascuno."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Protocollo Casale: STOP nell'intervallo.",
@@ -86,7 +86,7 @@
       "name": "TSH",
       "finding": "2,10 microU/mL, dentro 0,45-3,50. Si referta da solo.",
       "isAbnormal": false,
-      "priceEuro": 9.6
+      "priceEuro": 4.75
     },
     {
       "examId": "tsh",
@@ -98,12 +98,30 @@
   "inappropriateExams": [
     {
       "examId": "ft4",
-      "name": "FT4 piu' FT3",
-      "finding": "Aggiunti con TSH in intervallo.",
+      "name": "FT4",
+      "finding": "Aggiunta con TSH in intervallo.",
       "isAbnormal": false,
-      "priceEuro": 16.8,
+      "priceEuro": 4.8,
       "inappropriate": true,
-      "wasteRationale": "FT4 8,40 e FT3 8,40. Il protocollo nello intervallo 0,45-3,50 dice STOP."
+      "wasteRationale": "FT4 4,80 euro. Con TSH tra 0,45 e 3,50 il protocollo dice STOP."
+    },
+    {
+      "examId": "ft3",
+      "name": "FT3",
+      "finding": "Aggiunta con TSH in intervallo.",
+      "isAbnormal": false,
+      "priceEuro": 4.8,
+      "inappropriate": true,
+      "wasteRationale": "FT3 4,80 euro. Con TSH tra 0,45 e 3,50 il protocollo dice STOP."
+    },
+    {
+      "examId": "tiroide",
+      "name": "Profilo tiroideo completo",
+      "finding": "Ripete il TSH e aggiunge FT4 e FT3.",
+      "isAbnormal": false,
+      "priceEuro": 14.35,
+      "inappropriate": true,
+      "wasteRationale": "Il profilo costa 14,35 euro. Con TSH in intervallo basta il TSH."
     }
   ],
   "nodes": [
@@ -112,7 +130,7 @@
       "type": "decision",
       "phase": "anamnesi",
       "title": "Triage",
-      "prompt": "TSH reflex, 9,60 euro. Risultato 2,10.",
+      "prompt": "TSH reflex, 4,75 euro. Risultato 2,10.",
       "cost": 0,
       "score": 0,
       "choices": [
@@ -238,7 +256,7 @@
       "type": "decision",
       "phase": "diagnostica",
       "title": "Costo",
-      "prompt": "8,40 piu' 8,40 non si addebitano.",
+      "prompt": "4,80 piu' 4,80 non si addebitano.",
       "cost": 0,
       "score": 0,
       "choices": [
@@ -289,7 +307,7 @@
       "id": "r-eco",
       "type": "resolution",
       "title": "FT4 e FT3 fuori protocollo",
-      "prompt": "Sedici euro e ottanta di ormoni che il protocollo, tra 0,45 e 3,50, non aggiunge.",
+      "prompt": "Nove euro e sessanta di ormoni che il protocollo, tra 0,45 e 3,50, non aggiunge.",
       "cost": 16.8,
       "score": -30,
       "outcome": "negative",

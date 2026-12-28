@@ -44,6 +44,32 @@
               ]
             }
           ]
+        },
+        {
+          "label": "Vasoattivo splancnico",
+          "anyOf": [
+            {
+              "id": "terlipressina",
+              "label": "Terlipressina",
+              "aliases": [
+                "terlipressina"
+              ]
+            },
+            {
+              "id": "somatostatina",
+              "label": "Somatostatina",
+              "aliases": [
+                "somatostatina"
+              ]
+            },
+            {
+              "id": "octreotide",
+              "label": "Octreotide",
+              "aliases": [
+                "octreotide"
+              ]
+            }
+          ]
         }
       ],
       "optional": [
@@ -196,6 +222,29 @@
           "aliases": [
             "diclofenac"
           ]
+        },
+        {
+          "id": "warfarin",
+          "label": "Warfarin",
+          "aliases": [
+            "warfarin"
+          ],
+          "critical": true
+        },
+        {
+          "id": "tenecteplase",
+          "label": "Tenecteplase",
+          "aliases": [
+            "tenecteplase"
+          ],
+          "critical": true
+        },
+        {
+          "id": "labetalolo",
+          "label": "Labetalolo",
+          "aliases": [
+            "labetalolo"
+          ]
         }
       ]
     },
@@ -230,7 +279,7 @@
           "finding": "INR 1,8, PT 48%, PTT 41 secondi. Coagulopatia da epatopatia, da non correggere alla cieca prima dell'EGDS.",
           "normalFinding": "INR 0,8-1,2, PT 70-120%, PTT 25-35 secondi.",
           "isAbnormal": true,
-          "price": 8
+          "price": 4.8
         },
         "egds": {
           "finding": "Varici esofagee F3 con segni rossi e sanguinamento a getto. Legatura elastica. Stomaco con gastropatia portale.",
@@ -248,7 +297,7 @@
           "finding": "PET-TC non serve nell'ematemesi da ipertensione portale: nessun reperto che sostituisca l'EGDS urgente.",
           "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
-          "price": 900
+          "price": 1071.7
         }
       }
     },
@@ -450,7 +499,7 @@
       "name": "Coagulazione (PT, PTT, INR)",
       "finding": "INR 1,8, PT 48%, PTT 41 secondi. Coagulopatia da epatopatia, da non correggere alla cieca prima dell'EGDS.",
       "isAbnormal": true,
-      "priceEuro": 8
+      "priceEuro": 4.8
     },
     {
       "examId": "egds",
@@ -475,7 +524,7 @@
       "name": "PET-TC",
       "finding": "PET-TC non serve nell'ematemesi da ipertensione portale: nessun reperto che sostituisca l'EGDS urgente.",
       "isAbnormal": false,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_Baveno_VII_Portal_Hypertension.pdf."
     }

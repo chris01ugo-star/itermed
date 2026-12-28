@@ -31,7 +31,8 @@
     "ecocardio": 25,
     "ecg": 8,
     "pet-tc": 180,
-    "scintigrafia": 90
+    "scintigrafia": 90,
+    "cateterismo-destro": 90
   },
   "anamnesisQuestions": [
     {
@@ -130,7 +131,7 @@
       "name": "ECG",
       "finding": "QTc 416 ms, segni destri possibili. Non sostituisce la valutazione del team.",
       "isAbnormal": false,
-      "priceEuro": 12.5
+      "priceEuro": 11.6
     }
   ],
   "inappropriateExams": [
@@ -172,6 +173,13 @@
               "label": "Edoxaban",
               "aliases": [
                 "edoxaban"
+              ]
+            },
+            {
+              "id": "warfarin",
+              "label": "Warfarin",
+              "aliases": [
+                "warfarin"
               ]
             }
           ]
@@ -244,7 +252,7 @@
           "finding": "QTc 416 ms, segni destri possibili. Non sostituisce la valutazione del team.",
           "normalFinding": "ECG con QTc sotto 440 ms e senza segni di sovraccarico destro.",
           "isAbnormal": false,
-          "price": 12.5
+          "price": 11.6
         },
         "pet-tc": {
           "finding": "PET-TC non diagnostica l'ipertensione polmonare cronica post-embolica.",
@@ -256,11 +264,18 @@
           "finding": "Scintigrafia ventilo-perfusoria: più difetti segmentari di perfusione bilaterali con ventilazione conservata.",
           "normalFinding": "Ventilazione e perfusione senza difetti.",
           "isAbnormal": true
+        },
+        "cateterismo-destro": {
+          "finding": "PAP media 30 mmHg, pressione di incuneamento 10 mmHg, portata 4,2 L/min, resistenze polmonari 4,8 UW: ipertensione polmonare precapillare. L'operabilità la decide il team.",
+          "normalFinding": "PAP media non oltre 20 mmHg, incuneamento non oltre 15 mmHg, resistenze polmonari non oltre 2 UW.",
+          "isAbnormal": true,
+          "price": 600
         }
       }
     },
     "acceptableExams": [
-      "scintigrafia"
+      "scintigrafia",
+      "cateterismo-destro"
     ]
   },
   "patientProfile": {

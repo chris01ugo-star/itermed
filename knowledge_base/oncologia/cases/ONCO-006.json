@@ -106,9 +106,9 @@
     {
       "examId": "pet-total",
       "name": "PET total body",
-      "finding": "Fasdac 780 euro. Il volume e gia definito.",
+      "finding": "Tariffa SSN 1.071,70 euro. Il volume e gia definito.",
       "isAbnormal": true,
-      "priceEuro": 780,
+      "priceEuro": 1071.7,
       "wasteRationale": "Tariffa che non sceglie la tripletta."
     }
   ],
@@ -118,7 +118,51 @@
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Inibitore della via androgenica",
+          "anyOf": [
+            {
+              "id": "darolutamide",
+              "label": "Darolutamide",
+              "aliases": [
+                "darolutamide"
+              ]
+            },
+            {
+              "id": "abiraterone",
+              "label": "Abiraterone",
+              "aliases": [
+                "abiraterone"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Docetaxel",
+          "anyOf": [
+            {
+              "id": "docetaxel",
+              "label": "Docetaxel",
+              "aliases": [
+                "docetaxel"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Deprivazione androgenica",
+          "anyOf": [
+            {
+              "id": "leuprorelina",
+              "label": "Leuprorelina",
+              "aliases": [
+                "leuprorelina"
+              ]
+            }
+          ]
+        }
+      ],
       "optional": [
         {
           "id": "paracetamolo",
@@ -205,7 +249,7 @@
           "isAbnormal": true
         },
         "pet-total": {
-          "finding": "Fasdac 780 euro. Il volume e gia definito.",
+          "finding": "Tariffa SSN 1.071,70 euro. Il volume e gia definito.",
           "isAbnormal": true
         },
         "tc": {

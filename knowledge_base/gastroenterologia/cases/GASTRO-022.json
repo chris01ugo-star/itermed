@@ -77,7 +77,7 @@
           "finding": "PET-TC non indicata nell'ittero da integratori: non sostituisce enzimi e sierologie.",
           "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
-          "price": 900
+          "price": 1071.7
         },
         "colonscopia": {
           "finding": "Colonscopia non pertinente all'ittero: colon indenne.",
@@ -326,7 +326,7 @@
       "name": "PET-TC",
       "finding": "PET-TC non indicata nell'ittero da integratori: non sostituisce enzimi e sierologie.",
       "isAbnormal": false,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_DILI_Guidelines.pdf."
     },

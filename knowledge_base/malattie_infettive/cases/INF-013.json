@@ -125,7 +125,7 @@
       "name": "Emocolture",
       "finding": "Emocolture: cocchi gram-positivi a catena in un set. Identificazione non ancora chiusa. Prelievo fatto, non un motivo per restare in barella.",
       "isAbnormal": true,
-      "priceEuro": 45
+      "priceEuro": 25.95
     }
   ],
   "inappropriateExams": [
@@ -205,7 +205,7 @@
         "emocolture": {
           "finding": "Emocolture: cocchi gram-positivi a catena in un set. Identificazione non ancora chiusa. Prelievo fatto, non un motivo per restare in barella.",
           "isAbnormal": true,
-          "price": 45
+          "price": 25.95
         },
         "tc": {
           "finding": "TC del polpaccio: gas nelle fasce, edema dei compartimenti. Referto che ripete il crepitio già palpato, disponibile dopo il tempo macchina.",
@@ -236,6 +236,9 @@
               "label": "Vancomicina",
               "aliases": [
                 "vancomicina"
+              ],
+              "dosageForms": [
+                "fiale"
               ]
             }
           ]
@@ -389,7 +392,11 @@
           "amikacina",
           "aztreonam",
           "clindamicina",
-          "daptomicina"
+          "daptomicina",
+          "oxacillina",
+          "cefazolina",
+          "ampicillina",
+          "benzilpenicillina"
         ]
       ]
     },

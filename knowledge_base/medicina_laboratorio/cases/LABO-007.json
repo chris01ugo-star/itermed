@@ -96,7 +96,7 @@
       "name": "Potassiemia",
       "finding": "6,8 mmol/L su siero idoneo, sopra 6,2. Da notificare.",
       "isAbnormal": true,
-      "priceEuro": 2.8
+      "priceEuro": 1.25
     },
     {
       "examId": "potassiemia",
@@ -111,9 +111,9 @@
       "name": "Pannello NGS 79 geni",
       "finding": "Spuntato per completezza sulla stessa richiesta.",
       "isAbnormal": false,
-      "priceEuro": 400,
+      "priceEuro": 1200,
       "inappropriate": true,
-      "wasteRationale": "Quattrocento euro, rimborsabili solo dopo visita genetica con diagnosi o sospetto. Non c'entra col potassio critico."
+      "wasteRationale": "Milleduecento euro, rimborsabili solo dopo visita genetica con diagnosi o sospetto. Non c'entra col potassio critico."
     }
   ],
   "nodes": [
@@ -122,7 +122,7 @@
       "type": "decision",
       "phase": "anamnesi",
       "title": "Triage",
-      "prompt": "Potassiemia 2,80 euro, risultato 6,8 mmol/L, provetta idonea, reparto di medicina.",
+      "prompt": "Potassiemia 1,25 euro, risultato 6,8 mmol/L, provetta idonea, reparto di medicina.",
       "cost": 0,
       "score": 0,
       "choices": [
@@ -133,7 +133,7 @@
         },
         {
           "id": "d11",
-          "label": "Aggiungo il pannello NGS da 400 euro.",
+          "label": "Aggiungo il pannello NGS da 1.200 euro.",
           "next": "r-eco"
         }
       ]
@@ -319,7 +319,7 @@
       "id": "r-ft",
       "type": "resolution",
       "title": "FT4 e FT3 sul critico",
-      "prompt": "16,80 euro di ormoni tiroidei non sostituiscono la telefonata.",
+      "prompt": "9,60 euro di ormoni tiroidei non sostituiscono la telefonata.",
       "cost": 16.8,
       "score": -30,
       "outcome": "negative",
@@ -329,7 +329,7 @@
       "id": "r-eco",
       "type": "resolution",
       "title": "NGS sul potassio critico",
-      "prompt": "Quattrocento euro senza visita genetica.",
+      "prompt": "Milleduecento euro senza visita genetica.",
       "cost": 400,
       "score": -30,
       "outcome": "negative",

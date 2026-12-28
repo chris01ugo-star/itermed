@@ -193,6 +193,13 @@
           "aliases": [
             "beclometasone/formoterolo"
           ]
+        },
+        {
+          "id": "budesonide-formoterolo",
+          "label": "Budesonide/Formoterolo",
+          "aliases": [
+            "budesonide/formoterolo"
+          ]
         }
       ],
       "inappropriate": [
@@ -222,6 +229,28 @@
           "label": "Ceftriaxone",
           "aliases": [
             "ceftriaxone"
+          ]
+        },
+        {
+          "id": "claritromicina",
+          "label": "Claritromicina",
+          "aliases": [
+            "claritromicina"
+          ]
+        },
+        {
+          "id": "amoxicillina",
+          "label": "Amoxicillina",
+          "aliases": [
+            "amoxicillina"
+          ],
+          "exact": true
+        },
+        {
+          "id": "doxiciclina",
+          "label": "Doxiciclina",
+          "aliases": [
+            "doxiciclina"
           ]
         }
       ],
@@ -273,6 +302,13 @@
           "label": "Propranololo",
           "aliases": [
             "propranololo"
+          ]
+        },
+        {
+          "id": "labetalolo",
+          "label": "Labetalolo",
+          "aliases": [
+            "labetalolo"
           ]
         }
       ]

@@ -191,6 +191,20 @@
               "aliases": [
                 "salmeterolo/fluticasone"
               ]
+            },
+            {
+              "id": "budesonide-formoterolo",
+              "label": "Budesonide/Formoterolo",
+              "aliases": [
+                "budesonide/formoterolo"
+              ]
+            },
+            {
+              "id": "fluticasone-propionato",
+              "label": "Fluticasone propionato",
+              "aliases": [
+                "fluticasone propionato"
+              ]
             }
           ]
         }
@@ -313,6 +327,14 @@
           "aliases": [
             "morfina"
           ]
+        },
+        {
+          "id": "labetalolo",
+          "label": "Labetalolo",
+          "aliases": [
+            "labetalolo"
+          ],
+          "critical": true
         }
       ]
     },
@@ -323,7 +345,7 @@
       "temperature": 36.7,
       "respiratoryRate": 26
     },
-    "examBudgetEuro": 110,
+    "examBudgetEuro": 120,
     "demographics": {
       "age": 41,
       "sex": "M",

@@ -2,7 +2,7 @@
   "id": "LABO-025",
   "code": "LABO-025",
   "title": "NGS a 79 geni senza visita e senza consenso: non si esegue",
-  "description": "Pannello di prevenzione tumorale, 79 geni, 400 euro, su persona asintomatica. Manca la visita genetica e manca il sospetto. La casella del consenso informato, legge 219/2017, e' vuota.",
+  "description": "Pannello di prevenzione tumorale, 79 geni, 1.200 euro, su persona asintomatica. Manca la visita genetica e manca il sospetto. La casella del consenso informato, legge 219/2017, e' vuota.",
   "difficulty": "HARD",
   "specialty": "medicina_laboratorio",
   "specialtyLabel": "Medicina di Laboratorio",
@@ -26,7 +26,7 @@
   "goldStandardPath": [
     "verifica-richiesta"
   ],
-  "goldPathNarrative": "Quattrocento euro non si spendono senza visita e senza consenso documentato. La casella vuota non e' un si'.",
+  "goldPathNarrative": "Milleduecento euro non si spendono senza visita e senza consenso documentato. La casella vuota non e' un si'.",
   "examLatencies": {
     "ngs": 20,
     "verifica-richiesta": 5
@@ -111,9 +111,9 @@
       "name": "Pannello NGS 79 geni",
       "finding": "Eseguito su asintomatico senza visita e senza consenso.",
       "isAbnormal": false,
-      "priceEuro": 400,
+      "priceEuro": 1200,
       "inappropriate": true,
-      "wasteRationale": "Quattrocento euro non rimborsabili: manca la visita specialistica genetica e manca la diagnosi o il sospetto. Manca anche il consenso della legge 219."
+      "wasteRationale": "Milleduecento euro non rimborsabili: manca la visita specialistica genetica e manca la diagnosi o il sospetto. Manca anche il consenso della legge 219."
     }
   ],
   "nodes": [
@@ -122,7 +122,7 @@
       "type": "decision",
       "phase": "anamnesi",
       "title": "Triage",
-      "prompt": "79 geni, 400 euro. Nessuna visita genetica, nessun sospetto, casella del consenso vuota.",
+      "prompt": "79 geni, 1.200 euro. Nessuna visita genetica, nessun sospetto, casella del consenso vuota.",
       "cost": 0,
       "score": 0,
       "choices": [
@@ -248,7 +248,7 @@
       "type": "decision",
       "phase": "diagnostica",
       "title": "Costo",
-      "prompt": "400 euro non si rimborsano.",
+      "prompt": "1.200 euro non si rimborsano.",
       "cost": 0,
       "score": 0,
       "choices": [
@@ -338,7 +338,7 @@
     {
       "id": "r-eco",
       "type": "resolution",
-      "title": "Quattrocento euro rimborsati lo stesso",
+      "title": "Milleduecento euro rimborsati lo stesso",
       "prompt": "Senza visita specialistica genetica e senza diagnosi o sospetto il nomenclatore non rimborsa.",
       "cost": 400,
       "score": -30,

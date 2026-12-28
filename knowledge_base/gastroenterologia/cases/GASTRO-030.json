@@ -127,7 +127,7 @@
           "finding": "PET-TC non precede istologia e TC di stadiazione in questa paziente di 85 anni.",
           "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
-          "price": 900
+          "price": 1071.7
         },
         "moc": {
           "finding": "MOC non cambia il bilancio della massa colorettale: T-score femorale -2,1, da rivalutare dopo.",
@@ -363,7 +363,7 @@
       "name": "PET-TC",
       "finding": "PET-TC non precede istologia e TC di stadiazione in questa paziente di 85 anni.",
       "isAbnormal": false,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Colorectal_Cancer_Guidelines.pdf."
     },

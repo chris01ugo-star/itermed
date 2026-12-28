@@ -128,14 +128,14 @@
     {
       "examId": "pet-total",
       "name": "PET total body",
-      "finding": "Fasdac 780 euro. Ritarda l'antibiotico.",
+      "finding": "Tariffa SSN 1.071,70 euro. Ritarda l'antibiotico.",
       "isAbnormal": true,
-      "priceEuro": 780,
+      "priceEuro": 1071.7,
       "wasteRationale": "Imaging a tariffa nello shock."
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 180,
+    "examBudgetEuro": 160,
     "allergies": [
       "nessuna"
     ],
@@ -200,6 +200,9 @@
           "label": "Vancomicina",
           "aliases": [
             "vancomicina"
+          ],
+          "dosageForms": [
+            "fiale"
           ]
         },
         {
@@ -207,6 +210,20 @@
           "label": "Morfina",
           "aliases": [
             "morfina"
+          ]
+        },
+        {
+          "id": "amikacina",
+          "label": "Amikacina",
+          "aliases": [
+            "amikacina"
+          ]
+        },
+        {
+          "id": "gentamicina",
+          "label": "Gentamicina",
+          "aliases": [
+            "gentamicina"
           ]
         }
       ],
@@ -224,6 +241,14 @@
           "aliases": [
             "amoxicillina/acido clavulanico"
           ]
+        },
+        {
+          "id": "amoxicillina",
+          "label": "Amoxicillina",
+          "aliases": [
+            "amoxicillina"
+          ],
+          "exact": true
         }
       ],
       "contraindicated": [
@@ -289,6 +314,13 @@
           "aliases": [
             "ticagrelor"
           ]
+        },
+        {
+          "id": "warfarin",
+          "label": "Warfarin",
+          "aliases": [
+            "warfarin"
+          ]
         }
       ]
     },
@@ -314,7 +346,11 @@
           "ciprofloxacina",
           "gentamicina",
           "amikacina",
-          "aztreonam"
+          "aztreonam",
+          "oxacillina",
+          "cefazolina",
+          "ampicillina",
+          "benzilpenicillina"
         ]
       ]
     },
@@ -341,7 +377,7 @@
           "isAbnormal": true
         },
         "pet-total": {
-          "finding": "Fasdac 780 euro. Ritarda l'antibiotico.",
+          "finding": "Tariffa SSN 1.071,70 euro. Ritarda l'antibiotico.",
           "isAbnormal": true
         },
         "lattati": {

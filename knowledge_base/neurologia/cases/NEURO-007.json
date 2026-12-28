@@ -163,6 +163,18 @@
               ]
             }
           ]
+        },
+        {
+          "label": "Statina",
+          "anyOf": [
+            {
+              "id": "atorvastatina",
+              "label": "Atorvastatina",
+              "aliases": [
+                "atorvastatina"
+              ]
+            }
+          ]
         }
       ],
       "contraindicated": [
@@ -208,6 +220,21 @@
           "aliases": [
             "edoxaban"
           ]
+        },
+        {
+          "id": "warfarin",
+          "label": "Warfarin",
+          "aliases": [
+            "warfarin"
+          ]
+        },
+        {
+          "id": "tenecteplase",
+          "label": "Tenecteplase",
+          "aliases": [
+            "tenecteplase"
+          ],
+          "critical": true
         }
       ]
     },

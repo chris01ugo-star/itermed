@@ -171,7 +171,16 @@
           ]
         }
       ],
-      "contraindicated": []
+      "contraindicated": [],
+      "inappropriate": [
+        {
+          "id": "osimertinib",
+          "label": "Osimertinib",
+          "aliases": [
+            "osimertinib"
+          ]
+        }
+      ]
     },
     "vitals": {
       "heartRate": 84,

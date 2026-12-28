@@ -216,6 +216,13 @@
           "aliases": [
             "alteplase"
           ]
+        },
+        {
+          "id": "tenecteplase",
+          "label": "Tenecteplase",
+          "aliases": [
+            "tenecteplase"
+          ]
         }
       ]
     },

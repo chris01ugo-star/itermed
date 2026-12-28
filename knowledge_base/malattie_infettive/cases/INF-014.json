@@ -107,7 +107,7 @@
       "name": "Emocolture accoppiate",
       "finding": "Emocolture a coppie: set periferico e set prelevato dal catetere giugulare, entrambi con cocchi gram-positivi a grappolo. Identificazione: Staphylococcus aureus resistente all'oxacillina. Tempo di positività più breve nel set da catetere.",
       "isAbnormal": true,
-      "priceEuro": 45
+      "priceEuro": 25.95
     },
     {
       "examId": "emocromo",
@@ -130,11 +130,11 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "PET-TC: iperaccumulo debole in sede giugulare, già visibile a occhio sul cerotto. Costo 950 euro. Nessun altro focus.",
+      "finding": "PET-TC: iperaccumulo debole in sede giugulare, già visibile a occhio sul cerotto. Costo 1.071,70 euro. Nessun altro focus.",
       "isAbnormal": true,
-      "priceEuro": 950,
+      "priceEuro": 1071.7,
       "inappropriate": true,
-      "wasteRationale": "Cercare la sorgente con la PET mentre il giugulare è rosso costa 950 euro e ritarda la sfilata."
+      "wasteRationale": "Cercare la sorgente con la PET mentre il giugulare è rosso costa 1.071,70 euro e ritarda la sfilata."
     }
   ],
   "baselineExamFindings": {
@@ -184,7 +184,7 @@
         "emocolture": {
           "finding": "Emocolture a coppie: set periferico e set prelevato dal catetere giugulare, entrambi con cocchi gram-positivi a grappolo. Identificazione: Staphylococcus aureus resistente all'oxacillina. Tempo di positività più breve nel set da catetere.",
           "isAbnormal": true,
-          "price": 45
+          "price": 25.95
         },
         "emocromo": {
           "finding": "Emocromo: leucociti 16.900, neutrofili 88%, emoglobina 10,8, piastrine 160.000. Flogosi. Non dice se il catetere va sfilato: lo dice il tramite rosso.",
@@ -197,9 +197,9 @@
           "price": 18
         },
         "pet-tc": {
-          "finding": "PET-TC: iperaccumulo debole in sede giugulare, già visibile a occhio sul cerotto. Costo 950 euro. Nessun altro focus.",
+          "finding": "PET-TC: iperaccumulo debole in sede giugulare, già visibile a occhio sul cerotto. Costo 1.071,70 euro. Nessun altro focus.",
           "isAbnormal": true,
-          "price": 950
+          "price": 1071.7
         }
       }
     },
@@ -213,6 +213,9 @@
               "label": "Vancomicina",
               "aliases": [
                 "vancomicina"
+              ],
+              "dosageForms": [
+                "fiale"
               ]
             },
             {
@@ -305,7 +308,11 @@
           "gentamicina",
           "amikacina",
           "aztreonam",
-          "daptomicina"
+          "daptomicina",
+          "oxacillina",
+          "cefazolina",
+          "ampicillina",
+          "benzilpenicillina"
         ]
       ]
     },

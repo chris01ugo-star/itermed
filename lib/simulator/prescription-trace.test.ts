@@ -29,6 +29,18 @@ describe("prescription-trace", () => {
     assert.equal(isPrescriptionTrace(line), true);
   });
 
+  it("dichiara l'unità di costo solo quando la prescrizione la porta", () => {
+    const base = { commercialName: "Lorazepam", activeIngredient: "Lorazepam", dosageForm: "fiale 4mg", price: 1.5, route: "endovenosa", posology: "4 mg" };
+    assert.match(formatPrescriptionTrace({ ...base, billingUnit: "singola_dose" }), /1\.50€ a dose/);
+    assert.doesNotMatch(formatPrescriptionTrace(base), /a dose|a confezione/);
+    const [dose, legacy] = parseSessionPrescriptions([
+      { id: "a", ...base, billingUnit: "singola_dose" },
+      { id: "b", ...base },
+    ]);
+    assert.equal(dose?.billingUnit, "singola_dose");
+    assert.equal(legacy?.billingUnit, undefined);
+  });
+
   it("parses session JSON and merges missing traces into chat history", () => {
     const parsed = parseSessionPrescriptions([
       {

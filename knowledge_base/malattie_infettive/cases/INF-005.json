@@ -84,7 +84,7 @@
       "name": "urinocoltura",
       "finding": "Escherichia coli oltre 100.000 UFC/ml, sensibile a ceftriaxone. Prelievo fatto prima dell'antibiotico.",
       "isAbnormal": true,
-      "priceEuro": 12.91
+      "priceEuro": 16.4
     },
     {
       "examId": "emocromo",
@@ -324,7 +324,7 @@
         },
         {
           "id": "d6-w",
-          "label": "Urinocoltura di controllo da 12,91 euro",
+          "label": "Urinocoltura di controllo da 16,40 euro",
           "next": "res-eco-6"
         }
       ]

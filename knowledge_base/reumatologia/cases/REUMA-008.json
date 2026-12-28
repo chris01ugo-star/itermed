@@ -245,6 +245,13 @@
           "aliases": [
             "metilprednisolone"
           ]
+        },
+        {
+          "id": "idrocortisone",
+          "label": "Idrocortisone",
+          "aliases": [
+            "idrocortisone"
+          ]
         }
       ]
     },

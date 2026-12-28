@@ -82,7 +82,7 @@
       "name": "stick-urine",
       "finding": "Stick urine: esterasi leucocitaria positiva, nitriti positivi. Non è richiesta l'urinocoltura al primo episodio tipico.",
       "isAbnormal": true,
-      "priceEuro": 12.91
+      "priceEuro": 2.55
     }
   ],
   "inappropriateExams": [
@@ -101,7 +101,27 @@
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Antibiotico della cistite non complicata",
+          "anyOf": [
+            {
+              "id": "nitrofurantoina",
+              "label": "Nitrofurantoina",
+              "aliases": [
+                "nitrofurantoina"
+              ]
+            },
+            {
+              "id": "fosfomicina",
+              "label": "Fosfomicina",
+              "aliases": [
+                "fosfomicina"
+              ]
+            }
+          ]
+        }
+      ],
       "optional": [
         {
           "id": "amoxicillina-acido-clavulanico",
@@ -233,7 +253,7 @@
         },
         {
           "id": "d2-w",
-          "label": "Urinocoltura di routine, tariffa 12,91 euro",
+          "label": "Urinocoltura di routine, tariffa 16,40 euro",
           "next": "res-eco-2"
         }
       ]

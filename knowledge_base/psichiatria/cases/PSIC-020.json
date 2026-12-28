@@ -124,7 +124,7 @@
       "name": "Creatinchinasi (CPK)",
       "finding": "CPK 168 U/L. Non c'è rabdomiolisi in questa fase.",
       "isAbnormal": false,
-      "priceEuro": 4
+      "priceEuro": 1.75
     }
   ],
   "inappropriateExams": [
@@ -139,7 +139,7 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 130,
+    "examBudgetEuro": 110,
     "allergies": [
       "nessuna"
     ],
@@ -153,6 +153,9 @@
               "label": "Lorazepam",
               "aliases": [
                 "lorazepam"
+              ],
+              "dosageForms": [
+                "fiale"
               ]
             }
           ]

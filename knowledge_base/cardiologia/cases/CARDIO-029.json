@@ -31,12 +31,39 @@
               "label": "Vancomicina",
               "aliases": [
                 "vancomicina"
+              ],
+              "dosageForms": [
+                "fiale"
+              ]
+            },
+            {
+              "id": "ampicillina",
+              "label": "Ampicillina",
+              "aliases": [
+                "ampicillina"
+              ],
+              "exact": true
+            },
+            {
+              "id": "benzilpenicillina",
+              "label": "Benzilpenicillina",
+              "aliases": [
+                "benzilpenicillina"
               ]
             }
           ]
         }
       ],
-      "contraindicated": []
+      "contraindicated": [],
+      "optional": [
+        {
+          "id": "gentamicina",
+          "label": "Gentamicina",
+          "aliases": [
+            "gentamicina"
+          ]
+        }
+      ]
     },
     "killerRules": {
       "fatalIfOmitted": [
@@ -59,7 +86,8 @@
           "clindamicina",
           "amikacina",
           "tazocin",
-          "rocefin"
+          "rocefin",
+          "benzilpenicillina"
         ]
       ]
     },
@@ -89,7 +117,7 @@
           "finding": "Emocolture: 3/3 set positivi dopo 14 h per cocchi Gram-positivi in catenelle; identificazione in corso.",
           "normalFinding": "Negativo",
           "isAbnormal": true,
-          "price": 22
+          "price": 25.95
         },
         "ecocardio": {
           "finding": "Eco TT: vegetazione mobile di 11 mm sul lembo mitralico anteriore, insufficienza mitralica moderata. FE 55%.",
@@ -107,13 +135,13 @@
           "finding": "Ematuria microscopica 2+ e proteinuria 1+: possibile coinvolgimento renale embolico/immunologico.",
           "normalFinding": "pH 6; Nitriti/Glucosio assenti",
           "isAbnormal": true,
-          "price": 3.5
+          "price": 2.55
         },
         "pet-tc": {
           "finding": "PET-TC: iperaccumulo focale mitralico; esame di secondo livello dopo eco ed emocolture.",
           "normalFinding": "Assenza di iperaccumuli patologici",
           "isAbnormal": true,
-          "price": 900
+          "price": 1071.7
         },
         "colonscopia": {
           "finding": "Colonscopia differibile: non primo esame nella febbre con sospetto valvolare.",
@@ -338,7 +366,7 @@
       "name": "Emocoltura (da due o più siti)",
       "finding": "Emocolture: 3/3 set positivi dopo 14 h per cocchi Gram-positivi in catenelle; identificazione in corso.",
       "isAbnormal": true,
-      "priceEuro": 22
+      "priceEuro": 25.95
     },
     {
       "examId": "ecocardio",
@@ -359,7 +387,7 @@
       "name": "Esame urine chimico-fisico e sedimento",
       "finding": "Ematuria microscopica 2+ e proteinuria 1+: possibile coinvolgimento renale embolico/immunologico.",
       "isAbnormal": true,
-      "priceEuro": 3.5
+      "priceEuro": 2.55
     }
   ],
   "inappropriateExams": [
@@ -368,7 +396,7 @@
       "name": "PET-TC",
       "finding": "PET-TC: iperaccumulo focale mitralico; esame di secondo livello dopo eco ed emocolture.",
       "isAbnormal": true,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_Endocarditis_Guidelines.pdf."
     },

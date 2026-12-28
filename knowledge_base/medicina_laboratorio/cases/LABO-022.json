@@ -96,9 +96,9 @@
     {
       "examId": "protidogramma",
       "name": "Elettroforesi",
-      "finding": "Da refertare con commento interpretativo. Tariffa 6,00 euro.",
+      "finding": "Da refertare con commento interpretativo. Tariffa 5,10 euro.",
       "isAbnormal": false,
-      "priceEuro": 6.0
+      "priceEuro": 5.1
     },
     {
       "examId": "sflc",

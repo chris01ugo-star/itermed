@@ -94,6 +94,13 @@
           "aliases": [
             "alteplase"
           ]
+        },
+        {
+          "id": "tenecteplase",
+          "label": "Tenecteplase",
+          "aliases": [
+            "tenecteplase"
+          ]
         }
       ]
     },
@@ -140,7 +147,7 @@
           "finding": "INR 1.06, aPTT 29 s: coagulazione di base prima di eparina e rivascolarizzazione.",
           "normalFinding": "INR 0.8 – 1.2",
           "isAbnormal": false,
-          "price": 9
+          "price": 4.8
         },
         "creat-urea-gfr": {
           "finding": "Creatinina 1.28 mg/dL, eGFR 54 mL/min: funzione renale da considerare per contrasto e anticoagulanti.",
@@ -378,7 +385,7 @@
       "name": "Coagulazione (PT, PTT, INR)",
       "finding": "INR 1.06, aPTT 29 s: coagulazione di base prima di eparina e rivascolarizzazione.",
       "isAbnormal": false,
-      "priceEuro": 9
+      "priceEuro": 4.8
     },
     {
       "examId": "creat-urea-gfr",

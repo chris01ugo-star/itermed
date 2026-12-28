@@ -100,7 +100,7 @@
       "name": "Potassio di matrice",
       "finding": "Sopra 14 mmol/L conferma EDTA, non e' l'iperkaliemia del paziente.",
       "isAbnormal": true,
-      "priceEuro": 2.8
+      "priceEuro": 1.25
     }
   ],
   "inappropriateExams": [
@@ -109,9 +109,9 @@
       "name": "Pannello NGS 79 geni",
       "finding": "Aggiunto alla richiesta di PT.",
       "isAbnormal": false,
-      "priceEuro": 400,
+      "priceEuro": 1200,
       "inappropriate": true,
-      "wasteRationale": "Quattrocento euro, solo dopo visita genetica con diagnosi o sospetto. Il quesito e' un PT sulla provetta sbagliata."
+      "wasteRationale": "Milleduecento euro, solo dopo visita genetica con diagnosi o sospetto. Il quesito e' un PT sulla provetta sbagliata."
     }
   ],
   "nodes": [
@@ -131,7 +131,7 @@
         },
         {
           "id": "d11",
-          "label": "Aggiungo il pannello NGS da 400 euro.",
+          "label": "Aggiungo il pannello NGS da 1.200 euro.",
           "next": "r-eco"
         }
       ]
@@ -307,7 +307,7 @@
       "id": "r-eco",
       "type": "resolution",
       "title": "NGS sulla provetta sbagliata",
-      "prompt": "Quattrocento euro di genomica senza visita genetica, su una richiesta di PT.",
+      "prompt": "Milleduecento euro di genomica senza visita genetica, su una richiesta di PT.",
       "cost": 400,
       "score": -30,
       "outcome": "negative",

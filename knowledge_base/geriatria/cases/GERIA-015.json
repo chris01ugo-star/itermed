@@ -30,7 +30,7 @@
     "elettroliti",
     "glicemia"
   ],
-  "goldPathNarrative": "Il segno focale nuovo rende indicata una TC encefalo, 70 euro, una volta. Prima la glicemia, poi l'ora dell'ultima dose di apixaban, che decide sulla trombolisi. Gli elettroliti non la sostituiscono. VMD e, a risoluzione, MMSE. Non si inizia il donepezil e non si seda per fare la TC. Se il quadro non cambia non si ripete l'esame.",
+  "goldPathNarrative": "Il segno focale nuovo rende indicata una TC encefalo, 86,10 euro, una volta. Prima la glicemia, poi l'ora dell'ultima dose di apixaban, che decide sulla trombolisi. Gli elettroliti non la sostituiscono. VMD e, a risoluzione, MMSE. Non si inizia il donepezil e non si seda per fare la TC. Se il quadro non cambia non si ripete l'esame.",
   "examLatencies": {
     "anamnesi-focale": 8,
     "tc-encefalo": 40,
@@ -122,7 +122,7 @@
       "name": "TC Encefalo senza m.d.c.",
       "finding": "Ipodesità vascolare recente compatibile con ischemia. Nessun sangue. Indicata per il segno focale.",
       "isAbnormal": true,
-      "priceEuro": 70
+      "priceEuro": 86.1
     },
     {
       "examId": "valutazione-geriatrica",
@@ -253,6 +253,34 @@
           "aliases": [
             "alprazolam"
           ]
+        },
+        {
+          "id": "warfarin",
+          "label": "Warfarin",
+          "aliases": [
+            "warfarin"
+          ]
+        },
+        {
+          "id": "aripiprazolo",
+          "label": "Aripiprazolo",
+          "aliases": [
+            "aripiprazolo"
+          ]
+        },
+        {
+          "id": "paliperidone",
+          "label": "Paliperidone",
+          "aliases": [
+            "paliperidone"
+          ]
+        },
+        {
+          "id": "clozapina",
+          "label": "Clozapina",
+          "aliases": [
+            "clozapina"
+          ]
         }
       ],
       "contraindicated": [
@@ -275,6 +303,13 @@
           "label": "Enoxaparina sodica",
           "aliases": [
             "enoxaparina sodica"
+          ]
+        },
+        {
+          "id": "tenecteplase",
+          "label": "Tenecteplase",
+          "aliases": [
+            "tenecteplase"
           ]
         }
       ]
@@ -323,7 +358,7 @@
           "finding": "Ipodesità vascolare recente compatibile con ischemia. Nessun sangue. Indicata per il segno focale.",
           "normalFinding": "TC encefalo senza emorragia, ischemia acuta o effetto massa.",
           "isAbnormal": true,
-          "price": 70
+          "price": 86.1
         },
         "valutazione-geriatrica": {
           "finding": "ADL crollate nell'ultima ora, rischio allettamento.",
@@ -573,7 +608,7 @@
       "id": "res-replica",
       "type": "resolution",
       "title": "Seconda TC inutile",
-      "prompt": "La prima TC ha già risposto e il deficit non è cambiato. Una seconda TC encefalo costa altri 70 euro senza una decisione nuova.",
+      "prompt": "La prima TC ha già risposto e il deficit non è cambiato. Una seconda TC encefalo costa altri 86,10 euro senza una decisione nuova.",
       "cost": 70,
       "score": 0,
       "outcome": "negative",

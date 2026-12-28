@@ -52,6 +52,13 @@
           "aliases": [
             "propranololo"
           ]
+        },
+        {
+          "id": "labetalolo",
+          "label": "Labetalolo",
+          "aliases": [
+            "labetalolo"
+          ]
         }
       ]
     },
@@ -99,7 +106,7 @@
           "finding": "Troponina hs 46 ng/L (URL <14): rialzo da ischemia secondaria alla TV, da rivalutare dopo cardioversione.",
           "normalFinding": "< 14 ng/L",
           "isAbnormal": true,
-          "price": 8
+          "price": 8.15
         },
         "ecocardio": {
           "finding": "Eco TT dopo stabilizzazione: FE 34%, acinesia anteriore da pregresso STEMI. Nessun versamento.",
@@ -337,7 +344,7 @@
       "name": "Troponina (alta sensibilità)",
       "finding": "Troponina hs 46 ng/L (URL <14): rialzo da ischemia secondaria alla TV, da rivalutare dopo cardioversione.",
       "isAbnormal": true,
-      "priceEuro": 8
+      "priceEuro": 8.15
     },
     {
       "examId": "ecocardio",

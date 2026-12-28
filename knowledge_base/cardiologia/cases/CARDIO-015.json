@@ -58,6 +58,18 @@
               ]
             }
           ]
+        },
+        {
+          "label": "Statina",
+          "anyOf": [
+            {
+              "id": "atorvastatina",
+              "label": "Atorvastatina",
+              "aliases": [
+                "atorvastatina"
+              ]
+            }
+          ]
         }
       ],
       "contraindicated": []
@@ -94,13 +106,13 @@
           "finding": "LDL 148 mg/dL nonostante statina, HDL 40 mg/dL: target lipidico non raggiunto.",
           "normalFinding": "Tot <200; LDL <130; HDL >50 mg/dL",
           "isAbnormal": true,
-          "price": 8
+          "price": 5.85
         },
         "pet-tc": {
           "finding": "PET-TC: nessun iperaccumulo; non sostituisce la scintigrafia per la scelta rivascolarizzativa.",
           "normalFinding": "Assenza di iperaccumuli patologici",
           "isAbnormal": false,
-          "price": 900
+          "price": 1071.7
         },
         "colonscopia": {
           "finding": "Colonscopia di screening: mucosa integra, nessun sanguinamento che spieghi il dolore al petto.",
@@ -322,7 +334,7 @@
       "name": "Assetto lipidico (Col Tot, HDL, LDL, TG)",
       "finding": "LDL 148 mg/dL nonostante statina, HDL 40 mg/dL: target lipidico non raggiunto.",
       "isAbnormal": true,
-      "priceEuro": 8
+      "priceEuro": 5.85
     }
   ],
   "inappropriateExams": [
@@ -331,7 +343,7 @@
       "name": "PET-TC",
       "finding": "PET-TC: nessun iperaccumulo; non sostituisce la scintigrafia per la scelta rivascolarizzativa.",
       "isAbnormal": false,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Chronic_Coronary_Syndromes_Guidelines.pdf."
     },

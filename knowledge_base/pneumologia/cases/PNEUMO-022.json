@@ -135,7 +135,56 @@
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Isoniazide",
+          "anyOf": [
+            {
+              "id": "isoniazide",
+              "label": "Isoniazide",
+              "aliases": [
+                "isoniazide"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Rifampicina",
+          "anyOf": [
+            {
+              "id": "rifampicina",
+              "label": "Rifampicina",
+              "aliases": [
+                "rifampicina"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Pirazinamide",
+          "anyOf": [
+            {
+              "id": "pirazinamide",
+              "label": "Pirazinamide",
+              "aliases": [
+                "pirazinamide"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Etambutolo",
+          "anyOf": [
+            {
+              "id": "etambutolo",
+              "label": "Etambutolo",
+              "aliases": [
+                "etambutolo"
+              ]
+            }
+          ]
+        }
+      ],
       "inappropriate": [
         {
           "id": "levofloxacina",
@@ -157,6 +206,13 @@
           "aliases": [
             "metilprednisolone"
           ]
+        },
+        {
+          "id": "idrocortisone",
+          "label": "Idrocortisone",
+          "aliases": [
+            "idrocortisone"
+          ]
         }
       ],
       "contraindicated": []
@@ -168,7 +224,7 @@
       "temperature": 37.6,
       "respiratoryRate": 18
     },
-    "examBudgetEuro": 40,
+    "examBudgetEuro": 50,
     "demographics": {
       "age": 36,
       "sex": "M",

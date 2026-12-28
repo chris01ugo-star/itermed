@@ -12,7 +12,7 @@
   "setting": "PRONTO_SOCCORSO",
   "guidelineRef": "Legge 22 dicembre 2017, n. 219",
   "diagnosis": "Sospetto di porpora trombotica trombocitopenica. Non si validano i flag alla cieca, si guarda lo striscio, si chiama il pronto soccorso, si aggiungono LDH, reticolociti, aptoglobina, bilirubina e coagulazione di base. Non si trasfondono piastrine. Si avvia il plasma-exchange.",
-  "pastMedicalHistory": "Donna di 42 anni, astenia severa, petecchie e stato confusionale. Provette EDTA e litio-eparina dal pronto soccorso. Ieri, su esami esterni, le piastrine erano 150.000/mmc.",
+  "pastMedicalHistory": "Donna di 42 anni, astenia severa, petecchie e stato confusionale. In pronto soccorso è pallida, subitterica, tachicardica a 114 battiti al minuto, con 37,8 °C e fiato corto per l'anemia. Provette EDTA e litio-eparina dal pronto soccorso. Ieri, su esami esterni, le piastrine erano 150.000/mmc.",
   "presentation": "Lo strumento si blocca con piastrine molto basse, emoglobina bassa e un allarme di frammenti. Ieri le piastrine erano normali. Propongono di firmare senza guardare il vetrino.",
   "redHerrings": [
     "Validare il referto alla cieca.",
@@ -31,7 +31,8 @@
     "reticolociti",
     "bilirubina",
     "pt-ptt-inr",
-    "fibrinogeno"
+    "fibrinogeno",
+    "aptoglobina"
   ],
   "goldPathNarrative": "Si escludono i micro-coaguli, si conferma lo striscio, si telefona il panic value, si aggiunge solo il reflex utile in urgenza e si rifiutano le piastrine a favore del plasma-exchange.",
   "examLatencies": {
@@ -41,7 +42,9 @@
     "reticolociti": 60,
     "bilirubina": 30,
     "pt-ptt-inr": 30,
-    "fibrinogeno": 30
+    "fibrinogeno": 30,
+    "aptoglobina": 30,
+    "ecg": 10
   },
   "anamnesisQuestions": [
     {
@@ -136,6 +139,12 @@
       "name": "Fibrinogeno",
       "finding": "Fibrinogeno 340 mg/dL: non consumato.",
       "isAbnormal": false
+    },
+    {
+      "examId": "aptoglobina",
+      "name": "Aptoglobina",
+      "finding": "Aptoglobina sotto 10 mg/dL: consumata, emolisi intravascolare.",
+      "isAbnormal": true
     }
   ],
   "inappropriateExams": [
@@ -174,11 +183,11 @@
       "contraindicated": []
     },
     "vitals": {
-      "heartRate": 76,
-      "bloodPressure": "122/74",
-      "spo2": 98,
-      "temperature": 36.5,
-      "respiratoryRate": 14
+      "heartRate": 114,
+      "bloodPressure": "106/64",
+      "spo2": 97,
+      "temperature": 37.8,
+      "respiratoryRate": 22
     },
     "clinicalSigns": {},
     "semeiotics": {},
@@ -206,7 +215,7 @@
           "finding": "INR 1,05, aPTT ratio 1,0: tempi normali, contro la CID.",
           "normalFinding": "INR 0,8-1,2, aPTT ratio 0,8-1,2.",
           "isAbnormal": false,
-          "price": 8.5
+          "price": 4.8
         },
         "fibrinogeno": {
           "finding": "Fibrinogeno 340 mg/dL: non consumato.",
@@ -223,9 +232,24 @@
           "finding": "Hb 7,2 g/dL, piastrine 18.000/mmc, leucociti 8.900/mmc. Delta check: ieri le piastrine erano 150.000/mmc.",
           "normalFinding": "Hb 12-15 g/dL, piastrine 150.000-400.000/mmc, leucociti 4.000-10.000/mmc.",
           "isAbnormal": true
+        },
+        "aptoglobina": {
+          "finding": "Aptoglobina sotto 10 mg/dL: consumata, emolisi intravascolare.",
+          "normalFinding": "Aptoglobina 30-200 mg/dL.",
+          "isAbnormal": true,
+          "price": 5.1
+        },
+        "ecg": {
+          "finding": "Tachicardia sinusale, 114/min. QTc 432 ms, nessuna alterazione ischemica di ST-T: risposta compensatoria all'anemia.",
+          "normalFinding": "Ritmo sinusale 60-100/min, senza alterazioni di ST-T.",
+          "isAbnormal": true,
+          "price": 11.6
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "ecg"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

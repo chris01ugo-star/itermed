@@ -143,7 +143,20 @@
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "LABA più LAMA",
+          "anyOf": [
+            {
+              "id": "indacaterolo-glicopirronio",
+              "label": "Indacaterolo/Glicopirronio",
+              "aliases": [
+                "indacaterolo/glicopirronio"
+              ]
+            }
+          ]
+        }
+      ],
       "optional": [
         {
           "id": "tiotropio",
@@ -174,6 +187,27 @@
           "aliases": [
             "salmeterolo/fluticasone"
           ]
+        },
+        {
+          "id": "budesonide-formoterolo",
+          "label": "Budesonide/Formoterolo",
+          "aliases": [
+            "budesonide/formoterolo"
+          ]
+        },
+        {
+          "id": "fluticasone-umeclidinio-vilanterolo",
+          "label": "Fluticasone/Umeclidinio/Vilanterolo",
+          "aliases": [
+            "fluticasone/umeclidinio/vilanterolo"
+          ]
+        },
+        {
+          "id": "fluticasone-propionato",
+          "label": "Fluticasone propionato",
+          "aliases": [
+            "fluticasone propionato"
+          ]
         }
       ],
       "contraindicated": []
@@ -185,7 +219,7 @@
       "temperature": 36.5,
       "respiratoryRate": 18
     },
-    "examBudgetEuro": 90,
+    "examBudgetEuro": 110,
     "demographics": {
       "age": 64,
       "sex": "F",

@@ -2,6 +2,7 @@
  * Structured prescription log injected into chat / rawTrace for LLM evaluation.
  */
 
+import { billingUnitLabel, isBillingUnit, type BillingUnit } from "@/lib/medications/billing-unit";
 import { visibleMedicationName } from "@/lib/medications/dci";
 
 export const PRESCRIPTION_TRACE_PREFIX = "[AZIONE_MEDICA: PRESCRIZIONE]";
@@ -57,6 +58,8 @@ export type PrescriptionMedicationFields = {
   price: number;
   route: string;
   posology: string;
+  /** Assente nelle sessioni salvate prima che il prontuario la dichiarasse. */
+  billingUnit?: BillingUnit;
 };
 
 export type SessionPrescription = PrescriptionMedicationFields & {
@@ -85,7 +88,7 @@ export function formatPrescriptionTrace(med: PrescriptionMedicationFields): stri
     `${PRESCRIPTION_TRACE_PREFIX} L'utente ha prescritto ${name} ` +
     `${med.dosageForm.trim()} - ` +
     `Via: ${med.route.trim()} - Posologia: ${med.posology.trim()} - ` +
-    `Costo SSN impattato: ${formatSsnPrice(med.price)}€.`
+    `Costo SSN impattato: ${formatSsnPrice(med.price)}€${med.billingUnit ? ` ${billingUnitLabel(med.billingUnit)}` : ""}.`
   );
 }
 
@@ -117,6 +120,7 @@ export function parseSessionPrescriptions(raw: unknown): SessionPrescription[] {
       price,
       route,
       posology,
+      ...(isBillingUnit(r.billingUnit) ? { billingUnit: r.billingUnit } : {}),
     };
     const storedTrace = typeof r.trace === "string" ? r.trace.trim() : "";
     const brandStillVisible =

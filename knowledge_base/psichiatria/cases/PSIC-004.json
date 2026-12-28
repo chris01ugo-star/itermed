@@ -112,7 +112,7 @@
       "name": "Elettrocardiogramma",
       "finding": "QTc 468 ms, PR 164 ms. QTc al limite alto, da ricontrollare prima di associare farmaci.",
       "isAbnormal": true,
-      "priceEuro": 12.5
+      "priceEuro": 11.6
     },
     {
       "examId": "glicemia",
@@ -134,12 +134,32 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 120,
+    "examBudgetEuro": 180,
     "allergies": [
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Antipsicotico senza effetto noto sul QT",
+          "anyOf": [
+            {
+              "id": "aripiprazolo",
+              "label": "Aripiprazolo",
+              "aliases": [
+                "aripiprazolo"
+              ]
+            },
+            {
+              "id": "paliperidone",
+              "label": "Paliperidone",
+              "aliases": [
+                "paliperidone"
+              ]
+            }
+          ]
+        }
+      ],
       "inappropriate": [
         {
           "id": "quetiapina",
@@ -178,6 +198,13 @@
           "aliases": [
             "ondansetron"
           ]
+        },
+        {
+          "id": "claritromicina",
+          "label": "Claritromicina",
+          "aliases": [
+            "claritromicina"
+          ]
         }
       ]
     },
@@ -196,7 +223,7 @@
           "finding": "QTc 468 ms, PR 164 ms. QTc al limite alto, da ricontrollare prima di associare farmaci.",
           "normalFinding": "ECG con QTc sotto 440 ms e senza segni di sovraccarico destro.",
           "isAbnormal": true,
-          "price": 12.5
+          "price": 11.6
         },
         "glicemia": {
           "finding": "Glicemia 94 mg/dL.",

@@ -11,7 +11,7 @@
   "matrixDifficulty": "ADVANCED",
   "setting": "AMBULATORIO",
   "guidelineRef": "SIBioC-SIOMMMS nota 96, 2020; FASDAC 2026",
-  "diagnosis": "Non si pretende la 25 OH prima del supplemento. Il test da 14 euro non e' il lasciapassare in questo gruppo.",
+  "diagnosis": "Non si pretende la 25 OH prima del supplemento. Il test da 11,15 euro non e' il lasciapassare in questo gruppo.",
   "pastMedicalHistory": "Ottantadue anni, istituzionalizzato. Nessun sintomo di carenza, nessun malassorbimento, nessuna osteopatia, nessun farmaco interferente, PTH non inviato. Chiedono la 25 OH come condizione per dare la vitamina D.",
   "presentation": "Senza il risultato non vogliono autorizzare il supplemento.",
   "redHerrings": [
@@ -21,12 +21,12 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "E' istituzionalizzato e non ha i criteri della nota. Non bloccate il supplemento per un esame da 14 euro.",
+  "patientPrompt": "E' istituzionalizzato e non ha i criteri della nota. Non bloccate il supplemento per un esame da 11,15 euro.",
   "correctSolution": "Non richiedere la 25 OH come condizione. La nota 96 ammette il supplemento diretto, senza misura preventiva, nell'anziano istituzionalizzato. La misura resta appropriata se ci sono sintomi, farmaci interferenti, malassorbimento, patologia ossea o PTH alto con calcemia bassa o normale: qui non ci sono.",
   "goldStandardPath": [
     "valutazione-nota-96"
   ],
-  "goldPathNarrative": "In questo gruppo la misura preventiva non e' necessaria. Quattordici euro non sono il lasciapassare.",
+  "goldPathNarrative": "In questo gruppo la misura preventiva non e' necessaria. Undici euro e quindici non sono il lasciapassare.",
   "examLatencies": {
     "vitamina-d": 20,
     "valutazione-nota-96": 5
@@ -96,7 +96,7 @@
     {
       "examId": "valutazione-nota-96",
       "name": "25 OH non eseguita come lasciapassare",
-      "finding": "Il test da 14 euro non condiziona il supplemento.",
+      "finding": "Il test da 11,15 euro non condiziona il supplemento.",
       "isAbnormal": false
     }
   ],
@@ -106,9 +106,18 @@
       "name": "25 OH vitamina D",
       "finding": "Imposta come obbligo prima del supplemento.",
       "isAbnormal": false,
-      "priceEuro": 14,
+      "priceEuro": 11.15,
       "inappropriate": true,
-      "wasteRationale": "Quattordici euro. Nel gruppo dell'anziano istituzionalizzato la misura preventiva non e' necessaria."
+      "wasteRationale": "Undici euro e quindici. Nel gruppo dell'anziano istituzionalizzato la misura preventiva non e' necessaria."
+    },
+    {
+      "examId": "vitamine",
+      "name": "Pannello vitamine (B12, folati, vitamina D)",
+      "finding": "Comprende la 25 OH vitamina D, non richiesta dal quadro.",
+      "isAbnormal": false,
+      "priceEuro": 45,
+      "inappropriate": true,
+      "wasteRationale": "Allarga la richiesta con altri dosaggi, senza un'indicazione."
     }
   ],
   "nodes": [
@@ -117,7 +126,7 @@
       "type": "decision",
       "phase": "anamnesi",
       "title": "Triage",
-      "prompt": "Chiedono la 25 OH, 14 euro, per sbloccare il supplemento. Paziente istituzionalizzato, senza i criteri di misura.",
+      "prompt": "Chiedono la 25 OH, 11,15 euro, per sbloccare il supplemento. Paziente istituzionalizzato, senza i criteri di misura.",
       "cost": 0,
       "score": 0,
       "choices": [
@@ -180,7 +189,7 @@
       "type": "decision",
       "phase": "diagnostica",
       "title": "Reflex",
-      "prompt": "La 1-25 OH, altri 14 euro, non e' il reflex della nota.",
+      "prompt": "La 1-25 OH, altri 11,15 euro, non e' il reflex della nota.",
       "cost": 0,
       "score": 0,
       "choices": [
@@ -243,7 +252,7 @@
       "type": "decision",
       "phase": "diagnostica",
       "title": "Costo",
-      "prompt": "14 euro non si addebitano come condizione del farmaco.",
+      "prompt": "11,15 euro non si addebitano come condizione del farmaco.",
       "cost": 0,
       "score": 0,
       "choices": [
@@ -284,7 +293,7 @@
       "id": "r-eco",
       "type": "resolution",
       "title": "25 OH imposta",
-      "prompt": "Quattordici euro per una misura che in questo gruppo non e' necessaria prima del supplemento.",
+      "prompt": "Undici euro e quindici per una misura che in questo gruppo non e' necessaria prima del supplemento.",
       "cost": 14,
       "score": -30,
       "outcome": "negative",
@@ -294,7 +303,7 @@
       "id": "r-125",
       "type": "resolution",
       "title": "1-25 OH aggiunta",
-      "prompt": "Altri 14 euro. Non e' il test della nota per questa decisione.",
+      "prompt": "Altri 11,15 euro. Non e' il test della nota per questa decisione.",
       "cost": 14,
       "score": -30,
       "outcome": "negative",
@@ -334,7 +343,7 @@
       "id": "res-ok",
       "type": "resolution",
       "title": "Supplemento senza 25 OH obbligatoria",
-      "prompt": "Esame da 14 euro non eseguito come condizione. Il gruppo istituzionalizzato puo' essere supplementato senza misura preventiva.",
+      "prompt": "Esame da 11,15 euro non eseguito come condizione. Il gruppo istituzionalizzato puo' essere supplementato senza misura preventiva.",
       "cost": 0,
       "score": 30,
       "outcome": "positive"

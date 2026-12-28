@@ -1,5 +1,6 @@
 import type { Prisma } from "@prisma/client";
 import { resolveAifaBand, type AifaBand } from "@/lib/medications/aifa-band";
+import { resolveBillingUnit, type BillingUnit } from "@/lib/medications/billing-unit";
 import { visibleMedicationName } from "@/lib/medications/dci";
 import { getPrismaClient } from "@/lib/prisma";
 
@@ -11,6 +12,8 @@ export type MedicationListItem = {
   price: number;
   category: string;
   aifaBand: AifaBand;
+  /** Cosa copre `price`. */
+  billingUnit: BillingUnit;
 };
 
 type MedicationRow = {
@@ -21,6 +24,7 @@ type MedicationRow = {
   price: number;
   category: string;
   aifaBand?: string | null;
+  billingUnit?: string | null;
 };
 
 type MedicationDelegate = {
@@ -53,12 +57,27 @@ function toListItem(row: MedicationRow): MedicationListItem {
     price: Number(row.price),
     category: row.category,
     aifaBand: resolveAifaBand(row),
+    billingUnit: resolveBillingUnit(row),
   };
 }
 
 function isUnknownAifaBandSelect(error: unknown): boolean {
   const msg = error instanceof Error ? error.message : String(error);
   return /aifaBand|Unknown (?:arg|field)|column/i.test(msg);
+}
+
+/**
+ * Le anteprime leggono il database di produzione senza migrarlo: finché la migrazione non è
+ * passata la colonna manca e l'unità si ricava dalla formulazione.
+ */
+async function withOptionalBillingUnit<T>(read: (select: Record<string, true>) => Promise<T>): Promise<T> {
+  const select = { ...BASE_SELECT, aifaBand: true } as const;
+  try {
+    return await read({ ...select, billingUnit: true });
+  } catch (error) {
+    if (!/billingUnit/.test(error instanceof Error ? error.message : String(error))) throw error;
+    return read(select);
+  }
 }
 
 function isUnknownSearchAliases(error: unknown): boolean {
@@ -100,7 +119,8 @@ async function listMedicationsRawWithoutAliases(filters?: {
   if (pattern && category) {
     return mapRawRows(
       await prisma.$queryRaw`
-        SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand"
+        SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand",
+               to_jsonb("Medication") ->> 'billingUnit' AS "billingUnit"
         FROM "Medication"
         WHERE category ILIKE ${category}
           AND (
@@ -117,7 +137,8 @@ async function listMedicationsRawWithoutAliases(filters?: {
   if (pattern) {
     return mapRawRows(
       await prisma.$queryRaw`
-        SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand"
+        SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand",
+               to_jsonb("Medication") ->> 'billingUnit' AS "billingUnit"
         FROM "Medication"
         WHERE "commercialName" ILIKE ${pattern}
            OR "activeIngredient" ILIKE ${pattern}
@@ -131,7 +152,8 @@ async function listMedicationsRawWithoutAliases(filters?: {
   if (category) {
     return mapRawRows(
       await prisma.$queryRaw`
-        SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand"
+        SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand",
+               to_jsonb("Medication") ->> 'billingUnit' AS "billingUnit"
         FROM "Medication"
         WHERE category ILIKE ${category}
         ORDER BY category ASC, "activeIngredient" ASC
@@ -141,7 +163,8 @@ async function listMedicationsRawWithoutAliases(filters?: {
   }
   return mapRawRows(
     await prisma.$queryRaw`
-      SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand"
+      SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand",
+             to_jsonb("Medication") ->> 'billingUnit' AS "billingUnit"
       FROM "Medication"
       ORDER BY category ASC, "activeIngredient" ASC
       LIMIT ${take}
@@ -164,7 +187,8 @@ async function listMedicationsRaw(filters?: {
     if (pattern && category) {
       return mapRawRows(
         await prisma.$queryRaw`
-          SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand"
+          SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand",
+                 to_jsonb("Medication") ->> 'billingUnit' AS "billingUnit"
           FROM "Medication"
           WHERE category ILIKE ${category}
             AND (
@@ -185,7 +209,8 @@ async function listMedicationsRaw(filters?: {
     if (pattern) {
       return mapRawRows(
         await prisma.$queryRaw`
-          SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand"
+          SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand",
+                 to_jsonb("Medication") ->> 'billingUnit' AS "billingUnit"
           FROM "Medication"
           WHERE "commercialName" ILIKE ${pattern}
              OR "activeIngredient" ILIKE ${pattern}
@@ -203,7 +228,8 @@ async function listMedicationsRaw(filters?: {
     if (category) {
       return mapRawRows(
         await prisma.$queryRaw`
-          SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand"
+          SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand",
+                 to_jsonb("Medication") ->> 'billingUnit' AS "billingUnit"
           FROM "Medication"
           WHERE category ILIKE ${category}
           ORDER BY category ASC, "activeIngredient" ASC
@@ -213,7 +239,8 @@ async function listMedicationsRaw(filters?: {
     }
     return mapRawRows(
       await prisma.$queryRaw`
-        SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand"
+        SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand",
+               to_jsonb("Medication") ->> 'billingUnit' AS "billingUnit"
         FROM "Medication"
         ORDER BY category ASC, "activeIngredient" ASC
         LIMIT ${take}
@@ -240,7 +267,8 @@ async function getMedicationByIdRaw(id: string): Promise<MedicationRow | null> {
   try {
     const rows = mapRawRows(
       await prisma.$queryRaw`
-        SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand"
+        SELECT id, "commercialName", "activeIngredient", "dosageForm", price, category, "aifaBand",
+               to_jsonb("Medication") ->> 'billingUnit' AS "billingUnit"
         FROM "Medication"
         WHERE id = ${id}
         LIMIT 1
@@ -279,12 +307,14 @@ export async function listMedications(filters?: {
   }
 
   try {
-    const rows = await delegate.findMany({
-      where,
-      select: { ...BASE_SELECT, aifaBand: true },
-      orderBy: [{ category: "asc" }, { activeIngredient: "asc" }],
-      take: filters?.take ?? 40,
-    });
+    const rows = await withOptionalBillingUnit((select) =>
+      delegate.findMany({
+        where,
+        select,
+        orderBy: [{ category: "asc" }, { activeIngredient: "asc" }],
+        take: filters?.take ?? 40,
+      }),
+    );
     return rows.map(toListItem);
   } catch (error) {
     if (!isUnknownAifaBandSelect(error)) throw error;
@@ -310,10 +340,7 @@ export async function getMedicationById(id: string): Promise<MedicationListItem 
   }
 
   try {
-    const row = await delegate.findUnique({
-      where: { id },
-      select: { ...BASE_SELECT, aifaBand: true },
-    });
+    const row = await withOptionalBillingUnit((select) => delegate.findUnique({ where: { id }, select }));
     return row ? toListItem(row) : null;
   } catch (error) {
     if (!isUnknownAifaBandSelect(error)) throw error;

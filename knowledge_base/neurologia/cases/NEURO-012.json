@@ -144,7 +144,20 @@
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Levodopa con inibitore della decarbossilasi",
+          "anyOf": [
+            {
+              "id": "levodopa-carbidopa",
+              "label": "Levodopa/Carbidopa",
+              "aliases": [
+                "levodopa/carbidopa"
+              ]
+            }
+          ]
+        }
+      ],
       "inappropriate": [
         {
           "id": "bromocriptina",
@@ -181,6 +194,20 @@
           "label": "Risperidone",
           "aliases": [
             "risperidone"
+          ]
+        },
+        {
+          "id": "aripiprazolo",
+          "label": "Aripiprazolo",
+          "aliases": [
+            "aripiprazolo"
+          ]
+        },
+        {
+          "id": "paliperidone",
+          "label": "Paliperidone",
+          "aliases": [
+            "paliperidone"
           ]
         }
       ]

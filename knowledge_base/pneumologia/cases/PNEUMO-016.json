@@ -30,7 +30,8 @@
   "examLatencies": {
     "ecocardio": 20,
     "ecg": 8,
-    "pet-tc": 180
+    "pet-tc": 180,
+    "cateterismo-destro": 90
   },
   "anamnesisQuestions": [
     {
@@ -114,7 +115,7 @@
       "name": "ECG",
       "finding": "QTc 424 ms, onda P polmonare e asse destro. Non sostituisce il cateterismo.",
       "isAbnormal": true,
-      "priceEuro": 12.5
+      "priceEuro": 11.6
     }
   ],
   "inappropriateExams": [
@@ -185,16 +186,25 @@
           "finding": "QTc 424 ms, onda P polmonare e asse destro. Non sostituisce il cateterismo.",
           "normalFinding": "ECG con QTc sotto 440 ms e senza segni di sovraccarico destro.",
           "isAbnormal": true,
-          "price": 12.5
+          "price": 11.6
         },
         "pet-tc": {
           "finding": "PET-TC non conferma l'ipertensione polmonare: serve il cateterismo destro.",
           "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 1071.7
+        },
+        "cateterismo-destro": {
+          "finding": "PAP media 37 mmHg, pressione di incuneamento 9 mmHg, portata 3,8 L/min, resistenze polmonari 7,4 UW: ipertensione polmonare precapillare confermata. Il gruppo va ancora definito.",
+          "normalFinding": "PAP media non oltre 20 mmHg, incuneamento non oltre 15 mmHg, resistenze polmonari non oltre 2 UW.",
+          "isAbnormal": true,
+          "price": 600
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "cateterismo-destro"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "HIGH",

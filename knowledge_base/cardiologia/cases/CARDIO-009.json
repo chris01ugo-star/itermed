@@ -84,7 +84,16 @@
           ]
         }
       ],
-      "contraindicated": []
+      "contraindicated": [],
+      "optional": [
+        {
+          "id": "warfarin",
+          "label": "Warfarin",
+          "aliases": [
+            "warfarin"
+          ]
+        }
+      ]
     },
     "vitals": {
       "heartRate": 120,
@@ -118,13 +127,13 @@
           "finding": "Troponina hs 22 ng/L (URL <14): lieve rialzo da strain tachicardico, senza cinetica da occlusione.",
           "normalFinding": "< 14 ng/L",
           "isAbnormal": true,
-          "price": 8
+          "price": 8.15
         },
         "pt-ptt-inr": {
           "finding": "INR 1.04, aPTT 30 s: coagulazione di base prima di anticoagulazione o cardioversione.",
           "normalFinding": "INR 0.8 – 1.2",
           "isAbnormal": false,
-          "price": 9
+          "price": 4.8
         },
         "coronarografia": {
           "finding": "Coronarografia: stenosi non critiche; non indicata come primo passo nella FA a risposta rapida.",
@@ -356,14 +365,14 @@
       "name": "Troponina (alta sensibilità)",
       "finding": "Troponina hs 22 ng/L (URL <14): lieve rialzo da strain tachicardico, senza cinetica da occlusione.",
       "isAbnormal": true,
-      "priceEuro": 8
+      "priceEuro": 8.15
     },
     {
       "examId": "pt-ptt-inr",
       "name": "Coagulazione (PT, PTT, INR)",
       "finding": "INR 1.04, aPTT 30 s: coagulazione di base prima di anticoagulazione o cardioversione.",
       "isAbnormal": false,
-      "priceEuro": 9
+      "priceEuro": 4.8
     }
   ],
   "inappropriateExams": [

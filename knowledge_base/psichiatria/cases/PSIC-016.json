@@ -207,6 +207,20 @@
           "aliases": [
             "sodio cloruro 0,9%"
           ]
+        },
+        {
+          "id": "aripiprazolo",
+          "label": "Aripiprazolo",
+          "aliases": [
+            "aripiprazolo"
+          ]
+        },
+        {
+          "id": "paliperidone",
+          "label": "Paliperidone",
+          "aliases": [
+            "paliperidone"
+          ]
         }
       ],
       "contraindicated": []

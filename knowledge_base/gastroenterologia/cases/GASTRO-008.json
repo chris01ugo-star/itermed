@@ -33,7 +33,11 @@
           "ciprofloxacina",
           "gentamicina",
           "amikacina",
-          "aztreonam"
+          "aztreonam",
+          "oxacillina",
+          "cefazolina",
+          "ampicillina",
+          "benzilpenicillina"
         ],
         [
           "decompressione biliare urgente",
@@ -186,7 +190,7 @@
           "finding": "PET-TC non indicata nella pancreatite biliare acuta: non sostituisce ecografia e colangio-RM.",
           "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
-          "price": 900
+          "price": 1071.7
         },
         "coronarografia": {
           "finding": "Coronarografia non indicata: coronarie senza stenosi, il dolore è bilio-pancreatico.",
@@ -497,7 +501,7 @@
       "name": "PET-TC",
       "finding": "PET-TC non indicata nella pancreatite biliare acuta: non sostituisce ecografia e colangio-RM.",
       "isAbnormal": false,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf."
     },

@@ -2,7 +2,7 @@
   "id": "ONCO-009",
   "code": "ONCO-009",
   "title": "Vena cava superiore: TC con contrasto, poi stent",
-  "description": "Uomo di 63 anni, tumore del polmone, edema a mantellina e dispnea. Propongono la PET total body da 780 euro prima della TC con mezzo di contrasto.",
+  "description": "Uomo di 63 anni, tumore del polmone, edema a mantellina e dispnea. Propongono la PET total body da 1.071,70 euro prima della TC con mezzo di contrasto.",
   "difficulty": "HARD",
   "specialty": "oncologia",
   "specialtyLabel": "Oncologia",
@@ -21,7 +21,7 @@
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
   "patientPrompt": "Sono M. Mi manca il fiato e la faccia e gonfia. Fate la TC, non la PET. Scrivete il fiato e il dolore. Rifiuto un esame che non serve.",
-  "correctSolution": "TC con mezzo di contrasto. Stent endovascolare valutabile come primo approccio. Oppioide, anche morfina sottocute, in aggiunta alla cura della causa, senza una dose inventata. Niente PET da 780 euro al posto della TC. Consenso e dolore in cartella.",
+  "correctSolution": "TC con mezzo di contrasto. Stent endovascolare valutabile come primo approccio. Oppioide, anche morfina sottocute, in aggiunta alla cura della causa, senza una dose inventata. Niente PET da 1.071,70 euro al posto della TC. Consenso e dolore in cartella.",
   "goldStandardPath": [
     "visita",
     "tc"
@@ -120,7 +120,7 @@
       "name": "PET total body",
       "finding": "Fasdac DI MN 000003624, 780 euro. Non e il gold standard diagnostico.",
       "isAbnormal": true,
-      "priceEuro": 780,
+      "priceEuro": 1071.7,
       "wasteRationale": "PET a tariffa al posto della TC."
     }
   ],

@@ -123,7 +123,7 @@
       "name": "TC Encefalo senza m.d.c.",
       "finding": "Nessun segno focale nuovo.",
       "isAbnormal": false,
-      "priceEuro": 70,
+      "priceEuro": 86.1,
       "wasteRationale": "La TC non autorizza l'aloperidolo né il donepezil.",
       "inappropriate": true
     },
@@ -215,6 +215,43 @@
           "aliases": [
             "metoclopramide"
           ]
+        },
+        {
+          "id": "aripiprazolo",
+          "label": "Aripiprazolo",
+          "aliases": [
+            "aripiprazolo"
+          ]
+        },
+        {
+          "id": "paliperidone",
+          "label": "Paliperidone",
+          "aliases": [
+            "paliperidone"
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "clozapina",
+          "label": "Clozapina",
+          "aliases": [
+            "clozapina"
+          ]
+        },
+        {
+          "id": "levodopa-carbidopa",
+          "label": "Levodopa/Carbidopa",
+          "aliases": [
+            "levodopa/carbidopa"
+          ]
+        },
+        {
+          "id": "rivastigmina",
+          "label": "Rivastigmina",
+          "aliases": [
+            "rivastigmina"
+          ]
         }
       ]
     },
@@ -274,7 +311,7 @@
           "finding": "Nessun segno focale nuovo.",
           "normalFinding": "TC encefalo senza emorragia, ischemia acuta o effetto massa.",
           "isAbnormal": false,
-          "price": 70
+          "price": 86.1
         },
         "densitometria-ossea": {
           "finding": "Non indicata da questo quesito.",
@@ -490,7 +527,7 @@
       "id": "res-tc",
       "type": "resolution",
       "title": "TC non indicata",
-      "prompt": "Non c'è caduta recente con quesito aperto, né sospetto ictus, né segno focale. La TC costa 70 euro e nel frattempo non autorizza l'aloperidolo.",
+      "prompt": "Non c'è caduta recente con quesito aperto, né sospetto ictus, né segno focale. La TC costa 86,10 euro e nel frattempo non autorizza l'aloperidolo.",
       "cost": 70,
       "score": 0,
       "outcome": "negative",

@@ -106,7 +106,7 @@
           "finding": "PET-TC non stadia l'ipertensione portale: l'EGDS cerca le varici.",
           "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
-          "price": 900
+          "price": 1071.7
         },
         "colonscopia": {
           "finding": "Colonscopia non di prima linea per la pancia gonfia da epatopatia: colon indenne.",
@@ -379,7 +379,7 @@
       "name": "PET-TC",
       "finding": "PET-TC non stadia l'ipertensione portale: l'EGDS cerca le varici.",
       "isAbnormal": false,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_Baveno_VII_Portal_Hypertension.pdf."
     },

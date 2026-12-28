@@ -112,7 +112,7 @@
       "name": "Elettrocardiogramma",
       "finding": "QTc 426 ms. Nessun allungamento; il problema è extrapiramidale.",
       "isAbnormal": false,
-      "priceEuro": 12.5
+      "priceEuro": 11.6
     },
     {
       "examId": "glicemia",
@@ -201,7 +201,7 @@
           "finding": "QTc 426 ms. Nessun allungamento; il problema è extrapiramidale.",
           "normalFinding": "ECG con QTc sotto 440 ms e senza segni di sovraccarico destro.",
           "isAbnormal": false,
-          "price": 12.5
+          "price": 11.6
         },
         "glicemia": {
           "finding": "Glicemia 90 mg/dL.",

@@ -160,6 +160,25 @@
               ]
             }
           ]
+        },
+        {
+          "label": "Antibiotico inalatorio per Pseudomonas",
+          "anyOf": [
+            {
+              "id": "colistimetato-sodico",
+              "label": "Colistimetato sodico",
+              "aliases": [
+                "colistimetato sodico"
+              ]
+            },
+            {
+              "id": "tobramicina",
+              "label": "Tobramicina",
+              "aliases": [
+                "tobramicina"
+              ]
+            }
+          ]
         }
       ],
       "inappropriate": [
@@ -175,6 +194,27 @@
           "label": "Salmeterolo/Fluticasone",
           "aliases": [
             "salmeterolo/fluticasone"
+          ]
+        },
+        {
+          "id": "budesonide-formoterolo",
+          "label": "Budesonide/Formoterolo",
+          "aliases": [
+            "budesonide/formoterolo"
+          ]
+        },
+        {
+          "id": "fluticasone-umeclidinio-vilanterolo",
+          "label": "Fluticasone/Umeclidinio/Vilanterolo",
+          "aliases": [
+            "fluticasone/umeclidinio/vilanterolo"
+          ]
+        },
+        {
+          "id": "fluticasone-propionato",
+          "label": "Fluticasone propionato",
+          "aliases": [
+            "fluticasone propionato"
           ]
         }
       ],

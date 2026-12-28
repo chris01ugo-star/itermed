@@ -31,7 +31,8 @@
     "emocromo": 20,
     "tc-encefalo": 20,
     "rx-colonna": 20,
-    "rm-rachide": 60
+    "rm-rachide": 60,
+    "tc-colonna": 30
   },
   "anamnesisQuestions": [
     {
@@ -118,11 +119,11 @@
     {
       "examId": "tc-encefalo",
       "name": "TC encefalo senza contrasto",
-      "finding": "DI TC N000004210 TC encefalo senza contrasto, 136,00 euro. Non stadia un linfoma senza sintomi neurologici.",
+      "finding": "TC encefalo senza contrasto, tariffa SSN 86,10 euro. Non stadia un linfoma senza sintomi neurologici.",
       "isAbnormal": false,
-      "priceEuro": 136.0,
+      "priceEuro": 86.1,
       "inappropriate": true,
-      "wasteRationale": "TC encefalo da 136 euro senza indicazione neurologica nel testo."
+      "wasteRationale": "TC encefalo da 86,10 euro senza indicazione neurologica nel testo."
     }
   ],
   "baselineExamFindings": {
@@ -203,9 +204,9 @@
           "price": 4.8
         },
         "tc-encefalo": {
-          "finding": "DI TC N000004210 TC encefalo senza contrasto, 136,00 euro. Non stadia un linfoma senza sintomi neurologici.",
+          "finding": "TC encefalo senza contrasto, tariffa SSN 86,10 euro. Non stadia un linfoma senza sintomi neurologici.",
           "isAbnormal": false,
-          "price": 136.0
+          "price": 86.1
         },
         "rx-colonna": {
           "finding": "Osteopenia diffusa, nessun crollo e nessuna lisi evidente. La radiografia vede solo le lesioni gia' avanzate.",
@@ -218,12 +219,19 @@
           "normalFinding": "Midollo osseo e canale vertebrale nella norma.",
           "isAbnormal": false,
           "price": 220
+        },
+        "tc-colonna": {
+          "finding": "TC della colonna a bassa dose: osteopenia diffusa, nessuna lesione litica di 5 mm o più, nessun crollo vertebrale.",
+          "normalFinding": "Corpi vertebrali di altezza conservata, senza lesioni litiche.",
+          "isAbnormal": true,
+          "price": 104.5
         }
       }
     },
     "acceptableExams": [
       "rx-colonna",
-      "rm-rachide"
+      "rm-rachide",
+      "tc-colonna"
     ]
   },
   "patientProfile": {
@@ -423,7 +431,7 @@
       "id": "res-6",
       "type": "resolution",
       "phase": "diagnostica",
-      "title": "TC da 136 euro",
+      "title": "TC da 86,10 euro",
       "prompt": "L'encefalo non e' la colonna.",
       "cost": 136,
       "score": 0,

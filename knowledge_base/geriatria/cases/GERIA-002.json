@@ -116,7 +116,7 @@
       "name": "RX torace",
       "finding": "Addensamento basale destro compatibile con inalazione.",
       "isAbnormal": true,
-      "priceEuro": 25
+      "priceEuro": 18.6
     },
     {
       "examId": "pcr-pct",
@@ -132,7 +132,7 @@
       "name": "TC Encefalo senza m.d.c. di controllo",
       "finding": "Atrofia e leucoaraiosi già note, nessun sangue.",
       "isAbnormal": false,
-      "priceEuro": 70,
+      "priceEuro": 86.1,
       "wasteRationale": "Diagnosi e sottotipo sono già chiari e non c'è un segno focale nuovo.",
       "inappropriate": true
     },
@@ -280,6 +280,27 @@
           "aliases": [
             "colecalciferolo"
           ]
+        },
+        {
+          "id": "aripiprazolo",
+          "label": "Aripiprazolo",
+          "aliases": [
+            "aripiprazolo"
+          ]
+        },
+        {
+          "id": "paliperidone",
+          "label": "Paliperidone",
+          "aliases": [
+            "paliperidone"
+          ]
+        },
+        {
+          "id": "clozapina",
+          "label": "Clozapina",
+          "aliases": [
+            "clozapina"
+          ]
         }
       ],
       "contraindicated": [
@@ -369,7 +390,7 @@
           "finding": "Addensamento basale destro compatibile con inalazione.",
           "normalFinding": "Radiografia del torace senza consolidamenti né versamento.",
           "isAbnormal": true,
-          "price": 25
+          "price": 18.6
         },
         "pcr-pct": {
           "finding": "PCR 9 mg/dL. Sostiene la polmonite, non indica la PEG.",
@@ -381,7 +402,7 @@
           "finding": "Atrofia e leucoaraiosi già note, nessun sangue.",
           "normalFinding": "TC encefalo senza emorragia, ischemia acuta o effetto massa.",
           "isAbnormal": false,
-          "price": 70
+          "price": 86.1
         },
         "densitometria-ossea": {
           "finding": "Non richiesta da questo ricovero respiratorio.",
@@ -587,7 +608,7 @@
       "id": "res-tc",
       "type": "resolution",
       "title": "TC encefalo di controllo",
-      "prompt": "La raccomandazione 12 della LG ISS dice di offrire la neuroradiologia strutturale a meno che diagnosi e sottotipo siano già chiari. Qui lo sono, e non c'è un segno focale nuovo. La TC costa 70 euro.",
+      "prompt": "La raccomandazione 12 della LG ISS dice di offrire la neuroradiologia strutturale a meno che diagnosi e sottotipo siano già chiari. Qui lo sono, e non c'è un segno focale nuovo. La TC costa 86,10 euro.",
       "cost": 70,
       "score": 0,
       "outcome": "negative",

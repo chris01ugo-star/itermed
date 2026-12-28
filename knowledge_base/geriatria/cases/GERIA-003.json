@@ -123,7 +123,7 @@
       "name": "ECG",
       "finding": "Ritmo sinusale, non ischemia acuta, QTc nei limiti.",
       "isAbnormal": false,
-      "priceEuro": 15
+      "priceEuro": 11.6
     }
   ],
   "inappropriateExams": [
@@ -132,7 +132,7 @@
       "name": "Seconda TC Encefalo senza m.d.c.",
       "finding": "Identica alla TC dopo il trauma, già negativa.",
       "isAbnormal": false,
-      "priceEuro": 70,
+      "priceEuro": 86.1,
       "wasteRationale": "È lucido e senza segno focale nuovo: la seconda TC non cambia la sospensione dei farmaci.",
       "inappropriate": true
     },
@@ -245,6 +245,27 @@
           "aliases": [
             "furosemide"
           ]
+        },
+        {
+          "id": "aripiprazolo",
+          "label": "Aripiprazolo",
+          "aliases": [
+            "aripiprazolo"
+          ]
+        },
+        {
+          "id": "paliperidone",
+          "label": "Paliperidone",
+          "aliases": [
+            "paliperidone"
+          ]
+        },
+        {
+          "id": "clozapina",
+          "label": "Clozapina",
+          "aliases": [
+            "clozapina"
+          ]
         }
       ],
       "contraindicated": [
@@ -313,13 +334,13 @@
           "finding": "Ritmo sinusale, non ischemia acuta, QTc nei limiti.",
           "normalFinding": "ECG a 12 derivazioni con PR e QTc nei limiti di riferimento del laboratorio.",
           "isAbnormal": false,
-          "price": 15
+          "price": 11.6
         },
         "tc-encefalo": {
           "finding": "Identica alla TC dopo il trauma, già negativa.",
           "normalFinding": "TC encefalo senza emorragia, ischemia acuta o effetto massa.",
           "isAbnormal": false,
-          "price": 70
+          "price": 86.1
         },
         "densitometria-ossea": {
           "finding": "Non decide la sincope di oggi.",
@@ -535,7 +556,7 @@
       "id": "res-tc",
       "type": "resolution",
       "title": "Seconda TC encefalo",
-      "prompt": "È lucido e senza segno focale, e una TC dopo il trauma è già negativa. Ripeterla costa 70 euro e non corregge l'ortostatismo.",
+      "prompt": "È lucido e senza segno focale, e una TC dopo il trauma è già negativa. Ripeterla costa 86,10 euro e non corregge l'ortostatismo.",
       "cost": 70,
       "score": 0,
       "outcome": "negative",

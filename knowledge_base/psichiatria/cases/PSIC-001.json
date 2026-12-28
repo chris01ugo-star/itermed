@@ -117,7 +117,7 @@
       "name": "Elettrocardiogramma",
       "finding": "QTc 418 ms, PR 156 ms. Nessun allungamento prima di modificare l'antipsicotico.",
       "isAbnormal": false,
-      "priceEuro": 12.5
+      "priceEuro": 11.6
     },
     {
       "examId": "glicemia",
@@ -139,7 +139,7 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 130,
+    "examBudgetEuro": 180,
     "allergies": [
       "nessuna"
     ],
@@ -175,6 +175,20 @@
               "aliases": [
                 "aloperidolo"
               ]
+            },
+            {
+              "id": "aripiprazolo",
+              "label": "Aripiprazolo",
+              "aliases": [
+                "aripiprazolo"
+              ]
+            },
+            {
+              "id": "paliperidone",
+              "label": "Paliperidone",
+              "aliases": [
+                "paliperidone"
+              ]
             }
           ]
         }
@@ -196,7 +210,7 @@
           "finding": "QTc 418 ms, PR 156 ms. Nessun allungamento prima di modificare l'antipsicotico.",
           "normalFinding": "ECG con QTc sotto 440 ms e senza segni di sovraccarico destro.",
           "isAbnormal": false,
-          "price": 12.5
+          "price": 11.6
         },
         "glicemia": {
           "finding": "Glicemia 92 mg/dL.",

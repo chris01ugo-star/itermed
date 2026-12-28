@@ -112,7 +112,7 @@
       "name": "Elettrocardiogramma",
       "finding": "QTc 422 ms, PR 160 ms. Controllo prima di qualsiasi aumento di dose.",
       "isAbnormal": false,
-      "priceEuro": 12.5
+      "priceEuro": 11.6
     },
     {
       "examId": "glicemia",
@@ -168,6 +168,20 @@
           "aliases": [
             "risperidone"
           ]
+        },
+        {
+          "id": "aripiprazolo",
+          "label": "Aripiprazolo",
+          "aliases": [
+            "aripiprazolo"
+          ]
+        },
+        {
+          "id": "paliperidone",
+          "label": "Paliperidone",
+          "aliases": [
+            "paliperidone"
+          ]
         }
       ],
       "contraindicated": []
@@ -187,7 +201,7 @@
           "finding": "QTc 422 ms, PR 160 ms. Controllo prima di qualsiasi aumento di dose.",
           "normalFinding": "ECG con QTc sotto 440 ms e senza segni di sovraccarico destro.",
           "isAbnormal": false,
-          "price": 12.5
+          "price": 11.6
         },
         "glicemia": {
           "finding": "Glicemia 96 mg/dL.",

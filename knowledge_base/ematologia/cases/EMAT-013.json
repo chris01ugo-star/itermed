@@ -103,7 +103,7 @@
       "Dolore in cartella."
     ],
     "gelliBiancoShield": {
-      "art5Adherence": "AIOM 2018 e legge 38 articolo 7. La TC encefalo e' 136 euro e qui non e' indicata.",
+      "art5Adherence": "AIOM 2018 e legge 38 articolo 7. La TC encefalo e' 86,10 euro e qui non e' indicata.",
       "legalCriteria": [
         "R-CHOP21, 6-8 cicli.",
         "Non R-CHOP14 come scelta preferita.",
@@ -125,18 +125,18 @@
       "name": "PET-TC di risposta",
       "finding": "PET-TC di stadiazione: captazione intensa dei linfonodi laterocervicali e mediastinici, Deauville 5. Nessuna sede extranodale. E' il confronto per leggere la risposta a fine terapia.",
       "isAbnormal": true,
-      "priceEuro": 1050.0
+      "priceEuro": 1071.7
     }
   ],
   "inappropriateExams": [
     {
       "examId": "tc-encefalo",
       "name": "TC encefalo senza contrasto",
-      "finding": "DI TC N000004210 TC encefalo senza contrasto, 136,00 euro. Non stadia un linfoma senza sintomi neurologici.",
+      "finding": "TC encefalo senza contrasto, tariffa SSN 86,10 euro. Non stadia un linfoma senza sintomi neurologici.",
       "isAbnormal": false,
-      "priceEuro": 136.0,
+      "priceEuro": 86.1,
       "inappropriate": true,
-      "wasteRationale": "TC encefalo da 136 euro senza indicazione neurologica nel testo."
+      "wasteRationale": "TC encefalo da 86,10 euro senza indicazione neurologica nel testo."
     }
   ],
   "baselineExamFindings": {
@@ -144,15 +144,69 @@
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
-      "optional": [
+      "indicated": [
         {
-          "id": "prednisone",
-          "label": "Prednisone",
-          "aliases": [
-            "prednisone"
+          "label": "Rituximab",
+          "anyOf": [
+            {
+              "id": "rituximab",
+              "label": "Rituximab",
+              "aliases": [
+                "rituximab"
+              ]
+            }
           ]
         },
+        {
+          "label": "Ciclofosfamide",
+          "anyOf": [
+            {
+              "id": "ciclofosfamide",
+              "label": "Ciclofosfamide",
+              "aliases": [
+                "ciclofosfamide"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Doxorubicina",
+          "anyOf": [
+            {
+              "id": "doxorubicina",
+              "label": "Doxorubicina",
+              "aliases": [
+                "doxorubicina"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Vincristina",
+          "anyOf": [
+            {
+              "id": "vincristina",
+              "label": "Vincristina",
+              "aliases": [
+                "vincristina"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Prednisone",
+          "anyOf": [
+            {
+              "id": "prednisone",
+              "label": "Prednisone",
+              "aliases": [
+                "prednisone"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
         {
           "id": "paracetamolo",
           "label": "Paracetamolo",
@@ -204,12 +258,12 @@
         "pet-tc": {
           "finding": "PET-TC di stadiazione: captazione intensa dei linfonodi laterocervicali e mediastinici, Deauville 5. Nessuna sede extranodale. E' il confronto per leggere la risposta a fine terapia.",
           "isAbnormal": true,
-          "price": 1050.0
+          "price": 1071.7
         },
         "tc-encefalo": {
-          "finding": "DI TC N000004210 TC encefalo senza contrasto, 136,00 euro. Non stadia un linfoma senza sintomi neurologici.",
+          "finding": "TC encefalo senza contrasto, tariffa SSN 86,10 euro. Non stadia un linfoma senza sintomi neurologici.",
           "isAbnormal": false,
-          "price": 136.0
+          "price": 86.1
         }
       }
     }
@@ -391,7 +445,7 @@
       "type": "decision",
       "phase": "diagnostica",
       "title": "Non la TC encefalo",
-      "prompt": "Niente sintomi neurologici. Tariffa 136 euro.",
+      "prompt": "Niente sintomi neurologici. Tariffa 86,10 euro.",
       "cost": 0,
       "score": 12,
       "choices": [
@@ -411,7 +465,7 @@
       "id": "res-6",
       "type": "resolution",
       "phase": "diagnostica",
-      "title": "TC da 136 euro",
+      "title": "TC da 86,10 euro",
       "prompt": "Non e' lo staging di questo DLBCL.",
       "cost": 136,
       "score": 0,

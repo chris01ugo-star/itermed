@@ -130,12 +130,44 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 100,
+    "examBudgetEuro": 260,
     "allergies": [
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Temozolomide",
+          "anyOf": [
+            {
+              "id": "temozolomide",
+              "label": "Temozolomide",
+              "aliases": [
+                "temozolomide"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Profilassi di Pneumocystis",
+          "anyOf": [
+            {
+              "id": "sulfametoxazolo-trimetoprim",
+              "label": "Sulfametoxazolo/Trimetoprim",
+              "aliases": [
+                "sulfametoxazolo/trimetoprim"
+              ]
+            },
+            {
+              "id": "pentamidina",
+              "label": "Pentamidina",
+              "aliases": [
+                "pentamidina"
+              ]
+            }
+          ]
+        }
+      ],
       "optional": [
         {
           "id": "paracetamolo",

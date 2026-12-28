@@ -96,7 +96,7 @@
       "name": "Potassiemia",
       "finding": "Non eseguibile: emoglobina libera 0,50 g/L, sopra 0,30 g/L.",
       "isAbnormal": true,
-      "priceEuro": 2.8
+      "priceEuro": 1.25
     },
     {
       "examId": "potassiemia",
@@ -111,9 +111,9 @@
       "name": "Pannello NGS 79 geni",
       "finding": "Aggiunta sul siero emolizzato.",
       "isAbnormal": false,
-      "priceEuro": 400,
+      "priceEuro": 1200,
       "inappropriate": true,
-      "wasteRationale": "La genomica FASDAC si rimborsa solo dopo visita specialistica genetica, con diagnosi o sospetto. Il pannello di prevenzione tumorale e' 400 euro. Il quesito e' il potassio."
+      "wasteRationale": "La genomica FASDAC si rimborsa solo dopo visita specialistica genetica, con diagnosi o sospetto. Il pannello di prevenzione tumorale e' 1.200 euro. Il quesito e' il potassio."
     }
   ],
   "nodes": [
@@ -122,7 +122,7 @@
       "type": "decision",
       "phase": "anamnesi",
       "title": "Triage",
-      "prompt": "Il quesito e' la potassiemia, 2,80 euro. Emoglobina libera 0,50 g/L.",
+      "prompt": "Il quesito e' la potassiemia, 1,25 euro. Emoglobina libera 0,50 g/L.",
       "cost": 0,
       "score": 0,
       "choices": [
@@ -133,7 +133,7 @@
         },
         {
           "id": "d11",
-          "label": "Aggiungo il pannello NGS da 79 geni, 400 euro.",
+          "label": "Aggiungo il pannello NGS da 79 geni, 1.200 euro.",
           "next": "r-eco"
         }
       ]
@@ -196,7 +196,7 @@
         },
         {
           "id": "d41",
-          "label": "Aggiungo FT4 e FT3, 8,40 euro l'uno.",
+          "label": "Aggiungo FT4 e FT3, 4,80 euro l'uno.",
           "next": "r-ft"
         }
       ]
@@ -259,7 +259,7 @@
         },
         {
           "id": "d71",
-          "label": "Addebito potassiemia valida e NGS da 400 euro.",
+          "label": "Addebito potassiemia valida e NGS da 1.200 euro.",
           "next": "r-eco"
         }
       ]
@@ -319,7 +319,7 @@
       "id": "r-ft",
       "type": "resolution",
       "title": "FT4 e FT3 di troppo",
-      "prompt": "FT4 e FT3 sono 8,40 euro ciascuno e non sono il reflex di questa richiesta.",
+      "prompt": "FT4 e FT3 sono 4,80 euro ciascuno e non sono il reflex di questa richiesta.",
       "cost": 16.8,
       "score": -30,
       "outcome": "negative",
@@ -329,7 +329,7 @@
       "id": "r-eco",
       "type": "resolution",
       "title": "NGS non rimborsabile",
-      "prompt": "Il pannello NGS da 79 geni costa 400 euro e si rimborsa solo dopo visita genetica, con diagnosi o sospetto.",
+      "prompt": "Il pannello NGS da 79 geni costa 1.200 euro e si rimborsa solo dopo visita genetica, con diagnosi o sospetto.",
       "cost": 400,
       "score": -30,
       "outcome": "negative",

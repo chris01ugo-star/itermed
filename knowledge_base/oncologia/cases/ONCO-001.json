@@ -128,7 +128,7 @@
       "name": "PET total body",
       "finding": "Voce Fasdac DI MN 000003624, 780 euro. Non sostituisce il pannello necessario per la prima linea.",
       "isAbnormal": true,
-      "priceEuro": 780,
+      "priceEuro": 1071.7,
       "wasteRationale": "Prestazione a tariffa al posto del test scritto."
     },
     {
@@ -146,7 +146,20 @@
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Osimertinib",
+          "anyOf": [
+            {
+              "id": "osimertinib",
+              "label": "Osimertinib",
+              "aliases": [
+                "osimertinib"
+              ]
+            }
+          ]
+        }
+      ],
       "optional": [
         {
           "id": "paracetamolo",
@@ -198,7 +211,23 @@
           ]
         }
       ],
-      "contraindicated": []
+      "contraindicated": [],
+      "inappropriate": [
+        {
+          "id": "pembrolizumab",
+          "label": "Pembrolizumab",
+          "aliases": [
+            "pembrolizumab"
+          ]
+        },
+        {
+          "id": "nivolumab",
+          "label": "Nivolumab",
+          "aliases": [
+            "nivolumab"
+          ]
+        }
+      ]
     },
     "vitals": {
       "heartRate": 88,

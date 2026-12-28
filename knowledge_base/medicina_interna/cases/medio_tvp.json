@@ -149,7 +149,7 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 240,
+    "examBudgetEuro": 230,
     "allergies": [
       "nessuna"
     ],
@@ -242,6 +242,13 @@
           "aliases": [
             "enoxaparina sodica"
           ]
+        },
+        {
+          "id": "warfarin",
+          "label": "Warfarin",
+          "aliases": [
+            "warfarin"
+          ]
         }
       ],
       "contraindicated": [
@@ -250,6 +257,13 @@
           "label": "Alteplase",
           "aliases": [
             "alteplase"
+          ]
+        },
+        {
+          "id": "tenecteplase",
+          "label": "Tenecteplase",
+          "aliases": [
+            "tenecteplase"
           ]
         }
       ]

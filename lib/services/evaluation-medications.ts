@@ -348,9 +348,14 @@ function asDrugSpec(value: unknown): DrugTarget | null {
   const spec = specFromText(aliases.length > 0 ? `${label} ${aliases.join(" ")}` : label, id || undefined);
   const validDosages = readValidDosages(row);
   const priceEuro = readPriceEuro(row);
+  const dosageForms = Array.isArray(row.dosageForms)
+    ? row.dosageForms.filter((form): form is string => typeof form === "string" && form.trim().length > 0)
+    : [];
   const priced = {
     ...(priceEuro != null ? { priceEuro } : {}),
     ...(row.critical === true ? { critical: true } : {}),
+    ...(row.exact === true ? { exact: true } : {}),
+    ...(dosageForms.length > 0 ? { dosageForms } : {}),
     ...(typeof row.rationale === "string" && row.rationale.trim() ? { rationale: row.rationale.trim() } : {}),
   };
   if (spec) {
@@ -545,7 +550,24 @@ function includesTerm(haystack: string, needle: string): boolean {
   return new RegExp(`(?:^|\\s)${needle}(?:\\s|$)`).test(haystack);
 }
 
+/** Le condizioni che il nome da solo non esprime: formulazione, molecola singola, associazione completa. */
+function presentationMatches(rx: PrescriptionLike, target: DrugTarget): boolean {
+  if (target.dosageForms?.length && rx.dosageForm) {
+    const form = normalizeTherapyText(rx.dosageForm);
+    if (!target.dosageForms.some((wanted) => form.startsWith(normalizeTherapyText(wanted)))) return false;
+  }
+  const ingredient = normalizeTherapyText(visibleMedicationName(rx.commercialName, rx.activeIngredient));
+  if (target.exact && ingredient !== normalizeTherapyText(target.label)) return false;
+  // "Amoxicillina/Acido clavulanico" chiede l'associazione: l'amoxicillina da sola non basta.
+  const label = normalizeTherapyText(target.label);
+  const isCombination =
+    target.label.includes("/") && target.aliases.some((alias) => normalizeTherapyText(alias) === label);
+  if (isCombination && target.label.split("/").some((part) => normalizeTherapyText(part) === ingredient)) return false;
+  return true;
+}
+
 function prescriptionMatches(rx: PrescriptionLike, target: DrugTarget): boolean {
+  if (!presentationMatches(rx, target)) return false;
   const hay = prescriptionHaystack(rx);
   const needles = needlesFor(target);
   const antidote =

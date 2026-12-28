@@ -15,7 +15,7 @@
   "pastMedicalHistory": "PSA basso, Gleason favorevole, malattia palpabile minima, gia classificata a rischio molto basso. Capace. Nessun dolore.",
   "presentation": "Vuole capire se puo aspettare. Il figlio spinge per l'intervento e per una PET.",
   "redHerrings": [
-    "PET total body da 780 euro.",
+    "PET total body da 1.071,70 euro.",
     "Prostatectomia come unica strada, senza informarlo."
   ],
   "timeLimitMinutes": 50,
@@ -88,7 +88,7 @@
   "auditMetrics": {
     "appropriatenessIndicators": [
       "Sorveglianza offerta e spiegata.",
-      "Niente PET da 780 euro."
+      "Niente PET da 1.071,70 euro."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Sorveglianza e PET-PSMA sono nella linea guida della prostata. La PET total body e una tariffa Fasdac, non lo staging del rischio basso.",
@@ -113,7 +113,7 @@
       "name": "PET total body",
       "finding": "Fasdac DI MN 000003624, 780 euro. Non e lo staging del rischio molto basso.",
       "isAbnormal": true,
-      "priceEuro": 780,
+      "priceEuro": 1071.7,
       "wasteRationale": "PET a tariffa fuori dal rischio."
     }
   ],
