@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 import { cn } from "@/app/utils/cn";
+import { SafeLlmText } from "@/components/ui/safe-llm-content";
+import { decodeHtmlEntities, stripRetrievalMeta } from "@/lib/text/report-text";
+import { formatSourceTitle } from "@/lib/services/rag-relevance";
 import { visibleMedicationName } from "@/lib/medications/dci";
 
 export type WaterfallStepView = {
@@ -70,7 +73,7 @@ export function WaterfallSteps({ steps }: { steps: WaterfallStepView[] }) {
           </span>
           <span className="text-[var(--aequan-text-secondary)]">
             <span className="font-medium text-[var(--aequan-text-primary)]">{step.label}. </span>
-            {step.detail}
+            {decodeHtmlEntities(step.detail)}
           </span>
         </li>
       ))}
@@ -182,7 +185,7 @@ function MatrixList({
           {doneLabel}
         </p>
         <ul className="mt-2 space-y-1">
-          {done.length > 0 ? done.map((item) => <li key={item}>{item}</li>) : <li>Nessun elemento registrato.</li>}
+          {done.length > 0 ? done.map((item) => <li key={item}>{decodeHtmlEntities(item)}</li>) : <li>Nessun elemento registrato.</li>}
         </ul>
       </div>
       <div>
@@ -190,7 +193,7 @@ function MatrixList({
           {missingLabel}
         </p>
         <ul className="mt-2 space-y-1">
-          {missing.length > 0 ? missing.map((item) => <li key={item}>{item}</li>) : <li>Nessuna omissione segnalata.</li>}
+          {missing.length > 0 ? missing.map((item) => <li key={item}>{decodeHtmlEntities(item)}</li>) : <li>Nessuna omissione segnalata.</li>}
         </ul>
       </div>
     </div>
@@ -202,23 +205,28 @@ export function GuidelineEvidenceBox({
 }: {
   items: Array<{ pillar: string; text: string; sources?: string[] }>;
 }) {
-  if (items.length === 0) return null;
+  const cited = items
+    .map((item) => ({
+      ...item,
+      text: stripRetrievalMeta(decodeHtmlEntities(item.text)),
+      sources: [...new Set((item.sources ?? []).map(formatSourceTitle))].slice(0, 4),
+    }))
+    .filter((item) => item.text && item.sources.length > 0);
+  if (cited.length === 0) return null;
   return (
     <div className="mt-4 border border-[var(--aequan-border)] bg-[var(--aequan-panel-bg)] p-4">
       <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--aequan-text-secondary)]">
         Linee guida · Gelli-Bianco art. 5
       </p>
       <p className="mt-1 text-xs text-[var(--aequan-text-secondary)]">
-        Citazioni di aderenza. Il voto dei cinque pilastri resta quello del motore ancorato.
+        Le raccomandazioni pertinenti a questo caso, con la fonte di ciascuna.
       </p>
       <ul className="mt-3 space-y-3">
-        {items.map((item) => (
+        {cited.map((item) => (
           <li key={item.pillar}>
             <p className="text-xs font-semibold text-[var(--aequan-brand-primary)]">{item.pillar}</p>
-            <p className="text-sm">{item.text}</p>
-            {item.sources && item.sources.length > 0 ? (
-              <p className="mt-1 text-[11px] text-[var(--aequan-text-secondary)]">{item.sources.slice(0, 4).join(" · ")}</p>
-            ) : null}
+            <SafeLlmText className="text-sm">{item.text}</SafeLlmText>
+            <p className="mt-1 text-[11px] text-[var(--aequan-text-secondary)]">{item.sources.join(" · ")}</p>
           </li>
         ))}
       </ul>

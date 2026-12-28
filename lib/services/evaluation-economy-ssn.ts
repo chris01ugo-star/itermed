@@ -6,12 +6,13 @@
 
 import type { CaseExamDefinition, RagLegalReference } from "@/lib/data/cases/types";
 import { getCachedCaseById } from "@/lib/data/cases/registry-store";
-import { examIdMatchesExactly, examIdSatisfies } from "@/lib/exam-aliases";
+import { equivalentExamIds, examIdMatchesExactly, examIdSatisfies } from "@/lib/exam-aliases";
 import { isActionIdExecuted } from "@/lib/services/evaluation-clinical-esc";
 import { EXAM_DEFAULT_VALUES, type ExamClinicalMeta } from "@/lib/exam-default-values";
 import { summarizeMedicationEconomics } from "@/lib/services/evaluation-medications";
 import { resolveSsnTariffEuro } from "@/lib/services/exam-ssn-tariff-resolver";
 import { classifyIncongruentExamPenalty } from "@/lib/services/exam-incongruence-penalty";
+import { requiresInformedConsent } from "@/lib/services/informed-consent-policy";
 
 export type EconomyScoreMotivation = {
   id: string;
@@ -36,8 +37,10 @@ export type EconomySsnResult = {
   framework: "economy-ssn-hta";
   /** Spesa effettiva utente: esami + farmaci (€). */
   actualSpendEuro: number;
-  /** Quota esami della spesa effettiva (€). */
+  /** Quota esami diagnostici della spesa effettiva (€). */
   examSpendEuro: number;
+  /** Procedure invasive indicate ed eseguite, fuori dal bilancio (€). */
+  excludedProcedureEuro: number;
   /** Quota farmaci della spesa effettiva (€). */
   medicationSpendEuro: number;
   /** Spesa ideale Gold Standard: esami + farmaci indicati (€). */
@@ -209,6 +212,19 @@ function resolveIdealCatalog(
   return [...byId.values()];
 }
 
+/** Da questa tariffa una procedura invasiva pesa più del resto della diagnostica. */
+const COSTLY_PROCEDURE_EURO = 100;
+
+/**
+ * Coronarografia, endoscopie, biopsie: non sono spesa diagnostica da ottimizzare.
+ * L'omissione pesa su Clinica ed Esami; in Economia contano solo se inappropriate.
+ */
+function isCostlyProcedure(examId: string): boolean {
+  return equivalentExamIds(examId).some(
+    (id) => requiresInformedConsent(id) && resolveSsnTariffEuro({ examId: id }) >= COSTLY_PROCEDURE_EURO,
+  );
+}
+
 function isExecuted(
   actionId: string,
   executed: ReadonlySet<string>,
@@ -217,24 +233,20 @@ function isExecuted(
   return isActionIdExecuted(actionId, executed, catalog);
 }
 
-function priceForExam(
-  examId: string,
-  catalog: CaseExamDefinition[],
-  orderedCostById: Map<string, number>,
-): number {
-  if (orderedCostById.has(examId)) return safeEuro(orderedCostById.get(examId));
-  const def = catalog.find((e) => e.examId === examId);
-  if (def) return safeEuro(def.priceEuro);
-  for (const exam of catalog) {
-    if (exam.componentExamIds?.includes(examId)) {
-      const share =
-        exam.componentExamIds.length > 0
-          ? safeEuro(exam.priceEuro) / exam.componentExamIds.length
-          : 0;
-      return share;
-    }
+/**
+ * Spesa ideale alla tariffa addebitata in sessione. Il prezzo scritto nel caso può differire
+ * dal listino del simulatore: vale solo per le voci fuori listino.
+ * Un esame richiesto sia da solo sia dentro un pannello si paga una volta.
+ */
+function idealExamSpend(defs: readonly CaseExamDefinition[], orderedCostById: ReadonlyMap<string, number>): number {
+  const tariff = (id: string): number | undefined => orderedCostById.get(id) ?? EXAM_DEFAULT_VALUES[id]?.price;
+  const costById = new Map<string, number>();
+  for (const def of defs) {
+    const ids = [def.examId, ...(def.componentExamIds ?? [])].filter((id) => tariff(id) !== undefined);
+    if (ids.length === 0) costById.set(def.examId, safeEuro(def.priceEuro));
+    for (const id of ids[0] === def.examId ? [def.examId] : ids) costById.set(id, safeEuro(tariff(id)));
   }
-  return 0;
+  return [...costById.values()].reduce((sum, cost) => sum + cost, 0);
 }
 
 function buildExpertAnalysis(params: {
@@ -353,6 +365,7 @@ export function computeEconomySsnScore(params: {
   const inappropriateDefs =
     params.inappropriateExams ?? registered?.inappropriateExams ?? [];
   const catalog = [...idealDefs, ...inappropriateDefs];
+  const budgetedDefs = idealDefs.filter((def) => !isCostlyProcedure(def.examId));
 
   const ordered = Array.isArray(params.orderedExams) ? params.orderedExams : [];
   const orderedCostById = new Map<string, number>();
@@ -365,7 +378,18 @@ export function computeEconomySsnScore(params: {
   }
   const executed = new Set(executedIds);
 
-  const examSpendEuro = safeEuro(params.totalCostEuro);
+  const matchesIdeal = (id: string) =>
+    idealDefs.some(
+      (d) => examIdSatisfies(id, d.examId) || d.componentExamIds?.some((component) => examIdSatisfies(id, component)),
+    );
+  const matchesInappropriate = (id: string) =>
+    inappropriateDefs.some((d) => d.examId === id || (!matchesIdeal(id) && examIdMatchesExactly(id, d.examId)));
+  const isExcludedOrder = (id: string) => isCostlyProcedure(id) && matchesIdeal(id) && !matchesInappropriate(id);
+  const excludedProcedureEuro = [...orderedCostById].reduce(
+    (sum, [id, cost]) => (isExcludedOrder(id) ? sum + cost : sum),
+    0,
+  );
+  const examSpendEuro = Math.max(0, Math.round((safeEuro(params.totalCostEuro) - excludedProcedureEuro) * 100) / 100);
   const medications = summarizeMedicationEconomics({
     baselineExamFindings: params.baselineExamFindings ?? registered?.baselineExamFindings,
     prescriptions: params.prescribedMedications,
@@ -375,41 +399,28 @@ export function computeEconomySsnScore(params: {
   const budgetEuro = safeEuro(params.budgetEuro) || safeEuro(registered?.examBudgetEuro);
 
   // Spesa ideale = tariffe Gold / mandatorie + farmaci indicated
-  let idealExamEuro = 0;
-  const idealItems: Array<{ examId: string; name: string; costEuro: number }> = [];
-  for (const def of idealDefs) {
-    const cost = priceForExam(def.examId, catalog, orderedCostById) || safeEuro(def.priceEuro);
-    // Prefer authored priceEuro as SSOT when > 0
-    const tariff = safeEuro(def.priceEuro) > 0 ? safeEuro(def.priceEuro) : cost;
-    idealExamEuro += tariff;
-    idealItems.push({ examId: def.examId, name: def.name || def.examId, costEuro: tariff });
-  }
+  const idealExamEuro = idealExamSpend(budgetedDefs, orderedCostById);
   const idealSpendEuro = idealExamEuro + medications.idealMedicationEuro;
 
   // If ideal still 0 but we have budget and gold path length, do not invent — keep 0
   const deltaSpendEuro = actualSpendEuro - idealSpendEuro;
-  const scostamentoPercent = computeScostamentoPercent(actualSpendEuro, idealSpendEuro);
-  const efficiencyPercent = computeEfficiencyPercent(actualSpendEuro, idealSpendEuro);
+  // Senza matrice terapeutica nel caso, i farmaci non hanno un ideale con cui confrontarsi.
+  const comparableSpendEuro = medications.hasTherapyMatrix ? actualSpendEuro : examSpendEuro;
+  const scostamentoPercent = computeScostamentoPercent(comparableSpendEuro, idealSpendEuro);
+  const efficiencyPercent = computeEfficiencyPercent(comparableSpendEuro, idealSpendEuro);
 
   const virtuous: EconomyPrescriptionItem[] = [];
   const inappropriate: EconomyPrescriptionItem[] = [];
   const omissions: EconomyPrescriptionItem[] = [];
 
-  const inappropriateIdSet = new Set(inappropriateDefs.map((e) => e.examId));
-
   for (const exam of ordered) {
     const id = typeof exam.id === "string" ? exam.id.trim() : "";
-    if (!id) continue;
+    if (!id || isExcludedOrder(id)) continue;
     const name = (typeof exam.name === "string" && exam.name.trim()) || id;
     const cost = safeEuro(exam.cost);
-    const isIdeal = idealDefs.some(
-      (d) => examIdSatisfies(id, d.examId) || d.componentExamIds?.some((component) => examIdSatisfies(id, component)),
-    );
-    const isInapp =
-      inappropriateIdSet.has(id) ||
-      (!isIdeal && inappropriateDefs.some((d) => examIdMatchesExactly(id, d.examId)));
+    const isIdeal = matchesIdeal(id);
 
-    if (isInapp || (!isIdeal && idealDefs.length > 0)) {
+    if (matchesInappropriate(id) || (!isIdeal && idealDefs.length > 0)) {
       inappropriate.push({
         examId: id,
         name,
@@ -428,7 +439,7 @@ export function computeEconomySsnScore(params: {
     }
   }
 
-  for (const def of idealDefs) {
+  for (const def of budgetedDefs) {
     if (isExecuted(def.examId, executed, catalog)) continue;
     const cost = resolveSsnTariffEuro({
       examId: def.examId,
@@ -500,6 +511,16 @@ export function computeEconomySsnScore(params: {
     scoreImpact: 0,
   });
 
+  if (excludedProcedureEuro > 0) {
+    motivations.push({
+      id: "eco_procedures_excluded",
+      type: "neutral",
+      text: `Procedure invasive indicate (€${excludedProcedureEuro.toFixed(2)}) fuori dal bilancio: valutate in Clinica ed Esami`,
+      sourceRef: ECONOMY_RAG_REFS.nomenclatoreGeneric,
+      scoreImpact: 0,
+    });
+  }
+
   if (actualSpendEuro === 0 && idealSpendEuro === 0) {
     motivations.push({
       id: "eco_zero_zero",
@@ -516,7 +537,7 @@ export function computeEconomySsnScore(params: {
       type: "positive",
       text: `Prescrizioni virtuose: ${virtuous.length} (€${virtuousSpendEuro.toFixed(2)})`,
       sourceRef: ECONOMY_RAG_REFS.nomenclatore(virtuous[0]!.examId),
-      scoreImpact: Math.round((virtuous.length / Math.max(1, idealDefs.length || virtuous.length)) * 20),
+      scoreImpact: Math.round((virtuous.length / Math.max(1, budgetedDefs.length || virtuous.length)) * 20),
     });
   }
 
@@ -640,6 +661,7 @@ export function computeEconomySsnScore(params: {
     framework: "economy-ssn-hta",
     actualSpendEuro,
     examSpendEuro,
+    excludedProcedureEuro,
     medicationSpendEuro,
     idealSpendEuro,
     deltaSpendEuro,

@@ -1,9 +1,11 @@
+import { formatSourceTitle } from "@/lib/services/rag-relevance";
+import { clipText } from "@/lib/text/report-text";
 import type {
   LegalAuditResult,
   LegalComparativeRow,
   LegalFaultCategory,
 } from "@/lib/services/legal-audit-service";
-import { LEGAL_AUDIT_TECHNICAL_MARKER } from "@/lib/reports/legal-audit-marker";
+import { LEGAL_AUDIT_TECHNICAL_MARKER, LEGAL_AUDIT_UNAVAILABLE_TEXT } from "@/lib/reports/legal-audit-marker";
 
 export type FormattedLegalComparativeRow = {
   userAction: string;
@@ -65,15 +67,10 @@ function isLegalAuditResult(value: object): value is LegalAuditResult {
   return "overallVerdict" in value && "status" in value && "complianceScore" in value;
 }
 
-function clip(value: unknown, max: number): string {
-  const text = typeof value === "string" ? value.trim() : "";
-  return text.length > max ? text.slice(0, max) : text;
-}
-
 function normalizeCognitiveBiases(value: unknown): string[] | undefined {
   if (!Array.isArray(value)) return undefined;
   const items = value
-    .map((item) => clip(item, 300))
+    .map((item) => clipText(item, 300))
     .filter((item): item is string => Boolean(item))
     .slice(0, 5);
   return items.length > 0 ? items : undefined;
@@ -83,7 +80,7 @@ function normalizeGuidelineCitations(value: unknown): string[] {
   if (!Array.isArray(value)) return [];
   const items: string[] = [];
   for (const item of value) {
-    const text = clip(item, 280);
+    const text = clipText(typeof item === "string" ? formatSourceTitle(item) : "", 280);
     if (!text) continue;
     if (items.some((existing) => existing.toLowerCase() === text.toLowerCase())) continue;
     items.push(text);
@@ -107,10 +104,10 @@ function normalizeFaultCategory(value: unknown): LegalFaultCategory | undefined 
 
 function normalizeComparativeRow(row: Partial<LegalComparativeRow> | null | undefined): FormattedLegalComparativeRow | null {
   if (!row || typeof row !== "object") return null;
-  const userAction = clip(row.userAction, 400);
-  const requiredAction = clip(row.requiredAction, 400);
+  const userAction = clipText(row.userAction, 400);
+  const requiredAction = clipText(row.requiredAction, 400);
   if (!userAction && !requiredAction) return null;
-  const temporalRelevance = clip(
+  const temporalRelevance = clipText(
     "temporalRelevance" in row ? (row as { temporalRelevance?: unknown }).temporalRelevance : "",
     320,
   );
@@ -121,8 +118,8 @@ function normalizeComparativeRow(row: Partial<LegalComparativeRow> | null | unde
     userAction: userAction || "Non documentato.",
     requiredAction: requiredAction || "Obbligo normativo non esplicitato.",
     isProtected: Boolean(row.isProtected),
-    explanation: clip(row.explanation, 600) || "Nessuna spiegazione fornita.",
-    sourceQuote: clip(row.sourceQuote, 800),
+    explanation: clipText(row.explanation, 600) || "Nessuna spiegazione fornita.",
+    sourceQuote: clipText(row.sourceQuote, 800),
     ...(temporalRelevance ? { temporalRelevance } : {}),
     ...(faultCategory ? { faultCategory } : {}),
   };
@@ -158,10 +155,10 @@ function resolveExecutiveSummary(
   fallback: string,
 ): string {
   const fromAudit =
-    audit && "executiveSummary" in audit ? clip((audit as { executiveSummary?: unknown }).executiveSummary, 600) : "";
+    audit && "executiveSummary" in audit ? clipText((audit as { executiveSummary?: unknown }).executiveSummary, 600) : "";
   if (fromAudit) return fromAudit;
   const fromDto =
-    audit && "summaryText" in audit ? clip((audit as { summaryText?: unknown }).summaryText, 600) : "";
+    audit && "summaryText" in audit ? clipText((audit as { summaryText?: unknown }).summaryText, 600) : "";
   return fromDto || fallback;
 }
 
@@ -171,6 +168,7 @@ export function coerceLegalReportDto(
 ): FormattedLegalReportDTO | null {
   if (!input || typeof input !== "object") return null;
   if (isFormattedLegalReportDTO(input)) {
+    if (input.uncoveredAreas?.includes(LEGAL_AUDIT_TECHNICAL_MARKER)) return unavailableDto();
     const executiveSummary = resolveExecutiveSummary(input, input.summaryText);
     const cognitiveBiases = normalizeCognitiveBiases(input.cognitiveBiases);
     return {
@@ -195,9 +193,24 @@ export function legalCompliancePercentFromAudit(
   return Math.max(0, Math.min(100, n));
 }
 
+/** Perizia non riuscita: nessuna riga e nessun giudizio, anche per i report già salvati. */
+function unavailableDto(): FormattedLegalReportDTO {
+  return {
+    isEvaluated: false,
+    verdictBadge: { code: "NOT_EVALUABLE", label: "NON COMPLETATA", severity: "info" },
+    compliancePercentage: 0,
+    summaryText: LEGAL_AUDIT_UNAVAILABLE_TEXT,
+    executiveSummary: LEGAL_AUDIT_UNAVAILABLE_TEXT,
+    comparativeAnalysis: [],
+    uncoveredAreas: [LEGAL_AUDIT_TECHNICAL_MARKER],
+    guidelineCitations: [],
+  };
+}
+
 export function mapLegalAuditToDTO(
   legalAudit?: LegalAuditResult | LegacyLegalAudit | null,
 ): FormattedLegalReportDTO {
+  if (legalAudit?.uncoveredAreas?.includes(LEGAL_AUDIT_TECHNICAL_MARKER)) return unavailableDto();
   if (
     !legalAudit ||
     legalAudit.status === "NOT_EVALUABLE_NO_SOURCES" ||
@@ -210,9 +223,7 @@ export function mapLegalAuditToDTO(
       isEvaluated: false,
       verdictBadge: {
         code: "NOT_EVALUABLE",
-        label: legalAudit?.uncoveredAreas?.includes(LEGAL_AUDIT_TECHNICAL_MARKER)
-          ? "NON VALUTABILE (indisponibilità tecnica)"
-          : "NON VALUTABILE (Fonti non presenti per la specialità)",
+        label: "NON VALUTABILE (Fonti non presenti per la specialità)",
         severity: "info",
       },
       compliancePercentage: 0,

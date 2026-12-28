@@ -60,7 +60,7 @@ describe("hybrid pillar scoring", () => {
     assert.ok(kinds.includes("penalty"));
     assert.equal(scored.waterfall.clinical.some((step) => step.label === "Diagnosi errate"), true);
     assert.equal(scored.waterfall.clinical.some((step) => step.label === "Malus tempo"), true);
-    assert.equal(scored.scores.empathy, 60);
+    assert.equal(scored.scores.empathy, 74);
 
     const killed = composeHybridPillarScores({
       ...baseInput,

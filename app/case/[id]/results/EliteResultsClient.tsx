@@ -16,6 +16,7 @@ import type {
   ClinicalDeltaRow,
   CoachingFeedback,
   EconomicAnalysis,
+  EmpathyCoachingNotes,
 } from "@/lib/services/evaluation-report-types";
 import { cn } from "@/app/utils/cn";
 import { SafeLlmText } from "@/components/ui/safe-llm-content";
@@ -54,6 +55,10 @@ import {
   labPillarLabel,
 } from "@/lib/reports/lab-evaluation-labels";
 import { economyComment, examsComment, sumContributions } from "@/lib/reports/pillar-comments";
+import { buildCoachingDebrief } from "@/lib/reports/coaching-debrief";
+import { decodeHtmlEntities, dropSentences, shortSummary, stripMissingPrice } from "@/lib/text/report-text";
+import { LEGAL_AUDIT_UNAVAILABLE_TEXT } from "@/lib/reports/legal-audit-marker";
+import { RetryReportButton } from "@/components/report/RetryReportButton";
 import type { CriticalPillar } from "@/lib/services/simulation-grading";
 import {
   coerceLegalReportDto,
@@ -112,7 +117,10 @@ type EliteResultsClientProps = {
   /** Data di emissione salvata con il report (ISO). */
   completedAt?: string | null;
   /** Un audit critico non è riuscito: nessun voto finale. */
-  partial?: { failedPillars: CriticalPillar[]; labels: string[] } | null;
+  partial?: { failedPillars: CriticalPillar[]; labels: string[]; canRetry?: boolean } | null;
+  empathyCoaching?: EmpathyCoachingNotes | null;
+  /** Versione del motore che ha prodotto il report. */
+  engineVersion?: string | null;
   diagnosisVerdict?: { level: DiagnosisLevel | null; entered?: string; rationale?: string } | null;
 };
 
@@ -218,6 +226,9 @@ function resolvePillarInsight(
 ): string | null {
   // Esami ed Economia hanno due commenti distinti: il primo sulla scelta, il secondo sulla spesa.
   if (pillar.key === "prescribingAppropriateness" && auditNarratives.exams) return auditNarratives.exams;
+  if (pillar.key === "economicSustainability" && auditNarratives.economic && !ragAuthoritative) {
+    return auditNarratives.economic;
+  }
   if (ragAuthoritative) {
     if (pillar.key === "legalComplianceGelliBianco") {
       return coachingFeedback?.tutelaLegale?.trim() || null;
@@ -236,9 +247,6 @@ function resolvePillarInsight(
     }
     if (pillar.key === "clinicalAccuracy" && auditNarratives?.clinical) {
       return auditNarratives.clinical;
-    }
-    if (pillar.key === "economicSustainability" && auditNarratives?.economic) {
-      return auditNarratives.economic;
     }
   }
 
@@ -502,10 +510,32 @@ function Accordion({
   );
 }
 
+function euroAmount(value: number): string {
+  return `${value.toFixed(2).replace(".", ",")} €`;
+}
+
+function DebriefPart({ title, items }: { title: string; items: string[] }) {
+  if (items.length === 0) return null;
+  return (
+    <div>
+      <p className="text-[11px] font-bold text-[var(--aequan-brand-primary)]">{title}</p>
+      <ul className="mt-1 space-y-1 text-sm leading-relaxed text-[var(--aequan-text-primary)]">
+        {items.map((item) => (
+          <li key={item}>
+            <SafeLlmText as="span">{item}</SafeLlmText>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 function statusMeta(status: ClinicalDeltaRow["status"]) {
   switch (status) {
     case "MET":
       return { label: "Allineato", className: STATUS_WASH.safe };
+    case "PARTIAL":
+      return { label: "Parziale", className: STATUS_WASH.warn };
     case "DELAYED":
       return { label: "Ritardato", className: STATUS_WASH.warn };
     default:
@@ -548,6 +578,8 @@ export function EliteResultsClient({
   completedAt = null,
   partial = null,
   diagnosisVerdict = null,
+  empathyCoaching = null,
+  engineVersion = null,
 }: EliteResultsClientProps) {
   const [openPillar, setOpenPillar] = useState<string | null>(null);
   const legalDto = coerceLegalReportDto(legalReport);
@@ -559,6 +591,16 @@ export function EliteResultsClient({
     ? radarData.map((point) => ({ ...point, metric: labPillarLabel(point.key, point.metric) }))
     : radarData;
   const isPartial = partial !== null;
+  // I casi di laboratorio hanno pilastri diversi e conservano il proprio commento.
+  const debrief = isLab
+    ? []
+    : buildCoachingDebrief({
+        clinicalAudit: partial?.failedPillars.includes("clinical") ? null : clinicalAudit,
+        exams: clinicalMatrix?.diagnosticExams,
+        economicAnalysis,
+        economy: scoreBreakdown?.economy,
+        empathy: empathyCoaching,
+      });
   const unavailable = new Set(partial?.failedPillars ?? []);
   // Senza il verdetto sulla diagnosi la clinica non è completa.
   const isUnavailable = (key: string) =>
@@ -817,8 +859,13 @@ export function EliteResultsClient({
                 <p className="font-extrabold uppercase tracking-wider">Report parziale · nessun voto assegnato</p>
                 <p>
                   Non completato per un problema tecnico: {partial.labels.join(", ")}. I pilastri disponibili restano
-                  consultabili e questa simulazione non entra nelle medie.
+                  consultabili.{partial.canRetry ? " Finché non c'è un voto, questa simulazione non entra nelle medie." : ""}
                 </p>
+                {partial.canRetry && sessionId ? (
+                  <RetryReportButton reportId={sessionId} />
+                ) : (
+                  <p>Per ottenere un voto, ripeti la simulazione: questo report non conserva i dati per rivalutarla.</p>
+                )}
               </div>
             </div>
           </section>
@@ -932,22 +979,15 @@ export function EliteResultsClient({
                     {
                       clinical: clinicalNarrative,
                       exams: examsComment(clinicalMatrix?.diagnosticExams),
-                      economic: economicNarrative ?? economyComment(scoreBreakdown?.economy),
+                      economic: economyComment(scoreBreakdown?.economy) ?? economicNarrative,
                       legal: legalDto?.executiveSummary,
                     },
                     ragAuthoritative,
                   );
-                  const isTutela = pillar.key === "legalComplianceGelliBianco";
-                  const auditSummary = ragAuthoritative
-                    ? ""
-                    : isTutela
-                      ? legalDto?.executiveSummary?.trim()
-                      : pillar.key === "clinicalAccuracy"
-                        ? clinicalNarrative
-                        : pillar.key === "economicSustainability"
-                          ? economicNarrative
-                          : "";
                   const missing = isUnavailable(pillar.key);
+                  const shortInsight = missing
+                    ? "Valutazione non completata per un problema tecnico."
+                    : shortSummary(dropSentences(insight, (sentence) => /^Fonti:/.test(sentence)));
                   const flag = missing ? UNAVAILABLE_FLAG : pillarFlag(score);
                   const Icon = pillar.icon;
                   const labCopy = isLab ? labPillarCopy(pillar.key) : null;
@@ -984,15 +1024,9 @@ export function EliteResultsClient({
                             {labCopy.description}
                           </p>
                         ) : null}
-                        {auditSummary ? (
-                          <p className="mt-1.5 max-w-md text-sm leading-relaxed text-muted-foreground text-slate-600">
-                            <SafeLlmText as="span">{auditSummary}</SafeLlmText>
-                          </p>
-                        ) : insight ? (
-                          <p className="mt-1 max-w-sm text-[12px] leading-snug text-[var(--aequan-text-secondary)]">
-                            <SafeLlmText as="span" className="whitespace-pre-line">
-                              {insight}
-                            </SafeLlmText>
+                        {shortInsight ? (
+                          <p className="mt-1 max-w-md text-[13px] leading-snug text-[var(--aequan-text-secondary)]">
+                            <SafeLlmText as="span">{shortInsight}</SafeLlmText>
                           </p>
                         ) : null}
                         {pillar.key === "empathy" && appliedStressPenalty > 0 ? (
@@ -1151,7 +1185,16 @@ export function EliteResultsClient({
         </section>
 
         <section className="border-t border-[var(--aequan-border)]">
-          <LegalAuditSection legalReport={legalReport ?? legalDto} className="border-0" />
+          {unavailable.has("legal") ? (
+            <div className="px-5 py-5 sm:px-7">
+              <h2 className="text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--aequan-text-secondary)]">
+                Tutela legale
+              </h2>
+              <p className="mt-2 text-sm leading-relaxed text-[var(--aequan-text-primary)]">{LEGAL_AUDIT_UNAVAILABLE_TEXT}</p>
+            </div>
+          ) : (
+            <LegalAuditSection legalReport={legalReport ?? legalDto} className="border-0" />
+          )}
         </section>
 
         <section>
@@ -1198,7 +1241,7 @@ export function EliteResultsClient({
                         className="border border-[var(--aequan-border)] bg-[var(--aequan-border-subtle)] px-3.5 py-3"
                       >
                         <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
-                          <p className="text-[13px] font-semibold text-[var(--aequan-brand-primary)]">{row.protocolAction}</p>
+                          <p className="text-[13px] font-semibold text-[var(--aequan-brand-primary)]">{decodeHtmlEntities(row.protocolAction)}</p>
                           <span
                             className={cn(
                               "border px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider",
@@ -1240,12 +1283,16 @@ export function EliteResultsClient({
                       economicAnalysis.unnecessaryExpenses.map((item, i) => (
                         <div key={i} className="border border-[#FFC0CD] bg-[#FFEBEF] px-3 py-2.5">
                           <div className="flex justify-between gap-2 text-[13px]">
-                            <span className="font-medium text-[var(--aequan-brand-primary)]">{item.examName}</span>
-                            <span className="font-semibold tabular-nums text-[#E11D48]">
-                              €{item.cost.toFixed(0)}
-                            </span>
+                            <span className="font-medium text-[var(--aequan-brand-primary)]">{decodeHtmlEntities(item.examName)}</span>
+                            {item.cost > 0 ? (
+                              <span className="font-semibold tabular-nums text-[#E11D48]">{euroAmount(item.cost)}</span>
+                            ) : null}
                           </div>
-                          <p className="mt-1 text-[11px] leading-relaxed text-[var(--aequan-text-secondary)]">{item.reason}</p>
+                          {stripMissingPrice(decodeHtmlEntities(item.reason)) ? (
+                            <p className="mt-1 text-[11px] leading-relaxed text-[var(--aequan-text-secondary)]">
+                              {stripMissingPrice(decodeHtmlEntities(item.reason))}
+                            </p>
+                          ) : null}
                         </div>
                       ))
                     )}
@@ -1260,12 +1307,16 @@ export function EliteResultsClient({
                       economicAnalysis.missedRequiredExams.map((item, i) => (
                         <div key={i} className="border border-[#FFE08A] bg-[#FFF8E1] px-3 py-2.5">
                           <div className="flex justify-between gap-2 text-[13px]">
-                            <span className="font-medium text-[var(--aequan-brand-primary)]">{item.examName}</span>
-                            <span className="font-semibold tabular-nums text-[#D97706]">
-                              €{item.cost.toFixed(0)}
-                            </span>
+                            <span className="font-medium text-[var(--aequan-brand-primary)]">{decodeHtmlEntities(item.examName)}</span>
+                            {item.cost > 0 ? (
+                              <span className="font-semibold tabular-nums text-[#D97706]">{euroAmount(item.cost)}</span>
+                            ) : null}
                           </div>
-                          <p className="mt-1 text-[11px] leading-relaxed text-[var(--aequan-text-secondary)]">{item.reason}</p>
+                          {stripMissingPrice(decodeHtmlEntities(item.reason)) ? (
+                            <p className="mt-1 text-[11px] leading-relaxed text-[var(--aequan-text-secondary)]">
+                              {stripMissingPrice(decodeHtmlEntities(item.reason))}
+                            </p>
+                          ) : null}
                         </div>
                       ))
                     )}
@@ -1274,8 +1325,23 @@ export function EliteResultsClient({
               </Accordion>
             ) : null}
 
-            {coachingFeedback || clinicalNarrative || economicNarrative ? (
+            {debrief.length > 0 || coachingFeedback || clinicalNarrative || economicNarrative ? (
               <Accordion title="Coaching clinico" defaultOpen>
+                {debrief.length > 0 ? (
+                  <div className="space-y-3">
+                    {debrief.map((item) => (
+                      <section
+                        key={item.key}
+                        className="space-y-3 border border-[var(--aequan-border)] bg-[var(--aequan-border-subtle)] px-3.5 py-3"
+                      >
+                        <h3 className="text-[13px] font-bold text-[var(--aequan-brand-primary)]">{item.label}</h3>
+                        <DebriefPart title="Cosa è successo" items={item.whatHappened} />
+                        <DebriefPart title="Perché conta" items={item.whyItMatters} />
+                        <DebriefPart title="Cosa fare la prossima volta" items={item.nextTime} />
+                      </section>
+                    ))}
+                  </div>
+                ) : (
                 <dl className="space-y-3">
                   {COACH_ROWS.map(({ key, label }) => {
                     const text = ragAuthoritative
@@ -1307,6 +1373,7 @@ export function EliteResultsClient({
                     );
                   })}
                 </dl>
+                )}
               </Accordion>
             ) : null}
 
@@ -1360,7 +1427,7 @@ export function EliteResultsClient({
                     <p className="text-[11px] font-bold uppercase tracking-wide text-[var(--aequan-brand-primary)]">
                       Diagnosi / condizione di riferimento
                     </p>
-                    <p className="mt-1">{caseSolution.diagnosis}</p>
+                    <p className="mt-1">{decodeHtmlEntities(caseSolution.diagnosis)}</p>
                   </div>
                   {caseSolution.rationale ? (
                     <div>
@@ -1368,14 +1435,14 @@ export function EliteResultsClient({
                         Razionale e percorso gold standard
                       </p>
                       <SafeLlmText as="p" className="mt-1 whitespace-pre-line">
-                        {caseSolution.rationale}
+                        {decodeHtmlEntities(caseSolution.rationale)}
                       </SafeLlmText>
                     </div>
                   ) : null}
                   {caseSolution.goldSteps.length > 0 ? (
                     <ol className="list-decimal space-y-1 pl-5">
                       {caseSolution.goldSteps.map((step) => (
-                        <li key={step}>{step}</li>
+                        <li key={step}>{decodeHtmlEntities(step)}</li>
                       ))}
                     </ol>
                   ) : null}
@@ -1384,7 +1451,7 @@ export function EliteResultsClient({
                       <p className="text-[11px] font-bold uppercase tracking-wide text-[var(--aequan-brand-primary)]">
                         Esami chiave attesi
                       </p>
-                      <p className="mt-1">{caseSolution.keyExams.join(" · ")}</p>
+                      <p className="mt-1">{decodeHtmlEntities(caseSolution.keyExams.join(" · "))}</p>
                     </div>
                   ) : null}
                   {caseSolution.therapy ? (
@@ -1392,7 +1459,7 @@ export function EliteResultsClient({
                       <p className="text-[11px] font-bold uppercase tracking-wide text-[var(--aequan-brand-primary)]">
                         Condotta e terapia di riferimento
                       </p>
-                      <p className="mt-1">{caseSolution.therapy}</p>
+                      <p className="mt-1">{decodeHtmlEntities(caseSolution.therapy)}</p>
                     </div>
                   ) : null}
                   {caseSolution.legalReferences.length > 0 ? (
@@ -1430,6 +1497,7 @@ export function EliteResultsClient({
           </div>
           <footer className="border-t-4 border-[var(--aequan-brand-primary)] bg-[var(--aequan-ui-bg)] px-5 py-3 text-center text-[10px] font-semibold uppercase tracking-[0.18em] text-[var(--aequan-text-secondary)] sm:px-7">
             Fine referto
+            {engineVersion ? <span className="ml-2 font-mono normal-case tracking-normal">· motore {engineVersion}</span> : null}
           </footer>
         </section>
       </article>

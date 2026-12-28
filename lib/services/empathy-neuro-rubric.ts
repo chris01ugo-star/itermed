@@ -4,6 +4,9 @@
  * Il coaching cita solo frasi realmente presenti nel colloquio.
  */
 
+import { cueKind, emotionalCueSentence, hasEmotionalCue } from "@/lib/reports/emotional-cues";
+import { clipText } from "@/lib/text/report-text";
+
 export const EMPATHY_NEURO_AXES = [
   "Mentalizzazione e empatia cognitiva (mPFC/TPJ, modello ICE)",
   "Risonanza affettiva e regolazione (insula/dACC, affect labeling)",
@@ -20,23 +23,45 @@ TASSONOMIA NEURO-PSICOLOGICA (da applicare alle etichette, senza inventare punte
 5. URGENZA: una domanda anamnestica rapida in pronto soccorso NON è EMOTIONAL_BYPASS se il paziente non ha appena espresso un cue emotivo ignorato.
 `;
 
-const CUE_RE =
-  /\b(paura|spavent|ansia|angosc|piang|morir|grave|solo|abbandon|non ce la faccio|terrore|preoccup)\w*/i;
 const FORMULAIC_RE = /\b(stia tranquillo|stai tranquillo|andrà tutto bene|andra tutto bene|non si preoccupi|va tutto bene)\b/i;
 const VALIDATION_RE = /\b(capisco|la paura|vedo che|è comprensibile|e comprensibile|deve essere stato|questo la)\b/i;
 
 export type EmpathyCoaching = {
   strengths: string[];
   missed: string[];
+  /** Frasi alternative, una per occasione mancata e mai ripetute. */
+  suggestions: string[];
   trajectory: string;
   text: string;
 };
 
 function clipQuote(text: string, max = 120): string {
-  const tidy = text.replace(/\s+/g, " ").trim();
-  if (tidy.length <= max) return tidy;
-  return `${tidy.slice(0, max - 1).trim()}…`;
+  return clipText(text.replace(/\s+/g, " "), max);
 }
+
+/** Risposte possibili per emozione. L'ordine evita di ripetere la stessa frase su turni diversi. */
+const CONTINUERS: Record<ReturnType<typeof cueKind>, readonly string[]> = {
+  fear: [
+    "Capisco che questo la spaventi. Che cosa teme di più in questo momento?",
+    "È comprensibile avere paura con un dolore così. Le dico subito cosa stiamo facendo e perché.",
+  ],
+  anger: [
+    "Vedo quanto la fa arrabbiare, e voglio capire. Che cosa è andato storto prima di arrivare qui?",
+    "Ha ragione a pretendere una spiegazione: ripartiamo da quello che le è successo.",
+  ],
+  loneliness: [
+    "Affrontarlo da soli è pesante. C'è qualcuno che vuole che avvisiamo?",
+    "Non deve affrontarlo senza aiuto: resto qui e le spiego ogni passaggio.",
+  ],
+  sadness: [
+    "Si prenda un momento. Se le va, mi dica che cosa le pesa di più.",
+    "Vedo quanto le costa parlarne. Possiamo fermarci un attimo.",
+  ],
+  distress: [
+    "Vedo che sta soffrendo. Mi dica che cosa è più difficile da sopportare adesso.",
+    "Sono qui con lei: le tolgo il dolore e intanto le spiego cosa facciamo.",
+  ],
+};
 
 function sentences(text: string): string[] {
   return text
@@ -55,47 +80,47 @@ export function buildEmpathyNeuroCoaching(
   let captured = 0;
   let repairs = 0;
   let ruptureOpen = false;
+  const suggestions: string[] = [];
+  /** Un suggerimento per turno, mai ripetuto. */
+  const suggest = (cue: string) => {
+    const pool = [...CONTINUERS[cueKind(cue)], ...CONTINUERS.distress];
+    const phrase = pool.find((candidate) => !suggestions.includes(candidate));
+    if (phrase) suggestions.push(phrase);
+  };
 
   for (let index = 0; index < turns.length; index += 1) {
     const turn = turns[index];
     const content = typeof turn?.content === "string" ? turn.content.trim() : "";
     if (!content) continue;
-    if (turn.role === "assistant" && CUE_RE.test(content)) {
-      cues += 1;
-      const next = turns.slice(index + 1).find((item) => item.role === "user" && item.content?.trim());
-      const reply = next?.content?.trim() ?? "";
-      if (!reply) {
-        missed.push(
-          `Cue non raccolto («${clipQuote(content)}»): il medico non è tornato sul vissuto.`,
-        );
-        ruptureOpen = true;
-        continue;
-      }
-      if (FORMULAIC_RE.test(reply)) {
-        missed.push(
-          `Frase formulaica «${clipQuote(reply, 80)}» dopo «${clipQuote(content, 80)}». Meglio: «Capisco che ${clipQuote(content, 60).toLowerCase()} La spaventa. Restiamo su questo un momento, poi le dico cosa facciamo.»`,
-        );
-        ruptureOpen = true;
-        continue;
-      }
-      if (VALIDATION_RE.test(reply) || CUE_RE.test(reply)) {
-        captured += 1;
-        if (strengths.length < 2) {
-          const quote = sentences(reply)[0] ?? reply;
-          strengths.push(
-            `«${clipQuote(quote)}» — affect labeling: nominare il vissuto riduce l'attivazione dell'amigdala e tiene aperta l'alleanza.`,
-          );
-        }
-        if (ruptureOpen) repairs += 1;
-        ruptureOpen = false;
-        continue;
-      }
-      if (reply.length < 80 && !CUE_RE.test(content)) continue;
-      missed.push(
-        `Dopo «${clipQuote(content, 80)}» la risposta resta sul compito. Un continuer possibile: «Prima di proseguire: cosa la preoccupa di più in questo momento?».`,
-      );
+    if (turn.role !== "assistant" || !hasEmotionalCue(content)) continue;
+    const cue = emotionalCueSentence(content);
+    cues += 1;
+    const next = turns.slice(index + 1).find((item) => item.role === "user" && item.content?.trim());
+    const reply = next?.content?.trim() ?? "";
+    if (!reply) {
+      missed.push(`Il paziente ha detto «${clipQuote(cue)}» e il colloquio si è chiuso senza una risposta.`);
       ruptureOpen = true;
+      continue;
     }
+    if (FORMULAIC_RE.test(reply)) {
+      missed.push(`Dopo «${clipQuote(cue, 80)}» la risposta «${clipQuote(reply, 80)}» rassicura senza ascoltare.`);
+      suggest(cue);
+      ruptureOpen = true;
+      continue;
+    }
+    if (VALIDATION_RE.test(reply) || hasEmotionalCue(reply)) {
+      captured += 1;
+      if (strengths.length < 2) {
+        const quote = sentences(reply)[0] ?? reply;
+        strengths.push(`«${clipQuote(quote)}»: hai nominato il vissuto del paziente prima di proseguire.`);
+      }
+      if (ruptureOpen) repairs += 1;
+      ruptureOpen = false;
+      continue;
+    }
+    missed.push(`Dopo «${clipQuote(cue, 80)}» la risposta resta sul compito clinico.`);
+    suggest(cue);
+    ruptureOpen = true;
   }
 
   const doctorLines = turns
@@ -105,32 +130,32 @@ export function buildEmpathyNeuroCoaching(
     const anchored = doctorLines.find((line) => VALIDATION_RE.test(line) && !FORMULAIC_RE.test(line));
     if (anchored) {
       strengths.push(
-        `«${clipQuote(sentences(anchored)[0] ?? anchored)}» — registro ancorato al paziente, senza gergo opaco.`,
+        `«${clipQuote(sentences(anchored)[0] ?? anchored)}»: parole vicine al paziente, senza gergo.`,
       );
     }
   }
 
   const trajectory =
     doctorLines.length === 0
-      ? "Nessun turno del medico: alleanza non osservabile."
+      ? "Nessuna frase del medico: la relazione non è osservabile."
       : cues === 0
-        ? "Nessun cue emotivo esplicito. Le domande cliniche focalizzate non sono un bypass emotivo."
+        ? "Il paziente non ha espresso emozioni esplicite: le domande cliniche mirate sono adeguate."
         : repairs > 0
-          ? "Traiettoria con riparazione: dopo una fase tecnica il medico è tornato sul vissuto."
+          ? "Dopo una fase tecnica sei tornato sul vissuto del paziente: la relazione si è ricomposta."
           : captured > 0
-            ? "Alleanza tenuta: almeno un cue è stato nominato prima di tornare al compito."
-            : "Carico emotivo non raccolto: i cue sono stati chiusi da un terminator o da una formula.";
+            ? "Hai accolto almeno un'emozione prima di tornare alle domande cliniche."
+            : "Le emozioni espresse dal paziente non hanno ricevuto risposta.";
 
   const text = [
     strengths.length ? `Punti di forza: ${strengths.join(" ")}` : "",
     missed.length ? `Opportunità: ${missed.slice(0, 2).join(" ")}` : "",
+    suggestions.length ? `Potevi dire: ${suggestions.slice(0, 2).map((phrase) => `«${phrase}»`).join(" oppure ")}` : "",
     trajectory,
   ]
     .filter(Boolean)
-    .join(" ")
-    .slice(0, 900);
+    .join(" ");
 
-  return { strengths, missed, trajectory, text };
+  return { strengths, missed, suggestions, trajectory, text };
 }
 
 export function mergeEmpathyCoaching(params: {
@@ -142,5 +167,5 @@ export function mergeEmpathyCoaching(params: {
   const rag = params.ragFeedback?.trim() ?? "";
   if (!neuroText) return rag;
   if (!params.empathyChunksPresent || !rag) return neuroText;
-  return `${neuroText} Riferimento del pilastro empatia, senza sostituire le citazioni dei turni: ${rag}`.slice(0, 900);
+  return `${neuroText} ${rag}`;
 }

@@ -19,17 +19,20 @@ describe("communicationStressPenalty", () => {
     });
   });
 
-  it("subtracts 15 points from 50 through 79", () => {
-    assert.equal(communicationStressPenalty(50).stressPenalty, 15);
+  it("grows from 5 to 15 points between 50 and 79", () => {
+    assert.equal(communicationStressPenalty(50).stressPenalty, 5);
     assert.equal(communicationStressPenalty(79).criticalPatientStress, false);
     assert.equal(communicationStressPenalty(79).stressPenalty, 15);
+    for (let level = 1; level <= 100; level += 1) {
+      assert.ok(communicationStressPenalty(level).stressPenalty >= communicationStressPenalty(level - 1).stressPenalty);
+    }
   });
 
-  it("subtracts 30 points and flags critical stress from 80", () => {
+  it("subtracts 15 to 20 points and flags critical stress from 80", () => {
     const critical = communicationStressPenalty(80);
-    assert.equal(critical.stressPenalty, 30);
+    assert.equal(critical.stressPenalty, 15);
     assert.equal(critical.criticalPatientStress, true);
-    assert.equal(communicationStressPenalty(100).stressPenalty, 30);
+    assert.equal(communicationStressPenalty(100).stressPenalty, 20);
   });
 });
 
@@ -39,13 +42,13 @@ describe("computeBehavioralEmpathyScore stress", () => {
     const agitated = computeBehavioralEmpathyScore({ chatHistory: [], finalPatientStress: 65 });
     const critical = computeBehavioralEmpathyScore({ chatHistory: [], finalPatientStress: 90 });
 
-    assert.equal(agitated.score, Math.max(0, calm.score - 15));
-    assert.equal(agitated.breakdown.stressPenalty, 15);
+    assert.equal(agitated.score, Math.max(0, calm.score - 10));
+    assert.equal(agitated.breakdown.stressPenalty, 10);
     assert.equal(agitated.breakdown.finalStressLevel, 65);
     assert.equal(agitated.breakdown.criticalPatientStress, false);
 
-    assert.equal(critical.score, Math.max(0, calm.score - 30));
-    assert.equal(critical.breakdown.stressPenalty, 30);
+    assert.equal(critical.score, Math.max(0, calm.score - communicationStressPenalty(90).stressPenalty));
+    assert.equal(critical.breakdown.stressPenalty, communicationStressPenalty(90).stressPenalty);
     assert.equal(critical.breakdown.criticalPatientStress, true);
     assert.ok(critical.score >= 0);
   });

@@ -18,7 +18,11 @@ import {
   type AifaBand,
 } from "@/lib/medications/aifa-band";
 import {
-  ADMINISTRATION_ROUTES,
+  allowedRoutes,
+  isPosologyCompatible,
+  prescriptionConflict,
+} from "@/lib/medications/route-compatibility";
+import {
   formatSsnPrice,
   POSOLOGY_CUSTOM,
   POSOLOGY_PRESETS,
@@ -99,8 +103,36 @@ export function PrescriptionPad({
   const abortRef = useRef<AbortController | null>(null);
   const searchWrapRef = useRef<HTMLDivElement | null>(null);
   const prescribed = useMemo(() => new Set(alreadyPrescribedIds), [alreadyPrescribedIds]);
-  const canConfirm = Boolean(selected && posology.trim() && !busy);
+  const routes = selected ? allowedRoutes(selected.dosageForm) : [];
+  const posologyOptions = selected
+    ? POSOLOGY_PRESETS.filter((option) =>
+        isPosologyCompatible({ dosageForm: selected.dosageForm, route, posology: option }),
+      )
+    : [];
+  const conflict =
+    selected && posology.trim()
+      ? prescriptionConflict({ dosageForm: selected.dosageForm, route, posology })
+      : null;
+  const canConfirm = Boolean(selected && posology.trim() && !conflict && !busy);
   const selectedBand = selected ? resolveAifaBand(selected) : null;
+
+  /** Un nuovo farmaco o una nuova via azzerano la posologia scelta per la combinazione precedente. */
+  const selectMedication = (med: PrescriptionPadMedication) => {
+    setSelected(med);
+    setRoute(allowedRoutes(med.dosageForm)[0]!);
+    setPosologyPreset("");
+    setPosologyCustom("");
+  };
+
+  const selectRoute = (next: AdministrationRoute) => {
+    setRoute(next);
+    if (
+      selected &&
+      !isPosologyCompatible({ dosageForm: selected.dosageForm, route: next, posology: posologyPreset })
+    ) {
+      setPosologyPreset("");
+    }
+  };
 
   const search = useCallback(async (q: string) => {
     abortRef.current?.abort();
@@ -288,7 +320,7 @@ export function PrescriptionPad({
                         role="option"
                         aria-selected={false}
                         onClick={() => {
-                          setSelected(med);
+                          selectMedication(med);
                           setQuery(med.activeIngredient || med.commercialName);
                           setListOpen(false);
                         }}
@@ -377,10 +409,12 @@ export function PrescriptionPad({
               </span>
               <select
                 value={route}
-                onChange={(e) => setRoute(e.target.value as AdministrationRoute)}
+                disabled={!selected}
+                onChange={(e) => selectRoute(e.target.value as AdministrationRoute)}
                 className="h-11 w-full rounded-sm border border-slate-300 bg-[#FBF9F4] px-3 text-sm text-slate-800 outline-none focus:border-[#8B1E2D]/45 focus:ring-2 focus:ring-[#8B1E2D]/10"
               >
-                {ADMINISTRATION_ROUTES.map((value) => (
+                {selected ? null : <option value={route}>Seleziona prima il farmaco</option>}
+                {routes.map((value) => (
                   <option key={value} value={value}>
                     {ROUTE_LABELS[value]}
                   </option>
@@ -393,11 +427,12 @@ export function PrescriptionPad({
               </span>
               <select
                 value={posologyPreset}
+                disabled={!selected}
                 onChange={(e) => setPosologyPreset(e.target.value)}
                 className="h-11 w-full rounded-sm border border-slate-300 bg-[#FBF9F4] px-3 text-sm text-slate-800 outline-none focus:border-[#8B1E2D]/45 focus:ring-2 focus:ring-[#8B1E2D]/10"
               >
                 <option value="">Seleziona la posologia</option>
-                {POSOLOGY_PRESETS.map((option) => (
+                {posologyOptions.map((option) => (
                   <option key={option} value={option}>
                     {option}
                   </option>
@@ -418,6 +453,11 @@ export function PrescriptionPad({
                   className="h-11 w-full rounded-sm border border-slate-300 bg-[#FBF9F4] px-3 text-sm text-slate-800 outline-none placeholder:text-slate-400 focus:border-[#8B1E2D]/45 focus:ring-2 focus:ring-[#8B1E2D]/10"
                 />
               </label>
+            ) : null}
+            {conflict ? (
+              <p role="alert" className="text-[11px] leading-snug text-rose-700">
+                {conflict}
+              </p>
             ) : null}
           </div>
         </div>

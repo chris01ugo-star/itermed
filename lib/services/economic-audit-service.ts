@@ -2,7 +2,7 @@ import { z } from "zod";
 import { generateObject } from "ai";
 import { runAuditCall } from "@/lib/ai/audit-call";
 import { MODEL_GPT_6_LUNA, openAIObjectCall } from "@/lib/ai/models";
-import { asOpenAIStrictSchema } from "@/lib/ai/strict-schema";
+import { asReportSchema } from "@/lib/ai/strict-schema";
 
 export const EconomicAuditResultSchema = z.object({
   status: z.enum(["EVALUATED", "NOT_EVALUABLE"]),
@@ -17,7 +17,7 @@ export const EconomicAuditResultSchema = z.object({
     .string()
     .max(600)
     .describe(
-      "2-3 frasi su appropriatezza prescrittiva e sostenibilità: esami inutili, omissioni del Gold Path e scarto di spesa. Non inventare tariffe.",
+      "2-3 frasi complete sulla spesa: esami inutili, spreco in euro e scarto dal budget. Nessun punteggio, penalità o calcolo.",
     ),
   financialSummary: z.object({
     totalSpentEuro: z.number(),
@@ -55,7 +55,8 @@ REGOLE TASSATIVE:
 3. CLASSIFICA COME 'inappropriateExams' SOLO GLI ESAMI RIDONDANTI, PRECOCI O PRIVI DI QUALSIASI INDICAZIONE CLINICA.
 4. CLASSIFICA COME 'omittedEssentialExams' GLI ESAMI FONDAMENTALI DEL GOLD PATH CHE IL MEDICO NON HA PRESCRITTO.
 5. OGNI GIUDIZIO DI INAPPROPRIETÀ O OMISSIONE DEVE ESSERE MOTIVATO IN MODO SINTETICO E RIGOROSO.
-6. COMPILA executiveSummary CON 2-3 FRASI SU APPROPRIATEZZA PRESCRITTIVA E SOSTENIBILITÀ ECONOMICA, CITANDO OMISSIONI, ESAMI INUTILI E SCARTO RISPETTO AL GOLD PATH. NON INVENTARE TARIFFE E NON LIMITARTI A RIPETERE efficiencyScore.
+6. COMPILA executiveSummary CON 2-3 FRASI SU APPROPRIATEZZA PRESCRITTIVA E SOSTENIBILITÀ ECONOMICA, CITANDO OMISSIONI, ESAMI INUTILI E SCARTO RISPETTO AL GOLD PATH. NON INVENTARE TARIFFE. PARLA SOLO DI SPESA E SPRECO: LA DIAGNOSI E LA SCELTA CLINICA SONO VALUTATE ALTROVE.
+7. NEI TESTI SCRIVI FRASI BREVI E COMPLETE. NON SCRIVERE PUNTEGGI, PENALITÀ, TETTI O FORMULE, NON DIRE SE UNA PENALITÀ È STATA APPLICATA E NON COMMENTARE I DOCUMENTI RICEVUTI O MANCANTI. SE UN COSTO MANCA, NON MENZIONARLO.
 CALCOLO DEL PUNTEGGIO DI APPROPRIATEZZA ED EFFICIENZA (Parti da 100):
 - Pratica di palese Medicina Difensiva (esami costosi e inutili senza giustificazione clinica): -40 punti.
 - Prescrizione di esami ridondanti (es. TC e RM contemporaneamente senza motivo): -25 punti.
@@ -158,7 +159,7 @@ ${economicCorpus || "Nessuna linea guida specifica fornita. Valuta sulla base de
       abortSignal,
       system: ECONOMIC_AUDIT_SYSTEM_PROMPT,
       prompt: userPrompt,
-      schema: asOpenAIStrictSchema(EconomicAuditResultSchema),
+      schema: asReportSchema(EconomicAuditResultSchema),
     }),
   );
 

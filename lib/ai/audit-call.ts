@@ -6,7 +6,8 @@ const log = createLogger("audit-call");
 /** Tempo massimo per tentativo. Gli audit girano in parallelo dentro i 300 s della funzione. */
 export const AUDIT_TIMEOUT_MS = {
   diagnosis: 20_000,
-  legal: 60_000,
+  /** Due tentativi: 150 s in tutto, in parallelo agli altri audit. */
+  legal: 75_000,
   clinical: 60_000,
   economic: 45_000,
   relational: 45_000,

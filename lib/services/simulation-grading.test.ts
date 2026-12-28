@@ -37,6 +37,8 @@ describe("CAR-F01", () => {
   it("A: excellent care passes with a high grade", async () => {
     const result = await simulateProfile(CAR_F01_A);
     assert.ok(result.finalTotal >= 27, String(result.finalTotal));
+    // La coronarografia indicata (1.800 €) non pesa, nemmeno quando il voto viene ricalcolato.
+    assert.ok(result.scores.economy >= 90, `Economia ${result.scores.economy}`);
     assert.deepEqual(result.fatalErrors, []);
     assert.equal(result.failedByCap, false);
   });
@@ -152,6 +154,6 @@ describe("one source for the grade", () => {
     });
     const economy = economyComment({ totalCostEuro: 200, budgetEuro: 80, overPrescriptionWasteEuro: 120 });
     assert.equal(exams, "1 esame indicato richiesto. Mancano: troponina. Fuori dal percorso del caso: RM.");
-    assert.equal(economy, "Spesa di 200 € contro 80 € attesi. Spreco stimato: 120 €.");
+    assert.equal(economy, "Spesa di 200 € su un budget di 80 €: 120 € oltre il limite. Di questi, 120 € per esami non necessari.");
   });
 });

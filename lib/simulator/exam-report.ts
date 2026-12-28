@@ -1,3 +1,4 @@
+import { clipText } from "@/lib/text/report-text";
 import { z } from "zod";
 import { EXAM_CATALOG_STRUCTURE } from "@/lib/exam-catalog-structure";
 
@@ -250,11 +251,7 @@ export function readGeneratedExamReport(value: unknown): StoredExamReport | null
 
 function clipSummary(text: string): string {
   const clean = scrubPlayerReportText(text).replace(/\s+/g, " ").trim();
-  if (clean.length <= 420) return clean;
-  const slice = clean.slice(0, 420);
-  const lastStop = Math.max(slice.lastIndexOf(". "), slice.lastIndexOf("; "));
-  const cut = lastStop > 180 ? slice.slice(0, lastStop + 1) : slice.trimEnd();
-  return cut.replace(/[,:;]\s*$/, "").trim();
+  return clipText(clean, 420);
 }
 
 function composeFormattedText(report: {
@@ -425,7 +422,7 @@ export function enforceAuthoredAbnormalExamReport(
       title: params.examName.trim() || params.examId,
       category: params.category ?? report.category,
       isAbnormal: true,
-      summary: finding.slice(0, 420),
+      summary: clipText(finding, 420),
       parameters: report.parameters?.some((row) => row.flag !== "N") ? report.parameters : null,
       sections:
         (params.category ?? report.category) === "lab" || (params.category ?? report.category) === "ega"
@@ -452,5 +449,5 @@ export function formatGeneratedReportsForAudit(overrides: unknown): string {
   }
   const text = blocks.join("\n\n").trim();
   if (text.length <= 8000) return text;
-  return `${text.slice(0, 8000).trimEnd()}\n[...]`;
+  return `${clipText(text, 8000)}\n[...]`;
 }

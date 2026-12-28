@@ -3,6 +3,7 @@
  * when a citation is present. It cannot replace a score or lift a killer zero.
  */
 
+import type { RagPillarTrace } from "@/lib/reports/pillar-radar";
 import { applyEmergencySettingEmpathyPenalty } from "@/lib/reports/d-rime-engine";
 import {
   DIAGNOSIS_ATTEMPT_PENALTY_POINTS,
@@ -40,6 +41,9 @@ export const PARTIAL_DIAGNOSIS_PENALTY = 15;
 export const WRONG_DIAGNOSIS_CLINICAL_CAP = PILLAR_INSUFFICIENCY_THRESHOLD - 1;
 /** Paziente che non può parlare: la relazione con lui non è valutabile e non toglie punti. */
 export const NON_VERBAL_NEUTRAL_EMPATHY = 75;
+
+/** Visita asciutta ma corretta: poche parole di accoglienza non valgono come ostilità. */
+export const COURTEOUS_VISIT_EMPATHY_FLOOR = 35;
 
 /** Small, targeted physical-exam completeness nudge. Never a second exams score. */
 export function physicalExamAdjustment(maneuverCount: number): number {
@@ -155,6 +159,8 @@ export type HybridScoreInput = {
   finalStress: number | null;
   /** Paziente in arresto, incosciente o che non può parlare. */
   nonVerbal?: { reason: string; careDelivered: boolean; hostile: boolean } | null;
+  /** Colloquio svolto davvero, senza ordini paternalistici. */
+  courteousVisit?: boolean;
   emergency?: {
     chatHistory?: Array<{ role: string; content: string }> | null;
     initialPatientStress?: number | null;
@@ -409,6 +415,16 @@ export function composeHybridPillarScores(input: HybridScoreInput): {
         ? `Stress finale ${stress.finalStressLevel}: −${stress.stressPenalty}.`
         : "Stress sotto la soglia di penalità.",
   );
+  if (input.courteousVisit && empathy < COURTEOUS_VISIT_EMPATHY_FLOOR) {
+    empathy = pushStep(
+      empathySteps,
+      "Visita essenziale ma corretta",
+      empathy,
+      COURTEOUS_VISIT_EMPATHY_FLOOR,
+      "bonus",
+      `Colloquio svolto con rispetto: l'empatia non scende sotto ${COURTEOUS_VISIT_EMPATHY_FLOOR}/100.`,
+    );
+  }
   const emergency = applyEmergencySettingEmpathyPenalty({
     score: empathy,
     chatHistory: input.emergency?.chatHistory,
@@ -485,19 +501,16 @@ export function waterfallFinals(waterfall: ScoreWaterfall): DimensionScores {
   };
 }
 
-export function buildGuidelineEvidence(rag: {
-  sourceTitles?: string[];
-  clinica?: { feedback?: string };
-  legale?: { feedback?: string };
-  economia?: { feedback?: string };
-  empatia?: { feedback?: string };
-} | null): GuidelineEvidenceItem[] {
-  if (!rag) return [];
-  const sources = rag.sourceTitles ?? [];
+/** Un pilastro compare solo se il giudizio è fondato su una fonte pertinente. */
+export function buildGuidelineEvidence(
+  rag: RagPillarTrace | null,
+): GuidelineEvidenceItem[] {
+  if (!rag?.pillarSources) return [];
+  const { pillarSources } = rag;
   return [
-    { pillar: "Clinica", text: rag.clinica?.feedback ?? "", sources },
-    { pillar: "Tutela", text: rag.legale?.feedback ?? "", sources },
-    { pillar: "Economia", text: rag.economia?.feedback ?? "", sources },
-    { pillar: "Empatia", text: rag.empatia?.feedback ?? "", sources },
-  ].filter((item) => item.text.trim().length > 0);
+    { pillar: "Clinica", text: rag.clinica.feedback, sources: pillarSources.clinica },
+    { pillar: "Tutela", text: rag.legale.feedback, sources: pillarSources.legale },
+    { pillar: "Economia", text: rag.economia.feedback, sources: pillarSources.economia },
+    { pillar: "Empatia", text: rag.empatia.feedback, sources: pillarSources.empatia },
+  ].filter((item) => item.text.trim().length > 0 && item.sources.length > 0);
 }
