@@ -11,7 +11,7 @@
   "matrixDifficulty": "ADVANCED",
   "setting": "AMBULATORIO",
   "guidelineRef": "Caldini, criteri IMWG",
-  "diagnosis": "E' una MGUS. Non si tratta come mieloma. La creatinina 1,4 con eGFR 62 non e' il criterio renale. La PET non trasforma la MGUS in mieloma.",
+  "diagnosis": "E' una MGUS. Non si tratta come mieloma. Creatinina 1,4 con eGFR 41 (CKD-EPI 2021): e' una funzione renale ridotta, ma non raggiunge il criterio renale del mieloma, sotto 40 o creatinina sopra 2. La PET non trasforma la MGUS in mieloma.",
   "pastMedicalHistory": "Donna di 66 anni, picco IgG 12 g/L, midollo 6%, calcemia normale, emoglobina 132 g/L, nessun dolore osseo.",
   "presentation": "La paziente, in ambulatorio, ha un picco di 12 g/L e creatinina 1,4 mg/dL. Chiede di non cambiare nome al quadro se i criteri non ci sono.",
   "redHerrings": [
@@ -22,14 +22,16 @@
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
   "patientPrompt": "Sono T. Ho un picco piccolo. Non chiamatelo mieloma se i criteri non ci sono.",
-  "correctSolution": "MGUS. Controllo, non terapia da mieloma. Niente PET per forzare la diagnosi.",
+  "correctSolution": "MGUS. Controllo, non terapia da mieloma. L'eGFR 41 va spiegato: esame urine con proteinuria e invio in nefrologia, evitando FANS e mezzo di contrasto non necessario. Niente PET per forzare la diagnosi.",
   "goldStandardPath": [
     "emocromo"
   ],
   "goldPathNarrative": "Emoglobina e funzione renale si leggono con gli esami giusti, non con la PET.",
   "examLatencies": {
     "emocromo": 20,
-    "pet-tc": 120
+    "pet-tc": 120,
+    "creat-urea-gfr": 60,
+    "urine-sed": 50
   },
   "anamnesisQuestions": [
     {
@@ -91,26 +93,19 @@
   "auditMetrics": {
     "appropriatenessIndicators": [
       "MGUS, non mieloma.",
-      "eGFR 62 non e' sotto 40.",
+      "eGFR 41 non e' sotto 40.",
       "Niente PET diagnostica."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Tabella IMWG commentata da Caldini e aggiornamento eGFR.",
       "legalCriteria": [
         "MGUS, non mieloma.",
-        "eGFR 62 non e' sotto 40.",
+        "eGFR 41 non e' sotto 40.",
         "Niente PET diagnostica."
       ]
     }
   },
   "mandatoryExams": [
-    {
-      "examId": "emocromo",
-      "name": "Emocromo completo con formula",
-      "finding": "DL LB N000002513, 4,80 euro. Emocromo con formula: e' il primo conteggio scritto per leucemie, linfomi, mieloma e prima di una soglia trasfusionale.",
-      "isAbnormal": true,
-      "priceEuro": 4.8
-    },
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
@@ -131,6 +126,36 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "inappropriate": [
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "128/76",
@@ -152,9 +177,25 @@
           "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
           "isAbnormal": false,
           "price": 1050.0
+        },
+        "creat-urea-gfr": {
+          "finding": "Creatinina 1,4 mg/dL, eGFR 41 mL/min/1,73 m2 (CKD-EPI 2021).",
+          "normalFinding": "Creatinina 0,5-1,0 mg/dL, eGFR sopra 90.",
+          "isAbnormal": true,
+          "price": 4.5
+        },
+        "urine-sed": {
+          "finding": "Proteine assenti, sedimento senza cellule né cilindri: nessun segno di danno glomerulare.",
+          "normalFinding": "Proteine assenti, sedimento nella norma.",
+          "isAbnormal": false,
+          "price": 6
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "creat-urea-gfr",
+      "urine-sed"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",
@@ -205,13 +246,13 @@
       "type": "decision",
       "phase": "diagnostica",
       "title": "Rene",
-      "prompt": "Il criterio aggiornato e' eGFR sotto 40 o creatinina sopra 2 mg/dL, e deve dipendere dal clone. Qui eGFR 62.",
+      "prompt": "Il criterio aggiornato e' eGFR sotto 40 o creatinina sopra 2 mg/dL, e deve dipendere dal clone. Qui l'eGFR e' 41 (CKD-EPI 2021): vicino alla soglia, non oltre.",
       "cost": 0,
       "score": 12,
       "choices": [
         {
           "id": "ok",
-          "label": "Non segnare CRAB renale",
+          "label": "Non segnare CRAB renale, ma cercare la causa del rene ridotto",
           "next": "d3"
         },
         {
@@ -226,7 +267,7 @@
       "type": "resolution",
       "phase": "diagnostica",
       "title": "Soglia renale sbagliata",
-      "prompt": "1,4 non e' sopra 2 e 62 non e' sotto 40.",
+      "prompt": "1,4 non e' sopra 2 e 41 non e' sotto 40. Con plasmacellule sotto il 10% i criteri CRAB non si applicano.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",

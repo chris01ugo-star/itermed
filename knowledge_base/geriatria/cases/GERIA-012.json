@@ -138,6 +138,86 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "inappropriate": [
+        {
+          "id": "quetiapina",
+          "label": "Quetiapina",
+          "aliases": [
+            "quetiapina"
+          ]
+        },
+        {
+          "id": "donepezil",
+          "label": "Donepezil",
+          "aliases": [
+            "donepezil"
+          ]
+        },
+        {
+          "id": "diazepam",
+          "label": "Diazepam",
+          "aliases": [
+            "diazepam"
+          ]
+        },
+        {
+          "id": "lorazepam",
+          "label": "Lorazepam",
+          "aliases": [
+            "lorazepam"
+          ]
+        },
+        {
+          "id": "midazolam",
+          "label": "Midazolam",
+          "aliases": [
+            "midazolam"
+          ]
+        },
+        {
+          "id": "alprazolam",
+          "label": "Alprazolam",
+          "aliases": [
+            "alprazolam"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "aloperidolo",
+          "label": "Aloperidolo",
+          "aliases": [
+            "aloperidolo"
+          ]
+        },
+        {
+          "id": "olanzapina",
+          "label": "Olanzapina",
+          "aliases": [
+            "olanzapina"
+          ]
+        },
+        {
+          "id": "risperidone",
+          "label": "Risperidone",
+          "aliases": [
+            "risperidone"
+          ]
+        },
+        {
+          "id": "metoclopramide",
+          "label": "Metoclopramide",
+          "aliases": [
+            "metoclopramide"
+          ]
+        }
+      ]
+    },
     "context": "Ambulatorio, allucinazioni serali in Parkinson.",
     "vitals": {
       "heartRate": 76,

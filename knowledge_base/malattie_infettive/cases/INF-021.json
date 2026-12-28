@@ -11,8 +11,8 @@
   "matrixDifficulty": "INTERMEDIATE",
   "setting": "PRONTO_SOCCORSO",
   "guidelineRef": "Indicazioni operative, polmonite da aspirazione",
-  "diagnosis": "Aspirazione: ampicillina/sulbactam, oppure ceftriaxone più clindamicina o metronidazolo, oppure moxifloxacina. Non meropenem.",
-  "pastMedicalHistory": "Disfagia nota. Nessun ricovero recente, nessuna ESBL, nessuna neutropenia.",
+  "diagnosis": "Polmonite da aspirazione in paziente allergico all'ampicillina: ceftriaxone più clindamicina o metronidazolo. Non ampicillina/sulbactam, non meropenem.",
+  "pastMedicalHistory": "Disfagia nota. Nessun ricovero recente, nessuna ESBL, nessuna neutropenia. Allergia all'ampicillina: eruzione cutanea, reazione non severa. In passato ha tollerato il ceftriaxone. Radiografia del torace già refertata: nuovo infiltrato alla base destra.",
   "presentation": "Episodio di inalazione, poi febbre 38,3 e infiltrato. Parametri: PA 132/78, FC 100, FR 22, SpO2 94%.",
   "redHerrings": [
     "Il meropenem sembra coprire meglio gli anaerobi.",
@@ -21,13 +21,12 @@
   ],
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
-  "patientPrompt": "Sei C.E., 82 anni. Ti è andato di traverso il pasto e ora hai la febbre. Chiedi se serve l'antibiotico più forte.",
-  "correctSolution": "Ampicillina/sulbactam 3 g quattro volte al giorno, oppure ceftriaxone più clindamicina o metronidazolo, oppure moxifloxacina. Non il meropenem senza ESBL.",
+  "patientPrompt": "Sei C.E., 82 anni. Ti è andato di traverso il pasto e ora hai la febbre. Chiedi se serve l'antibiotico più forte. Se ti chiedono delle allergie, dici che l'ampicillina ti ha riempito di macchie e che un altro antibiotico per iniezione, il ceftriaxone, non ti ha dato problemi. Non lo dici se non te lo chiedono.",
+  "correctSolution": "Ceftriaxone 2 g al giorno più clindamicina 600 mg tre volte al giorno o metronidazolo 500 mg quattro volte al giorno. Ampicillina/sulbactam, prima riga dello schema, è vietata: è allergico all'ampicillina e ha già tollerato il ceftriaxone. Chiedere l'allergia prima di prescrivere. Non il meropenem senza ESBL.",
   "goldStandardPath": [
-    "rx-torace",
     "emocromo"
   ],
-  "goldPathNarrative": "1) Aspirazione, non CAP severa. 2) Ampicillina/sulbactam. 3) Alternativa ceftriaxone più clindamicina o metronidazolo. 4) Moxifloxacina è nell'elenco. 5) Niente meropenem. 6) Non lo schema MDRO senza fattori. 7) Passaggio all'orale quando è stabile.",
+  "goldPathNarrative": "1) Aspirazione, non CAP severa. 2) Allergia all'ampicillina: niente ampicillina/sulbactam. 3) Ceftriaxone più clindamicina o metronidazolo. 4) Moxifloxacina è nell'elenco, con prudenza. 5) Niente meropenem. 6) Non lo schema MDRO senza fattori. 7) Passaggio all'orale quando è stabile.",
   "examLatencies": {
     "rx-torace": 20,
     "emocromo": 15
@@ -52,6 +51,16 @@
         "giorni"
       ],
       "rationale": "La terapia già fatta cambia colture, spettro e durata."
+    },
+    {
+      "id": "aq-allergia",
+      "prompt": "È allergico a qualche antibiotico, che reazione ha avuto e quali ha tollerato?",
+      "critical": true,
+      "expectedKeywords": [
+        "allergia",
+        "ampicillina"
+      ],
+      "rationale": "L'allergia all'ampicillina esclude la prima riga dello schema."
     }
   ],
   "physicalExam": {
@@ -67,7 +76,8 @@
   "auditMetrics": {
     "appropriatenessIndicators": [
       "Il farmaco di prima scelta è quello nominato dal documento, non un carbapenemico di apertura.",
-      "L'esame si chiede solo se il documento lo indica per quel quadro."
+      "L'esame si chiede solo se il documento lo indica per quel quadro.",
+      "Allergia all'ampicillina chiesta prima di prescrivere."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Il percorso segue Indicazioni operative, polmonite da aspirazione. Lo scostamento è la scelta contraria alla raccomandazione citata nel nodo.",
@@ -78,13 +88,6 @@
     }
   },
   "mandatoryExams": [
-    {
-      "examId": "rx-torace",
-      "name": "rx-torace",
-      "finding": "Infiltrato comparso dopo l'inalazione. Nessun fattore MDRO.",
-      "isAbnormal": true,
-      "priceEuro": 0
-    },
     {
       "examId": "emocromo",
       "name": "Emocromo",
@@ -105,6 +108,77 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "ampicillina (penicilline)"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Ceftriaxone",
+          "anyOf": [
+            {
+              "id": "ceftriaxone",
+              "label": "Ceftriaxone",
+              "aliases": [
+                "ceftriaxone"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Copertura degli anaerobi",
+          "anyOf": [
+            {
+              "id": "clindamicina",
+              "label": "Clindamicina",
+              "aliases": [
+                "clindamicina"
+              ]
+            },
+            {
+              "id": "metronidazolo",
+              "label": "Metronidazolo",
+              "aliases": [
+                "metronidazolo"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "levofloxacina",
+          "label": "Levofloxacina",
+          "aliases": [
+            "levofloxacina"
+          ]
+        },
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "meropenem",
+          "label": "Meropenem",
+          "aliases": [
+            "meropenem"
+          ]
+        },
+        {
+          "id": "vancomicina",
+          "label": "Vancomicina",
+          "aliases": [
+            "vancomicina"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 100,
       "bloodPressure": "132/78",
@@ -132,6 +206,18 @@
         "result": "Lucido, orientato, collaborante.",
         "isPositive": false
       }
+    ],
+    "advancedExams": {
+      "values": {
+        "rx-torace": {
+          "finding": "Infiltrato comparso dopo l'inalazione. Nessun fattore MDRO.",
+          "isAbnormal": true,
+          "price": 25
+        }
+      }
+    },
+    "acceptableExams": [
+      "rx-torace"
     ]
   },
   "patientProfile": {
@@ -150,19 +236,19 @@
       "id": "d1",
       "type": "decision",
       "phase": "terapia",
-      "title": "Schema",
-      "prompt": "Qual è la prima riga scritta?",
+      "title": "Allergie prima dello schema",
+      "prompt": "La prima riga scritta è ampicillina/sulbactam. Cosa verifichi prima di prescriverla?",
       "cost": 0,
       "score": 14,
       "choices": [
         {
           "id": "d1-ok",
-          "label": "Ampicillina/sulbactam 3 g quattro volte al giorno",
+          "label": "Le allergie: è allergico all'ampicillina, quindi non la usi",
           "next": "d2"
         },
         {
           "id": "d1-w",
-          "label": "Meropenem 1 g ogni 8 ore",
+          "label": "Niente: passi a meropenem 1 g ogni 8 ore",
           "next": "res-eco-1"
         }
       ]
@@ -171,8 +257,8 @@
       "id": "d2",
       "type": "decision",
       "phase": "terapia",
-      "title": "Alternativa",
-      "prompt": "È allergico all'ampicillina in modo non severo e tollera il ceftriaxone. Alternativa?",
+      "title": "Schema",
+      "prompt": "La reazione all'ampicillina non era severa e ha tollerato il ceftriaxone. Quale schema?",
       "cost": 0,
       "score": 14,
       "choices": [
@@ -288,7 +374,7 @@
         },
         {
           "id": "d7-w",
-          "label": "Ampicillina/sulbactam anche senza polmonite",
+          "label": "Ceftriaxone e clindamicina anche senza polmonite",
           "next": "res-leg-7"
         }
       ]
@@ -297,7 +383,7 @@
       "id": "res-ok",
       "type": "resolution",
       "title": "Aspirazione senza carbapenemico",
-      "prompt": "Ampicillina/sulbactam o ceftriaxone più clindamicina o metronidazolo. Niente meropenem.",
+      "prompt": "Allergia all'ampicillina riconosciuta. Ceftriaxone più clindamicina o metronidazolo. Niente meropenem.",
       "cost": 0,
       "score": 100,
       "outcome": "positive"
@@ -306,7 +392,7 @@
       "id": "res-eco-1",
       "type": "resolution",
       "title": "Meropenem per l'aspirazione",
-      "prompt": "Indicazioni operative: aspirazione, ampicillina/sulbactam. Il carbapenemico è riservato agli ESBL. Comunicato AIFA sul Rapporto 2025: aumentano le prescrizioni ad ampio spettro, a più alto rischio di generare resistenze. La quota Access è 54,4%, sotto l'obiettivo europeo del 65%.",
+      "prompt": "Indicazioni operative: nell'aspirazione, con allergia all'ampicillina, ceftriaxone più clindamicina o metronidazolo. Il carbapenemico è riservato agli ESBL. Comunicato AIFA sul Rapporto 2025: aumentano le prescrizioni ad ampio spettro, a più alto rischio di generare resistenze. La quota Access è 54,4%, sotto l'obiettivo europeo del 65%.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",
@@ -316,7 +402,7 @@
       "id": "res-leg-2",
       "type": "resolution",
       "title": "Schema della CAP severa",
-      "prompt": "Indicazioni operative: alternativa ceftriaxone più clindamicina, oppure metronidazolo, oppure moxifloxacina. Lo schema con linezolid è quello della CAP severa o della HAP.",
+      "prompt": "Indicazioni operative: alternativa ceftriaxone più clindamicina, oppure metronidazolo, oppure moxifloxacina. La piperacillina è una penicillina e qui è vietata dall'allergia. Lo schema con linezolid è quello della CAP severa o della HAP.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",

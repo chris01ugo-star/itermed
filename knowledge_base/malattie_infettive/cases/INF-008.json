@@ -25,12 +25,15 @@
   "correctSolution": "Urinocoltura ed emocolture prima della dose. Cefotaxime 2 g ogni 8 ore o ceftriaxone 2 g ogni 24 ore. Imaging per escludere un'urgenza urologica, senza farne il motivo del rinvio se la sepsi non è il quadro. De-escalation a 48-72 ore. Sette giorni se la risposta endovena è buona.",
   "goldStandardPath": [
     "emocolture",
-    "emocromo"
+    "emocromo",
+    "urinocoltura"
   ],
   "goldPathNarrative": "1) Pielonefrite. 2) Colture prima della dose. 3) Cefalosporina di terza generazione. 4) Non lo schema delle anomalie. 5) Imaging senza rinviare la dose. 6) De-escalation. 7) Durata 7 giorni se risponde.",
   "examLatencies": {
     "emocolture": 20,
-    "emocromo": 15
+    "emocromo": 15,
+    "urinocoltura": 60,
+    "ecografia": 25
   },
   "anamnesisQuestions": [
     {
@@ -81,7 +84,7 @@
     {
       "examId": "emocolture",
       "name": "emocolture",
-      "finding": "Urinocoltura ed emocolture: Escherichia coli sensibile a ceftriaxone. Nessun fattore MDR in anamnesi. Prelievi prima della dose.",
+      "finding": "Emocolture: Escherichia coli sensibile a ceftriaxone. Nessun fattore MDR in anamnesi. Prelievi prima della dose.",
       "isAbnormal": true,
       "priceEuro": 25.95
     },
@@ -91,6 +94,12 @@
       "finding": "Hb 12,7 g/dL, leucociti 15.200/mmc, piastrine 270.000/mmc. Leucocitosi da pielonefrite.",
       "isAbnormal": true,
       "priceEuro": 4.8
+    },
+    {
+      "examId": "urinocoltura",
+      "name": "Urinocoltura con antibiogramma",
+      "finding": "Escherichia coli oltre 100.000 UFC/ml. Sensibile a ceftriaxone.",
+      "isAbnormal": true
     }
   ],
   "inappropriateExams": [
@@ -105,6 +114,79 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Cefalosporina di terza generazione",
+          "anyOf": [
+            {
+              "id": "ceftriaxone",
+              "label": "Ceftriaxone",
+              "aliases": [
+                "ceftriaxone"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "ringer-lattato",
+          "label": "Ringer lattato",
+          "aliases": [
+            "ringer lattato"
+          ]
+        },
+        {
+          "id": "sodio-cloruro-0-9",
+          "label": "Sodio cloruro 0,9%",
+          "aliases": [
+            "sodio cloruro 0,9%"
+          ]
+        },
+        {
+          "id": "ondansetron",
+          "label": "Ondansetron",
+          "aliases": [
+            "ondansetron"
+          ]
+        },
+        {
+          "id": "metoclopramide",
+          "label": "Metoclopramide",
+          "aliases": [
+            "metoclopramide"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "meropenem",
+          "label": "Meropenem",
+          "aliases": [
+            "meropenem"
+          ]
+        },
+        {
+          "id": "piperacillina-tazobactam",
+          "label": "Piperacillina/Tazobactam",
+          "aliases": [
+            "piperacillina/tazobactam"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 104,
       "bloodPressure": "118/70",
@@ -132,6 +214,25 @@
         "result": "Lucido, orientato, collaborante.",
         "isPositive": false
       }
+    ],
+    "advancedExams": {
+      "values": {
+        "urinocoltura": {
+          "finding": "Escherichia coli oltre 100.000 UFC/ml. Sensibile a ceftriaxone.",
+          "normalFinding": "Urinocoltura sterile o sotto 10.000 UFC/ml.",
+          "isAbnormal": true,
+          "price": 20
+        },
+        "ecografia": {
+          "finding": "Rene destro lievemente aumentato di volume. Nessuna idronefrosi, nessun calcolo, nessuna raccolta: non c'è un'urgenza urologica.",
+          "normalFinding": "Reni e vie escretrici nella norma, vescica regolare.",
+          "isAbnormal": true,
+          "price": 55
+        }
+      }
+    },
+    "acceptableExams": [
+      "ecografia"
     ]
   },
   "patientProfile": {

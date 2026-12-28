@@ -6,12 +6,12 @@
   "difficulty": "HARD",
   "specialty": "ematologia",
   "specialtyLabel": "Ematologia",
-  "condition": "Neoplasia mieloide con BCR::ABL1 e 15% di blasti",
+  "condition": "LMC con BCR::ABL1 e 15% di blasti, oltre la fase cronica",
   "frequencyCategory": "HIGH",
   "matrixDifficulty": "ADVANCED",
   "setting": "REPARTO",
   "guidelineRef": "ELN AML 2022; ELN CML 2025",
-  "diagnosis": "Quindici per cento di blasti non raggiunge il 20% richiesto per l'AML con BCR::ABL1. Si stadia come LMC, con morfologia e cariotipo sul midollo, non come AML da induzione.",
+  "diagnosis": "Quindici per cento di blasti non raggiunge il 20% richiesto per l'AML con BCR::ABL1, ma non e' una fase cronica: per i criteri ELN (15-29%) e' una LMC in fase accelerata. Si stadia con morfologia e cariotipo sul midollo, non come AML da induzione.",
   "pastMedicalHistory": "Uomo di 63 anni, BCR::ABL1 positivo, blasti midollari 15%, milza.",
   "presentation": "Propongono daunorubicina e citarabina da AML e midostaurin, piu' una PET.",
   "redHerrings": [
@@ -22,16 +22,19 @@
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
   "patientPrompt": "Sono G. Mi hanno trovato il Philadelphia e dei blasti. Non chiamatela leucemia acuta se la soglia non c'e'.",
-  "correctSolution": "Non diagnosticare l'AML. Completare la stadiazione della LMC. Non iniziare l'induzione dell'AML ne' il midostaurin su questa percentuale.",
+  "correctSolution": "Non diagnosticare l'AML. Completare la stadiazione della LMC: con il 15% di blasti e' malattia avanzata (fase accelerata per i criteri ELN), da discutere con un centro esperto per la scelta dell'inibitore e la valutazione del trapianto. Non iniziare l'induzione dell'AML ne' il midostaurin su questa percentuale.",
   "goldStandardPath": [
     "emocromo",
-    "pt-ptt-inr"
+    "pt-ptt-inr",
+    "biopsia"
   ],
-  "goldPathNarrative": "Emocromo e coagulazione. La diagnosi non e' la PET.",
+  "goldPathNarrative": "Emocromo, coagulazione e midollo con cariotipo. La diagnosi non e' la PET.",
   "examLatencies": {
     "emocromo": 20,
     "pt-ptt-inr": 20,
-    "pet-tc": 120
+    "pet-tc": 120,
+    "biopsia": 90,
+    "ngs-panel": 60
   },
   "anamnesisQuestions": [
     {
@@ -120,6 +123,12 @@
       "finding": "PT 4,80 euro e PTT 4,80 euro nel nomenclatore FASDAC 2026. Serve dove il testo chiede la coagulazione, non per dosare un DOAC.",
       "isAbnormal": false,
       "priceEuro": 4.8
+    },
+    {
+      "examId": "biopsia",
+      "name": "Biopsia osteomidollare con cariotipo",
+      "finding": "Midollo con 15% di blasti. Cariotipo con t(9;22) senza altre alterazioni.",
+      "isAbnormal": true
     }
   ],
   "inappropriateExams": [
@@ -134,6 +143,13 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "128/76",
@@ -160,9 +176,24 @@
           "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
           "isAbnormal": false,
           "price": 1050.0
+        },
+        "biopsia": {
+          "finding": "Midollo con 15% di blasti. Cariotipo con t(9;22) senza altre alterazioni.",
+          "normalFinding": "Midollo normocellulare, blasti sotto 5%, cariotipo normale.",
+          "isAbnormal": true,
+          "price": 180
+        },
+        "ngs-panel": {
+          "finding": "Trascritto BCR::ABL1 rilevato. Ricerca di mutazioni del dominio chinasico in corso.",
+          "normalFinding": "Nessuna alterazione molecolare rilevante.",
+          "isAbnormal": true,
+          "price": 1200
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "ngs-panel"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",
@@ -308,19 +339,19 @@
       "id": "d5",
       "type": "decision",
       "phase": "terapia",
-      "title": "Se e' fase cronica",
-      "prompt": "Con la fusione dimostrata e la fase cronica, la dose di partenza scritta dell'imatinib e' 400 mg al giorno.",
+      "title": "Non e' fase cronica",
+      "prompt": "Imatinib 400 mg al giorno e' la dose di partenza scritta per la fase cronica. Qui i blasti sono il 15%.",
       "cost": 0,
       "score": 12,
       "choices": [
         {
           "id": "ok",
-          "label": "Se la fase e' cronica, imatinib 400 mg",
+          "label": "Non copiare la dose della fase cronica: inibitore e dose si decidono con il centro esperto",
           "next": "d6"
         },
         {
           "id": "bad",
-          "label": "Imatinib 800 mg",
+          "label": "Imatinib 400 mg oggi, come in una fase cronica",
           "next": "res-5"
         }
       ]
@@ -329,8 +360,8 @@
       "id": "res-5",
       "type": "resolution",
       "phase": "terapia",
-      "title": "Dose non in scheda",
-      "prompt": "La scheda scrive 400 mg al giorno.",
+      "title": "Fase sbagliata",
+      "prompt": "Con il 15% di blasti la fase cronica non c'e': partire come se ci fosse sottostima la malattia.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",
@@ -404,19 +435,19 @@
       "id": "d8",
       "type": "decision",
       "phase": "anamnesi",
-      "title": "Mutazioni in fase cronica",
-      "prompt": "Alla diagnosi in fase cronica il test mutazionale di BCR::ABL1 non e' raccomandato.",
+      "title": "Mutazioni",
+      "prompt": "Alla diagnosi in fase cronica il test mutazionale di BCR::ABL1 non e' raccomandato. Qui la malattia e' avanzata.",
       "cost": 0,
       "score": 12,
       "choices": [
         {
           "id": "ok",
-          "label": "Non chiederlo se resta fase cronica",
+          "label": "Chiedere al centro se il test serve per scegliere l'inibitore",
           "next": "res-ok"
         },
         {
           "id": "bad",
-          "label": "Pannello mutazionale obbligatorio oggi",
+          "label": "Rinviare il midollo in attesa del pannello mutazionale",
           "next": "res-8"
         }
       ]
@@ -425,8 +456,8 @@
       "id": "res-8",
       "type": "resolution",
       "phase": "anamnesi",
-      "title": "Test non raccomandato",
-      "prompt": "Il testo lo riserva alla resistenza e alla fase blastica.",
+      "title": "Stadiazione ritardata",
+      "prompt": "Il pannello non sostituisce il midollo e non ne ritarda l'esecuzione.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",

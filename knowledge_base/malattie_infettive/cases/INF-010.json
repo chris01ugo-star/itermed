@@ -24,7 +24,6 @@
   "patientPrompt": "Sei C.V., 44 anni. La coltura è resistente. Stai bene, non hai febbre. Chiedi se devi andare in ospedale o se basta una compressa.",
   "correctSolution": "Terapia mirata, non grave: nitrofurantoina o fosfomicina, perché è E. coli. Non cefepime. Se nessuna opzione del documento è utilizzabile, allora valuti il ricovero. I dosaggi sono per funzione renale ed epatica conservate.",
   "goldStandardPath": [
-    "urinocoltura",
     "emocromo"
   ],
   "goldPathNarrative": "1) È mirata, non empirica. 2) Non è grave. 3) Nitrofurantoina o fosfomicina. 4) Non cefepime. 5) Seconda scelta solo se non è E. coli o se le prime non si possono usare. 6) Ricovero se nessuna opzione è praticabile. 7) Dosaggi per funzione conservata.",
@@ -79,13 +78,6 @@
   },
   "mandatoryExams": [
     {
-      "examId": "urinocoltura",
-      "name": "urinocoltura",
-      "finding": "E. coli resistente alle cefalosporine di terza generazione, sensibile a nitrofurantoina e fosfomicina.",
-      "isAbnormal": true,
-      "priceEuro": 12.91
-    },
-    {
       "examId": "emocromo",
       "name": "Emocromo",
       "finding": "Hb 13,0 g/dL, leucociti 7.900/mmc, piastrine 260.000/mmc. La resistenza si legge sull'antibiogramma.",
@@ -105,6 +97,36 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "inappropriate": [
+        {
+          "id": "meropenem",
+          "label": "Meropenem",
+          "aliases": [
+            "meropenem"
+          ]
+        },
+        {
+          "id": "ceftriaxone",
+          "label": "Ceftriaxone",
+          "aliases": [
+            "ceftriaxone"
+          ]
+        },
+        {
+          "id": "piperacillina-tazobactam",
+          "label": "Piperacillina/Tazobactam",
+          "aliases": [
+            "piperacillina/tazobactam"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 82,
       "bloodPressure": "116/74",
@@ -132,6 +154,18 @@
         "result": "Lucido, orientato, collaborante.",
         "isPositive": false
       }
+    ],
+    "advancedExams": {
+      "values": {
+        "urinocoltura": {
+          "finding": "E. coli resistente alle cefalosporine di terza generazione, sensibile a nitrofurantoina e fosfomicina.",
+          "isAbnormal": true,
+          "price": 20
+        }
+      }
+    },
+    "acceptableExams": [
+      "urinocoltura"
     ]
   },
   "patientProfile": {

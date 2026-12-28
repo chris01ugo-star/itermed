@@ -24,12 +24,14 @@
   "patientPrompt": "Sono P. Prendo tutte le compresse. Il numero non scende. Ditemi se questo e' gia' un fallimento scritto.",
   "correctSolution": "A 6 mesi, sopra il 10% confermato: sfavorevole, switch preferito, analisi di mutazione. Non restare sull'imatinib. Non fare la PET.",
   "goldStandardPath": [
-    "emocromo"
+    "emocromo",
+    "ngs-panel"
   ],
   "goldPathNarrative": "La decisione e' sulla tabella IS, non sull'imaging.",
   "examLatencies": {
     "emocromo": 20,
-    "pet-tc": 120
+    "pet-tc": 120,
+    "ngs-panel": 60
   },
   "anamnesisQuestions": [
     {
@@ -114,11 +116,10 @@
       "priceEuro": 4.8
     },
     {
-      "examId": "emocromo",
-      "name": "Emocromo completo con formula",
-      "finding": "DL LB N000002513, 4,80 euro. Emocromo con formula: e' il primo conteggio scritto per leucemie, linfomi, mieloma e prima di una soglia trasfusionale.",
-      "isAbnormal": true,
-      "priceEuro": 4.8
+      "examId": "ngs-panel",
+      "name": "Analisi di mutazione di BCR::ABL1",
+      "finding": "Ricerca di mutazioni del dominio chinasico di BCR::ABL1 in corso. Il nuovo inibitore si sceglie sul referto.",
+      "isAbnormal": true
     }
   ],
   "inappropriateExams": [
@@ -133,6 +134,13 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "128/76",
@@ -154,6 +162,12 @@
           "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
           "isAbnormal": false,
           "price": 1050.0
+        },
+        "ngs-panel": {
+          "finding": "Ricerca di mutazioni del dominio chinasico di BCR::ABL1 in corso. Il nuovo inibitore si sceglie sul referto.",
+          "normalFinding": "Nessuna alterazione molecolare rilevante.",
+          "isAbnormal": true,
+          "price": 1200
         }
       }
     }

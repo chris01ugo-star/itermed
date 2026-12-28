@@ -6,7 +6,7 @@
   "difficulty": "MEDIUM",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
-  "condition": "Cadute: sospendere il diazepam, piano multifattoriale, no TC seriale",
+  "condition": "Cadute: scalare e sospendere il diazepam, piano multifattoriale, no TC seriale",
   "frequencyCategory": "HIGH",
   "matrixDifficulty": "INTERMEDIATE",
   "setting": "PRONTO_SOCCORSO",
@@ -22,13 +22,13 @@
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 30,
   "patientPrompt": "ROLEPLAY. Sei A.R., 83 anni, lucida, dolorante alla fronte. Cadi spesso, prendi il diazepam ogni sera. Se ti chiedono di smetterlo hai paura di non dormire, ma ascolti se ti spiegano le cadute. Se propongono un'altra TAC o di legare il letto, dici che vuoi tornare a casa. Non nominare criteri.",
-  "correctSolution": "VMD, MMSE, sospensione del diazepam, piano cadute, niente seconda TC, niente contenzione, niente Aloperidolo 2 mg/ml gocce. La vitamina D non si aggiunge oggi senza criterio: cammina, vive a casa, e per una remineralizzazione serve prima il 25-OH.",
+  "correctSolution": "VMD, MMSE, riduzione graduale del diazepam fino alla sospensione, circa un quarto della dose ogni due settimane con controllo di insonnia e astinenza, piano cadute, niente seconda TC, niente contenzione, niente Aloperidolo 2 mg/ml gocce. La vitamina D non si aggiunge oggi senza criterio: cammina, vive a casa, e per una remineralizzazione serve prima il 25-OH.",
   "goldStandardPath": [
     "anamnesi-cadute",
     "valutazione-geriatrica",
     "mmse"
   ],
-  "goldPathNarrative": "Si conta le cadute e si trova il diazepam. VMD e MMSE mostrano una donna lucida a rischio. Si sospende la benzodiazepina a lunga emivita e si scrive il piano. La TC non si ripete. Non si prescrive Colecalciferolo (Vitamina D) 25.000 UI senza 25-OH.",
+  "goldPathNarrative": "Si conta le cadute e si trova il diazepam. VMD e MMSE mostrano una donna lucida a rischio. Si scala la benzodiazepina a lunga emivita fino a sospenderla, senza stop brusco, e si scrive il piano. La TC non si ripete. Non si prescrive Colecalciferolo (Vitamina D) 25.000 UI senza 25-OH.",
   "examLatencies": {
     "anamnesi-cadute": 10,
     "valutazione-geriatrica": 45,
@@ -93,7 +93,7 @@
       "TC non ripetuta. Vitamina D non prescritta fuori Nota 96."
     ],
     "gelliBiancoShield": {
-      "art5Adherence": "In cartella: tre cadute, diazepam sospeso, TC recente negativa, niente sponde abituali, niente seconda TC.",
+      "art5Adherence": "In cartella: tre cadute, diazepam in riduzione graduale, TC recente negativa, niente sponde abituali, niente seconda TC.",
       "legalCriteria": [
         "Procedura di prevenzione delle cadute applicata.",
         "Nessuna contenzione domiciliare di routine.",
@@ -138,6 +138,87 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "diazepam",
+          "label": "Diazepam",
+          "aliases": [
+            "diazepam"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "lorazepam",
+          "label": "Lorazepam",
+          "aliases": [
+            "lorazepam"
+          ]
+        },
+        {
+          "id": "midazolam",
+          "label": "Midazolam",
+          "aliases": [
+            "midazolam"
+          ]
+        },
+        {
+          "id": "alprazolam",
+          "label": "Alprazolam",
+          "aliases": [
+            "alprazolam"
+          ]
+        },
+        {
+          "id": "aloperidolo",
+          "label": "Aloperidolo",
+          "aliases": [
+            "aloperidolo"
+          ]
+        },
+        {
+          "id": "quetiapina",
+          "label": "Quetiapina",
+          "aliases": [
+            "quetiapina"
+          ]
+        },
+        {
+          "id": "olanzapina",
+          "label": "Olanzapina",
+          "aliases": [
+            "olanzapina"
+          ]
+        },
+        {
+          "id": "risperidone",
+          "label": "Risperidone",
+          "aliases": [
+            "risperidone"
+          ]
+        },
+        {
+          "id": "colecalciferolo",
+          "label": "Colecalciferolo",
+          "aliases": [
+            "colecalciferolo"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "context": "Pronto soccorso dopo l'ennesima caduta, TC già negativa.",
     "vitals": {
       "heartRate": 78,
@@ -231,7 +312,7 @@
       "choices": [
         {
           "id": "d1-ok",
-          "label": "La benzodiazepina a lunga emivita, da sospendere",
+          "label": "La benzodiazepina a lunga emivita, da scalare e sospendere",
           "next": "d2"
         },
         {
@@ -288,13 +369,13 @@
       "type": "decision",
       "phase": "terapia",
       "title": "Diazepam",
-      "prompt": "Emivita lunga, sedazione che può durare giorni, cadute e fratture. Cosa fai della sera?",
+      "prompt": "Emivita lunga, sedazione che può durare giorni, cadute e fratture. Lo prende ogni sera da anni. Cosa fai della sera?",
       "cost": 0,
       "score": 15,
       "choices": [
         {
           "id": "d4-ok",
-          "label": "Sospendere il diazepam e non sostituirlo con un'altra benzodiazepina a lunga emivita",
+          "label": "Scalare il diazepam fino a sospenderlo, senza stop brusco e senza un'altra benzodiazepina a lunga emivita",
           "next": "d5"
         },
         {
@@ -315,7 +396,7 @@
       "choices": [
         {
           "id": "d5-ok",
-          "label": "Non prescrivere Colecalciferolo (Vitamina D) 25.000 UI al posto della sospensione del diazepam",
+          "label": "Non prescrivere Colecalciferolo (Vitamina D) 25.000 UI al posto della riduzione del diazepam",
           "next": "d6"
         },
         {
@@ -357,7 +438,7 @@
       "choices": [
         {
           "id": "d7-ok",
-          "label": "Senza diazepam, con piano cadute, senza sponde abituali e senza neurolettico",
+          "label": "Con lo scalaggio del diazepam scritto, piano cadute, senza sponde abituali e senza neurolettico",
           "next": "res-ok"
         },
         {
@@ -371,7 +452,7 @@
       "id": "res-ok",
       "type": "resolution",
       "title": "Cadute affrontate sul farmaco",
-      "prompt": "Diazepam sospeso, piano scritto, TC non ripetuta, vitamina D non data fuori Nota 96.",
+      "prompt": "Diazepam in riduzione graduale fino alla sospensione, piano scritto, TC non ripetuta, vitamina D non data fuori Nota 96.",
       "cost": 40,
       "score": 100,
       "outcome": "positive"

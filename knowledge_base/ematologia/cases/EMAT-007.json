@@ -25,13 +25,15 @@
   "correctSolution": "Diagnosticare l'AML al 20%. Chiedere FLT3, IDH1, IDH2, NPM1 e i riarrangiamenti. Non iniziare midostaurin alla cieca. Non fare la PET come diagnosi.",
   "goldStandardPath": [
     "emocromo",
-    "pt-ptt-inr"
+    "pt-ptt-inr",
+    "ngs-panel"
   ],
   "goldPathNarrative": "Emocromo, coagulazione e genetica. Non la PET.",
   "examLatencies": {
     "emocromo": 20,
     "pt-ptt-inr": 20,
-    "pet-tc": 120
+    "pet-tc": 120,
+    "ngs-panel": 60
   },
   "anamnesisQuestions": [
     {
@@ -119,6 +121,12 @@
       "finding": "PT 4,80 euro e PTT 4,80 euro nel nomenclatore FASDAC 2026. Serve dove il testo chiede la coagulazione, non per dosare un DOAC.",
       "isAbnormal": false,
       "priceEuro": 4.8
+    },
+    {
+      "examId": "ngs-panel",
+      "name": "Genetica: FLT3, NPM1, IDH1, IDH2, riarrangiamenti",
+      "finding": "FLT3, NPM1, IDH1, IDH2 e riarrangiamenti in corso: FLT3 e NPM1 attesi in 3-5 giorni.",
+      "isAbnormal": true
     }
   ],
   "inappropriateExams": [
@@ -133,6 +141,13 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "128/76",
@@ -159,6 +174,12 @@
           "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
           "isAbnormal": false,
           "price": 1050.0
+        },
+        "ngs-panel": {
+          "finding": "FLT3, NPM1, IDH1, IDH2 e riarrangiamenti in corso: FLT3 e NPM1 attesi in 3-5 giorni.",
+          "normalFinding": "Nessuna alterazione molecolare rilevante.",
+          "isAbnormal": true,
+          "price": 1200
         }
       }
     }

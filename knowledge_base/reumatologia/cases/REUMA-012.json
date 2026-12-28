@@ -168,6 +168,47 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Metotrexato",
+          "anyOf": [
+            {
+              "id": "metotrexato",
+              "label": "Metotrexato",
+              "aliases": [
+                "metotrexato"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Acido folico",
+          "anyOf": [
+            {
+              "id": "acido-folico",
+              "label": "Acido folico",
+              "aliases": [
+                "acido folico"
+              ]
+            }
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "adalimumab",
+          "label": "Adalimumab",
+          "aliases": [
+            "adalimumab"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "context": "Ambulatorio. Controllo di metotrexato a quattro mesi.",
     "vitals": {
       "heartRate": 74,

@@ -140,6 +140,100 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Colchicina",
+          "anyOf": [
+            {
+              "id": "colchicina",
+              "label": "Colchicina",
+              "aliases": [
+                "colchicina"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        },
+        {
+          "id": "prednisone",
+          "label": "Prednisone",
+          "aliases": [
+            "prednisone"
+          ]
+        },
+        {
+          "id": "metilprednisolone",
+          "label": "Metilprednisolone",
+          "aliases": [
+            "metilprednisolone"
+          ]
+        },
+        {
+          "id": "pantoprazolo",
+          "label": "Pantoprazolo",
+          "aliases": [
+            "pantoprazolo"
+          ]
+        },
+        {
+          "id": "omeprazolo",
+          "label": "Omeprazolo",
+          "aliases": [
+            "omeprazolo"
+          ]
+        },
+        {
+          "id": "esomeprazolo",
+          "label": "Esomeprazolo",
+          "aliases": [
+            "esomeprazolo"
+          ]
+        },
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "allopurinolo",
+          "label": "Allopurinolo",
+          "aliases": [
+            "allopurinolo"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "context": "Pronto soccorso. Podagra recidivante dell'alluce destro.",
     "vitals": {
       "heartRate": 90,

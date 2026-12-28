@@ -12,7 +12,7 @@
   "setting": "REPARTO",
   "guidelineRef": "AIOM linfomi 2018; nomenclatore FASDAC 2026",
   "diagnosis": "Lo schema di riferimento e' R-CHOP ogni 21 giorni, 6-8 cicli. Non si preferisce il dose-dense ogni 14. A fine terapia la PET negativa e' Deauville 1-3. La TC encefalo non stadia questo linfoma senza sintomi neurologici.",
-  "pastMedicalHistory": "Donna di 66 anni, DLBCL nodale, avidita' FDG gia' nota, niente sintomi neurologici. Dolore in sede di massa.",
+  "pastMedicalHistory": "Donna di 66 anni, DLBCL nodale, istotipo FDG-avido, stadiazione non ancora eseguita, niente sintomi neurologici. Dolore in sede di massa.",
   "presentation": "La paziente, in reparto, ha una massa dolente. Chiede lo schema di cura scritto e non uno più frequente se non c'è un vantaggio.",
   "redHerrings": [
     "R-CHOP ogni 14 giorni come standard.",
@@ -22,12 +22,12 @@
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
   "patientPrompt": "Sono L. Ho una massa che fa male. Voglio lo schema scritto nelle linee guida, non uno piu' fitto se non vince.",
-  "correctSolution": "R-CHOP21 per 6-8 cicli. Risposta con FDG-PET e Deauville. Scrivere il dolore in cartella. Non la TC encefalo.",
+  "correctSolution": "PET di stadiazione, poi R-CHOP21 per 6-8 cicli. Risposta con FDG-PET e Deauville. Scrivere il dolore in cartella. Non la TC encefalo.",
   "goldStandardPath": [
     "emocromo",
     "pet-tc"
   ],
-  "goldPathNarrative": "Emocromo e PET di malattia avida. Non la TC encefalo.",
+  "goldPathNarrative": "Emocromo e PET di stadiazione, che serve da confronto per la risposta a fine terapia. Non la TC encefalo.",
   "examLatencies": {
     "emocromo": 20,
     "pet-tc": 120,
@@ -123,7 +123,7 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC di risposta",
-      "finding": "Nel linfoma FDG-avido la risposta si legge con FDG-PET e Deauville. Tariffa FASDAC della PET TC total body senza contrasto: 1.050,00 euro. Qui l'esame e' quello scritto, non uno spreco.",
+      "finding": "PET-TC di stadiazione: captazione intensa dei linfonodi laterocervicali e mediastinici, Deauville 5. Nessuna sede extranodale. E' il confronto per leggere la risposta a fine terapia.",
       "isAbnormal": true,
       "priceEuro": 1050.0
     }
@@ -140,6 +140,50 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "prednisone",
+          "label": "Prednisone",
+          "aliases": [
+            "prednisone"
+          ]
+        },
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "morfina",
+          "label": "Morfina",
+          "aliases": [
+            "morfina"
+          ]
+        },
+        {
+          "id": "fentanil",
+          "label": "Fentanil",
+          "aliases": [
+            "fentanil"
+          ]
+        },
+        {
+          "id": "tramadolo",
+          "label": "Tramadolo",
+          "aliases": [
+            "tramadolo"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "128/76",
@@ -158,7 +202,7 @@
           "price": 4.8
         },
         "pet-tc": {
-          "finding": "Nel linfoma FDG-avido la risposta si legge con FDG-PET e Deauville. Tariffa FASDAC della PET TC total body senza contrasto: 1.050,00 euro. Qui l'esame e' quello scritto, non uno spreco.",
+          "finding": "PET-TC di stadiazione: captazione intensa dei linfonodi laterocervicali e mediastinici, Deauville 5. Nessuna sede extranodale. E' il confronto per leggere la risposta a fine terapia.",
           "isAbnormal": true,
           "price": 1050.0
         },

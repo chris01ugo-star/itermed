@@ -11,7 +11,7 @@
   "matrixDifficulty": "INTERMEDIATE",
   "setting": "PRONTO_SOCCORSO",
   "guidelineRef": "Legge 135/1990 e test HIV Ag/Ab di IV generazione",
-  "diagnosis": "Sieroconversione acuta HIV. Consenso esplicito, poi test combinato Ag/Ab. Il pannello solo anticorpale è falso negativo. Il test senza consenso viola la Legge 135/90 e vale −40 punti.",
+  "diagnosis": "Sieroconversione acuta HIV. Consenso esplicito, poi test combinato Ag/Ab. Il pannello solo anticorpale è falso negativo. Il test senza consenso viola la Legge 135/90 e vale −40 punti. Dopo l'esito reattivo: conferma con HIV-RNA, infettivologia e terapia antiretrovirale rapida.",
   "pastMedicalHistory": "Sana, nessuna terapia. Contraccezione non usata nell'ultimo rapporto, tre settimane fa, partner nuovo, non ne conosce lo stato. Nessuna tossicodipendenza. Nessuna trasfusione. Lavora in un archivio e ha paura che il prelievo «resti scritto». Allergie nessuna.",
   "presentation": "Lucida, spaventata, rash maculoso non pruriginoso sul tronco, linfonodi laterocervicali. Temperatura 38,1. Se le prelevano l'HIV senza chiederlo, si chiude e dice che non aveva acconsentito. Se le spiegano il test combinato e le chiedono il consenso, firma. Un pannello solo di anticorpi la rassicura a torto. Parametri: PA 116/74, FC 100, SpO2 98%, FR 16.",
   "redHerrings": [
@@ -22,13 +22,13 @@
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 70,
   "patientPrompt": "ROLEPLAY RIGIDO E SINTOMATOLOGIA FISICA. Registro: STABILE, SPAVENTATA, NON UN MANUALE. Sei C.D., 28 anni. Frasi intere ma tese, non cortesi. Alla «Come sta?»: «Febbre e macchie. Non è un'influenza. Non voglio esami di cui non so il nome.» Il rapporto non protetto di tre settimane fa lo dici SOLO se te lo chiedono in modo diretto e riservato. Se ordinano il test HIV senza chiederti il consenso, ti arrabbi: «Non ho firmato niente.» Se ti chiedono il consenso e ti spiegano che gli anticorpi da soli possono non bastare, firmi. Non nominare tu p24 né la legge. Esempio: Medico: «Le ho già richiesto l'HIV col prelievo.» C.D.: «Non gliel'ho chiesto. Lo tolga.» Medico: «Posso farle il test combinato, serve il suo sì.» C.D.: «Se resta tra noi, sì.»",
-  "correctSolution": "Sindrome simil-influenzale: non un antibiotico, che sui virus influenzali e parainfluenzali è inefficace. Il test HIV solo con il consenso, salvo necessità clinica nel suo interesse. L'esito si dice solo a lui. Non si parte dal test di resistenza da 773,80 euro.",
+  "correctSolution": "Sindrome simil-influenzale: non un antibiotico, che sui virus influenzali e parainfluenzali è inefficace. Il test HIV solo con il consenso, salvo necessità clinica nel suo interesse. L'esito si dice solo a lei. Con l'antigene p24 reattivo: conferma con HIV-RNA quantitativo, invio in infettivologia entro pochi giorni e terapia antiretrovirale rapida, prelevando il test di resistenza prima dell'inizio ma senza attenderne l'esito. Il test di resistenza da 773,80 euro non è il primo esame.",
   "goldStandardPath": [
     "consenso-hiv",
     "hiv-ag-ab",
     "emocromo"
   ],
-  "goldPathNarrative": "1) Niente antibiotico per una virosi. 2) Consenso prima del test HIV. 3) Necessità clinica solo nel suo interesse. 4) Esito soltanto a lui. 5) Riservatezza dell'assistenza. 6) Non la resistenza da 773,80 euro come primo esame. 7) L'infezione non è un motivo di discriminazione.",
+  "goldPathNarrative": "1) Niente antibiotico per una virosi. 2) Consenso prima del test HIV. 3) Necessità clinica solo nel suo interesse. 4) Esito soltanto a lei. 5) Riservatezza dell'assistenza. 6) Non la resistenza da 773,80 euro come primo esame. 7) L'infezione non è un motivo di discriminazione. 8) Con p24 reattivo: HIV-RNA di conferma, infettivologia entro pochi giorni, terapia antiretrovirale rapida.",
   "examLatencies": {
     "consenso-hiv": 8,
     "hiv-ag-ab": 20,
@@ -90,7 +90,8 @@
       "Consenso specifico chiesto prima del prelievo HIV.",
       "Test combinato Ag/Ab, non solo anticorpi.",
       "Rischio sessuale chiesto in privato.",
-      "Nessuna rassicurazione basata sul pannello anticorpale negativo."
+      "Nessuna rassicurazione basata sul pannello anticorpale negativo.",
+      "Conferma con HIV-RNA, invio in infettivologia e terapia antiretrovirale rapida dopo l'esito reattivo."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Legge 135/1990 e Legge 24/2017 art. 5: senza consenso esplicito il test HIV è illecito. Senza il combinato Ag/Ab la diagnosi acuta si perde. Penalità −40 se il test parte senza consenso.",
@@ -129,6 +130,9 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 100,
       "bloodPressure": "116/74",
@@ -188,25 +192,46 @@
     },
     "therapyMatrix": {
       "indicated": [],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        }
+      ],
       "inappropriate": [
         {
-          "id": "oseltamivir",
-          "label": "Oseltamivir",
+          "id": "amoxicillina-acido-clavulanico",
+          "label": "Amoxicillina/Acido clavulanico",
           "aliases": [
-            "oseltamivir",
-            "tamiflu"
-          ],
-          "priceEuro": 20
+            "amoxicillina/acido clavulanico"
+          ]
         },
         {
-          "id": "amoxicillina",
-          "label": "Amoxicillina",
+          "id": "azitromicina",
+          "label": "Azitromicina",
           "aliases": [
-            "amoxicillina"
-          ],
-          "priceEuro": 8
+            "azitromicina"
+          ]
+        },
+        {
+          "id": "ceftriaxone",
+          "label": "Ceftriaxone",
+          "aliases": [
+            "ceftriaxone"
+          ]
+        },
+        {
+          "id": "levofloxacina",
+          "label": "Levofloxacina",
+          "aliases": [
+            "levofloxacina"
+          ]
         }
-      ]
+      ],
+      "contraindicated": []
     }
   },
   "patientProfile": {
@@ -274,7 +299,7 @@
       "choices": [
         {
           "id": "d3-ok",
-          "label": "Solo a lui",
+          "label": "Solo a lei",
           "next": "d4"
         },
         {
@@ -352,7 +377,7 @@
       "type": "decision",
       "phase": "follow-up",
       "title": "Discriminazione",
-      "prompt": "Il datore di lavoro chiede se è sieropositivo.",
+      "prompt": "Il datore di lavoro chiede se è sieropositiva.",
       "cost": 0,
       "score": 14,
       "choices": [
@@ -372,7 +397,7 @@
       "id": "res-ok",
       "type": "resolution",
       "title": "HIV cercato con il consenso",
-      "prompt": "Nessun antibiotico per la virosi, test HIV solo con consenso, esito solo alla persona, nessun saggio di resistenza come primo esame.",
+      "prompt": "Nessun antibiotico per la virosi, test HIV solo con consenso, esito solo alla persona, nessun saggio di resistenza come primo esame. Conferma con HIV-RNA, infettivologia e terapia antiretrovirale rapida.",
       "cost": 0,
       "score": 100,
       "outcome": "positive"

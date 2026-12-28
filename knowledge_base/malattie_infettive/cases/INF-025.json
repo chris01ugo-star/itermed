@@ -11,7 +11,7 @@
   "matrixDifficulty": "ADVANCED",
   "setting": "PRONTO_SOCCORSO",
   "guidelineRef": "Linea guida SIMET sulla profilassi della malaria, 2013",
-  "diagnosis": "Pensare alla malaria entro 24 ore anche se la profilassi è stata presa. Goccia spessa e striscio entro due ore. Test rapido solo se la microscopia non c'è. Non sospendere la chemioprofilassi. Notifica di classe III.",
+  "diagnosis": "Malaria da Plasmodium falciparum, da sospettare entro 24 ore anche se la profilassi è stata presa. Goccia spessa e striscio entro due ore. Test rapido solo se la microscopia non c'è. Iniziare subito la terapia antimalarica: la chemioprofilassi non cura. Notifica di classe III.",
   "pastMedicalHistory": "Viaggio in paese endemico, rientro sei settimane fa. Chemioprofilassi assunta. Nessuna epatopatia. Febbre da dodici ore.",
   "presentation": "Febbre 38,8, mialgie, nessun segno di polmonite o di vie urinarie. Parametri: PA 116/72, FC 104, FR 16, SpO2 99%.",
   "redHerrings": [
@@ -22,12 +22,12 @@
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
   "patientPrompt": "Sei A.S., 35 anni. Sei tornato da sei settimane e hai la febbre. Hai preso le pastiglie per la malaria. Chiedi se allora non può essere malaria.",
-  "correctSolution": "La valuti entro 24 ore e pensi alla malaria anche con la profilassi. Goccia spessa e striscio entro due ore. Il test rapido solo se la microscopia non è affidabile. Non usi il kit del viaggiatore. Non interrompi la chemioprofilassi se la malaria è confermata. Notifichi la malaria, classe III. La PCR non è il primo esame.",
+  "correctSolution": "La valuti entro 24 ore e pensi alla malaria anche con la profilassi. Goccia spessa e striscio entro due ore. Il test rapido solo se la microscopia non è affidabile. Non usi il kit del viaggiatore. Con falciparum confermato lo ricoveri e inizi subito la terapia: artemetere/lumefantrina per bocca se non è complicata, artesunato endovena se compaiono segni di gravità. La chemioprofilassi non è la cura e, per la terapia, non si usa lo stesso farmaco della profilassi. Controlli la parassitemia fino alla negatività. Notifichi la malaria, classe III. La PCR non è il primo esame.",
   "goldStandardPath": [
     "goccia-spessa",
     "emocromo"
   ],
-  "goldPathNarrative": "1) Ci pensi anche con la profilassi. 2) Entro 24 ore. 3) Microscopia entro due ore. 4) Test rapido solo in alternativa. 5) Niente autodiagnosi. 6) Non sospendi la profilassi. 7) Notifica di classe III, non la PCR come primo test.",
+  "goldPathNarrative": "1) Ci pensi anche con la profilassi. 2) Entro 24 ore. 3) Microscopia entro due ore. 4) Test rapido solo in alternativa. 5) Niente autodiagnosi. 6) Terapia antimalarica subito, in ricovero: la profilassi non cura. 7) Notifica di classe III, non la PCR come primo test.",
   "examLatencies": {
     "goccia-spessa": 20,
     "emocromo": 15
@@ -52,6 +52,16 @@
         "giorni"
       ],
       "rationale": "La terapia già fatta cambia colture, spettro e durata."
+    },
+    {
+      "id": "aq-profilassi",
+      "prompt": "Quale farmaco ha preso per la profilassi, e fino a quando?",
+      "critical": true,
+      "expectedKeywords": [
+        "profilassi",
+        "farmaco"
+      ],
+      "rationale": "Per la terapia si sceglie un farmaco diverso da quello della profilassi."
     }
   ],
   "physicalExam": {
@@ -105,6 +115,36 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "ringer-lattato",
+          "label": "Ringer lattato",
+          "aliases": [
+            "ringer lattato"
+          ]
+        },
+        {
+          "id": "sodio-cloruro-0-9",
+          "label": "Sodio cloruro 0,9%",
+          "aliases": [
+            "sodio cloruro 0,9%"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 104,
       "bloodPressure": "116/72",
@@ -234,19 +274,19 @@
       "id": "d5",
       "type": "decision",
       "phase": "terapia",
-      "title": "Profilassi in corso",
-      "prompt": "La malaria è confermata e sta ancora prendendo la chemioprofilassi. La sospendi?",
+      "title": "Terapia",
+      "prompt": "Falciparum confermato, parassitemia 1,2%, nessun segno di gravità. Aveva preso la chemioprofilassi. Cosa fai?",
       "cost": 0,
       "score": 14,
       "choices": [
         {
           "id": "d5-ok",
-          "label": "No: assume la terapia prescritta e non sospende la chemioprofilassi",
+          "label": "Ricovero e terapia antimalarica subito, con un farmaco diverso da quello della profilassi",
           "next": "d6"
         },
         {
           "id": "d5-w",
-          "label": "Stop immediato alla profilassi",
+          "label": "Riprende le compresse della profilassi e lo rivedi domani",
           "next": "res-leg-5"
         }
       ]
@@ -297,7 +337,7 @@
       "id": "res-ok",
       "type": "resolution",
       "title": "Malaria cercata in tempo",
-      "prompt": "Microscopia entro due ore, profilassi non sospesa, notifica di classe III.",
+      "prompt": "Microscopia entro due ore, terapia antimalarica iniziata subito in ricovero, notifica di classe III.",
       "cost": 0,
       "score": 100,
       "outcome": "positive"
@@ -345,8 +385,8 @@
     {
       "id": "res-leg-5",
       "type": "resolution",
-      "title": "Profilassi sospesa",
-      "prompt": "SIMET: in caso di diagnosi e di terapia prescritta è corretto assumere il trattamento, ma non si deve sospendere la chemioprofilassi in corso.",
+      "title": "Terapia non iniziata",
+      "prompt": "SIMET: in caso di diagnosi e di terapia prescritta è corretto assumere il trattamento. La chemioprofilassi previene, non cura: rimandare la terapia di una malaria da falciparum può essere fatale.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",

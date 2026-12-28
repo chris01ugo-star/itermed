@@ -148,6 +148,106 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "FANS",
+          "anyOf": [
+            {
+              "id": "ketorolac",
+              "label": "Ketorolac",
+              "aliases": [
+                "ketorolac"
+              ]
+            },
+            {
+              "id": "ibuprofene",
+              "label": "Ibuprofene",
+              "aliases": [
+                "ibuprofene"
+              ]
+            },
+            {
+              "id": "diclofenac",
+              "label": "Diclofenac",
+              "aliases": [
+                "diclofenac"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Inibitore di pompa",
+          "anyOf": [
+            {
+              "id": "pantoprazolo",
+              "label": "Pantoprazolo",
+              "aliases": [
+                "pantoprazolo"
+              ]
+            },
+            {
+              "id": "omeprazolo",
+              "label": "Omeprazolo",
+              "aliases": [
+                "omeprazolo"
+              ]
+            },
+            {
+              "id": "esomeprazolo",
+              "label": "Esomeprazolo",
+              "aliases": [
+                "esomeprazolo"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "metotrexato",
+          "label": "Metotrexato",
+          "aliases": [
+            "metotrexato"
+          ]
+        },
+        {
+          "id": "acido-folico",
+          "label": "Acido folico",
+          "aliases": [
+            "acido folico"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "adalimumab",
+          "label": "Adalimumab",
+          "aliases": [
+            "adalimumab"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "prednisone",
+          "label": "Prednisone",
+          "aliases": [
+            "prednisone"
+          ]
+        },
+        {
+          "id": "metilprednisolone",
+          "label": "Metilprednisolone",
+          "aliases": [
+            "metilprednisolone"
+          ]
+        }
+      ]
+    },
     "context": "Ambulatorio. Dattilite e psoriasi del cuoio capelluto.",
     "vitals": {
       "heartRate": 76,

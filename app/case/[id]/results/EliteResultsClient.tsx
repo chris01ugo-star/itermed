@@ -1169,7 +1169,7 @@ export function EliteResultsClient({
                         ) : null}
                         {outOfBalanceEuro > 0 ? (
                           <p className="mt-1 text-[12px] leading-snug text-[var(--aequan-text-secondary)]">
-                            Fuori bilancio (procedure e farmaci ad alto costo): {outOfBalanceEuro.toFixed(0)} €
+                            Fuori bilancio (procedure, esami e farmaci ad alto costo): {outOfBalanceEuro.toFixed(0)} €
                           </p>
                         ) : null}
                       </>

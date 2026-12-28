@@ -28,10 +28,9 @@
     "valutazione-geriatrica",
     "mmse",
     "densitometria-ossea",
-    "azione-25oh",
-    "rx-colonna"
+    "azione-25oh"
   ],
-  "goldPathNarrative": "VMD e MMSE inquadrano funzione e consenso. La densitometria, 35 euro, documenta l'osteoporosi. Si chiede il 25-OH perché è candidato a terapia remineralizzante e non rientra nello scenario A. Il colecalciferolo, se servirà, viene dopo il livello. Nessuna TC encefalo.",
+  "goldPathNarrative": "VMD e MMSE inquadrano funzione e consenso. La radiografia c'è già e non si ripete. La densitometria, 35 euro, documenta l'osteoporosi. Si chiede il 25-OH perché è candidato a terapia remineralizzante e non rientra nello scenario A. Il colecalciferolo, se servirà, viene dopo il livello. Nessuna TC encefalo.",
   "examLatencies": {
     "anamnesi-frattura": 10,
     "valutazione-geriatrica": 45,
@@ -126,13 +125,6 @@
       "finding": "T-score lombare -2,8. Osteoporosi.",
       "isAbnormal": true,
       "priceEuro": 35
-    },
-    {
-      "examId": "rx-colonna",
-      "name": "RX colonna",
-      "finding": "Crollo vertebrale lombare senza segni di instabilità neurologica.",
-      "isAbnormal": true,
-      "priceEuro": 35
     }
   ],
   "inappropriateExams": [
@@ -147,6 +139,99 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Analgesia",
+          "anyOf": [
+            {
+              "id": "paracetamolo",
+              "label": "Paracetamolo",
+              "aliases": [
+                "paracetamolo"
+              ]
+            },
+            {
+              "id": "tramadolo",
+              "label": "Tramadolo",
+              "aliases": [
+                "tramadolo"
+              ]
+            }
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "colecalciferolo",
+          "label": "Colecalciferolo",
+          "aliases": [
+            "colecalciferolo"
+          ]
+        },
+        {
+          "id": "aloperidolo",
+          "label": "Aloperidolo",
+          "aliases": [
+            "aloperidolo"
+          ]
+        },
+        {
+          "id": "quetiapina",
+          "label": "Quetiapina",
+          "aliases": [
+            "quetiapina"
+          ]
+        },
+        {
+          "id": "olanzapina",
+          "label": "Olanzapina",
+          "aliases": [
+            "olanzapina"
+          ]
+        },
+        {
+          "id": "risperidone",
+          "label": "Risperidone",
+          "aliases": [
+            "risperidone"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "diazepam",
+          "label": "Diazepam",
+          "aliases": [
+            "diazepam"
+          ]
+        },
+        {
+          "id": "lorazepam",
+          "label": "Lorazepam",
+          "aliases": [
+            "lorazepam"
+          ]
+        },
+        {
+          "id": "midazolam",
+          "label": "Midazolam",
+          "aliases": [
+            "midazolam"
+          ]
+        },
+        {
+          "id": "alprazolam",
+          "label": "Alprazolam",
+          "aliases": [
+            "alprazolam"
+          ]
+        }
+      ]
+    },
     "context": "Ambulatorio dopo crollo vertebrale osteoporotico.",
     "vitals": {
       "heartRate": 74,
@@ -218,7 +303,10 @@
           "price": 70
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "rx-colonna"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",
@@ -267,7 +355,7 @@
       "choices": [
         {
           "id": "d2-ok",
-          "label": "VMD, MMSE, RX e densitometria ossea",
+          "label": "VMD, MMSE e densitometria ossea; la radiografia c'è già",
           "next": "d3"
         },
         {

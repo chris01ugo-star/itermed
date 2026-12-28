@@ -29,7 +29,9 @@
   "goldPathNarrative": "L'emocromo da' l'emoglobina. La decisione e' la soglia SIMTI.",
   "examLatencies": {
     "emocromo": 20,
-    "pet-tc": 120
+    "pet-tc": 120,
+    "assetto-marziale": 60,
+    "vitamine": 60
   },
   "anamnesisQuestions": [
     {
@@ -110,13 +112,6 @@
       "finding": "DL LB N000002513, 4,80 euro. Emocromo con formula: e' il primo conteggio scritto per leucemie, linfomi, mieloma e prima di una soglia trasfusionale.",
       "isAbnormal": true,
       "priceEuro": 4.8
-    },
-    {
-      "examId": "emocromo",
-      "name": "Emocromo completo con formula",
-      "finding": "DL LB N000002513, 4,80 euro. Emocromo con formula: e' il primo conteggio scritto per leucemie, linfomi, mieloma e prima di una soglia trasfusionale.",
-      "isAbnormal": true,
-      "priceEuro": 4.8
     }
   ],
   "inappropriateExams": [
@@ -131,6 +126,13 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "128/76",
@@ -152,9 +154,25 @@
           "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
           "isAbnormal": false,
           "price": 1050.0
+        },
+        "assetto-marziale": {
+          "finding": "Ferritina 310 ng/mL, saturazione della transferrina 32%. Nessuna carenza di ferro.",
+          "normalFinding": "Ferritina 15-200 ng/mL, saturazione della transferrina 20-45%.",
+          "isAbnormal": true,
+          "price": 14
+        },
+        "vitamine": {
+          "finding": "Vitamina B12 420 pg/mL, folati 7,8 ng/mL. Nessuna carenza.",
+          "normalFinding": "Vitamina B12 200-900 pg/mL, folati sopra 4 ng/mL.",
+          "isAbnormal": false,
+          "price": 45
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "assetto-marziale",
+      "vitamine"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

@@ -140,6 +140,93 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "FANS a dose piena",
+          "anyOf": [
+            {
+              "id": "ketorolac",
+              "label": "Ketorolac",
+              "aliases": [
+                "ketorolac"
+              ]
+            },
+            {
+              "id": "ibuprofene",
+              "label": "Ibuprofene",
+              "aliases": [
+                "ibuprofene"
+              ]
+            },
+            {
+              "id": "diclofenac",
+              "label": "Diclofenac",
+              "aliases": [
+                "diclofenac"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "pantoprazolo",
+          "label": "Pantoprazolo",
+          "aliases": [
+            "pantoprazolo"
+          ]
+        },
+        {
+          "id": "omeprazolo",
+          "label": "Omeprazolo",
+          "aliases": [
+            "omeprazolo"
+          ]
+        },
+        {
+          "id": "esomeprazolo",
+          "label": "Esomeprazolo",
+          "aliases": [
+            "esomeprazolo"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "adalimumab",
+          "label": "Adalimumab",
+          "aliases": [
+            "adalimumab"
+          ]
+        },
+        {
+          "id": "prednisone",
+          "label": "Prednisone",
+          "aliases": [
+            "prednisone"
+          ]
+        },
+        {
+          "id": "metilprednisolone",
+          "label": "Metilprednisolone",
+          "aliases": [
+            "metilprednisolone"
+          ]
+        },
+        {
+          "id": "metotrexato",
+          "label": "Metotrexato",
+          "aliases": [
+            "metotrexato"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "context": "Ambulatorio. Lombalgia infiammatoria e uveite pregressa.",
     "vitals": {
       "heartRate": 72,

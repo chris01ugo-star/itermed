@@ -149,6 +149,9 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 128,
       "bloodPressure": "96/58",
@@ -219,23 +222,21 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Meropenem o piperacillina/tazobactam",
+          "label": "Anti-MRSA",
           "anyOf": [
             {
-              "id": "meropenem",
-              "label": "Meropenem",
+              "id": "daptomicina",
+              "label": "Daptomicina",
               "aliases": [
-                "meropenem"
-              ],
-              "priceEuro": 36
+                "daptomicina"
+              ]
             },
             {
-              "id": "pip-tazo",
-              "label": "Piperacillina/tazobactam",
+              "id": "vancomicina",
+              "label": "Vancomicina",
               "aliases": [
-                "piperacillina"
-              ],
-              "priceEuro": 36
+                "vancomicina"
+              ]
             }
           ]
         },
@@ -246,14 +247,113 @@
               "id": "clindamicina",
               "label": "Clindamicina",
               "aliases": [
-                "clindamicina",
                 "clindamicina"
-              ],
-              "priceEuro": 12
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Meropenem o piperacillina/tazobactam",
+          "anyOf": [
+            {
+              "id": "meropenem",
+              "label": "Meropenem",
+              "aliases": [
+                "meropenem"
+              ]
+            },
+            {
+              "id": "piperacillina-tazobactam",
+              "label": "Piperacillina/Tazobactam",
+              "aliases": [
+                "piperacillina/tazobactam"
+              ]
             }
           ]
         }
-      ]
+      ],
+      "optional": [
+        {
+          "id": "ringer-lattato",
+          "label": "Ringer lattato",
+          "aliases": [
+            "ringer lattato"
+          ]
+        },
+        {
+          "id": "sodio-cloruro-0-9",
+          "label": "Sodio cloruro 0,9%",
+          "aliases": [
+            "sodio cloruro 0,9%"
+          ]
+        },
+        {
+          "id": "noradrenalina",
+          "label": "Noradrenalina",
+          "aliases": [
+            "noradrenalina"
+          ]
+        },
+        {
+          "id": "morfina",
+          "label": "Morfina",
+          "aliases": [
+            "morfina"
+          ]
+        },
+        {
+          "id": "fentanil",
+          "label": "Fentanil",
+          "aliases": [
+            "fentanil"
+          ]
+        },
+        {
+          "id": "tramadolo",
+          "label": "Tramadolo",
+          "aliases": [
+            "tramadolo"
+          ]
+        },
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "insulina-umana-regolare",
+          "label": "Insulina umana regolare",
+          "aliases": [
+            "insulina umana regolare"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        }
+      ],
+      "contraindicated": []
     },
     "killerRules": {
       "fatalIfOmitted": [
@@ -266,6 +366,30 @@
           "in sala",
           "controllo della fonte",
           "fasciotomia"
+        ],
+        [
+          "terapia antibiotica",
+          "antibiotic",
+          "antimicrob",
+          "ceftriaxone",
+          "cefotaxim",
+          "ceftazidim",
+          "cefepime",
+          "piperacillina",
+          "tazobactam",
+          "meropenem",
+          "imipenem",
+          "ertapenem",
+          "vancomicina",
+          "linezolid",
+          "amoxicillina",
+          "levofloxacina",
+          "ciprofloxacina",
+          "gentamicina",
+          "amikacina",
+          "aztreonam",
+          "clindamicina",
+          "daptomicina"
         ]
       ]
     },

@@ -12,7 +12,7 @@
   "setting": "AMBULATORIO",
   "guidelineRef": "AIFA-OPERA, CRE, medicina territoriale",
   "diagnosis": "IVU complicata da CRE senza sepsi e con reni conservati: cotrimossazolo o aminoglicoside, durata massima 7 giorni. Non un altro carbapenemico.",
-  "pastMedicalHistory": "Diabete, quindi IVU complicata secondo AIFA-OPERA. Nessun segno di sepsi. Creatinina normale. Sensibile a cotrimossazolo e gentamicina.",
+  "pastMedicalHistory": "Diabete, quindi IVU complicata secondo AIFA-OPERA. Nessun segno di sepsi. Creatinina normale. Urinocoltura già refertata: Klebsiella resistente ai carbapenemici, sensibile a cotrimossazolo e gentamicina.",
   "presentation": "M.T., 70 anni, in ambulatorio, ha bruciore a urinare e febbricola. La pressione tiene e non è confuso. Chiede se deve restare in ospedale.",
   "redHerrings": [
     "Resistente ai carbapenemici sembra voler dire un carbapenemico a dose più alta.",
@@ -24,7 +24,6 @@
   "patientPrompt": "Sei M.T., 70 anni, diabetico. La coltura è pronta e il germe è difficile da trattare. Stai in piedi e non hai la pressione bassa. Chiedi se devi essere ricoverato.",
   "correctSolution": "Senza sepsi e con funzione renale conservata: cotrimossazolo o amikacina o gentamicina, al massimo 7 giorni. Non un carbapenemico. Se non potessi usare queste opzioni, valuteresti il ricovero.",
   "goldStandardPath": [
-    "urinocoltura",
     "emocromo"
   ],
   "goldPathNarrative": "1) Il diabete rende l'IVU complicata. 2) Non c'è sepsi. 3) Cotrimossazolo o aminoglicoside. 4) Massimo 7 giorni. 5) Non un carbapenemico. 6) Ricovero solo se le opzioni non si possono usare. 7) Non trattare se fosse asintomatico.",
@@ -79,13 +78,6 @@
   },
   "mandatoryExams": [
     {
-      "examId": "urinocoltura",
-      "name": "urinocoltura",
-      "finding": "Klebsiella resistente ai carbapenemici, sensibile a cotrimossazolo e gentamicina. Funzione renale conservata.",
-      "isAbnormal": true,
-      "priceEuro": 12.91
-    },
-    {
       "examId": "emocromo",
       "name": "Emocromo",
       "finding": "Hb 13,6 g/dL, leucociti 9.100/mmc, piastrine 220.000/mmc. Nessuna sepsi.",
@@ -105,6 +97,36 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "inappropriate": [
+        {
+          "id": "meropenem",
+          "label": "Meropenem",
+          "aliases": [
+            "meropenem"
+          ]
+        },
+        {
+          "id": "ceftriaxone",
+          "label": "Ceftriaxone",
+          "aliases": [
+            "ceftriaxone"
+          ]
+        },
+        {
+          "id": "piperacillina-tazobactam",
+          "label": "Piperacillina/Tazobactam",
+          "aliases": [
+            "piperacillina/tazobactam"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 90,
       "bloodPressure": "130/78",
@@ -132,6 +154,18 @@
         "result": "Lucido, orientato, collaborante.",
         "isPositive": false
       }
+    ],
+    "advancedExams": {
+      "values": {
+        "urinocoltura": {
+          "finding": "Klebsiella resistente ai carbapenemici, sensibile a cotrimossazolo e gentamicina. Funzione renale conservata.",
+          "isAbnormal": true,
+          "price": 20
+        }
+      }
+    },
+    "acceptableExams": [
+      "urinocoltura"
     ]
   },
   "patientProfile": {

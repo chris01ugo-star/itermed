@@ -137,6 +137,26 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Acido acetilsalicilico a basso dosaggio",
+          "anyOf": [
+            {
+              "id": "acido-acetilsalicilico",
+              "label": "Acido acetilsalicilico",
+              "aliases": [
+                "acido acetilsalicilico"
+              ]
+            }
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "128/76",

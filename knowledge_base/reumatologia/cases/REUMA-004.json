@@ -29,7 +29,8 @@
     "anti-dna",
     "c3-c4",
     "urine-sed",
-    "beta-hcg"
+    "beta-hcg",
+    "creat-urea-gfr"
   ],
   "goldPathNarrative": "1) Anamnesi: rash, sole, afte, artralgie, schiuma urinaria, rapporti non protetti. 2) ANA 12 euro, poi anti-DNA 15, complemento 14, urine 6, creatinina 4,50. 3) Beta-HCG 15 euro prima di qualunque farmaco teratogeno. 4) Idrossiclorochina 8 euro e contraccezione scritta. Non metotrexato. Non NGS da 1200 euro. 5) Follow-up di proteinuria e complemento, non un secondo test genetico.",
   "examLatencies": {
@@ -43,7 +44,8 @@
     "azione-contraccezione": 8,
     "azione-followup-renale": 12,
     "ngs-panel": 7200,
-    "rm": 2880
+    "rm": 2880,
+    "creat-urea-gfr": 60
   },
   "anamnesisQuestions": [
     {
@@ -143,6 +145,12 @@
       "finding": "Negativo. Costo 15 euro. Va documentato prima di parlare di immunosoppressori teratogeni.",
       "isAbnormal": false,
       "priceEuro": 15
+    },
+    {
+      "examId": "creat-urea-gfr",
+      "name": "Creatinina e Urea (Azotemia) con stima GFR",
+      "finding": "Creatinina 0,9 mg/dL, eGFR 88. Funzione renale conservata con sedimento attivo.",
+      "isAbnormal": false
     }
   ],
   "inappropriateExams": [
@@ -166,6 +174,80 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Idrossiclorochina",
+          "anyOf": [
+            {
+              "id": "idrossiclorochina",
+              "label": "Idrossiclorochina",
+              "aliases": [
+                "idrossiclorochina"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "prednisone",
+          "label": "Prednisone",
+          "aliases": [
+            "prednisone"
+          ]
+        },
+        {
+          "id": "metilprednisolone",
+          "label": "Metilprednisolone",
+          "aliases": [
+            "metilprednisolone"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "adalimumab",
+          "label": "Adalimumab",
+          "aliases": [
+            "adalimumab"
+          ]
+        },
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "metotrexato",
+          "label": "Metotrexato",
+          "aliases": [
+            "metotrexato"
+          ]
+        }
+      ]
+    },
     "context": "Ambulatorio. Rash malare, afte e urine schiumose.",
     "vitals": {
       "heartRate": 96,
@@ -247,6 +329,12 @@
           "normalFinding": "RM encefalo senza lesioni acute né segni di vasculite.",
           "isAbnormal": false,
           "price": 220
+        },
+        "creat-urea-gfr": {
+          "finding": "Creatinina 0,9 mg/dL, eGFR 88. Funzione renale conservata con sedimento attivo.",
+          "normalFinding": "Creatinina 0,5-1,0 mg/dL, eGFR sopra 90.",
+          "isAbnormal": false,
+          "price": 4.5
         }
       }
     }

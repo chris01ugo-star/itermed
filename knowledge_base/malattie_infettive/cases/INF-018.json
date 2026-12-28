@@ -30,7 +30,8 @@
   "goldPathNarrative": "1) CAP non ICU. 2) Ceftriaxone o ampicillina/sulbactam più doxiciclina. 3) Niente macrolide per il cuore. 4) Niente meropenem. 5) Lo schema MDRO solo se i fattori ci sono. 6) Passaggio all'orale. 7) Legionella: non togliere il partner atipico solo perché l'antigene è negativo, senza un test molecolare.",
   "examLatencies": {
     "emocolture": 20,
-    "emocromo": 15
+    "emocromo": 15,
+    "rx-torace": 20
   },
   "anamnesisQuestions": [
     {
@@ -105,6 +106,73 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Ceftriaxone",
+          "anyOf": [
+            {
+              "id": "ceftriaxone",
+              "label": "Ceftriaxone",
+              "aliases": [
+                "ceftriaxone"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "meropenem",
+          "label": "Meropenem",
+          "aliases": [
+            "meropenem"
+          ]
+        },
+        {
+          "id": "azitromicina",
+          "label": "Azitromicina",
+          "aliases": [
+            "azitromicina"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 110,
       "bloodPressure": "108/64",
@@ -132,6 +200,19 @@
         "result": "Lucido, orientato, collaborante.",
         "isPositive": false
       }
+    ],
+    "advancedExams": {
+      "values": {
+        "rx-torace": {
+          "finding": "Addensamento lobare inferiore destro, nessun versamento. Conferma la radiografia già vista.",
+          "normalFinding": "Campi polmonari senza addensamenti, seni liberi.",
+          "isAbnormal": true,
+          "price": 25
+        }
+      }
+    },
+    "acceptableExams": [
+      "rx-torace"
     ]
   },
   "patientProfile": {

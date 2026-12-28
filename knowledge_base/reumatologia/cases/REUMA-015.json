@@ -148,6 +148,100 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Colchicina o FANS",
+          "anyOf": [
+            {
+              "id": "colchicina",
+              "label": "Colchicina",
+              "aliases": [
+                "colchicina"
+              ]
+            },
+            {
+              "id": "ketorolac",
+              "label": "Ketorolac",
+              "aliases": [
+                "ketorolac"
+              ]
+            },
+            {
+              "id": "ibuprofene",
+              "label": "Ibuprofene",
+              "aliases": [
+                "ibuprofene"
+              ]
+            },
+            {
+              "id": "diclofenac",
+              "label": "Diclofenac",
+              "aliases": [
+                "diclofenac"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "prednisone",
+          "label": "Prednisone",
+          "aliases": [
+            "prednisone"
+          ]
+        },
+        {
+          "id": "metilprednisolone",
+          "label": "Metilprednisolone",
+          "aliases": [
+            "metilprednisolone"
+          ]
+        },
+        {
+          "id": "pantoprazolo",
+          "label": "Pantoprazolo",
+          "aliases": [
+            "pantoprazolo"
+          ]
+        },
+        {
+          "id": "omeprazolo",
+          "label": "Omeprazolo",
+          "aliases": [
+            "omeprazolo"
+          ]
+        },
+        {
+          "id": "esomeprazolo",
+          "label": "Esomeprazolo",
+          "aliases": [
+            "esomeprazolo"
+          ]
+        },
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "allopurinolo",
+          "label": "Allopurinolo",
+          "aliases": [
+            "allopurinolo"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "context": "Pronto soccorso. Monoartrite del ginocchio e condrocalcinosi.",
     "vitals": {
       "heartRate": 86,

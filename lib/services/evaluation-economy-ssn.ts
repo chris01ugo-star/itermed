@@ -40,7 +40,7 @@ export type EconomySsnResult = {
   actualSpendEuro: number;
   /** Quota esami diagnostici della spesa effettiva (€). */
   examSpendEuro: number;
-  /** Procedure invasive indicate ed eseguite, fuori dal bilancio (€). */
+  /** Procedure invasive ed esami ad altissimo costo, indicati ed eseguiti, fuori dal bilancio (€). */
   excludedProcedureEuro: number;
   /** Farmaci da 200 € in su non da evitare, fuori dal bilancio (€). */
   excludedMedicationEuro: number;
@@ -257,13 +257,19 @@ function idealExamCosts(
 /** Da questa tariffa una procedura invasiva pesa più del resto della diagnostica. */
 const COSTLY_PROCEDURE_EURO = 100;
 
+/** Da questa tariffa un esame non invasivo (PET, medicina nucleare, pannello genetico) coprirebbe da solo tutto il bilancio. */
+export const HIGH_COST_DIAGNOSTIC_EURO = 400;
+
 /**
- * Coronarografia, endoscopie, biopsie: non sono spesa diagnostica da ottimizzare.
+ * Coronarografia, endoscopie, biopsie, PET: non sono spesa diagnostica da ottimizzare.
  * L'omissione pesa su Clinica ed Esami; in Economia contano solo se inappropriate.
  */
-function isCostlyProcedure(examId: string): boolean {
+function isOutOfBudgetExam(examId: string): boolean {
   return equivalentExamIds(examId).some(
-    (id) => requiresInformedConsent(id) && resolveSsnTariffEuro({ examId: id }) >= COSTLY_PROCEDURE_EURO,
+    (id) =>
+      // Solo la tariffa esatta: per un nome composto come `angio-tc` il risolutore somma più voci.
+      (EXAM_DEFAULT_VALUES[id]?.price ?? 0) >= HIGH_COST_DIAGNOSTIC_EURO ||
+      (requiresInformedConsent(id) && resolveSsnTariffEuro({ examId: id }) >= COSTLY_PROCEDURE_EURO),
   );
 }
 
@@ -391,7 +397,7 @@ export function computeEconomySsnScore(params: {
   const inappropriateDefs =
     params.inappropriateExams ?? registered?.inappropriateExams ?? [];
   const catalog = [...idealDefs, ...inappropriateDefs];
-  const budgetedDefs = idealDefs.filter((def) => !isCostlyProcedure(def.examId));
+  const budgetedDefs = idealDefs.filter((def) => !isOutOfBudgetExam(def.examId));
 
   const ordered = Array.isArray(params.orderedExams) ? params.orderedExams : [];
   const orderedCostById = new Map<string, number>();
@@ -410,7 +416,7 @@ export function computeEconomySsnScore(params: {
     inappropriateExams: inappropriateDefs,
     baselineExamFindings: params.baselineExamFindings ?? registered?.baselineExamFindings,
   });
-  const isExcludedOrder = (id: string) => isCostlyProcedure(id) && !isPenalisedRole(classifyExamRole(id, rules));
+  const isExcludedOrder = (id: string) => isOutOfBudgetExam(id) && !isPenalisedRole(classifyExamRole(id, rules));
   const excludedProcedureEuro = [...orderedCostById].reduce(
     (sum, [id, cost]) => (isExcludedOrder(id) ? sum + cost : sum),
     0,
@@ -537,7 +543,7 @@ export function computeEconomySsnScore(params: {
     motivations.push({
       id: "eco_procedures_excluded",
       type: "neutral",
-      text: `Procedure invasive indicate (€${excludedProcedureEuro.toFixed(2)}) fuori dal bilancio: valutate in Clinica ed Esami`,
+      text: `Procedure invasive ed esami ad altissimo costo indicati (€${excludedProcedureEuro.toFixed(2)}) fuori dal bilancio: valutati in Clinica ed Esami`,
       sourceRef: ECONOMY_RAG_REFS.nomenclatoreGeneric,
       scoreImpact: 0,
     });

@@ -24,12 +24,14 @@
   "patientPrompt": "Sono C. Sono stanca e sono dimagrita. Fate gli esami che servono a scegliere, poi la cura.",
   "correctSolution": "Documentare i criteri. Poi del(17p), TP53 e IGHV. Solo dopo la terapia. Niente PET di routine.",
   "goldStandardPath": [
-    "emocromo"
+    "emocromo",
+    "ngs-panel"
   ],
   "goldPathNarrative": "L'emocromo documenta l'emoglobina. I geni non sono la PET.",
   "examLatencies": {
     "emocromo": 20,
-    "pet-tc": 120
+    "pet-tc": 120,
+    "ngs-panel": 60
   },
   "anamnesisQuestions": [
     {
@@ -113,11 +115,10 @@
       "priceEuro": 4.8
     },
     {
-      "examId": "emocromo",
-      "name": "Emocromo completo con formula",
-      "finding": "DL LB N000002513, 4,80 euro. Emocromo con formula: e' il primo conteggio scritto per leucemie, linfomi, mieloma e prima di una soglia trasfusionale.",
-      "isAbnormal": true,
-      "priceEuro": 4.8
+      "examId": "ngs-panel",
+      "name": "del(17p), TP53 e IGHV",
+      "finding": "del(17p), TP53 e stato mutazionale di IGHV in corso. La terapia si sceglie sul referto.",
+      "isAbnormal": true
     }
   ],
   "inappropriateExams": [
@@ -132,6 +133,13 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "128/76",
@@ -153,6 +161,12 @@
           "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
           "isAbnormal": false,
           "price": 1050.0
+        },
+        "ngs-panel": {
+          "finding": "del(17p), TP53 e stato mutazionale di IGHV in corso. La terapia si sceglie sul referto.",
+          "normalFinding": "Nessuna alterazione molecolare rilevante.",
+          "isAbnormal": true,
+          "price": 1200
         }
       }
     }

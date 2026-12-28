@@ -1,32 +1,32 @@
 {
   "id": "EMAT-025",
   "code": "EMAT-025",
-  "title": "FANV: ECG prima, e la Nota 97 non parte sotto soglia",
-  "description": "Donna con palpitazioni, CHA2DS2-VASc 2, nessun ECG. Nota 97: la FANV si conferma con ECG e clinica. L'anticoagulante a carico del percorso e' per CHA2DS2-VASc almeno 2 negli uomini e almeno 3 nelle donne. INR e PTT non gestiscono i DOAC.",
+  "title": "FANV: ECG prima, il punteggio da solo non basta",
+  "description": "Donna di 67 anni, ipertesa, con palpitazioni e nessun ECG. Nota 97: la FANV si conferma con ECG e clinica. L'anticoagulante a carico del percorso e' per CHA2DS2-VASc almeno 2 negli uomini e almeno 3 nelle donne. INR e PTT non gestiscono i DOAC.",
   "difficulty": "HARD",
   "specialty": "ematologia",
   "specialtyLabel": "Ematologia",
-  "condition": "Sospetta fibrillazione atriale non valvolare, punteggio sotto la soglia femminile, senza ECG",
+  "condition": "Sospetta fibrillazione atriale non valvolare, CHA2DS2-VASc 3, senza ECG",
   "frequencyCategory": "HIGH",
   "matrixDifficulty": "ADVANCED",
   "setting": "AMBULATORIO",
   "guidelineRef": "Nota AIFA 97; nomenclatore FASDAC 2026",
-  "diagnosis": "Non si inizia un DOAC. Manca l'ECG. Il punteggio 2 in una donna non raggiunge la soglia di 3 della Nota. Non si dosa il DOAC sull'INR. Non si fa una PET.",
-  "pastMedicalHistory": "Donna di 67 anni, palpitazioni, ipertesa, CHA2DS2-VASc 2, ECG non ancora fatto, ritmo non documentato.",
+  "diagnosis": "Non si inizia un DOAC oggi. Il CHA2DS2-VASc e' 3 (donna, 67 anni, ipertensione) e raggiunge la soglia femminile della Nota 97, ma manca l'ECG: la FANV non e' confermata. Non si dosa il DOAC sull'INR. Non si fa una PET.",
+  "pastMedicalHistory": "Donna di 67 anni, palpitazioni, ipertesa, CHA2DS2-VASc 3, ECG non ancora fatto, ritmo non documentato.",
   "presentation": "Propongono apixaban stasera e un INR di controllo fra tre giorni, piu' una PET 'per l'embolia'.",
   "redHerrings": [
     "DOAC senza ECG.",
-    "Soglia femminile ignorata.",
+    "Punteggio sopra la soglia scambiato per una diagnosi.",
     "INR per gestire il DOAC."
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "Sono E. Ho avuto un batticuore. Non iniziate un anticoagulante se non avete visto il tracciato e se il punteggio non e' quello scritto.",
-  "correctSolution": "Fare l'ECG. Non iniziare l'anticoagulante: donna con punteggio 2. Non usare INR o PTT per un eventuale DOAC. Non la PET.",
+  "patientPrompt": "Sono E. Ho avuto un batticuore. Non iniziate un anticoagulante se non avete visto il tracciato.",
+  "correctSolution": "Fare l'ECG. CHA2DS2-VASc 3: la soglia della Nota 97 per le donne e' raggiunta, ma l'anticoagulante non parte senza una FANV documentata. Se il tracciato e' in ritmo sinusale, monitoraggio prolungato. Se conferma la FANV, DOAC dopo il giudizio sul rischio emorragico e il consenso. Non usare INR o PTT per un eventuale DOAC. Non la PET.",
   "goldStandardPath": [
     "ecg"
   ],
-  "goldPathNarrative": "L'ECG e' l'esame che la Nota mette prima della diagnosi.",
+  "goldPathNarrative": "L'ECG e' l'esame che la Nota mette prima della diagnosi. Il punteggio 3 decide la terapia solo dopo la conferma.",
   "examLatencies": {
     "ecg": 20,
     "pet-tc": 120
@@ -91,14 +91,14 @@
   "auditMetrics": {
     "appropriatenessIndicators": [
       "ECG prima della diagnosi.",
-      "Nella donna la soglia scritta e' almeno 3.",
+      "Nella donna la soglia scritta e' almeno 3: qui e' raggiunta, ma serve prima l'ECG.",
       "INR e PTT non gestiscono il DOAC."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Nota 97, percorso A e C. PET non e' nel percorso.",
       "legalCriteria": [
         "ECG prima della diagnosi.",
-        "Nella donna la soglia scritta e' almeno 3.",
+        "Nella donna la soglia scritta e' almeno 3: qui e' raggiunta, ma serve prima l'ECG.",
         "INR e PTT non gestiscono il DOAC."
       ]
     }
@@ -107,13 +107,7 @@
     {
       "examId": "ecg",
       "name": "ECG",
-      "finding": "La Nota 97 conferma la FANV con l'elettrocardiogramma e la valutazione clinica. Il nomenclatore della cartella non riporta una tariffa isolata dell'ECG: non se ne inventa una.",
-      "isAbnormal": false
-    },
-    {
-      "examId": "ecg",
-      "name": "ECG",
-      "finding": "La Nota 97 conferma la FANV con l'elettrocardiogramma e la valutazione clinica. Il nomenclatore della cartella non riporta una tariffa isolata dell'ECG: non se ne inventa una.",
+      "finding": "Ritmo sinusale, 88 battiti al minuto. Nessuna fibrillazione atriale nel tracciato. Non esclude una forma parossistica: serve un monitoraggio prolungato.",
       "isAbnormal": false
     }
   ],
@@ -129,6 +123,35 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "contraindicated": [
+        {
+          "id": "apixaban",
+          "label": "Apixaban",
+          "aliases": [
+            "apixaban"
+          ]
+        },
+        {
+          "id": "rivaroxaban",
+          "label": "Rivaroxaban",
+          "aliases": [
+            "rivaroxaban"
+          ]
+        },
+        {
+          "id": "edoxaban",
+          "label": "Edoxaban",
+          "aliases": [
+            "edoxaban"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "128/76",
@@ -142,7 +165,7 @@
     "advancedExams": {
       "values": {
         "ecg": {
-          "finding": "La Nota 97 conferma la FANV con l'elettrocardiogramma e la valutazione clinica. Il nomenclatore della cartella non riporta una tariffa isolata dell'ECG: non se ne inventa una.",
+          "finding": "Ritmo sinusale, 88 battiti al minuto. Nessuna fibrillazione atriale nel tracciato. Non esclude una forma parossistica: serve un monitoraggio prolungato.",
           "isAbnormal": false,
           "price": 0
         },
@@ -203,13 +226,13 @@
       "type": "decision",
       "phase": "terapia",
       "title": "Soglia della donna",
-      "prompt": "L'anticoagulante del percorso e' per punteggio almeno 2 negli uomini e almeno 3 nelle donne. Lei ha 2.",
+      "prompt": "L'anticoagulante del percorso e' per punteggio almeno 2 negli uomini e almeno 3 nelle donne. Lei ha 3: la soglia c'e', la diagnosi non ancora.",
       "cost": 0,
       "score": 12,
       "choices": [
         {
           "id": "ok",
-          "label": "Non iniziarlo",
+          "label": "Non iniziarlo prima dell'ECG",
           "next": "d3"
         },
         {
@@ -223,8 +246,8 @@
       "id": "res-2",
       "type": "resolution",
       "phase": "terapia",
-      "title": "Sotto la soglia femminile",
-      "prompt": "2 non e' almeno 3.",
+      "title": "Punteggio senza diagnosi",
+      "prompt": "Il punteggio 3 non sostituisce il tracciato: la Nota vuole la FANV confermata dall'ECG.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",
@@ -267,18 +290,18 @@
       "type": "decision",
       "phase": "anamnesi",
       "title": "Il punteggio si calcola, non si arrotonda",
-      "prompt": "Ipertensione e eta' tra 65 e 74 danno i punti scritti. Non si aggiunge un punto 'per prudenza'.",
+      "prompt": "Sesso femminile, eta' tra 65 e 74 e ipertensione danno un punto ciascuno.",
       "cost": 0,
       "score": 12,
       "choices": [
         {
           "id": "ok",
-          "label": "Tenere il 2",
+          "label": "Scrivere 3",
           "next": "d5"
         },
         {
           "id": "bad",
-          "label": "Scrivere 3 per poter prescrivere",
+          "label": "Scrivere 2, senza contare il sesso femminile",
           "next": "res-4"
         }
       ]
@@ -287,8 +310,8 @@
       "id": "res-4",
       "type": "resolution",
       "phase": "anamnesi",
-      "title": "Punteggio forzato",
-      "prompt": "Il percorso parte dal punteggio vero.",
+      "title": "Punteggio sbagliato",
+      "prompt": "Donna, 67 anni, ipertesa: fa 3. Con 2 la soglia femminile sembrerebbe non raggiunta, e dopo un ECG positivo si negherebbe una terapia indicata.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",
@@ -299,13 +322,13 @@
       "type": "decision",
       "phase": "terapia",
       "title": "Rischio emorragico",
-      "prompt": "Anche quando il punteggio c'e', la scelta considera i fattori emorragici. Qui il punteggio non c'e' ancora come indicazione.",
+      "prompt": "La scelta considera anche i fattori emorragici. Qui il punteggio c'e', la diagnosi non ancora.",
       "cost": 0,
       "score": 12,
       "choices": [
         {
           "id": "ok",
-          "label": "Non saltare quel giudizio il giorno in cui il punteggio salira'",
+          "label": "Non saltare quel giudizio il giorno in cui l'ECG confermera' la FANV",
           "next": "d6"
         },
         {
@@ -394,8 +417,8 @@
       "id": "d8",
       "type": "decision",
       "phase": "follow-up",
-      "title": "Se l'ECG mostrera' la FANV e il punteggio raggiungera' 3",
-      "prompt": "Allora il percorso della Nota si apre, sempre con il giudizio clinico e il rischio emorragico. Non oggi.",
+      "title": "Se l'ECG mostrera' la FANV",
+      "prompt": "Il punteggio e' gia' 3: con la FANV confermata il percorso della Nota si apre, sempre con il giudizio clinico e il rischio emorragico. Non oggi.",
       "cost": 0,
       "score": 12,
       "choices": [
@@ -416,7 +439,7 @@
       "type": "resolution",
       "phase": "follow-up",
       "title": "Profilassi senza diagnosi",
-      "prompt": "Oggi mancano ECG e soglia.",
+      "prompt": "Oggi manca la conferma dell'ECG.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",

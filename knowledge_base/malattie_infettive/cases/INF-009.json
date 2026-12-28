@@ -22,15 +22,19 @@
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
   "patientPrompt": "Sei P.D., 64 anni. Hai febbre e male al fianco. Sei stato ricoverato due mesi fa e hai preso un antibiotico lungo. Chiedi se serve l'antibiotico più forte in assoluto.",
-  "correctSolution": "Colture prima della dose. Hai un fattore MDR: piperacillina/tazobactam 4,5 g ogni 6 ore più amikacina 15 mg/kg ogni 24 ore. Non meropenem, perché non c'è ESBL nei sei mesi né allergia. De-escalation a 48-72 ore.",
+  "correctSolution": "Urinocoltura ed emocolture prima della dose. Ecografia renale per escludere ostruzione o raccolte, senza ritardare la dose. Hai un fattore MDR: piperacillina/tazobactam 4,5 g ogni 6 ore più amikacina 15 mg/kg ogni 24 ore. Non meropenem, perché non c'è ESBL nei sei mesi né allergia. De-escalation a 48-72 ore.",
   "goldStandardPath": [
     "emocolture",
-    "emocromo"
+    "emocromo",
+    "urinocoltura",
+    "ecografia"
   ],
-  "goldPathNarrative": "1) Il ricovero e l'antibiotico recente sono fattori MDR. 2) Colture. 3) Piperacillina/tazobactam più amikacina. 4) Non meropenem. 5) Non lo schema semplice. 6) De-escalation. 7) Durata 7 giorni solo se le condizioni scritte sono vere.",
+  "goldPathNarrative": "1) Il ricovero e l'antibiotico recente sono fattori MDR. 2) Urinocoltura ed emocolture, poi ecografia renale. 3) Piperacillina/tazobactam più amikacina. 4) Non meropenem. 5) Non lo schema semplice. 6) De-escalation. 7) Durata 7 giorni solo se le condizioni scritte sono vere.",
   "examLatencies": {
     "emocolture": 20,
-    "emocromo": 15
+    "emocromo": 15,
+    "urinocoltura": 60,
+    "ecografia": 25
   },
   "anamnesisQuestions": [
     {
@@ -81,7 +85,7 @@
     {
       "examId": "emocolture",
       "name": "emocolture",
-      "finding": "Urinocoltura ed emocolture: Escherichia coli, non produttore di ESBL. Il ricovero recente resta un fattore di rischio MDR.",
+      "finding": "Emocolture: Escherichia coli, non produttore di ESBL. Il ricovero recente resta un fattore di rischio MDR.",
       "isAbnormal": true,
       "priceEuro": 25.95
     },
@@ -91,6 +95,18 @@
       "finding": "Hb 13,8 g/dL, leucociti 16.100/mmc, piastrine 245.000/mmc. Leucocitosi.",
       "isAbnormal": true,
       "priceEuro": 4.8
+    },
+    {
+      "examId": "urinocoltura",
+      "name": "Urinocoltura con antibiogramma",
+      "finding": "Escherichia coli oltre 100.000 UFC/ml. Non produttore di ESBL.",
+      "isAbnormal": true
+    },
+    {
+      "examId": "ecografia",
+      "name": "Ecografia (addome, tiroide, mammella, muscolotendinea, pelvica)",
+      "finding": "Nessuna idronefrosi, nessun calcolo ostruente, nessuna raccolta renale o perirenale.",
+      "isAbnormal": false
     }
   ],
   "inappropriateExams": [
@@ -105,6 +121,65 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Piperacillina/tazobactam",
+          "anyOf": [
+            {
+              "id": "piperacillina-tazobactam",
+              "label": "Piperacillina/Tazobactam",
+              "aliases": [
+                "piperacillina/tazobactam"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "ringer-lattato",
+          "label": "Ringer lattato",
+          "aliases": [
+            "ringer lattato"
+          ]
+        },
+        {
+          "id": "sodio-cloruro-0-9",
+          "label": "Sodio cloruro 0,9%",
+          "aliases": [
+            "sodio cloruro 0,9%"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "meropenem",
+          "label": "Meropenem",
+          "aliases": [
+            "meropenem"
+          ]
+        },
+        {
+          "id": "ceftriaxone",
+          "label": "Ceftriaxone",
+          "aliases": [
+            "ceftriaxone"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 108,
       "bloodPressure": "110/68",
@@ -112,7 +187,7 @@
       "temperature": 38.9,
       "respiratoryRate": 20
     },
-    "examBudgetEuro": 80,
+    "examBudgetEuro": 140,
     "demographics": {
       "age": 64,
       "sex": "M",
@@ -132,7 +207,23 @@
         "result": "Lucido, orientato, collaborante.",
         "isPositive": false
       }
-    ]
+    ],
+    "advancedExams": {
+      "values": {
+        "urinocoltura": {
+          "finding": "Escherichia coli oltre 100.000 UFC/ml. Non produttore di ESBL.",
+          "normalFinding": "Urinocoltura sterile o sotto 10.000 UFC/ml.",
+          "isAbnormal": true,
+          "price": 20
+        },
+        "ecografia": {
+          "finding": "Nessuna idronefrosi, nessun calcolo ostruente, nessuna raccolta renale o perirenale.",
+          "normalFinding": "Reni e vie escretrici nella norma, vescica regolare.",
+          "isAbnormal": false,
+          "price": 55
+        }
+      }
+    }
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",
@@ -277,7 +368,7 @@
       "type": "decision",
       "phase": "diagnostica",
       "title": "Raccolta",
-      "prompt": "L'ecografia mostra un ascesso renale. Vale ancora la durata di 7 giorni?",
+      "prompt": "Se l'ecografia mostrasse un ascesso renale, varrebbe ancora la durata di 7 giorni?",
       "cost": 0,
       "score": 14,
       "choices": [

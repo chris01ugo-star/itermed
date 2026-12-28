@@ -24,7 +24,6 @@
   "patientPrompt": "Sei D.C., 40 anni. Hai tosse e febbre. La radiografia mostra un'ombra. Chiedi se puoi curarti a casa e con quale compressa.",
   "correctSolution": "Amoxicillina 1 g ogni 8 ore per 5-7 giorni più claritromicina 500 mg ogni 12 ore, oppure azitromicina o doxiciclina. Non un fluorochinolone se non c'è allergia ai beta-lattamici. Se è legionella, sospendi il beta-lattamico e allunghi a 10-14 giorni.",
   "goldStandardPath": [
-    "rx-torace",
     "emocromo"
   ],
   "goldPathNarrative": "1) CAP e non virosi. 2) CURB basso, a casa. 3) Amoxicillina più macrolide. 4) Non il chinolone di apertura. 5) Legionella: stop al beta-lattamico. 6) Macrolide cauto se c'è il cuore. 7) Non meropenem.",
@@ -79,13 +78,6 @@
   },
   "mandatoryExams": [
     {
-      "examId": "rx-torace",
-      "name": "rx-torace",
-      "finding": "Radiografia: infiltrato compatibile con polmonite comunitaria. CURB-65 basso.",
-      "isAbnormal": true,
-      "priceEuro": 0
-    },
-    {
       "examId": "emocromo",
       "name": "Emocromo",
       "finding": "Hb 14,2 g/dL, leucociti 12.600/mmc, piastrine 250.000/mmc. Leucocitosi lieve.",
@@ -105,6 +97,65 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Antibiotico orale della CAP lieve",
+          "anyOf": [
+            {
+              "id": "amoxicillina-acido-clavulanico",
+              "label": "Amoxicillina/Acido clavulanico",
+              "aliases": [
+                "amoxicillina/acido clavulanico"
+              ]
+            },
+            {
+              "id": "azitromicina",
+              "label": "Azitromicina",
+              "aliases": [
+                "azitromicina"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "levofloxacina",
+          "label": "Levofloxacina",
+          "aliases": [
+            "levofloxacina"
+          ]
+        },
+        {
+          "id": "meropenem",
+          "label": "Meropenem",
+          "aliases": [
+            "meropenem"
+          ]
+        },
+        {
+          "id": "piperacillina-tazobactam",
+          "label": "Piperacillina/Tazobactam",
+          "aliases": [
+            "piperacillina/tazobactam"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 96,
       "bloodPressure": "124/76",
@@ -132,6 +183,18 @@
         "result": "Lucido, orientato, collaborante.",
         "isPositive": false
       }
+    ],
+    "advancedExams": {
+      "values": {
+        "rx-torace": {
+          "finding": "Radiografia: infiltrato compatibile con polmonite comunitaria. CURB-65 basso.",
+          "isAbnormal": true,
+          "price": 25
+        }
+      }
+    },
+    "acceptableExams": [
+      "rx-torace"
     ]
   },
   "patientProfile": {

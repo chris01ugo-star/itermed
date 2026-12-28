@@ -24,8 +24,7 @@
   "patientPrompt": "Sei E.P., 41 anni. Dici che è la terza volta quest'anno e che capita dopo i rapporti. Prendi il warfarin. Se ti parlano del mirtillo, chiedi se va d'accordo con la tua compressa.",
   "correctSolution": "Tratti l'episodio come una cistite non complicata. Non proponi la profilassi continua di routine. Se gli altri interventi falliscono, una dose unica post-coitale. Il mirtillo con warfarin alza l'INR.",
   "goldStandardPath": [
-    "stick-urine",
-    "emocromo"
+    "stick-urine"
   ],
   "goldPathNarrative": "1) Episodio acuto, stesso schema. 2) Niente profilassi continua di routine. 3) Dose post-coitale solo se il resto è fallito. 4) Mirtillo e warfarin. 5) Coltura se i sintomi tornano entro due settimane. 6) Autosomministrazione ai primi segni. 7) Niente chinolone.",
   "examLatencies": {
@@ -84,13 +83,6 @@
       "finding": "Stick urine positivo per esterasi. L'episodio è a tre settimane dalla cura precedente, oltre la finestra delle due settimane.",
       "isAbnormal": true,
       "priceEuro": 12.91
-    },
-    {
-      "examId": "emocromo",
-      "name": "Emocromo",
-      "finding": "Hb 12,9 g/dL, leucociti 7.600/mmc, piastrine 255.000/mmc.",
-      "isAbnormal": false,
-      "priceEuro": 4.8
     }
   ],
   "inappropriateExams": [
@@ -105,6 +97,74 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "amoxicillina-acido-clavulanico",
+          "label": "Amoxicillina/Acido clavulanico",
+          "aliases": [
+            "amoxicillina/acido clavulanico"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "levofloxacina",
+          "label": "Levofloxacina",
+          "aliases": [
+            "levofloxacina"
+          ]
+        },
+        {
+          "id": "meropenem",
+          "label": "Meropenem",
+          "aliases": [
+            "meropenem"
+          ]
+        },
+        {
+          "id": "piperacillina-tazobactam",
+          "label": "Piperacillina/Tazobactam",
+          "aliases": [
+            "piperacillina/tazobactam"
+          ]
+        },
+        {
+          "id": "ceftriaxone",
+          "label": "Ceftriaxone",
+          "aliases": [
+            "ceftriaxone"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 80,
       "bloodPressure": "122/76",
@@ -132,6 +192,18 @@
         "result": "Lucido, orientato, collaborante.",
         "isPositive": false
       }
+    ],
+    "advancedExams": {
+      "values": {
+        "emocromo": {
+          "finding": "Hb 12,9 g/dL, leucociti 7.600/mmc, piastrine 255.000/mmc.",
+          "isAbnormal": false,
+          "price": 4.8
+        }
+      }
+    },
+    "acceptableExams": [
+      "emocromo"
     ]
   },
   "patientProfile": {

@@ -138,6 +138,9 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 118,
       "bloodPressure": "140/88",
@@ -209,10 +212,8 @@
               "id": "desametasone",
               "label": "Desametasone",
               "aliases": [
-                "desametasone",
                 "desametasone"
-              ],
-              "priceEuro": 6
+              ]
             }
           ]
         },
@@ -221,12 +222,10 @@
           "anyOf": [
             {
               "id": "ceftriaxone",
-              "label": "Ceftriaxone ev",
+              "label": "Ceftriaxone",
               "aliases": [
-                "ceftriaxone",
                 "ceftriaxone"
-              ],
-              "priceEuro": 12
+              ]
             }
           ]
         },
@@ -235,16 +234,38 @@
           "anyOf": [
             {
               "id": "vancomicina",
-              "label": "Vancomicina ev",
+              "label": "Vancomicina",
               "aliases": [
-                "vancomicina",
-                "vancocin"
-              ],
-              "priceEuro": 35
+                "vancomicina"
+              ]
             }
           ]
         }
-      ]
+      ],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "ringer-lattato",
+          "label": "Ringer lattato",
+          "aliases": [
+            "ringer lattato"
+          ]
+        },
+        {
+          "id": "sodio-cloruro-0-9",
+          "label": "Sodio cloruro 0,9%",
+          "aliases": [
+            "sodio cloruro 0,9%"
+          ]
+        }
+      ],
+      "contraindicated": []
     },
     "killerRules": {
       "fatalIfOmitted": [

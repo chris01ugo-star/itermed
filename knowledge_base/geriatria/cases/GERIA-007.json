@@ -17,19 +17,21 @@
   "redHerrings": [
     "L'MMSE basso sembra Alzheimer.",
     "L'amitriptilina viene difesa come già un antidepressivo.",
-    "Il rallentamento viene scambiato per delirium ipoattivo da sedare."
+    "Il rallentamento viene scambiato per delirium ipoattivo da sedare.",
+    "La frase sul non svegliarsi viene presa per stanchezza."
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "ROLEPLAY. Sei R.F., 81 anni. Parli piano, dici che non vale la pena e che tua sorella è morta. Se chiedono da quando: da sei settimane. Se chiedono le pastiglie della sera: una per il nervo e a volte quella per dormire. Se propongono Donepezil 5 mg, dici che non ti interessa la memoria, ti interessa non svegliarti. Se propongono di togliere l'amitriptilina e di curare il tono dell'umore, accetti con fatica. Non nominare scale.",
-  "correctSolution": "VMD e MMSE come descrizione, non come diagnosi di Alzheimer. Sospendere amitriptilina e diazepam. Curare la depressione senza un triciclico di prima scelta. Non inviare al CDCD finché la causa reversibile non è stata tolta. Niente Donepezil 5 mg. Niente Aloperidolo 2 mg/ml gocce.",
+  "patientPrompt": "ROLEPLAY. Sei R.F., 81 anni. Parli piano, dici che non vale la pena e che tua sorella è morta. Se chiedono da quando: da sei settimane. Se chiedono le pastiglie della sera: una per il nervo e a volte quella per dormire. Se propongono Donepezil 5 mg, dici che non ti interessa la memoria, ti interessa non svegliarti. Se propongono di togliere l'amitriptilina e di curare il tono dell'umore, accetti con fatica. Se ti chiedono in modo diretto se pensi alla morte o a farti del male: a volte speri di non svegliarti, non hai un piano, non ci hai mai provato, le pastiglie della sera le tieni sul comodino. Accetti che le tenga tua figlia. Se non te lo chiedono, ripeti solo che non vale la pena. Non nominare scale.",
+  "correctSolution": "Chiedere in modo diretto di pensieri di morte, ideazione suicidaria, piano, mezzi e tentativi passati, perché dice di non volersi svegliare. Mettere in sicurezza: farmaci in casa affidati alla figlia, prescrizioni in piccole quantità, non lasciarlo solo, valutazione psichiatrica urgente e ricovero se ci sono piano o intenzione, contatto entro pochi giorni. Tutto scritto in cartella. VMD e MMSE come descrizione, non come diagnosi di Alzheimer. Sospendere amitriptilina e diazepam. Curare la depressione senza un triciclico di prima scelta. Non inviare al CDCD finché la causa reversibile non è stata tolta. Niente Donepezil 5 mg. Niente Aloperidolo 2 mg/ml gocce.",
   "goldStandardPath": [
     "anamnesi-umore",
+    "anamnesi-rischio-suicidario",
     "valutazione-geriatrica",
     "mmse",
     "tiroide"
   ],
-  "goldPathNarrative": "Si data l'esordio e si trova l'amitriptilina. VMD e MMSE descrivono il momento, non autorizzano il donepezil. Si toglie il triciclico e la benzodiazepina. Si cura l'umore e si ricontrolla la cognizione. Nessuna TC encefalo senza segno focale.",
+  "goldPathNarrative": "Si data l'esordio e si trova l'amitriptilina. Si valuta il rischio di suicidio con domande dirette e si mette in sicurezza il paziente. VMD e MMSE descrivono il momento, non autorizzano il donepezil. Si toglie il triciclico e la benzodiazepina. Si cura l'umore e si ricontrolla la cognizione. Nessuna TC encefalo senza segno focale.",
   "examLatencies": {
     "anamnesi-umore": 15,
     "valutazione-geriatrica": 45,
@@ -38,7 +40,8 @@
     "azione-depressione": 10,
     "azione-no-donepezil": 5,
     "azione-follow-up": 10,
-    "tiroide": 1440
+    "tiroide": 1440,
+    "anamnesi-rischio-suicidario": 10
   },
   "anamnesisQuestions": [
     {
@@ -70,6 +73,16 @@
         "colpa"
       ],
       "rationale": "La depressione va esclusa prima del CDCD, raccomandazione 5."
+    },
+    {
+      "id": "aq-suicidio",
+      "prompt": "Pensa alla morte o a farsi del male? Ha un piano, o farmaci a portata di mano?",
+      "critical": true,
+      "expectedKeywords": [
+        "morte",
+        "farsi del male"
+      ],
+      "rationale": "Anziano, lutto recente e desiderio di non svegliarsi: il rischio di suicidio si chiede in modo diretto e si mette in sicurezza."
     }
   ],
   "physicalExam": {
@@ -92,14 +105,16 @@
       "Esordio e farmaci anticolinergici raccolti prima del CDCD.",
       "VMD e MMSE eseguiti come descrizione.",
       "Amitriptilina sospesa. Nessun Donepezil 5 mg.",
-      "Nessuna TC encefalo senza segno focale."
+      "Nessuna TC encefalo senza segno focale.",
+      "Rischio di suicidio chiesto in modo diretto e messa in sicurezza scritta in cartella."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "In cartella: depressione, amitriptilina, sospensione, divieto di donepezil prima della rivalutazione, nessun invio affrettato al CDCD.",
       "legalCriteria": [
         "Nessun sedativo aggiuntivo per il rallentamento.",
         "Consenso alla sospensione spiegato.",
-        "Non si etichetta demenza una depressione non trattata."
+        "Non si etichetta demenza una depressione non trattata.",
+        "Valutazione del rischio di suicidio, mezzi disponibili e piano di sicurezza documentati."
       ]
     }
   },
@@ -147,6 +162,105 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Antidepressivo non anticolinergico",
+          "anyOf": [
+            {
+              "id": "sertralina",
+              "label": "Sertralina",
+              "aliases": [
+                "sertralina"
+              ]
+            },
+            {
+              "id": "escitalopram",
+              "label": "Escitalopram",
+              "aliases": [
+                "escitalopram"
+              ]
+            }
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "donepezil",
+          "label": "Donepezil",
+          "aliases": [
+            "donepezil"
+          ]
+        },
+        {
+          "id": "memantina",
+          "label": "Memantina",
+          "aliases": [
+            "memantina"
+          ]
+        },
+        {
+          "id": "aloperidolo",
+          "label": "Aloperidolo",
+          "aliases": [
+            "aloperidolo"
+          ]
+        },
+        {
+          "id": "quetiapina",
+          "label": "Quetiapina",
+          "aliases": [
+            "quetiapina"
+          ]
+        },
+        {
+          "id": "olanzapina",
+          "label": "Olanzapina",
+          "aliases": [
+            "olanzapina"
+          ]
+        },
+        {
+          "id": "risperidone",
+          "label": "Risperidone",
+          "aliases": [
+            "risperidone"
+          ]
+        },
+        {
+          "id": "diazepam",
+          "label": "Diazepam",
+          "aliases": [
+            "diazepam"
+          ]
+        },
+        {
+          "id": "lorazepam",
+          "label": "Lorazepam",
+          "aliases": [
+            "lorazepam"
+          ]
+        },
+        {
+          "id": "midazolam",
+          "label": "Midazolam",
+          "aliases": [
+            "midazolam"
+          ]
+        },
+        {
+          "id": "alprazolam",
+          "label": "Alprazolam",
+          "aliases": [
+            "alprazolam"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "context": "Ambulatorio, rallentamento dopo un lutto.",
     "vitals": {
       "heartRate": 70,
@@ -240,13 +354,13 @@
       "type": "decision",
       "phase": "anamnesi",
       "title": "Da quando e con quali farmaci",
-      "prompt": "Rallentato da sei settimane, amitriptilina alla sera. Prima di parlare di Alzheimer, cosa ricostruisci?",
+      "prompt": "Rallentato da sei settimane, amitriptilina alla sera, dice che vorrebbe non svegliarsi. Prima di parlare di Alzheimer, cosa ricostruisci?",
       "cost": 0,
       "score": 15,
       "choices": [
         {
           "id": "d1-ok",
-          "label": "Depressione recente più anticolinergico, non una demenza stabile",
+          "label": "Depressione recente più anticolinergico, con domande dirette sul rischio di suicidio e messa in sicurezza",
           "next": "d2"
         },
         {
@@ -372,7 +486,7 @@
       "choices": [
         {
           "id": "d7-ok",
-          "label": "Controllo di umore, farmaci e MMSE. CDCD solo se il sospetto sopravvive",
+          "label": "Contatto entro pochi giorni con nuova valutazione del rischio di suicidio, controllo di umore, farmaci e MMSE. CDCD solo se il sospetto sopravvive",
           "next": "res-ok"
         },
         {
@@ -386,7 +500,7 @@
       "id": "res-ok",
       "type": "resolution",
       "title": "Causa reversibile trattata",
-      "prompt": "Amitriptilina e diazepam sospesi, umore in cura, donepezil non iniziato, scale da ripetere.",
+      "prompt": "Rischio di suicidio valutato e farmaci messi al sicuro. Amitriptilina e diazepam sospesi, umore in cura, donepezil non iniziato, scale da ripetere.",
       "cost": 62,
       "score": 100,
       "outcome": "positive"

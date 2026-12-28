@@ -1,6 +1,7 @@
 /**
- * Contenuti clinici dei lotti già compilati (161 casi).
+ * Contenuti clinici dei lotti già compilati (251 casi).
  * Lotto 1: Medicina d'urgenza, Cardiologia, Neurologia. Lotto 2: Medicina interna, Gastroenterologia, Pneumologia.
+ * Lotto 3: Malattie infettive, Ematologia, Reumatologia, Geriatria.
  * Ogni regola fatale deve scattare sull'errore che descrive e restare muta sulle condotte lecite.
  */
 import assert from "node:assert/strict";
@@ -23,6 +24,10 @@ const SPECIALTIES = [
   "medicina_interna",
   "gastroenterologia",
   "pneumologia",
+  "malattie_infettive",
+  "ematologia",
+  "reumatologia",
+  "geriatria",
 ];
 const formulary = readFormulary();
 const ingredients = [...new Set(formulary.map((drug) => drug.activeIngredient))];
@@ -46,9 +51,9 @@ before(async () => {
   cases = (await getCaseRegistry()).filter((item) => SPECIALTIES.includes(item.specialty ?? ""));
 });
 
-describe("catalogo clinico, lotti 1 e 2", () => {
-  it("dichiara allergie, terapia e budget in tutti i 161 casi", () => {
-    assert.equal(cases.length, 161);
+describe("catalogo clinico, lotti 1, 2 e 3", () => {
+  it("dichiara allergie, terapia e budget in tutti i 251 casi", () => {
+    assert.equal(cases.length, 251);
     for (const item of cases) {
       const data = authored(item);
       assert.ok((data.allergies ?? []).length > 0, `${item.id}: allergie`);
@@ -133,6 +138,7 @@ describe("catalogo clinico, lotti 1 e 2", () => {
     assert.deepEqual(Object.fromEntries(declared), {
       "GASTRO-011": ["allergie alimentari non specificate"],
       "PNEUMO-005": ["acari"],
+      "INF-021": ["ampicillina (penicilline)"],
     });
   });
 
@@ -204,6 +210,9 @@ it("gli esami che il copione sconsiglia non sono obbligatori", () => {
     "GASTRO-025": "coprocultura",
     "PNEUMO-012": "polisonnografia",
     "PNEUMO-018": "tc",
+    "INF-003": "urinocoltura",
+    "GERIA-002": "mmse",
+    "GERIA-024": "mmse",
   };
   for (const [caseId, examId] of Object.entries(discouraged)) {
     const item = cases.find((entry) => entry.id === caseId);
@@ -220,4 +229,63 @@ it("HBV-DNA e HCV-RNA sono esami propri, non il pannello virale esteso", () => {
     assert.equal(classifyExamRole("pannello-virale", examRoleRules(item)), "ridondante");
     assert.ok(EXAM_DEFAULT_VALUES[examId]!.price < EXAM_DEFAULT_VALUES["pannello-virale"]!.price / 5);
   }
+});
+
+it("INF-021: l'allergia all'ampicillina blocca le penicilline e lascia il ceftriaxone", async () => {
+  const pneumonia = cases.find((item) => item.id === "INF-021");
+  assert.ok(pneumonia);
+  const hits = (name: string) =>
+    detectAllergyFatalPrescriptions({
+      baselineExamFindings: pneumonia.baselineExamFindings,
+      prescriptions: [drugNamed(name)],
+    }).length;
+  for (const name of ["Ceftriaxone", "Clindamicina", "Metronidazolo", "Levofloxacina", "Meropenem"]) assert.equal(hits(name), 0, name);
+  const best = optimalConduct(pneumonia, formulary);
+  for (const name of ["Amoxicillina/Acido clavulanico", "Piperacillina/Tazobactam"]) {
+    assert.equal(hits(name), 1, name);
+    const drugs = [...best.drugs, { name: drugNamed(name).commercialName, posology: "dose standard" }];
+    const result = await simulateProfile({ ...best, drugs });
+    assert.ok(result.finalTotal < 18, `${name} → ${result.finalTotal}`);
+  }
+});
+
+it("l'MMSE non valido oggi e gli esami già refertati non sono obbligatori né penalizzati", () => {
+  const done: Record<string, string> = {
+    "GERIA-001": "mmse", "GERIA-009": "mmse", "GERIA-010": "mmse", "GERIA-015": "mmse", "GERIA-018": "mmse",
+    "INF-010": "urinocoltura", "INF-015": "urinocoltura", "INF-016": "urinocoltura",
+    "INF-017": "rx-torace", "INF-021": "rx-torace", "GERIA-005": "rx-colonna",
+  };
+  for (const [caseId, examId] of Object.entries(done)) {
+    const item = cases.find((entry) => entry.id === caseId);
+    assert.ok(item);
+    assert.equal(classifyExamRole(examId, examRoleRules(item)), "appropriato", caseId);
+  }
+});
+
+it("gli esami essenziali chiesti dal copione sono indicati", () => {
+  const essential: Record<string, string[]> = {
+    "INF-007": ["urinocoltura", "emocolture"], "INF-008": ["urinocoltura"], "INF-009": ["urinocoltura", "ecografia"],
+    "INF-019": ["rx-torace", "ega", "lattati"], "INF-024": ["ecocardio"], "GERIA-015": ["glicemia"],
+    "GERIA-018": ["urinocoltura", "emocolture"], "EMAT-001": ["biopsia"], "EMAT-003": ["ngs-panel"],
+    "EMAT-007": ["ngs-panel"], "EMAT-009": ["biopsia"], "EMAT-012": ["biopsia", "ngs-panel"], "EMAT-013": ["pet-tc"],
+    "EMAT-014": ["tc"], "EMAT-016": ["ngs-panel"], "EMAT-024": ["fibrinogeno", "emocolture"],
+    "REUMA-001": ["emocromo", "ves", "pcr-pct", "rx-torace"], "REUMA-004": ["creat-urea-gfr"],
+  };
+  for (const [caseId, examIds] of Object.entries(essential)) {
+    const item = cases.find((entry) => entry.id === caseId);
+    assert.ok(item);
+    for (const examId of examIds) {
+      assert.equal(classifyExamRole(examId, examRoleRules(item)), "indicato", `${caseId} ${examId}`);
+    }
+  }
+});
+
+it("EMAT-024: omettere l'antibiotico nella sepsi con CID è letale", async () => {
+  const sepsis = cases.find((item) => item.id === "EMAT-024");
+  assert.ok(sepsis);
+  const best = optimalConduct(sepsis, formulary);
+  assert.ok((await simulateProfile(best)).finalTotal >= 28);
+  const report = best.report.replace(/Condotta:.*/, "Condotta: score ISTH, nessun emocomponente senza emorragia.");
+  const omitted = await simulateProfile({ ...best, drugs: [], report });
+  assert.ok(omitted.finalTotal < 18, `senza antibiotico → ${omitted.finalTotal}`);
 });

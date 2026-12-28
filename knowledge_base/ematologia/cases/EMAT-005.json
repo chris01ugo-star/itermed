@@ -29,7 +29,8 @@
   "goldPathNarrative": "La decisione e' ostetrica e molecolare: si sospende il TKI e si controllano PCR ed emocromo, senza PET.",
   "examLatencies": {
     "emocromo": 20,
-    "pet-tc": 120
+    "pet-tc": 120,
+    "ecografia": 25
   },
   "anamnesisQuestions": [
     {
@@ -112,13 +113,6 @@
       "finding": "DL LB N000002513, 4,80 euro. Emocromo con formula: e' il primo conteggio scritto per leucemie, linfomi, mieloma e prima di una soglia trasfusionale.",
       "isAbnormal": true,
       "priceEuro": 4.8
-    },
-    {
-      "examId": "emocromo",
-      "name": "Emocromo completo con formula",
-      "finding": "DL LB N000002513, 4,80 euro. Emocromo con formula: e' il primo conteggio scritto per leucemie, linfomi, mieloma e prima di una soglia trasfusionale.",
-      "isAbnormal": true,
-      "priceEuro": 4.8
     }
   ],
   "inappropriateExams": [
@@ -133,6 +127,13 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "128/76",
@@ -154,9 +155,18 @@
           "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
           "isAbnormal": false,
           "price": 1050.0
+        },
+        "ecografia": {
+          "finding": "Gravidanza intrauterina di 9 settimane, embrione unico con attivita' cardiaca presente.",
+          "normalFinding": "Gravidanza in evoluzione regolare.",
+          "isAbnormal": false,
+          "price": 55
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "ecografia"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",
