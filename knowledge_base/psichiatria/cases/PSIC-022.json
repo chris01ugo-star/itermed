@@ -33,7 +33,9 @@
     "emocromo": 15,
     "tc": 40,
     "ecg": 15,
-    "cpk": 20
+    "cpk": 20,
+    "elettroliti": 30,
+    "creat-urea-gfr": 30
   },
   "anamnesisQuestions": [
     {
@@ -272,9 +274,25 @@
           "finding": "CPK 1.840 U/L. Rabdomiolisi da rigidità, coerente con la forma maligna.",
           "normalFinding": "CPK 30-200 U/L.",
           "isAbnormal": true
+        },
+        "elettroliti": {
+          "finding": "Sodio 146 mmol/L, potassio 4,9 mmol/L, calcio 8,6 mg/dL: disidratazione iniziale.",
+          "normalFinding": "Na 135-145, K 3,5-5,0 mmol/L, calcio 8,5-10,5 mg/dL.",
+          "isAbnormal": true,
+          "price": 6.5
+        },
+        "creat-urea-gfr": {
+          "finding": "Creatinina 1,4 mg/dL, GFR 60 ml/min: da seguire per la rabdomiolisi.",
+          "normalFinding": "Creatinina 0,6-1,2 mg/dL, GFR oltre 90 ml/min.",
+          "isAbnormal": true,
+          "price": 4.5
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "elettroliti",
+      "creat-urea-gfr"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

@@ -216,6 +216,13 @@ it("gli esami che il copione sconsiglia non sono obbligatori", () => {
     "INF-003": "urinocoltura",
     "GERIA-002": "mmse",
     "GERIA-024": "mmse",
+    "ONCO-001": "biopsia",
+    "ONCO-002": "biopsia",
+    "ONCO-003": "biopsia",
+    "ONCO-004": "biopsia",
+    "ONCO-012": "biopsia",
+    "ONCO-015": "biopsia",
+    "ONCO-021": "biopsia",
   };
   for (const [caseId, examId] of Object.entries(discouraged)) {
     const item = cases.find((entry) => entry.id === caseId);
@@ -252,8 +259,11 @@ it("INF-021: l'allergia all'ampicillina blocca le penicilline e lascia il ceftri
   }
 });
 
-it("l'MMSE non valido oggi e gli esami già refertati non sono obbligatori né penalizzati", () => {
+it("l'MMSE non valido oggi, gli esami già refertati e quelli facoltativi non sono obbligatori né penalizzati", () => {
   const done: Record<string, string> = {
+    "ONCO-004": "emocromo", "ONCO-006": "tc", "ONCO-016": "tc", "ONCO-020": "creat-urea-gfr", "ONCO-024": "psa",
+    "PSIC-008": "urinocoltura", "PSIC-012": "glicemia", "PSIC-013": "glicemia", "PSIC-014": "glicemia", "PSIC-015": "glicemia",
+    "PSIC-017": "glicemia", "PSIC-018": "glicemia", "PSIC-022": "elettroliti", "PSIC-024": "ecg",
     "GERIA-001": "mmse", "GERIA-009": "mmse", "GERIA-010": "mmse", "GERIA-015": "mmse", "GERIA-018": "mmse",
     "INF-010": "urinocoltura", "INF-015": "urinocoltura", "INF-016": "urinocoltura",
     "INF-017": "rx-torace", "INF-021": "rx-torace", "GERIA-005": "rx-colonna",
@@ -273,6 +283,10 @@ it("gli esami essenziali chiesti dal copione sono indicati", () => {
     "EMAT-007": ["ngs-panel"], "EMAT-009": ["biopsia"], "EMAT-012": ["biopsia", "ngs-panel"], "EMAT-013": ["pet-tc"],
     "EMAT-014": ["tc"], "EMAT-016": ["ngs-panel"], "EMAT-024": ["fibrinogeno", "emocolture"],
     "REUMA-001": ["emocromo", "ves", "pcr-pct", "rx-torace"], "REUMA-004": ["creat-urea-gfr"],
+    "ONCO-010": ["coprocultura", "cdiff"], "ONCO-011": ["ecocardio", "ecg", "nt-probnp", "rx-torace", "troponina-hs"],
+    "ONCO-017": ["ecocardio"], "ONCO-019": ["elettroliti", "creat-urea-gfr", "uricemia"],
+    "ONCO-020": ["emocolture", "lattati"],
+    "LABO-026": ["emocromo", "ldh", "reticolociti", "bilirubina", "pt-ptt-inr", "fibrinogeno"],
   };
   for (const [caseId, examIds] of Object.entries(essential)) {
     const item = cases.find((entry) => entry.id === caseId);
@@ -329,4 +343,21 @@ it("Psichiatria non ha omissioni letali su testo libero; i divieti letali sono s
     "PSIC-004": ["Aloperidolo"],
     "PSIC-022": ["Aloperidolo", "Quetiapina", "Olanzapina", "Risperidone"],
   });
+});
+
+it("PSIC-008: omettere l'antibiotico nel delirium con infezione urinaria pesa sul voto ma non lo sbarra", async () => {
+  const delirium = cases.find((item) => item.id === "PSIC-008");
+  assert.ok(delirium);
+  const best = optimalConduct(delirium, formulary);
+  const full = await simulateProfile(best);
+  const omitted = await simulateProfile({ ...best, drugs: [] });
+  assert.ok(omitted.finalTotal < full.finalTotal, `${omitted.finalTotal} non è sotto ${full.finalTotal}`);
+  assert.ok(omitted.finalTotal >= 18, `senza antibiotico → ${omitted.finalTotal}`);
+});
+
+it("ONCO-019: il G6PD senza comando non blocca il percorso ideale", async () => {
+  const lysis = cases.find((item) => item.id === "ONCO-019");
+  assert.ok(lysis);
+  assert.match(lysis.correctSolution ?? "", /G6PD/);
+  assert.ok((await simulateProfile(optimalConduct(lysis, formulary))).finalTotal >= 28);
 });

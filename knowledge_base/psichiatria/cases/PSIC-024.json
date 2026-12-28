@@ -231,9 +231,18 @@
           "normalFinding": "TC del torace senza noduli, infiltrati o versamento.",
           "isAbnormal": false,
           "price": 86.1
+        },
+        "ecg": {
+          "finding": "Ritmo sinusale 82/min, QTc 432 ms.",
+          "normalFinding": "Ritmo sinusale, QTc sotto 460 ms.",
+          "isAbnormal": false,
+          "price": 15
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "ecg"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

@@ -12,7 +12,7 @@
   "setting": "REPARTO",
   "guidelineRef": "tumore prostata.pdf; legge 22-17.pdf; Legge 38/2010; Fasdac 2025",
   "diagnosis": "Nella malattia ormonosensibile metastatica ad alto volume la tripletta con un ARSI (abiraterone o darolutamide) piu docetaxel piu ADT va considerata rispetto a docetaxel piu ADT. Nel testo, in questo setting, darolutamide e rimborsata da AIFA e abiraterone e disponibile con la legge 648.",
-  "pastMedicalHistory": "Diagnosi recente, molte metastasi ossee e un viscere. Nessuna terapia ormonale alle spalle. Capace. Dolore.",
+  "pastMedicalHistory": "Diagnosi recente. La TC già fatta mostra metastasi viscerali e più di quattro lesioni ossee: alto volume CHAARTED. PSA 86 ng/mL. Nessuna terapia ormonale alle spalle. Capace. Dolore.",
   "presentation": "Alto volume. PSA alto. Chiede di 'fare solo la chemio' perche ha letto che la tripletta non e rimborsata.",
   "redHerrings": [
     "Solo docetaxel e ADT.",
@@ -23,14 +23,13 @@
   "patientPrompt": "Sono G. Se la tripletta e quella scritta per il mio volume, ditemelo. Il dolore va in cartella. Rifiuto la PET di stadiazione al posto della scelta.",
   "correctSolution": "Alto volume: tripletta abiraterone o darolutamide piu docetaxel piu ADT, non la sola coppia docetaxel-ADT. Darolutamide rimborsata da AIFA, abiraterone in legge 648, come scrive la linea guida. Consenso e dolore.",
   "goldStandardPath": [
-    "volume",
     "visita"
   ],
   "goldPathNarrative": "L'alto volume sposta la scelta dalla coppia docetaxel-ADT alla tripletta scritta, dentro i due farmaci che il testo dice disponibili in Italia.",
   "examLatencies": {
-    "volume": 10,
     "visita": 10,
-    "pet-total": 80
+    "pet-total": 80,
+    "tc": 10
   },
   "anamnesisQuestions": [
     {
@@ -96,12 +95,6 @@
     }
   },
   "mandatoryExams": [
-    {
-      "examId": "volume",
-      "name": "Volume di malattia",
-      "finding": "Alto volume CHAARTED: metastasi viscerali e più di quattro lesioni ossee. PSA 86 ng/mL. È il criterio della tripletta rispetto a docetaxel più ADT.",
-      "isAbnormal": true
-    },
     {
       "examId": "visita",
       "name": "Visita",
@@ -207,10 +200,6 @@
     },
     "advancedExams": {
       "values": {
-        "volume": {
-          "finding": "Alto volume CHAARTED: metastasi viscerali e più di quattro lesioni ossee. PSA 86 ng/mL. È il criterio della tripletta rispetto a docetaxel più ADT.",
-          "isAbnormal": true
-        },
         "visita": {
           "finding": "Ormonosensibile, M1, candidato a terapia sistemica.",
           "isAbnormal": true
@@ -218,9 +207,18 @@
         "pet-total": {
           "finding": "Fasdac 780 euro. Il volume e gia definito.",
           "isAbnormal": true
+        },
+        "tc": {
+          "finding": "Metastasi viscerali e più di quattro lesioni ossee: conferma l'alto volume CHAARTED già descritto.",
+          "normalFinding": "Nessuna lesione a distanza.",
+          "isAbnormal": true,
+          "price": 120
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "tc"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

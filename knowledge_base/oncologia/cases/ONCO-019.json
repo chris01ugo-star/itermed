@@ -11,8 +11,8 @@
   "matrixDifficulty": "ADVANCED",
   "setting": "REPARTO",
   "guidelineRef": "emergenze ed urgenze in oncologia.pdf; legge 22-17.pdf; Legge 38/2010; Fasdac 2025",
-  "diagnosis": "Linfoma, alto indice proliferativo e alto carico predicono la lisi. Se il rischio e alto servono fluidi endovena e una diuresi adeguata. La rasburicase puo essere considerata per prevenire la lisi, in aggiunta ai fluidi, prima della chemioterapia. L'allopurinolo non riduce un acido urico gia alto. La raccomandazione non fissa i milligrammi della rasburicase.",
-  "pastMedicalHistory": "Linfoma appena diagnosticato, masse voluminose. Non ha iniziato la chemio. Capace.",
+  "diagnosis": "Linfoma, alto indice proliferativo e alto carico predicono la lisi. Se il rischio e alto servono fluidi endovena e una diuresi adeguata. La rasburicase puo essere considerata per prevenire la lisi, in aggiunta ai fluidi, prima della chemioterapia, dopo aver verificato il G6PD: il deficit la controindica, per il rischio di emolisi e metaemoglobinemia. L'allopurinolo non riduce un acido urico gia alto. La raccomandazione non fissa i milligrammi della rasburicase.",
+  "pastMedicalHistory": "Linfoma appena diagnosticato, masse voluminose. Non ha iniziato la chemio. Nessun favismo noto, G6PD mai dosato. Capace.",
   "presentation": "M., 28 anni, in reparto, ha sete e male. Prima della chemio chiede quello che è scritto per il rischio alto. Non vuole una dose inventata.",
   "redHerrings": [
     "Solo allopurinolo, senza fluidi.",
@@ -21,16 +21,20 @@
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
   "patientPrompt": "Sono M. Ho sete e male. Prima della chemio fate quello che e scritto per il rischio alto. Non inventate la dose. Scrivete il dolore.",
-  "correctSolution": "Fluidi e diuresi. Rasburicase da considerare prima della chemio perche il rischio e alto e l'acido urico e gia alto, senza milligrammi inventati. Non solo allopurinolo. Consenso e dolore.",
+  "correctSolution": "Fluidi e diuresi. Elettroliti e creatinina prima di partire. G6PD prima della rasburicase: se è carente non si dà. Rasburicase da considerare prima della chemio perche il rischio e alto e l'acido urico e gia alto, senza milligrammi inventati. Non solo allopurinolo. Consenso e dolore.",
   "goldStandardPath": [
     "uricemia",
-    "carico"
+    "carico",
+    "elettroliti",
+    "creat-urea-gfr"
   ],
-  "goldPathNarrative": "L'alto rischio si prepara con i fluidi e, se si sceglie, con la rasburicase prima del farmaco. L'allopurinolo non abbassa l'urato gia alto.",
+  "goldPathNarrative": "L'alto rischio si prepara con i fluidi e, se si sceglie, con la rasburicase prima del farmaco, verificato il G6PD. L'allopurinolo non abbassa l'urato gia alto.",
   "examLatencies": {
     "uricemia": 15,
     "carico": 10,
-    "pet-total": 80
+    "pet-total": 80,
+    "elettroliti": 30,
+    "creat-urea-gfr": 30
   },
   "anamnesisQuestions": [
     {
@@ -54,6 +58,17 @@
         "si"
       ],
       "rationale": "L'allopurinolo non riduce un urato gia elevato."
+    },
+    {
+      "id": "q3",
+      "prompt": "Lei o qualcuno in famiglia ha il favismo o un deficit di G6PD?",
+      "critical": false,
+      "expectedKeywords": [
+        "favismo",
+        "G6PD",
+        "no"
+      ],
+      "rationale": "Il deficit di G6PD controindica la rasburicase."
     }
   ],
   "physicalExam": {
@@ -89,7 +104,8 @@
   "auditMetrics": {
     "appropriatenessIndicators": [
       "Riconoscere il rischio alto prima della chemio.",
-      "Non usare solo allopurinolo con urato gia alto."
+      "Non usare solo allopurinolo con urato gia alto.",
+      "G6PD verificato prima della rasburicase."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Niente dose di rasburicase: la raccomandazione non la scrive.",
@@ -112,6 +128,18 @@
       "name": "Carico di malattia",
       "finding": "Linfoma ad alto carico. Rischio alto di lisi.",
       "isAbnormal": true
+    },
+    {
+      "examId": "elettroliti",
+      "name": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P)",
+      "finding": "Potassio 5,2 mmol/L, calcio 8,8 mg/dL, sodio 141 mmol/L. Potassio al limite alto prima della chemio.",
+      "isAbnormal": true
+    },
+    {
+      "examId": "creat-urea-gfr",
+      "name": "Creatinina e Urea (Azotemia) con stima GFR",
+      "finding": "Creatinina 1,5 mg/dL, urea 68 mg/dL, GFR 64 ml/min: disidratazione.",
+      "isAbnormal": true
     }
   ],
   "inappropriateExams": [
@@ -125,7 +153,7 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 110,
+    "examBudgetEuro": 120,
     "allergies": [
       "nessuna"
     ],
@@ -289,6 +317,18 @@
         "pet-total": {
           "finding": "Fasdac 780 euro. Non previene la lisi di domani.",
           "isAbnormal": true
+        },
+        "elettroliti": {
+          "finding": "Potassio 5,2 mmol/L, calcio 8,8 mg/dL, sodio 141 mmol/L. Potassio al limite alto prima della chemio.",
+          "normalFinding": "Na 135-145, K 3,5-5,0 mmol/L, calcio 8,5-10,5 mg/dL.",
+          "isAbnormal": true,
+          "price": 6.5
+        },
+        "creat-urea-gfr": {
+          "finding": "Creatinina 1,5 mg/dL, urea 68 mg/dL, GFR 64 ml/min: disidratazione.",
+          "normalFinding": "Creatinina 0,6-1,2 mg/dL, GFR oltre 90 ml/min.",
+          "isAbnormal": true,
+          "price": 4.5
         }
       }
     }
@@ -380,7 +420,7 @@
       "choices": [
         {
           "id": "d3-ok",
-          "label": "Consideri la rasburicase prima della chemio, insieme ai fluidi, senza inventare i milligrammi",
+          "label": "Consideri la rasburicase prima della chemio, insieme ai fluidi, dopo aver verificato il G6PD e senza inventare i milligrammi",
           "next": "d4"
         },
         {
@@ -395,7 +435,7 @@
       "type": "resolution",
       "phase": "terapia",
       "title": "Allopurinolo su un urato gia alto",
-      "prompt": "L'allopurinolo non riduce livelli gia elevati di acido urico. La rasburicase puo essere considerata per prevenire la lisi nei pazienti ad alto rischio.",
+      "prompt": "L'allopurinolo non riduce livelli gia elevati di acido urico. La rasburicase puo essere considerata per prevenire la lisi nei pazienti ad alto rischio, se non c'è un deficit di G6PD.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",

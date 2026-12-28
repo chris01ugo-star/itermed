@@ -13,7 +13,7 @@
   "guidelineRef": "mesotelioma pleurico.pdf; legge 22-17.pdf; Legge 38/2010; Fasdac 2025",
   "diagnosis": "Nel sospetto di mesotelioma pleurico operabile la toracoscopia e la prima opzione diagnostica. Se il versamento maligno recidiva e serve una pleurodesi, il talco sterile e la prima opzione. Per il dolore di parete si puo considerare una radioterapia palliativa ipofrazionata, 3-5 Gy al giorno.",
   "pastMedicalHistory": "Esposizione all'asbesto. Versamento pleurico. Capace. Dolore di parete.",
-  "presentation": "Affanno e dolore toracico. TC con versamento. Candidabile a un gesto chirurgico diagnostico.",
+  "presentation": "Affanno e dolore toracico. TC già eseguita: versamento e ispessimento pleurico. Candidabile a un gesto chirurgico diagnostico.",
   "redHerrings": [
     "Solo una citologia e basta, pur essendo operabile.",
     "Radioterapia del dolore a una dose non scritta."
@@ -23,7 +23,6 @@
   "patientPrompt": "Sono E. Ho male al torace e mi manca il fiato. Se serve la toracoscopia ditemelo. Scrivete il dolore. Rifiuto la PET prima della diagnosi.",
   "correctSolution": "Toracoscopia se e operabile. Talco sterile se poi serve una pleurodesi del versamento recidivato. Dolore di parete: radioterapia ipofrazionata 3-5 Gy al giorno, da considerare. Consenso e dolore in cartella. Niente PET al posto della diagnosi.",
   "goldStandardPath": [
-    "tc",
     "visita"
   ],
   "goldPathNarrative": "La diagnosi dell'operabile passa dalla toracoscopia. Il dolore di parete ha uno schema ipofrazionato scritto.",
@@ -100,12 +99,6 @@
     }
   },
   "mandatoryExams": [
-    {
-      "examId": "tc",
-      "name": "TC torace",
-      "finding": "Versamento e ispessimento. Sospetto mesotelioma.",
-      "isAbnormal": true
-    },
     {
       "examId": "visita",
       "name": "Visita",
@@ -199,7 +192,8 @@
       "values": {
         "tc": {
           "finding": "Versamento e ispessimento. Sospetto mesotelioma.",
-          "isAbnormal": true
+          "isAbnormal": true,
+          "price": 120
         },
         "visita": {
           "finding": "Operabile sul piano clinico. Dolore di parete.",
@@ -210,7 +204,10 @@
           "isAbnormal": true
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "tc"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

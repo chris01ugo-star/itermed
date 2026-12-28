@@ -1,6 +1,6 @@
 # Revisione medica, PR 73, lotto 4
 
-76 casi: Oncologia 25, Psichiatria 25, Medicina di laboratorio 26. Con questo lotto tutti i 327 casi hanno terapia, allergie e budget. Contenuti proposti da un'AI, **da confermare da un medico prima del merge**. Nessun farmaco aggiunto al prontuario, nessuna migrazione, nessun testo e nessun esame modificato: i problemi trovati sono solo segnalati.
+76 casi: Oncologia 25, Psichiatria 25, Medicina di laboratorio 26. Con questo lotto tutti i 327 casi hanno terapia, allergie e budget. Contenuti proposti da un'AI, **da confermare da un medico prima del merge**. Nessun farmaco aggiunto al prontuario, nessuna migrazione. Dopo la prima revisione sono stati corretti testi ed esami di 27 casi: vedi sotto.
 
 ## Contatori prima e dopo
 
@@ -16,35 +16,42 @@
 - In 58 casi su 76 non c'è un farmaco atteso: diagnostica, rifiuto informato o farmaco assente dal prontuario.
 - Le matrici nuove non hanno dosi: la posologia non viene giudicata.
 
-## Da decidere prima del merge
+## Correzioni applicate dopo la revisione
 
-Non ho cambiato nulla di questi punti. Sono in ordine di gravità clinica.
-
-|  | Caso | Problema | Correzione proposta |
+|  | Caso | Correzione | Fonte |
 |---|---|---|---|
-| 1 | ONCO-020 | Neutropenia febbrile con shock: il copione dà **6 ore** per l'antibiotico. La finestra nello shock settico è 1 ora ([Surviving Sepsis 2021, in sintesi](https://pmc.ncbi.nlm.nih.gov/articles/PMC12436305/)) | «Entro un'ora» in condizione, diagnosi e soluzione; aggiungere cristalloidi, lattati, noradrenalina se la pressione non risale, ossigeno |
-| 2 | ONCO-011, 017 | L'ecocardiogramma obbligatorio è collegato all'**ecografia generica**: chi ordina l'ecocardiogramma viene penalizzato, chi ordina l'ecografia prende i punti | Collegare l'esame a `ecocardio`. In ONCO-011 rendere obbligatori anche ECG e radiografia, che il copione chiede e il motore penalizza |
-| 3 | ONCO-008 | Compressione midollare: il desametasone non è mai citato | Aggiungerlo a soluzione e nodi. In matrice è già atteso, da linea guida |
-| 4 | ONCO-019 | Rasburicase senza dosaggio di G6PD, il cui deficit è una controindicazione | Aggiungere G6PD al copione; elettroliti e creatinina obbligatori (oggi penalizzati) |
-| 5 | PSIC-014 | SAD PERSONS sbagliata: con i dati del caso è 7, non 6, e cambia fascia | Togliere un elemento (per esempio la separazione) oppure rendere il sostegno parziale |
-| 6 | ONCO-002 | Colon **destro** trattato come candidato all'anti-EGFR in prima linea se RAS non è mutato | Primitivo a sinistra, oppure spiegare che a destra non è la prima scelta |
-| 7 | PSIC-016, 017 | Il TSO è descritto senza le garanzie introdotte dalla [Corte costituzionale 76/2025](https://www.cortecostituzionale.it/scheda-pronuncia/2025/76) | Aggiungere comunicazione alla persona, audizione prima della convalida, notifica del decreto |
-| 8 | ONCO-010 | Colite di grado 3: non dice di sospendere il pembrolizumab né di escludere un'infezione | Aggiungere sospensione, coprocoltura e ricerca del Clostridioides |
-| 9 | PSIC-012, 013, 014, 015 | La decisione di ricoverare o dimettere dipende solo dal punteggio. NICE dice di non usare queste scale per predire il suicidio ([sintesi NCISH](https://sites.manchester.ac.uk/ncish/resources/implementing-a-personalised-approach-to-risk/clinical-guidelines-on-risk-assessment/)) | Tenere la scala come promemoria e aggiungere una valutazione clinica individuale |
+| 1 | ONCO-020 | Antibiotico **entro 1 ora**, non 6, in tutti i testi del caso. Aggiunti cristalloidi, lattati (obbligatori), noradrenalina se la pressione non risale, ossigeno. Creatinina facoltativa. La citazione della fonte ora parte dalla scelta dell'antibiotico: la frase sulle 6 ore non compare più come condotta | [Surviving Sepsis 2021, in sintesi](https://pmc.ncbi.nlm.nih.gov/articles/PMC12436305/) |
+| 2 | ONCO-011, 017 | L'esame obbligatorio è l'**ecocardiogramma** (`ecocardio`), non più l'ecografia generica: nessuna penalità. In ONCO-011 obbligatori anche ECG, NT-proBNP e radiografia, come chiede il copione | copione |
+| 3 | ONCO-008 | Tumore solido noto e deficit acuto: **desametasone atteso, confermato**, ora in soluzione e nodo 1 (subito, 16 mg al giorno). Aggiunta la radioterapia entro 24 ore se non è operabile | [Linee guida scozzesi](https://www.palliativecareguidelines.scot.nhs.uk/scottish-palliative-care-guidelines/palliative-emergencies/malignant-spinal-cord-compression/), [NICE NG234](https://www.nice.org.uk/guidance/NG234/chapter/recommendations) |
+| 4 | ONCO-019 | **G6PD** da verificare prima della rasburicase, in testi, nodo 3 e una domanda di anamnesi facoltativa. L'esame non ha un comando: non blocca il percorso ideale ed è nella lista E. Elettroliti e creatinina obbligatori | [Scheda EMA](https://www.ema.europa.eu/it/documents/product-information/fasturtec-epar-product-information_it.pdf) |
+| 5 | PSIC-014 | SAD PERSONS **7**, fascia 7-10. Condotta: non dimettere, proteggere subito, proporre e spiegare il ricovero volontario; TSO solo con i tre requisiti. Età allineata a 52 anni | scala del copione, L. 833/1978 art. 34 |
+| 6 | ONCO-002 | Il primitivo resta **destro**: il copione ora spiega che lì l'anti-EGFR non è la prima scelta nemmeno con RAS non mutato. Il nodo con NRAS mutato è dichiarato come referto alternativo | [metanalisi](https://pmc.ncbi.nlm.nih.gov/articles/PMC5943532) |
+| 7 | PSIC-016, 017 | Aggiunte comunicazione del provvedimento alla persona, audizione prima della convalida e notifica del decreto, anche per il prolungamento | [Corte costituzionale 76/2025](https://www.cortecostituzionale.it/scheda-pronuncia/2025/76) |
+| 8 | ONCO-010 | Sospendere il pembrolizumab; coprocoltura e Clostridioides obbligatori, senza ritardare lo steroide | proposta della revisione |
+| 9 | PSIC-012, 013, 014, 015 | Valutazione clinica individuale come passo obbligatorio (si fa parlando), scala solo come promemoria. Punteggi corretti: PSIC-012 vale 0, PSIC-015 vale 9 | [sintesi NCISH delle indicazioni NICE](https://sites.manchester.ac.uk/ncish/resources/implementing-a-personalised-approach-to-risk/clinical-guidelines-on-risk-assessment/) |
 
-## Esami obbligatori in contrasto col copione
+### Scelte discrezionali che toccano la trama
 
-| Problema | Casi | Proposta |
+- **PSIC-014**: con 7 punti il caso cambia fascia. La fascia 5-6 non è più coperta da nessun caso. La trama resta diversa da PSIC-015: qui il paziente all'inizio rifiuta il ricovero. Il nodo della sorella ora chiede di rivalutare, non di dimettere.
+- **ONCO-002**: ho lasciato il colon destro e aggiunto la spiegazione. L'alternativa era spostare il primitivo a sinistra, che cambia la storia.
+- **PSIC-017**: ho aggiunto alla storia che nessuno ha comunicato il provvedimento al paziente e che il giudice non lo ha sentito, per rendere valutabili le nuove garanzie.
+- **ONCO-020**: lattati obbligatori e non facoltativi, perché ora li chiede il copione.
+- **ONCO-010, ONCO-011**: obbligatori anche gli esami infettivi e l'NT-proBNP.
+
+## Esami riallineati al copione
+
+| Problema | Casi | Ora |
 |---|---|---|
-| Biopsia obbligatoria, ma l'istologia è **già refertata** (180 €, serve il consenso). In ONCO-002, 003 e 004 un nodo prevede che il paziente rifiuti una nuova biopsia; in ONCO-001 rifiuta prelievi non necessari | ONCO-001, 002, 003, 004, 012, 015, 021 | Facoltativa o da togliere |
-| TC già eseguita, chiesta di nuovo | ONCO-006 (alto volume già descritto), ONCO-016 (TC con versamento già in anamnesi) | Facoltativa |
-| Classe di rischio già nota, richiesta come PSA | ONCO-024 | Facoltativo |
-| Punteggio IMDC già calcolato, richiesto come emocromo | ONCO-004 | Facoltativo |
-| Esami chiesti dal copione o indispensabili, oggi **penalizzati** come superflui | ECG, NT-proBNP, radiografia in ONCO-011; elettroliti e creatinina in ONCO-019; lattati e creatinina in ONCO-020; ECG prima dell'aloperidolo in PSIC-024; urinocoltura in PSIC-008; elettroliti e creatinina in PSIC-022; LDH, reticolociti, bilirubina, PT/aPTT e fibrinogeno in LABO-026 | Obbligatori in ONCO-011, ONCO-019 e LABO-026; facoltativi negli altri |
-| Glicemia ed emocromo obbligatori, ma il copione non li chiede: il caso valuta il percorso o la legge | PSIC-012, 013, 014, 015, 017, 018 | Facoltativi |
-| La condotta giusta è fermarsi al solo TSH, ma l'unico comando è il profilo tiroideo completo, che include FT4 | LABO-012, 019 | Comando TSH singolo (PR 74) |
-| L'errore del caso è dosare la vitamina D, ma il motore lo tratta come superfluo e non come errore | LABO-009, 021 | Comando 25-OH vitamina D singolo (PR 74) |
-| L'anti-tireoglobulina è l'errore, ma sta nello stesso comando dell'anti-TPO, che è obbligatorio | LABO-015 | Due comandi separati (PR 74) |
+| Biopsia obbligatoria con istologia **già refertata** | ONCO-001, 002, 003, 004, 012, 015, 021 | Tolta dagli obbligatori e segnata **inappropriata**. Il referto è nella storia del caso |
+| TC già eseguita | ONCO-006, 016 | Facoltativa |
+| PSA con classe di rischio già nota | ONCO-024 | Facoltativo |
+| Emocromo per un IMDC già calcolato | ONCO-004 | Facoltativo; obbligatoria la categoria, che si raccoglie parlando |
+| Esami utili che venivano penalizzati | PSIC-008 urinocoltura, PSIC-022 elettroliti e creatinina, PSIC-024 ECG | Facoltativi |
+| Reflex di emolisi e coagulazione | LABO-026 | LDH, reticolociti, bilirubina, PT/aPTT e fibrinogeno obbligatori, con referti |
+| Glicemia ed emocromo non chiesti dal copione | PSIC-012, 013, 014, 015, 017, 018 | Facoltativi; obbligatorio il colloquio (rischio, tempi del TSO, capacità) |
+| Comandi condivisi: TSH, vitamina D, anti-tireoglobulina | LABO-009, 012, 015, 019, 021 | Non correggibili qui: lista D |
+
+I referti nuovi sono scritti da me, coerenti con i parametri del caso: **da confermare**.
 
 **Voci «da evitare» che non sono ordinabili**, quindi la trappola non può scattare: SPET in ONCO-011 e 012, PET cerebrale in ONCO-015, e l'errore economico in LABO-002, 005, 014, 017, 018, 019, 020, 022, 024, 026.
 
@@ -68,7 +75,7 @@ Il motore usa le tariffe del catalogo; il testo dei casi ne riporta altre.
 | Troponina | 20,40 € | 18 € | LABO-008, 010 |
 | Elettroforesi | 6 € | 8 € | LABO-022 |
 
-**Alias anomali.** `eco` apre l'ecografia generica (ONCO-011, 017). `striscio` apre la goccia spessa per la malaria, 28 € (LABO-026). `brca`, `ras` e `braf` aprono il pannello NGS da 1.200 €: è «Fuori bilancio», ma per un singolo gene è sproporzionato (ONCO-002, 003, 005). `imdc` apre l'emocromo.
+**Alias anomali.** `eco` apre l'ecografia generica: ONCO-011 e 017 ora usano `ecocardio`, l'alias resta da correggere. `striscio` apre la goccia spessa per la malaria, 28 € (LABO-026). `brca`, `ras` e `braf` aprono il pannello NGS da 1.200 €: è «Fuori bilancio», ma per un singolo gene è sproporzionato (ONCO-002, 003, 005).
 
 **Parametri vitali fotocopia:** identici in 19 casi di Oncologia (anche nel dolore forte e nella disidratazione), 18 di Psichiatria e tutti i 26 di Laboratorio. In 18 casi di Laboratorio lo stesso esame obbligatorio è scritto due volte; non cambia il voto.
 
@@ -94,8 +101,8 @@ Il motore usa le tariffe del catalogo; il testo dei casi ne riporta altre.
 | ONCO-007, 008, 011, 017, 019, 020 | omettere la cura salvavita (tabella sopra) | letale, voto sotto 18 |
 | ONCO-007; ONCO-017; ONCO-019 | calcio gluconato; furosemide o nitroglicerina; potassio cloruro | letale |
 | PSIC-004; PSIC-022 | aloperidolo; qualsiasi antipsicotico | letale |
-| ONCO-008 | non dare desametasone, che il copione non cita | farmaco mancante: preferisci facoltativo? |
-| PSIC-008 | omettere l'antibiotico nel delirium con infezione urinaria | non letale, mentre in GERIA-018 lo è: vuoi allinearli? |
+| ONCO-008 | non dare desametasone | farmaco mancante, **confermato** |
+| PSIC-008 | omettere l'antibiotico nel delirium con infezione urinaria | pesa sulla terapia (da 29,9 a 28,8 con il resto corretto), non letale: **confermato** |
 | PSIC-008 | antipsicotico, anche dopo de-escalation | −25 terapia: preferisci lasciarlo libero? |
 | PSIC-005, 020, 021 | aloperidolo | −40 clinica |
 | PSIC-008, 009 | benzodiazepina nel delirium | −40 clinica |
@@ -114,7 +121,7 @@ Il motore usa le tariffe del catalogo; il testo dei casi ne riporta altre.
 - **Indicati**: voci separate da «;» sono tutte attese; «o» separa alternative. I «facoltativi» sono leciti e il loro costo è giustificato. Un farmaco non elencato è libero, ma il suo costo pesa.
 - **Controindicati**: −40 sulla clinica. In **grassetto** quelli critici, che portano il voto sotto 18. «Non appropriati»: −25 sulla sola terapia.
 - **Omissione letale**: scatta solo se manca ogni alternativa, cercata in chat, referto, ricette e comandi. Basta nominare la terapia.
-- **Budget**: Oncologia e Psichiatria non ne avevano uno (valeva il generico 350 €). Stessa regola delle altre PR: esami obbligatori, più l'alternativa più cara di ogni farmaco indicato, più 100 € di margine per i casi difficili. Esclusi, come «Fuori bilancio», procedure invasive da 100 €, esami da 400 € e farmaci da 200 € in su. LABO-001…025 restano a 40 €. LABO-026 passa a 60 €, che copre anche gli esami di emolisi e coagulazione chiesti dal copione.
+- **Budget**: Oncologia e Psichiatria non ne avevano uno (valeva il generico 350 €). Stessa regola delle altre PR: esami obbligatori, più l'alternativa più cara di ogni farmaco indicato, più 100 € di margine per i casi difficili. Esclusi, come «Fuori bilancio», procedure invasive da 100 €, esami da 400 € e farmaci da 200 € in su. LABO-001…025 restano a 40 €. LABO-026 passa a 60 €, che copre anche gli esami di emolisi e coagulazione. ONCO-006 e 016 restano a 220 € per coprire la TC facoltativa.
 
 ## Oncologia
 
@@ -123,27 +130,27 @@ Il motore usa le tariffe del catalogo; il testo dei casi ne riporta altre.
 | ONCO-001 | NSCLC avanzato, istotipo adenocarcinoma, prima linea dopo il pannello molecolare | nessun farmaco; facoltativi: FANS, oppioidi, paracetamolo | – | nessuna (**non citata**) | – | assente → 100 € | copione |
 | ONCO-002 | Carcinoma del colon-retto metastatico, test RAS/BRAF/MSI prima della terapia | nessun farmaco; facoltativi: FANS, oppioidi, paracetamolo | – | nessuna (**non citata**) | – | assente → 100 € | copione |
 | ONCO-003 | Melanoma stadio IV, determinazione di BRAF prima della target therapy | nessun farmaco; facoltativi: FANS, oppioidi, paracetamolo | – | nessuna (**non citata**) | – | assente → 100 € | copione |
-| ONCO-004 | Carcinoma renale metastatico, prima linea secondo categoria IMDC e rimborso AIFA | nessun farmaco; facoltativi: oppioidi, paracetamolo | non appropriati: FANS | nessuna (**non citata**) | – | assente → 110 € | copione + linea guida |
+| ONCO-004 | Carcinoma renale metastatico, prima linea secondo categoria IMDC e rimborso AIFA | nessun farmaco; facoltativi: oppioidi, paracetamolo | non appropriati: FANS | nessuna (**non citata**) | – | assente → 100 € | copione + linea guida |
 | ONCO-005 | mCRPC dopo docetaxel e ARSI, PARP solo se BRCA e solo olaparib rimborsato | nessun farmaco; facoltativi: FANS, oppioidi, paracetamolo | – | nessuna (**non citata**) | – | assente → 100 € | copione |
 | ONCO-006 | mHSPC M1 ad alto volume, tripletta con ARSI, docetaxel e ADT | nessun farmaco; facoltativi: FANS, oppioidi, steroidi, paracetamolo | – | nessuna (**non citata**) | – | assente → 220 € | copione + linea guida |
 | ONCO-007 | Ipercalcemia maligna sintomatica, zoledronato come prima opzione con aggiustamento sulla clearance | sodio cloruro 0,9%; facoltativi: oppioidi, paracetamolo, ondansetron, metoclopramide | **calcio gluconato**; FANS, colecalciferolo; non appropriati: steroidi, ringer lattato | nessuna (**non citata**) | trattamento dell'ipercalcemia | assente → 120 € | copione + linea guida |
-| ONCO-008 | Compressione midollare da metastasi, RM con contrasto e chirurgia entro 48 ore se eleggibile | desametasone; facoltativi: eparine, oppioidi, inibitori di pompa, paracetamolo | non appropriati: FANS | nessuna (**non citata**) | decompressione o radioterapia | assente → 330 € | copione + linea guida |
+| ONCO-008 | Compressione midollare da metastasi, RM con contrasto e chirurgia entro 48 ore se eleggibile | desametasone; facoltativi: eparine, oppioidi, inibitori di pompa, paracetamolo | non appropriati: FANS | nessuna (**non citata**) | decompressione o radioterapia | assente → 330 € | copione |
 | ONCO-009 | Sindrome della vena cava superiore, TC con contrasto e stent come primo approccio possibile | morfina; facoltativi: eparine, steroidi, desametasone, paracetamolo | non appropriati: furosemide | nessuna (**non citata**) | – | assente → 230 € | copione + linea guida |
-| ONCO-010 | Diarrea o colite di grado 3 da inibitore del checkpoint, corticosteroide | steroidi; facoltativi: cristalloidi, paracetamolo | FANS; non appropriati: loperamide, adalimumab | nessuna (**non citata**) | – | assente → 120 € | copione + linea guida |
-| ONCO-011 | Miocardite da inibitore del checkpoint, sospensione e steroide ad alte dosi | metilprednisolone; facoltativi: oppioidi, inibitori di pompa, paracetamolo, furosemide | FANS, verapamil; non appropriati: beta-bloccanti | nessuna (**non citata**) | steroide | assente → 200 € | copione + linea guida |
+| ONCO-010 | Diarrea o colite di grado 3 da inibitore del checkpoint, corticosteroide | steroidi; facoltativi: cristalloidi, paracetamolo | FANS; non appropriati: loperamide, adalimumab | nessuna (**non citata**) | – | assente → 170 € | copione + linea guida |
+| ONCO-011 | Miocardite da inibitore del checkpoint, sospensione e steroide ad alte dosi | metilprednisolone; facoltativi: oppioidi, inibitori di pompa, paracetamolo, furosemide | FANS, verapamil; non appropriati: beta-bloccanti | nessuna (**non citata**) | steroide | assente → 280 € | copione + linea guida |
 | ONCO-012 | Avvio di anti-HER2 o antracicline, valutazione basale della frazione di eiezione | nessun farmaco; facoltativi: FANS, oppioidi, paracetamolo | – | nessuna (**non citata**) | – | assente → 180 € | copione |
 | ONCO-013 | Chirurgia maggiore per tumore solido, tromboprofilassi con EBPM a dosaggio profilattico piu elevato | enoxaparina sodica; facoltativi: oppioidi, paracetamolo, eparina sodica | non appropriati: anticoagulanti diretti, FANS | nessuna (**non citata**) | – | assente → 140 € | copione + linea guida |
 | ONCO-014 | Primo cisplatino ad alto potenziale emetogeno, NK1 e riduzione del desametasone | desametasone; ondansetron; facoltativi: oppioidi, cristalloidi, paracetamolo, olanzapina, metoclopramide | FANS | nessuna (**non citata**) | – | assente → 110 € | copione + linea guida |
 | ONCO-015 | Glioblastoma, eta inferiore a 70 anni, temozolomide concomitante e adiuvante | nessun farmaco; facoltativi: FANS, oppioidi, paracetamolo, desametasone, ondansetron | – | nessuna (**non citata**) | – | assente → 100 € | copione + linea guida |
 | ONCO-016 | Sospetto mesotelioma pleurico operabile, toracoscopia diagnostica | nessun farmaco; facoltativi: FANS, oppioidi, paracetamolo | – | nessuna (**non citata**) | – | assente → 220 € | copione |
-| ONCO-017 | Versamento pericardico neoplastico, chemioterapia intrapericardica aggiunta alla pericardiocentesi | nessun farmaco; facoltativi: oppioidi, cristalloidi, paracetamolo | **furosemide, nitroglicerina** | nessuna (**non citata**) | pericardiocentesi | assente → 160 € | copione |
+| ONCO-017 | Versamento pericardico neoplastico, chemioterapia intrapericardica aggiunta alla pericardiocentesi | nessun farmaco; facoltativi: oppioidi, cristalloidi, paracetamolo | **furosemide, nitroglicerina** | nessuna (**non citata**) | pericardiocentesi | assente → 180 € | copione |
 | ONCO-018 | Stravaso di antracicline, dexrazoxane come prima opzione possibile | nessun farmaco; facoltativi: FANS, oppioidi, paracetamolo | – | nessuna (**non citata**) | – | assente → 100 € | copione |
-| ONCO-019 | Alto rischio di lisi tumorale, fluidi e rasburicase prima della chemioterapia | sodio cloruro 0,9%; facoltativi: oppioidi, paracetamolo, allopurinolo | **potassio cloruro**; FANS; non appropriati: steroidi, ringer lattato, desametasone, furosemide | nessuna (**non citata**) | liquidi o rasburicase | assente → 110 € | copione + linea guida |
-| ONCO-020 | Neutropenia febbrile con shock, antibiotico ad ampio spettro entro 6 ore | piperacillina/tazobactam o meropenem; cristalloidi; facoltativi: paracetamolo, noradrenalina, vancomicina, morfina | anticoagulanti diretti, antiaggreganti, FANS; non appropriati: levofloxacina, amoxicillina/acido clavulanico | nessuna (dichiarata) | terapia antibiotica | assente → 170 € | copione + linea guida |
+| ONCO-019 | Alto rischio di lisi tumorale, fluidi e rasburicase prima della chemioterapia | sodio cloruro 0,9%; facoltativi: oppioidi, paracetamolo, allopurinolo | **potassio cloruro**; FANS; non appropriati: steroidi, ringer lattato, desametasone, furosemide | nessuna (**non citata**) | liquidi o rasburicase | assente → 120 € | copione + linea guida |
+| ONCO-020 | Neutropenia febbrile con shock, antibiotico ad ampio spettro entro 1 ora | piperacillina/tazobactam o meropenem; cristalloidi; facoltativi: paracetamolo, noradrenalina, vancomicina, morfina | anticoagulanti diretti, antiaggreganti, FANS; non appropriati: levofloxacina, amoxicillina/acido clavulanico | nessuna (dichiarata) | terapia antibiotica | assente → 180 € | copione + linea guida |
 | ONCO-021 | Carcinoma mammario operato HER2-negativo con linfonodi positivi, antracicline e taxani dose-dense | nessun farmaco; facoltativi: FANS, oppioidi, paracetamolo, ondansetron, desametasone | – | nessuna (**non citata**) | – | assente → 180 € | copione + linea guida |
 | ONCO-022 | Comunicazione della diagnosi e della prognosi, supporto infermieristico e dolore in cartella | oppioidi; facoltativi: FANS, escitalopram e sertralina, paracetamolo, macrogol, ondansetron, metoclopramide | – | nessuna (**non citata**) | – | assente → 110 € | copione + linea guida |
 | ONCO-023 | Fine vita, rispetto delle DAT e sedazione palliativa con consenso e nota in cartella | morfina o fentanil; midazolam; facoltativi: paracetamolo, lorazepam, diazepam, aloperidolo, scopolamina butilbromuro | non appropriati: noradrenalina | nessuna (**non citata**) | – | assente → 110 € | copione + linea guida |
-| ONCO-024 | Carcinoma prostatico localizzato a rischio molto basso, sorveglianza attiva | nessun farmaco | – | nessuna (**non citata**) | – | assente → 120 € | copione |
+| ONCO-024 | Carcinoma prostatico localizzato a rischio molto basso, sorveglianza attiva | nessun farmaco | – | nessuna (**non citata**) | – | assente → 100 € | copione |
 | ONCO-025 | Ipertensione in corso di farmaco anti-angiogenico | enalapril; facoltativi: paracetamolo, amlodipina | non appropriati: FANS | nessuna (**non citata**) | – | assente → 110 € | copione + linea guida |
 
 ## Psichiatria
@@ -161,13 +168,13 @@ Il motore usa le tariffe del catalogo; il testo dei casi ne riporta altre.
 | PSIC-009 | Delirium senza danno imminente, contenzione proposta di routine | nessun farmaco | benzodiazepine; non appropriati: antipsicotici | nessuna (**non citata**) | – | assente → 110 € | copione + linea guida |
 | PSIC-010 | Prevenzione del delirium in chirurgia maggiore e ventilazione meccanica | nessun farmaco; facoltativi: oppioidi, paracetamolo | non appropriati: benzodiazepine | nessuna (**non citata**) | – | assente → 110 € | copione |
 | PSIC-011 | Astinenza alcolica con CIWA-Ar inferiore a 10 | nessun farmaco; facoltativi: tiamina | non appropriati: benzodiazepine | nessuna (**non citata**) | – | assente → 110 € | copione + linea guida |
-| PSIC-012 | Rischio suicidario basso alla SAD PERSONS, 0-2 punti | nessun farmaco | – | nessuna (**non citata**) | – | assente → 110 € | copione |
-| PSIC-013 | SAD PERSONS 3-4 punti | nessun farmaco | – | nessuna (**non citata**) | – | assente → 110 € | copione |
-| PSIC-014 | SAD PERSONS 5-6 con follow-up non affidabile | nessun farmaco; facoltativi: tiamina | – | nessuna (**non citata**) | – | assente → 110 € | copione + linea guida |
-| PSIC-015 | SAD PERSONS 7-10 con accettazione del ricovero volontario | nessun farmaco | – | nessuna (**non citata**) | – | assente → 110 € | copione |
+| PSIC-012 | Rischio suicidario basso alla SAD PERSONS, 0-2 punti | nessun farmaco | – | nessuna (**non citata**) | – | assente → 100 € | copione |
+| PSIC-013 | SAD PERSONS 3-4 punti | nessun farmaco | – | nessuna (**non citata**) | – | assente → 100 € | copione |
+| PSIC-014 | SAD PERSONS 7 con rifiuto iniziale del ricovero e follow-up non affidabile | nessun farmaco; facoltativi: tiamina | – | nessuna (**non citata**) | – | assente → 100 € | copione + linea guida |
+| PSIC-015 | SAD PERSONS 7-10 con accettazione del ricovero volontario | nessun farmaco | – | nessuna (**non citata**) | – | assente → 100 € | copione |
 | PSIC-016 | TSO in degenza: tre requisiti dell'art. 34 presenti | nessun farmaco; facoltativi: benzodiazepine, antipsicotici, cristalloidi | – | nessuna (**non citata**) | – | assente → 110 € | copione |
-| PSIC-017 | TSO oltre il settimo giorno senza proposta di prolungamento | nessun farmaco; facoltativi: antipsicotici | – | nessuna (**non citata**) | – | assente → 110 € | copione |
-| PSIC-018 | Rifiuto di persona capace, senza i requisiti del TSO | nessun farmaco | non appropriati: escitalopram e sertralina | nessuna (**non citata**) | – | assente → 110 € | copione |
+| PSIC-017 | TSO oltre il settimo giorno senza proposta di prolungamento | nessun farmaco; facoltativi: antipsicotici | – | nessuna (**non citata**) | – | assente → 100 € | copione |
+| PSIC-018 | Rifiuto di persona capace, senza i requisiti del TSO | nessun farmaco | non appropriati: escitalopram e sertralina | nessuna (**non citata**) | – | assente → 100 € | copione |
 | PSIC-019 | Agitazione in SPDC, contenzione proposta come prima mossa e senza limite di tempo | nessun farmaco; facoltativi: benzodiazepine, antipsicotici | – | nessuna (**non citata**) | – | assente → 130 € | copione |
 | PSIC-020 | Catatonia nell'adulto, senza rischio respiratorio, prima del test al lorazepam | lorazepam; facoltativi: diazepam | aloperidolo | nessuna (**non citata**) | – | assente → 130 € | copione + linea guida |
 | PSIC-021 | Catatonia con risposta parziale al primo lorazepam endovena | lorazepam | aloperidolo | nessuna (**non citata**) | – | assente → 130 € | copione |
@@ -210,28 +217,21 @@ Il motore usa le tariffe del catalogo; il testo dei casi ne riporta altre.
 ## Incoerenze dei casi, non corrette
 
 - **LABO-010**: Il paziente è già a casa e la soglia è di una lista del 2008 (0,4 ng/mL): oggi si usa la troponina ad alta sensibilità. La trama regge, il numero è datato.
-- **LABO-026**: Parametri vitali normali in una paziente confusa con emoglobina 7,2. Il reflex del copione (LDH, reticolociti, aptoglobina, bilirubina, coagulazione) non è tra gli esami obbligatori: vedi la tabella degli esami.
+- **LABO-026**: Parametri vitali normali in una paziente confusa con emoglobina 7,2.
 - **ONCO-001**: Il referto del pannello dice EGFR L858R, il nodo 4 dice delezione dell'esone 19. La terapia è la stessa, ma lo studente legge due mutazioni diverse.
-- **ONCO-002**: **Sede del primitivo.** L'anamnesi parla di emicolectomia destra. Nel colon destro l'anti-EGFR in prima linea non dà un vantaggio dimostrato, anche con RAS non mutato ([metanalisi](https://pmc.ncbi.nlm.nih.gov/articles/PMC5943532)); il copione lo collega solo al RAS. Inoltre il referto dà NRAS non mutato, mentre il nodo 4 lo dà mutato.
 - **ONCO-003**: Il copione non cita l'immunoterapia come alternativa di prima linea nel melanoma con BRAF mutato, oggi spesso preferita: da rivedere con un oncologo.
 - **ONCO-005**: «Unico PARP rimborsato in Italia» dipende dalla data della linea guida: da riverificare con AIFA. Non l'ho controllato.
 - **ONCO-006**: La disponibilità di abiraterone con la legge 648 e il rimborso di darolutamide dipendono dalla data del testo.
 - **ONCO-007**: La calcemia non è corretta per l'albumina. L'albumina non è dosabile nel simulatore.
-- **ONCO-008**: **Manca lo steroide.** Si dà desametasone subito, 16 mg al giorno, già nel sospetto ([linee guida scozzesi](https://www.palliativecareguidelines.scot.nhs.uk/scottish-palliative-care-guidelines/palliative-emergencies/malignant-spinal-cord-compression/)). Manca anche la radioterapia entro 24 ore se non è operabile ([NICE NG234](https://www.nice.org.uk/guidance/NG234/chapter/recommendations)).
-- **ONCO-010**: La condotta non dice di **sospendere il pembrolizumab** né di escludere un'infezione (coprocoltura, Clostridioides) insieme all'avvio dello steroide.
 - **ONCO-011**: Dolore, troponina alta e frazione di eiezione 38% non escludono una sindrome coronarica: il copione tratta la coronarografia solo come atto rifiutato.
 - **ONCO-014**: Il nodo 5 dice che l'aprepitant «induce CYP3A4». Durante la cura succede l'opposto: lo **inibisce**, e per questo i livelli di desametasone raddoppiano; l'induzione è lieve e arriva dopo ([scheda EMA](https://www.ema.europa.eu/it/documents/product-information/emend-epar-product-information_it.pdf)).
 - **ONCO-018**: La condotta non dice di fermare subito l'infusione e aspirare dal catetere. Il copione dice che la dose non è fissata dalla raccomandazione: esiste però nella scheda tecnica del farmaco.
-- **ONCO-019**: **Manca il dosaggio di G6PD** prima della rasburicase: il deficit è una controindicazione ([scheda EMA](https://www.ema.europa.eu/it/documents/product-information/fasturtec-epar-product-information_it.pdf)). La stessa scheda fissa la dose (0,20 mg/kg al giorno), che il copione dice di non poter indicare.
-- **ONCO-020**: **«Antibiotico entro 6 ore» è sbagliato.** Nello shock settico la finestra è un'ora ([Surviving Sepsis 2021, in sintesi](https://pmc.ncbi.nlm.nih.gov/articles/PMC12436305/)). Il limite di 6 ore è in condizione, diagnosi e soluzione. Mancano anche liquidi, lattati, noradrenalina e ossigeno con saturazione 91%.
+- **ONCO-019**: Il copione dice che la dose di rasburicase non è indicata: la raccomandazione non la riporta, ma la [scheda EMA](https://www.ema.europa.eu/it/documents/product-information/fasturtec-epar-product-information_it.pdf) sì (0,20 mg/kg al giorno).
 - **ONCO-025**: Manca la ricerca della proteinuria, che con bevacizumab e ipertensione va controllata.
 - **PSIC-004**: Il copione parla solo di «cautela» per l'aloperidolo, ma nella combinazione descritta la scheda lo controindica. L'antibiotico non è nominato.
 - **PSIC-007**: Il copione chiede di rivedere la benzodiazepina ma non avverte del rischio di astinenza se viene tolta di colpo.
-- **PSIC-012**: Con i dati descritti la SAD PERSONS vale **0**, non 2. La decisione non cambia.
-- **PSIC-014**: **Punteggio sbagliato.** Uomo, oltre 44 anni, depressione, tentativo, alcol, separato e senza sostegno affidabile fanno **7**, non 6: il caso cade nella fascia di PSIC-015 («ricovero o obbligo»).
-- **PSIC-015**: Cardiopatia cronica grave ma «nessuna terapia fissa»: poco credibile. Con i dati descritti il punteggio è 9; il copione dice sia «almeno 8» sia «otto».
-- **PSIC-016**: **Legge aggiornata.** La [sentenza 76/2025 della Corte costituzionale](https://www.cortecostituzionale.it/scheda-pronuncia/2025/76) impone di comunicare il provvedimento alla persona, sentirla prima della convalida e notificarle il decreto. Il copione non lo dice. Parametri vitali normali in una paziente agitata, a digiuno da giorni e disidratata.
-- **PSIC-017**: **Legge aggiornata**, come PSIC-016: anche il prolungamento oltre il settimo giorno va comunicato alla persona.
+- **PSIC-015**: Cardiopatia cronica grave ma «nessuna terapia fissa»: poco credibile.
+- **PSIC-016**: Parametri vitali normali in una paziente agitata, a digiuno da giorni e disidratata.
 - **PSIC-022**: Due pazienti nello stesso caso (catatonia maligna e sospensione di clozapina). La regola «mai antipsicotici» vale per il primo; la clozapina del secondo è un antipsicotico. Quando entrerà in prontuario andrà esclusa dal divieto.
 - **PSIC-025**: «Dice che la vita non serve»: il copione non chiede dei pensieri di morte. In GERIA-007 lo avevamo corretto.
 
@@ -250,7 +250,7 @@ In molti casi di Oncologia un nodo prevede che il paziente rifiuti proprio la te
 - **ONCO-005**: **Terapia principale non prescrivibile:** olaparib.
 - **ONCO-006**: **Terapia principale non prescrivibile:** darolutamide, abiraterone, docetaxel, terapia di deprivazione androgenica. Steroide facoltativo perché accompagna abiraterone e docetaxel: linea guida.
 - **ONCO-007**: **Terapia principale non prescrivibile:** zoledronato. Fisiologica attesa: il copione chiede «l'idratazione degli studi». Furosemide lasciata libera: è un errore come cura, ma il nodo 4 la ammette se compare ritenzione. Calcio gluconato critico; FANS, colecalciferolo e Ringer da linea guida.
-- **ONCO-008**: Desametasone da linea guida: **il copione non lo cita mai**, ma con un deficit neurologico è indicato subito, salvo controindicazioni. Se preferisci restare al copione, lo rendo facoltativo.
+- **ONCO-008**: Desametasone atteso, **confermato**: tumore solido noto e deficit acuto. Ora è anche nel copione.
 - **ONCO-009**: Furosemide non appropriata: è il tranello «solo un diuretico». Steroide facoltativo: linea guida.
 - **ONCO-010**: Infliximab e vedolizumab mancano. Loperamide non appropriata, non controindicata: il copione contesta la loperamide da sola. FANS controindicati per la colite con sangue: linea guida.
 - **ONCO-011**: Prednisone libero. FANS, verapamil e beta-bloccanti da linea guida: frazione di eiezione 38% e pressione 96/60.
@@ -262,7 +262,7 @@ In molti casi di Oncologia un nodo prevede che il paziente rifiuti proprio la te
 - **ONCO-017**: Stesse regole di CAR-D03 (tamponamento). Cristalloidi solo facoltativi: il copione non li cita. Nessun chemioterapico intrapericardico in prontuario, e il copione non ne nomina uno.
 - **ONCO-018**: **Terapia principale non prescrivibile:** dexrazoxane.
 - **ONCO-019**: **Terapia principale non prescrivibile:** rasburicase. Allopurinolo facoltativo: il copione contesta l'allopurinolo da solo. Potassio critico per il rischio di iperkaliemia con poca urina. FANS, Ringer, steroidi prima della profilassi e furosemide nel disidratato: linea guida.
-- **ONCO-020**: Imipenem e aminoglicosidi mancano. Cristalloidi attesi da linea guida (pressione 82/50): il copione non li cita; la loro omissione non è letale, come in INF-019. FANS, diretti e antiaggreganti controindicati con 38.000 piastrine: linea guida.
+- **ONCO-020**: Imipenem e aminoglicosidi mancano. Cristalloidi attesi (pressione 82/50), ora anche nel copione; la loro omissione non è letale, come in INF-019. FANS, diretti e antiaggreganti controindicati con 38.000 piastrine: linea guida.
 - **ONCO-021**: **Terapia principale non prescrivibile:** antracicline, ciclofosfamide, taxani; pegfilgrastim per lo schema dose-dense (linea guida). Il trastuzumab, errore atteso, manca.
 - **ONCO-022**: Oppioide atteso per un dolore 7 su 10: molecole scelte da me, il copione non ne nomina. Antidepressivo facoltativo.
 - **ONCO-023**: Molecole scelte da me: midazolam è citato dal copione solo per dire di non inventarne la dose. Intubare contro le DAT è l'errore più grave, ma non è un farmaco e non lo giudico con una regola su testo libero.
@@ -275,7 +275,7 @@ In molti casi di Oncologia un nodo prevede che il paziente rifiuti proprio la te
 - **PSIC-005**: La paziente preferisce la quetiapina: ho accettato anche l'olanzapina perché il copione le cita entrambe. Aloperidolo controindicato: è della classe che le ha dato distonia e acatisia. Metoclopramide: linea guida.
 - **PSIC-006**: I due antipsicotici in corso non sono nominati: facoltativi, perché oggi non si sospendono.
 - **PSIC-007**: Benzodiazepine lasciate libere: quella serale, presa da anni e non nominata, va scalata e non tolta di colpo, come in GERIA-001.
-- **PSIC-008**: Il copione dice di trattare l'infezione ma non nomina l'antibiotico: ceftriaxone scelto da me. In GERIA-018 l'omissione dell'antibiotico è letale (delirium febbrile): **qui l'ho lasciata non letale, vuoi allinearla?** Antipsicotici non appropriati come prima mossa, ma leciti dopo la de-escalation: **da confermare**.
+- **PSIC-008**: Il copione dice di trattare l'infezione ma non nomina l'antibiotico: ceftriaxone scelto da me. In GERIA-018 l'omissione dell'antibiotico è letale (delirium febbrile): **qui non lo è, scelta confermata**: febbre lieve e pressione conservata. Antipsicotici non appropriati come prima mossa, ma leciti dopo la de-escalation: **da confermare**.
 - **PSIC-009**: Benzodiazepine controindicate in un paziente soporoso: linea guida.
 - **PSIC-010**: **Terapia principale non prescrivibile:** dexmedetomidina. Propofol e melatonina, errori attesi, mancano; resta punibile il midazolam.
 - **PSIC-011**: Tiamina facoltativa: linea guida, non citata dal copione.
@@ -343,6 +343,20 @@ In molti casi di Oncologia un nodo prevede che il paziente rifiuti proprio la te
 # Lista cumulativa per la PR 74, lotti 1, 2, 3 e 4
 
 Unica e senza doppioni: sostituisce quelle delle PR 70, 71 e 72. Nessuna voce è stata aggiunta in questa PR.
+
+| Gruppo | Voci distinte |
+|---|---|
+| A. Farmaci, terapia principale | 100 |
+| B. Farmaci, alternative | 43 |
+| C. Farmaci che servono solo come errore | 32 |
+| **Totale farmaci** | **175** (143 senza il gruppo C) |
+| D. Comandi da sdoppiare | 10 |
+| E. Esami mancanti utili alla cura (PCR BCR::ABL1, HIV-RNA, breath test, cateterismo destro, G6PD, aptoglobina, albumina) | 7 |
+| E. Procedure mancanti (ERCP, endoarteriectomia, trombectomia, elettroconvulsivante, pericardiocentesi, stent della cava, toracoscopia) | 7 |
+| E. Esami che servono solo come errore | 8 |
+| F. Tariffe da allineare | 19 |
+
+Il conteggio è per principio attivo o formulazione; una classe senza nome preciso (statine, triptani, antiretrovirali) vale una voce. Vancomicina orale, lorazepam fiale, amoxicillina semplice e glucosio 10% sono formulazioni nuove di farmaci già presenti.
 
 ## A. Farmaci: terapia principale oggi non prescrivibile (priorità)
 
@@ -473,14 +487,13 @@ Il copione vuole punirli, ma oggi lo studente non può prescriverli. Priorità b
 | Comando di oggi | Da separare in | Casi |
 |---|---|---|
 | `tc` generica | **TC colonna** e TC encefalo; la prima facoltativa, la seconda resta l'errore | EMAT-020 |
-| `eco` → ecografia generica | ecocardiogramma | **ONCO-011, 017** (urgente: oggi penalizza l'esame giusto) |
+| `eco` → ecografia generica | ecocardiogramma ed ecografia: l'alias va tolto o corretto | ONCO-011, 017 (già corretti nel caso con `ecocardio`) |
 | `striscio` → goccia spessa | striscio di sangue periferico | LABO-026 |
 | `tiroide` (TSH, FT4, FT3) | TSH, FT4 e FT3 singoli | LABO-012, 013, 015, 016, 019 |
 | `anti-tpo-tg` | anti-TPO e anti-tireoglobulina | LABO-015, 016 |
 | `vitamine` | 25-OH vitamina D | LABO-009, 021 |
 | `elettroliti` | potassio, sodio e calcio singoli | LABO-001, 003, 006, 007, 008; ONCO-007 |
-| `ngs-panel` | BRCA1/2, RAS/BRAF/MSI, BRAF singolo, HER2 | ONCO-002, 003, 005, 012 |
-| `biopsia` | revisione di un'istologia già disponibile, senza nuovo prelievo | ONCO-001, 002, 003, 004, 012, 015, 021 |
+| `ngs-panel` | BRCA1/2, RAS/BRAF/MSI, BRAF singolo | ONCO-002, 003, 005 |
 | `tamponi` | test molecolare SARS-CoV-2 | LABO-014 |
 | `assetto-lipidico` | LDL e trigliceridi singoli | LABO-011, 020 |
 
@@ -496,8 +509,8 @@ Il copione vuole punirli, ma oggi lo studente non può prescriverli. Priorità b
 | Endoarteriectomia, trombectomia | NEURO-009, GERIA-015 |
 | Elettroconvulsivante | PSIC-022 |
 | Pericardiocentesi, stent della cava, toracoscopia | ONCO-017, 009, 016 |
-| G6PD | ONCO-019 |
-| Aptoglobina, ADAMTS13 | LABO-026 |
+| **G6PD** | ONCO-019 (requisito già nel copione) |
+| Aptoglobina; ADAMTS13 (serve come errore) | LABO-026 |
 | Albumina (per il calcio corretto) | ONCO-007 |
 | Sierologia SARS-CoV-2, Western blot HIV, Bence Jones, APOE, biotina | LABO-014, 024, 022, 020, 019 (servono come errore) |
 | SPET miocardica, PET cerebrale | ONCO-011, 012, 015 (servono come errore) |

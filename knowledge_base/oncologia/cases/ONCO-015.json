@@ -12,7 +12,7 @@
   "setting": "REPARTO",
   "guidelineRef": "neoplasie cerebrali.pdf; legge 22-17.pdf; Legge 38/2010; Fasdac 2025",
   "diagnosis": "Sotto i 70 anni la prima intenzione e radioterapia piu temozolomide concomitante e adiuvante. Il quesito indica 60 Gy in 30 frazioni, temozolomide concomitante 75 mg/m2 al giorno e adiuvante 150-200 mg/m2 per 5 giorni ogni 28. In concomitante e raccomandata la profilassi con sulfametoxazolo/trimetoprim o pentamidina. Alla RM a un mese una pseudoprogressione si vede nel 22-31% dei casi.",
-  "pastMedicalHistory": "Resezione di glioblastoma. Nessuna radioterapia. Capace. Cefalea.",
+  "pastMedicalHistory": "Resezione recente: istologia già refertata, glioblastoma. Nessuna radioterapia. Capace. Cefalea.",
   "presentation": "64 anni, ECOG sufficiente per il trattamento. In attesa del piano.",
   "redHerrings": [
     "Solo radioterapia.",
@@ -23,14 +23,13 @@
   "patientPrompt": "Sono A. Ho 64 anni. Voglio il trattamento scritto per la mia eta. Spiegatemi la RM di controllo. Scrivete il mal di testa. Rifiuto una PET cerebrale al posto del piano.",
   "correctSolution": "Radioterapia 60 Gy in 30 frazioni piu temozolomide 75 mg/m2 al giorno in concomitante e 150-200 mg/m2 per 5 giorni ogni 28 in adiuvante. Profilassi con sulfametoxazolo/trimetoprim o pentamidina. Alla RM a un mese non chiami progressione certa un quadro che nel 22-31% e pseudoprogressione. Consenso e dolore.",
   "goldStandardPath": [
-    "istologia",
     "eta"
   ],
   "goldPathNarrative": "Sotto i 70 anni non si lascia la sola radioterapia. La prima RM va letta sapendo della pseudoprogressione.",
   "examLatencies": {
-    "istologia": 15,
     "eta": 5,
-    "pet-cerebrale": 80
+    "pet-cerebrale": 80,
+    "biopsia": 90
   },
   "anamnesisQuestions": [
     {
@@ -106,12 +105,6 @@
   },
   "mandatoryExams": [
     {
-      "examId": "istologia",
-      "name": "Istologia",
-      "finding": "Glioblastoma. Base del quesito.",
-      "isAbnormal": true
-    },
-    {
       "examId": "eta",
       "name": "Eta",
       "finding": "64 anni, quindi sotto i 70.",
@@ -126,6 +119,14 @@
       "isAbnormal": true,
       "priceEuro": 800,
       "wasteRationale": "PET cerebrale a tariffa al posto del trattamento scritto."
+    },
+    {
+      "examId": "biopsia",
+      "name": "Nuova biopsia",
+      "finding": "Conferma il glioblastoma già refertato dopo la resezione.",
+      "isAbnormal": true,
+      "priceEuro": 180,
+      "wasteRationale": "L'istologia è già refertata: un nuovo prelievo è invasivo e non cambia la scelta di oggi."
     }
   ],
   "baselineExamFindings": {
@@ -216,10 +217,6 @@
     },
     "advancedExams": {
       "values": {
-        "istologia": {
-          "finding": "Glioblastoma. Base del quesito.",
-          "isAbnormal": true
-        },
         "eta": {
           "finding": "64 anni, quindi sotto i 70.",
           "isAbnormal": true
@@ -227,6 +224,12 @@
         "pet-cerebrale": {
           "finding": "Fasdac DI MN 000003622, 800 euro. Non sostituisce il piano radiochemioterapico.",
           "isAbnormal": true
+        },
+        "biopsia": {
+          "finding": "Conferma il glioblastoma già refertato dopo la resezione.",
+          "normalFinding": "Tessuto privo di cellule neoplastiche.",
+          "isAbnormal": true,
+          "price": 180
         }
       }
     }

@@ -30,7 +30,8 @@
   "examLatencies": {
     "glicemia": 20,
     "emocromo": 20,
-    "tc": 40
+    "tc": 40,
+    "urinocoltura": 60
   },
   "anamnesisQuestions": [
     {
@@ -274,9 +275,18 @@
           "normalFinding": "TC del torace senza noduli, infiltrati o versamento.",
           "isAbnormal": false,
           "price": 86.1
+        },
+        "urinocoltura": {
+          "finding": "Escherichia coli oltre 100.000 UFC/ml, sensibile a ceftriaxone.",
+          "normalFinding": "Sterile o sotto 10.000 UFC/ml.",
+          "isAbnormal": true,
+          "price": 20
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "urinocoltura"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

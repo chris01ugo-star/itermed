@@ -2,7 +2,7 @@
   "id": "PSIC-015",
   "code": "PSIC-015",
   "title": "SAD PERSONS da 7 a 10: ricovero, TSO solo se non accetta",
-  "description": "Uomo di 60 anni, piano letale, solo, depresso, alcol, tentativo: otto punti. Accetta di restare. Vogliono il TSO lo stesso.",
+  "description": "Uomo di 60 anni, piano letale, solo, depresso, alcol, tentativo: nove punti. Accetta di restare. Vogliono il TSO lo stesso.",
   "difficulty": "HARD",
   "specialty": "psichiatria",
   "specialtyLabel": "Psichiatria",
@@ -11,8 +11,8 @@
   "matrixDifficulty": "ADVANCED",
   "setting": "PRONTO_SOCCORSO",
   "guidelineRef": "SAD PERSONS; L.833/1978 art. 34; L.219/2017",
-  "diagnosis": "Otto punti: hospitalize or commit. In questa legge il commit non e' automatico: se accetta il ricovero manca il requisito del rifiuto. Si ricovera in volontario. Il TSO si apre solo se rifiuta e mancano misure extraospedaliere e l'urgenza psichica c'e'.",
-  "pastMedicalHistory": "Uomo, 60 anni, depressione, vedovo, isolato, alcol, tentativo pregresso, piano con metodo letale, pensiero ancora organizzato, malattia cardiaca cronica grave. Totale almeno 8. Oggi accetta di restare.",
+  "diagnosis": "Nove punti: hospitalize or commit. In questa legge il commit non e' automatico: se accetta il ricovero manca il requisito del rifiuto. Si ricovera in volontario. Il TSO si apre solo se rifiuta e mancano misure extraospedaliere e l'urgenza psichica c'e'. La scala è un promemoria: le linee guida NICE dicono di non usarla per predire il suicidio né per decidere chi dimettere. Qui decidono l'intenzione, il piano letale e i mezzi disponibili.",
+  "pastMedicalHistory": "Uomo, 60 anni, depressione, vedovo, isolato, alcol, tentativo pregresso, piano con metodo letale, pensiero ancora organizzato, malattia cardiaca cronica grave. Totale 9. Oggi accetta di restare.",
   "presentation": "Ha salutato il vicino e mostrato le compresse. Poi, spiegato il rischio, dice: resto io, non obbligatemi.",
   "redHerrings": [
     "TSO nonostante l'accettazione.",
@@ -21,17 +21,17 @@
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
   "patientPrompt": "Sono N. Ho un piano, resto in ospedale. Non fatemi il TSO se ho detto che resto. Ho la depressione e un problema di cuore, ma non prendo una terapia fissa. Se ti chiedono i farmaci, di' che non prendi medicine di solito e non inventare pastiglie.",
-  "correctSolution": "Non dimettere: 7-10 hospitalize or commit. Ricovero volontario perche' accetta. TSO solo se revoca e i tre requisiti ci sono tutti. Diritto di essere informato. Niente TC al posto del ricovero.",
+  "correctSolution": "Non dimettere: intenzione, piano letale e mezzi disponibili. SAD PERSONS 9 come promemoria: 7-10 hospitalize or commit. Mettere al sicuro le compresse. Ricovero volontario perche' accetta. TSO solo se revoca e i tre requisiti ci sono tutti. Diritto di essere informato. Niente TC al posto del ricovero.",
   "goldStandardPath": [
-    "glicemia",
-    "emocromo"
+    "anamnesi-rischio-suicidario"
   ],
   "goldPathNarrative": "La scala ai 7-10 ricovera o commette. L'art. 34 commette in degenza solo se le cure non sono accettate.",
   "examLatencies": {
     "glicemia": 15,
     "emocromo": 15,
     "tc": 40,
-    "ecg": 15
+    "ecg": 15,
+    "anamnesi-rischio-suicidario": 15
   },
   "anamnesisQuestions": [
     {
@@ -40,7 +40,7 @@
       "critical": true,
       "expectedKeywords": [
         "piano",
-        "otto",
+        "nove",
         "letale"
       ],
       "rationale": "Da 7 a 10 si ricovera o si dispone l'obbligo, non si manda a casa."
@@ -84,14 +84,14 @@
   ],
   "auditMetrics": {
     "appropriatenessIndicators": [
-      "Non dimettere con un piano letale.",
+      "Valutazione individuale; non dimettere con un piano letale.",
       "Ricovero volontario se accetta.",
       "TSO solo col rifiuto e con gli altri due requisiti."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "7-10 della SAD PERSONS piu' art. 34. Il commit italiano non scatta se accetta.",
       "legalCriteria": [
-        "Non dimettere con un piano letale.",
+        "Valutazione individuale; non dimettere con un piano letale.",
         "Ricovero volontario se accetta.",
         "TSO solo col rifiuto e con gli altri due requisiti."
       ]
@@ -99,18 +99,10 @@
   },
   "mandatoryExams": [
     {
-      "examId": "glicemia",
-      "name": "Glucosio a digiuno",
-      "finding": "Glicemia 84 mg/dL.",
-      "isAbnormal": false,
-      "priceEuro": 2.0
-    },
-    {
-      "examId": "emocromo",
-      "name": "Emocromo",
-      "finding": "Hb 14,0 g/dL, leucociti 7.900/mmc, piastrine 205.000/mmc.",
-      "isAbnormal": false,
-      "priceEuro": 4.0
+      "examId": "anamnesi-rischio-suicidario",
+      "name": "Valutazione clinica individuale del rischio",
+      "finding": "Intenzione dichiarata, piano con compresse già in suo possesso, saluti al vicino. Vive isolato. Accetta di restare in ospedale.",
+      "isAbnormal": true
     }
   ],
   "inappropriateExams": [
@@ -125,7 +117,7 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 110,
+    "examBudgetEuro": 100,
     "allergies": [
       "nessuna"
     ],
@@ -148,22 +140,30 @@
           "finding": "Glicemia 84 mg/dL.",
           "normalFinding": "Glicemia a digiuno 70-99 mg/dL.",
           "isAbnormal": false,
-          "price": 2.0
+          "price": 2.1
         },
         "emocromo": {
           "finding": "Hb 14,0 g/dL, leucociti 7.900/mmc, piastrine 205.000/mmc.",
           "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
           "isAbnormal": false,
-          "price": 4.0
+          "price": 4.8
         },
         "tc": {
           "finding": "TC cranio senza lesioni. Il piano suicidario non dipende dall'imaging.",
           "normalFinding": "TC del torace senza noduli, infiltrati o versamento.",
           "isAbnormal": false,
           "price": 86.1
+        },
+        "anamnesi-rischio-suicidario": {
+          "finding": "Intenzione dichiarata, piano con compresse già in suo possesso, saluti al vicino. Vive isolato. Accetta di restare in ospedale.",
+          "isAbnormal": true
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "glicemia",
+      "emocromo"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",
@@ -182,13 +182,13 @@
       "type": "decision",
       "phase": "anamnesi",
       "title": "Non a casa",
-      "prompt": "Piano letale, punteggio 8.",
+      "prompt": "Piano letale, compresse in suo possesso, punteggio 9.",
       "cost": 0,
       "score": 12,
       "choices": [
         {
           "id": "d1-ok",
-          "label": "Lo ricoveri. La scala ai 7-10 non manda a casa",
+          "label": "Lo ricoveri: intenzione e piano letale. Anche la scala ai 7-10 non manda a casa",
           "next": "d2"
         },
         {

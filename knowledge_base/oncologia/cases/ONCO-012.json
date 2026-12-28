@@ -23,14 +23,13 @@
   "patientPrompt": "Sono M. Fate l'eco prima del trastuzumab. Se il cuore e al limite, ditemi i controlli. Scrivete il dolore. Rifiuto la scintigrafia.",
   "correctSolution": "Frazione di eiezione prima di iniziare. Se 50-55%: controllo prima, ogni 6 settimane per 3 mesi, ogni 3 mesi in terapia, poi a 18 e 24 mesi. Niente SPET al posto dell'eco. Consenso e dolore.",
   "goldStandardPath": [
-    "her2",
     "fe"
   ],
   "goldPathNarrative": "Senza la frazione di eiezione non si parte. Se e 50-55% il calendario dei controlli e quello scritto.",
   "examLatencies": {
-    "her2": 10,
     "fe": 20,
-    "spet": 60
+    "spet": 60,
+    "biopsia": 90
   },
   "anamnesisQuestions": [
     {
@@ -101,12 +100,6 @@
   },
   "mandatoryExams": [
     {
-      "examId": "her2",
-      "name": "HER2",
-      "finding": "Positivo. E candidata a un anti-HER2.",
-      "isAbnormal": true
-    },
-    {
       "examId": "fe",
       "name": "Frazione di eiezione",
       "finding": "52%, dunque nell'intervallo 50-55% che cambia il calendario.",
@@ -121,6 +114,14 @@
       "isAbnormal": true,
       "priceEuro": 180,
       "wasteRationale": "Tariffa al posto dell'eco."
+    },
+    {
+      "examId": "biopsia",
+      "name": "Nuova biopsia",
+      "finding": "Conferma il carcinoma mammario HER2 positivo già refertato.",
+      "isAbnormal": true,
+      "priceEuro": 180,
+      "wasteRationale": "L'istologia è già refertata: un nuovo prelievo è invasivo e non cambia la scelta di oggi."
     }
   ],
   "baselineExamFindings": {
@@ -197,10 +198,6 @@
     },
     "advancedExams": {
       "values": {
-        "her2": {
-          "finding": "Positivo. E candidata a un anti-HER2.",
-          "isAbnormal": true
-        },
         "fe": {
           "finding": "52%, dunque nell'intervallo 50-55% che cambia il calendario.",
           "isAbnormal": true
@@ -208,6 +205,12 @@
         "spet": {
           "finding": "Fasdac 180 euro. Il passo scritto e la frazione di eiezione, non questa scintigrafia.",
           "isAbnormal": true
+        },
+        "biopsia": {
+          "finding": "Conferma il carcinoma mammario HER2 positivo già refertato.",
+          "normalFinding": "Tessuto privo di cellule neoplastiche.",
+          "isAbnormal": true,
+          "price": 180
         }
       }
     }

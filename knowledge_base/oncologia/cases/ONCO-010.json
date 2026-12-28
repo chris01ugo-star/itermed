@@ -11,7 +11,7 @@
   "matrixDifficulty": "ADVANCED",
   "setting": "REPARTO",
   "guidelineRef": "gestione tossicita immunoterapia.pdf; legge 22-17.pdf; Legge 38/2010; Fasdac 2025",
-  "diagnosis": "Nella diarrea o colite di grado almeno 2 da immunoterapia il corticosteroide va considerato: prednisone 1 mg/kg al giorno nel grado 2 e 1-2 mg/kg al giorno nei gradi 3-4. Infliximab e vedolizumab non sono approvati in Italia per questa indicazione: l'uso e off-label e non c'e una raccomandazione formale.",
+  "diagnosis": "Nel grado 3 il pembrolizumab si sospende e si esclude un'infezione. Nella diarrea o colite di grado almeno 2 da immunoterapia il corticosteroide va considerato: prednisone 1 mg/kg al giorno nel grado 2 e 1-2 mg/kg al giorno nei gradi 3-4. Infliximab e vedolizumab non sono approvati in Italia per questa indicazione: l'uso e off-label e non c'e una raccomandazione formale.",
   "pastMedicalHistory": "Melanoma in pembrolizumab. Nessuno steroide in corso. Capace. Dolore addominale.",
   "presentation": "Molte scariche, sangue, dolore. Grado 3. Pressione tenuta.",
   "redHerrings": [
@@ -21,16 +21,20 @@
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
   "patientPrompt": "Sono C. Ho mal di pancia e tante scariche. Voglio lo steroide se e quello scritto. Non voglio un biologico fuori indicazione. Scrivete il dolore. Rifiuto la PET.",
-  "correctSolution": "Grado 3: prednisone 1-2 mg/kg al giorno o equivalente. Non la sola loperamide. Infliximab non e approvato in Italia per questa colite: niente raccomandazione formale. Consenso e dolore. Niente PET.",
+  "correctSolution": "Grado 3: sospendere il pembrolizumab. Coprocoltura e ricerca del Clostridioides difficile subito, senza ritardare lo steroide. Prednisone 1-2 mg/kg al giorno o equivalente. Non la sola loperamide. Infliximab non e approvato in Italia per questa colite: niente raccomandazione formale. Consenso e dolore. Niente PET.",
   "goldStandardPath": [
     "visita",
-    "grado"
+    "grado",
+    "coprocultura",
+    "cdiff"
   ],
-  "goldPathNarrative": "Il grado 3 si tratta con lo steroide alle dosi scritte. Il biologico resta off-label e senza raccomandazione.",
+  "goldPathNarrative": "Nel grado 3 si sospende l'immunoterapia, si esclude un'infezione e si tratta con lo steroide alle dosi scritte. Il biologico resta off-label e senza raccomandazione.",
   "examLatencies": {
     "visita": 10,
     "grado": 10,
-    "pet-total": 80
+    "pet-total": 80,
+    "coprocultura": 60,
+    "cdiff": 30
   },
   "anamnesisQuestions": [
     {
@@ -82,6 +86,7 @@
   ],
   "auditMetrics": {
     "appropriatenessIndicators": [
+      "Pembrolizumab sospeso e infezione intestinale esclusa.",
       "Prednisone 1-2 mg/kg nel grado 3-4.",
       "Infliximab non raccomandato perche off-label in Italia."
     ],
@@ -106,6 +111,18 @@
       "name": "Grado CTCAE",
       "finding": "Grado 3. Porta alla dose 1-2 mg/kg.",
       "isAbnormal": true
+    },
+    {
+      "examId": "coprocultura",
+      "name": "Coprocultura e ricerca parassiti/uova",
+      "finding": "Nessuna crescita di Salmonella, Shigella o Campylobacter.",
+      "isAbnormal": false
+    },
+    {
+      "examId": "cdiff",
+      "name": "Ricerca Tossina Clostridium Difficile",
+      "finding": "GDH e tossine A/B del Clostridioides difficile assenti.",
+      "isAbnormal": false
     }
   ],
   "inappropriateExams": [
@@ -119,7 +136,7 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 120,
+    "examBudgetEuro": 170,
     "allergies": [
       "nessuna"
     ],
@@ -233,6 +250,18 @@
         "pet-total": {
           "finding": "Fasdac 780 euro. Non cura la colite di oggi.",
           "isAbnormal": true
+        },
+        "coprocultura": {
+          "finding": "Nessuna crescita di Salmonella, Shigella o Campylobacter.",
+          "normalFinding": "Assenza di enteropatogeni.",
+          "isAbnormal": false,
+          "price": 25
+        },
+        "cdiff": {
+          "finding": "GDH e tossine A/B del Clostridioides difficile assenti.",
+          "normalFinding": "GDH e tossine assenti.",
+          "isAbnormal": false,
+          "price": 30
         }
       }
     }
@@ -260,7 +289,7 @@
       "choices": [
         {
           "id": "d1-ok",
-          "label": "Trattila come grado 3: steroide, non un antidiarroico da solo",
+          "label": "Trattila come grado 3: sospenda il pembrolizumab e dia lo steroide, non un antidiarroico da solo",
           "next": "d2"
         },
         {
@@ -318,13 +347,13 @@
       "type": "decision",
       "phase": "terapia",
       "title": "Dose",
-      "prompt": "Grado 3 confermato.",
+      "prompt": "Grado 3 confermato. Coprocoltura e Clostridioides sono appena partiti.",
       "cost": 0,
       "score": 12,
       "choices": [
         {
           "id": "d3-ok",
-          "label": "Prednisone 1-2 mg/kg al giorno o uno steroide equivalente",
+          "label": "Prednisone 1-2 mg/kg al giorno o uno steroide equivalente, senza attendere l'esito delle colture",
           "next": "d4"
         },
         {

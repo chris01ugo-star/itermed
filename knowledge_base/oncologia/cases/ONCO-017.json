@@ -23,12 +23,12 @@
   "patientPrompt": "Sono R. Ho affanno e fiato corto, e ho male. Svuotate il pericardio se serve. Spiegatemi se mettete anche il farmaco dentro. Scrivete il dolore. Rifiuto la PET adesso.",
   "correctSolution": "Pericardiocentesi. Poi, in un caso selezionato, si puo aggiungere l'infusione intrapericardica di un chemioterapico, senza inventare farmaco o dose che la raccomandazione non scrive. Consenso e dolore. Niente PET prima del gesto.",
   "goldStandardPath": [
-    "eco",
+    "ecocardio",
     "visita"
   ],
   "goldPathNarrative": "Il versamento si svuota. L'aggiunta intrapericardica e un'opzione, non uno schema con un milligrammo letto.",
   "examLatencies": {
-    "eco": 15,
+    "ecocardio": 15,
     "visita": 10,
     "pet-total": 90
   },
@@ -97,7 +97,7 @@
   },
   "mandatoryExams": [
     {
-      "examId": "eco",
+      "examId": "ecocardio",
       "name": "Ecocardiogramma",
       "finding": "Versamento pericardico con segni di riempimento difficile.",
       "isAbnormal": true
@@ -120,7 +120,7 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 160,
+    "examBudgetEuro": 180,
     "allergies": [
       "nessuna"
     ],
@@ -215,9 +215,10 @@
     },
     "advancedExams": {
       "values": {
-        "eco": {
+        "ecocardio": {
           "finding": "Versamento pericardico con segni di riempimento difficile.",
-          "isAbnormal": true
+          "isAbnormal": true,
+          "price": 75
         },
         "visita": {
           "finding": "Ipotesa e dispnea. Urgenza.",

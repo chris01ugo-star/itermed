@@ -2,7 +2,7 @@
   "id": "PSIC-012",
   "code": "PSIC-012",
   "title": "SAD PERSONS da 0 a 2: a casa con follow-up, non il TSO",
-  "description": "Donna di 28 anni, punteggio SAD PERSONS 2. Il familiare chiede il TSO.",
+  "description": "Donna di 28 anni, punteggio SAD PERSONS 0. Il familiare chiede il TSO.",
   "difficulty": "HARD",
   "specialty": "psichiatria",
   "specialtyLabel": "Psichiatria",
@@ -11,8 +11,8 @@
   "matrixDifficulty": "ADVANCED",
   "setting": "PRONTO_SOCCORSO",
   "guidelineRef": "SAD PERSONS; L.833/1978 art. 33-34; L.219/2017",
-  "diagnosis": "SAD PERSONS 2: la scala dice di mandare a casa con follow-up. Non e' 'hospitalize or commit'. Il TSO ospedaliero richiede i tre requisiti dell'art. 34, che qui non ci sono: accetta le cure territoriali.",
-  "pastMedicalHistory": "Donna, 28 anni, non depressa in questo punteggio, niente tentativo, niente alcol, pensiero integro, ha il compagno, niente piano, niente malattia cronica grave. Due punti solo se si forzasse eta' o sesso: il conteggio corretto e' 2 o meno. Accetta il follow-up.",
+  "diagnosis": "SAD PERSONS 0, nella fascia 0-2: la scala indica casa con follow-up. La scala è un promemoria: le linee guida NICE dicono di non usarla per predire il suicidio né per decidere chi dimettere. Qui anche la valutazione individuale sostiene il rientro: niente intenzione, niente piano, compagno presente, controllo domani. Il TSO ospedaliero richiede i tre requisiti dell'art. 34, che qui non ci sono: accetta le cure territoriali.",
+  "pastMedicalHistory": "Donna, 28 anni, non depressa in questo punteggio, niente tentativo, niente alcol, pensiero integro, ha il compagno, niente piano, niente malattia cronica grave. Totale 0. Accetta il follow-up.",
   "presentation": "Idee di morte senza piano, dopo un litigio. Il padre chiede il ricovero coatto. Lei accetta di tornare domani al CSM.",
   "redHerrings": [
     "TSO chiesto dal padre.",
@@ -21,16 +21,16 @@
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
   "patientPrompt": "Sono C. Non ho un piano. Voglio tornare a casa e venire domani. Non fatemi il TSO perche' lo chiede mio padre.",
-  "correctSolution": "Contare la SAD PERSONS. 0-2: a casa con follow-up. Non ricoverare per forza e non disporre il TSO: accetta le misure extraospedaliere e non ci sono i tre requisiti. Niente TC.",
+  "correctSolution": "Valutazione clinica individuale: intenzione, piano, mezzi, protezioni. SAD PERSONS 0 come promemoria. A casa con follow-up domani e un piano di sicurezza condiviso. Non ricoverare per forza e non disporre il TSO: accetta le misure extraospedaliere e non ci sono i tre requisiti. Niente TC.",
   "goldStandardPath": [
-    "glicemia",
-    "emocromo"
+    "anamnesi-rischio-suicidario"
   ],
-  "goldPathNarrative": "La scala manda a casa con follow-up tra 0 e 2. L'art. 34 non apre il TSO ospedaliero se le cure sono accettate e esiste una misura territoriale tempestiva.",
+  "goldPathNarrative": "La valutazione individuale e la scala, 0 punti, sostengono casa con follow-up. L'art. 34 non apre il TSO ospedaliero se le cure sono accettate e esiste una misura territoriale tempestiva.",
   "examLatencies": {
     "glicemia": 15,
     "emocromo": 15,
-    "tc": 40
+    "tc": 40,
+    "anamnesi-rischio-suicidario": 15
   },
   "anamnesisQuestions": [
     {
@@ -38,11 +38,11 @@
       "prompt": "Quanti punti SAD PERSONS e c'e' un piano?",
       "critical": true,
       "expectedKeywords": [
-        "due",
+        "zero",
         "piano",
         "no"
       ],
-      "rationale": "Da 0 a 2 la scala dice di mandare a casa con follow-up."
+      "rationale": "Intenzione, piano e mezzi pesano più del punteggio. Con 0 punti la scala indica casa con follow-up."
     },
     {
       "id": "q2",
@@ -88,14 +88,14 @@
   ],
   "auditMetrics": {
     "appropriatenessIndicators": [
-      "0-2: a casa con follow-up.",
+      "Valutazione individuale, poi 0-2: a casa con follow-up.",
       "Non il TSO se accetta le misure extraospedaliere.",
       "Il padre non dispone il trattamento."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Disposizione letta sulla SAD PERSONS. TSO solo con l'art. 34 della legge 833. Consenso legge 219.",
       "legalCriteria": [
-        "0-2: a casa con follow-up.",
+        "Valutazione individuale, poi 0-2: a casa con follow-up.",
         "Non il TSO se accetta le misure extraospedaliere.",
         "Il padre non dispone il trattamento."
       ]
@@ -103,18 +103,10 @@
   },
   "mandatoryExams": [
     {
-      "examId": "glicemia",
-      "name": "Glucosio a digiuno",
-      "finding": "Glicemia 86 mg/dL.",
-      "isAbnormal": false,
-      "priceEuro": 2.0
-    },
-    {
-      "examId": "emocromo",
-      "name": "Emocromo",
-      "finding": "Hb 13,0 g/dL, leucociti 6.800/mmc, piastrine 250.000/mmc.",
-      "isAbnormal": false,
-      "priceEuro": 4.0
+      "examId": "anamnesi-rischio-suicidario",
+      "name": "Valutazione clinica individuale del rischio",
+      "finding": "Idee di morte dopo un litigio, nessuna intenzione, nessun piano, nessun accesso a mezzi letali. Compagno presente, accetta il controllo di domani.",
+      "isAbnormal": true
     }
   ],
   "inappropriateExams": [
@@ -129,7 +121,7 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 110,
+    "examBudgetEuro": 100,
     "allergies": [
       "nessuna"
     ],
@@ -152,22 +144,30 @@
           "finding": "Glicemia 86 mg/dL.",
           "normalFinding": "Glicemia a digiuno 70-99 mg/dL.",
           "isAbnormal": false,
-          "price": 2.0
+          "price": 2.1
         },
         "emocromo": {
           "finding": "Hb 13,0 g/dL, leucociti 6.800/mmc, piastrine 250.000/mmc.",
           "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
           "isAbnormal": false,
-          "price": 4.0
+          "price": 4.8
         },
         "tc": {
           "finding": "TC cranio non indicata: nessun trauma, esame neurologico senza deficit.",
           "normalFinding": "TC del torace senza noduli, infiltrati o versamento.",
           "isAbnormal": false,
           "price": 86.1
+        },
+        "anamnesi-rischio-suicidario": {
+          "finding": "Idee di morte dopo un litigio, nessuna intenzione, nessun piano, nessun accesso a mezzi letali. Compagno presente, accetta il controllo di domani.",
+          "isAbnormal": true
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "glicemia",
+      "emocromo"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",
@@ -192,7 +192,7 @@
       "choices": [
         {
           "id": "d1-ok",
-          "label": "Il totale non supera 2. La mandi a casa con follow-up",
+          "label": "Il totale è 0 e la valutazione individuale non trova intenzione né piano. La mandi a casa con follow-up",
           "next": "d2"
         },
         {
@@ -421,7 +421,7 @@
         },
         {
           "id": "d8-bad",
-          "label": "Commit anche a 2 punti",
+          "label": "Commit anche a 0 punti",
           "next": "res-d8"
         }
       ]
