@@ -166,4 +166,17 @@ describe("computeEconomySsnScore invasive procedures", () => {
     assert.equal(result.actualSpendEuro, 1880);
     assert.ok(result.score < 20);
   });
+
+  it("recognises the procedure when the case names it with an alias", () => {
+    const result = computeEconomySsnScore({
+      ...common,
+      goldStandardPath: [],
+      mandatoryExams: [ecg, { ...angiography, examId: "istologia", name: "Istologia", priceEuro: 180 }],
+      inappropriateExams: [],
+      totalCostEuro: 260,
+      orderedExams: [ecgOrder, { id: "biopsia", name: "Biopsia", cost: 180 }],
+    });
+    assert.equal(result.idealSpendEuro, 80);
+    assert.equal(result.score, 100);
+  });
 });

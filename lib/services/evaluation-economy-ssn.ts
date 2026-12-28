@@ -6,7 +6,7 @@
 
 import type { CaseExamDefinition, RagLegalReference } from "@/lib/data/cases/types";
 import { getCachedCaseById } from "@/lib/data/cases/registry-store";
-import { examIdMatchesExactly, examIdSatisfies } from "@/lib/exam-aliases";
+import { equivalentExamIds, examIdMatchesExactly, examIdSatisfies } from "@/lib/exam-aliases";
 import { isActionIdExecuted } from "@/lib/services/evaluation-clinical-esc";
 import { EXAM_DEFAULT_VALUES, type ExamClinicalMeta } from "@/lib/exam-default-values";
 import { summarizeMedicationEconomics } from "@/lib/services/evaluation-medications";
@@ -220,7 +220,9 @@ const COSTLY_PROCEDURE_EURO = 100;
  * L'omissione pesa su Clinica ed Esami; in Economia contano solo se inappropriate.
  */
 function isCostlyProcedure(examId: string): boolean {
-  return requiresInformedConsent(examId) && resolveSsnTariffEuro({ examId }) >= COSTLY_PROCEDURE_EURO;
+  return equivalentExamIds(examId).some(
+    (id) => requiresInformedConsent(id) && resolveSsnTariffEuro({ examId: id }) >= COSTLY_PROCEDURE_EURO,
+  );
 }
 
 function isExecuted(
