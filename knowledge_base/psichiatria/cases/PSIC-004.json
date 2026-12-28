@@ -134,6 +134,53 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 120,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "inappropriate": [
+        {
+          "id": "quetiapina",
+          "label": "Quetiapina",
+          "aliases": [
+            "quetiapina"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "aloperidolo",
+          "label": "Aloperidolo",
+          "aliases": [
+            "aloperidolo"
+          ],
+          "critical": true
+        },
+        {
+          "id": "levofloxacina",
+          "label": "Levofloxacina",
+          "aliases": [
+            "levofloxacina"
+          ]
+        },
+        {
+          "id": "azitromicina",
+          "label": "Azitromicina",
+          "aliases": [
+            "azitromicina"
+          ]
+        },
+        {
+          "id": "ondansetron",
+          "label": "Ondansetron",
+          "aliases": [
+            "ondansetron"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "128/78",

@@ -131,6 +131,78 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 120,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Antipsicotico con indicazione in scheda",
+          "anyOf": [
+            {
+              "id": "aloperidolo",
+              "label": "Aloperidolo",
+              "aliases": [
+                "aloperidolo"
+              ]
+            },
+            {
+              "id": "risperidone",
+              "label": "Risperidone",
+              "aliases": [
+                "risperidone"
+              ]
+            }
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "olanzapina",
+          "label": "Olanzapina",
+          "aliases": [
+            "olanzapina"
+          ]
+        },
+        {
+          "id": "quetiapina",
+          "label": "Quetiapina",
+          "aliases": [
+            "quetiapina"
+          ]
+        },
+        {
+          "id": "diazepam",
+          "label": "Diazepam",
+          "aliases": [
+            "diazepam"
+          ]
+        },
+        {
+          "id": "lorazepam",
+          "label": "Lorazepam",
+          "aliases": [
+            "lorazepam"
+          ]
+        },
+        {
+          "id": "midazolam",
+          "label": "Midazolam",
+          "aliases": [
+            "midazolam"
+          ]
+        },
+        {
+          "id": "alprazolam",
+          "label": "Alprazolam",
+          "aliases": [
+            "alprazolam"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "128/78",
@@ -159,9 +231,18 @@
           "normalFinding": "TC del torace senza noduli, infiltrati o versamento.",
           "isAbnormal": false,
           "price": 86.1
+        },
+        "ecg": {
+          "finding": "Ritmo sinusale 88/min, QTc 432 ms.",
+          "normalFinding": "Ritmo sinusale, QTc sotto 460 ms.",
+          "isAbnormal": false,
+          "price": 15
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "ecg"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

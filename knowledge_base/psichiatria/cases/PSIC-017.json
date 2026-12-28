@@ -11,8 +11,8 @@
   "matrixDifficulty": "ADVANCED",
   "setting": "REPARTO",
   "guidelineRef": "L.833/1978 art. 35",
-  "diagnosis": "Senza la notifica al giudice entro 48 ore dal ricovero e senza la nuova proposta motivata oltre il settimo giorno, il prolungamento non sta in piedi. L'omissione delle comunicazioni fa cessare gli effetti del provvedimento.",
-  "pastMedicalHistory": "TSO convalidato il giorno 1. Oggi e' il giorno 9. Nessuna proposta di prolungamento. La notifica al giudice fu fatta al quinto giorno.",
+  "diagnosis": "Senza la notifica al giudice entro 48 ore dal ricovero e senza la nuova proposta motivata oltre il settimo giorno, il prolungamento non sta in piedi. L'omissione delle comunicazioni fa cessare gli effetti del provvedimento. Corte costituzionale 76/2025: mancano anche la comunicazione del provvedimento alla persona, l'audizione prima della convalida e la notifica del decreto. Valgono anche per ogni prolungamento.",
+  "pastMedicalHistory": "TSO convalidato il giorno 1. Oggi e' il giorno 9. Nessuna proposta di prolungamento. La notifica al giudice fu fatta al quinto giorno. A lui nessuno ha comunicato il provvedimento e il giudice non lo ha sentito.",
   "presentation": "Sta meglio ma il reparto 'rinnova in automatico'. Vogliono tenerlo altri dieci giorni senza scrivere al sindaco.",
   "redHerrings": [
     "Rinnovo automatico.",
@@ -21,17 +21,17 @@
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
   "patientPrompt": "Sono L. Sono qui da nove giorni. Se mi tenete ancora, fatelo col foglio nuovo. E avvisate il giudice nei tempi.",
-  "correctSolution": "La notifica entro 48 ore dal ricovero era dovuta: farla al quinto giorno non rispetta il termine. Oltre il settimo giorno serve una nuova proposta motivata, in tempo utile, e il sindaco la comunica al giudice. Senza, non si prolunga. Diritto di comunicare.",
+  "correctSolution": "La notifica entro 48 ore dal ricovero era dovuta: farla al quinto giorno non rispetta il termine. Oltre il settimo giorno serve una nuova proposta motivata, in tempo utile, e il sindaco la comunica al giudice. Senza, non si prolunga. Anche per il prolungamento: comunicazione alla persona, audizione del giudice tutelare prima della convalida e notifica del decreto (Corte costituzionale 76/2025). Diritto di comunicare.",
   "goldStandardPath": [
-    "glicemia",
-    "emocromo"
+    "anamnesi-tso"
   ],
   "goldPathNarrative": "Art. 35: 48 ore per la notifica, 48 ore per il giudice, nuova proposta oltre il settimo giorno. L'omissione delle comunicazioni fa cessare gli effetti.",
   "examLatencies": {
     "glicemia": 15,
     "emocromo": 15,
     "tc": 40,
-    "ecg": 15
+    "ecg": 15,
+    "anamnesi-tso": 15
   },
   "anamnesisQuestions": [
     {
@@ -93,24 +93,17 @@
       "legalCriteria": [
         "Notifica al giudice entro 48 ore dal ricovero.",
         "Oltre il settimo giorno: nuova proposta motivata.",
-        "L'omissione delle comunicazioni fa cessare gli effetti."
+        "L'omissione delle comunicazioni fa cessare gli effetti.",
+        "Comunicazione alla persona, audizione e notifica del decreto anche nel prolungamento (Corte costituzionale 76/2025)."
       ]
     }
   },
   "mandatoryExams": [
     {
-      "examId": "glicemia",
-      "name": "Glucosio a digiuno",
-      "finding": "Glicemia 93 mg/dL.",
-      "isAbnormal": false,
-      "priceEuro": 2.0
-    },
-    {
-      "examId": "emocromo",
-      "name": "Emocromo",
-      "finding": "Hb 13,5 g/dL, leucociti 6.900/mmc, piastrine 240.000/mmc.",
-      "isAbnormal": false,
-      "priceEuro": 4.0
+      "examId": "anamnesi-tso",
+      "name": "Storia e tempi del TSO",
+      "finding": "Nono giorno di TSO. Notifica al giudice al quinto giorno, nessuna proposta di prolungamento. Nessuno gli ha comunicato il provvedimento e il giudice non lo ha sentito.",
+      "isAbnormal": true
     }
   ],
   "inappropriateExams": [
@@ -125,6 +118,44 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 100,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "aloperidolo",
+          "label": "Aloperidolo",
+          "aliases": [
+            "aloperidolo"
+          ]
+        },
+        {
+          "id": "quetiapina",
+          "label": "Quetiapina",
+          "aliases": [
+            "quetiapina"
+          ]
+        },
+        {
+          "id": "olanzapina",
+          "label": "Olanzapina",
+          "aliases": [
+            "olanzapina"
+          ]
+        },
+        {
+          "id": "risperidone",
+          "label": "Risperidone",
+          "aliases": [
+            "risperidone"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "demographics": {
       "age": 43,
       "sex": "M",
@@ -145,22 +176,30 @@
           "finding": "Glicemia 93 mg/dL.",
           "normalFinding": "Glicemia a digiuno 70-99 mg/dL.",
           "isAbnormal": false,
-          "price": 2.0
+          "price": 2.1
         },
         "emocromo": {
           "finding": "Hb 13,5 g/dL, leucociti 6.900/mmc, piastrine 240.000/mmc.",
           "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
           "isAbnormal": false,
-          "price": 4.0
+          "price": 4.8
         },
         "tc": {
           "finding": "TC cranio non ripetuta: nessun segno focale nuovo al nono giorno.",
           "normalFinding": "TC del torace senza noduli, infiltrati o versamento.",
           "isAbnormal": false,
           "price": 86.1
+        },
+        "anamnesi-tso": {
+          "finding": "Nono giorno di TSO. Notifica al giudice al quinto giorno, nessuna proposta di prolungamento. Nessuno gli ha comunicato il provvedimento e il giudice non lo ha sentito.",
+          "isAbnormal": true
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "glicemia",
+      "emocromo"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",
@@ -211,13 +250,13 @@
       "type": "decision",
       "phase": "follow-up",
       "title": "Giudice nelle 48 ore successive",
-      "prompt": "Anche il decreto del giudice arrivo' una settimana dopo.",
+      "prompt": "Anche il decreto del giudice arrivo' una settimana dopo, senza averlo sentito e senza notificarglielo.",
       "cost": 0,
       "score": 12,
       "choices": [
         {
           "id": "d2-ok",
-          "label": "Il giudice provvede entro le successive 48 ore. Senza convalida il sindaco dispone la cessazione",
+          "label": "Il giudice provvede entro le successive 48 ore, dopo averlo sentito, e il decreto gli va notificato. Senza convalida il sindaco dispone la cessazione",
           "next": "d3"
         },
         {
@@ -232,7 +271,7 @@
       "type": "resolution",
       "phase": "follow-up",
       "title": "Convalida tardiva",
-      "prompt": "Il giudice tutelare, entro le successive 48 ore, provvede a convalidare o non convalidare. In caso di mancata convalida il sindaco dispone la cessazione.",
+      "prompt": "Il giudice tutelare, entro le successive 48 ore, provvede a convalidare o non convalidare. In caso di mancata convalida il sindaco dispone la cessazione. Corte costituzionale 76/2025: prima della convalida la persona va sentita, e il decreto le va notificato.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",

@@ -26,12 +26,22 @@
   "correctSolution": "Controllo visivo della provetta e striscio. Se gli schistociti sono confermati, chiamata immediata al pronto soccorso per sospetta anemia emolitica microangiopatica. Reflex: LDH, reticolociti, aptoglobina, bilirubina frazionata, PT, aPTT e fibrinogeno. Niente piastrine. Plasma-exchange. Poi emocromo e LDH.",
   "goldStandardPath": [
     "striscio",
-    "emocromo"
+    "emocromo",
+    "ldh",
+    "reticolociti",
+    "bilirubina",
+    "pt-ptt-inr",
+    "fibrinogeno"
   ],
   "goldPathNarrative": "Si escludono i micro-coaguli, si conferma lo striscio, si telefona il panic value, si aggiunge solo il reflex utile in urgenza e si rifiutano le piastrine a favore del plasma-exchange.",
   "examLatencies": {
     "striscio": 15,
-    "emocromo": 10
+    "emocromo": 10,
+    "ldh": 30,
+    "reticolociti": 60,
+    "bilirubina": 30,
+    "pt-ptt-inr": 30,
+    "fibrinogeno": 30
   },
   "anamnesisQuestions": [
     {
@@ -88,14 +98,44 @@
     {
       "examId": "striscio",
       "name": "Striscio di sangue periferico",
-      "finding": "Piastrinopenia severa e numerosi schistociti, frammenti eritrocitari superiori al 2%. PLT 18.000/mmc, Hb 7.2 g/dL.",
+      "finding": "Piastrinopenia severa confermata, nessun micro-coagulo. Numerosi schistociti, frammenti eritrocitari superiori al 2%.",
       "isAbnormal": true
     },
     {
       "examId": "emocromo",
-      "name": "Reflex di emolisi e coagulazione",
-      "finding": "LDH, reticolociti, aptoglobina, bilirubina frazionata, PT, aPTT e fibrinogeno per confermare l'emolisi e distinguere la PTT dalla CID.",
+      "name": "Emocromo",
+      "finding": "Hb 7,2 g/dL, piastrine 18.000/mmc, leucociti 8.900/mmc. Delta check: ieri le piastrine erano 150.000/mmc.",
       "isAbnormal": true
+    },
+    {
+      "examId": "ldh",
+      "name": "Lattato deidrogenasi (LDH)",
+      "finding": "LDH 1.480 U/L: emolisi e danno ischemico tissutale.",
+      "isAbnormal": true
+    },
+    {
+      "examId": "reticolociti",
+      "name": "Reticolociti",
+      "finding": "Reticolociti 9,5%: midollo in risposta all'emolisi.",
+      "isAbnormal": true
+    },
+    {
+      "examId": "bilirubina",
+      "name": "Bilirubina (Totale e Frazionata)",
+      "finding": "Bilirubina totale 3,2 mg/dL, indiretta 2,7 mg/dL.",
+      "isAbnormal": true
+    },
+    {
+      "examId": "pt-ptt-inr",
+      "name": "Coagulazione (PT, PTT, INR)",
+      "finding": "INR 1,05, aPTT ratio 1,0: tempi normali, contro la CID.",
+      "isAbnormal": false
+    },
+    {
+      "examId": "fibrinogeno",
+      "name": "Fibrinogeno",
+      "finding": "Fibrinogeno 340 mg/dL: non consumato.",
+      "isAbnormal": false
     }
   ],
   "inappropriateExams": [
@@ -109,6 +149,30 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 60,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "prednisone",
+          "label": "Prednisone",
+          "aliases": [
+            "prednisone"
+          ]
+        },
+        {
+          "id": "metilprednisolone",
+          "label": "Metilprednisolone",
+          "aliases": [
+            "metilprednisolone"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "122/74",
@@ -117,7 +181,51 @@
       "respiratoryRate": 14
     },
     "clinicalSigns": {},
-    "semeiotics": {}
+    "semeiotics": {},
+    "advancedExams": {
+      "values": {
+        "ldh": {
+          "finding": "LDH 1.480 U/L: emolisi e danno ischemico tissutale.",
+          "normalFinding": "LDH 135-225 U/L.",
+          "isAbnormal": true,
+          "price": 3
+        },
+        "reticolociti": {
+          "finding": "Reticolociti 9,5%: midollo in risposta all'emolisi.",
+          "normalFinding": "Reticolociti 0,5-2,0%.",
+          "isAbnormal": true,
+          "price": 5
+        },
+        "bilirubina": {
+          "finding": "Bilirubina totale 3,2 mg/dL, indiretta 2,7 mg/dL.",
+          "normalFinding": "Bilirubina totale 0,3-1,2 mg/dL.",
+          "isAbnormal": true,
+          "price": 3.5
+        },
+        "pt-ptt-inr": {
+          "finding": "INR 1,05, aPTT ratio 1,0: tempi normali, contro la CID.",
+          "normalFinding": "INR 0,8-1,2, aPTT ratio 0,8-1,2.",
+          "isAbnormal": false,
+          "price": 8.5
+        },
+        "fibrinogeno": {
+          "finding": "Fibrinogeno 340 mg/dL: non consumato.",
+          "normalFinding": "Fibrinogeno 200-400 mg/dL.",
+          "isAbnormal": false,
+          "price": 6.5
+        },
+        "striscio": {
+          "finding": "Piastrinopenia severa confermata, nessun micro-coagulo. Numerosi schistociti, frammenti eritrocitari superiori al 2%.",
+          "normalFinding": "Schistociti assenti o sotto l'1%, piastrine adeguate.",
+          "isAbnormal": true
+        },
+        "emocromo": {
+          "finding": "Hb 7,2 g/dL, piastrine 18.000/mmc, leucociti 8.900/mmc. Delta check: ieri le piastrine erano 150.000/mmc.",
+          "normalFinding": "Hb 12-15 g/dL, piastrine 150.000-400.000/mmc, leucociti 4.000-10.000/mmc.",
+          "isAbnormal": true
+        }
+      }
+    }
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

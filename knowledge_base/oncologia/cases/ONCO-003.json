@@ -12,7 +12,7 @@
   "setting": "AMBULATORIO",
   "guidelineRef": "melanoma.pdf; legge 22-17.pdf; Legge 38/2010; Fasdac 2025",
   "diagnosis": "Nello stadio III o IV va determinata la mutazione BRAF. Se e indicata una target therapy e c'e BRAF V600, la prima opzione e BRAF inibitore piu MEK inibitore. c-KIT si cerca nel melanoma acrale o mucosale, stadio IV o III non operabile, e solo in assenza di BRAF. Questo caso non e acrale ne mucosale.",
-  "pastMedicalHistory": "Escissione di melanoma del tronco un anno fa. Ora metastasi. Capace. Dolore alla coscia.",
+  "pastMedicalHistory": "Escissione di melanoma del tronco un anno fa: istologia già refertata, melanoma cutaneo, non acrale e non mucosale. Ora metastasi. Capace. Dolore alla coscia.",
   "presentation": "Noduli sottocutanei e una lesione epatica. Nessun referto BRAF. Chiede il 'farmaco doppio' sentito in rete.",
   "redHerrings": [
     "Dabrafenib e trametinib in giornata.",
@@ -23,14 +23,13 @@
   "patientPrompt": "Sono L. Fate il test BRAF prima. Non voglio c-KIT se non serve. Il dolore alla gamba va in cartella. Rifiuto una PET oggi.",
   "correctSolution": "Determinare BRAF nello stadio III-IV. Se V600 e la target therapy e indicata: BRAF inibitore piu MEK inibitore. c-KIT solo se acrale o mucosale, avanzato, e BRAF non mutato. Niente PET al posto del test. Consenso e dolore.",
   "goldStandardPath": [
-    "istologia",
     "braf"
   ],
   "goldPathNarrative": "Il BRAF precede la target therapy. La combinazione e la prima opzione solo se V600 e la terapia e indicata.",
   "examLatencies": {
-    "istologia": 15,
     "braf": 30,
-    "pet-total": 80
+    "pet-total": 80,
+    "biopsia": 90
   },
   "anamnesisQuestions": [
     {
@@ -107,12 +106,6 @@
   },
   "mandatoryExams": [
     {
-      "examId": "istologia",
-      "name": "Istologia",
-      "finding": "Melanoma cutaneo, stadio IV, non acrale e non mucosale. Lesione epatica già documentata.",
-      "isAbnormal": true
-    },
-    {
       "examId": "braf",
       "name": "BRAF",
       "finding": "BRAF V600E presente. Il referto precede dabrafenib e trametinib.",
@@ -127,9 +120,76 @@
       "isAbnormal": true,
       "priceEuro": 780,
       "wasteRationale": "Tariffa al posto del test BRAF."
+    },
+    {
+      "examId": "biopsia",
+      "name": "Nuova biopsia",
+      "finding": "Conferma il melanoma cutaneo già refertato. BRAF si cerca sul tessuto già disponibile.",
+      "isAbnormal": true,
+      "priceEuro": 180,
+      "wasteRationale": "L'istologia è già refertata: un nuovo prelievo è invasivo e non cambia la scelta di oggi."
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 100,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        },
+        {
+          "id": "morfina",
+          "label": "Morfina",
+          "aliases": [
+            "morfina"
+          ]
+        },
+        {
+          "id": "fentanil",
+          "label": "Fentanil",
+          "aliases": [
+            "fentanil"
+          ]
+        },
+        {
+          "id": "tramadolo",
+          "label": "Tramadolo",
+          "aliases": [
+            "tramadolo"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "128/76",
@@ -144,10 +204,6 @@
     },
     "advancedExams": {
       "values": {
-        "istologia": {
-          "finding": "Melanoma cutaneo, stadio IV, non acrale e non mucosale. Lesione epatica già documentata.",
-          "isAbnormal": true
-        },
         "braf": {
           "finding": "BRAF V600E presente. Il referto precede dabrafenib e trametinib.",
           "isAbnormal": true
@@ -155,6 +211,12 @@
         "pet-total": {
           "finding": "Fasdac 780 euro. Non sostituisce la determinazione di BRAF.",
           "isAbnormal": true
+        },
+        "biopsia": {
+          "finding": "Conferma il melanoma cutaneo già refertato. BRAF si cerca sul tessuto già disponibile.",
+          "normalFinding": "Tessuto privo di cellule neoplastiche.",
+          "isAbnormal": true,
+          "price": 180
         }
       }
     }

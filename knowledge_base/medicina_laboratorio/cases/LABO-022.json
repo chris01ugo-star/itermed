@@ -348,6 +348,13 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "contraindicated": []
+    },
     "demographics": {
       "age": 69,
       "context": "Ambulatorio, proteine del sangue"

@@ -12,7 +12,7 @@
   "setting": "AMBULATORIO",
   "guidelineRef": "tumore mammella.pdf; cardioncologia.pdf; legge 22-17.pdf; Legge 38/2010; Fasdac 2025",
   "diagnosis": "Se e operata, HER2-negativa, con linfonodi positivi e candidata a chemioterapia, gli schemi con antracicline e taxani dose-dense sono la prima intenzione. Il trastuzumab, nello schema del testo, sta con la malattia HER2-positiva. Prima dell'antraciclina serve la frazione di eiezione.",
-  "pastMedicalHistory": "Mastectomia, linfonodi positivi, HER2 negativo, recettori da discutere. Eco cardiaca non fatta. Capace. Dolore alla ferita.",
+  "pastMedicalHistory": "Mastectomia, linfonodi positivi, HER2 negativo (score 0) già refertato, recettori da discutere. Eco cardiaca non fatta. Capace. Dolore alla ferita.",
   "presentation": "Vuole iniziare la chemio. Nessun trastuzumab in nota. Nessuna frazione di eiezione.",
   "redHerrings": [
     "Trastuzumab perche 'tutte lo fanno'.",
@@ -23,14 +23,13 @@
   "patientPrompt": "Sono L. Il mio tumore non ha HER2. Non voglio un farmaco per chi ce l'ha. Fate lo schema scritto e l'eco del cuore. Scrivete il dolore.",
   "correctSolution": "Dose-dense con antracicline e taxani. Niente trastuzumab. Frazione di eiezione prima dell'antraciclina. Consenso e dolore. Niente PET al posto della scelta.",
   "goldStandardPath": [
-    "istologia",
     "fe"
   ],
   "goldPathNarrative": "HER2 negativo e linfonodi positivi portano al dose-dense, non al trastuzumab. Il cuore si misura prima.",
   "examLatencies": {
-    "istologia": 10,
     "fe": 20,
-    "pet-total": 80
+    "pet-total": 80,
+    "biopsia": 90
   },
   "anamnesisQuestions": [
     {
@@ -102,12 +101,6 @@
   },
   "mandatoryExams": [
     {
-      "examId": "istologia",
-      "name": "Referto",
-      "finding": "Carcinoma mammario operato, HER2 score 0, non amplificato, linfonodi positivi.",
-      "isAbnormal": true
-    },
-    {
       "examId": "fe",
       "name": "Frazione di eiezione",
       "finding": "Frazione di eiezione 58%, misurata prima dell'antraciclina.",
@@ -122,9 +115,90 @@
       "isAbnormal": true,
       "priceEuro": 780,
       "wasteRationale": "PET al posto della scelta scritta."
+    },
+    {
+      "examId": "biopsia",
+      "name": "Nuova biopsia",
+      "finding": "Conferma il carcinoma mammario già refertato: HER2 score 0, linfonodi positivi.",
+      "isAbnormal": true,
+      "priceEuro": 180,
+      "wasteRationale": "L'istologia è già refertata: un nuovo prelievo è invasivo e non cambia la scelta di oggi."
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 180,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        },
+        {
+          "id": "morfina",
+          "label": "Morfina",
+          "aliases": [
+            "morfina"
+          ]
+        },
+        {
+          "id": "fentanil",
+          "label": "Fentanil",
+          "aliases": [
+            "fentanil"
+          ]
+        },
+        {
+          "id": "tramadolo",
+          "label": "Tramadolo",
+          "aliases": [
+            "tramadolo"
+          ]
+        },
+        {
+          "id": "ondansetron",
+          "label": "Ondansetron",
+          "aliases": [
+            "ondansetron"
+          ]
+        },
+        {
+          "id": "desametasone",
+          "label": "Desametasone",
+          "aliases": [
+            "desametasone"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "128/76",
@@ -139,10 +213,6 @@
     },
     "advancedExams": {
       "values": {
-        "istologia": {
-          "finding": "Carcinoma mammario operato, HER2 score 0, non amplificato, linfonodi positivi.",
-          "isAbnormal": true
-        },
         "fe": {
           "finding": "Frazione di eiezione 58%, misurata prima dell'antraciclina.",
           "isAbnormal": false
@@ -150,6 +220,12 @@
         "pet-total": {
           "finding": "Fasdac 780 euro. Non sceglie lo schema adiuvante.",
           "isAbnormal": true
+        },
+        "biopsia": {
+          "finding": "Conferma il carcinoma mammario già refertato: HER2 score 0, linfonodi positivi.",
+          "normalFinding": "Tessuto privo di cellule neoplastiche.",
+          "isAbnormal": true,
+          "price": 180
         }
       }
     }

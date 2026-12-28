@@ -345,6 +345,13 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "contraindicated": []
+    },
     "demographics": {
       "age": 42,
       "context": "Ambulatorio, LDL"

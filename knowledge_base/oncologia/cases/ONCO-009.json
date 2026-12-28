@@ -125,6 +125,80 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 230,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Oppioide per la dispnea",
+          "anyOf": [
+            {
+              "id": "morfina",
+              "label": "Morfina",
+              "aliases": [
+                "morfina"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "desametasone",
+          "label": "Desametasone",
+          "aliases": [
+            "desametasone"
+          ]
+        },
+        {
+          "id": "prednisone",
+          "label": "Prednisone",
+          "aliases": [
+            "prednisone"
+          ]
+        },
+        {
+          "id": "metilprednisolone",
+          "label": "Metilprednisolone",
+          "aliases": [
+            "metilprednisolone"
+          ]
+        },
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "eparina-sodica",
+          "label": "Eparina sodica",
+          "aliases": [
+            "eparina sodica"
+          ]
+        },
+        {
+          "id": "enoxaparina-sodica",
+          "label": "Enoxaparina sodica",
+          "aliases": [
+            "enoxaparina sodica"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "furosemide",
+          "label": "Furosemide",
+          "aliases": [
+            "furosemide"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 108,
       "bloodPressure": "138/84",

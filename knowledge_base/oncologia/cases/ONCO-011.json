@@ -24,13 +24,19 @@
   "correctSolution": "Sospenda l'immunoterapia. Metilprednisolone 1000 mg al giorno endovena. Non la riprenda dopo la risoluzione. Non presenti immunosoppressori non steroidei come in indicazione. ECG, troponina, BNP, radiografia ed ecocardiogramma. Niente SPET da 180 euro al posto di questi. Consenso e dolore.",
   "goldStandardPath": [
     "troponina",
-    "eco"
+    "ecocardio",
+    "ecg",
+    "nt-probnp",
+    "rx-torace"
   ],
   "goldPathNarrative": "La miocardite si ferma togliendo l'immunoterapia e dando lo steroide alla dose scritta. Non si riparte.",
   "examLatencies": {
     "troponina": 15,
-    "eco": 20,
-    "spet": 60
+    "ecocardio": 20,
+    "spet": 60,
+    "ecg": 10,
+    "nt-probnp": 30,
+    "rx-torace": 20
   },
   "anamnesisQuestions": [
     {
@@ -107,9 +113,27 @@
       "isAbnormal": true
     },
     {
-      "examId": "eco",
+      "examId": "ecocardio",
       "name": "Ecocardiogramma",
       "finding": "Frazione di eiezione 38%, ipocinesia diffusa. Fa parte degli esami alla comparsa dei sintomi.",
+      "isAbnormal": true
+    },
+    {
+      "examId": "ecg",
+      "name": "ECG (riposo/sforzo/Holter)",
+      "finding": "Tachicardia sinusale a 118/min, blocco atrioventricolare di primo grado, alterazioni aspecifiche della ripolarizzazione.",
+      "isAbnormal": true
+    },
+    {
+      "examId": "nt-probnp",
+      "name": "NT-proBNP (o BNP)",
+      "finding": "NT-proBNP 3.850 pg/mL: sovraccarico ventricolare.",
+      "isAbnormal": true
+    },
+    {
+      "examId": "rx-torace",
+      "name": "RX Torace (2 proiezioni)",
+      "finding": "Ombra cardiaca lievemente ingrandita, congestione ilare iniziale. Nessun addensamento.",
       "isAbnormal": true
     }
   ],
@@ -124,6 +148,151 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 280,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Metilprednisolone ad alta dose",
+          "anyOf": [
+            {
+              "id": "metilprednisolone",
+              "label": "Metilprednisolone",
+              "aliases": [
+                "metilprednisolone"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "morfina",
+          "label": "Morfina",
+          "aliases": [
+            "morfina"
+          ]
+        },
+        {
+          "id": "fentanil",
+          "label": "Fentanil",
+          "aliases": [
+            "fentanil"
+          ]
+        },
+        {
+          "id": "tramadolo",
+          "label": "Tramadolo",
+          "aliases": [
+            "tramadolo"
+          ]
+        },
+        {
+          "id": "furosemide",
+          "label": "Furosemide",
+          "aliases": [
+            "furosemide"
+          ]
+        },
+        {
+          "id": "pantoprazolo",
+          "label": "Pantoprazolo",
+          "aliases": [
+            "pantoprazolo"
+          ]
+        },
+        {
+          "id": "omeprazolo",
+          "label": "Omeprazolo",
+          "aliases": [
+            "omeprazolo"
+          ]
+        },
+        {
+          "id": "esomeprazolo",
+          "label": "Esomeprazolo",
+          "aliases": [
+            "esomeprazolo"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "bisoprololo",
+          "label": "Bisoprololo",
+          "aliases": [
+            "bisoprololo"
+          ]
+        },
+        {
+          "id": "metoprololo",
+          "label": "Metoprololo",
+          "aliases": [
+            "metoprololo"
+          ]
+        },
+        {
+          "id": "propranololo",
+          "label": "Propranololo",
+          "aliases": [
+            "propranololo"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        },
+        {
+          "id": "verapamil",
+          "label": "Verapamil",
+          "aliases": [
+            "verapamil"
+          ]
+        }
+      ]
+    },
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "glucocorticoide ad alta dose subito",
+          "prednison",
+          "prednisolon",
+          "cortison",
+          "corticosteroid",
+          "glucocorticoid",
+          "steroid",
+          "desametason"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 118,
       "bloodPressure": "96/60",
@@ -142,13 +311,32 @@
           "finding": "Troponina I 0,84 ng/mL, sopra il limite di 0,04. Insieme al dolore orienta alla valutazione cardiaca.",
           "isAbnormal": true
         },
-        "eco": {
+        "ecocardio": {
           "finding": "Frazione di eiezione 38%, ipocinesia diffusa. Fa parte degli esami alla comparsa dei sintomi.",
-          "isAbnormal": true
+          "isAbnormal": true,
+          "price": 75
         },
         "spet": {
           "finding": "Fasdac DI MN 000003547, 180 euro. Non sostituisce ECG, troponina, BNP, radiografia ed eco.",
           "isAbnormal": true
+        },
+        "ecg": {
+          "finding": "Tachicardia sinusale a 118/min, blocco atrioventricolare di primo grado, alterazioni aspecifiche della ripolarizzazione.",
+          "normalFinding": "Ritmo sinusale, conduzione atrioventricolare regolare.",
+          "isAbnormal": true,
+          "price": 15
+        },
+        "nt-probnp": {
+          "finding": "NT-proBNP 3.850 pg/mL: sovraccarico ventricolare.",
+          "normalFinding": "NT-proBNP sotto 125 pg/mL.",
+          "isAbnormal": true,
+          "price": 35
+        },
+        "rx-torace": {
+          "finding": "Ombra cardiaca lievemente ingrandita, congestione ilare iniziale. Nessun addensamento.",
+          "normalFinding": "Parenchima libero, ombra cardiaca nei limiti.",
+          "isAbnormal": true,
+          "price": 25
         }
       }
     }

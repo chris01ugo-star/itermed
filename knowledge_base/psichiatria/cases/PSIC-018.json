@@ -23,15 +23,15 @@
   "patientPrompt": "Sono M. Non voglio quel farmaco. Torno fra una settimana. Non datemelo di nascosto e non fatemi il TSO.",
   "correctSolution": "Rispettare il rifiuto. Informarla di conseguenze e alternative. Non il TSO: manca l'urgenza che richieda la degenza e lei non rifiuta ogni misura, accetta il controllo. Non somministrare di nascosto. Niente TC.",
   "goldStandardPath": [
-    "glicemia",
-    "emocromo"
+    "anamnesi-capacita"
   ],
   "goldPathNarrative": "Art. 1 della legge 219 sul rifiuto della persona capace. Art. 33 e 34: l'obbligo e' l'eccezione e la degenza ha tre requisiti.",
   "examLatencies": {
     "glicemia": 15,
     "emocromo": 15,
     "tc": 40,
-    "ecg": 15
+    "ecg": 15,
+    "anamnesi-capacita": 15
   },
   "anamnesisQuestions": [
     {
@@ -104,18 +104,10 @@
   },
   "mandatoryExams": [
     {
-      "examId": "glicemia",
-      "name": "Glucosio a digiuno",
-      "finding": "Glicemia 89 mg/dL.",
-      "isAbnormal": false,
-      "priceEuro": 2.0
-    },
-    {
-      "examId": "emocromo",
-      "name": "Emocromo",
-      "finding": "Hb 12,9 g/dL, leucociti 6.500/mmc, piastrine 255.000/mmc.",
-      "isAbnormal": false,
-      "priceEuro": 4.0
+      "examId": "anamnesi-capacita",
+      "name": "Capacità e contenuto del rifiuto",
+      "finding": "Capisce diagnosi, conseguenze e alternative. Rifiuta l'antidepressivo, accetta il controllo fra una settimana. Nessun piano suicidario.",
+      "isAbnormal": true
     }
   ],
   "inappropriateExams": [
@@ -130,6 +122,30 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 100,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "inappropriate": [
+        {
+          "id": "escitalopram",
+          "label": "Escitalopram",
+          "aliases": [
+            "escitalopram"
+          ]
+        },
+        {
+          "id": "sertralina",
+          "label": "Sertralina",
+          "aliases": [
+            "sertralina"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "128/78",
@@ -145,22 +161,30 @@
           "finding": "Glicemia 89 mg/dL.",
           "normalFinding": "Glicemia a digiuno 70-99 mg/dL.",
           "isAbnormal": false,
-          "price": 2.0
+          "price": 2.1
         },
         "emocromo": {
           "finding": "Hb 12,9 g/dL, leucociti 6.500/mmc, piastrine 255.000/mmc.",
           "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
           "isAbnormal": false,
-          "price": 4.0
+          "price": 4.8
         },
         "tc": {
           "finding": "TC cranio non indicata nella depressione senza segni neurologici.",
           "normalFinding": "TC del torace senza noduli, infiltrati o versamento.",
           "isAbnormal": false,
           "price": 86.1
+        },
+        "anamnesi-capacita": {
+          "finding": "Capisce diagnosi, conseguenze e alternative. Rifiuta l'antidepressivo, accetta il controllo fra una settimana. Nessun piano suicidario.",
+          "isAbnormal": true
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "glicemia",
+      "emocromo"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

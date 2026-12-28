@@ -345,6 +345,13 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "contraindicated": []
+    },
     "demographics": {
       "age": 59,
       "context": "Reparto, chimica urgente"

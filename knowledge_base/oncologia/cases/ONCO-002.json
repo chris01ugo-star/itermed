@@ -11,8 +11,8 @@
   "matrixDifficulty": "ADVANCED",
   "setting": "REPARTO",
   "guidelineRef": "tumori colon.pdf; legge 22-17.pdf; Legge 38/2010; Fasdac 2025",
-  "diagnosis": "Nel colon-retto metastatico, prima del trattamento vanno valutati MSI/MMR e lo stato di KRAS, NRAS e BRAF. KRAS e NRAS si cercano sui codoni 12, 13, 59, 61, 117 e 146. EMA e AIFA limitano panitumumab e cetuximab al RAS wild-type. Se dMMR/MSI, pembrolizumab e lo standard di prima linea. Lo screening del deficit MMR/MSI e raccomandato in tutti i CRC per la sindrome di Lynch.",
-  "pastMedicalHistory": "Emicolectomia destra due mesi fa. Nessuna terapia sistemica. Capace. Dolore addominale.",
+  "diagnosis": "Nel colon-retto metastatico, prima del trattamento vanno valutati MSI/MMR e lo stato di KRAS, NRAS e BRAF. KRAS e NRAS si cercano sui codoni 12, 13, 59, 61, 117 e 146. EMA e AIFA limitano panitumumab e cetuximab al RAS wild-type. Nel colon destro, come qui, non sono la prima scelta nemmeno così. Se dMMR/MSI, pembrolizumab e lo standard di prima linea. Lo screening del deficit MMR/MSI e raccomandato in tutti i CRC per la sindrome di Lynch.",
+  "pastMedicalHistory": "Emicolectomia destra due mesi fa: primitivo del colon destro. Nessuna terapia sistemica. Capace. Dolore addominale.",
   "presentation": "Metastasi epatiche alla TC. Istologia: adenocarcinoma. Nessun referto RAS ne MSI. Vuole sapere se il farmaco 'per il recettore' si puo fare subito.",
   "redHerrings": [
     "Cetuximab in attesa del RAS.",
@@ -21,16 +21,15 @@
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
   "patientPrompt": "Sono P. Non iniziate cetuximab se non sapete il RAS. Il dolore alla pancia va scritto. Rifiuto un esame che non cambia la scelta di oggi.",
-  "correctSolution": "MSI/MMR, KRAS, NRAS e BRAF prima del trattamento. Codoni 12, 13, 59, 61, 117 e 146. Cetuximab o panitumumab solo se RAS wild-type. Se dMMR/MSI, pembrolizumab in prima linea. Niente PET al posto del test. Consenso e dolore in cartella.",
+  "correctSolution": "MSI/MMR, KRAS, NRAS e BRAF prima del trattamento. Codoni 12, 13, 59, 61, 117 e 146. Cetuximab o panitumumab solo se RAS wild-type, e non come prima scelta qui: il primitivo è destro. Se MSS, chemioterapia con o senza bevacizumab. Se dMMR/MSI, pembrolizumab in prima linea. Niente PET al posto del test. Consenso e dolore in cartella.",
   "goldStandardPath": [
-    "istologia",
     "ras"
   ],
   "goldPathNarrative": "Il trattamento del metastatico parte dai test scritti. L'anti-EGFR resta nel perimetro AIFA del RAS wild-type.",
   "examLatencies": {
-    "istologia": 15,
     "ras": 40,
-    "pet-total": 90
+    "pet-total": 90,
+    "biopsia": 90
   },
   "anamnesisQuestions": [
     {
@@ -104,6 +103,7 @@
   "auditMetrics": {
     "appropriatenessIndicators": [
       "RAS prima di cetuximab.",
+      "Sede del primitivo considerata prima di un anti-EGFR.",
       "Pembrolizumab in prima linea se dMMR/MSI."
     ],
     "gelliBiancoShield": {
@@ -117,15 +117,9 @@
   },
   "mandatoryExams": [
     {
-      "examId": "istologia",
-      "name": "Istologia",
-      "finding": "Adenocarcinoma del colon. Base per MMR/MSI e per il test RAS.",
-      "isAbnormal": true
-    },
-    {
       "examId": "ras",
       "name": "RAS BRAF MSI",
-      "finding": "KRAS, NRAS e BRAF wild-type. MSS, MMR conservato. Cetuximab solo dopo questo referto.",
+      "finding": "KRAS, NRAS e BRAF wild-type. MSS, MMR conservato. Il RAS consente l'anti-EGFR, ma il primitivo è destro: non è la prima scelta.",
       "isAbnormal": true
     }
   ],
@@ -137,9 +131,76 @@
       "isAbnormal": true,
       "priceEuro": 780,
       "wasteRationale": "Tariffa al posto del test richiesto prima del trattamento."
+    },
+    {
+      "examId": "biopsia",
+      "name": "Nuova biopsia",
+      "finding": "Conferma l'adenocarcinoma del colon già refertato. RAS, BRAF e MSI si cercano sul pezzo operatorio.",
+      "isAbnormal": true,
+      "priceEuro": 180,
+      "wasteRationale": "L'istologia è già refertata: un nuovo prelievo è invasivo e non cambia la scelta di oggi."
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 100,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        },
+        {
+          "id": "morfina",
+          "label": "Morfina",
+          "aliases": [
+            "morfina"
+          ]
+        },
+        {
+          "id": "fentanil",
+          "label": "Fentanil",
+          "aliases": [
+            "fentanil"
+          ]
+        },
+        {
+          "id": "tramadolo",
+          "label": "Tramadolo",
+          "aliases": [
+            "tramadolo"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "128/76",
@@ -154,17 +215,19 @@
     },
     "advancedExams": {
       "values": {
-        "istologia": {
-          "finding": "Adenocarcinoma del colon. Base per MMR/MSI e per il test RAS.",
-          "isAbnormal": true
-        },
         "ras": {
-          "finding": "KRAS, NRAS e BRAF wild-type. MSS, MMR conservato. Cetuximab solo dopo questo referto.",
+          "finding": "KRAS, NRAS e BRAF wild-type. MSS, MMR conservato. Il RAS consente l'anti-EGFR, ma il primitivo è destro: non è la prima scelta.",
           "isAbnormal": true
         },
         "pet-total": {
           "finding": "Fasdac DI MN 000003624, 780 euro. Non sostituisce RAS e MSI.",
           "isAbnormal": true
+        },
+        "biopsia": {
+          "finding": "Conferma l'adenocarcinoma del colon già refertato. RAS, BRAF e MSI si cercano sul pezzo operatorio.",
+          "normalFinding": "Tessuto privo di cellule neoplastiche.",
+          "isAbnormal": true,
+          "price": 180
         }
       }
     }
@@ -282,7 +345,7 @@
       "type": "decision",
       "phase": "terapia",
       "title": "RAS mutato",
-      "prompt": "NRAS e mutato. MSI stabile.",
+      "prompt": "Un referto alternativo, sullo stesso quesito: NRAS e mutato. MSI stabile.",
       "cost": 0,
       "score": 12,
       "choices": [

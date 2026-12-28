@@ -330,6 +330,13 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "contraindicated": []
+    },
     "demographics": {
       "age": 57,
       "context": "Reparto, chimica su siero itterico"

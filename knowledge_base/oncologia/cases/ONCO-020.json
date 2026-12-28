@@ -6,12 +6,12 @@
   "difficulty": "HARD",
   "specialty": "oncologia",
   "specialtyLabel": "Oncologia",
-  "condition": "Neutropenia febbrile con shock, antibiotico ad ampio spettro entro 6 ore",
+  "condition": "Neutropenia febbrile con shock, antibiotico ad ampio spettro entro 1 ora",
   "frequencyCategory": "MEDIUM",
   "matrixDifficulty": "ADVANCED",
   "setting": "PRONTO_SOCCORSO",
   "guidelineRef": "emergenze ed urgenze in oncologia.pdf; legge 22-17.pdf; Legge 38/2010; Fasdac 2025",
-  "diagnosis": "Nello shock settico l'antibiotico endovena va iniziato entro 6 ore. Se il germe non e noto: piperacillina/tazobactam o meropenem o imipenem/cilastatina. Nel neutropenico va considerato anche un aminoglicoside. Non e il paziente stabile a basso rischio CISNE, che potrebbe essere gestito fuori dal ricovero.",
+  "diagnosis": "Nello shock settico l'antibiotico endovena va iniziato entro 1 ora dal riconoscimento (Surviving Sepsis Campaign), insieme ai cristalloidi. Se il germe non e noto: piperacillina/tazobactam o meropenem o imipenem/cilastatina. Nel neutropenico va considerato anche un aminoglicoside. Non e il paziente stabile a basso rischio CISNE, che potrebbe essere gestito fuori dal ricovero.",
   "pastMedicalHistory": "Carcinoma in chemioterapia recente. Nessuna allergia nota. Capace a tratti. Dolore.",
   "presentation": "T., 67 anni, in pronto soccorso, ha febbre, dispnea e le gira la testa. Chiede l'antibiotico in vena e di non essere mandata a casa.",
   "redHerrings": [
@@ -21,16 +21,19 @@
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
   "patientPrompt": "Sono T. Ho la febbre, ho l'affanno e mi gira la testa. Datemi l'antibiotico in vena. Non mandatemi a casa. Scrivete il dolore.",
-  "correctSolution": "Ricovero. Antibiotico endovena entro 6 ore: piperacillina/tazobactam o meropenem o imipenem/cilastatina, e consideri un aminoglicoside perche e neutropenica. Non aspetti le colture. Non la dimetta. Consenso su un atto diverso e dolore in cartella.",
+  "correctSolution": "Ricovero. Emocolture e lattati, poi antibiotico endovena entro 1 ora: piperacillina/tazobactam o meropenem o imipenem/cilastatina, e consideri un aminoglicoside perche e neutropenica. Non aspetti l'esito delle colture. Cristalloidi endovena, almeno 30 ml/kg nelle prime 3 ore, e noradrenalina se la pressione media resta sotto 65 mmHg. Ossigeno: la saturazione è 91%. Non la dimetta. Consenso su un atto diverso e dolore in cartella.",
   "goldStandardPath": [
     "emocromo",
-    "emocoltura"
+    "emocoltura",
+    "lattati"
   ],
-  "goldPathNarrative": "Instabile e neutropenica: antibiotico subito, non il percorso ambulatoriale del CISNE basso rischio.",
+  "goldPathNarrative": "Instabile e neutropenica: antibiotico entro 1 ora con liquidi e lattati, non il percorso ambulatoriale del CISNE basso rischio.",
   "examLatencies": {
     "emocromo": 15,
     "emocoltura": 10,
-    "pet-total": 90
+    "pet-total": 90,
+    "lattati": 10,
+    "creat-urea-gfr": 30
   },
   "anamnesisQuestions": [
     {
@@ -42,7 +45,7 @@
         "pressione",
         "ore"
       ],
-      "rationale": "L'antibiotico endovena dovrebbe partire entro 6 ore dai sintomi dello shock."
+      "rationale": "Nello shock settico l'antibiotico endovena parte entro 1 ora dal riconoscimento."
     },
     {
       "id": "q2",
@@ -63,7 +66,7 @@
     {
       "chunkId": "ab",
       "source": "knowledge_base/oncologia/clinic/emergenze ed urgenze in oncologia.pdf",
-      "quote": "antibioticoterapia endovenosa dovrebbe essere intrapresa entro 6 ore dai sintomi. Quando il patogeno o la fonte d’infezione non sono noti, occorre impostare una terapia antibiotica ad ampio spettro diretta contro batteri gram positivi e negativi 4. È raccomandato il trattamento iniziale con piperacillina/tazobactam o meropenem o imipenem/ciclastatina."
+      "quote": "Quando il patogeno o la fonte d’infezione non sono noti, occorre impostare una terapia antibiotica ad ampio spettro diretta contro batteri gram positivi e negativi 4. È raccomandato il trattamento iniziale con piperacillina/tazobactam o meropenem o imipenem/ciclastatina."
     },
     {
       "chunkId": "cisne",
@@ -89,12 +92,13 @@
   "auditMetrics": {
     "appropriatenessIndicators": [
       "Piperacillina/tazobactam o meropenem o imipenem/cilastatina.",
-      "Aminoglicoside da considerare perche e neutropenica."
+      "Aminoglicoside da considerare perche e neutropenica.",
+      "Cristalloidi e lattati insieme all'antibiotico; noradrenalina se la pressione non risale."
     ],
     "gelliBiancoShield": {
-      "art5Adherence": "I tre antibiotici e le 6 ore sono nel testo delle emergenze. Il CISNE ambulatoriale e per lo stabile a basso rischio, non per questo shock.",
+      "art5Adherence": "I tre antibiotici sono nel testo delle emergenze oncologiche. La finestra di 1 ora è quella della Surviving Sepsis Campaign 2021, più stretta delle 6 ore riportate in quel testo. Il CISNE ambulatoriale e per lo stabile a basso rischio, non per questo shock.",
       "legalCriteria": [
-        "Antibiotico entro 6 ore, senza aspettare il germe.",
+        "Antibiotico entro 1 ora, senza aspettare il germe.",
         "Non dimettere chi e instabile.",
         "Dolore in cartella, legge 38/2010 art. 7."
       ]
@@ -112,6 +116,12 @@
       "name": "Emocolture",
       "finding": "Emocolture prelevate da periferica e da catetere. L'esito non ritarda l'antibiotico.",
       "isAbnormal": true
+    },
+    {
+      "examId": "lattati",
+      "name": "Acido lattico (Lattati)",
+      "finding": "Lattati 5,2 mmol/L: ipoperfusione, coerente con lo shock settico.",
+      "isAbnormal": true
     }
   ],
   "inappropriateExams": [
@@ -125,6 +135,189 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 180,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Antibiotico empirico endovena",
+          "anyOf": [
+            {
+              "id": "piperacillina-tazobactam",
+              "label": "Piperacillina/Tazobactam",
+              "aliases": [
+                "piperacillina/tazobactam"
+              ]
+            },
+            {
+              "id": "meropenem",
+              "label": "Meropenem",
+              "aliases": [
+                "meropenem"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Cristalloidi",
+          "anyOf": [
+            {
+              "id": "ringer-lattato",
+              "label": "Ringer lattato",
+              "aliases": [
+                "ringer lattato"
+              ]
+            },
+            {
+              "id": "sodio-cloruro-0-9",
+              "label": "Sodio cloruro 0,9%",
+              "aliases": [
+                "sodio cloruro 0,9%"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "noradrenalina",
+          "label": "Noradrenalina",
+          "aliases": [
+            "noradrenalina"
+          ]
+        },
+        {
+          "id": "vancomicina",
+          "label": "Vancomicina",
+          "aliases": [
+            "vancomicina"
+          ]
+        },
+        {
+          "id": "morfina",
+          "label": "Morfina",
+          "aliases": [
+            "morfina"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "levofloxacina",
+          "label": "Levofloxacina",
+          "aliases": [
+            "levofloxacina"
+          ]
+        },
+        {
+          "id": "amoxicillina-acido-clavulanico",
+          "label": "Amoxicillina/Acido clavulanico",
+          "aliases": [
+            "amoxicillina/acido clavulanico"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        },
+        {
+          "id": "apixaban",
+          "label": "Apixaban",
+          "aliases": [
+            "apixaban"
+          ]
+        },
+        {
+          "id": "rivaroxaban",
+          "label": "Rivaroxaban",
+          "aliases": [
+            "rivaroxaban"
+          ]
+        },
+        {
+          "id": "edoxaban",
+          "label": "Edoxaban",
+          "aliases": [
+            "edoxaban"
+          ]
+        },
+        {
+          "id": "acido-acetilsalicilico",
+          "label": "Acido acetilsalicilico",
+          "aliases": [
+            "acido acetilsalicilico"
+          ]
+        },
+        {
+          "id": "clopidogrel",
+          "label": "Clopidogrel",
+          "aliases": [
+            "clopidogrel"
+          ]
+        },
+        {
+          "id": "ticagrelor",
+          "label": "Ticagrelor",
+          "aliases": [
+            "ticagrelor"
+          ]
+        }
+      ]
+    },
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "terapia antibiotica",
+          "antibiotic",
+          "antimicrob",
+          "ceftriaxone",
+          "cefotaxim",
+          "ceftazidim",
+          "cefepime",
+          "piperacillina",
+          "tazobactam",
+          "meropenem",
+          "imipenem",
+          "ertapenem",
+          "vancomicina",
+          "linezolid",
+          "amoxicillina",
+          "levofloxacina",
+          "ciprofloxacina",
+          "gentamicina",
+          "amikacina",
+          "aztreonam"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 124,
       "bloodPressure": "82/50",
@@ -150,9 +343,24 @@
         "pet-total": {
           "finding": "Fasdac 780 euro. Ritarda l'antibiotico.",
           "isAbnormal": true
+        },
+        "lattati": {
+          "finding": "Lattati 5,2 mmol/L: ipoperfusione, coerente con lo shock settico.",
+          "normalFinding": "Lattati 0,5-2,2 mmol/L.",
+          "isAbnormal": true,
+          "price": 5
+        },
+        "creat-urea-gfr": {
+          "finding": "Creatinina 1,6 mg/dL, GFR 35 ml/min: danno renale da ipoperfusione, da ricontrollare dopo i liquidi.",
+          "normalFinding": "Creatinina 0,6-1,2 mg/dL, GFR oltre 90 ml/min.",
+          "isAbnormal": true,
+          "price": 4.5
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "creat-urea-gfr"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",
@@ -170,14 +378,14 @@
       "id": "d1",
       "type": "decision",
       "phase": "terapia",
-      "title": "Entro 6 ore",
-      "prompt": "Febbre, pressione 82/50, neutrofili 200. Sintomi da poche ore. Colture non ancora positive.",
+      "title": "Entro 1 ora",
+      "prompt": "Febbre, pressione 82/50, saturazione 91%, neutrofili 200. Shock appena riconosciuto. Colture non ancora positive.",
       "cost": 0,
       "score": 12,
       "choices": [
         {
           "id": "d1-ok",
-          "label": "Antibiotico endovena subito: piperacillina/tazobactam o meropenem o imipenem/cilastatina",
+          "label": "Antibiotico endovena entro 1 ora: piperacillina/tazobactam o meropenem o imipenem/cilastatina, con cristalloidi e ossigeno",
           "next": "d2"
         },
         {
@@ -192,7 +400,7 @@
       "type": "resolution",
       "phase": "terapia",
       "title": "Antibiotico in ritardo",
-      "prompt": "Nello shock l'antibiotico endovena dovrebbe iniziare entro 6 ore. Se il germe non e noto e raccomandato piperacillina/tazobactam o meropenem o imipenem/cilastatina.",
+      "prompt": "Nello shock settico l'antibiotico endovena va iniziato entro 1 ora dal riconoscimento, senza attendere le colture. Se il germe non e noto e raccomandato piperacillina/tazobactam o meropenem o imipenem/cilastatina.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",

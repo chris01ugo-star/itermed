@@ -12,7 +12,7 @@
   "setting": "AMBULATORIO",
   "guidelineRef": "tumore rene.pdf; legge 22-17.pdf; Legge 38/2010; Fasdac 2025",
   "diagnosis": "In prima linea del renale metastatico le combinazioni ammesse a rimborso AIFA nel testo sono pembrolizumab piu axitinib, nivolumab piu cabozantinib e pembrolizumab piu lenvatinib per tutte le categorie IMDC. Nivolumab piu ipilimumab e limitato al rischio intermedio-sfavorevole. Il caso e favorevole: quella coppia non e la sua indicazione rimborsata.",
-  "pastMedicalHistory": "Nefrectomia. Nessuna terapia sistemica. Ipertensione lieve. Capace. Dolore al fianco.",
+  "pastMedicalHistory": "Nefrectomia: istologia già refertata, carcinoma renale a cellule chiare. Nessuna terapia sistemica. Ipertensione lieve. Capace. Dolore al fianco.",
   "presentation": "Metastasi polmonari. IMDC favorevole gia calcolato in cartella. Chiede 'la doppia immunoterapia' letta online.",
   "redHerrings": [
     "Nivolumab piu ipilimumab anche se il rischio e favorevole.",
@@ -23,14 +23,14 @@
   "patientPrompt": "Sono S. Voglio il farmaco che si puo usare nel mio rischio, non una coppia fuori indicazione. Il dolore al fianco va scritto. Rifiuto la PET di oggi.",
   "correctSolution": "IMDC favorevole: una combinazione rimborsata per tutte le categorie (pembrolizumab-axitinib, nivolumab-cabozantinib o pembrolizumab-lenvatinib). Non nivolumab-ipilimumab. Consenso e dolore in cartella. Niente PET al posto della scelta.",
   "goldStandardPath": [
-    "istologia",
-    "imdc"
+    "anamnesi-imdc"
   ],
   "goldPathNarrative": "La prima linea sta nel perimetro di rimborso scritto per la categoria IMDC. Il favorevole non riceve nivolumab piu ipilimumab.",
   "examLatencies": {
-    "istologia": 15,
-    "imdc": 10,
-    "pet-total": 80
+    "pet-total": 80,
+    "biopsia": 90,
+    "emocromo": 10,
+    "anamnesi-imdc": 10
   },
   "anamnesisQuestions": [
     {
@@ -102,15 +102,9 @@
   },
   "mandatoryExams": [
     {
-      "examId": "istologia",
-      "name": "Istologia",
-      "finding": "Carcinoma renale metastatico a cellule chiare.",
-      "isAbnormal": true
-    },
-    {
-      "examId": "imdc",
-      "name": "IMDC",
-      "finding": "Categoria favorevole. Decide quale combinazione rimborsata si puo proporre.",
+      "examId": "anamnesi-imdc",
+      "name": "Categoria IMDC",
+      "finding": "Favorevole, già calcolata in cartella. Decide quale combinazione rimborsata si può proporre.",
       "isAbnormal": true
     }
   ],
@@ -122,9 +116,78 @@
       "isAbnormal": true,
       "priceEuro": 780,
       "wasteRationale": "Tariffa non richiesta per scegliere la combinazione."
+    },
+    {
+      "examId": "biopsia",
+      "name": "Nuova biopsia",
+      "finding": "Conferma il carcinoma renale a cellule chiare già refertato dopo la nefrectomia.",
+      "isAbnormal": true,
+      "priceEuro": 180,
+      "wasteRationale": "L'istologia è già refertata: un nuovo prelievo è invasivo e non cambia la scelta di oggi."
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 100,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "morfina",
+          "label": "Morfina",
+          "aliases": [
+            "morfina"
+          ]
+        },
+        {
+          "id": "fentanil",
+          "label": "Fentanil",
+          "aliases": [
+            "fentanil"
+          ]
+        },
+        {
+          "id": "tramadolo",
+          "label": "Tramadolo",
+          "aliases": [
+            "tramadolo"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "128/76",
@@ -139,20 +202,31 @@
     },
     "advancedExams": {
       "values": {
-        "istologia": {
-          "finding": "Carcinoma renale metastatico a cellule chiare.",
-          "isAbnormal": true
-        },
-        "imdc": {
-          "finding": "Categoria favorevole. Decide quale combinazione rimborsata si puo proporre.",
-          "isAbnormal": true
-        },
         "pet-total": {
           "finding": "Fasdac 780 euro. Non cambia il limite IMDC gia noto.",
           "isAbnormal": true
+        },
+        "biopsia": {
+          "finding": "Conferma il carcinoma renale a cellule chiare già refertato dopo la nefrectomia.",
+          "normalFinding": "Tessuto privo di cellule neoplastiche.",
+          "isAbnormal": true,
+          "price": 180
+        },
+        "emocromo": {
+          "finding": "Hb 14,2 g/dL, neutrofili 4.600/mmc, piastrine 262.000/mmc. Coerente con la categoria IMDC già calcolata.",
+          "normalFinding": "Hb 13-17 g/dL, neutrofili 2.000-7.500/mmc, piastrine 150.000-400.000/mmc.",
+          "isAbnormal": false,
+          "price": 4.8
+        },
+        "anamnesi-imdc": {
+          "finding": "Favorevole, già calcolata in cartella. Decide quale combinazione rimborsata si può proporre.",
+          "isAbnormal": true
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "emocromo"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

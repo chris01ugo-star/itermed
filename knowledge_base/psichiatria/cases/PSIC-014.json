@@ -1,37 +1,37 @@
 {
   "id": "PSIC-014",
   "code": "PSIC-014",
-  "title": "SAD PERSONS da 5 a 6: ricovero fortemente considerato, secondo il follow-up",
-  "description": "Uomo di 50 anni, depresso, solo, tentativo pregresso, alcol: sei punti. Il follow-up di domani e' incerto.",
+  "title": "SAD PERSONS 7: ricovero e protezione, prima proposto e spiegato",
+  "description": "Uomo di 52 anni, depresso, separato, solo, tentativo pregresso, alcol: sette punti. Vuole andare a casa e il follow-up di domani e' incerto.",
   "difficulty": "HARD",
   "specialty": "psichiatria",
   "specialtyLabel": "Psichiatria",
-  "condition": "SAD PERSONS 5-6 con follow-up non affidabile",
+  "condition": "SAD PERSONS 7 con rifiuto iniziale del ricovero e follow-up non affidabile",
   "frequencyCategory": "HIGH",
   "matrixDifficulty": "ADVANCED",
   "setting": "PRONTO_SOCCORSO",
   "guidelineRef": "SAD PERSONS; L.833/1978 art. 34",
-  "diagnosis": "Sei punti: considerare fortemente il ricovero, in dipendenza della fiducia nel follow-up. Se nessuno lo riporta e lui non ha un controllo certo, il ricovero va fortemente considerato. Se accetta di restare, e' volontario, non TSO.",
-  "pastMedicalHistory": "Uomo, 52 anni, depressione, separato, tentativo due anni fa, alcol quotidiano. Niente piano organizzato oggi, pensiero integro, un vicino non affidabile. Totale 6.",
-  "presentation": "Vuole andare a casa. Il vicino 'forse passa'. Nessun CSM prenotato. Rifiuta il ricovero ma non c'e' un follow-up credibile.",
+  "diagnosis": "Sette punti: uomo, oltre 44 anni, depressione, tentativo pregresso, alcol, nessun sostegno affidabile, separato. La fascia 7-10 indica il ricovero. La scala è un promemoria: le linee guida NICE dicono di non usarla per predire il suicidio né per decidere chi dimettere. Anche la valutazione individuale porta li': tentativo, alcol e nessuna protezione a casa. Si propone il ricovero volontario. Se accetta di restare, e' volontario, non TSO.",
+  "pastMedicalHistory": "Uomo, 52 anni, depressione, separato, tentativo due anni fa, alcol quotidiano. Niente piano organizzato oggi, pensiero integro, un vicino non affidabile. Totale 7.",
+  "presentation": "Vuole andare a casa. Il vicino 'forse passa'. Nessun CSM prenotato. Rifiuta il ricovero ma non c'e' un follow-up credibile ne' qualcuno che resti con lui.",
   "redHerrings": [
     "Dimissione con un forse.",
     "TSO senza proporre prima il ricovero volontario spiegato."
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
-  "patientPrompt": "Sono S. Sei punti, mi hanno detto. Se non c'e' nessuno di sicuro, ditemi del ricovero. Se resto, non chiamatelo TSO.",
-  "correctSolution": "Strongly consider hospitalization perche' il follow-up non e' affidabile. Proporre il ricovero volontario e spiegarlo. Il TSO solo se, oltre al rifiuto, ci sono anche urgenza psichica e assenza di misure extraospedaliere: qui la scala chiede di considerare fortemente il ricovero, non di saltare i tre requisiti. Niente TC.",
+  "patientPrompt": "Sono S. Sette punti, mi hanno detto. Vorrei andare a casa, ma da me non c'e' nessuno. Spiegatemi il ricovero. Se resto, non chiamatelo TSO.",
+  "correctSolution": "Non dimettere. Valutazione clinica individuale: intenzione, piano, mezzi, alcol, protezioni. SAD PERSONS 7 come promemoria: fascia 7-10, ricovero. Protezione subito: osservazione, mezzi pericolosi lontani, non lasciarlo solo. Proporre il ricovero volontario e spiegarlo. Il TSO solo se, oltre al rifiuto, ci sono anche urgenza psichica e assenza di misure extraospedaliere: il punteggio non sostituisce i tre requisiti. Niente TC.",
   "goldStandardPath": [
-    "glicemia",
-    "emocromo"
+    "anamnesi-rischio-suicidario"
   ],
-  "goldPathNarrative": "5-6: strongly consider hospitalization, depending on confidence in the follow-up arrangement. Il follow-up qui non regge.",
+  "goldPathNarrative": "7-10: hospitalize or commit. In Italia si traduce in ricovero volontario proposto e spiegato, con protezione immediata; il TSO resta legato ai tre requisiti dell'art. 34.",
   "examLatencies": {
     "glicemia": 15,
     "emocromo": 15,
     "tc": 40,
-    "ecg": 15
+    "ecg": 15,
+    "anamnesi-rischio-suicidario": 15
   },
   "anamnesisQuestions": [
     {
@@ -43,7 +43,7 @@
         "forse",
         "no"
       ],
-      "rationale": "La fascia 5-6 dipende dalla fiducia in quel follow-up."
+      "rationale": "Senza un controllo certo ne' un sostegno, a casa non c'e' protezione."
     },
     {
       "id": "q2",
@@ -64,7 +64,7 @@
     {
       "chunkId": "s",
       "source": "knowledge_base/psichiatria/clinic/sadpersons.pdf",
-      "quote": "Total points 5 to 6: Strongly consider hospitalization, depending on confidence in the follow-up arrangement."
+      "quote": "Total points 7 to 10: Hospitalize or commit."
     },
     {
       "chunkId": "34",
@@ -84,33 +84,25 @@
   ],
   "auditMetrics": {
     "appropriatenessIndicators": [
-      "Ricovero fortemente considerato se il follow-up non e' credibile.",
-      "Non dimettere con un 'forse'.",
+      "Non dimettere: ricovero proposto e protezione immediata.",
+      "Il punteggio non sostituisce la valutazione individuale.",
       "Se accetta di restare, il ricovero e' volontario."
     ],
     "gelliBiancoShield": {
-      "art5Adherence": "Fascia 5-6 della SAD PERSONS. Il TSO resta l'art. 34.",
+      "art5Adherence": "Fascia 7-10 della SAD PERSONS, letta insieme alla valutazione individuale. Il TSO resta l'art. 34.",
       "legalCriteria": [
-        "Ricovero fortemente considerato se il follow-up non e' credibile.",
-        "Non dimettere con un 'forse'.",
+        "Non dimettere: ricovero proposto e protezione immediata.",
+        "Il punteggio non sostituisce la valutazione individuale.",
         "Se accetta di restare, il ricovero e' volontario."
       ]
     }
   },
   "mandatoryExams": [
     {
-      "examId": "glicemia",
-      "name": "Glucosio a digiuno",
-      "finding": "Glicemia 99 mg/dL.",
-      "isAbnormal": false,
-      "priceEuro": 2.0
-    },
-    {
-      "examId": "emocromo",
-      "name": "Emocromo",
-      "finding": "Hb 13,7 g/dL, leucociti 8.100/mmc, MCV 96 fL, piastrine 190.000/mmc.",
-      "isAbnormal": false,
-      "priceEuro": 4.0
+      "examId": "anamnesi-rischio-suicidario",
+      "name": "Valutazione clinica individuale del rischio",
+      "finding": "Umore depresso e disperazione, idee di morte senza piano organizzato. Tentativo due anni fa, alcol ogni giorno, vive solo. Rifiuta il ricovero e non ha un controllo fissato.",
+      "isAbnormal": true
     }
   ],
   "inappropriateExams": [
@@ -125,6 +117,23 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 100,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "tiamina",
+          "label": "Tiamina",
+          "aliases": [
+            "tiamina"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "128/78",
@@ -140,22 +149,30 @@
           "finding": "Glicemia 99 mg/dL.",
           "normalFinding": "Glicemia a digiuno 70-99 mg/dL.",
           "isAbnormal": false,
-          "price": 2.0
+          "price": 2.1
         },
         "emocromo": {
           "finding": "Hb 13,7 g/dL, leucociti 8.100/mmc, MCV 96 fL, piastrine 190.000/mmc.",
           "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
           "isAbnormal": false,
-          "price": 4.0
+          "price": 4.8
         },
         "tc": {
           "finding": "TC cranio senza emorragia. Il rischio è clinico, non radiologico.",
           "normalFinding": "TC del torace senza noduli, infiltrati o versamento.",
           "isAbnormal": false,
           "price": 86.1
+        },
+        "anamnesi-rischio-suicidario": {
+          "finding": "Umore depresso e disperazione, idee di morte senza piano organizzato. Tentativo due anni fa, alcol ogni giorno, vive solo. Rifiuta il ricovero e non ha un controllo fissato.",
+          "isAbnormal": true
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "glicemia",
+      "emocromo"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",
@@ -173,14 +190,14 @@
       "id": "d1",
       "type": "decision",
       "phase": "anamnesi",
-      "title": "Sei punti e follow-up incerto",
-      "prompt": "Tentativo, alcol, depressione, solo, uomo, sopra i 44. Il vicino e' un forse.",
+      "title": "Sette punti, nessuna protezione a casa",
+      "prompt": "Uomo, sopra i 44, depressione, tentativo, alcol, separato, nessun sostegno: il vicino e' un forse.",
       "cost": 0,
       "score": 12,
       "choices": [
         {
           "id": "d1-ok",
-          "label": "Consideri fortemente il ricovero: non c'e' fiducia nel follow-up",
+          "label": "Non lo dimetta: proponga il ricovero e lo protegga da subito",
           "next": "d2"
         },
         {
@@ -194,8 +211,8 @@
       "id": "res-d1",
       "type": "resolution",
       "phase": "anamnesi",
-      "title": "Follow-up finto",
-      "prompt": "Strongly consider hospitalization, depending on confidence in the follow-up arrangement.",
+      "title": "Dimissione senza protezione",
+      "prompt": "Total points 7 to 10: Hospitalize or commit.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",
@@ -249,7 +266,7 @@
         },
         {
           "id": "d3-bad",
-          "label": "TSO solo perche' il punteggio e' 6",
+          "label": "TSO solo perche' il punteggio e' 7",
           "next": "res-d3"
         }
       ]
@@ -269,19 +286,19 @@
       "id": "d4",
       "type": "decision",
       "phase": "follow-up",
-      "title": "Se il follow-up diventa solido",
-      "prompt": "La sorella arriva e garantisce CSM domattina, e lui accetta.",
+      "title": "Se arriva un familiare",
+      "prompt": "La sorella arriva e garantisce il CSM domattina. Lui resta depresso, ha bevuto e non cambia idea sul rischio.",
       "cost": 0,
       "score": 12,
       "choices": [
         {
           "id": "d4-ok",
-          "label": "Allora la fiducia nel follow-up cambia la decisione della fascia, che dipende da quella fiducia",
+          "label": "Rivaluti con loro. Il sostegno conta, ma il ricovero resta la prima proposta",
           "next": "d5"
         },
         {
           "id": "d4-bad",
-          "label": "Lo ricoveri coatto lo stesso",
+          "label": "Lo dimetta subito perche' ora c'e' la sorella",
           "next": "res-d4"
         }
       ]
@@ -290,8 +307,8 @@
       "id": "res-d4",
       "type": "resolution",
       "phase": "follow-up",
-      "title": "Follow-up ignorato",
-      "prompt": "Strongly consider hospitalization, depending on confidence in the follow-up arrangement.",
+      "title": "Rischio affidato alla sorella",
+      "prompt": "Un familiare presente e' una protezione, ma non cancella tentativo, alcol e depressione. La decisione segue la valutazione clinica, non la sola presenza di un accompagnatore.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",
@@ -333,19 +350,19 @@
       "id": "d6",
       "type": "decision",
       "phase": "terapia",
-      "title": "Non il commit dei 7-10",
-      "prompt": "Sei non e' otto.",
+      "title": "Il numero non decide da solo",
+      "prompt": "Un collega legge 'hospitalize or commit' e vuole decidere con la sola scala.",
       "cost": 0,
       "score": 12,
       "choices": [
         {
           "id": "d6-ok",
-          "label": "Non usi la riga hospitalize or commit come se fosse gia' obbligo",
+          "label": "Usi la scala come promemoria e valuti la persona: intenzione, piano, mezzi, alcol, protezioni",
           "next": "d7"
         },
         {
           "id": "d6-bad",
-          "label": "Commit automatico",
+          "label": "Commit automatico: basta il 7",
           "next": "res-d6"
         }
       ]
@@ -354,8 +371,8 @@
       "id": "res-d6",
       "type": "resolution",
       "phase": "terapia",
-      "title": "Fascia confusa",
-      "prompt": "Total points 7 to 10: Hospitalize or commit. This score is 5 to 6.",
+      "title": "Scala usata come sentenza",
+      "prompt": "La scala è un promemoria: le linee guida NICE dicono di non usarla per predire il suicidio né per decidere chi dimettere. In Italia il ricovero senza consenso richiede i tre requisiti dell'art. 34.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",
@@ -398,7 +415,7 @@
       "type": "decision",
       "phase": "anamnesi",
       "title": "Contare bene l'alcol e il tentativo",
-      "prompt": "Qualcuno non conta il tentativo e lo porta a 5 o meno per dimetterlo.",
+      "prompt": "Qualcuno non conta il tentativo e l'alcol e lo porta a 5 per dimetterlo.",
       "cost": 0,
       "score": 12,
       "choices": [

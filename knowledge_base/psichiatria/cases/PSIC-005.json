@@ -134,6 +134,58 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 130,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Antipsicotico di seconda generazione",
+          "anyOf": [
+            {
+              "id": "quetiapina",
+              "label": "Quetiapina",
+              "aliases": [
+                "quetiapina"
+              ]
+            },
+            {
+              "id": "olanzapina",
+              "label": "Olanzapina",
+              "aliases": [
+                "olanzapina"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "risperidone",
+          "label": "Risperidone",
+          "aliases": [
+            "risperidone"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "aloperidolo",
+          "label": "Aloperidolo",
+          "aliases": [
+            "aloperidolo"
+          ]
+        },
+        {
+          "id": "metoclopramide",
+          "label": "Metoclopramide",
+          "aliases": [
+            "metoclopramide"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "128/78",

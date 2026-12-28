@@ -11,7 +11,7 @@
   "matrixDifficulty": "ADVANCED",
   "setting": "PRONTO_SOCCORSO",
   "guidelineRef": "SAD PERSONS; L.833/1978; L.219/2017",
-  "diagnosis": "Punteggio 4: follow-up stretto e considerare il ricovero. Non e' la dimissione semplice dei 0-2 e non e' il commit dei 7-10. Il TSO non scatta se accetta il ricovero volontario o un follow-up fattibile.",
+  "diagnosis": "Punteggio 4: follow-up stretto e considerare il ricovero. Non e' la dimissione semplice dei 0-2 e non e' il commit dei 7-10. Il TSO non scatta se accetta il ricovero volontario o un follow-up fattibile. La scala è un promemoria: le linee guida NICE dicono di non usarla per predire il suicidio né per decidere chi dimettere. Il ricovero si considera sulla valutazione individuale.",
   "pastMedicalHistory": "Uomo, 50 anni, depressione, separato, sostegno di un fratello che lo accompagna. Niente piano, niente tentativo, niente alcol, pensiero integro, niente malattia grave. Totale 4.",
   "presentation": "Triste, idee di morte senza piano. Il fratello puo' riportarlo domani. Un medico vuole il TSO, un altro la dimissione secca.",
   "redHerrings": [
@@ -21,17 +21,17 @@
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
   "patientPrompt": "Sono L. Sono giu'. Posso tornare domani con mio fratello. Non il TSO se accetto di farmi vedere.",
-  "correctSolution": "SAD PERSONS 4: close follow-up e considerare il ricovero. Se il fratello garantisce il ritorno, il follow-up c'e'. Non il TSO se accetta. Non la dimissione nuda. Niente TC.",
+  "correctSolution": "Valutazione clinica individuale: intenzione, piano, mezzi, protezioni. SAD PERSONS 4 come promemoria: close follow-up e considerare il ricovero. Se il fratello garantisce il ritorno, il follow-up c'e'. Non il TSO se accetta. Non la dimissione nuda. Niente TC.",
   "goldStandardPath": [
-    "glicemia",
-    "emocromo"
+    "anamnesi-rischio-suicidario"
   ],
-  "goldPathNarrative": "3-4: close follow-up; consider hospitalization. Il TSO ospedaliero resta legato ai tre requisiti, non al punteggio da solo.",
+  "goldPathNarrative": "Prima la valutazione individuale. 3-4: close follow-up; consider hospitalization. Il TSO ospedaliero resta legato ai tre requisiti, non al punteggio da solo.",
   "examLatencies": {
     "glicemia": 15,
     "emocromo": 15,
     "tc": 40,
-    "ecg": 15
+    "ecg": 15,
+    "anamnesi-rischio-suicidario": 15
   },
   "anamnesisQuestions": [
     {
@@ -84,14 +84,14 @@
   ],
   "auditMetrics": {
     "appropriatenessIndicators": [
-      "Follow-up stretto e ricovero da considerare.",
+      "Valutazione individuale, follow-up stretto e ricovero da considerare.",
       "Non la dimissione dei 0-2.",
       "Non il TSO se accetta le cure."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "SAD PERSONS 3-4 e art. 34. Non si mescolano le fasce.",
       "legalCriteria": [
-        "Follow-up stretto e ricovero da considerare.",
+        "Valutazione individuale, follow-up stretto e ricovero da considerare.",
         "Non la dimissione dei 0-2.",
         "Non il TSO se accetta le cure."
       ]
@@ -99,18 +99,10 @@
   },
   "mandatoryExams": [
     {
-      "examId": "glicemia",
-      "name": "Glucosio a digiuno",
-      "finding": "Glicemia 91 mg/dL.",
-      "isAbnormal": false,
-      "priceEuro": 2.0
-    },
-    {
-      "examId": "emocromo",
-      "name": "Emocromo",
-      "finding": "Hb 14,4 g/dL, leucociti 7.200/mmc, piastrine 220.000/mmc.",
-      "isAbnormal": false,
-      "priceEuro": 4.0
+      "examId": "anamnesi-rischio-suicidario",
+      "name": "Valutazione clinica individuale del rischio",
+      "finding": "Umore depresso, idee di morte senza intenzione né piano, nessun accesso a mezzi letali. Il fratello è affidabile e lo riporta domani.",
+      "isAbnormal": true
     }
   ],
   "inappropriateExams": [
@@ -125,6 +117,14 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 100,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "128/78",
@@ -140,22 +140,30 @@
           "finding": "Glicemia 91 mg/dL.",
           "normalFinding": "Glicemia a digiuno 70-99 mg/dL.",
           "isAbnormal": false,
-          "price": 2.0
+          "price": 2.1
         },
         "emocromo": {
           "finding": "Hb 14,4 g/dL, leucociti 7.200/mmc, piastrine 220.000/mmc.",
           "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
           "isAbnormal": false,
-          "price": 4.0
+          "price": 4.8
         },
         "tc": {
           "finding": "TC cranio senza lesioni acute. Non cambia il punteggio di rischio.",
           "normalFinding": "TC del torace senza noduli, infiltrati o versamento.",
           "isAbnormal": false,
           "price": 86.1
+        },
+        "anamnesi-rischio-suicidario": {
+          "finding": "Umore depresso, idee di morte senza intenzione né piano, nessun accesso a mezzi letali. Il fratello è affidabile e lo riporta domani.",
+          "isAbnormal": true
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "glicemia",
+      "emocromo"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",
@@ -180,7 +188,7 @@
       "choices": [
         {
           "id": "d1-ok",
-          "label": "Follow-up stretto e consideri il ricovero. Non lo tratti come uno 0-2",
+          "label": "Follow-up stretto e consideri il ricovero, dopo la valutazione individuale. Non lo tratti come uno 0-2",
           "next": "d2"
         },
         {
