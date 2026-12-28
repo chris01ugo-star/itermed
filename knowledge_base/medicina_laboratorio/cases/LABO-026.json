@@ -204,7 +204,7 @@
         },
         "pt-ptt-inr": {
           "finding": "INR 1,05, aPTT ratio 1,0: tempi normali, contro la CID.",
-          "normalFinding": "INR 0,8-1,2.",
+          "normalFinding": "INR 0,8-1,2, aPTT ratio 0,8-1,2.",
           "isAbnormal": false,
           "price": 8.5
         },
@@ -216,10 +216,12 @@
         },
         "striscio": {
           "finding": "Piastrinopenia severa confermata, nessun micro-coagulo. Numerosi schistociti, frammenti eritrocitari superiori al 2%.",
+          "normalFinding": "Schistociti assenti o sotto l'1%, piastrine adeguate.",
           "isAbnormal": true
         },
         "emocromo": {
           "finding": "Hb 7,2 g/dL, piastrine 18.000/mmc, leucociti 8.900/mmc. Delta check: ieri le piastrine erano 150.000/mmc.",
+          "normalFinding": "Hb 12-15 g/dL, piastrine 150.000-400.000/mmc, leucociti 4.000-10.000/mmc.",
           "isAbnormal": true
         }
       }

@@ -32,6 +32,8 @@
 
 ### Scelte discrezionali che toccano la trama
 
+Tutte confermate il 28 dicembre 2026.
+
 - **PSIC-014**: con 7 punti il caso cambia fascia. La fascia 5-6 non è più coperta da nessun caso. La trama resta diversa da PSIC-015: qui il paziente all'inizio rifiuta il ricovero. Il nodo della sorella ora chiede di rivalutare, non di dimettere.
 - **ONCO-002**: ho lasciato il colon destro e aggiunto la spiegazione. L'alternativa era spostare il primitivo a sinistra, che cambia la storia.
 - **PSIC-017**: ho aggiunto alla storia che nessuno ha comunicato il provvedimento al paziente e che il giudice non lo ha sentito, per rendere valutabili le nuove garanzie.
@@ -51,7 +53,7 @@
 | Glicemia ed emocromo non chiesti dal copione | PSIC-012, 013, 014, 015, 017, 018 | Facoltativi; obbligatorio il colloquio (rischio, tempi del TSO, capacità) |
 | Comandi condivisi: TSH, vitamina D, anti-tireoglobulina | LABO-009, 012, 015, 019, 021 | Non correggibili qui: lista D |
 
-I referti nuovi sono scritti da me, coerenti con i parametri del caso: **da confermare**.
+I referti nuovi sono scritti da me. Ricontrollati per unità, range e compatibilità col quadro (GFR con CKD-EPI 2021): corretti ONCO-019 (potassio 5,2 descritto come sopra il limite, range dell'urea), GFR in ONCO-019, ONCO-020 e PSIC-022, frequenza dell'ECG in PSIC-024, range mancanti in LABO-026.
 
 **Voci «da evitare» che non sono ordinabili**, quindi la trappola non può scattare: SPET in ONCO-011 e 012, PET cerebrale in ONCO-015, e l'errore economico in LABO-002, 005, 014, 017, 018, 019, 020, 022, 024, 026.
 

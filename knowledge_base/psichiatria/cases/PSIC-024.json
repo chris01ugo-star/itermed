@@ -233,7 +233,7 @@
           "price": 86.1
         },
         "ecg": {
-          "finding": "Ritmo sinusale 82/min, QTc 432 ms.",
+          "finding": "Ritmo sinusale 88/min, QTc 432 ms.",
           "normalFinding": "Ritmo sinusale, QTc sotto 460 ms.",
           "isAbnormal": false,
           "price": 15

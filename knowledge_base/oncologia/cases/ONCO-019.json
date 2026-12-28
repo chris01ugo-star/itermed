@@ -132,13 +132,13 @@
     {
       "examId": "elettroliti",
       "name": "Elettroliti sierici (Na, K, Ca, Mg, Cl, P)",
-      "finding": "Potassio 5,2 mmol/L, calcio 8,8 mg/dL, sodio 141 mmol/L. Potassio al limite alto prima della chemio.",
+      "finding": "Potassio 5,2 mmol/L, calcio 8,8 mg/dL, sodio 141 mmol/L. Potassio già sopra il limite prima della chemio.",
       "isAbnormal": true
     },
     {
       "examId": "creat-urea-gfr",
       "name": "Creatinina e Urea (Azotemia) con stima GFR",
-      "finding": "Creatinina 1,5 mg/dL, urea 68 mg/dL, GFR 64 ml/min: disidratazione.",
+      "finding": "Creatinina 1,5 mg/dL, urea 68 mg/dL, GFR 65 ml/min: disidratazione.",
       "isAbnormal": true
     }
   ],
@@ -319,14 +319,14 @@
           "isAbnormal": true
         },
         "elettroliti": {
-          "finding": "Potassio 5,2 mmol/L, calcio 8,8 mg/dL, sodio 141 mmol/L. Potassio al limite alto prima della chemio.",
+          "finding": "Potassio 5,2 mmol/L, calcio 8,8 mg/dL, sodio 141 mmol/L. Potassio già sopra il limite prima della chemio.",
           "normalFinding": "Na 135-145, K 3,5-5,0 mmol/L, calcio 8,5-10,5 mg/dL.",
           "isAbnormal": true,
           "price": 6.5
         },
         "creat-urea-gfr": {
-          "finding": "Creatinina 1,5 mg/dL, urea 68 mg/dL, GFR 64 ml/min: disidratazione.",
-          "normalFinding": "Creatinina 0,6-1,2 mg/dL, GFR oltre 90 ml/min.",
+          "finding": "Creatinina 1,5 mg/dL, urea 68 mg/dL, GFR 65 ml/min: disidratazione.",
+          "normalFinding": "Creatinina 0,6-1,2 mg/dL, urea 10-50 mg/dL, GFR oltre 90 ml/min.",
           "isAbnormal": true,
           "price": 4.5
         }

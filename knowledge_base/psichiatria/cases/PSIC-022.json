@@ -282,7 +282,7 @@
           "price": 6.5
         },
         "creat-urea-gfr": {
-          "finding": "Creatinina 1,4 mg/dL, GFR 60 ml/min: da seguire per la rabdomiolisi.",
+          "finding": "Creatinina 1,4 mg/dL, GFR 64 ml/min: da seguire per la rabdomiolisi.",
           "normalFinding": "Creatinina 0,6-1,2 mg/dL, GFR oltre 90 ml/min.",
           "isAbnormal": true,
           "price": 4.5

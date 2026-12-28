@@ -351,7 +351,7 @@
           "price": 5
         },
         "creat-urea-gfr": {
-          "finding": "Creatinina 1,6 mg/dL, GFR 34 ml/min: danno renale da ipoperfusione, da ricontrollare dopo i liquidi.",
+          "finding": "Creatinina 1,6 mg/dL, GFR 35 ml/min: danno renale da ipoperfusione, da ricontrollare dopo i liquidi.",
           "normalFinding": "Creatinina 0,6-1,2 mg/dL, GFR oltre 90 ml/min.",
           "isAbnormal": true,
           "price": 4.5
