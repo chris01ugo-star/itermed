@@ -24,13 +24,15 @@
   "correctSolution": "Il collare resta. Sopra i 65 anni l'immobilizzazione e obbligatoria nella Canadian, anche senza dolore e anche se e sceso dall'auto. Non applichi la rotazione di 45 gradi al posto di quel fattore. Non gli fai una risonanza lombare: non c'entra e non toglie l'obbligo.",
   "goldStandardPath": [
     "eta",
-    "collo"
+    "collo",
+    "immobilizzazione-spinale"
   ],
   "goldPathNarrative": "Leggi l'eta prima del resto. Il collare resta. Non la risonanza.",
   "examLatencies": {
     "eta": 1,
     "collo": 2,
-    "rmn-lombare": 40
+    "rmn-lombare": 40,
+    "immobilizzazione-spinale": 5
   },
   "anamnesisQuestions": [
     {
@@ -180,25 +182,15 @@
         "rmn-lombare": {
           "finding": "Non e nella regola cervicale e non toglie l'obbligo del collare.",
           "isAbnormal": false
+        },
+        "immobilizzazione-spinale": {
+          "finding": "Collare e immobilizzazione mantenuti.",
+          "isAbnormal": false
         }
       }
     },
     "therapyMatrix": {
-      "indicated": [
-        {
-          "label": "Immobilizzazione mantenuta",
-          "anyOf": [
-            {
-              "id": "collare",
-              "label": "Collare",
-              "aliases": [
-                "collare",
-                "immobilizzazione"
-              ]
-            }
-          ]
-        }
-      ],
+      "indicated": [],
       "contraindicated": [
         {
           "id": "togliere",

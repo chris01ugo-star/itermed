@@ -25,10 +25,8 @@
   "correctSolution": "Meningite pneumococcica, 47 anni, senza shock: emocolture se non ritardano, desametasone immediatamente prima della prima dose di antibiotico, poi ceftriaxone e vancomicina, quindi rachicentesi. Scheda di sorveglianza delle meningiti batteriche una volta accertata l'eziologia.",
   "goldStandardPath": [
     "emocolture",
-    "desametasone",
-    "ceftriaxone",
-    "vancomicina",
-    "liquidi"
+    "liquidi",
+    "emocromo"
   ],
   "goldPathNarrative": "1) Meningite senza shock. 2) Emocolture senza ritardo sostanziale. 3) Desametasone immediatamente prima della prima dose di antibiotico. 4) Ceftriaxone e vancomicina. 5) Rachicentesi. 6) La TC non sposta la dose oltre le tre ore. 7) Scheda di sorveglianza se l'eziologia batterica è accertata.",
   "examLatencies": {

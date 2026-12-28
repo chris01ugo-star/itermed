@@ -5,6 +5,8 @@
  */
 import type { ClinicalCase } from "@/lib/data/cases/types";
 import { getCaseById } from "@/lib/data/cases/registry";
+import { dialogueActionIds } from "@/lib/exam-aliases";
+import { isEmergencyProcedure } from "@/lib/simulator/emergency-commands";
 import { flattenCatalogExams } from "@/lib/exam-catalog-structure";
 import { EXAM_DEFAULT_VALUES } from "@/lib/exam-default-values";
 import {
@@ -144,7 +146,7 @@ export async function simulateProfile(
   }));
   const prescriptions = profile.drugs.map(prescription);
   const milestones = sessionMilestones(profile);
-  const executed = [...profile.exams, ...profile.maneuvers];
+  const executed = [...profile.exams, ...profile.maneuvers, ...dialogueActionIds(chatHistory)];
   const communication = resolveCommunicationProfile(clinicalCase);
   const consent = assessInformedConsent({ milestones, executedExamIds: executed, communication });
   if (consent.status === "VALID") executed.push(...CONSENT_ACTION_IDS);
@@ -213,7 +215,7 @@ export async function simulateProfile(
     diagnosisLevel,
     communication,
     consent,
-    physicalExamCount: profile.maneuvers.length,
+    physicalExamCount: profile.maneuvers.filter((id) => !isEmergencyProcedure(id)).length,
     failedDiagnosisAttempts: profile.failedAttempts ?? 0,
     finalStress: stress,
     clinicalAuditScore: profile.clinicalAudit,

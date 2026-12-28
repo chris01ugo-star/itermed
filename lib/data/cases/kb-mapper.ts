@@ -118,6 +118,22 @@ function toInappropriateExam(
   };
 }
 
+type AuthoredValues = NonNullable<NonNullable<KnowledgeBaseCase["baselineExamFindings"]["advancedExams"]>["values"]>;
+
+/**
+ * Il simulatore legge i referti da `advancedExams.values`. Un reperto scritto solo in
+ * `mandatoryExams` altrimenti andrebbe perso, e lo studente vedrebbe un esame normale.
+ */
+function authoredExamValues(kb: KnowledgeBaseCase): AuthoredValues {
+  const baseline: Record<string, unknown> = kb.baselineExamFindings;
+  const values: AuthoredValues = { ...(kb.baselineExamFindings.advancedExams?.values ?? {}) };
+  for (const exam of kb.mandatoryExams) {
+    if (values[exam.examId] || baseline[exam.examId]) continue;
+    values[exam.examId] = { finding: exam.finding, isAbnormal: exam.isAbnormal };
+  }
+  return values;
+}
+
 /**
  * Pure mapper: `kb` must already be Zod-validated (`parseKnowledgeBaseCaseRow`).
  * Builds a `ClinicalCase` field-by-field — no `as ClinicalCase` / `as any`.
@@ -201,6 +217,7 @@ export function knowledgeBaseCaseToClinicalCase(kb: KnowledgeBaseCase): Clinical
     },
     baselineExamFindings: {
       ...kb.baselineExamFindings,
+      advancedExams: { ...(kb.baselineExamFindings.advancedExams ?? {}), values: authoredExamValues(kb) },
       examBudgetEuro: budget,
       anamnesisQuestions: kb.anamnesisQuestions,
       physicalExam: {

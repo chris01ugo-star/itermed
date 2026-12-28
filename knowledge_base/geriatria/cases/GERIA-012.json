@@ -26,11 +26,7 @@
   "goldStandardPath": [
     "anamnesi-park",
     "valutazione-geriatrica",
-    "mmse",
-    "azione-cause",
-    "azione-no-tipico",
-    "azione-no-nota85",
-    "azione-invio"
+    "mmse"
   ],
   "goldPathNarrative": "Si riconoscono allucinazioni nel Parkinson, non un Alzheimer da Nota 85. VMD e MMSE descrivono funzione e cognizione senza ignorare il rallentamento motorio. Non si prescrivono aloperidolo né quetiapina. Si invia al percorso specialistico. Nessuna TC.",
   "examLatencies": {

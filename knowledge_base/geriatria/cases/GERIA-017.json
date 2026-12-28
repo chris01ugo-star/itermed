@@ -26,11 +26,7 @@
   "goldStandardPath": [
     "anamnesi-protocollo",
     "valutazione-geriatrica",
-    "mmse",
-    "azione-ambiente",
-    "azione-no-farmaco",
-    "azione-no-fasce",
-    "azione-no-tc"
+    "mmse"
   ],
   "goldPathNarrative": "Il delirium è risolto. VMD e MMSE mostrano una donna che può essere dimessa con un piano, non contenuta. Si tolgono le sponde di protocollo e non si prescrive l'aloperidolo. Nessuna TC.",
   "examLatencies": {

@@ -4,6 +4,7 @@ import { MODEL_GPT_6_LUNA, openAIObjectCall } from "@/lib/ai/models";
 import { asOpenAIStrictSchema } from "@/lib/ai/strict-schema";
 import type { Logger } from "@/lib/logger";
 import { prisma } from "@/lib/prisma";
+import { writeOwnedReport, type ReportLease } from "@/lib/services/simulation-report-lease";
 import type { ClinicalAuditResult } from "@/lib/services/clinical-audit-service";
 import type { EconomicAuditResult } from "@/lib/services/economic-audit-service";
 import type { EvaluationResult, ExamPayload } from "@/lib/services/evaluation-service";
@@ -523,7 +524,7 @@ function relationalAudit(score: number): RelationalAuditResult {
 
 export async function persistLaboratoryWorkbenchReportIfReady(
   input: {
-    reportId: string;
+    lease: ReportLease;
     userId: string;
     caseId: string;
     liveSessionId?: string;
@@ -559,9 +560,9 @@ export async function persistLaboratoryWorkbenchReportIfReady(
     throw new Error("Sessione di banco laboratorio senza blueprint v2.");
   }
 
-  await prisma.sessionReport.update({
-    where: { id: input.reportId },
-    data: { progress: 46, progressMessage: "Lettura del banco di laboratorio..." },
+  await writeOwnedReport(input.lease, {
+    progress: 46,
+    progressMessage: "Lettura del banco di laboratorio...",
   });
 
   const guidelines = await retrieveLabGuidelines(blueprint, log);
@@ -591,9 +592,9 @@ export async function persistLaboratoryWorkbenchReportIfReady(
     baselineExamFindings: session.case.baselineExamFindings,
   };
 
-  await prisma.sessionReport.update({
-    where: { id: input.reportId },
-    data: buildSessionReportData({
+  await writeOwnedReport(
+    input.lease,
+    buildSessionReportData({
       userId: input.userId,
       caseId: input.caseId,
       clinicalCase,
@@ -648,7 +649,7 @@ export async function persistLaboratoryWorkbenchReportIfReady(
         },
       },
     }),
-  });
+  );
 
   log.info("Laboratory workbench report completed", {
     source: narrative.source,

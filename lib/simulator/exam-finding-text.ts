@@ -4,7 +4,9 @@
  * requested exam has no dedicated override.
  */
 
-export const RELATED_EXAM_IDS: Record<string, readonly string[]> = {
+import { idsCoveredBy } from "@/lib/exam-aliases";
+
+const RELATED_EXAM_IDS: Record<string, readonly string[]> = {
   fast: ["ecografia", "ecocolordoppler"],
   ecografia: ["ecocolordoppler"],
   ecocolordoppler: ["ecografia"],
@@ -13,6 +15,11 @@ export const RELATED_EXAM_IDS: Record<string, readonly string[]> = {
   tc: ["tc-addome", "ecografia"],
   coprocultura: ["coprocoltura"],
 };
+
+/** Voci del caso da cui leggere il reperto: prima gli alias della tabella unica, poi gli esami affini. */
+export function relatedFindingIds(examId: string, caseIds: readonly string[]): string[] {
+  return [...new Set([...idsCoveredBy(examId, caseIds), ...(RELATED_EXAM_IDS[examId] ?? [])])];
+}
 
 const EXAM_HINTS: Record<string, readonly string[]> = {
   fast: ["fast", "versamento", "morrison", "aorta", "aneurisma", "ecografia"],
@@ -186,7 +193,7 @@ export function pickCaseFindingText(
   const ownText = (own?.finding ?? own?.normalFinding)?.trim();
   if (ownText) return { sourceId: examId, text: ownText };
 
-  for (const relatedId of RELATED_EXAM_IDS[examId] ?? []) {
+  for (const relatedId of relatedFindingIds(examId, Object.keys(caseValues))) {
     const related = caseValues[relatedId];
     const relatedText = (related?.finding ?? related?.normalFinding)?.trim();
     if (relatedText && !isWasteFinding(relatedText)) {

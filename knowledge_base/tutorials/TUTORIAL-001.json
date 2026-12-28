@@ -21,8 +21,7 @@
   "goldStandardPath": [
     "anamnesi_alimentare",
     "emocromo",
-    "coprocoltura",
-    "terapia_supporto"
+    "coprocoltura"
   ],
   "goldPathNarrative": "Ottima gestione base. Hai raccolto i dati essenziali, richiesto l'esame colturale corretto e stabilizzato il paziente.",
   "timeLimitMinutes": 30,

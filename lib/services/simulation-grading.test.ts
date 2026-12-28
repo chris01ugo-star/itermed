@@ -110,7 +110,29 @@ describe("EMERG-022, patient in cardiac arrest", () => {
   it("B: no epinephrine and useless imaging do not pass", async () => {
     const result = await simulateProfile(EMERG_022_B);
     assert.ok(result.finalTotal < 18, String(result.finalTotal));
-    assert.match(result.fatalErrors[0]?.description ?? "", /^Omissione salvavita: Adrenalina/);
+    assert.ok(result.fatalErrors.some((error) => /^Omissione salvavita: Adrenalina/.test(error.description)));
+  });
+
+  it("stays below 18 whenever epinephrine, compressions or the shock are missing, whatever the audits say", async () => {
+    const perfect = { ...EMERG_022_A, clinicalAudit: 100, legalAudit: 100 };
+    const without = (id: string) => ({ ...perfect, maneuvers: perfect.maneuvers.filter((item) => item !== id) });
+    const omissions = {
+      Adrenalina: { ...perfect, drugs: perfect.drugs.filter((drug) => drug.name !== "Adrenalina") },
+      RCP: without("rcp"),
+      Defibrillazione: without("defibrillazione"),
+    };
+    for (const [label, profile] of Object.entries(omissions)) {
+      const result = await simulateProfile(profile);
+      assert.ok(result.finalTotal < 18, `${label}: ${result.finalTotal}`);
+      assert.deepEqual(result.fatalErrors.map((error) => error.description.split(" (")[0]), [`Omissione salvavita: ${label}`]);
+    }
+  });
+
+  it("norepinephrine does not count as epinephrine, and words in chat do not count as an act", async () => {
+    const result = await simulateProfile({ ...EMERG_022_A, drugs: [{ name: "Noradrenalina", posology: "1 mg" }] });
+    assert.ok(result.finalTotal < 18, String(result.finalTotal));
+    const spoken = await simulateProfile({ ...EMERG_022_A, maneuvers: ["monitor", "polso"] });
+    assert.equal(spoken.fatalErrors.length, 2);
   });
 
   it("the same LLM claim is ignored when epinephrine was prescribed", async () => {

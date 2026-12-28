@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { prisma } from "../../../../lib/prisma";
+import { queueSessionReport } from "@/lib/services/simulation-report-session";
 import { getSessionUserId, unauthorizedJson } from "../../../../lib/api-session";
 import { caseIdsReferToSameResolvedCase, userCanPlayCase, verifyLiveSessionOwner } from "../../../../lib/access";
 import { releaseShortLivedSession } from "../../../../lib/billing/session-credits";
@@ -76,32 +77,32 @@ export async function POST(req: Request) {
     correctSolution: "",
   };
 
-  const report = await prisma.sessionReport.create({
-    data: {
-      userId,
-      caseId,
-      clinicalAccuracy: 0,
-      legalComplianceGelliBianco: 0,
-      prescribingAppropriateness: 0,
-      economicSustainability: 0,
-      empathy: 0,
-      totalScore: 0,
-      status: "COMPLETED",
-      progress: 100,
-      progressMessage: "Report pronto!",
-      completedAt: new Date(),
-      notes:
-        "Caso abbandonato dall'utente (Dismiss case): tutti i punteggi registrati a 0 per policy IterMed.",
-      rawTrace: {
-        dismissed: true,
-        liveSessionId: liveId ?? null,
-        clinicalSummary: summary || null,
-        chatHistory: [],
-        exams: [],
-        reportText: "",
-        feedback,
-        evidence: { legalSources: [], protocolSources: [] },
-      },
+  // Se la sessione ha già un report, l'abbandono non lo sostituisce e non ne aggiunge un altro.
+  const { report } = await queueSessionReport({
+    userId,
+    caseId,
+    liveSessionId: liveId ?? null,
+    clinicalAccuracy: 0,
+    legalComplianceGelliBianco: 0,
+    prescribingAppropriateness: 0,
+    economicSustainability: 0,
+    empathy: 0,
+    totalScore: 0,
+    status: "COMPLETED",
+    progress: 100,
+    progressMessage: "Report pronto!",
+    completedAt: new Date(),
+    notes:
+      "Caso abbandonato dall'utente (Dismiss case): tutti i punteggi registrati a 0 per policy IterMed.",
+    rawTrace: {
+      dismissed: true,
+      liveSessionId: liveId ?? null,
+      clinicalSummary: summary || null,
+      chatHistory: [],
+      exams: [],
+      reportText: "",
+      feedback,
+      evidence: { legalSources: [], protocolSources: [] },
     },
   });
 

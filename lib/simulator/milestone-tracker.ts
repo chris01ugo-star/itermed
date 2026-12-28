@@ -5,6 +5,8 @@ import {
   resolveCanonicalExam,
 } from "@/lib/simulator/exam-canonical-registry";
 
+import { EMERGENCY_MILESTONE_SOURCE, emergencyMilestoneKey } from "@/lib/simulator/emergency-commands";
+
 export type MilestoneCategory = "clinical" | "legal" | "economic" | "empathy" | "exam";
 
 export type DetectedMilestone = {
@@ -273,6 +275,35 @@ export const HELP_REQUESTED_MILESTONE_KEY = "help_requested";
 export const CONSENT_INFORMED_MILESTONE_KEY = "consenso_informato";
 /** Canonical action id for ESC Class I / gold path matching. */
 export const CONSENT_INFORMED_ACTION_ID = "consenso-informato";
+
+/** Registra un comando di emergenza. La prima esecuzione fissa l'orario, le ripetizioni il numero. */
+export async function recordEmergencyCommand(params: {
+  sessionId: string;
+  command: { id: string; label: string };
+}): Promise<{ count: number }> {
+  const where = {
+    sessionId_milestoneKey: {
+      sessionId: params.sessionId,
+      milestoneKey: emergencyMilestoneKey(params.command.id),
+    },
+  };
+  const previous = await prisma.simulationMilestone.findUnique({ where, select: { evidence: true } });
+  const count = (Number(previous?.evidence?.match(/ × (\d+)$/)?.[1]) || (previous ? 1 : 0)) + 1;
+  const evidence = `${params.command.id} — ${params.command.label} × ${count}`;
+  await prisma.simulationMilestone.upsert({
+    where,
+    create: {
+      sessionId: params.sessionId,
+      milestoneKey: where.sessionId_milestoneKey.milestoneKey,
+      label: params.command.label,
+      category: "clinical",
+      source: EMERGENCY_MILESTONE_SOURCE,
+      evidence,
+    },
+    update: { evidence },
+  });
+  return { count };
+}
 
 /**
  * Records a user-initiated informed-consent request (Modulo consenso).

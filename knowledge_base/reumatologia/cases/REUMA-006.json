@@ -26,9 +26,7 @@
   "goldStandardPath": [
     "anamnesi-podagra",
     "uricemia",
-    "azione-colchicina",
-    "azione-non-allopurinolo",
-    "azione-followup-uricemia"
+    "creat-urea-gfr"
   ],
   "goldPathNarrative": "1) Anamnesi: podagra recidivante, birra, tiazidico, niente febbre settica. 2) Uricemia 3 euro, che in acuto può essere normale e non esclude la diagnosi. Non la RM da 220 euro. 3) Non serve uno screening autoimmune. 4) Colchicina 3,50 euro. L'allopurinolo da 5 euro non si inizia oggi. 5) Follow-up a fiamma spenta per l'uricemia e per togliere il diuretico se possibile.",
   "examLatencies": {
@@ -39,7 +37,8 @@
     "azione-followup-uricemia": 8,
     "rm": 2880,
     "artrocentesi": 40,
-    "ana": 4320
+    "ana": 4320,
+    "creat-urea-gfr": 30
   },
   "anamnesisQuestions": [
     {

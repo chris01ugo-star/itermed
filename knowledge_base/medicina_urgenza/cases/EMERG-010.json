@@ -24,13 +24,15 @@
   "correctSolution": "Decomprimere subito con toracostomia. Non aspettare la radiografia. Se usi l'ago, scegli il quarto o quinto spazio sulla linea ascellare anteriore e, se e in RCP, completi con toracostomia o drenaggio. Non aspetti i familiari.",
   "goldStandardPath": [
     "auscultazione",
-    "pressione"
+    "pressione",
+    "decompressione-toracica"
   ],
   "goldPathNarrative": "Riconosci l'ipotensione grave. Decomprimi. Non fai la lastra prima.",
   "examLatencies": {
     "auscultazione": 1,
     "pressione": 1,
-    "rx-torace": 25
+    "rx-torace": 25,
+    "decompressione-toracica": 5
   },
   "anamnesisQuestions": [
     {
@@ -182,25 +184,15 @@
         "rx-torace": {
           "finding": "Con ipotensione grave la diagnosi e clinica o ecografica, non radiografica.",
           "isAbnormal": false
+        },
+        "decompressione-toracica": {
+          "finding": "Decompressione eseguita. Drenaggio in sede.",
+          "isAbnormal": false
         }
       }
     },
     "therapyMatrix": {
-      "indicated": [
-        {
-          "label": "Toracostomia immediata",
-          "anyOf": [
-            {
-              "id": "tora",
-              "label": "Toracostomia",
-              "aliases": [
-                "toracostomia",
-                "decompressione"
-              ]
-            }
-          ]
-        }
-      ],
+      "indicated": [],
       "contraindicated": [
         {
           "id": "rx",

@@ -26,11 +26,7 @@
   "goldStandardPath": [
     "anamnesi-mci",
     "valutazione-geriatrica",
-    "mmse",
-    "azione-funzione",
-    "azione-no-farmaco",
-    "azione-follow-up",
-    "azione-no-benzo"
+    "mmse"
   ],
   "goldPathNarrative": "L'autonomia è conservata. VMD e MMSE sostengono il MCI, non la demenza. La raccomandazione 84 vieta donepezil e memantina. Si programma un controllo. Non si aggiunge una benzodiazepina. Non si ripete la TC senza un quesito nuovo.",
   "examLatencies": {

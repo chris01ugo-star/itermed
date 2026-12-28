@@ -102,7 +102,7 @@
   ],
   "inappropriateExams": [
     {
-      "examId": "pt",
+      "examId": "pt-provetta-semivuota",
       "name": "PT firmato sulla provetta mezza vuota",
       "finding": "Addebito di un PT non idoneo.",
       "isAbnormal": false,

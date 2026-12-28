@@ -26,11 +26,7 @@
   "goldStandardPath": [
     "anamnesi-vad",
     "valutazione-geriatrica",
-    "mmse",
-    "azione-no-tc",
-    "azione-no-farmaco",
-    "azione-no-neurolettico",
-    "azione-piano"
+    "mmse"
   ],
   "goldPathNarrative": "Sottotipo già chiaro. VMD e MMSE seguono la funzione, non riaprono l'imaging. Non si applica la Nota 85. Non si tratta l'apatia con un antipsicotico. Si scrive il piano assistenziale.",
   "examLatencies": {

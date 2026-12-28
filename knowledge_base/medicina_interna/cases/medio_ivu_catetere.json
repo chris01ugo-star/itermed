@@ -199,7 +199,48 @@
       }
     },
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Antimicrobico dopo le colture, molecola non imposta dal caso",
+          "anyOf": [
+            {
+              "id": "ceftriaxone",
+              "label": "Ceftriaxone",
+              "aliases": [
+                "ceftriaxone"
+              ]
+            },
+            {
+              "id": "pip-tazo",
+              "label": "Piperacillina/tazobactam",
+              "aliases": [
+                "piperacillina"
+              ]
+            },
+            {
+              "id": "meropenem",
+              "label": "Meropenem",
+              "aliases": [
+                "meropenem"
+              ]
+            },
+            {
+              "id": "levofloxacina",
+              "label": "Levofloxacina",
+              "aliases": [
+                "levofloxacina"
+              ]
+            },
+            {
+              "id": "amoxicillina",
+              "label": "Amoxicillina/acido clavulanico",
+              "aliases": [
+                "amoxicillina"
+              ]
+            }
+          ]
+        }
+      ],
       "inappropriate": [
         {
           "id": "procalcitonina-inizio",

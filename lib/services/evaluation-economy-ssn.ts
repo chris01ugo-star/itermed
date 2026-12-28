@@ -5,8 +5,9 @@
  */
 
 import type { CaseExamDefinition, RagLegalReference } from "@/lib/data/cases/types";
+import { classifyExamRole, examRoleRules, isPenalisedRole } from "@/lib/services/exam-role";
 import { getCachedCaseById } from "@/lib/data/cases/registry-store";
-import { equivalentExamIds, examIdMatchesExactly, examIdSatisfies } from "@/lib/exam-aliases";
+import { equivalentExamIds, examIdSatisfies, isOrderableExam, isPerformableAction } from "@/lib/exam-aliases";
 import { isActionIdExecuted } from "@/lib/services/evaluation-clinical-esc";
 import { EXAM_DEFAULT_VALUES, type ExamClinicalMeta } from "@/lib/exam-default-values";
 import { summarizeMedicationEconomics } from "@/lib/services/evaluation-medications";
@@ -178,7 +179,7 @@ function resolveIdealCatalog(
     const inTariff = Boolean(EXAM_DEFAULT_VALUES[exam.examId]);
     const authored = typeof exam.priceEuro === "number" ? exam.priceEuro : 0;
     // Azioni cliniche a costo zero (visita, farmaco già nel therapyMatrix) non sono voci SSN.
-    if (!inTariff && authored <= 0) continue;
+    if (!inTariff && authored <= 0 && commandsFor(exam, []).length === 0) continue;
     const priceEuro = resolveSsnTariffEuro({
       examId: exam.examId,
       catalog: examCatalog,
@@ -193,7 +194,7 @@ function resolveIdealCatalog(
     if (/consenso|anamnesi|diagnosi|piano|stabilizz/i.test(id)) continue;
     // Farmaci e azioni (fosfomicina, sbrigliamento) non sono voci del nomenclatore.
     // Restano nel therapyMatrix / nel copione, senza diventare omissioni di esame.
-    if (!EXAM_DEFAULT_VALUES[id]) continue;
+    if (!EXAM_DEFAULT_VALUES[id] && !isOrderableExam(id)) continue;
     const fromInapp = inappropriate.find((e) => e.examId === id);
     if (fromInapp) continue;
     byId.set(id, {
@@ -210,6 +211,45 @@ function resolveIdealCatalog(
   }
 
   return [...byId.values()];
+}
+
+/** Comandi del catalogo che eseguono la voce: quello usato in sessione, altrimenti il primo. */
+function commandsFor(def: CaseExamDefinition, executedIds: readonly string[]): string[] {
+  const commandOf = (id: string): string | null =>
+    executedIds.find((done) => examIdSatisfies(done, id)) ??
+    (isOrderableExam(id)
+      ? equivalentExamIds(id).find((candidate) => Boolean(EXAM_DEFAULT_VALUES[candidate]))
+      : undefined) ??
+    null;
+  const whole = commandOf(def.examId);
+  if (whole) return [whole];
+  return (def.componentExamIds ?? []).map(commandOf).filter((id): id is string => id !== null);
+}
+
+/**
+ * Costo ideale alla stessa tariffa addebitata in sessione. Il prezzo scritto nel caso può
+ * differire dal listino del simulatore: vale solo per le voci senza un comando.
+ * Due voci coperte dallo stesso comando si pagano una volta.
+ */
+function idealExamCosts(
+  defs: readonly CaseExamDefinition[],
+  orderedCostById: ReadonlyMap<string, number>,
+): Array<{ examId: string; name: string; costEuro: number; commands: string[] }> {
+  const executedIds = [...orderedCostById.keys()];
+  const paid = new Set<string>();
+  return defs.map((def) => {
+    const commands = commandsFor(def, executedIds);
+    // Una visita si esegue senza ordine e senza addebito: non alza la spesa ideale.
+    const bedside = commands.length === 0 && isPerformableAction(def.examId);
+    const costEuro = bedside
+      ? 0
+      : commands.length === 0
+        ? safeEuro(def.priceEuro)
+        : commands
+            .filter((id) => !paid.has(id) && Boolean(paid.add(id)))
+            .reduce((sum, id) => sum + safeEuro(orderedCostById.get(id) ?? EXAM_DEFAULT_VALUES[id]?.price), 0);
+    return { examId: def.examId, name: def.name || def.examId, costEuro, commands };
+  });
 }
 
 /** Da questa tariffa una procedura invasiva pesa più del resto della diagnostica. */
@@ -231,22 +271,6 @@ function isExecuted(
   catalog: CaseExamDefinition[],
 ): boolean {
   return isActionIdExecuted(actionId, executed, catalog);
-}
-
-/**
- * Spesa ideale alla tariffa addebitata in sessione. Il prezzo scritto nel caso può differire
- * dal listino del simulatore: vale solo per le voci fuori listino.
- * Un esame richiesto sia da solo sia dentro un pannello si paga una volta.
- */
-function idealExamSpend(defs: readonly CaseExamDefinition[], orderedCostById: ReadonlyMap<string, number>): number {
-  const tariff = (id: string): number | undefined => orderedCostById.get(id) ?? EXAM_DEFAULT_VALUES[id]?.price;
-  const costById = new Map<string, number>();
-  for (const def of defs) {
-    const ids = [def.examId, ...(def.componentExamIds ?? [])].filter((id) => tariff(id) !== undefined);
-    if (ids.length === 0) costById.set(def.examId, safeEuro(def.priceEuro));
-    for (const id of ids[0] === def.examId ? [def.examId] : ids) costById.set(id, safeEuro(tariff(id)));
-  }
-  return [...costById.values()].reduce((sum, cost) => sum + cost, 0);
 }
 
 function buildExpertAnalysis(params: {
@@ -378,13 +402,13 @@ export function computeEconomySsnScore(params: {
   }
   const executed = new Set(executedIds);
 
-  const matchesIdeal = (id: string) =>
-    idealDefs.some(
-      (d) => examIdSatisfies(id, d.examId) || d.componentExamIds?.some((component) => examIdSatisfies(id, component)),
-    );
-  const matchesInappropriate = (id: string) =>
-    inappropriateDefs.some((d) => d.examId === id || (!matchesIdeal(id) && examIdMatchesExactly(id, d.examId)));
-  const isExcludedOrder = (id: string) => isCostlyProcedure(id) && matchesIdeal(id) && !matchesInappropriate(id);
+  const rules = examRoleRules({
+    mandatoryExams: params.mandatoryExams ?? registered?.mandatoryExams,
+    goldStandardPath: params.goldStandardPath ?? registered?.goldStandardPath,
+    inappropriateExams: inappropriateDefs,
+    baselineExamFindings: params.baselineExamFindings ?? registered?.baselineExamFindings,
+  });
+  const isExcludedOrder = (id: string) => isCostlyProcedure(id) && !isPenalisedRole(classifyExamRole(id, rules));
   const excludedProcedureEuro = [...orderedCostById].reduce(
     (sum, [id, cost]) => (isExcludedOrder(id) ? sum + cost : sum),
     0,
@@ -399,7 +423,19 @@ export function computeEconomySsnScore(params: {
   const budgetEuro = safeEuro(params.budgetEuro) || safeEuro(registered?.examBudgetEuro);
 
   // Spesa ideale = tariffe Gold / mandatorie + farmaci indicated
-  const idealExamEuro = idealExamSpend(budgetedDefs, orderedCostById);
+  const idealItems = idealExamCosts(budgetedDefs, orderedCostById);
+  // Un esame ragionevole ma non obbligatorio è spesa giustificata, non scostamento.
+  const alreadyIdeal = new Set(idealItems.flatMap((item) => item.commands));
+  const acceptableEuro =
+    rules.indicated.length === 0
+      ? 0
+      : ordered.reduce(
+          (sum, exam) =>
+            exam.id && !alreadyIdeal.has(exam.id) && !isExcludedOrder(exam.id) && classifyExamRole(exam.id, rules) === "appropriato"
+              ? sum + safeEuro(exam.cost) : sum,
+          0,
+        );
+  const idealExamEuro = idealItems.reduce((sum, item) => sum + item.costEuro, acceptableEuro);
   const idealSpendEuro = idealExamEuro + medications.idealMedicationEuro;
 
   // If ideal still 0 but we have budget and gold path length, do not invent — keep 0
@@ -416,35 +452,19 @@ export function computeEconomySsnScore(params: {
   for (const exam of ordered) {
     const id = typeof exam.id === "string" ? exam.id.trim() : "";
     if (!id || isExcludedOrder(id)) continue;
-    const name = (typeof exam.name === "string" && exam.name.trim()) || id;
-    const cost = safeEuro(exam.cost);
-    const isIdeal = matchesIdeal(id);
-
-    if (matchesInappropriate(id) || (!isIdeal && idealDefs.length > 0)) {
-      inappropriate.push({
-        examId: id,
-        name,
-        costEuro: cost,
-        kind: "inappropriate",
-        sourceRef: pickEconomySourceRef({ examId: id, ragRefs, kind: "inappropriate" }),
-      });
-    } else if (isIdeal || idealDefs.length === 0) {
-      virtuous.push({
-        examId: id,
-        name,
-        costEuro: cost,
-        kind: "virtuous",
-        sourceRef: pickEconomySourceRef({ examId: id, ragRefs, kind: "virtuous" }),
-      });
-    }
+    const kind = isPenalisedRole(classifyExamRole(id, rules)) ? "inappropriate" : "virtuous";
+    (kind === "virtuous" ? virtuous : inappropriate).push({
+      examId: id,
+      name: (typeof exam.name === "string" && exam.name.trim()) || id,
+      costEuro: safeEuro(exam.cost),
+      kind,
+      sourceRef: pickEconomySourceRef({ examId: id, ragRefs, kind }),
+    });
   }
 
   for (const def of budgetedDefs) {
     if (isExecuted(def.examId, executed, catalog)) continue;
-    const cost = resolveSsnTariffEuro({
-      examId: def.examId,
-      authoredPriceEuro: def.priceEuro,
-    });
+    const cost = idealItems.find((item) => item.examId === def.examId)?.costEuro ?? 0;
     omissions.push({
       examId: def.examId,
       name: def.name || def.examId,

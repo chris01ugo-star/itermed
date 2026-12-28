@@ -30,9 +30,7 @@
     "anti-ccp",
     "beta-hcg",
     "enzimi-epatici",
-    "hiv-hcv-hbv",
-    "azione-metotrexato",
-    "azione-followup-laboratorio"
+    "hiv-hcv-hbv"
   ],
   "goldPathNarrative": "1) Anamnesi: rigidità oltre un'ora, simmetria, durata di dieci settimane, assenza di febbre. 2) Primo livello: RX mani 30 euro, FR 8 euro, anti-CCP 15 euro, emocromo 4,80, VES 3,50, PCR 28 euro. Non la RM da 220 euro. 3) Screening prima del metotrexato: beta-HCG 15 euro, transaminasi 10 euro, sierologia epatitica 35 euro, RX torace 25 euro. 4) Metotrexato settimanale più folato il giorno dopo, e un glucocorticoide a breve termine con riduzione rapida e cessazione. Non adalimumab da 450 euro. 5) Follow-up a 4-6 settimane con emocromo e transaminasi. Il biologico arriva solo se questa prima linea fallisce.",
   "examLatencies": {

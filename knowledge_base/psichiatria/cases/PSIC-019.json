@@ -24,13 +24,15 @@
   "correctSolution": "De-escalation prima. Contenzione solo se danno imminente o trattamento urgente indifferibile, dopo alternative, decisione di equipe. Prescrizione con motivazione, tipo, inizio e fine, non oltre 12-24 ore senza nuova prescrizione. Informarlo appena possibile. Il TSO non autorizza le fasce. Monitoraggio.",
   "goldStandardPath": [
     "ecg",
-    "glicemia"
+    "glicemia",
+    "emocromo"
   ],
   "goldPathNarrative": "DGR 1106/2020: extrema ratio, prescrizione, 12-24 ore. Il parere del CNB citato nel testo vale anche nel TSO.",
   "examLatencies": {
     "ecg": 15,
     "glicemia": 20,
-    "tc": 40
+    "tc": 40,
+    "emocromo": 20
   },
   "anamnesisQuestions": [
     {

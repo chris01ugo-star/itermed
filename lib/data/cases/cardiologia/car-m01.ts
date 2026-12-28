@@ -56,6 +56,7 @@ export const CAR_M01: ClinicalCase = {
     "Donna, 66 anni, Diabete Mellito Tipo 2 da 15 anni in scarso controllo (HbA1c 8.8%), giunge in PS per " +
     "insorgenza improvvisa di profonda dispnea da sforzo lieve, nausea ed epigastralgia sfumata da circa 3 ore. " +
     "Caso gold standard Prassi Clinica — Cardiologia — Medio.",
+  condition: "NSTEMI con presentazione atipica in paziente diabetica",
   category: "prassi-clinica",
   specialty: "cardiologia",
   specialtyLabel: "Cardiologia",
@@ -66,6 +67,14 @@ export const CAR_M01: ClinicalCase = {
   estimatedDurationMinutes: 25,
   timeLimitMinutes: 25,
   patientDeteriorationThreshold: 12,
+  patientProfile: {
+    healthLiteracy: "MEDIUM",
+    emotionalState: "ANXIOUS",
+    adherence: "NON_COMPLIANT",
+    lifestyleAndSocial: { sleepQuality: "FAIR", stressLevel: "MEDIUM", socialSupport: "ADEQUATE" },
+    communicationStyle:
+      "Parla del fastidio allo stomaco e non pensa al cuore. Ammette la scarsa aderenza agli ipoglicemizzanti solo se il medico lo chiede senza rimprovero. Ansiosa, collabora se capisce il motivo degli esami.",
+  },
   patientPrompt: [
     "Sei M., 66 anni. Da circa 3 ore hai una forte mancanza d'aria anche per sforzi lievi, nausea e un fastidio allo stomaco. Se il medico chiede se hai dolore, conferma il fastidio allo stomaco e descrivilo con parole tue.",
     "Non descrivere una morsa tipica al petto: il disturbo che senti è allo stomaco, con affanno e nausea. Non dare diagnosi né valori vitali numerici.",

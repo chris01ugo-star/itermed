@@ -57,6 +57,7 @@ import {
   markLabSimulatorTutorialSeen,
   markSimulatorTutorialSeen,
 } from "@/lib/simulator/onboarding-storage";
+import { EmergencyPanel } from "./EmergencyPanel";
 import { PhysicalExamTab } from "./PhysicalExamTab";
 import { PatientStressBar } from "./PatientStressBar";
 import { SkeletonChatBubble } from "@/components/ui/Skeleton";
@@ -2917,15 +2918,26 @@ export function SimulatorClient({
                   </TabsContent>
                   {isLaboratoryCase ? null : (
                     <TabsContent value="exam" currentValue={activeTab} className="mt-3 w-full min-w-0">
-                      <PhysicalExamTab
-                        sessionId={effectiveSessionId}
-                        resolveSessionId={ensureSessionId}
-                        patientPrompt={initialCaseData.patientPrompt}
-                        caseId={initialCaseData.id}
-                        onExamResult={handleExamFinding}
-                        disabled={isPaused}
-                        clinicalSigns={clinicalSignsForExam}
-                      />
+                      <div className="space-y-4">
+                        <EmergencyPanel
+                          sessionId={effectiveSessionId}
+                          resolveSessionId={ensureSessionId}
+                          patientPrompt={initialCaseData.patientPrompt}
+                          caseId={initialCaseData.id}
+                          performed={examFindings}
+                          onResult={handleExamFinding}
+                          disabled={isPaused}
+                        />
+                        <PhysicalExamTab
+                          sessionId={effectiveSessionId}
+                          resolveSessionId={ensureSessionId}
+                          patientPrompt={initialCaseData.patientPrompt}
+                          caseId={initialCaseData.id}
+                          onExamResult={handleExamFinding}
+                          disabled={isPaused}
+                          clinicalSigns={clinicalSignsForExam}
+                        />
+                      </div>
                     </TabsContent>
                   )}
                   <TabsContent value="labs" currentValue={activeTab} className="mt-3 w-full min-w-0">
@@ -3127,15 +3139,26 @@ export function SimulatorClient({
                         </TabsContent>
                         {isLaboratoryCase ? null : (
                           <TabsContent value="exam" currentValue={activeTab} className="mt-0">
-                            <PhysicalExamTab
-                              sessionId={effectiveSessionId}
-                              resolveSessionId={ensureSessionId}
-                              patientPrompt={initialCaseData.patientPrompt}
-                              caseId={initialCaseData.id}
-                              onExamResult={handleExamFinding}
-                              disabled={isPaused}
-                              clinicalSigns={clinicalSignsForExam}
-                            />
+                            <div className="space-y-4">
+                              <EmergencyPanel
+                                sessionId={effectiveSessionId}
+                                resolveSessionId={ensureSessionId}
+                                patientPrompt={initialCaseData.patientPrompt}
+                                caseId={initialCaseData.id}
+                                performed={examFindings}
+                                onResult={handleExamFinding}
+                                disabled={isPaused}
+                              />
+                              <PhysicalExamTab
+                                sessionId={effectiveSessionId}
+                                resolveSessionId={ensureSessionId}
+                                patientPrompt={initialCaseData.patientPrompt}
+                                caseId={initialCaseData.id}
+                                onExamResult={handleExamFinding}
+                                disabled={isPaused}
+                                clinicalSigns={clinicalSignsForExam}
+                              />
+                            </div>
                           </TabsContent>
                         )}
                         <TabsContent value="labs" currentValue={activeTab} className="mt-0">

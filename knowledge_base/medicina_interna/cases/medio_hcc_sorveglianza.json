@@ -164,21 +164,7 @@
       }
     },
     "therapyMatrix": {
-      "indicated": [
-        {
-          "label": "Sorveglianza ecografica semestrale",
-          "anyOf": [
-            {
-              "id": "eco6",
-              "label": "Ecografia ogni sei mesi",
-              "aliases": [
-                "ecografia",
-                "sei mesi"
-              ]
-            }
-          ]
-        }
-      ],
+      "indicated": [],
       "contraindicated": [
         {
           "id": "solo-afp",

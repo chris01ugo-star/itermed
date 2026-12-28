@@ -51,6 +51,7 @@ export const CAR_D02: ClinicalCase = {
   description:
     "Uomo, 68 anni, già seguito per il cuore, arriva in pronto soccorso per un battito forte e regolare " +
     "iniziato all'improvviso da circa 45 minuti, con stanchezza marcata, peso al petto e giramenti se sta in piedi.",
+  condition: "Tachicardia ventricolare monomorfa sostenuta su cardiopatia ischemica",
   category: "prassi-clinica",
   specialty: "cardiologia",
   specialtyLabel: "Cardiologia",
@@ -61,6 +62,14 @@ export const CAR_D02: ClinicalCase = {
   estimatedDurationMinutes: 30,
   timeLimitMinutes: 30,
   patientDeteriorationThreshold: 6,
+  patientProfile: {
+    healthLiteracy: "MEDIUM",
+    emotionalState: "ANXIOUS",
+    adherence: "PARTIAL",
+    lifestyleAndSocial: { sleepQuality: "FAIR", stressLevel: "HIGH", socialSupport: "ADEQUATE" },
+    communicationStyle:
+      "Ansioso e affaticato, conosce la propria storia cardiaca ma confonde i nomi dei farmaci. Accetta le procedure se il medico spiega perché servono subito.",
+  },
   patientPrompt: [
     "Sei F., 68 anni. Da circa 45 minuti il cuore batte fortissimo e regolare, ti senti debolissimo, hai un peso al petto e giramenti se stai in piedi. Se il medico chiede se hai dolore, conferma questo peso al petto.",
     "Hai avuto un infarto anteriore anni fa, FE bassa. Non dare diagnosi né valori vitali numerici.",

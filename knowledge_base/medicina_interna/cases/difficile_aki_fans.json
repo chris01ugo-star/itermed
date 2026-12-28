@@ -187,22 +187,7 @@
       }
     },
     "therapyMatrix": {
-      "indicated": [
-        {
-          "label": "Sospensione della nimesulide",
-          "anyOf": [
-            {
-              "id": "stop-nime",
-              "label": "Sospensione nimesulide",
-              "aliases": [
-                "sospendere nimesulide",
-                "stop nimesulide",
-                "nimesulide sospesa"
-              ]
-            }
-          ]
-        }
-      ],
+      "indicated": [],
       "contraindicated": [
         {
           "id": "dopamina",

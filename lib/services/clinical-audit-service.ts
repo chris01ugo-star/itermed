@@ -80,6 +80,8 @@ export async function runClinicalAudit(params: {
   userDiagnosis?: string;
   goldDiagnosis: string;
   goldStandardPath: string[];
+  /** Condotta attesa in parole: include sospensioni, dimissione e altri passi senza un comando. */
+  goldManagement?: string;
   performedActions: string[];
   mandatoryExams: Array<{ id: string; name: string; maxLatencyMinutes?: number }>;
   inappropriateExams: Array<{
@@ -151,6 +153,10 @@ ${goldDiagnosis}
 <<<GOLD_STANDARD_PATH>>>
 ${JSON.stringify(goldStandardPath, null, 2)}
 <<<END_GOLD_STANDARD_PATH>>>
+
+<<<GOLD_MANAGEMENT>>>
+${params.goldManagement?.trim() || "Non specificata"}
+<<<END_GOLD_MANAGEMENT>>>
 
 <<<PERFORMED_ACTIONS>>>
 ${JSON.stringify(performedActions, null, 2)}

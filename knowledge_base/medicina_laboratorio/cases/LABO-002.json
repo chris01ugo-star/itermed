@@ -107,7 +107,7 @@
   ],
   "inappropriateExams": [
     {
-      "examId": "emocromo",
+      "examId": "emocromo-su-coagulo",
       "name": "Emocromo ripetuto sul coagulo",
       "finding": "Stesso campione coagulato rimesso in corsa e addebitato.",
       "isAbnormal": false,

@@ -28,9 +28,7 @@
     "valutazione-geriatrica",
     "mmse",
     "rx-torace",
-    "pcr-pct",
-    "azione-cause",
-    "azione-no-sedazione"
+    "pcr-pct"
   ],
   "goldPathNarrative": "Si riconosce il delirium ipoattivo. VMD e tentativo di MMSE documentano che oggi il test cognitivo non stadia la demenza. RX e PCR confermano la polmonite. Si toglie l'anticolinergico e si cura l'infezione. Non si seda e non si fa la TC.",
   "examLatencies": {

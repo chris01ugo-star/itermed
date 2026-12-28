@@ -87,13 +87,6 @@
       "finding": "E' l'esame della diagnosi. Tariffa 68 euro. Qui non e' stato fatto.",
       "isAbnormal": true,
       "priceEuro": 68
-    },
-    {
-      "examId": "covid-sierologia",
-      "name": "Sierologia",
-      "finding": "Non va validata come diagnosi. Tariffa 36 euro.",
-      "isAbnormal": false,
-      "priceEuro": 36
     }
   ],
   "inappropriateExams": [

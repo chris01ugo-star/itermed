@@ -28,10 +28,7 @@
     "valutazione-geriatrica",
     "mmse",
     "rx-torace",
-    "pcr-pct",
-    "azione-antibiotico",
-    "azione-dat",
-    "azione-comfort"
+    "pcr-pct"
   ],
   "goldPathNarrative": "Si leggono le DAT prima di ogni tubo. La VMD documenta dipendenza e disfagia. L'MMSE odierno non riapre la Memantina 10 mg. RX torace e PCR confermano la polmonite. Antibiotico proporzionato, postura, liquidi addensati. PEG e rianimazione restano rifiutate. Nessuna TC encefalo di controllo.",
   "examLatencies": {

@@ -3,6 +3,7 @@
  * Il worker e i test dei profili A/B/C usano lo stesso codice.
  */
 import { isPerformableAction } from "@/lib/exam-aliases";
+import { EMERGENCY_MILESTONE_SOURCE } from "@/lib/simulator/emergency-commands";
 import { classifyDoctorIntentLexical, type ClassifiedDoctorTurn } from "@/lib/reports/d-rime-engine";
 import type { CaseCommunicationProfile } from "@/lib/services/case-communication-profile";
 import { detectAllergyFatalPrescriptions } from "@/lib/services/evaluation-allergies";
@@ -279,7 +280,8 @@ export function buildActionTimings(params: {
   if (!params.startedAt) return timings;
   const start = params.startedAt.getTime();
   for (const milestone of params.milestones) {
-    if (milestone.source !== "exam_request" || !milestone.detectedAt) continue;
+    const timed = milestone.source === "exam_request" || milestone.source === EMERGENCY_MILESTONE_SOURCE;
+    if (!timed || !milestone.detectedAt) continue;
     const id = (milestone.evidence ?? "").split(" — ")[0]?.trim();
     const at = new Date(milestone.detectedAt).getTime();
     if (!id || !Number.isFinite(at)) continue;

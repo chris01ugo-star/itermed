@@ -16,6 +16,13 @@ import {
 } from "@/lib/security/sanitize-for-ai";
 import { enforceRateLimit } from "@/lib/security/rate-limit";
 import {
+  canRestartReport,
+  existingReportPayload,
+  findSessionReport,
+  queueSessionReport,
+  type SessionReportRow,
+} from "@/lib/services/simulation-report-session";
+import {
   buildJobQueueRawTrace,
   scheduleSimulationReportJob,
 } from "@/lib/services/simulation-report-scheduler";
@@ -165,6 +172,17 @@ export async function POST(req: Request) {
       return jsonResponse({ error: access.error, code: access.code }, access.status);
     }
     const liveSessionId = access.liveSessionId;
+    const reuse = (report: SessionReportRow) => {
+      if (report.userId !== userId) return jsonResponse({ error: "Forbidden", code: "FORBIDDEN_SESSION" }, 403);
+      log.info("Session already has a report — reusing it", { reportId: report.id, status: report.status });
+      return jsonResponse(existingReportPayload(report), 202);
+    };
+
+    // Doppio clic, refresh o seconda scheda: la sessione ha già il suo report.
+    if (liveSessionId) {
+      const existing = await findSessionReport(liveSessionId);
+      if (existing && !canRestartReport(existing)) return reuse(existing);
+    }
 
     if (liveSessionId && (patientStress != null || clinicalSummary?.trim())) {
       await prisma.caseSession.update({
@@ -226,37 +244,36 @@ export async function POST(req: Request) {
       caseData,
     };
 
-    const report = await prisma.sessionReport.create({
-      data: {
-        userId,
-        caseId: persistCaseId,
-        status: "PENDING",
-        progress: 10,
-        progressMessage: "Inizializzazione report...",
-        clinicalAccuracy: 0,
-        legalComplianceGelliBianco: 0,
-        prescribingAppropriateness: 0,
-        economicSustainability: 0,
-        empathy: 0,
-        totalScore: 0,
-        rawTrace: buildJobQueueRawTrace({
-          evaluationChatHistory,
-          exams,
-          normalizedReportText,
-          caseContext: sanitizedCaseContext,
-          finalDiagnosis: sanitizedFinalDiagnosis,
-          liveSessionId,
-          requestedExamIds,
-          executedActionIds: executedWithManeuvers,
-          physicalExams,
-          helpRequested,
-          helpRequestCount,
-          selectedOptions,
-          caseData,
-        }),
-      },
-      select: { id: true },
+    const { report, started } = await queueSessionReport({
+      userId,
+      caseId: persistCaseId,
+      liveSessionId: liveSessionId ?? null,
+      status: "PENDING",
+      progress: 10,
+      progressMessage: "Inizializzazione report...",
+      clinicalAccuracy: 0,
+      legalComplianceGelliBianco: 0,
+      prescribingAppropriateness: 0,
+      economicSustainability: 0,
+      empathy: 0,
+      totalScore: 0,
+      rawTrace: buildJobQueueRawTrace({
+        evaluationChatHistory,
+        exams,
+        normalizedReportText,
+        caseContext: sanitizedCaseContext,
+        finalDiagnosis: sanitizedFinalDiagnosis,
+        liveSessionId,
+        requestedExamIds,
+        executedActionIds: executedWithManeuvers,
+        physicalExams,
+        helpRequested,
+        helpRequestCount,
+        selectedOptions,
+        caseData,
+      }),
     });
+    if (!started) return reuse(report);
 
     jobInput.reportId = report.id;
 

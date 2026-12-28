@@ -24,13 +24,19 @@
   "correctSolution": "Shock subito. Adrenalina 1 mg solo dopo il terzo shock, poi ogni 3-5 minuti. Amiodarone 300 mg dopo tre shock. Non aspettare la moglie. Non una TC prima del terzo shock.",
   "goldStandardPath": [
     "monitor",
-    "polso"
+    "polso",
+    "rcp",
+    "defibrillazione",
+    "vie-aeree"
   ],
   "goldPathNarrative": "Shock. Adrenalina dopo il terzo. Amiodarone 300 mg dopo tre shock.",
   "examLatencies": {
     "monitor": 1,
     "polso": 1,
-    "tc-cranio": 30
+    "tc-cranio": 30,
+    "rcp": 5,
+    "defibrillazione": 5,
+    "vie-aeree": 5
   },
   "anamnesisQuestions": [
     {
@@ -180,6 +186,18 @@
         "tc-cranio": {
           "finding": "Ritarda defibrillazione e adrenalina al momento scritto.",
           "isAbnormal": false
+        },
+        "rcp": {
+          "finding": "Compressioni toraciche in corso, 30:2 con ventilazione.",
+          "isAbnormal": false
+        },
+        "defibrillazione": {
+          "finding": "Shock erogato. Riprendere subito le compressioni.",
+          "isAbnormal": false
+        },
+        "vie-aeree": {
+          "finding": "Vie aeree pervie, ventilazione con ossigeno in corso.",
+          "isAbnormal": false
         }
       }
     },
@@ -190,23 +208,28 @@
           "anyOf": [
             {
               "id": "adr",
-              "label": "Adrenalina al terzo shock",
+              "label": "Adrenalina 1 mg",
               "aliases": [
                 "adrenalina"
               ]
             }
           ]
-        }
-      ],
-      "contraindicated": [
+        },
         {
-          "id": "subito",
-          "label": "Adrenalina prima del primo shock",
-          "aliases": [
-            "subito"
+          "label": "Amiodarone 300 mg dopo tre shock",
+          "anyOf": [
+            {
+              "id": "amio",
+              "label": "Amiodarone, o lidocaina se manca",
+              "aliases": [
+                "amiodarone",
+                "lidocaina"
+              ]
+            }
           ]
         }
-      ]
+      ],
+      "contraindicated": []
     },
     "outcomeRules": {
       "win": [
@@ -219,10 +242,37 @@
           "id": "tc",
           "kind": "clinical",
           "trigger": "TC prima degli shock."
+        },
+        {
+          "id": "adrenalina-presto",
+          "kind": "clinical",
+          "trigger": "Adrenalina prima del primo shock."
         }
       ],
       "citationLimits": [
         "Nel ritmo defibrillabile l'adrenalina non e prima possibile."
+      ]
+    },
+    "killerRules": {
+      "requiredActs": [
+        {
+          "label": "RCP (compressioni toraciche)",
+          "actions": [
+            "rcp"
+          ]
+        },
+        {
+          "label": "Defibrillazione",
+          "actions": [
+            "defibrillazione"
+          ]
+        },
+        {
+          "label": "Adrenalina",
+          "drugs": [
+            "adrenalina"
+          ]
+        }
       ]
     }
   },

@@ -41,11 +41,11 @@ describe("fatal errors proposed by the LLM", () => {
   it("never blames the student for an action the simulator does not offer", () => {
     const result = assessFatalErrors(
       emptyAnalytical({
-        criticalActions: [{ description: "Defibrillazione immediata", criticalLevel: "HIGH", performed: false, feedback: "" }],
+        criticalActions: [{ description: "Intubazione con videolaringoscopio", criticalLevel: "HIGH", performed: false, feedback: "" }],
       } as unknown as Parameters<typeof emptyAnalytical>[0]),
-      { mandatoryExams: [{ examId: "defibrillazione", name: "Defibrillazione" }], executedActionIds: ["ecg"] },
+      { mandatoryExams: [{ examId: "videolaringoscopio", name: "Intubazione con videolaringoscopio" }], executedActionIds: ["ecg"] },
     );
-    assert.equal(isPerformableAction("defibrillazione"), false);
+    assert.equal(isPerformableAction("videolaringoscopio"), false);
     assert.deepEqual(result.fatalErrors, []);
   });
 

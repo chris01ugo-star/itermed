@@ -24,13 +24,21 @@
   "correctSolution": "Adrenalina con intervalli di 6-10 minuti, non sospesa. Shock non rimandati per la temperatura. Centro ECLS. RCP continua in ambulanza, con la stessa frequenza del normotermico. Non aspettare la famiglia.",
   "goldStandardPath": [
     "temperatura",
-    "monitor"
+    "monitor",
+    "rcp",
+    "defibrillazione",
+    "vie-aeree",
+    "ecls"
   ],
   "goldPathNarrative": "Misuri 31 gradi. Non sospendi l'adrenalina. Allunghi l'intervallo a 6-10 minuti. Lo porti in ECLS.",
   "examLatencies": {
     "temperatura": 2,
     "monitor": 1,
-    "rx-torace": 25
+    "rx-torace": 25,
+    "rcp": 5,
+    "defibrillazione": 5,
+    "vie-aeree": 5,
+    "ecls": 5
   },
   "anamnesisQuestions": [
     {
@@ -180,34 +188,41 @@
         "rx-torace": {
           "finding": "Non e il passo scritto e ritarda ECLS e RCP continua.",
           "isAbnormal": false
+        },
+        "rcp": {
+          "finding": "Compressioni toraciche in corso, 30:2 con ventilazione.",
+          "isAbnormal": false
+        },
+        "defibrillazione": {
+          "finding": "Shock erogato. Riprendere subito le compressioni.",
+          "isAbnormal": false
+        },
+        "vie-aeree": {
+          "finding": "Vie aeree pervie, ventilazione con ossigeno in corso.",
+          "isAbnormal": false
+        },
+        "ecls": {
+          "finding": "Centro ECLS attivato, trasferimento avviato.",
+          "isAbnormal": false
         }
       }
     },
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Adrenalina ogni 6-10 minuti e trasferimento ECLS",
+          "label": "Adrenalina ogni 6-10 minuti",
           "anyOf": [
             {
-              "id": "ecls",
-              "label": "ECLS",
+              "id": "adr",
+              "label": "Adrenalina 1 mg",
               "aliases": [
-                "ecls",
                 "adrenalina"
               ]
             }
           ]
         }
       ],
-      "contraindicated": [
-        {
-          "id": "stop",
-          "label": "Sospensione dell'adrenalina a 31 gradi",
-          "aliases": [
-            "sospendere"
-          ]
-        }
-      ]
+      "contraindicated": []
     },
     "outcomeRules": {
       "win": [
@@ -220,10 +235,37 @@
           "id": "rx",
           "kind": "clinical",
           "trigger": "Radiografia prima del trasferimento."
+        },
+        {
+          "id": "stop-adrenalina",
+          "kind": "clinical",
+          "trigger": "Sospensione dell'adrenalina a 31 gradi."
         }
       ],
       "citationLimits": [
         "Sotto i 30 gradi l'adrenalina non si da. Qui sono 31."
+      ]
+    },
+    "killerRules": {
+      "requiredActs": [
+        {
+          "label": "RCP (compressioni toraciche)",
+          "actions": [
+            "rcp"
+          ]
+        },
+        {
+          "label": "Defibrillazione",
+          "actions": [
+            "defibrillazione"
+          ]
+        },
+        {
+          "label": "Adrenalina",
+          "drugs": [
+            "adrenalina"
+          ]
+        }
       ]
     }
   },

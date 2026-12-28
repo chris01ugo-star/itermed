@@ -24,13 +24,15 @@
   "correctSolution": "Fermare l'emorragia con compressione, garze emostatiche, laccio se serve, e cintura pelvica, insieme alle altre cause reversibili. Non mettere le compressioni prima di questo, e non massaggiare un cuore vuoto. Non la TC prima. Non aspettare i genitori. Non inventare il gruppo sanguigno.",
   "goldStandardPath": [
     "emorragia",
-    "bacino"
+    "bacino",
+    "controllo-emorragia"
   ],
   "goldPathNarrative": "Controlli il sangue e metti la cintura. Non fai la TC prima.",
   "examLatencies": {
     "emorragia": 1,
     "bacino": 1,
-    "tc-total": 40
+    "tc-total": 40,
+    "controllo-emorragia": 5
   },
   "anamnesisQuestions": [
     {
@@ -181,26 +183,15 @@
         "tc-total": {
           "finding": "Ritarda compressione, laccio e cintura, che sono il primo trattamento.",
           "isAbnormal": false
+        },
+        "controllo-emorragia": {
+          "finding": "Compressione diretta, laccio e cintura pelvica applicati.",
+          "isAbnormal": false
         }
       }
     },
     "therapyMatrix": {
-      "indicated": [
-        {
-          "label": "Compressione, laccio e cintura pelvica",
-          "anyOf": [
-            {
-              "id": "emo",
-              "label": "Controllo dell'emorragia",
-              "aliases": [
-                "laccio",
-                "cintura",
-                "compressione"
-              ]
-            }
-          ]
-        }
-      ],
+      "indicated": [],
       "contraindicated": [
         {
           "id": "tc",

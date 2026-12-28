@@ -59,6 +59,7 @@ export const CAR_D01: ClinicalCase = {
   description:
     "Uomo, 62 anni, con pressione alta spesso poco curata, arriva in pronto soccorso con il 118 per un dolore toracico lacerante, " +
     "«a pugnalata», comparso all'improvviso, irradiato tra le scapole e al dorso.",
+  condition: "Dissezione aortica acuta di tipo A",
   category: "prassi-clinica",
   specialty: "cardiologia",
   specialtyLabel: "Cardiologia",
@@ -69,6 +70,14 @@ export const CAR_D01: ClinicalCase = {
   estimatedDurationMinutes: 30,
   timeLimitMinutes: 30,
   patientDeteriorationThreshold: 8,
+  patientProfile: {
+    healthLiteracy: "LOW",
+    emotionalState: "ANXIOUS",
+    adherence: "NON_COMPLIANT",
+    lifestyleAndSocial: { sleepQuality: "FAIR", stressLevel: "HIGH", socialSupport: "LIMITED" },
+    communicationStyle:
+      "Terrorizzato dal dolore, risponde a scatti. Ammette di saltare le pastiglie per la pressione se gli viene chiesto senza giudizio. Ha bisogno di frasi brevi e di una voce ferma.",
+  },
   patientPrompt: [
     "Sei G., 62 anni. Da pochi minuti hai un dolore lacerante al petto «a pugnalata» (10/10) che ti taglia fino alla schiena tra le scapole.",
     "Sei arrivato con il 118. Sei iperteso e spesso non prendi le pastiglie. Non dare diagnosi né valori vitali numerici.",

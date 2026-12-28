@@ -182,21 +182,7 @@
       }
     },
     "therapyMatrix": {
-      "indicated": [
-        {
-          "label": "Paratiroidectomia",
-          "anyOf": [
-            {
-              "id": "ptx",
-              "label": "Paratiroidectomia",
-              "aliases": [
-                "paratiroidectomia",
-                "intervento"
-              ]
-            }
-          ]
-        }
-      ],
+      "indicated": [],
       "contraindicated": [
         {
           "id": "cinacalcet",

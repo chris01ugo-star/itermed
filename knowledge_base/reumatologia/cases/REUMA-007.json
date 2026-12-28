@@ -26,9 +26,7 @@
   "goldStandardPath": [
     "anamnesi-schiena-infiammatoria",
     "rx-ossa",
-    "azione-fans-1",
-    "azione-fans-2",
-    "azione-followup-basdai"
+    "ves"
   ],
   "goldPathNarrative": "1) Anamnesi: dolore notturno, migliora col movimento, uveite, FANS mai a dose piena. 2) RX del bacino 30 euro: sacroileite già visibile. La RM da 220 euro non è il primo passo. 3) Almeno due FANS a dose massima per 4 settimane complessive. 4) Il bDMARD non si apre ora: serve ancora un ASDAS ≥2.1 dopo quel fallimento. 5) Se più avanti si scala, prima della siringa servono IGRA o Mantoux, RX torace, HBV, HCV e HIV. L'adalimumab da 450 euro oggi è l'errore.",
   "examLatencies": {
@@ -39,7 +37,8 @@
     "azione-followup-basdai": 10,
     "quantiferon": 5760,
     "rm": 2880,
-    "hiv-hcv-hbv": 1440
+    "hiv-hcv-hbv": 1440,
+    "ves": 120
   },
   "anamnesisQuestions": [
     {

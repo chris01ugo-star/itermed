@@ -14,7 +14,9 @@ import {
   type CaseFatalExamRef,
 } from "@/lib/services/evaluation-scoring";
 import { mentionsAffirmatively } from "@/lib/clinical/negation";
-import { evaluateTherapyAppropriateness } from "@/lib/services/evaluation-medications";
+import { examIdSatisfies } from "@/lib/exam-aliases";
+import { expandMedicationSearchText } from "@/lib/medications/dci";
+import { evaluateTherapyAppropriateness, normalizeTherapyText } from "@/lib/services/evaluation-medications";
 import { collectLlmFatalClaims, verifyFatalClaims } from "@/lib/services/fatal-error-verification";
 
 const KILLER_SWITCH_CAP = 17.9;
@@ -36,18 +38,39 @@ export type KillerSwitchCaseContext = {
   narrativeText?: string | null;
 };
 
+/** Atto salvavita verificato solo sul registro: un comando eseguito oppure un farmaco in ricetta. */
+type RequiredAct = { label: string; actions: string[]; drugs: string[] };
+
+function readRequiredActs(raw: unknown): RequiredAct[] {
+  if (!Array.isArray(raw)) return [];
+  const strings = (value: unknown): string[] =>
+    Array.isArray(value)
+      ? value.filter((item): item is string => typeof item === "string" && item.trim().length > 0)
+      : [];
+  return raw.flatMap((entry) => {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) return [];
+    const row = entry as { label?: unknown; actions?: unknown; drugs?: unknown };
+    const actions = strings(row.actions);
+    const drugs = strings(row.drugs);
+    if (typeof row.label !== "string" || !row.label.trim() || actions.length + drugs.length === 0) return [];
+    return [{ label: row.label.trim(), actions, drugs }];
+  });
+}
+
 function readKillerRules(baseline: unknown): {
   fatalIfPrescribed: string[][];
   fatalIfOmitted: string[][];
+  requiredActs: RequiredAct[];
 } {
-  const empty = { fatalIfPrescribed: [], fatalIfOmitted: [] };
+  const empty = { fatalIfPrescribed: [], fatalIfOmitted: [], requiredActs: [] };
   if (!baseline || typeof baseline !== "object" || Array.isArray(baseline)) return empty;
   const raw = (baseline as { killerRules?: unknown }).killerRules;
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) return empty;
-  const record = raw as { fatalIfPrescribed?: unknown; fatalIfOmitted?: unknown };
+  const record = raw as { fatalIfPrescribed?: unknown; fatalIfOmitted?: unknown; requiredActs?: unknown };
   return {
     fatalIfPrescribed: aliasGroups(record.fatalIfPrescribed),
     fatalIfOmitted: aliasGroups(record.fatalIfOmitted),
+    requiredActs: readRequiredActs(record.requiredActs),
   };
 }
 
@@ -127,6 +150,11 @@ export function assessFatalErrors(
     .flatMap((med) => [med.id, med.commercialName, med.activeIngredient])
     .join("\n")
     .toLowerCase();
+  const prescribedText = normalizeTherapyText(
+    (caseContext?.prescribedMedications ?? [])
+      .map((med) => expandMedicationSearchText(med.commercialName, med.activeIngredient))
+      .join(" "),
+  );
   const narrative = [
     caseContext?.narrativeText ?? "",
     ...(caseContext?.executedActionIds ?? []),
@@ -147,6 +175,21 @@ export function assessFatalErrors(
     push(
       `Omissione salvavita: ${aliases[0]}`,
       "Azione marcata fatale nel caso clinico e assente da chat, prescrizioni e registro esecutivo.",
+    );
+  }
+
+  // Arresto: RCP, shock e adrenalina contano solo se eseguiti. Scriverli in chat non basta.
+  const executed = caseContext?.executedActionIds ?? [];
+  for (const act of rules.requiredActs) {
+    const done =
+      act.actions.some((action) => executed.some((id) => examIdSatisfies(id, action))) ||
+      act.drugs.some((drug) => ` ${prescribedText}`.includes(` ${normalizeTherapyText(drug)}`));
+    if (done) continue;
+    push(
+      `Omissione salvavita: ${act.label}`,
+      act.actions.length > 0
+        ? "Atto indicato dal caso e assente dal registro dei comandi di emergenza."
+        : "Farmaco indicato dal caso e assente dalle prescrizioni.",
     );
   }
 

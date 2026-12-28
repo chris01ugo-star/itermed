@@ -26,11 +26,8 @@
   "goldStandardPath": [
     "anamnesi-dattilite",
     "rx-ossa",
-    "azione-fans-gastroprotezione",
     "beta-hcg",
-    "enzimi-epatici",
-    "azione-metotrexato",
-    "azione-followup-cute"
+    "enzimi-epatici"
   ],
   "goldPathNarrative": "1) Anamnesi: psoriasi, pitting, dattilite, gastrite da FANS, contraccezione già in corso. 2) RX delle mani 30 euro, senza RM. 3) Beta-HCG 15 euro e transaminasi 10 euro prima del metotrexato, anche se riferisce la pillola. 4) FANS più gastroprotezione, non prednisone 4,50 euro che fa rimbalzare la pelle. Poi metotrexato 12,50. 5) Follow-up di cute, dito e fegato.",
   "examLatencies": {

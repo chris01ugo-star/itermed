@@ -6,7 +6,7 @@ import { isKnowledgeBaseCaseIdShape } from "@/lib/data/cases/registry-store";
 import { prisma } from "@/lib/prisma";
 import { fenceContext } from "@/lib/security/prompt-context";
 import { sanitizeForExternalAI } from "@/lib/security/sanitize-for-ai";
-import { RELATED_EXAM_IDS } from "@/lib/simulator/exam-finding-text";
+import { relatedFindingIds } from "@/lib/simulator/exam-finding-text";
 import {
   inferExamReportCategory,
   stripNonClinicalAnchors,
@@ -84,7 +84,7 @@ function collectAnchor(
     Boolean,
   );
   const relatedParts: string[] = [];
-  for (const relatedId of RELATED_EXAM_IDS[examId] ?? []) {
+  for (const relatedId of relatedFindingIds(examId, Object.keys(values))) {
     const text = [anchorFromEntry(values[relatedId]), anchorFromEntry(baseline?.[relatedId])]
       .filter(Boolean)
       .join("\n");

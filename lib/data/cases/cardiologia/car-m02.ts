@@ -56,6 +56,7 @@ export const CAR_M02: ClinicalCase = {
     "Uomo, 74 anni, cardiopatia ischemico-ipertensiva e HFrEF (FE 35%), condotto in PS via 118 per grave dispnea " +
     "ad esordio iperacuto notturno (ortopnea marcata), fame d'aria, tachipnea (32 atti/min) e tosse con espettorato " +
     "schiumoso rosato. Caso gold standard Prassi Clinica — Cardiologia — Medio (CPAP + diuretico + nitrati).",
+  condition: "Edema polmonare acuto cardiogeno su scompenso cardiaco a frazione di eiezione ridotta",
   category: "prassi-clinica",
   specialty: "cardiologia",
   specialtyLabel: "Cardiologia",
@@ -66,6 +67,14 @@ export const CAR_M02: ClinicalCase = {
   estimatedDurationMinutes: 25,
   timeLimitMinutes: 25,
   patientDeteriorationThreshold: 8,
+  patientProfile: {
+    healthLiteracy: "MEDIUM",
+    emotionalState: "ANXIOUS",
+    adherence: "PARTIAL",
+    lifestyleAndSocial: { sleepQuality: "POOR", stressLevel: "HIGH", socialSupport: "ADEQUATE" },
+    communicationStyle:
+      "Parla a frasi brevissime perché gli manca il fiato. È spaventato e agitato. Ha bisogno di istruzioni semplici e di sapere che non resta solo; si calma quando respira meglio.",
+  },
   patientPrompt: [
     "Sei L., 74 anni. Di notte ti sei svegliato con fame d'aria terribile, non riesci a sdraiarti, tossisci una schiuma rosata.",
     "Sei seduto, sudato, agitato. Hai lo scompenso con FE bassa. Non dare diagnosi né valori vitali numerici.",

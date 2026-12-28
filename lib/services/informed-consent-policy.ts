@@ -1,4 +1,5 @@
 import { canonicalExamId } from "@/lib/exam-aliases";
+import { EMERGENCY_MILESTONE_SOURCE } from "@/lib/simulator/emergency-commands";
 import type { CaseCommunicationProfile } from "@/lib/services/case-communication-profile";
 
 export const CONSENT_ACTION_IDS = ["informed_consent", "consenso-informato"] as const;
@@ -6,7 +7,7 @@ export const CONSENT_ACTION_IDS = ["informed_consent", "consenso-informato"] as 
 /** Procedure che richiedono consenso prima dell'esecuzione. */
 const INVASIVE_EXAMS = new Set([
   "coronarografia", "fna", "biopsia", "broncoscopia", "cistoscopia", "colonscopia", "egds",
-  "laringoscopia", "artrocentesi", "liquidi", "paracentesi", "cardioversione", "pacing",
+  "laringoscopia", "artrocentesi", "liquidi", "paracentesi", "cardioversione", "pacing", "pericardiocentesi", "sbrigliamento",
   "studio-elettrofisiologico", "biopsia-renale", "biopsia-epatica",
 ]);
 
@@ -98,7 +99,7 @@ export function assessInformedConsent(params: {
   const needingSet = new Set(needing);
   const firstProcedureAt = params.milestones
     .filter((item) => {
-      if (item.source !== "exam_request") return false;
+      if (item.source !== "exam_request" && item.source !== EMERGENCY_MILESTONE_SOURCE) return false;
       const id = (item.evidence ?? "").split(" — ")[0] ?? "";
       return needingSet.has(canonicalExamId(id));
     })

@@ -24,11 +24,12 @@
   "patientPrompt": "E' istituzionalizzato e non ha i criteri della nota. Non bloccate il supplemento per un esame da 14 euro.",
   "correctSolution": "Non richiedere la 25 OH come condizione. La nota 96 ammette il supplemento diretto, senza misura preventiva, nell'anziano istituzionalizzato. La misura resta appropriata se ci sono sintomi, farmaci interferenti, malassorbimento, patologia ossea o PTH alto con calcemia bassa o normale: qui non ci sono.",
   "goldStandardPath": [
-    "vitamina-d"
+    "valutazione-nota-96"
   ],
   "goldPathNarrative": "In questo gruppo la misura preventiva non e' necessaria. Quattordici euro non sono il lasciapassare.",
   "examLatencies": {
-    "vitamina-d": 20
+    "vitamina-d": 20,
+    "valutazione-nota-96": 5
   },
   "anamnesisQuestions": [
     {
@@ -87,13 +88,13 @@
   },
   "mandatoryExams": [
     {
-      "examId": "vitamina-d",
+      "examId": "valutazione-nota-96",
       "name": "Valutazione della nota 96",
       "finding": "Istituzionalizzato senza criteri di misura: supplemento diretto, esame non necessario.",
       "isAbnormal": false
     },
     {
-      "examId": "vitamina-d",
+      "examId": "valutazione-nota-96",
       "name": "25 OH non eseguita come lasciapassare",
       "finding": "Il test da 14 euro non condiziona il supplemento.",
       "isAbnormal": false

@@ -61,7 +61,8 @@ export async function GET(req: Request) {
       )
       AND NOT EXISTS (
         SELECT 1 FROM "SessionReport" AS sr
-        WHERE sr."rawTrace"->>'liveSessionId' = cs."id"
+        WHERE sr."liveSessionId" = cs."id"
+           OR sr."rawTrace"->>'liveSessionId' = cs."id"
            OR sr."rawTrace"->'jobQueue'->>'liveSessionId' = cs."id"
       )
     `;
@@ -73,6 +74,7 @@ export async function GET(req: Request) {
       },
       data: {
         status: "FAILED",
+        workerToken: null,
         progressMessage: "Elaborazione interrotta: timeout oltre 48 ore.",
       },
     });

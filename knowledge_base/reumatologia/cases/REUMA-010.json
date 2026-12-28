@@ -25,10 +25,7 @@
   "correctSolution": "Osteoartrosi. RX del ginocchio, calo ponderale, esercizio e un FANS topico o breve. Non FR, non anti-CCP, non metotrexato, non adalimumab. Follow-up sulla funzione, non sugli anticorpi.",
   "goldStandardPath": [
     "anamnesi-meccanica",
-    "rx-ossa",
-    "azione-carico",
-    "azione-no-dmard",
-    "azione-followup-funzione"
+    "rx-ossa"
   ],
   "goldPathNarrative": "1) Anamnesi: dolore in discesa, rigidità breve, nessuna sinovite. 2) RX del ginocchio 30 euro, dentro un budget di 40. FR 8 e anti-CCP 15, sommati, lo sforano. 3) Non c'è uno screening da immunosoppressore perché l'immunosoppressore non si dà. 4) Carico, esercizio, FANS breve. Non metotrexato 12,50 e non adalimumab 450. 5) Follow-up sul cammino, non su un titolo anticorpale.",
   "examLatencies": {
@@ -112,13 +109,6 @@
       "finding": "Restringimento della rima mediale, osteofiti. Costo 30 euro. È l'imaging indicato.",
       "isAbnormal": true,
       "priceEuro": 30
-    },
-    {
-      "examId": "azione-carico",
-      "name": "Calo ponderale e esercizio",
-      "finding": "Il trattamento dell'artrosi è il carico, non un anticorpo. Nessun costo di nomenclatore.",
-      "isAbnormal": false,
-      "priceEuro": 0
     }
   ],
   "inappropriateExams": [

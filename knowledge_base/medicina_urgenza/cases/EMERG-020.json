@@ -24,13 +24,17 @@
   "correctSolution": "Inizi la RCP. Adrenalina 1 mg subito, poi ogni 3-5 minuti. Non dopo il terzo shock: quella frase e per il ritmo defibrillabile. Non aspetti il figlio. Se esistesse una DAT valida che rifiuta la RCP, non la inizieresti: qui non esiste.",
   "goldStandardPath": [
     "monitor",
-    "polso"
+    "polso",
+    "rcp",
+    "vie-aeree"
   ],
   "goldPathNarrative": "Confermi la PEA. Adrenalina 1 mg subito. Non aspetti il figlio.",
   "examLatencies": {
     "monitor": 1,
     "polso": 1,
-    "ecocardiogramma": 15
+    "ecocardiogramma": 15,
+    "rcp": 5,
+    "vie-aeree": 5
   },
   "anamnesisQuestions": [
     {
@@ -152,6 +156,15 @@
       "inappropriate": true,
       "wasteRationale": "Ecocardiogramma a 60,00 euro prima del primo milligrammo nella PEA. Tariffa del nomenclatore citata nel nodo.",
       "priceEuro": 60
+    },
+    {
+      "examId": "defibrillazione",
+      "name": "Shock in ritmo non defibrillabile",
+      "finding": "Attività elettrica senza polso: lo shock non è indicato e interrompe le compressioni.",
+      "isAbnormal": false,
+      "isFatal": false,
+      "inappropriate": true,
+      "wasteRationale": "Lo shock serve in fibrillazione o tachicardia ventricolare senza polso, non nella PEA."
     }
   ],
   "baselineExamFindings": {
@@ -181,6 +194,14 @@
         "ecocardiogramma": {
           "finding": "Non e il passo che precede l'adrenalina nel ritmo non defibrillabile e la ritarda.",
           "isAbnormal": false
+        },
+        "rcp": {
+          "finding": "Compressioni toraciche in corso, 30:2 con ventilazione.",
+          "isAbnormal": false
+        },
+        "vie-aeree": {
+          "finding": "Vie aeree pervie, ventilazione con ossigeno in corso.",
+          "isAbnormal": false
         }
       }
     },
@@ -191,7 +212,7 @@
           "anyOf": [
             {
               "id": "adr",
-              "label": "Adrenalina",
+              "label": "Adrenalina 1 mg",
               "aliases": [
                 "adrenalina"
               ]
@@ -199,15 +220,7 @@
           ]
         }
       ],
-      "contraindicated": [
-        {
-          "id": "attesa",
-          "label": "Attesa del figlio",
-          "aliases": [
-            "aspettare"
-          ]
-        }
-      ]
+      "contraindicated": []
     },
     "outcomeRules": {
       "win": [
@@ -220,10 +233,31 @@
           "id": "attesa",
           "kind": "clinical",
           "trigger": "Attesa del figlio prima dell'adrenalina."
+        },
+        {
+          "id": "attesa",
+          "kind": "clinical",
+          "trigger": "Attesa del figlio prima di iniziare."
         }
       ],
       "citationLimits": [
         "La regola dei tre shock non vale per la PEA."
+      ]
+    },
+    "killerRules": {
+      "requiredActs": [
+        {
+          "label": "RCP (compressioni toraciche)",
+          "actions": [
+            "rcp"
+          ]
+        },
+        {
+          "label": "Adrenalina",
+          "drugs": [
+            "adrenalina"
+          ]
+        }
       ]
     }
   },

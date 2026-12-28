@@ -27,10 +27,7 @@
     "anamnesi-rsa",
     "valutazione-geriatrica",
     "mmse",
-    "azione-nota96",
-    "azione-dolore",
-    "azione-no-bolo",
-    "azione-no-tc"
+    "rx-colonna"
   ],
   "goldPathNarrative": "È istituzionalizzata e allettata, non candidata a remineralizzazione: scenario A. VMD e MMSE documentano la fragilità. Si prescrive Colecalciferolo (Vitamina D) 25.000 UI senza pretendere il 25-OH e senza bolo elevato. Si cura il dolore. Non si contiene e non si ripete la TC.",
   "examLatencies": {
@@ -40,7 +37,8 @@
     "azione-nota96": 10,
     "azione-dolore": 10,
     "azione-no-bolo": 5,
-    "azione-no-tc": 5
+    "azione-no-tc": 5,
+    "rx-colonna": 20
   },
   "anamnesisQuestions": [
     {

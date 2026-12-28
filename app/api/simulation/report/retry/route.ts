@@ -56,6 +56,7 @@ export async function POST(req: Request) {
       where: { id: reportId, userId, status: "FAILED" },
       data: {
         status: "PENDING",
+        workerToken: null,
         progress: 10,
         progressMessage: "Nuova valutazione in corso...",
       } satisfies Prisma.SessionReportUpdateManyMutationInput,

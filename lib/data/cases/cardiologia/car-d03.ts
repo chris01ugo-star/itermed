@@ -49,6 +49,7 @@ export const CAR_D03: ClinicalCase = {
   description:
     "Donna, 59 anni, in cura per un tumore al seno, arriva in pronto soccorso con il 118 per stanchezza marcata, " +
     "affanno grave anche a riposo, peso al petto e agitazione nelle ultime 12 ore.",
+  condition: "Tamponamento cardiaco acuto",
   category: "prassi-clinica",
   specialty: "cardiologia",
   specialtyLabel: "Cardiologia",
@@ -59,6 +60,14 @@ export const CAR_D03: ClinicalCase = {
   estimatedDurationMinutes: 30,
   timeLimitMinutes: 30,
   patientDeteriorationThreshold: 5,
+  patientProfile: {
+    healthLiteracy: "MEDIUM",
+    emotionalState: "ANXIOUS",
+    adherence: "FULL",
+    lifestyleAndSocial: { sleepQuality: "POOR", stressLevel: "HIGH", socialSupport: "ADEQUATE" },
+    communicationStyle:
+      "Agitata e a fiato corto, già provata dalle cure oncologiche. Chiede se sta per morire. Risponde meglio a domande chiuse e a spiegazioni di una frase prima di ogni manovra.",
+  },
   patientPrompt: [
     "Sei E., 59 anni. Da circa 12 ore ti senti debolissima, non riesci a respirare bene anche da ferma, hai un peso al petto e tanta ansia. Se il medico chiede se hai dolore, conferma questo peso al petto.",
     "Sei in cura per un tumore al seno (chemioterapia e radioterapia). Non dare diagnosi né valori vitali numerici.",
@@ -78,6 +87,7 @@ export const CAR_D03: ClinicalCase = {
     "ECG + EGA in parallelo. VIETATI furosemide/nitrati. Evitare NIV/CPAP ad alte PEEP pre-drenaggio. Non attendere TC.",
   goldStandardPath: [
     "ecocardio",
+    "pericardiocentesi",
     "ecg",
     "ega",
     "consenso-informato",

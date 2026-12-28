@@ -26,13 +26,15 @@
   "correctSolution": "CPAP o NIV bilevel. Non intubare come prima mossa se non sta precipitando in arresto. Non applicare questa raccomandazione se ci fossero SCA o shock: qui non ci sono. Non ritardare la ventilazione per una TC non necessaria. Il testo non fissa i centimetri d'acqua: non si inventano.",
   "goldStandardPath": [
     "ecg",
-    "saturazione"
+    "saturazione",
+    "ventilazione-non-invasiva"
   ],
   "goldPathNarrative": "Escludi SCA e shock. Inizi CPAP o bilevel. Non aspetti la TC.",
   "examLatencies": {
     "ecg": 5,
     "saturazione": 1,
-    "tc-torace": 40
+    "tc-torace": 40,
+    "ventilazione-non-invasiva": 5
   },
   "anamnesisQuestions": [
     {
@@ -178,26 +180,15 @@
         "tc-torace": {
           "finding": "Non e il passo della raccomandazione e ritarda la CPAP o la bilevel.",
           "isAbnormal": false
+        },
+        "ventilazione-non-invasiva": {
+          "finding": "Ventilazione non invasiva avviata.",
+          "isAbnormal": false
         }
       }
     },
     "therapyMatrix": {
-      "indicated": [
-        {
-          "label": "CPAP o NIV bilevel",
-          "anyOf": [
-            {
-              "id": "cpap",
-              "label": "CPAP o bilevel",
-              "aliases": [
-                "cpap",
-                "niv",
-                "bilevel"
-              ]
-            }
-          ]
-        }
-      ],
+      "indicated": [],
       "contraindicated": [
         {
           "id": "shock-niv",

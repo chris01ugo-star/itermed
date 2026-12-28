@@ -46,6 +46,7 @@ export const CAR_M04: ClinicalCase = {
   description:
     "Uomo, 34 anni, senza fattori di rischio noti, ha un dolore toracico acuto e pungente che aumenta se respira fondo o si sdraia " +
     "e migliora se sta seduto chino in avanti. Circa dieci giorni fa aveva avuto un malessere con febbre.",
+  condition: "Pericardite acuta idiopatica o post-virale",
   category: "prassi-clinica",
   specialty: "cardiologia",
   specialtyLabel: "Cardiologia",
@@ -56,6 +57,14 @@ export const CAR_M04: ClinicalCase = {
   estimatedDurationMinutes: 25,
   timeLimitMinutes: 25,
   patientDeteriorationThreshold: 12,
+  patientProfile: {
+    healthLiteracy: "MEDIUM",
+    emotionalState: "ANXIOUS",
+    adherence: "FULL",
+    lifestyleAndSocial: { sleepQuality: "GOOD", stressLevel: "MEDIUM", socialSupport: "ADEQUATE" },
+    communicationStyle:
+      "Giovane, preoccupato che sia un infarto. Descrive bene il dolore e le posizioni che lo cambiano. Si tranquillizza se il medico spiega perché il quadro è diverso da un infarto.",
+  },
   patientPrompt: [
     "Sei L., 34 anni. Hai un dolore al petto pungente che peggiora se respiri fondo o ti sdrai, e migliora se ti siedi chino in avanti.",
     "Dieci giorni fa avevi mal di gola e un po' di febbre. Non fumi, non hai colesterolo alto. Non dare diagnosi né valori vitali numerici.",

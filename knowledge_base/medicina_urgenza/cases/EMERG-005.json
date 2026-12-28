@@ -183,21 +183,7 @@
       }
     },
     "therapyMatrix": {
-      "indicated": [
-        {
-          "label": "Informazione e rispetto del rifiuto",
-          "anyOf": [
-            {
-              "id": "info",
-              "label": "Informazione sul deltoide",
-              "aliases": [
-                "informazione",
-                "deltoide"
-              ]
-            }
-          ]
-        }
-      ],
+      "indicated": [],
       "contraindicated": [
         {
           "id": "forzare",

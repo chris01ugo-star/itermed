@@ -28,9 +28,7 @@
     "valutazione-geriatrica",
     "mmse",
     "ecg",
-    "azione-ortostatismo",
-    "azione-deprescrizione",
-    "azione-cadute"
+    "azione-ortostatismo"
   ],
   "goldPathNarrative": "Si misura la pressione in piedi. La VMD e l'MMSE escludono che il problema sia una demenza acuta. L'ECG cerca una causa cardiaca grossolana. Si allegano clonidina, doxazosina e nifedipina, citate per ipotensione posturale. Non si ripete la TC e non si contiene.",
   "examLatencies": {

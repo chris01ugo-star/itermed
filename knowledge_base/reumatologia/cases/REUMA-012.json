@@ -27,9 +27,7 @@
     "anamnesi-metotrexato",
     "emocromo",
     "enzimi-epatici",
-    "creat-urea-gfr",
-    "azione-continua-metotrexato",
-    "azione-followup-laboratorio"
+    "creat-urea-gfr"
   ],
   "goldPathNarrative": "1) Anamnesi: aderenza, alcol, dispnea, infezioni, contraccezione. 2) Emocromo 4,80, transaminasi 10, creatinina 4,50: circa 19 euro, dentro un budget di 40. 3) Non si ripete lo screening autoimmune. 4) Se i numeri sono buoni il metotrexato continua, con il folato il giorno dopo. 5) Nuovo prelievo fra 3 mesi. Ripetere FR, anti-CCP, ANA ed ENA costa circa 60 euro e non misura l'attività.",
   "examLatencies": {

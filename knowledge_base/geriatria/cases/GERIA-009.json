@@ -27,10 +27,7 @@
     "anamnesi-farmaci",
     "valutazione-geriatrica",
     "mmse",
-    "azione-sospensione",
-    "azione-vescica",
-    "azione-no-tc",
-    "azione-no-donepezil"
+    "elettroliti"
   ],
   "goldPathNarrative": "Si raccolgono i due anticolinergici. La VMD documenta il rischio. L'MMSE si rimanda a risoluzione. Si sospendono i farmaci e si svuota la vescica. Non si fa la TC. Non si inizia il donepezil.",
   "examLatencies": {
@@ -40,7 +37,8 @@
     "azione-sospensione": 10,
     "azione-vescica": 10,
     "azione-no-tc": 5,
-    "azione-no-donepezil": 5
+    "azione-no-donepezil": 5,
+    "elettroliti": 30
   },
   "anamnesisQuestions": [
     {

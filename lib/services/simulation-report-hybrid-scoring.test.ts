@@ -167,7 +167,7 @@ describe("unified simulation trace", () => {
       examOverrides: {
         ecg: { summary: "Sopraslivellamento anteriore", isAbnormal: true, formattedText: "ECG: STEMI anteriore" },
       },
-      indicatedExamIds: ["ecg", "troponin"],
+      examRules: { indicated: ["ecg", "troponin"], acceptable: [], inappropriate: [], fatal: [] },
       diagnosisEntered: "angina",
       diagnosisVerdict: { level: "WRONG_OR_EMPTY", rationale: "Patologia diversa da quella del caso." },
     });

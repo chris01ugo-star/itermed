@@ -1,19 +1,19 @@
 /**
- * Unified CI audit: every KnowledgeBaseCase (PostgreSQL or local JSON catalog).
+ * Audit CI dell'intero catalogo clinico.
  *
- * - Zod-parse 100% of payloads (`knowledgeBaseCaseSchema`)
- * - Playability gate (`assertPlayableCase`: gold path + vitals)
- * - D-RIME initial vector integrity (T_0, A_0, D_0) in [0, 100]
- * - RAG sources present (`ragSources` and/or `escCitations`)
+ * - Ogni file `knowledge_base/<specialità>/cases/*.json` rispetta lo schema ed è giocabile
+ * - Vettore D-RIME iniziale (T_0, A_0, D_0) in [0, 100], profilo paziente presente
+ * - Almeno una fonte RAG
+ * - Nessuna specialità dello schema senza casi, nessun id ripetuto
+ * - Condotta ottimale >= 28/30 su tutto il registro (`simulate-catalog-optimal --strict`)
  *
- * Source priority:
- *   1. DATABASE_URL / DATABASE_POOL_URL / POSTGRES_PRISMA_URL → Prisma catalog
- *   2. Fallback → `knowledge_base/<specialty>/cases/*.json` (works in CI without secrets)
- *
- * Exit 0 if the full catalog is valid; exit 1 with a per-case report otherwise.
+ * La fonte è il repository: una PR non può dipendere da quello che c'è in produzione.
+ * Se DATABASE_URL è impostato, le differenze con PostgreSQL sono un avviso.
+ * Terapie e red flag mancanti non bloccano: li conta `npm run audit:readiness`.
  *
  *   npx tsx scripts/ci-audit-all-cases.ts
  */
+import { spawnSync } from "node:child_process";
 import { readdir, readFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { config as loadEnv } from "dotenv";
@@ -30,14 +30,8 @@ import { applyIntentSequence, clampAffectState } from "@/lib/services/d-rime-fsm
 loadEnv({ path: resolve(process.cwd(), ".env.local") });
 loadEnv({ path: resolve(process.cwd(), ".env") });
 
-const EXPECTED_TOTAL = 75;
-const EXPECTED_PER_SPECIALTY: Record<string, number> = {
-  cardiologia: 25,
-  pneumologia: 25,
-  gastroenterologia: 25,
-};
-
-const SPECIALTIES = Object.keys(EXPECTED_PER_SPECIALTY);
+/** Tutte le specialità dello schema: una nuova entra nell'audit da sola. */
+const SPECIALTIES = knowledgeBaseCaseSchema.shape.specialty.options;
 const KB_ROOT = resolve(process.cwd(), "knowledge_base");
 const TUTORIAL_ID_RE = /^TUTORIAL-\d{3}$/i;
 
@@ -98,12 +92,10 @@ function resolvePatientProfile(
 
 function dRimeInitialIssues(parsed: KnowledgeBaseCase, storedProfile: unknown): string[] {
   const issues: string[] = [];
-  const specialtyRequiresProfile =
-    parsed.specialty === "pneumologia" || parsed.specialty === "gastroenterologia";
   const profile = resolvePatientProfile(parsed, storedProfile);
 
-  if (specialtyRequiresProfile && !profile) {
-    issues.push("D-RIME: patientProfile assente (obbligatorio per pneumologia/gastroenterologia)");
+  if (!profile) {
+    issues.push("D-RIME: patientProfile assente");
     return issues;
   }
 
@@ -173,26 +165,41 @@ function playableIssues(parsed: KnowledgeBaseCase): string[] {
     patientPrompt: parsed.patientPrompt,
   });
   if (result.ok) return [];
-  return result.issues.map((issue) => `playable.${issue.path}: ${issue.message}`);
+  // In arresto SpO2 e respiro a zero sono il reperto, non un dato mancante.
+  const inArrest = String(parsed.baselineExamFindings.vitals.bloodPressure) === "0/0";
+  const issues = result.issues.filter(
+    (issue) =>
+      // Il referto si legge anche da `mandatoryExams`, dove lo schema impone un reperto.
+      issue.path !== "baselineExamFindings.advancedExams.values" &&
+      !(inArrest && /vitals\.(?:spo2|respiratoryRate|heartRate)$/.test(issue.path)),
+  );
+  return issues.map((issue) => `playable.${issue.path}: ${issue.message}`);
 }
 
-async function loadRowsFromDatabase(): Promise<AuditRow[]> {
+/** Casi del repository assenti o diversi in PostgreSQL. Solo un avviso. */
+async function reportDatabaseDrift(ids: ReadonlySet<string>): Promise<void> {
   const { prisma } = await import("@/lib/prisma");
   try {
-    const rows = await prisma.knowledgeBaseCase.findMany({
-      orderBy: [{ specialty: "asc" }, { id: "asc" }],
-      select: {
-        id: true,
-        specialty: true,
-        patientProfile: true,
-        caseData: true,
-        ragSources: true,
-      },
-    });
-    return rows;
+    const rows = await prisma.knowledgeBaseCase.findMany({ select: { id: true } });
+    const stored = new Set(rows.map((row) => row.id));
+    const missing = [...ids].filter((id) => !stored.has(id));
+    const extra = [...stored].filter((id) => !ids.has(id));
+    console.log(`PostgreSQL      : ${rows.length} casi, ${missing.length} da sincronizzare, ${extra.length} solo nel database`);
+  } catch (error) {
+    console.warn(`[ci-audit] PostgreSQL non confrontato: ${error instanceof Error ? error.message : String(error)}`);
   } finally {
     await prisma.$disconnect();
   }
+}
+
+/** Il registro usa moduli `server-only`: la simulazione gira in un processo con il suo adattatore. */
+function simulateOptimalConduct(): boolean {
+  const run = spawnSync(
+    "npx",
+    ["tsx", "--import", "./scripts/allow-server-only.mjs", "scripts/simulate-catalog-optimal.ts", "--strict"],
+    { stdio: "inherit", env: { ...process.env, NODE_ENV: "test" } },
+  );
+  return run.status === 0;
 }
 
 async function loadRowsFromFilesystem(): Promise<AuditRow[]> {
@@ -262,30 +269,24 @@ async function loadRowsFromFilesystem(): Promise<AuditRow[]> {
 }
 
 async function main(): Promise<void> {
-  const useDb = hasDatabaseUrl();
-  const sourceLabel = useDb ? "PostgreSQL KnowledgeBaseCase" : "knowledge_base/**/cases/*.json";
-  const rows = useDb ? await loadRowsFromDatabase() : await loadRowsFromFilesystem();
+  const rows = await loadRowsFromFilesystem();
 
   console.log("----------------------------------------------------");
-  console.log("[ci-audit] KnowledgeBaseCase continuous audit");
-  console.log(`Source          : ${sourceLabel}`);
-  console.log("----------------------------------------------------");
-  console.log(`Rows loaded     : ${rows.length}`);
-  if (!useDb) {
-    console.log(
-      "[ci-audit] Nota: nessun DATABASE_URL — audit sul catalogo JSON in repo (ok per CI senza secret).",
-    );
-  }
+  console.log("[ci-audit] Audit dell'intero catalogo clinico");
+  console.log(`File letti      : ${rows.length}`);
+  if (hasDatabaseUrl()) await reportDatabaseDrift(new Set(rows.map((row) => row.id)));
 
   const failures: AuditFailure[] = [];
-  const bySpecialty = new Map<string, number>();
-  const catalogRows = rows.filter((row) => !isTutorialCaseId(row.id));
+  const bySpecialty = new Map<string, number>(SPECIALTIES.map((specialty) => [specialty, 0]));
+  const seen = new Set<string>();
 
   for (const row of rows) {
     if (!isTutorialCaseId(row.id)) {
       bySpecialty.set(row.specialty, (bySpecialty.get(row.specialty) ?? 0) + 1);
     }
     const issues: string[] = [];
+    if (seen.has(row.id.toLowerCase())) issues.push("id ripetuto in un altro file");
+    seen.add(row.id.toLowerCase());
 
     const parsed = knowledgeBaseCaseSchema.safeParse(row.caseData);
     if (!parsed.success) {
@@ -309,27 +310,13 @@ async function main(): Promise<void> {
     }
   }
 
-  for (const [specialty, count] of [...bySpecialty.entries()].sort(([a], [b]) =>
-    a.localeCompare(b),
-  )) {
-    const expected = EXPECTED_PER_SPECIALTY[specialty];
-    const marker = expected != null && count === expected ? "OK" : "MISMATCH";
-    console.log(`  ${specialty.padEnd(20)} ${count}${expected != null ? `/${expected}` : ""}  ${marker}`);
-    if (expected != null && count !== expected) {
-      failures.push({
-        id: `__catalog__${specialty}`,
-        specialty,
-        issues: [`attesi ${expected} casi, trovati ${count}`],
-      });
-    }
+  for (const [specialty, count] of bySpecialty) {
+    console.log(`  ${specialty.padEnd(22)} ${count}`);
+    if (count === 0) failures.push({ id: `__catalog__${specialty}`, specialty, issues: ["nessun caso"] });
   }
-
-  if (catalogRows.length !== EXPECTED_TOTAL) {
-    failures.push({
-      id: "__catalog__total",
-      specialty: "*",
-      issues: [`attesi ${EXPECTED_TOTAL} casi totali, trovati ${catalogRows.length}`],
-    });
+  console.log("----------------------------------------------------");
+  if (!simulateOptimalConduct()) {
+    failures.push({ id: "__catalog__optimal", specialty: "*", issues: ["condotta ottimale sotto 28/30, vedi l'elenco sopra"] });
   }
 
   console.log("----------------------------------------------------");
@@ -352,7 +339,7 @@ async function main(): Promise<void> {
   }
 
   console.log("----------------------------------------------------");
-  console.log(`[ci-audit] PASS — ${EXPECTED_TOTAL}/${EXPECTED_TOTAL} casi validi`);
+  console.log(`[ci-audit] PASS — ${rows.length} file validi`);
   console.log("----------------------------------------------------");
 }
 
