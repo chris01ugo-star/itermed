@@ -1,6 +1,7 @@
 import { prisma } from "@/lib/prisma";
 import type { Prisma } from "@prisma/client";
 import { getMedicationById } from "@/lib/medications/medication-repository";
+import { prescriptionConflict } from "@/lib/medications/route-compatibility";
 import { visibleMedicationName } from "@/lib/medications/dci";
 import {
   inferCompletedGoldSteps,
@@ -35,6 +36,12 @@ export async function recordSessionPrescription(params: {
   }
 
   const posology = params.posology.trim();
+  const conflict = prescriptionConflict({
+    dosageForm: medication.dosageForm,
+    route: params.route,
+    posology,
+  });
+  if (conflict) throw Object.assign(new Error(conflict), { status: 422 });
   const dci = visibleMedicationName(medication.commercialName, medication.activeIngredient);
   const trace = formatPrescriptionTrace({
     commercialName: dci,

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { EliteResultsClient } from "./EliteResultsClient";
 import { readOfflineReportCache } from "@/lib/reports/offline-report-cache";
+import { CRITICAL_PILLAR_LABEL, type CriticalPillar } from "@/lib/services/simulation-grading";
 import { buildResultsRadar } from "@/lib/reports/pillar-radar";
 import type { EliteReportData } from "@/lib/services/simulation-report-data";
 import type {
@@ -80,6 +81,8 @@ export function OfflineResultsGate({
   legalSources,
 }: OfflineResultsGateProps) {
   const [data, setData] = useState<EliteReportData | null>(null);
+  const [failedPillars, setFailedPillars] = useState<CriticalPillar[] | null>(null);
+  const [canRetry, setCanRetry] = useState(false);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -103,11 +106,15 @@ export function OfflineResultsGate({
         );
         const payload = (await res.json().catch(() => null)) as {
           status?: string;
+          failedPillars?: CriticalPillar[];
+          canRetry?: boolean;
           reportData?: EliteReportData | null;
           legalReport?: EliteReportData["legalAudit"] | null;
         } | null;
         if (cancelled) return;
-        if (res.ok && payload?.status === "COMPLETED" && payload.reportData) {
+        if (res.ok && (payload?.status === "COMPLETED" || payload?.status === "PARTIAL") && payload.reportData) {
+          setFailedPillars(payload.failedPillars ?? null);
+          setCanRetry(payload.canRetry === true);
           setData({
             ...payload.reportData,
             legalAudit: payload.reportData.legalAudit ?? payload.legalReport ?? undefined,
@@ -168,5 +175,14 @@ export function OfflineResultsGate({
     correctSolution,
     legalSources,
   });
-  return <EliteResultsClient {...props} />;
+  return (
+    <EliteResultsClient
+      {...props}
+      partial={
+        failedPillars
+          ? { failedPillars, canRetry, labels: failedPillars.map((pillar) => CRITICAL_PILLAR_LABEL[pillar]) }
+          : null
+      }
+    />
+  );
 }

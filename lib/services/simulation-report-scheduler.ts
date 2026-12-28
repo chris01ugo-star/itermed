@@ -1,30 +1,15 @@
 import { createLogger } from "@/lib/logger";
 import { prisma } from "@/lib/prisma";
+import { buildJobQueueRawTrace, readJobQueue } from "@/lib/services/simulation-report-job-queue";
 import {
   processSimulationReportJob,
   shouldResumeReportJob,
   type SimulationReportJobInput,
 } from "@/lib/services/simulation-report-worker";
 
-export { shouldResumeReportJob };
+export { buildJobQueueRawTrace, shouldResumeReportJob };
 
 const schedulerLogger = createLogger("simulation-report-scheduler");
-
-type JobQueuePayload = {
-  evaluationChatHistory: SimulationReportJobInput["evaluationChatHistory"];
-  exams: SimulationReportJobInput["exams"];
-  normalizedReportText: string;
-  caseContext?: string;
-  finalDiagnosis?: string;
-  liveSessionId?: string;
-  requestedExamIds?: string[];
-  executedActionIds?: string[];
-  physicalExams?: SimulationReportJobInput["physicalExams"];
-  helpRequested?: boolean;
-  helpRequestCount?: number;
-  selectedOptions?: SimulationReportJobInput["selectedOptions"];
-  caseData?: SimulationReportJobInput["caseData"];
-};
 
 const globalForScheduler = globalThis as unknown as {
   simulationReportJobs?: Map<string, Promise<void>>;
@@ -32,10 +17,6 @@ const globalForScheduler = globalThis as unknown as {
 
 const activeJobs = globalForScheduler.simulationReportJobs ?? new Map<string, Promise<void>>();
 globalForScheduler.simulationReportJobs = activeJobs;
-
-export function buildJobQueueRawTrace(payload: JobQueuePayload) {
-  return { jobQueue: payload };
-}
 
 export function scheduleSimulationReportJob(
   input: SimulationReportJobInput,
@@ -111,7 +92,7 @@ export async function ensureSimulationReportProcessing(
     return null;
   }
 
-  const queue = (report.rawTrace as { jobQueue?: JobQueuePayload } | null)?.jobQueue;
+  const queue = readJobQueue(report.rawTrace);
   if (!queue) {
     schedulerLogger.warn("Cannot kick report job — missing jobQueue payload", { reportId });
     return null;
@@ -124,22 +105,10 @@ export async function ensureSimulationReportProcessing(
 
   const job = scheduleSimulationReportJob(
     {
+      ...queue,
       reportId: report.id,
       userId: report.userId,
       caseId: report.caseId,
-      liveSessionId: queue.liveSessionId,
-      evaluationChatHistory: queue.evaluationChatHistory,
-      exams: queue.exams,
-      normalizedReportText: queue.normalizedReportText,
-      caseContext: queue.caseContext,
-      finalDiagnosis: queue.finalDiagnosis,
-      requestedExamIds: queue.requestedExamIds,
-      executedActionIds: queue.executedActionIds,
-      physicalExams: queue.physicalExams,
-      helpRequested: queue.helpRequested,
-      helpRequestCount: queue.helpRequestCount,
-      selectedOptions: queue.selectedOptions,
-      caseData: queue.caseData,
     },
     { reclaim: report.status === "PROCESSING" },
   );

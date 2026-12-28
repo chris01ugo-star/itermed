@@ -2,7 +2,7 @@ import { z } from "zod";
 import { generateObject } from "ai";
 import { runAuditCall } from "@/lib/ai/audit-call";
 import { MODEL_GPT_61_SOL, openAIObjectCall } from "@/lib/ai/models";
-import { asOpenAIStrictSchema } from "@/lib/ai/strict-schema";
+import { asReportSchema } from "@/lib/ai/strict-schema";
 
 export const ClinicalAuditResultSchema = z.object({
   status: z.enum(["EVALUATED", "NOT_EVALUABLE"]),
@@ -17,7 +17,7 @@ export const ClinicalAuditResultSchema = z.object({
     .string()
     .max(600)
     .describe(
-      "2-3 frasi sul giudizio di accuratezza: errori gravi, omissioni e aderenza al Gold Path. Non ripetere solo il numero.",
+      "2-3 frasi complete su errori gravi, omissioni e aderenza al Gold Path. Nessun punteggio, tetto o calcolo.",
     ),
   diagnosticMatch: z.object({
     userDiagnosis: z.string(),
@@ -66,6 +66,7 @@ REGOLE TASSATIVE:
 3-ter. SE IL PAZIENTE È IN ARRESTO, INCOSCIENTE O NON PUÒ PARLARE, NON CONTESTARE L'ANAMNESI O IL COLLOQUIO MANCANTI: VALUTA LE MANOVRE E I FARMACI.
 4. INDICA CON PRECISIONE OGNI AZIONE FONDAMENTALE OMESSA ED OGNI AZIONE CORRETTA ESEGUITA.
 5. COMPILA executiveSummary CON 2-3 FRASI CHE SPIEGANO ERRORI GRAVI, OMISSIONI E ADERENZA AL GOLD PATH. NON LIMITARTI A RIPETERE clinicalAccuracyScore.
+6. NEI TESTI SCRIVI FRASI BREVI E COMPLETE RIVOLTE ALLO STUDENTE. NON SCRIVERE PUNTEGGI, SOTTRAZIONI, TETTI O FORMULE, E NON COMMENTARE I DOCUMENTI RICEVUTI O MANCANTI. LA TRACCIA È IL REGISTRO DEL SERVER: CIÒ CHE RIPORTA COME ESEGUITO NON È UN'OMISSIONE.
 CALCOLO DEL PUNTEGGIO CLINICO (Parti da 100):
 - Intervento controindicato o fatale (es. farmaco errato con allergia nota): Punteggio MAX 20.
 - Mancato riconoscimento di una 'Red Flag' neurologica: -40 punti.
@@ -183,7 +184,7 @@ ${simulationTrace || "Traccia clinica non disponibile."}
       abortSignal,
       system: CLINICAL_AUDIT_SYSTEM_PROMPT,
       prompt: userPrompt,
-      schema: asOpenAIStrictSchema(ClinicalAuditResultSchema),
+      schema: asReportSchema(ClinicalAuditResultSchema),
     }),
   );
 

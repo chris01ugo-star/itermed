@@ -1,10 +1,18 @@
-import { LEGAL_AUDIT_TECHNICAL_MARKER } from "@/lib/reports/legal-audit-marker";
+import { LEGAL_AUDIT_TECHNICAL_MARKER, LEGAL_AUDIT_UNAVAILABLE_TEXT } from "@/lib/reports/legal-audit-marker";
 import { z } from "zod";
 import { generateObject } from "ai";
-import { MODEL_GPT_61_SOL, openAIObjectCall } from "@/lib/ai/models";
+import { MODEL_GPT_61_SOL, MODEL_GPT_61_TERRA, openAIObjectCall } from "@/lib/ai/models";
+import { classifyAuditFailure, type AuditFailure } from "@/lib/ai/audit-failure";
 import { runAuditCall } from "@/lib/ai/audit-call";
-import { asOpenAIStrictSchema } from "@/lib/ai/strict-schema";
+import { asReportSchema } from "@/lib/ai/strict-schema";
+import { createLogger } from "@/lib/logger";
+import { clipText, stripRetrievalMeta, stripScoringJargon } from "@/lib/text/report-text";
 import { formatAuditChatTranscript } from "@/lib/services/audit-chat-transcript";
+
+const log = createLogger("legal-audit");
+
+/** Righe di confronto richieste al modello. Con 16 la risposta non arrivava entro il timeout. */
+export const LEGAL_COMPARISON_MAX_ROWS = 8;
 
 export const LegalFaultCategorySchema = z.enum([
   "OTTIMALE",
@@ -31,8 +39,8 @@ export const LegalComparativeRowSchema = z.object({
     .describe("Spiegazione diretta, senza giri di parole, sul perché è tutelato o esposto."),
   sourceQuote: z
     .string()
-    .max(800)
-    .describe("Citazione testuale esatta e pulita dal LEGAL_CORPUS. Stringa vuota se non citabile."),
+    .max(240)
+    .describe("Una frase citata alla lettera dal LEGAL_CORPUS. Stringa vuota se non citabile."),
   temporalRelevance: z
     .string()
     .max(320)
@@ -75,8 +83,8 @@ export const LegalAuditResultSchema = z.object({
   comparativeAnalysis: z
     .array(LegalComparativeRowSchema)
     .min(1)
-    .max(16)
-    .describe("Confronto riga per riga: azione utente vs obbligo normativo."),
+    .max(LEGAL_COMPARISON_MAX_ROWS)
+    .describe("Confronto riga per riga, solo i punti decisivi: azione utente vs obbligo normativo."),
   uncoveredAreas: z.array(z.string().max(280)).max(8),
   guidelineCitations: z
     .array(z.string().max(280))
@@ -95,7 +103,80 @@ export type LegalSourceBasis =
 
 export type LegalAuditResult = z.infer<typeof LegalAuditResultSchema> & {
   sourceBasis?: LegalSourceBasis;
+  /** Un elemento per tentativo fallito. Presente solo se la perizia non è stata completata. */
+  technicalFailures?: Array<AuditFailure & { model?: string; durationMs?: number; promptChars?: number }>;
 };
+
+const looseText = z.preprocess((value) => (typeof value === "string" ? value.trim() : ""), z.string());
+const looseBoolean = z.preprocess(
+  (value) => (typeof value === "string" ? /^(?:true|s[iì]|yes|1)$/i.test(value.trim()) : Boolean(value)),
+  z.boolean(),
+);
+const looseEnumKey = (value: unknown) =>
+  typeof value === "string" ? value.trim().toUpperCase().replace(/[\s-]+/g, "_") : undefined;
+/** Elementi non validi scartati uno per uno: un campo secondario non annulla la perizia. */
+const looseList = <T>(item: z.ZodType<T, z.ZodTypeDef, unknown>, max: number) =>
+  z.preprocess(
+    (value) =>
+      (Array.isArray(value) ? value : [])
+        .map((entry) => item.safeParse(entry))
+        .filter((entry) => entry.success)
+        .map((entry) => entry.data)
+        .slice(0, max),
+    z.array(z.custom<T>()),
+  );
+
+const LooseRowSchema = z
+  .object({
+    userAction: looseText,
+    requiredAction: looseText,
+    isProtected: looseBoolean,
+    explanation: looseText,
+    sourceQuote: looseText,
+    temporalRelevance: looseText.optional(),
+    faultCategory: z.preprocess(looseEnumKey, LegalFaultCategorySchema.optional().catch(undefined)),
+  })
+  .refine((row) => Boolean(row.userAction || row.requiredAction));
+
+/** Obbligatorio solo il punteggio. Gli altri campi hanno una conversione o un valore di riserva. */
+const LooseLegalAuditSchema = z.object({
+  overallVerdict: z.preprocess(
+    looseEnumKey,
+    LegalAuditResultSchema.shape.overallVerdict.optional().catch(undefined),
+  ),
+  complianceScore: z.preprocess((value) => {
+    if (typeof value !== "string") return value;
+    const match = value.replace(",", ".").match(/-?\d+(?:\.\d+)?/);
+    return match ? Number(match[0]) : undefined;
+  }, z.number().finite().transform((value) => Math.max(0, Math.min(100, value)))),
+  executiveSummary: looseText,
+  cognitiveBiases: looseList(z.string().trim().min(1), 5),
+  comparativeAnalysis: looseList(LooseRowSchema, LEGAL_COMPARISON_MAX_ROWS),
+  uncoveredAreas: looseList(z.string().trim().min(1), 8),
+  guidelineCitations: looseList(z.string().trim().min(1), 8),
+});
+
+/** Legge la risposta del modello. Lancia `ZodError` solo se manca il punteggio. */
+export function parseLegalAuditResponse(raw: unknown): LegalAuditResult {
+  const parsed = LooseLegalAuditSchema.parse(raw);
+  const verdict =
+    parsed.overallVerdict && parsed.overallVerdict !== "NOT_EVALUABLE"
+      ? parsed.overallVerdict
+      : legalVerdictForScore("PARTIALLY_PROTECTED", parsed.complianceScore);
+  return {
+    ...parsed,
+    status: "EVALUATED",
+    overallVerdict: verdict,
+    executiveSummary:
+      parsed.executiveSummary ||
+      parsed.comparativeAnalysis.find((row) => !row.isProtected && row.explanation)?.explanation ||
+      "Perizia completata: il dettaglio è nel confronto riga per riga.",
+    comparativeAnalysis: parsed.comparativeAnalysis.map((row) => ({
+      ...row,
+      temporalRelevance: row.temporalRelevance || undefined,
+    })),
+  };
+}
 
 export const LEGAL_AUDIT_SYSTEM_PROMPT = `
 AGISCI COME UN PERITO MEDICO-LEGALE (CTU) SPIETATO E INTRANSIGENTE. Valuta l'operato incrociando la Legge Gelli-Bianco, il Codice Deontologico, la Legge 219/2017 e le Linee Guida EBM (Evidence Based Medicine) presenti nel <<<LEGAL_CORPUS>>>.
@@ -121,6 +202,7 @@ REGOLE TASSATIVE:
 6. DOCUMENTAZIONE: Ciò che non è scritto non è stato fatto. Il referto ha cinque componenti nel blocco <<<REFERTO_CLINICO>>>: anamnesi ed esame obiettivo, riscontri e ragionamento, diagnosi e terapia, informazione/consenso/follow-up/red flags, chiusura formale. Penalizza in modo granulare e motivato ogni omissione: referto vuoto massimo 20; manca anamnesi o allergie −15; mancano riscontri −10; manca diagnosi o condotta −15; mancano red flags o informazione al paziente −15; manca il consenso/presa d'atto −15; manca la chiusura con data/qualifica −5. Se la Relazione di Dimissione è assente, applica -15 punti per documentazione mancante e isProtected = false sulle azioni non trascritte. Se il medico ha compilato la Relazione di Dimissione nel blocco <<<RELAZIONE_DI_DIMISSIONE>>>, NON applicare la penalità per documentazione mancante (-15 punti). Valuta invece se la relazione è coerente con diagnosi, esami e terapia: una relazione presente ma incoerente è un difetto di contenuto, non di assenza.
 7. FONTI: Il corpus include sempre la normativa nazionale di base (L. 24/2017, L. 219/2017, art. 476–479 c.p.), anche se i chunk RAG di specialità sono zero. In quel caso status resta EVALUATED. NOT_EVALUABLE_NO_SOURCES è riservato al solo fallimento tecnico, non all'assenza di chunk di specialità.
 8. LINEE GUIDA (ART. 5 L. 24/2017): Ai sensi dell'art. 5 della Legge 24/2017 (Gelli-Bianco), devi valutare se l'operato si discosta dalle raccomandazioni ufficiali. Se fornite, CITA SEMPRE le linee guida di riferimento nella tua analisi. Compila guidelineCitations con i titoli esatti del blocco <<<LINEE_GUIDA_DI_RIFERIMENTO>>> (SNLG, ISS, ESC, AHA o il titolo indicato) e con la Legge 24/2017. Uno scostamento ingiustificato è inosservanza delle raccomandazioni e riduce complianceScore.
+9. TESTO PER LO STUDENTE: al massimo ${LEGAL_COMPARISON_MAX_ROWS} righe, le più rilevanti. Frasi brevi e complete, in italiano. Non descrivere il calcolo del punteggio e non commentare la disponibilità, la completezza o i limiti delle fonti: se una fonte non serve, non citarla.
 `;
 
 const EMPTY_LEGAL_AUDIT: LegalAuditResult = {
@@ -157,18 +239,8 @@ export function createLegalAuditTechnicalFallback(): LegalAuditResult {
     status: "NOT_EVALUABLE_NO_SOURCES",
     overallVerdict: "NOT_EVALUABLE",
     complianceScore: 0,
-    executiveSummary:
-      "L'audit forense è temporaneamente non disponibile per problemi tecnici (timeout, rete o validazione della perizia). Il voto degli altri pilastri è stato comunque calcolato; la Tutela non è certificata in questa sessione.",
-    comparativeAnalysis: [
-      {
-        userAction: "Perizia CTU non completata per indisponibilità tecnica.",
-        requiredAction: "Chiudere di nuovo il caso quando il servizio di audit legale è operativo.",
-        isProtected: false,
-        explanation:
-          "Timeout, errore di rete o fallimento di validazione dello schema: l'audit legale è stato saltato per non bloccare la chiusura del caso.",
-        sourceQuote: "",
-      },
-    ],
+    executiveSummary: LEGAL_AUDIT_UNAVAILABLE_TEXT,
+    comparativeAnalysis: [],
     uncoveredAreas: [LEGAL_AUDIT_TECHNICAL_MARKER],
     guidelineCitations: [],
   };
@@ -182,16 +254,6 @@ export function legalVerdictForScore(
   if (verdict === "NOT_EVALUABLE" || verdict === "DEFENSIVE_MEDICINE_DETECTED") return verdict;
   if (score >= 85) return "FULLY_PROTECTED";
   return score >= 60 ? "PARTIALLY_PROTECTED" : "LEGAL_RISK_EXPOSED";
-}
-
-/**
- * Il punteggio resta quello della perizia, solo riportato in 0–100.
- * Una riga NEGLIGENZA_GRAVE non lo azzera: pesa entro il margine di `boundedLegalAdjustment`,
- * e lo sbarramento dipende dai fatti verificati in `computeLegalBase`.
- */
-function normalizeLegalScore(result: LegalAuditResult): LegalAuditResult {
-  const raw = Number(result.complianceScore);
-  return { ...result, complianceScore: Number.isFinite(raw) ? Math.max(0, Math.min(100, raw)) : 0 };
 }
 
 export type LegalPerformedAction = {
@@ -251,7 +313,7 @@ function uniqueGuidelineCitations(items: readonly string[], max = 8): string[] {
     const text = item.trim();
     if (!text) continue;
     if (out.some((existing) => existing.toLowerCase() === text.toLowerCase())) continue;
-    out.push(text.length > 280 ? text.slice(0, 280) : text);
+    out.push(clipText(text, 280));
     if (out.length >= max) break;
   }
   return out;
@@ -389,6 +451,34 @@ export function assembleLegalCorpus(params: {
   };
 }
 
+/** Tiene l'inizio e la fine di un blocco a righe intere. */
+function fitLines(text: string, max: number): string {
+  if (text.length <= max) return text;
+  const lines = text.split("\n").map((line) => clipText(line, Math.floor(max / 4)));
+  const head: string[] = [];
+  const tail: string[] = [];
+  let used = 0;
+  for (let i = 0, j = lines.length - 1; i <= j; ) {
+    const fromHead = head.length <= tail.length;
+    const line = fromHead ? lines[i] : lines[j];
+    if (used + line.length + 1 > max) break;
+    used += line.length + 1;
+    if (fromHead) {
+      head.push(line);
+      i += 1;
+    } else {
+      tail.unshift(line);
+      j -= 1;
+    }
+  }
+  return [...head, "[… parte centrale omessa …]", ...tail].join("\n");
+}
+
+const PROMPT_LIMITS = {
+  full: { ragChunks: 5, chunk: 900, report: 5_000, chat: 8_000, facts: 7_000 },
+  compact: { ragChunks: 0, chunk: 700, report: 2_500, chat: 3_500, facts: 3_500 },
+} as const;
+
 export function buildLegalAuditUserPrompt(params: {
   simulationLog: {
     chatHistory: unknown[];
@@ -405,34 +495,46 @@ export function buildLegalAuditUserPrompt(params: {
   patientCondition?: string | null;
   /** Fatti già accertati: il modello non può contraddirli. */
   verifiedFacts?: string | null;
+  /** Secondo tentativo: solo la normativa nazionale e i blocchi accorciati. */
+  compact?: boolean;
 }): string {
-  const legalCorpusFormatted = params.corpus
+  const limits = PROMPT_LIMITS[params.compact ? "compact" : "full"];
+  // Le linee guida del caso hanno già un blocco proprio.
+  const baseline = params.corpus.filter(
+    (chunk) => chunk.chunkId.startsWith("baseline-") && chunk.chunkId !== "baseline-linee-guida-caso",
+  );
+  const retrieved = params.corpus.filter((chunk) => !chunk.chunkId.startsWith("baseline-")).slice(0, limits.ragChunks);
+  const legalCorpusFormatted = [...baseline, ...retrieved]
     .map(
-      (c) =>
-        `[CHUNK_ID: ${c.chunkId}] | FONTE: ${c.title} | SEZ/ART: ${c.section || ""} ${c.article || ""} (${c.year || "N/A"})\nTESTO: ${c.text}`,
+      (chunk) =>
+        `[${[chunk.title, chunk.section, chunk.article, chunk.year].filter(Boolean).join(" · ")}]\n${clipText(chunk.text, limits.chunk)}`,
     )
     .join("\n---\n");
   const dischargeNote = params.simulationLog.clinicalSummary?.trim() ?? "";
   const reportText = params.simulationLog.reportText?.trim() ?? "";
+  const facts = params.verifiedFacts?.trim() ?? "";
   const chatTranscript = formatAuditChatTranscript(
     params.simulationLog.chatHistory as Array<{ role?: string | null; content?: string | null }>,
   );
   const guidelinesBlock = params.referenceGuidelines.map((line) => `- ${line}`).join("\n");
+  // Gli esami sono già nei fatti verificati: qui restano solo i documenti, come il consenso.
+  const actions = (params.simulationLog.performedActions ?? [])
+    .filter((action) => !facts || action.type === "DOCUMENT")
+    .map((action) => `- ${action.id} (${action.type}): ${action.name}`)
+    .join("\n");
   const basisLabel =
     params.sourceBasis === "RAG_SPECIALISTICO_E_NORMATIVA_NAZIONALE"
       ? "RAG specialistico + normativa nazionale"
       : "Normativa nazionale baseline + linee guida di riferimento";
   return `
-Compila comparativeAnalysis (almeno 4 righe se il log lo consente) con faultCategory e temporalRelevance, executiveSummary (2–3 frasi), cognitiveBiases (errori cognitivi rilevati, max 5), guidelineCitations e complianceScore partendo da 100 con le penalità CTU. Analizza l'ordine temporale del log e TUTTE le sezioni del referto, non solo il diario.
-Ai sensi dell'art. 5 della Legge 24/2017 (Gelli-Bianco), devi valutare se l'operato si discosta dalle raccomandazioni ufficiali. Se fornite, CITA SEMPRE le linee guida di riferimento nella tua analisi.
-Se il medico ha compilato la 'Relazione di Dimissione' seguente, NON applicare la penalità per 'documentazione mancante' (-15 punti). Valuta invece se la relazione è coerente.
+Compila comparativeAnalysis (da 4 a ${LEGAL_COMPARISON_MAX_ROWS} righe se il log lo consente) con faultCategory e temporalRelevance, executiveSummary (2–3 frasi), cognitiveBiases (errori cognitivi rilevati, max 5), guidelineCitations e complianceScore partendo da 100 con le penalità CTU. Analizza l'ordine temporale del log e TUTTE le sezioni del referto, non solo il diario.
 BASE_FONTI: ${basisLabel}
 <<<CONDIZIONI_DEL_PAZIENTE>>>
 ${params.patientCondition?.trim() || "Paziente cosciente e in grado di comunicare."}
 <<<END_CONDIZIONI_DEL_PAZIENTE>>>
 
 <<<FATTI_VERIFICATI_DAL_SERVER>>>
-${params.verifiedFacts?.trim() || "(nessuno)"}
+${fitLines(facts, limits.facts) || "(nessuno)"}
 <<<END_FATTI_VERIFICATI_DAL_SERVER>>>
 
 <<<LINEE_GUIDA_DI_RIFERIMENTO>>>
@@ -440,23 +542,19 @@ ${guidelinesBlock}
 <<<END_LINEE_GUIDA_DI_RIFERIMENTO>>>
 
 <<<REFERTO_CLINICO>>>
-${reportText || "(referto non compilato)"}
+${fitLines(reportText, limits.report) || "(referto non compilato)"}
 <<<END_REFERTO_CLINICO>>>
 
 <<<RELAZIONE_DI_DIMISSIONE>>>
-${dischargeNote || "(non compilata)"}
+${fitLines(dischargeNote, limits.report) || "(non compilata)"}
 <<<END_RELAZIONE_DI_DIMISSIONE>>>
 
 <<<CHAT_HISTORY>>>
-${chatTranscript}
+${fitLines(chatTranscript, limits.chat)}
 <<<END_CHAT_HISTORY>>>
 
-<<<REQUESTED_EXAMS>>>
-${JSON.stringify(params.simulationLog.requestedExams ?? [])}
-<<<END_REQUESTED_EXAMS>>>
-
 <<<PERFORMED_ACTIONS>>>
-${JSON.stringify(params.simulationLog.performedActions ?? [])}
+${actions || (facts ? "Nessun documento registrato. Esami e farmaci sono nei fatti verificati." : "(nessuna)")}
 <<<END_PERFORMED_ACTIONS>>>
 
 <<<FINAL_DIAGNOSIS>>>
@@ -469,127 +567,59 @@ ${legalCorpusFormatted}
 `;
 }
 
-export type LegalAuditGenerate = (input: { system: string; prompt: string }) => Promise<LegalAuditResult>;
+export type LegalAuditGenerate = (input: { system: string; prompt: string; model: string }) => Promise<unknown>;
 
-async function defaultLegalAuditGenerate(input: { system: string; prompt: string }): Promise<LegalAuditResult> {
+async function defaultLegalAuditGenerate(input: { system: string; prompt: string; model: string }): Promise<unknown> {
   // Un solo tentativo qui: il ciclo in `runLegalAudit` ripete e classifica l'errore.
   return runAuditCall(
     "legal",
     async (abortSignal) => {
-      const { object } = await generateObject({
-        ...openAIObjectCall(MODEL_GPT_61_SOL),
-        maxRetries: 0,
-        system: input.system,
-        prompt: input.prompt,
-        schema: asOpenAIStrictSchema(LegalAuditResultSchema),
-        abortSignal,
-      });
-      return object;
+      try {
+        const { object } = await generateObject({
+          ...openAIObjectCall(input.model),
+          maxRetries: 0,
+          system: input.system,
+          prompt: input.prompt,
+          schema: asReportSchema(LegalAuditResultSchema),
+          abortSignal,
+        });
+        return object;
+      } catch (error) {
+        const recovered = readRejectedObject(error);
+        if (recovered === undefined) throw error;
+        log.warn("Risposta fuori schema, letta con il parser tollerante", { ...classifyAuditFailure(error) });
+        return recovered;
+      }
     },
     { maxAttempts: 1 },
   );
 }
 
-type LegalAuditFailureReason = "timeout" | "openai_error" | "json_parse" | "zod_validation";
-
-function errorChain(error: unknown): unknown[] {
-  const chain: unknown[] = [];
-  let current: unknown = error;
-  for (let depth = 0; depth < 6 && current; depth += 1) {
-    chain.push(current);
-    if (typeof current !== "object") break;
-    current = (current as { cause?: unknown }).cause;
+/** L'SDK rifiuta l'intero oggetto per un solo campo fuori schema, ma conserva il testo ricevuto. */
+function readRejectedObject(error: unknown): unknown {
+  const text = error && typeof error === "object" ? (error as { text?: unknown }).text : undefined;
+  if (typeof text !== "string" || !text.trim()) return undefined;
+  try {
+    return JSON.parse(text);
+  } catch {
+    return undefined;
   }
-  return chain;
-}
-
-function readStatusCode(error: unknown): number | undefined {
-  for (const item of errorChain(error)) {
-    if (!item || typeof item !== "object") continue;
-    const record = item as { statusCode?: unknown; status?: unknown };
-    if (typeof record.statusCode === "number") return record.statusCode;
-    if (typeof record.status === "number") return record.status;
-  }
-  return undefined;
-}
-
-function readZodIssues(error: unknown): unknown {
-  for (const item of errorChain(error)) {
-    if (!item || typeof item !== "object" || !("issues" in item)) continue;
-    const issues = (item as { issues?: unknown }).issues;
-    if (Array.isArray(issues)) return issues;
-  }
-  return undefined;
-}
-
-function classifyLegalAuditFailure(error: unknown): {
-  reason: LegalAuditFailureReason;
-  detail: string;
-  retryable: boolean;
-} {
-  const chain = errorChain(error);
-  const message = chain
-    .map((item) => (item instanceof Error ? `${item.name}: ${item.message}` : ""))
-    .filter(Boolean)
-    .join(" | ");
-  const blob = message.toLowerCase();
-  const issues = readZodIssues(error);
-  const rawText = chain
-    .map((item) =>
-      item && typeof item === "object" && typeof (item as { text?: unknown }).text === "string"
-        ? (item as { text: string }).text
-        : "",
-    )
-    .find(Boolean);
-
-  if (
-    blob.includes("timeout") ||
-    blob.includes("aborted") ||
-    blob.includes("abort") ||
-    chain.some((item) => item instanceof Error && item.name === "TimeoutError")
-  ) {
-    return { reason: "timeout", detail: message.slice(0, 800), retryable: true };
-  }
-  if (issues || blob.includes("zod")) {
-    const issueText = issues ? JSON.stringify(issues).slice(0, 700) : "";
-    return {
-      reason: "zod_validation",
-      detail: `${message} ${issueText}`.trim().slice(0, 800),
-      retryable: true,
-    };
-  }
-  if (blob.includes("json") || blob.includes("could not parse") || blob.includes("no object generated")) {
-    return {
-      reason: "json_parse",
-      detail: `${message} ${rawText ?? ""}`.trim().slice(0, 800),
-      retryable: true,
-    };
-  }
-  const status = readStatusCode(error);
-  const retryable =
-    status === 429 ||
-    status === 500 ||
-    status === 502 ||
-    status === 503 ||
-    blob.includes("fetch failed") ||
-    blob.includes("econnreset") ||
-    blob.includes("socket hang up") ||
-    blob.includes("network");
-  return { reason: "openai_error", detail: message.slice(0, 800), retryable };
 }
 
 export function summarizeLegalCoaching(result: LegalAuditResult): string {
+  if (isLegalAuditTechnicalFailure(result)) return LEGAL_AUDIT_UNAVAILABLE_TEXT;
   const findings = (result.comparativeAnalysis ?? [])
     .slice(0, 3)
     .map((row) => row.explanation.trim())
-    .filter(Boolean);
+    .filter((text) => text && !result.executiveSummary.includes(text));
   const basis =
     result.sourceBasis === "RAG_SPECIALISTICO_E_NORMATIVA_NAZIONALE"
-      ? "Fonti: RAG specialistico e normativa nazionale."
+      ? "Fonti: linee guida specialistiche e normativa nazionale."
       : result.sourceBasis === "NORMATIVA_NAZIONALE_BASELINE"
         ? "Fonti: normativa nazionale di base e linee guida di riferimento."
         : "";
-  return [result.executiveSummary.trim(), ...findings, basis].filter(Boolean).join(" ").slice(0, 600);
+  const body = stripRetrievalMeta(stripScoringJargon([result.executiveSummary.trim(), ...findings].join(" ")));
+  return [body || result.executiveSummary.trim(), basis].filter(Boolean).join(" ");
 }
 
 export async function runLegalAudit(
@@ -620,42 +650,48 @@ export async function runLegalAudit(
     referenceGuidelines,
     caseNotes: params.caseNotes,
   });
-  const userPrompt = buildLegalAuditUserPrompt({
-    simulationLog: params.simulationLog,
-    corpus: assembled.chunks,
-    referenceGuidelines,
-    sourceBasis: assembled.sourceBasis,
-    patientCondition: params.patientCondition,
-    verifiedFacts: params.verifiedFacts,
-  });
-
+  // Il secondo tentativo usa un prompt più corto e il modello più rapido.
+  const attempts = [
+    { model: MODEL_GPT_61_SOL, compact: false },
+    { model: MODEL_GPT_61_TERRA, compact: true },
+  ];
   const generate = options?.generate ?? defaultLegalAuditGenerate;
-  let lastFailure: ReturnType<typeof classifyLegalAuditFailure> | null = null;
-  for (let attempt = 1; attempt <= 2; attempt += 1) {
+  const failures: NonNullable<LegalAuditResult["technicalFailures"]> = [];
+  for (const [index, { model, compact }] of attempts.entries()) {
+    const prompt = buildLegalAuditUserPrompt({
+      simulationLog: params.simulationLog,
+      corpus: assembled.chunks,
+      referenceGuidelines,
+      sourceBasis: assembled.sourceBasis,
+      patientCondition: params.patientCondition,
+      verifiedFacts: params.verifiedFacts,
+      compact,
+    });
+    const startedAt = Date.now();
     try {
-      const object = await generate({ system: LEGAL_AUDIT_SYSTEM_PROMPT, prompt: userPrompt });
-      const scored = normalizeLegalScore({ ...object, status: "EVALUATED" });
-      return {
-        ...withGuidelineCitations(scored, referenceGuidelines),
-        sourceBasis: assembled.sourceBasis,
-      };
-    } catch (error) {
-      lastFailure = classifyLegalAuditFailure(error);
-      console.error("[legal-audit] perizia non completata", {
-        reason: lastFailure.reason,
-        attempt,
-        retrying: attempt === 1 && lastFailure.retryable,
-        detail: lastFailure.detail,
+      const parsed = parseLegalAuditResponse(await generate({ system: LEGAL_AUDIT_SYSTEM_PROMPT, prompt, model }));
+      log.info("Perizia completata", {
+        attempt: index + 1,
+        model,
+        durationMs: Date.now() - startedAt,
+        promptChars: prompt.length,
       });
-      if (attempt === 1 && lastFailure.retryable) continue;
-      break;
+      return { ...withGuidelineCitations(parsed, referenceGuidelines), sourceBasis: assembled.sourceBasis };
+    } catch (error) {
+      const failure = {
+        ...classifyAuditFailure(error),
+        model,
+        durationMs: Date.now() - startedAt,
+        promptChars: prompt.length,
+      };
+      failures.push(failure);
+      log.error("Perizia non completata", { attempt: index + 1, ofAttempts: attempts.length, ...failure });
     }
   }
 
-  const fallback = createLegalAuditTechnicalFallback();
   return {
-    ...withGuidelineCitations(fallback, referenceGuidelines),
-    complianceScore: Math.min(fallback.complianceScore, 0),
+    ...withGuidelineCitations(createLegalAuditTechnicalFallback(), referenceGuidelines),
     sourceBasis: assembled.sourceBasis,
+    technicalFailures: failures,
   };
 }

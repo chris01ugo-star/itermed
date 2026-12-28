@@ -55,7 +55,8 @@ export type LegalProtectionStatus = {
 export type ClinicalDeltaRow = {
   protocolAction: string;
   userAction: string;
-  status: "MET" | "MISSED" | "DELAYED";
+  /** PARTIAL è assegnato dal server quando la riga riunisce più richieste e solo alcune sono soddisfatte. */
+  status: "MET" | "MISSED" | "DELAYED" | "PARTIAL";
   penaltyOrBonusReason: string;
   evidenceCitation: string;
 };
@@ -70,6 +71,14 @@ export type CoachingFeedback = {
   tutelaLegale: string;
   economicita: string;
   accuratezza: string;
+};
+
+/** Relazione, in parti distinte per il debrief. */
+export type EmpathyCoachingNotes = {
+  strengths: string[];
+  missed: string[];
+  suggestions: string[];
+  trajectory: string;
 };
 
 /** Clinically fatal error that triggers the Killer Switch grade cap. */

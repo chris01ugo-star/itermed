@@ -10,6 +10,7 @@ import type {
   ClinicalDeltaRow,
   CoachingFeedback,
   EconomicAnalysis,
+  EmpathyCoachingNotes,
   FatalError,
   LegalProtectionStatus,
 } from "@/lib/services/evaluation-report-types";
@@ -24,6 +25,8 @@ import { readRagAuthoritative } from "@/lib/reports/pillar-radar";
 import type { DiagnosisVerdict } from "@/lib/services/diagnosis-check-service";
 import type { ConsentAssessment } from "@/lib/services/informed-consent-policy";
 import { CRITICAL_PILLAR_LABEL, type CriticalPillar } from "@/lib/services/simulation-grading";
+import { LEGAL_AUDIT_TECHNICAL_MARKER } from "@/lib/reports/legal-audit-marker";
+import { readJobQueue, type JobQueuePayload } from "@/lib/services/simulation-report-job-queue";
 import type { SessionPrescription } from "@/lib/simulator/prescription-trace";
 
 export type ClinicalCaseSnapshot = {
@@ -44,14 +47,31 @@ export type KillerSwitchTrace = {
 
 export const PARTIAL_REPORT_STATUS = "PARTIAL";
 
+/** La perizia non è riuscita per un errore tecnico. Vale anche per i report salvati prima dello stato parziale. */
+export function isLegalAuditUnavailable(legalAudit: unknown): boolean {
+  if (!legalAudit || typeof legalAudit !== "object") return false;
+  const areas = (legalAudit as { uncoveredAreas?: unknown }).uncoveredAreas;
+  return Array.isArray(areas) && areas.includes(LEGAL_AUDIT_TECHNICAL_MARKER);
+}
+
+export type PartialReport = {
+  failedPillars: CriticalPillar[];
+  /** I dati della sessione sono salvati: la valutazione si può ripetere. */
+  canRetry: boolean;
+};
+
 /** Pilastri non valutati di un report parziale. `null` per ogni altro report. */
-export function readPartialReport(rawTrace: unknown): { failedPillars: CriticalPillar[] } | null {
+export function readPartialReport(rawTrace: unknown): PartialReport | null {
   if (!rawTrace || typeof rawTrace !== "object") return null;
-  const trace = rawTrace as { reportStatus?: unknown; failedPillars?: unknown };
-  if (trace.reportStatus !== PARTIAL_REPORT_STATUS) return null;
+  const trace = rawTrace as { reportStatus?: unknown; failedPillars?: unknown; legalAudit?: unknown };
+  const legalUnavailable = isLegalAuditUnavailable(trace.legalAudit);
+  if (trace.reportStatus !== PARTIAL_REPORT_STATUS && !legalUnavailable) return null;
   const known = Object.keys(CRITICAL_PILLAR_LABEL) as CriticalPillar[];
   const failed = Array.isArray(trace.failedPillars) ? trace.failedPillars : [];
-  return { failedPillars: known.filter((pillar) => failed.includes(pillar)) };
+  return {
+    failedPillars: known.filter((pillar) => failed.includes(pillar) || (pillar === "legal" && legalUnavailable)),
+    canRetry: trace.reportStatus === PARTIAL_REPORT_STATUS && readJobQueue(rawTrace) !== null,
+  };
 }
 
 export function buildSessionReportData(params: {
@@ -89,7 +109,16 @@ export function buildSessionReportData(params: {
   /** Document-bound examiner. Citations only: it does not replace the five scores. */
   ragPillars?: RagPillarTrace | null;
   /** Un audit critico non è riuscito dopo i retry: nessun voto finale. */
-  partial?: { failedPillars: CriticalPillar[] } | null;
+  partial?: {
+    failedPillars: CriticalPillar[];
+    /** Causa tecnica per pilastro, per la diagnosi: non viene mostrata allo studente. */
+    causes?: Partial<Record<CriticalPillar, string>>;
+    /** Dati per ripetere la valutazione. */
+    jobQueue?: JobQueuePayload;
+  } | null;
+  empathyCoaching?: EmpathyCoachingNotes | null;
+  /** Versione del motore che ha prodotto il report. */
+  engineVersion?: string | null;
   diagnosisVerdict?: DiagnosisVerdict | null;
   consent?: ConsentAssessment | null;
   /** Errori proposti dall'LLM e non confermati dal registro. */
@@ -130,6 +159,8 @@ export function buildSessionReportData(params: {
     ragPillars,
     scoreProvenance,
     partial = null,
+    engineVersion = null,
+    empathyCoaching = null,
     diagnosisVerdict = null,
     consent = null,
     unverifiedClaims = [],
@@ -218,7 +249,15 @@ export function buildSessionReportData(params: {
     progress: 100,
     progressMessage: partial ? "Report parziale: voto non disponibile." : "Report pronto!",
     rawTrace: {
-      ...(partial ? { reportStatus: PARTIAL_REPORT_STATUS, failedPillars: partial.failedPillars } : {}),
+      engineVersion,
+      ...(partial
+        ? {
+            reportStatus: PARTIAL_REPORT_STATUS,
+            failedPillars: partial.failedPillars,
+            failureCauses: partial.causes ?? {},
+            ...(partial.jobQueue ? { jobQueue: JSON.parse(JSON.stringify(partial.jobQueue)) } : {}),
+          }
+        : {}),
       diagnosisVerdict: diagnosisVerdict
         ? { level: diagnosisVerdict.level, entered: diagnosisVerdict.diagnosisText, rationale: diagnosisVerdict.rationale }
         : null,
@@ -248,6 +287,7 @@ export function buildSessionReportData(params: {
           : [],
         economicAnalysis: evaluation.economicAnalysis,
         coachingFeedback: evaluation.coachingFeedback,
+        empathyCoaching,
         fatalErrors: Array.isArray(evaluation.fatalErrors) ? evaluation.fatalErrors : [],
       },
       /** Full deterministic Killer-Switch audit trail for coaching / appeals. */

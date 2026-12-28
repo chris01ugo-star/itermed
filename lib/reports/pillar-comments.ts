@@ -4,7 +4,7 @@ type ReportedExam = { id: string; name: string; classification?: string };
 
 function list(names: string[], max = 5): string {
   const shown = names.slice(0, max).join(", ");
-  return names.length > max ? `${shown} e altri ${names.length - max}` : shown;
+  return names.length > max ? `${shown} e ${names.length - max === 1 ? "un altro" : `altri ${names.length - max}`}` : shown;
 }
 
 /** Scelta degli esami: indicati, mancanti e fuori indicazione. Nessun riferimento ai costi. */
@@ -33,19 +33,29 @@ export function examsComment(
     .join(" ");
 }
 
-/** Spesa: usato quando l'audit economico non ha un proprio testo. */
+/** Spesa sostenuta rispetto al budget del caso. Nessun giudizio sulla scelta clinica. */
 export function economyComment(
   economy:
-    | { totalCostEuro: number; budgetEuro: number; idealSpendEuro?: number; overPrescriptionWasteEuro?: number }
+    | {
+        totalCostEuro: number;
+        budgetEuro: number;
+        overPrescriptionWasteEuro?: number;
+      }
     | null
     | undefined,
 ): string | null {
   if (!economy) return null;
-  const ideal = economy.idealSpendEuro ?? economy.budgetEuro;
-  const waste = economy.overPrescriptionWasteEuro ?? 0;
-  return `Spesa di ${economy.totalCostEuro.toFixed(0)} € contro ${ideal.toFixed(0)} € attesi.${
-    waste > 0 ? ` Spreco stimato: ${waste.toFixed(0)} €.` : ""
-  }`;
+  const spent = Math.round(economy.totalCostEuro);
+  const budget = Math.round(economy.budgetEuro);
+  const over = spent - budget;
+  const waste = Math.round(economy.overPrescriptionWasteEuro ?? 0);
+  const balance =
+    budget <= 0
+      ? `Spesa di ${spent} €.`
+      : over > 0
+        ? `Spesa di ${spent} € su un budget di ${budget} €: ${over} € oltre il limite.`
+        : `Spesa di ${spent} €, entro il budget di ${budget} €.`;
+  return waste > 0 ? `${balance} Di questi, ${waste} € per esami non necessari.` : balance;
 }
 
 /** Somma dei contributi già arrotondati, come nel calcolo del voto. */

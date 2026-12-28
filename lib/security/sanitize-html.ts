@@ -1,4 +1,5 @@
 import DOMPurify from "isomorphic-dompurify";
+import { decodeHtmlEntities } from "@/lib/text/report-text";
 
 const LLM_TEXT_ALLOWED_TAGS: string[] = [];
 
@@ -32,14 +33,17 @@ const RICH_HTML_ALLOWED_TAGS = [
 /**
  * Strips all HTML from LLM-generated plain text before React rendering.
  * Defense-in-depth even when content is rendered as text nodes (not innerHTML).
+ * DOMPurify restituisce HTML: `<90'` diventa `&lt;90'`. Il testo va quindi decodificato alla fine,
+ * e non deve mai passare da innerHTML.
  */
 export function sanitizeLlmDisplayText(text: string): string {
   if (!text) return "";
-  return DOMPurify.sanitize(text, {
+  const safe = DOMPurify.sanitize(text, {
     ALLOWED_TAGS: LLM_TEXT_ALLOWED_TAGS,
     ALLOWED_ATTR: [],
     KEEP_CONTENT: true,
-  }).trim();
+  });
+  return decodeHtmlEntities(safe).trim();
 }
 
 /**

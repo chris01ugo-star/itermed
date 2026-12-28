@@ -1,4 +1,5 @@
 import { userCanPlayCase } from "@/lib/access";
+import { classifyAuditFailure } from "@/lib/ai/audit-failure";
 import { createLogger, type Logger } from "@/lib/logger";
 import { prisma } from "@/lib/prisma";
 import { evaluationService } from "@/lib/services/evaluation-service";
@@ -36,6 +37,16 @@ import {
   buildSessionReportData,
   type ClinicalCaseSnapshot,
 } from "@/lib/services/simulation-report-data";
+import {
+  buildEconomicLists,
+  cleanReportText,
+  isContradictedOmission,
+  reconcileDeltaTable,
+  reconcileFeedback,
+  type SessionFacts,
+} from "@/lib/services/report-consistency";
+import { toJobQueuePayload } from "@/lib/services/simulation-report-job-queue";
+import { economyComment, examsComment } from "@/lib/reports/pillar-comments";
 import type { ChatMessage, ExamPayload } from "@/lib/services/evaluation-service";
 import { formatGeneratedReportsForAudit } from "@/lib/simulator/exam-report";
 import { buildEmpathyNeuroCoaching, mergeEmpathyCoaching } from "@/lib/services/empathy-neuro-rubric";
@@ -153,10 +164,9 @@ async function safeRunLegalAudit(params: {
       verifiedFacts: params.verifiedFacts,
     });
   } catch (error) {
-    params.log.warn("Legal audit LLM failed — persisting NOT_EVALUABLE technical fallback", {
-      error: error instanceof Error ? error.message : String(error),
-    });
-    return createLegalAuditTechnicalFallback();
+    const failure = classifyAuditFailure(error);
+    params.log.error("Legal audit failed — report will be partial", failure);
+    return { ...createLegalAuditTechnicalFallback(), technicalFailures: [failure] };
   }
 }
 
@@ -176,6 +186,18 @@ function resolveExamCostEuro(
     authoredPriceEuro,
     fallbackCost,
   });
+}
+
+/** Nome dell'esame per lo studente: quello del caso, poi quello del catalogo. */
+function examDisplayName(id: string, registeredCase: ClinicalCase | undefined): string {
+  const authored = [...(registeredCase?.mandatoryExams ?? []), ...(registeredCase?.inappropriateExams ?? [])].find(
+    (exam) => exam.examId === id,
+  );
+  return authored?.name || EXAM_NAME_BY_ID.get(id) || id.replace(/[-_]+/g, " ");
+}
+
+function authoredPrice(id: string, registeredCase: ClinicalCase | undefined): number | undefined {
+  return registeredCase?.mandatoryExams?.find((exam) => exam.examId === id)?.priceEuro;
 }
 
 function buildGoldPathExamsForAudit(params: {
@@ -276,9 +298,7 @@ async function safeRunEconomicAudit(params: {
       prescriptions: params.prescriptions,
     });
   } catch (error) {
-    params.log.warn("Economic audit LLM failed — persisting NOT_EVALUABLE fallback", {
-      error: error instanceof Error ? error.message : String(error),
-    });
+    params.log.warn("Economic audit failed — deterministic comment only", classifyAuditFailure(error));
     const totalSpentEuro = params.requestedExams.reduce((acc, e) => acc + (e.costEuro || 0), 0);
     const idealCostEuro = params.goldPathExams.reduce((acc, e) => acc + (e.costEuro || 0), 0);
     return {
@@ -405,7 +425,7 @@ async function safeRunClinicalAudit(params: {
   clinicalGuidelineChunks: Array<{ title: string; text: string }>;
   simulationTrace?: string;
   log: Logger;
-}): Promise<{ result: ClinicalAuditResult; failed: boolean }> {
+}): Promise<{ result: ClinicalAuditResult; failure: string | null }> {
   try {
     const result = await runClinicalAudit({
       userDiagnosis: params.userDiagnosis,
@@ -418,11 +438,10 @@ async function safeRunClinicalAudit(params: {
       clinicalGuidelineChunks: params.clinicalGuidelineChunks,
       simulationTrace: params.simulationTrace,
     });
-    return { result, failed: false };
+    return { result, failure: null };
   } catch (error) {
-    params.log.warn("Clinical audit LLM failed — persisting NOT_EVALUABLE fallback", {
-      error: error instanceof Error ? error.message : String(error),
-    });
+    const failure = classifyAuditFailure(error);
+    params.log.error("Clinical audit failed — report will be partial", failure);
     const result: ClinicalAuditResult = {
       status: "NOT_EVALUABLE",
       overallVerdict: "CRITICAL_CLINICAL_ERROR",
@@ -446,7 +465,7 @@ async function safeRunClinicalAudit(params: {
         delayNotes: ["Audit clinico non disponibile per errore di sistema."],
       },
     };
-    return { result, failed: true };
+    return { result, failure: failure.reason };
   }
 }
 
@@ -512,9 +531,7 @@ async function safeRunRelationalAudit(params: {
       prescribedMedicationCount: params.prescribedMedicationCount,
     });
   } catch (error) {
-    params.log.warn("Relational audit LLM failed — persisting NOT_EVALUABLE fallback", {
-      error: error instanceof Error ? error.message : String(error),
-    });
+    params.log.warn("Relational audit failed", classifyAuditFailure(error));
     return {
       status: "NOT_EVALUABLE",
       overallVerdict: "MECHANICAL_TRANSACTIONAL",
@@ -720,6 +737,9 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
     const [guidelines, examCatalog] = await Promise.all([
       ragService.getRelevantGuidelines({
         finalDiagnosis: input.caseData?.title || clinicalCase?.title || input.finalDiagnosis,
+        caseTopic: [registeredCase?.diagnosis, registeredCase?.condition, registeredCase?.title ?? clinicalCase?.title]
+          .filter(Boolean)
+          .join(" · "),
         caseContext: [documentQuery, input.caseContext].filter(Boolean).join("\n"),
         reportText: input.normalizedReportText,
         tags: optionTags,
@@ -907,6 +927,7 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       correctSolution: registeredCase?.correctSolution ?? clinicalCase?.correctSolution,
     });
     const failedPillars: CriticalPillar[] = [];
+    const failureCauses: Partial<Record<CriticalPillar, string>> = {};
     let diagnosisVerdict: DiagnosisVerdict | null = null;
     try {
       diagnosisVerdict = await verifyFinalDiagnosis({
@@ -920,9 +941,9 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       log.info("Diagnosis verdict", { level: diagnosisVerdict.level, method: diagnosisVerdict.method });
     } catch (error) {
       failedPillars.push("diagnosis");
-      log.error("Diagnosis verification failed after retries", {
-        error: error instanceof Error ? error.message : String(error),
-      });
+      const failure = classifyAuditFailure(error);
+      failureCauses.diagnosis = failure.reason;
+      log.error("Diagnosis verification failed after retries", failure);
     }
 
     const writtenReport = writtenReportForEvaluation(input.normalizedReportText);
@@ -1033,6 +1054,7 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       examOverrides: sessionExamOverrides,
       indicatedExamIds,
       inappropriateExamIds,
+      acceptableExamIds: (registeredCase?.mandatoryExams ?? []).flatMap((exam) => exam.componentExamIds ?? []),
       fatalExamIds,
       prescriptions: sessionPrescriptions,
       informedConsent: consentCollected,
@@ -1121,6 +1143,7 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       economicAuditResult,
       clinicalAudit,
       ragPillars,
+      relationalAuditResult,
     ] = await Promise.all([
       classifiedIntentsPromise,
       evaluationService
@@ -1156,6 +1179,7 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
           finalPatientStress: liveSession?.patientStress ?? null,
           actionTimings,
           canGiveHistory: communication.canGiveHistory,
+          sessionFacts: simulationFactsText,
         })
         .then((result) => {
           noteBranch("Valutazione analitica completata...");
@@ -1219,12 +1243,22 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
           return result;
         })
         .catch((error: unknown) => {
-          log.warn("RAG pillar evaluation failed — keeping prior dimension scores", {
-            error: error instanceof Error ? error.message : String(error),
-          });
+          log.warn("RAG pillar evaluation failed — keeping prior dimension scores", classifyAuditFailure(error));
           noteBranch("Valutazione sui documenti non disponibile...");
           return null;
         }),
+      // In parallelo: se la classificazione degli intenti fallisce, l'audit la ripete e può durare a lungo.
+      classifiedIntentsPromise.then((intents) =>
+        safeRunRelationalAudit({
+          chatHistory: chatHistoryForAudit,
+          patientProfile: relationalPatientProfile,
+          clinicalPatientProfile: registeredCase?.patientProfile ?? null,
+          classifiedIntents: intents,
+          goldStandardPath,
+          prescribedMedicationCount: sessionPrescriptions.length,
+          log,
+        }),
+      ),
     ]);
     const evaluationDurationMs = Date.now() - llmBatchStartedAt;
     await progressWrite;
@@ -1235,8 +1269,16 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
 
     const clinicalAuditResult = clinicalAudit.result;
     // Solo un errore tecnico rende il report parziale. Una sessione vuota ha un voto, e non è sufficiente.
-    if (clinicalAudit.failed) failedPillars.push("clinical");
-    if (isLegalAuditTechnicalFailure(legalAuditResult)) failedPillars.push("legal");
+    if (clinicalAudit.failure) {
+      failedPillars.push("clinical");
+      failureCauses.clinical = clinicalAudit.failure;
+    }
+    if (isLegalAuditTechnicalFailure(legalAuditResult)) {
+      failedPillars.push("legal");
+      failureCauses.legal = (legalAuditResult.technicalFailures ?? [])
+          .map(({ reason, status, model }) => [reason, status, model].filter(Boolean).join(" "))
+          .join(", ") || "unknown";
+    }
     const legalEvaluated =
       legalAuditResult.status === "EVALUATED" && legalAuditResult.overallVerdict !== "NOT_EVALUABLE";
 
@@ -1271,60 +1313,21 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       protocolChunkCount: clinicalGuidelineChunks.length,
     });
 
-    const relationalStartedAt = Date.now();
-    const chatHistory = chatHistoryForAudit;
-    const patientProfile = relationalPatientProfile;
-    const relationalAuditResult = await safeRunRelationalAudit({
-      chatHistory,
-      patientProfile,
-      clinicalPatientProfile: registeredCase?.patientProfile ?? null,
-      classifiedIntents,
-      goldStandardPath,
-      prescribedMedicationCount: sessionPrescriptions.length,
-      log,
-    });
-
     log.info("Relational audit completed", {
-      relationalDurationMs: Date.now() - relationalStartedAt,
       status: relationalAuditResult.status,
       overallVerdict: relationalAuditResult.overallVerdict,
       careEmpathyScore: relationalAuditResult.careEmpathyScore,
-      chatTurns: chatHistory.length,
-      isBadNewsCase: Boolean(patientProfile.isBadNewsCase),
+      chatTurns: chatHistoryForAudit.length,
+      isBadNewsCase: Boolean(relationalPatientProfile.isBadNewsCase),
     });
 
-    if (ragPillars || legalAuditResult) {
-      const neuroEmpathy = buildEmpathyNeuroCoaching(chatHistory);
-      const empathySources = (ragPillars?.sourceTitles ?? []).filter((title) => /empat/i.test(title));
-      const tutela =
-        ragPillars?.authoritative && ragPillars.legale.feedback.trim()
-          ? ragPillars.legale.feedback
-          : summarizeLegalCoaching(legalAuditResult);
-      evaluationForPersist = {
-        ...evaluationForPersist,
-        coachingFeedback: {
-          accuratezza: ragPillars?.clinica.feedback || evaluation.coachingFeedback.accuratezza,
-          economicita: ragPillars?.economia.feedback || evaluation.coachingFeedback.economicita,
-          tutelaLegale: tutela || evaluation.coachingFeedback.tutelaLegale,
-          empatia: mergeEmpathyCoaching({
-            neuro: neuroEmpathy,
-            ragFeedback: ragPillars?.empatia.feedback ?? "",
-            empathyChunksPresent: empathySources.length > 0,
-          }),
-        },
-        feedback: {
-          ...evaluationForPersist.feedback,
-          clinicalNote: ragPillars?.clinica.feedback || evaluationForPersist.feedback.clinicalNote,
-          prescribingNote: ragPillars?.economia.feedback || evaluationForPersist.feedback.prescribingNote,
-          economyNote: ragPillars?.economia.feedback || evaluationForPersist.feedback.economyNote,
-          empathyNote: mergeEmpathyCoaching({
-            neuro: neuroEmpathy,
-            ragFeedback: ragPillars?.empatia.feedback ?? "",
-            empathyChunksPresent: empathySources.length > 0,
-          }),
-        },
-      };
-    }
+    const neuroEmpathy = buildEmpathyNeuroCoaching(chatHistoryForAudit);
+    const empathyNote = mergeEmpathyCoaching({
+      neuro: neuroEmpathy,
+      ragFeedback: ragPillars?.empatia.feedback ?? "",
+      empathyChunksPresent: (ragPillars?.pillarSources?.empatia.length ?? 0) > 0,
+    });
+    const economicSummary = cleanReportText(economicAuditResult.executiveSummary);
 
     await prisma.sessionReport.update({
       where: { id: input.reportId },
@@ -1368,7 +1371,7 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       legalAuditScore: legalEvaluated ? legalAuditResult.complianceScore : null,
       relationalScore:
         relationalAuditResult.status === "EVALUATED" ? relationalAuditResult.careEmpathyScore : null,
-      economyComment: economicAuditResult.executiveSummary,
+      economyComment: economicSummary,
       classifiedIntents,
       emergency: {
         chatHistory: chatHistoryForAudit,
@@ -1385,18 +1388,43 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
     const scores = partial ? graded.measuredScores : graded.scores;
     const scoreWaterfall = stampWaterfallFinals(graded.waterfall, scores);
     const empathyCap = scoreWaterfall.empathy.find((step) => step.kind === "cap");
-    if (empathyCap) {
-      const reason = empathyCap.detail;
-      const priorNote = evaluationForPersist.feedback?.empathyNote ?? "";
-      evaluationForPersist = {
-        ...evaluationForPersist,
-        feedback: {
-          ...evaluationForPersist.feedback,
-          empathyNote: priorNote.includes(reason) ? priorNote : `${reason} ${priorNote}`.trim(),
-        },
-      };
-    }
-
+    // Il consenso è valutato in Tutela, le manovre nell'esame obiettivo: non sono esami da prescrivere.
+    const isExamId = (id: string) =>
+      ![...PHYSICAL_EXAM_ACTION_IDS, ...CONSENT_ACTION_IDS].some((action) => examIdSatisfies(action, id));
+    const omittedExams = unifiedTrace.omittedIndicatedExams
+      .filter(isExamId)
+      .map((id) => ({
+        id,
+        name: examDisplayName(id, registeredCase),
+        costEuro: resolveExamCostEuro(id, examCatalog ?? {}, undefined, authoredPrice(id, registeredCase)),
+      }));
+    const facts: SessionFacts = {
+      trace: unifiedTrace,
+      chatHistory: chatHistoryForAudit,
+      indicatedExams: [...new Set(indicatedExamIds)]
+        .filter(isExamId)
+        .map((id) => ({ id, name: examDisplayName(id, registeredCase) })),
+      reportInvalid: writtenReport.invalid,
+      clinicalScore: partial && failedPillars.includes("clinical") ? null : scores.clinical,
+    };
+    const economicLists = buildEconomicLists({
+      trace: unifiedTrace,
+      requested: requestedExamsForAudit,
+      omitted: omittedExams,
+      wasteReasons: new Map([
+        ...economicAuditResult.inappropriateExams.map(
+          (exam) => [exam.examId, exam.reasonForInappropriateness] as const,
+        ),
+        ...(registeredCase?.inappropriateExams ?? []).flatMap((exam) =>
+          exam.wasteRationale ? [[exam.examId, exam.wasteRationale] as const] : [],
+        ),
+      ]),
+      omissionReasons: new Map(
+        economicAuditResult.omittedEssentialExams.map(
+          (exam) => [exam.examId, exam.clinicalImpactOfOmission] as const,
+        ),
+      ),
+    });
     const therapy = evaluation.scoreBreakdown?.clinical?.therapy;
     const clinicalMatrix = buildClinicalMatrix(unifiedTrace, {
       omittedTherapies: therapy?.applicable ? therapy.omitted.map((item) => item.label) : [],
@@ -1408,18 +1436,54 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
         .map((step) => step.detail)
         .join(" "),
     });
+    clinicalMatrix.diagnosticExams.omittedIndicated = omittedExams.map((exam) => exam.name);
+    clinicalMatrix.physicalExams.omittedKey = clinicalMatrix.physicalExams.omittedKey.map((id) =>
+      examDisplayName(id, registeredCase),
+    );
     const guidelineEvidence = buildGuidelineEvidence(ragPillars);
+    // Esami ed Economia hanno due testi, ciascuno calcolato sui propri dati.
+    const examsNote = examsComment(clinicalMatrix.diagnosticExams) ?? "";
+    const economyNote = economyComment(evaluation.scoreBreakdown?.economy) ?? "";
+    const clinicalNote =
+      cleanReportText(clinicalAuditResult.executiveSummary) ||
+      ragPillars?.clinica.feedback ||
+      cleanReportText(evaluation.feedback.clinicalNote);
+    evaluationForPersist = {
+      ...evaluationForPersist,
+      clinicalDeltaTable: reconcileDeltaTable(evaluation.clinicalDeltaTable, facts),
+      economicAnalysis: {
+        ...evaluation.economicAnalysis,
+        unnecessaryExpenses: economicLists.unnecessaryExpenses.map((item) => ({ ...item, evidenceCitation: "" })),
+        missedRequiredExams: economicLists.missedRequiredExams.map((item) => ({ ...item, evidenceCitation: "" })),
+      },
+      coachingFeedback: {
+        accuratezza: clinicalNote,
+        economicita: economyNote || economicSummary,
+        tutelaLegale: summarizeLegalCoaching(legalAuditResult),
+        empatia: empathyNote,
+      },
+      feedback: {
+        ...evaluationForPersist.feedback,
+        ...reconcileFeedback(evaluation.feedback, facts),
+        clinicalNote,
+        prescribingNote: examsNote,
+        economyNote,
+        empathyNote: empathyCap ? `${empathyCap.detail} ${empathyNote}`.trim() : empathyNote,
+      },
+    };
     // Gli audit salvati mostrano il punteggio del pilastro. Quello originale resta nella cascata.
+    // I dettagli tecnici restano nei log: il report conserva solo la causa.
+    const { technicalFailures: _technicalFailures, ...publicLegalAudit } = legalAuditResult;
     const legalForPersist: LegalAuditResult = !legalEvaluated
-      ? legalAuditResult
+      ? publicLegalAudit
       : {
-          ...legalAuditResult,
+          ...publicLegalAudit,
           complianceScore: scores.legal,
           overallVerdict: legalVerdictForScore(legalAuditResult.overallVerdict, scores.legal),
         };
     const economicForPersist: EconomicAuditResult =
       economicAuditResult.status === "EVALUATED"
-        ? { ...economicAuditResult, efficiencyScore: scores.economy }
+        ? { ...economicAuditResult, efficiencyScore: scores.economy, executiveSummary: economyNote || economicSummary }
         : economicAuditResult;
     const relationalForPersist = {
       ...relationalAuditResult,
@@ -1431,6 +1495,13 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
     };
     const clinicalForPersist: ClinicalAuditResult = {
       ...clinicalAuditResult,
+      executiveSummary: cleanReportText(clinicalAuditResult.executiveSummary) || clinicalAuditResult.executiveSummary,
+      therapeuticCompliance: {
+        ...clinicalAuditResult.therapeuticCompliance,
+        omittedEssentialInterventions: clinicalAuditResult.therapeuticCompliance.omittedEssentialInterventions.filter(
+          (item) => !isContradictedOmission(item.actionName, facts),
+        ),
+      },
       ...(clinicalAuditResult.status === "EVALUATED" ? { clinicalAccuracyScore: scores.clinical } : {}),
       ...(diagnosisVerdict?.level
         ? {
@@ -1482,7 +1553,14 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
           },
           failedByCap: !partial && graded.failedByCap,
           blockingFails: partial ? [] : graded.blockingFails,
-          partial: partial ? { failedPillars } : null,
+          partial: partial ? { failedPillars, causes: failureCauses, jobQueue: toJobQueuePayload(input) } : null,
+          engineVersion: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? null,
+          empathyCoaching: {
+            strengths: neuroEmpathy.strengths,
+            missed: neuroEmpathy.missed,
+            suggestions: neuroEmpathy.suggestions,
+            trajectory: neuroEmpathy.trajectory,
+          },
           diagnosisVerdict,
           consent,
           unverifiedClaims: graded.unverifiedClaims,

@@ -9,6 +9,7 @@ import type {
   ClinicalDeltaRow,
   CoachingFeedback,
   EconomicAnalysis,
+  EmpathyCoachingNotes,
   FatalError,
   LegalProtectionStatus,
 } from "@/lib/services/evaluation-report-types";
@@ -53,7 +54,9 @@ type SessionTrace = {
     economicAnalysis?: EconomicAnalysis;
     coachingFeedback?: CoachingFeedback;
     fatalErrors?: FatalError[];
+    empathyCoaching?: EmpathyCoachingNotes | null;
   };
+  engineVersion?: string | null;
   killerSwitch?: KillerSwitchTrace;
   fatalErrors?: FatalError[];
   failedByCap?: boolean;
@@ -153,7 +156,11 @@ export default async function CaseResultsPage({ params, searchParams }: ResultsP
 
     const trace = (session.rawTrace ?? {}) as SessionTrace;
 
-    const partial = readPartialReport(trace);
+    const readPartial = readPartialReport(trace);
+    // Un vecchio report completato non si può rivalutare: la riga ha già un voto salvato.
+    const partial = readPartial
+      ? { ...readPartial, canRetry: readPartial.canRetry && session.status === "FAILED" }
+      : null;
     const killerSwitch = trace.killerSwitch;
     const failedByCap = trace.failedByCap === true;
     const blockingFails = Array.isArray(trace.blockingFails) ? trace.blockingFails : [];
@@ -221,6 +228,8 @@ export default async function CaseResultsPage({ params, searchParams }: ResultsP
             clinicalDeltaTable={clinicalDeltaTable}
             economicAnalysis={economicAnalysis ?? undefined}
             coachingFeedback={trace.analytical?.coachingFeedback}
+            empathyCoaching={trace.analytical?.empathyCoaching ?? null}
+            engineVersion={trace.engineVersion ?? null}
             killerSwitch={killerSwitch}
             failedByCap={failedByCap}
             blockingFails={blockingFails}

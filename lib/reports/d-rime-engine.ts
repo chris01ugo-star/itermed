@@ -6,11 +6,13 @@
  * they are stepped exclusively by `lib/services/d-rime-fsm.ts`.
  */
 
+import { clipText } from "@/lib/text/report-text";
 import type {
   AnamnesisQuestion,
   PatientEmotionalState,
   PatientProfile,
 } from "@/lib/data/cases/types";
+import { hasEmotionalCue } from "@/lib/reports/emotional-cues";
 import {
   INTENT_LABELS,
   applyEmpathyStructuralCap,
@@ -80,9 +82,7 @@ const D_RIME_REFS = {
 } as const;
 
 function excerpt(s: string, max = 110): string {
-  const t = s.replace(/\s+/g, " ").trim();
-  if (t.length <= max) return t;
-  return `${t.slice(0, max - 1)}…`;
+  return clipText(s.replace(/\s+/g, " "), max);
 }
 
 function isCyberchondria(profile?: PatientProfile | null): boolean {
@@ -270,8 +270,12 @@ const OPTION_ELICITATION_RE =
 const CLINICAL_TASK_RE =
   /\b(ha (dolore|febbre|tosse|nausea|bruciore)|quando è iniziato|dove le fa male|facciamo (l['’])?(ecg|esame|prelievo|tac|rx)|le prescrivo|che farmaci|allergie|pressione|saturazione|la diagnosi|il referto)\b/i;
 
-const PATIENT_DISTRESS_RE =
-  /paura|ansios[oa]|ansia|preoccupat[oa]|ho paura|non ce la faccio|sto malissimo|aiuto|terrorizzat|agitato|rabbia|arrabbiat[oa]|indignat|furios|ho letto su internet|google dice|dr\.?\s*google|chatgpt|l['’]ia dice/i;
+/** Diagnosi cercata in rete: il paziente chiede di essere preso sul serio. */
+const WEB_SOURCE_RE = /ho letto su internet|google dice|dr\.?\s*google|chatgpt|l['’]ia dice/i;
+
+function hasDistressCue(text: string): boolean {
+  return hasEmotionalCue(text) || WEB_SOURCE_RE.test(text);
+}
 
 const THERAPY_GOLD_RE = /terap|prescr|farmac|trattament|piano_?terapeut|posolog/i;
 const THERAPY_TALK_RE =
@@ -322,7 +326,12 @@ function resolveTurnIntents(params: {
   const fromLlm = classified
     ? selectTurnIntents(classified.intents, lexicalFallback)
     : null;
-  const primary = fromLlm ?? [classifyDoctorIntentLexical(params.utterance)];
+  const labelled = fromLlm ?? [classifyDoctorIntentLexical(params.utterance)];
+  // Senza un cue del paziente non c'è nulla da ignorare: una domanda clinica resta neutra.
+  const observable = params.pendingDistress
+    ? labelled
+    : labelled.filter((intent) => intent !== "EMOTIONAL_BYPASS" && intent !== "DISCORDANCE");
+  const primary: DoctorIntentCategory[] = observable.length > 0 ? observable : ["NEUTRAL"];
   if (
     params.pendingDistress &&
     !primary.some(isSupportiveIntent) &&
@@ -581,7 +590,7 @@ export function evaluateInteractionTrajectory(
     if (!content) continue;
 
     if (message.role === "assistant") {
-      if (PATIENT_DISTRESS_RE.test(content)) pendingDistress = true;
+      if (hasDistressCue(content)) pendingDistress = true;
       continue;
     }
     if (message.role !== "user") continue;
@@ -620,7 +629,8 @@ export function evaluateInteractionTrajectory(
       defensiveness: stepped.final.defensiveness - state.defensiveness,
     };
     state = stepped.final;
-    if (addressedDistressCue) pendingDistress = false;
+    // Un cue vale per la risposta che lo segue: non penalizza anche tutti i turni successivi.
+    pendingDistress = false;
     appliedIntents.push(...turnIntents);
 
     const primary = turnIntents[turnIntents.length - 1] ?? "NEUTRAL";

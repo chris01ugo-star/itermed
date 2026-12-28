@@ -4,7 +4,7 @@ import { normalizeStepId } from "@/lib/cases/simulation-time";
 import type { SessionMilestoneSnapshot } from "@/lib/simulator/milestone-tracker";
 import { runAuditCall } from "@/lib/ai/audit-call";
 import { MODEL_GPT_6_LUNA, openAIObjectCall } from "@/lib/ai/models";
-import { asOpenAIStrictSchema } from "@/lib/ai/strict-schema";
+import { asReportSchema } from "@/lib/ai/strict-schema";
 
 /**
  * Esito a tre livelli della diagnosi finale.
@@ -360,7 +360,7 @@ export async function evaluateSemanticDiagnosisLLM(params: {
       ...openAIObjectCall(MODEL_GPT_6_LUNA),
       abortSignal,
       maxRetries: 0,
-      schema: asOpenAIStrictSchema(semanticVerdictSchema),
+      schema: asReportSchema(semanticVerdictSchema),
       system: `
 Sei un arbitro clinico. Confronti la diagnosi dello studente con la diagnosi attesa. Rispondi SOLO JSON.
 level:

@@ -95,7 +95,7 @@ export function LegalAuditSection({ legalReport, className }: LegalAuditSectionP
             <CardDescription className="mt-1">
               Perizia medico-legale sul livello di tutela del medico.
               {report.sourceBasis === "RAG_SPECIALISTICO_E_NORMATIVA_NAZIONALE"
-                ? " Fonti: RAG specialistico e normativa nazionale."
+                ? " Fonti: linee guida specialistiche e normativa nazionale."
                 : report.sourceBasis === "NORMATIVA_NAZIONALE_BASELINE"
                   ? " Fonti: normativa nazionale di base e linee guida di riferimento."
                   : ""}

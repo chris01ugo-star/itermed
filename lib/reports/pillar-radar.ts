@@ -19,6 +19,8 @@ export type RagPillarTrace = {
   isLab: boolean;
   retrievedQuery: string;
   sourceTitles: string[];
+  /** Fonti citate per ciascun pilastro. Assente nei report salvati prima di questa versione. */
+  pillarSources?: Record<"clinica" | "economia" | "legale" | "empatia", string[]>;
   clinica: RagPillarScore;
   economia: RagPillarScore;
   legale: RagPillarScore;

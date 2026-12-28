@@ -152,6 +152,6 @@ describe("one source for the grade", () => {
     });
     const economy = economyComment({ totalCostEuro: 200, budgetEuro: 80, overPrescriptionWasteEuro: 120 });
     assert.equal(exams, "1 esame indicato richiesto. Mancano: troponina. Fuori dal percorso del caso: RM.");
-    assert.equal(economy, "Spesa di 200 € contro 80 € attesi. Spreco stimato: 120 €.");
+    assert.equal(economy, "Spesa di 200 € su un budget di 80 €: 120 € oltre il limite. Di questi, 120 € per esami non necessari.");
   });
 });

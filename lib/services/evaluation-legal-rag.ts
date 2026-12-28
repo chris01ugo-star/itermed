@@ -4,6 +4,7 @@
  * Zero elenchi hardcoded di leggi/articoli — ogni rilievo cita il documento recuperato.
  */
 
+import { clipText } from "@/lib/text/report-text";
 import type {
   LegalConformityCriterion,
   RagLegalReference,
@@ -182,7 +183,7 @@ function pickDocumentForCriterion(
   if (ragChunks[0]) {
     return {
       title: ragChunks[0].title,
-      locusText: ragChunks[0].content.slice(0, 400),
+      locusText: clipText(ragChunks[0].content, 400),
     };
   }
   if (ragRefs[0]) {
@@ -432,7 +433,7 @@ export function computeLegalRagConformity(params: {
       ...locus,
       fattispecie: review.instrument,
       compliance: review.compliance,
-      rationale: review.rationale.slice(0, 280),
+      rationale: clipText(review.rationale, 280),
       sourceRef,
     });
   }
@@ -533,8 +534,8 @@ export function computeLegalRagConformity(params: {
             : "negative",
       text:
         r.compliance === "rispettato"
-          ? `Adempimento — «${r.fattispecie}»: ${r.rationale.slice(0, 120)}`
-          : `Rilievo — «${r.fattispecie}» (${r.compliance}): ${r.rationale.slice(0, 140)}`,
+          ? `Adempimento — «${r.fattispecie}»: ${clipText(r.rationale, 240)}`
+          : `Rilievo — «${r.fattispecie}» (${r.compliance}): ${clipText(r.rationale, 240)}`,
       sourceRef: r.sourceRef,
       scoreImpact: 0,
     });
