@@ -1,8 +1,8 @@
 {
   "id": "NEURO-003",
   "code": "NEURO-003",
-  "title": "Uomo di 66 anni con lato sinistro fermo da due ore",
-  "description": "P., 66 anni, da due ore non muove il lato sinistro. La TAC non mostra sangue. È autonomo prima di questo episodio. Accetta il farmaco in vena e, se serve, la sala.",
+  "title": "Uomo di 66 anni con lato destro fermo da due ore",
+  "description": "P., 66 anni, da due ore non muove il lato destro e non trova le parole. La TAC non mostra sangue. È autonomo prima di questo episodio. Accetta il farmaco in vena e, se serve, la sala.",
   "difficulty": "HARD",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -12,8 +12,8 @@
   "setting": "PRONTO_SOCCORSO",
   "guidelineRef": "linne guida ictus aha.pdf; linee guida iso spread.pdf; RM paganti",
   "diagnosis": "Entro 6 ore, occlusione di M1, NIHSS almeno 6, mRS pre-ictus 0 o 1, ASPECTS fra 3 e 10: la trombectomia e raccomandata. A 2 ore e anche eleggibile alla trombolisi endovena: ISO dice che la riperfusione endoarteriosa non la sostituisce. Il tirofiban prima della trombectomia non e utile sull'esito a 90 giorni.",
-  "pastMedicalHistory": "Nessuna disabilita prima. Nessun antiaggregante. La figlia chiede di firmare lei il consenso al posto suo: lui e afasico ma annuisce e nega con la testa in modo costante.",
-  "presentation": "P., 66 anni, in pronto soccorso, da due ore ha il lato sinistro fermo. Capisce e accetta il farmaco in vena. Non vuole un secondo farmaco se non serve.",
+  "pastMedicalHistory": "Destrimane. Nessuna disabilita prima. Nessun antiaggregante. La figlia chiede di firmare lei il consenso al posto suo: lui e afasico ma annuisce e nega con la testa in modo costante.",
+  "presentation": "P., 66 anni, in pronto soccorso, da due ore ha il lato destro fermo e parla con difficoltà. Capisce e accetta il farmaco in vena. Non vuole un secondo farmaco se non serve.",
   "redHerrings": [
     "Sala libera: propongono di saltare il farmaco endovena.",
     "Propongono tirofiban prima della trombectomia."
@@ -57,7 +57,7 @@
     }
   ],
   "physicalExam": {
-    "summary": "Emiplegia sinistra, NIHSS 16, comprende i cenni. TC senza sangue, ASPECTS 8, angio-TC con M1."
+    "summary": "Emiplegia destra e afasia, NIHSS 16, comprende i cenni. TC senza sangue, ASPECTS 8, angio-TC con M1 sinistra."
   },
   "escCitations": [
     {
@@ -121,7 +121,7 @@
     {
       "examId": "angio-tc",
       "name": "Angio-TC dei vasi intracranici",
-      "finding": "Occlusione del tratto M1. NIHSS 16, mRS pre-ictus 0.",
+      "finding": "Occlusione del tratto M1 di sinistra. NIHSS 16, mRS pre-ictus 0.",
       "isAbnormal": true,
       "isFatal": false
     }
@@ -139,7 +139,7 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 1120,
+    "examBudgetEuro": 520,
     "allergies": [
       "nessuna"
     ],
@@ -261,7 +261,7 @@
           "isAbnormal": true
         },
         "angio-tc": {
-          "finding": "Occlusione del tratto M1. NIHSS 16, mRS pre-ictus 0.",
+          "finding": "Occlusione del tratto M1 di sinistra. NIHSS 16, mRS pre-ictus 0.",
           "isAbnormal": true
         },
         "rm-prima": {

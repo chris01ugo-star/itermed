@@ -250,6 +250,8 @@ export type ScoreBreakdown = {
     examSpendEuro?: number;
     /** Procedure invasive indicate, fuori dal bilancio (€). */
     excludedProcedureEuro?: number;
+    /** Farmaci da 200 € in su non da evitare, fuori dal bilancio (€). */
+    excludedMedicationEuro?: number;
     /** Quota farmaci della spesa effettiva (€). */
     medicationSpendEuro?: number;
     formula: string;
@@ -1185,7 +1187,7 @@ function withTherapeuticBlend(
           ...critical.map((item) => ({
             actionId: item.id,
             name: item.matchedPrescription ?? item.label,
-            rationale: `Farmaco controindicato nel caso: ${item.label}.`,
+            rationale: item.rationale ?? `Farmaco controindicato nel caso: ${item.label}.`,
           })),
         ],
         motivations: [...(working.breakdown.motivations ?? []), applied.motivation],
@@ -1469,6 +1471,7 @@ export function computeEconomicSustainabilityScore(
       totalCostEuro: result.actualSpendEuro,
       examSpendEuro: result.examSpendEuro,
       excludedProcedureEuro: result.excludedProcedureEuro,
+      excludedMedicationEuro: result.excludedMedicationEuro,
       medicationSpendEuro: result.medicationSpendEuro,
       formula: `Efficienza ${result.efficiencyPercent}% su (esami €${result.examSpendEuro.toFixed(2)} + farmaci €${result.medicationSpendEuro.toFixed(2)}) vs ideale €${result.idealSpendEuro.toFixed(2)} − sprechi €${result.wasteEuro.toFixed(2)} − omissioni`,
       final: result.score,

@@ -628,6 +628,7 @@ export function EliteResultsClient({
   const economy = scoreBreakdown?.economy;
   const examSpendLabel = economy?.examSpendEuro;
   const medicationSpendLabel = economy?.medicationSpendEuro;
+  const outOfBalanceEuro = (economy?.excludedProcedureEuro ?? 0) + (economy?.excludedMedicationEuro ?? 0);
   const hasDeterministicSpend = examSpendLabel != null && medicationSpendLabel != null;
   const spentEuro = hasDeterministicSpend
     ? (economy?.totalCostEuro ?? 0)
@@ -1164,6 +1165,11 @@ export function EliteResultsClient({
                             Spesa Esami: {(examSpendLabel ?? 0).toFixed(0)} € | Spesa Farmaci:{" "}
                             {(medicationSpendLabel ?? 0).toFixed(0)} € | Spreco Totale:{" "}
                             {wastedEuro.toFixed(0)} €
+                          </p>
+                        ) : null}
+                        {outOfBalanceEuro > 0 ? (
+                          <p className="mt-1 text-[12px] leading-snug text-[var(--aequan-text-secondary)]">
+                            Fuori bilancio (procedure e farmaci ad alto costo): {outOfBalanceEuro.toFixed(0)} €
                           </p>
                         ) : null}
                       </>

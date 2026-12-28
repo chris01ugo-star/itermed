@@ -41,25 +41,6 @@
           ]
         },
         {
-          "label": "Beta-bloccante",
-          "anyOf": [
-            {
-              "id": "bisoprololo",
-              "label": "Bisoprololo",
-              "aliases": [
-                "bisoprololo"
-              ]
-            },
-            {
-              "id": "metoprololo",
-              "label": "Metoprololo",
-              "aliases": [
-                "metoprololo"
-              ]
-            }
-          ]
-        },
-        {
           "label": "Antialdosteronico",
           "anyOf": [
             {
@@ -88,6 +69,22 @@
                 "empagliflozin"
               ]
             }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "bisoprololo",
+          "label": "Bisoprololo",
+          "aliases": [
+            "bisoprololo"
+          ]
+        },
+        {
+          "id": "metoprololo",
+          "label": "Metoprololo",
+          "aliases": [
+            "metoprololo"
           ]
         }
       ],
@@ -364,7 +361,7 @@
     "appropriatenessIndicators": [
       "Eseguire in sequenza il gold path: ecg → nt-probnp → rx-torace → elettroliti → creat-urea-gfr → ecocardio.",
       "Non prescrivere di prima intenzione: coronarografia, pet-tc (ESC_2021_Heart_Failure_Guidelines.pdf).",
-      "Budget SSN di riferimento: €130."
+      "Budget SSN di riferimento: €220."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Adesione alla L. 24/2017 Art. 5 seguendo il gold path ESC. Scudo medico-legale: adesione alle buone pratiche clinico-assistenziali (L. 24/2017 Art. 5 Gelli-Bianco).",

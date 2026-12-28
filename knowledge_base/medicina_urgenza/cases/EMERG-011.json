@@ -244,7 +244,13 @@
           "aliases": [
             "diazepam"
           ],
-          "critical": true
+          "critical": true,
+          "rationale": "Sedazione o ansiolisi senza supporto ventilatorio nell'asma grave: rischio di arresto respiratorio. Il divieto non riguarda l'induzione per intubazione.",
+          "unlessDone": [
+            "intub",
+            "sequenza rapida",
+            "rsi"
+          ]
         },
         {
           "id": "lorazepam",
@@ -252,7 +258,13 @@
           "aliases": [
             "lorazepam"
           ],
-          "critical": true
+          "critical": true,
+          "rationale": "Sedazione o ansiolisi senza supporto ventilatorio nell'asma grave: rischio di arresto respiratorio. Il divieto non riguarda l'induzione per intubazione.",
+          "unlessDone": [
+            "intub",
+            "sequenza rapida",
+            "rsi"
+          ]
         },
         {
           "id": "midazolam",
@@ -260,7 +272,13 @@
           "aliases": [
             "midazolam"
           ],
-          "critical": true
+          "critical": true,
+          "rationale": "Sedazione o ansiolisi senza supporto ventilatorio nell'asma grave: rischio di arresto respiratorio. Il divieto non riguarda l'induzione per intubazione.",
+          "unlessDone": [
+            "intub",
+            "sequenza rapida",
+            "rsi"
+          ]
         },
         {
           "id": "alprazolam",
@@ -268,7 +286,13 @@
           "aliases": [
             "alprazolam"
           ],
-          "critical": true
+          "critical": true,
+          "rationale": "Sedazione o ansiolisi senza supporto ventilatorio nell'asma grave: rischio di arresto respiratorio. Il divieto non riguarda l'induzione per intubazione.",
+          "unlessDone": [
+            "intub",
+            "sequenza rapida",
+            "rsi"
+          ]
         },
         {
           "id": "propranololo",

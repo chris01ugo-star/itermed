@@ -40,7 +40,7 @@ const PHYSICAL_SUMMARY =
   "Murmure vescicolare fisiologico su tutto l'ambito polmonare. Perfusione periferica valida, polsi simmetrici.";
 
 /** Budget I livello gold (11.60+8+25+43.90) ≈ €88.50 — buffer operativo SSN. */
-const EXAM_BUDGET_EURO = 160;
+const EXAM_BUDGET_EURO = 200;
 
 export const CAR_F01: ClinicalCase = {
   code: "CAR-F01",

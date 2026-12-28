@@ -42,6 +42,8 @@ export type EconomySsnResult = {
   examSpendEuro: number;
   /** Procedure invasive indicate ed eseguite, fuori dal bilancio (€). */
   excludedProcedureEuro: number;
+  /** Farmaci da 200 € in su non da evitare, fuori dal bilancio (€). */
+  excludedMedicationEuro: number;
   /** Quota farmaci della spesa effettiva (€). */
   medicationSpendEuro: number;
   /** Spesa ideale Gold Standard: esami + farmaci indicati (€). */
@@ -418,7 +420,7 @@ export function computeEconomySsnScore(params: {
     baselineExamFindings: params.baselineExamFindings ?? registered?.baselineExamFindings,
     prescriptions: params.prescribedMedications,
   });
-  const medicationSpendEuro = medications.medicationSpendEuro;
+  const { medicationSpendEuro, excludedMedicationEuro } = medications;
   const actualSpendEuro = examSpendEuro + medicationSpendEuro;
   const budgetEuro = safeEuro(params.budgetEuro) || safeEuro(registered?.examBudgetEuro);
 
@@ -537,6 +539,16 @@ export function computeEconomySsnScore(params: {
       type: "neutral",
       text: `Procedure invasive indicate (€${excludedProcedureEuro.toFixed(2)}) fuori dal bilancio: valutate in Clinica ed Esami`,
       sourceRef: ECONOMY_RAG_REFS.nomenclatoreGeneric,
+      scoreImpact: 0,
+    });
+  }
+
+  if (excludedMedicationEuro > 0) {
+    motivations.push({
+      id: "eco_high_cost_drugs_excluded",
+      type: "neutral",
+      text: `Farmaci ad alto costo (€${excludedMedicationEuro.toFixed(2)}) fuori dal bilancio: valutati in Clinica`,
+      sourceRef: ECONOMY_RAG_REFS.noteAifa(),
       scoreImpact: 0,
     });
   }
@@ -682,6 +694,7 @@ export function computeEconomySsnScore(params: {
     actualSpendEuro,
     examSpendEuro,
     excludedProcedureEuro,
+    excludedMedicationEuro,
     medicationSpendEuro,
     idealSpendEuro,
     deltaSpendEuro,

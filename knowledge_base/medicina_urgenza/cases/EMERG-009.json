@@ -208,7 +208,7 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Eparina",
+          "label": "Eparina o trombolisi di salvataggio",
           "anyOf": [
             {
               "id": "eparina-sodica",
@@ -222,6 +222,13 @@
               "label": "Enoxaparina sodica",
               "aliases": [
                 "enoxaparina sodica"
+              ]
+            },
+            {
+              "id": "alteplase",
+              "label": "Alteplase",
+              "aliases": [
+                "alteplase"
               ]
             }
           ]

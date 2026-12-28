@@ -185,6 +185,13 @@
           "aliases": [
             "alprazolam"
           ]
+        },
+        {
+          "id": "aloperidolo",
+          "label": "Aloperidolo",
+          "aliases": [
+            "aloperidolo"
+          ]
         }
       ]
     },

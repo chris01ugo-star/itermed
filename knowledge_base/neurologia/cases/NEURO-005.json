@@ -2,7 +2,7 @@
   "id": "NEURO-005",
   "code": "NEURO-005",
   "title": "Uomo di 70 anni con vertigini, formicolii e vigilanza calata da cinque ore",
-  "description": "L., 70 anni, da cinque ore ha vertigini, formicolii e la vigilanza è calata. Tre ore fa ha ricevuto un farmaco in vena, senza miglioramento. Prima era autonomo.",
+  "description": "L., 70 anni, da cinque ore ha vertigini, formicolii e la vigilanza è calata. È soporoso ma si sveglia alla voce, muove poco i quattro arti e articola male le parole. Tre ore fa ha ricevuto un farmaco in vena, senza miglioramento. Prima era autonomo.",
   "difficulty": "HARD",
   "specialty": "neurologia",
   "specialtyLabel": "Neurologia",
@@ -13,14 +13,14 @@
   "guidelineRef": "linne guida ictus aha.pdf; linee guida iso spread.pdf; RM paganti",
   "diagnosis": "AHA: occlusione basilare, mRS 0 o 1, NIHSS almeno 10, PC-ASPECTS almeno 6, trombectomia entro 24 ore. ISO-SPREAD 2017: trombectomia meccanica entro 6 ore su vertebrale, basilare o cerebrale posteriore tratto 1 se non rispondono o non possono ricevere la trombolisi endovena. A cinque ore, dopo farmaco senza risposta, le due frasi convergono. Non aspettare l'ora 20.",
   "pastMedicalHistory": "Autonomo. Il farmaco endovena e gia stato dato. Nessuna controindicazione nuova inventata.",
-  "presentation": "L., 70 anni, in pronto soccorso, da cinque ore ha vertigini e vigilanza calata. Il primo farmaco non ha cambiato nulla. Se serve la sala, accetta.",
+  "presentation": "L., 70 anni, in pronto soccorso, da cinque ore ha vertigini e vigilanza calata. È soporoso, si sveglia alla voce e risponde con poche parole impastate. Il primo farmaco non ha cambiato nulla. Se serve la sala, accetta con un cenno.",
   "redHerrings": [
     "Propongono di aspettare le 23 ore perche AHA dice 24.",
     "Propongono tirofiban."
   ],
   "timeLimitMinutes": 40,
   "patientDeteriorationThreshold": 30,
-  "patientPrompt": "Sono L. Il primo farmaco non ha cambiato nulla. Se la sala serve, accetto. Non accetto di aspettare fino a stanotte. Non voglio una risonanza di colonna.",
+  "patientPrompt": "Sono L. Sono molto assonnato: rispondo solo se mi chiami, con poche parole impastate o con un cenno. Capisco quello che mi chiedi. Il primo farmaco non ha cambiato nulla. Se la sala serve, accetto. Non accetto di aspettare fino a stanotte. Non voglio una risonanza di colonna.",
   "correctSolution": "Trombectomia ora: entro 6 ore per ISO e entro 24 per AHA, con NIHSS 18, mRS 0, PC-ASPECTS 8. Non aspetti l'ora 20. Non dia tirofiban. Non faccia una RM lombare.",
   "goldStandardPath": [
     "angio-tc",
@@ -57,7 +57,7 @@
     }
   ],
   "physicalExam": {
-    "summary": "Vigilanza ridotta, segni del circolo posteriore, NIHSS 18, PC-ASPECTS 8, basilare occlusa."
+    "summary": "Soporoso ma risvegliabile alla voce, esegue ordini semplici. Tetraparesi, disartria grave, deficit dell'oculomozione, NIHSS 18, PC-ASPECTS 8, basilare occlusa."
   },
   "escCitations": [
     {
@@ -259,7 +259,7 @@
       "stressLevel": "HIGH",
       "socialSupport": "ADEQUATE"
     },
-    "communicationStyle": "Stanco, ancora capace di accettare la sala e di rifiutare tirofiban e risonanza della schiena."
+    "communicationStyle": "Soporoso, risvegliabile alla voce, risposte brevi e disartriche. Comprende ed è ancora capace di accettare la sala e di rifiutare tirofiban e risonanza della schiena."
   },
   "nodes": [
     {

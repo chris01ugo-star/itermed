@@ -33,13 +33,6 @@
               ]
             },
             {
-              "id": "verapamil",
-              "label": "Verapamil",
-              "aliases": [
-                "verapamil"
-              ]
-            },
-            {
               "id": "amiodarone",
               "label": "Amiodarone",
               "aliases": [
@@ -324,7 +317,7 @@
     "appropriatenessIndicators": [
       "Eseguire in sequenza il gold path: ecg → elettroliti → ega → troponina-hs → pt-ptt-inr.",
       "Non prescrivere di prima intenzione: coronarografia, rm (ESC_2024_Atrial_Fibrillation_Guidelines.pdf).",
-      "Budget SSN di riferimento: €110."
+      "Budget SSN di riferimento: €170."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Adesione alle linee guida L. 24/2017 Art. 5 Scudo medico-legale: adesione alle buone pratiche clinico-assistenziali (L. 24/2017 Art. 5 Gelli-Bianco).",

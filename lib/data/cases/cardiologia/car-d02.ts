@@ -407,6 +407,16 @@ export const CAR_D02: ClinicalCase = {
       contraindicated: ["verapamil_ev", "diltiazem_ev", "tc_pre_stabilizzazione"],
     },
     allergies: ["nessuna"],
+    therapyMatrix: {
+      indicated: [
+        {
+          label: "Amiodarone ev (non atteso se la cardioversione è stata eseguita)",
+          anyOf: [{ id: "amiodarone", label: "Amiodarone", aliases: ["amiodarone"] }],
+          unlessDone: ["cardioversione", "cardiover", "shock sincronizz"],
+        },
+      ],
+      contraindicated: [{ id: "verapamil", label: "Verapamil", aliases: ["verapamil"] }],
+    },
     killerRules: {
       fatalIfPrescribed: [
         ["verapamil"],

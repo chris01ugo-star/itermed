@@ -38,7 +38,7 @@ const PHYSICAL_SUMMARY =
   "Toni brady-aritmici, parafonici. Polmoni liberi da stasi acuta. Segni clinici di tossicità digitalica (nausea, xantopsia in anamnesi).";
 
 /** Budget I livello gold (14+24+12+11.60) ≈ €61.60 — buffer operativo SSN. */
-const EXAM_BUDGET_EURO = 970;
+const EXAM_BUDGET_EURO = 90;
 
 export const CAR_D04: ClinicalCase = {
   code: "CAR-D04",

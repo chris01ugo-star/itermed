@@ -27,67 +27,49 @@
               ]
             }
           ]
-        },
+        }
+      ],
+      "optional": [
         {
-          "label": "ACE-inibitore",
-          "anyOf": [
-            {
-              "id": "enalapril",
-              "label": "Enalapril",
-              "aliases": [
-                "enalapril"
-              ]
-            }
+          "id": "enalapril",
+          "label": "Enalapril",
+          "aliases": [
+            "enalapril"
           ]
         },
         {
-          "label": "Beta-bloccante",
-          "anyOf": [
-            {
-              "id": "bisoprololo",
-              "label": "Bisoprololo",
-              "aliases": [
-                "bisoprololo"
-              ]
-            },
-            {
-              "id": "metoprololo",
-              "label": "Metoprololo",
-              "aliases": [
-                "metoprololo"
-              ]
-            }
+          "id": "bisoprololo",
+          "label": "Bisoprololo",
+          "aliases": [
+            "bisoprololo"
           ]
         },
         {
-          "label": "Antialdosteronico",
-          "anyOf": [
-            {
-              "id": "spironolattone",
-              "label": "Spironolattone",
-              "aliases": [
-                "spironolattone"
-              ]
-            }
+          "id": "metoprololo",
+          "label": "Metoprololo",
+          "aliases": [
+            "metoprololo"
           ]
         },
         {
-          "label": "Inibitore SGLT2",
-          "anyOf": [
-            {
-              "id": "dapagliflozin",
-              "label": "Dapagliflozin",
-              "aliases": [
-                "dapagliflozin"
-              ]
-            },
-            {
-              "id": "empagliflozin",
-              "label": "Empagliflozin",
-              "aliases": [
-                "empagliflozin"
-              ]
-            }
+          "id": "spironolattone",
+          "label": "Spironolattone",
+          "aliases": [
+            "spironolattone"
+          ]
+        },
+        {
+          "id": "dapagliflozin",
+          "label": "Dapagliflozin",
+          "aliases": [
+            "dapagliflozin"
+          ]
+        },
+        {
+          "id": "empagliflozin",
+          "label": "Empagliflozin",
+          "aliases": [
+            "empagliflozin"
           ]
         }
       ],
@@ -364,7 +346,7 @@
     "appropriatenessIndicators": [
       "Eseguire in sequenza il gold path: ecg → nt-probnp → ecocardio → elettroliti → creat-urea-gfr → rx-torace.",
       "Non prescrivere di prima intenzione: colonscopia, pet-tc (ESC_2023_Cardiomyopathies_Guidelines.pdf).",
-      "Budget SSN di riferimento: €140."
+      "Budget SSN di riferimento: €220."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Adesione alle linee guida L. 24/2017 Art. 5. Scudo medico-legale: adesione alle buone pratiche clinico-assistenziali (L. 24/2017 Art. 5 Gelli-Bianco).",

@@ -24,7 +24,8 @@ import {
 } from "@/lib/services/evaluation-service";
 import { CONSENT_ACTION_IDS, assessInformedConsent } from "@/lib/services/informed-consent-policy";
 import { classifyDiagnosisDeterministic, type DiagnosisLevel } from "@/lib/services/semantic-diagnosis-aligner";
-import { gradeSimulation, type GradingResult } from "@/lib/services/simulation-grading";
+import { doctorText, gradeSimulation, type GradingResult } from "@/lib/services/simulation-grading";
+import { applyTherapyConditions } from "@/lib/services/therapy-conditions";
 import { detectMilestonesFromTurn, type SessionMilestoneSnapshot } from "@/lib/simulator/milestone-tracker";
 import { resolveCaseStressProfile } from "@/lib/simulator/patient-stress-engine";
 import type { SessionPrescription } from "@/lib/simulator/prescription-trace";
@@ -150,6 +151,10 @@ export async function simulateProfile(
   const communication = resolveCommunicationProfile(clinicalCase);
   const consent = assessInformedConsent({ milestones, executedExamIds: executed, communication });
   if (consent.status === "VALID") executed.push(...CONSENT_ACTION_IDS);
+  const sessionBaseline = applyTherapyConditions(clinicalCase.baselineExamFindings, {
+    executedActionIds: executed,
+    narrativeText: [doctorText(chatHistory), profile.report].join("\n"),
+  });
 
   const expected = resolveExpectedDiagnosis({
     registryDiagnosis: clinicalCase.diagnosis,
@@ -175,7 +180,7 @@ export async function simulateProfile(
       caseTitle: clinicalCase.title,
       executedActionIds: executed,
       requestedExamIds: profile.exams,
-      baselineExamFindings: clinicalCase.baselineExamFindings,
+      baselineExamFindings: sessionBaseline,
       prescribedMedications: prescriptions,
       elapsedMinutes: profile.elapsedMinutes ?? 5,
       timeLimitMinutes: clinicalCase.timeLimitMinutes,
@@ -205,7 +210,7 @@ export async function simulateProfile(
       inappropriateExams: clinicalCase.inappropriateExams,
       executedActionIds: executed,
       goldStandardPath: clinicalCase.goldStandardPath,
-      baselineExamFindings: clinicalCase.baselineExamFindings,
+      baselineExamFindings: sessionBaseline,
       prescribedMedications: prescriptions,
     },
     chatHistory,

@@ -86,7 +86,7 @@
           "price": 12
         },
         "emocolture": {
-          "finding": "Emocolture: 2/2 set positivi dopo 14 h per cocchi Gram-positivi in catenelle; identificazione in corso.",
+          "finding": "Emocolture: 3/3 set positivi dopo 14 h per cocchi Gram-positivi in catenelle; identificazione in corso.",
           "normalFinding": "Negativo",
           "isAbnormal": true,
           "price": 22
@@ -130,7 +130,7 @@
       "name": "G."
     },
     "physicalExam": {
-      "finding": "G. presenta un respiro affannoso, edemi agli arti inferiori, febbre, sudorazione e un soffio cardiaco diastolico udibile. La saturazione di ossigeno è bassa e la frequenza respiratoria è aumentata.",
+      "finding": "G. presenta un respiro affannoso, edemi agli arti inferiori, febbre, sudorazione e un soffio cardiaco olosistolico udibile all'apice. La saturazione di ossigeno è bassa e la frequenza respiratoria è aumentata.",
       "killipClass": "III"
     },
     "emocromo": {
@@ -142,7 +142,7 @@
       "isAbnormal": true
     },
     "emocolture": {
-      "finding": "Emocolture: 2/2 set positivi dopo 14 h per cocchi Gram-positivi in catenelle; identificazione in corso.",
+      "finding": "Emocolture: 3/3 set positivi dopo 14 h per cocchi Gram-positivi in catenelle; identificazione in corso.",
       "isAbnormal": true
     },
     "ecocardio": {
@@ -179,7 +179,7 @@
   "guidelineRef": "ESC_2023_Endocarditis_Guidelines.pdf",
   "diagnosis": "Endocardite infettiva su valvola nativa",
   "pastMedicalHistory": "G. ha una storia di ipertensione e dislipidemia, trattata con farmaci. Non ha mai avuto problemi cardiaci precedenti e non ha una storia di endocardite. Non fuma e consuma alcol occasionalmente.",
-  "presentation": "All'arrivo in reparto, G. appare affaticato e presenta un respiro affannoso. La sua temperatura è elevata e la saturazione di ossigeno è bassa. Durante l'esame obiettivo, si notano edemi agli arti inferiori e un soffio cardiaco diastolico. Il paziente è ansioso e riferisce di avere dolori muscolari e articolari.",
+  "presentation": "All'arrivo in reparto, G. appare affaticato e presenta un respiro affannoso. La sua temperatura è elevata e la saturazione di ossigeno è bassa. Durante l'esame obiettivo, si notano edemi agli arti inferiori e un soffio cardiaco olosistolico all'apice. Il paziente è ansioso e riferisce di avere dolori muscolari e articolari.",
   "redHerrings": [
     "Il paziente ha recentemente subito un intervento dentale.",
     "G. ha una storia di ipertensione ben controllata.",
@@ -277,7 +277,7 @@
   ],
   "physicalExam": {
     "killipClass": "III",
-    "summary": "G. presenta un respiro affannoso, edemi agli arti inferiori, febbre, sudorazione e un soffio cardiaco diastolico udibile. La saturazione di ossigeno è bassa e la frequenza respiratoria è aumentata."
+    "summary": "G. presenta un respiro affannoso, edemi agli arti inferiori, febbre, sudorazione e un soffio cardiaco olosistolico udibile all'apice. La saturazione di ossigeno è bassa e la frequenza respiratoria è aumentata."
   },
   "goldPathNarrative": "1) Febbre e soffio. 2) Tre set di emocolture prima dell'antibiotico. 3) Eco. 4) Laboratorio di infiammazione e rene. 5) Antibiotico dopo le colture. 6) Non PET di apertura. 7) Informazione e follow-up.",
   "escCitations": [
@@ -306,7 +306,7 @@
     "appropriatenessIndicators": [
       "Eseguire in sequenza il gold path: emocromo → pcr-pct → emocolture → ecocardio → creat-urea-gfr → urine-sed.",
       "Non prescrivere di prima intenzione: pet-tc, colonscopia (ESC_2023_Endocarditis_Guidelines.pdf).",
-      "Budget SSN di riferimento: €160."
+      "Budget SSN di riferimento: €180."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Adesione alla L. 24/2017 Art. 5 seguendo il gold path ESC. Scudo medico-legale: adesione alle buone pratiche clinico-assistenziali (L. 24/2017 Art. 5 Gelli-Bianco).",
@@ -336,7 +336,7 @@
     {
       "examId": "emocolture",
       "name": "Emocoltura (da due o più siti)",
-      "finding": "Emocolture: 2/2 set positivi dopo 14 h per cocchi Gram-positivi in catenelle; identificazione in corso.",
+      "finding": "Emocolture: 3/3 set positivi dopo 14 h per cocchi Gram-positivi in catenelle; identificazione in corso.",
       "isAbnormal": true,
       "priceEuro": 22
     },

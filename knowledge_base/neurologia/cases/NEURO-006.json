@@ -144,25 +144,12 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 890,
+    "examBudgetEuro": 290,
     "allergies": [
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [
-        {
-          "label": "Trombolisi endovena con penombra documentata",
-          "anyOf": [
-            {
-              "id": "alteplase",
-              "label": "Alteplase",
-              "aliases": [
-                "alteplase"
-              ]
-            }
-          ]
-        }
-      ],
+      "indicated": [],
       "inappropriate": [
         {
           "id": "acido-acetilsalicilico",
