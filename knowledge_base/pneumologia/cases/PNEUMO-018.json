@@ -12,7 +12,7 @@
   "setting": "AMBULATORIO",
   "guidelineRef": "BTS pulmonary nodules 2015; nomenclatore; L.219/2017",
   "diagnosis": "Nodulo sotto 5 mm o sotto 80 mm3: BTS dice di non offrire follow-up. La PET si offre se il rischio Brock iniziale e' sopra il 10% e il nodulo supera la soglia locale di rilevazione PET. Poi si ricalcola con Herder.",
-  "pastMedicalHistory": "Ex fumatore, 55 anni. Nodulo 4 mm solido. Nessun tumore noto. Ansia.",
+  "pastMedicalHistory": "Ex fumatore, 55 anni. TC del torace già refertata altrove: nodulo solido di 4 mm nel lobo superiore destro, nessun altro nodulo. Nessun tumore noto. Ansia.",
   "presentation": "TC gia' fatta altrove: nodulo solido 4 mm. Il figlio ha prenotato una PET e vuole biopsia domani.",
   "redHerrings": [
     "PET sul nodulo di 4 mm.",
@@ -23,13 +23,14 @@
   "patientPrompt": "Sono F. Ho un puntino di 4 millimetri. Non voglio la PET se la guida dice di non seguire i noduli cosi' piccoli. Spiegatemi il rischio.",
   "correctSolution": "Non offrire follow-up ne' PET per un nodulo sotto 5 mm. Spiegare. Se fosse stato almeno 8 mm, usare Brock; PET solo se rischio >10% e sopra la soglia di rilevazione, poi Herder. Consenso su cio' che si fa e non si fa.",
   "goldStandardPath": [
-    "tc"
+    "colloquio"
   ],
   "goldPathNarrative": "BTS nodules: no follow-up <5 mm; PET se Brock >10% e size sopra soglia.",
   "examLatencies": {
     "tc": 30,
     "pet-tc": 180,
-    "broncoscopia": 60
+    "broncoscopia": 60,
+    "colloquio": 10
   },
   "anamnesisQuestions": [
     {
@@ -112,18 +113,10 @@
   },
   "mandatoryExams": [
     {
-      "examId": "tc",
-      "name": "TC gia' eseguita",
-      "finding": "Nodulo solido di 4 mm nel lobo superiore destro, senza altri noduli. Sotto la soglia dei 5 mm.",
-      "isAbnormal": true,
-      "priceEuro": 89.3
-    },
-    {
-      "examId": "tc",
-      "name": "Stessa TC, nessun follow-up",
-      "finding": "Nodulo solido di 4 mm nel lobo superiore destro, senza altri noduli. Sotto la soglia dei 5 mm.",
-      "isAbnormal": true,
-      "priceEuro": 0
+      "examId": "colloquio",
+      "name": "Colloquio informativo sul nodulo",
+      "finding": "Informato che un nodulo solido di 4 mm non richiede controlli, PET né biopsia, e del perché.",
+      "isAbnormal": true
     }
   ],
   "inappropriateExams": [
@@ -144,6 +137,14 @@
       "priceEuro": 82.63,
       "inappropriate": true,
       "wasteRationale": "Broncoscopia fuori dal percorso del nodulo <5 mm."
+    },
+    {
+      "examId": "tc",
+      "name": "TC del torace ripetuta",
+      "finding": "Nodulo solido di 4 mm nel lobo superiore destro, invariato. Sotto la soglia dei 5 mm.",
+      "isAbnormal": true,
+      "inappropriate": true,
+      "wasteRationale": "TC già eseguita e refertata: sotto i 5 mm BTS non prevede controlli."
     }
   ],
   "baselineExamFindings": {
@@ -161,7 +162,7 @@
       "temperature": 36.4,
       "respiratoryRate": 14
     },
-    "examBudgetEuro": 120,
+    "examBudgetEuro": 40,
     "demographics": {
       "age": 55,
       "sex": "M",
@@ -194,7 +195,7 @@
     "advancedExams": {
       "values": {
         "tc": {
-          "finding": "Nodulo solido di 4 mm nel lobo superiore destro, senza altri noduli. Sotto la soglia dei 5 mm.",
+          "finding": "Nodulo solido di 4 mm nel lobo superiore destro, invariato. Sotto la soglia dei 5 mm.",
           "normalFinding": "TC del torace senza noduli, infiltrati o versamento.",
           "isAbnormal": true,
           "price": 89.3

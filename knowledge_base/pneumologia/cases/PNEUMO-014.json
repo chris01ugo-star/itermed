@@ -21,16 +21,18 @@
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
   "patientPrompt": "Sono E. Il fianco fa male e la febbre resta. Misurate il pH prima di un tubo enorme. Non operatemi come primo gesto.",
-  "correctSolution": "Ecografia e aspirato. Se non e' pus, pH immediato. Se pH <= 7,2, drenare con tubo piccolo se l'ecografia dice che e' sicuro. Non il grosso calibro di partenza. TPA e DNasi solo se il tubo si e' fermato e resta liquido. Consenso. Dolore in cartella.",
+  "correctSolution": "Ecografia e aspirato. Se non e' pus, pH immediato. Qui il pH e' 7,10 (<= 7,2) e il volume e' accessibile in ecografia: drenare con tubo piccolo. Non il grosso calibro di partenza. TPA e DNasi solo se il tubo si e' fermato e resta liquido. Consenso. Dolore in cartella.",
   "goldStandardPath": [
     "ecografia",
+    "liquidi",
     "rx-torace"
   ],
   "goldPathNarrative": "BTS: pH, soglia 7,2, tubo 14F o meno, TPA+DNasi sulla raccolta residua.",
   "examLatencies": {
     "ecografia": 20,
     "rx-torace": 20,
-    "tc": 40
+    "tc": 40,
+    "liquidi": 40
   },
   "anamnesisQuestions": [
     {
@@ -103,7 +105,7 @@
   ],
   "auditMetrics": {
     "appropriatenessIndicators": [
-      "pH se non c'e' pus franco.",
+      "pH se non c'e' pus franco: qui e' 7,10, quindi drenaggio.",
       "Tubo 14F o piu' piccolo.",
       "TPA+DNasi non al primo minuto."
     ],
@@ -123,6 +125,12 @@
       "finding": "Versamento pleurico destro accessibile, setti sottili, guida per la toracentesi.",
       "isAbnormal": true,
       "priceEuro": 35
+    },
+    {
+      "examId": "liquidi",
+      "name": "Toracentesi ecoguidata: esame del liquido pleurico con pH",
+      "finding": "Liquido torbido, non pus franco. pH 7,10, glucosio 32 mg/dL, LDH 1.450 U/L, prevalenza di neutrofili. Gram e coltura in corso.",
+      "isAbnormal": true
     },
     {
       "examId": "rx-torace",
@@ -209,7 +217,7 @@
       "temperature": 38.3,
       "respiratoryRate": 22
     },
-    "examBudgetEuro": 80,
+    "examBudgetEuro": 140,
     "demographics": {
       "age": 60,
       "sex": "M",
@@ -258,6 +266,11 @@
           "normalFinding": "TC del torace senza noduli, infiltrati o versamento.",
           "isAbnormal": false,
           "price": 142.7
+        },
+        "liquidi": {
+          "finding": "Liquido torbido, non pus franco. pH 7,10, glucosio 32 mg/dL, LDH 1.450 U/L, prevalenza di neutrofili. Gram e coltura in corso.",
+          "normalFinding": "Liquido limpido, pH sopra 7,30, glucosio sopra 60 mg/dL, LDH sotto due terzi del limite sierico.",
+          "isAbnormal": true
         }
       }
     }

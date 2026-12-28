@@ -26,13 +26,13 @@
   "correctSolution": "EASL: tutti i pazienti naive o experienced con HCV recente o cronica vanno trattati senza ritardo. L'urgenza è maggiore in F2, F3 e cirrosi. I regimi delle versioni precedenti, non più raccomandati, restano accettabili solo dove nessuna opzione senza interferone e senza ribavirina di questo documento è disponibile. Qui quelle opzioni ci sono: non si inizia l'interferone. La risposta sostenuta è una cura virologica nella grande maggioranza; in F3-F4 la sorveglianza HCC continua, obbligo che questo brano lega a quella fibrosi, non a F2. Consenso prima della cura. Nessuna dose di DAA è inventata: il testo della visita non fissa i milligrammi della compressa.",
   "goldStandardPath": [
     "hcv-rna",
-    "fibrosi"
+    "ecografia"
   ],
   "goldPathNarrative": "Confermi RNA e fibrosi F2. Proponi un regime senza interferone, senza rimandare e senza tornare all'interferone. Annoti il consenso. Non prometti una dose che il brano usato non quantifica.",
   "examLatencies": {
     "hcv-rna": 180,
-    "fibrosi": 60,
-    "biopsia-epatica": 240
+    "biopsia-epatica": 240,
+    "ecografia": 60
   },
   "anamnesisQuestions": [
     {
@@ -116,8 +116,8 @@
       "isFatal": false
     },
     {
-      "examId": "fibrosi",
-      "name": "Stadiazione della fibrosi",
+      "examId": "ecografia",
+      "name": "Ecografia epatica con elastografia (stadiazione della fibrosi)",
       "finding": "METAVIR F2. Non cirrosi.",
       "isAbnormal": true,
       "isFatal": false
@@ -135,7 +135,7 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 1120,
+    "examBudgetEuro": 190,
     "allergies": [
       "nessuna"
     ],
@@ -157,13 +157,13 @@
           "finding": "RNA rilevabile. Infezione cronica confermata. Nessun numero di UI/ml inventato.",
           "isAbnormal": true
         },
-        "fibrosi": {
-          "finding": "METAVIR F2. Non cirrosi.",
-          "isAbnormal": true
-        },
         "biopsia-epatica": {
           "finding": "La fibrosi è già F2. La biopsia non è il passo che sblocca la terapia in questo scenario.",
           "isAbnormal": false
+        },
+        "ecografia": {
+          "finding": "METAVIR F2. Non cirrosi.",
+          "isAbnormal": true
         }
       }
     },

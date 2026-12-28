@@ -12,7 +12,7 @@
   "setting": "AMBULATORIO",
   "guidelineRef": "Ministero Salute, file OSAS; L.219/2017; L.38/2010",
   "diagnosis": "OSAS nota. Il testo collega la terapia del paziente obeso con apnee alla CPAP e, in riabilitazione, a CPAP o BiPAP secondo il quadro. Non sostituire la CPAP con un intervento senza riprovare l'aderenza.",
-  "pastMedicalHistory": "OSAS diagnosticata con monitoraggio. Obesita'. Dolore all'ATM dal bite sbagliato.",
+  "pastMedicalHistory": "OSAS diagnosticata con monitoraggio già refertato: AHI 32 eventi/ora. Obesita'. Dolore all'ATM dal bite sbagliato.",
   "presentation": "Non mette la CPAP perche' 'da' fastidio'. Vuole la chirurgia bariatrica come sostituto immediato e una nuova polisonnografia di laboratorio 'tanto per'.",
   "redHerrings": [
     "Laboratorio ripetuto senza dubbio clinico sul device.",
@@ -23,7 +23,6 @@
   "patientPrompt": "Sono M. La macchina di notte non la metto. Non operatemi al posto della CPAP se il foglio parla di CPAP. Il dolore alla mascella va scritto.",
   "correctSolution": "Rimettere in discussione aderenza e maschera della CPAP. Il testo indica CPAP nell'obeso con apnee e CPAP/BiPAP in riabilitazione secondo il quadro. La chirurgia non precede la diagnosi, che qui c'e' gia', ma non cancella la CPAP nel testo letto. Non ripetere il laboratorio senza un dubbio. Consenso. Dolore in cartella se ricoverata.",
   "goldStandardPath": [
-    "polisonnografia",
     "spirometria"
   ],
   "goldPathNarrative": "Il documento parla di CPAP e di ventiloterapia CPAP/BiPAP. Non descrive un intervento che sostituisca la CPAP alla prima intolleranza.",
@@ -113,13 +112,6 @@
   },
   "mandatoryExams": [
     {
-      "examId": "polisonnografia",
-      "name": "Dato del monitoraggio gia' fatto",
-      "finding": "Studio precedente: AHI 32 eventi/ora. Non serve un nuovo laboratorio se il risultato non è dubbio.",
-      "isAbnormal": true,
-      "priceEuro": 139
-    },
-    {
       "examId": "spirometria",
       "name": "Prove di funzionalita' respiratoria",
       "finding": "FEV1/FVC 0,78, FEV1 92% del predetto. Nessuna ostruzione.",
@@ -136,6 +128,14 @@
       "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "La PET non misura l'aderenza alla CPAP."
+    },
+    {
+      "examId": "polisonnografia",
+      "name": "Polisonnografia ripetuta in laboratorio",
+      "finding": "Conferma lo studio precedente: AHI 32 eventi/ora. L'esame ripetuto non cambia la condotta.",
+      "isAbnormal": true,
+      "inappropriate": true,
+      "wasteRationale": "Diagnosi già fatta e non dubbia: il problema è l'aderenza alla CPAP."
     }
   ],
   "baselineExamFindings": {
@@ -183,7 +183,7 @@
       "temperature": 36.6,
       "respiratoryRate": 16
     },
-    "examBudgetEuro": 210,
+    "examBudgetEuro": 40,
     "demographics": {
       "age": 48,
       "sex": "F",
@@ -216,7 +216,7 @@
     "advancedExams": {
       "values": {
         "polisonnografia": {
-          "finding": "Studio precedente: AHI 32 eventi/ora. Non serve un nuovo laboratorio se il risultato non è dubbio.",
+          "finding": "Conferma lo studio precedente: AHI 32 eventi/ora. L'esame ripetuto non cambia la condotta.",
           "normalFinding": "Indice di apnea-ipopnea sotto 5 eventi/ora.",
           "isAbnormal": true,
           "price": 139

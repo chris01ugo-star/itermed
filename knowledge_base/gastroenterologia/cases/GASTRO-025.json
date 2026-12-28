@@ -3,8 +3,7 @@
   "description": "Il paziente è un giovane di 18 anni che si presenta in ambulatorio con sintomi di gonfiore addominale e alterazioni delle abitudini intestinali. È ansioso riguardo alla sua salute e ha cercato informazioni online, temendo che i suoi sintomi possano essere indicativi di malattie gravi come il morbo di Crohn o il cancro. Non ha segni di allerta, ma è molto preoccupato e desidera sottoporsi a esami invasivi come la colonscopia e la risonanza magnetica.",
   "difficulty": "EASY",
   "goldStandardPath": [
-    "emocromo",
-    "coprocultura"
+    "emocromo"
   ],
   "baselineExamFindings": {
     "allergies": [
@@ -53,7 +52,7 @@
       "temperature": 36.4,
       "respiratoryRate": 14
     },
-    "examBudgetEuro": 35,
+    "examBudgetEuro": 80,
     "advancedExams": {
       "values": {
         "emocromo": {
@@ -63,7 +62,7 @@
           "price": 4.5
         },
         "coprocultura": {
-          "finding": "Coprocoltura senza patogeni. Calprotectina non eseguita in questo pannello.",
+          "finding": "Coprocoltura senza patogeni. Non cambia la condotta.",
           "normalFinding": "Coprocoltura senza crescita di patogeni enterici dopo 72 ore.",
           "isAbnormal": false,
           "price": 16
@@ -79,6 +78,26 @@
           "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": false,
           "price": 120
+        },
+        "anti-ttg-iga": {
+          "finding": "Anti-transglutaminasi IgA 2 U/mL. Negativi.",
+          "normalFinding": "Anti-transglutaminasi IgA sotto 10 U/mL.",
+          "isAbnormal": false
+        },
+        "iga-totali": {
+          "finding": "IgA totali 185 mg/dL. Nessun deficit che renda falsamente negativa la sierologia.",
+          "normalFinding": "IgA totali 70 – 400 mg/dL.",
+          "isAbnormal": false
+        },
+        "calprotectina-fecale": {
+          "finding": "Calprotectina fecale 22 µg/g. Nessun segno di infiammazione intestinale.",
+          "normalFinding": "Calprotectina fecale sotto 50 µg/g.",
+          "isAbnormal": false
+        },
+        "pcr-pct": {
+          "finding": "PCR 1,8 mg/L. Nessuna flogosi.",
+          "normalFinding": "PCR sotto 5 mg/L.",
+          "isAbnormal": false
         }
       }
     },
@@ -97,7 +116,7 @@
       "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc."
     },
     "coprocultura": {
-      "finding": "Coprocoltura senza patogeni. Calprotectina non eseguita in questo pannello.",
+      "finding": "Coprocoltura senza patogeni. Non cambia la condotta.",
       "isAbnormal": false,
       "normalFinding": "Coprocoltura senza crescita di patogeni enterici dopo 72 ore."
     },
@@ -110,7 +129,33 @@
       "finding": "Colonscopia non di prima linea a 18 anni senza allarme: se eseguita, mucosa indenne.",
       "isAbnormal": false,
       "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
-    }
+    },
+    "anti-ttg-iga": {
+      "finding": "Anti-transglutaminasi IgA 2 U/mL. Negativi.",
+      "isAbnormal": false,
+      "normalFinding": "Anti-transglutaminasi IgA sotto 10 U/mL."
+    },
+    "iga-totali": {
+      "finding": "IgA totali 185 mg/dL. Nessun deficit che renda falsamente negativa la sierologia.",
+      "isAbnormal": false,
+      "normalFinding": "IgA totali 70 – 400 mg/dL."
+    },
+    "calprotectina-fecale": {
+      "finding": "Calprotectina fecale 22 µg/g. Nessun segno di infiammazione intestinale.",
+      "isAbnormal": false,
+      "normalFinding": "Calprotectina fecale sotto 50 µg/g."
+    },
+    "pcr-pct": {
+      "finding": "PCR 1,8 mg/L. Nessuna flogosi.",
+      "isAbnormal": false,
+      "normalFinding": "PCR sotto 5 mg/L."
+    },
+    "acceptableExams": [
+      "anti-ttg-iga",
+      "iga-totali",
+      "calprotectina-fecale",
+      "pcr-pct"
+    ]
   },
   "correctSolution": "IBS a 18 anni, senza segni di allarme: criteri di Roma IV e strategia positiva. Il documento raccomanda di non fare una colonscopia di routine sotto i 45 anni senza warning signs. Se c'è diarrea: sierologia per celiachia, calprotectina e PCR.",
   "patientPrompt": "Ho 18 anni e da qualche mese ho iniziato a sentire un forte gonfiore addominale. Ho cercato informazioni online e sono molto preoccupato. Ho paura che possa trattarsi di qualcosa di serio come il morbo di Crohn o addirittura un tumore. Vorrei fare una colonscopia o una risonanza magnetica per essere sicuro di non avere nulla di grave. Ho anche notato che i sintomi peggiorano quando sono sotto stress, come durante gli esami. Non ho mai avuto emorragie o perdita di peso, ma sono molto ansioso riguardo alla mia salute.",
@@ -137,7 +182,11 @@
     "emocromo": 30,
     "coprocultura": 48,
     "pet-tc": 180,
-    "colonscopia": 90
+    "colonscopia": 90,
+    "anti-ttg-iga": 60,
+    "iga-totali": 60,
+    "calprotectina-fecale": 60,
+    "pcr-pct": 30
   },
   "anamnesisQuestions": [
     {
@@ -246,9 +295,9 @@
   ],
   "auditMetrics": {
     "appropriatenessIndicators": [
-      "Eseguire in sequenza il gold path: emocromo → coprocultura.",
-      "Non prescrivere di prima intenzione: pet-tc, colonscopia (Rome_IV_IBS_Guidelines.pdf).",
-      "Budget SSN di riferimento: €35."
+      "Eseguire in sequenza il gold path: emocromo.",
+      "Non prescrivere di prima intenzione: pet-tc, colonscopia, coprocultura (Rome_IV_IBS_Guidelines.pdf).",
+      "Budget SSN di riferimento: €80."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Adesione alle raccomandazioni secondo L. 24/2017 Art. 5, seguendo il gold path.",
@@ -267,13 +316,6 @@
       "finding": "Hb 14,6 g/dL, leucociti 6.100/mmc, piastrine 255.000/mmc. Nessuna anemia.",
       "isAbnormal": false,
       "priceEuro": 4.5
-    },
-    {
-      "examId": "coprocultura",
-      "name": "Coprocultura e ricerca parassiti/uova",
-      "finding": "Coprocoltura senza patogeni. Calprotectina non eseguita in questo pannello.",
-      "isAbnormal": false,
-      "priceEuro": 16
     }
   ],
   "inappropriateExams": [
@@ -294,6 +336,14 @@
       "priceEuro": 120,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Rome_IV_IBS_Guidelines.pdf."
+    },
+    {
+      "examId": "coprocultura",
+      "name": "Coprocultura e ricerca parassiti/uova",
+      "finding": "Coprocoltura senza patogeni. Non cambia la condotta.",
+      "isAbnormal": false,
+      "inappropriate": true,
+      "wasteRationale": "La ricerca di patogeni enterici non è raccomandata di routine nell'intestino irritabile (ACG)."
     }
   ],
   "patientProfile": {

@@ -10,6 +10,8 @@ import type { ClinicalCase } from "@/lib/data/cases/types";
 import { evaluateTherapyAppropriateness, resolveTherapyMatrix } from "@/lib/services/evaluation-medications";
 import { detectAllergyFatalPrescriptions, extractPatientAllergies } from "@/lib/services/evaluation-allergies";
 import { assessFatalErrors } from "@/lib/services/evaluation-killer-switch";
+import { EXAM_DEFAULT_VALUES } from "@/lib/exam-default-values";
+import { classifyExamRole, examRoleRules } from "@/lib/services/exam-role";
 import { optimalConduct, readFormulary, type FormularyDrug } from "@/lib/services/testing/optimal-conduct";
 import { applyTherapyConditions } from "@/lib/services/therapy-conditions";
 import { emptyAnalytical, simulateProfile } from "@/lib/services/testing/simulate-profile";
@@ -175,4 +177,47 @@ it("PNEUMO-007: ricordare l'intubazione passata non autorizza la sedazione, disp
     }).contraindicated.length;
   assert.equal(critical("Due anni fa è stato intubato per un attacco."), 1);
   assert.equal(critical("Procedo con intubazione orotracheale."), 0);
+});
+
+it("gli esami facoltativi non costano punti, hanno una tariffa e un referto", () => {
+  let checked = 0;
+  for (const item of cases) {
+    const baseline = item.baselineExamFindings as {
+      acceptableExams?: string[];
+      advancedExams?: { values?: Record<string, { finding?: string }> };
+    };
+    const rules = examRoleRules(item);
+    for (const id of baseline.acceptableExams ?? []) {
+      checked += 1;
+      assert.equal(classifyExamRole(id, rules), "appropriato", `${item.id}: ${id}`);
+      assert.ok(EXAM_DEFAULT_VALUES[id]?.price, `${item.id}: ${id} senza tariffa`);
+      assert.ok(baseline.advancedExams?.values?.[id]?.finding, `${item.id}: ${id} senza referto`);
+    }
+  }
+  assert.ok(checked > 0);
+});
+
+it("gli esami che il copione sconsiglia non sono obbligatori", () => {
+  const discouraged: Record<string, string> = {
+    "GASTRO-015": "egds",
+    "GASTRO-012": "coprocultura",
+    "GASTRO-025": "coprocultura",
+    "PNEUMO-012": "polisonnografia",
+    "PNEUMO-018": "tc",
+  };
+  for (const [caseId, examId] of Object.entries(discouraged)) {
+    const item = cases.find((entry) => entry.id === caseId);
+    assert.ok(item);
+    assert.equal(classifyExamRole(examId, examRoleRules(item)), "inappropriato", caseId);
+  }
+});
+
+it("HBV-DNA e HCV-RNA sono esami propri, non il pannello virale esteso", () => {
+  for (const [caseId, examId] of [["INTMED-018", "hbv-dna"], ["INTMED-012", "hcv-rna"]] as const) {
+    const item = cases.find((entry) => entry.id === caseId);
+    assert.ok(item);
+    assert.equal(classifyExamRole(examId, examRoleRules(item)), "indicato");
+    assert.equal(classifyExamRole("pannello-virale", examRoleRules(item)), "ridondante");
+    assert.ok(EXAM_DEFAULT_VALUES[examId]!.price < EXAM_DEFAULT_VALUES["pannello-virale"]!.price / 5);
+  }
 });

@@ -134,6 +134,11 @@
           "normalFinding": "Densitometria con T-score superiore a -1,0.",
           "isAbnormal": false,
           "price": 40
+        },
+        "biopsia": {
+          "finding": "Adenocarcinoma del colon destro, moderatamente differenziato. Materiale sufficiente per RAS, BRAF e MSI.",
+          "normalFinding": "Mucosa colica senza displasia né neoplasia.",
+          "isAbnormal": true
         }
       }
     },
@@ -169,7 +174,15 @@
       "finding": "MOC non cambia il bilancio della massa colorettale: T-score femorale -2,1, da rivalutare dopo.",
       "isAbnormal": false,
       "normalFinding": "Densitometria con T-score superiore a -1,0."
-    }
+    },
+    "biopsia": {
+      "finding": "Adenocarcinoma del colon destro, moderatamente differenziato. Materiale sufficiente per RAS, BRAF e MSI.",
+      "isAbnormal": true,
+      "normalFinding": "Mucosa colica senza displasia né neoplasia."
+    },
+    "acceptableExams": [
+      "biopsia"
+    ]
   },
   "correctSolution": "Carcinoma colorettale metastatico: istologia prima della terapia antitumorale, TC con contrasto di torace addome e pelvi, test molecolari, DPYD prima di una fluoropirimidina. A 85 anni si informano alternative, cure palliative e si evita l'ostinazione. Il dolore si tratta sempre.",
   "patientPrompt": "Mi chiamo G. e ho 85 anni. Ultimamente ho avuto dolore addominale e ho perso peso. Non riesco a dormire bene e mi sento sempre più stanca. La mia nipote è qui con me e cerca di aiutarmi, ma a volte mi sento sopraffatta dalle informazioni che ricevo dai medici. Ho sempre avuto un po' di ansia riguardo alla mia salute, e ora mi preoccupa ancora di più. Non capisco bene cosa stia succedendo e ho bisogno di aiuto per capire le mie condizioni.",
@@ -197,7 +210,8 @@
     "cea": 40,
     "tc": 45,
     "pet-tc": 180,
-    "moc": 40
+    "moc": 40,
+    "biopsia": 90
   },
   "anamnesisQuestions": [
     {

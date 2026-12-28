@@ -54,8 +54,6 @@ export const EXAM_ACTION_ALIASES: Readonly<Record<string, readonly string[]>> = 
   braf: ["ngs-panel"],
   brca: ["ngs-panel"],
   her2: ["biopsia", "ngs-panel"],
-  "hbv-dna": ["pannello-virale"],
-  "hcv-rna": ["pannello-virale"],
   "covid-molecolare": ["tamponi"],
   "ittero-fotometrico": ["indici-siero"],
   "trombo-screening": ["antitrombina"],

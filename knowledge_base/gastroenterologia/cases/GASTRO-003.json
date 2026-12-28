@@ -210,7 +210,10 @@
       "finding": "EGDS di esclusione: esofago e stomaco senza sangue né ulcera. La fonte resta bassa.",
       "isAbnormal": false,
       "normalFinding": "Esofago, stomaco e duodeno senza lesioni sanguinanti, ulcere o varici."
-    }
+    },
+    "acceptableExams": [
+      "egds"
+    ]
   },
   "correctSolution": "Emorragia digestiva bassa: rianimazione insieme all'inquadramento. Se l'ematochezia si accompagna a instabilità, va considerata una fonte alta e fatta un'EGDS. La colonscopia, dopo preparazione, entro 24 ore se il rischio è alto e il sanguinamento è in atto.",
   "patientPrompt": "Mi chiamo V., ho 76 anni e oggi sono venuto al pronto soccorso perché ho notato del sangue rosso vivo nelle feci. Questo mi preoccupa molto e mi sento ansioso. Ho anche una storia di gastrite e prendo farmaci per l'ipertensione. Ho paura di cosa possa significare e mi vergogno un po' di parlarne. Se mi spiegate bene cosa devo fare per la colonscopia, sono disposto a seguirvi.",
@@ -349,7 +352,7 @@
   "auditMetrics": {
     "appropriatenessIndicators": [
       "Eseguire in sequenza il gold path: emocromo → pt-ptt-inr → colonscopia → consenso-informato.",
-      "Non prescrivere di prima intenzione: pet-tc, egds (ACG_2023_Lower_GI_Bleeding.pdf).",
+      "Non prescrivere di prima intenzione: pet-tc (ACG_2023_Lower_GI_Bleeding.pdf).",
       "Budget SSN di riferimento: €200."
     ],
     "gelliBiancoShield": {
@@ -392,15 +395,6 @@
       "finding": "PET-TC non chiarisce una rettorragia acuta: nessun accumulo colico dirimente.",
       "isAbnormal": false,
       "priceEuro": 900,
-      "inappropriate": true,
-      "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ACG_2023_Lower_GI_Bleeding.pdf."
-    },
-    {
-      "examId": "egds",
-      "name": "Esofagogastroduodenoscopia (EGDS)",
-      "finding": "EGDS di esclusione: esofago e stomaco senza sangue né ulcera. La fonte resta bassa.",
-      "isAbnormal": false,
-      "priceEuro": 90,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ACG_2023_Lower_GI_Bleeding.pdf."
     }

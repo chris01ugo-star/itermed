@@ -32,7 +32,9 @@
     "rx-torace": 20,
     "emocromo": 20,
     "pcr-pct": 30,
-    "broncoscopia": 60
+    "broncoscopia": 60,
+    "emocolture": 60,
+    "tamponi": 60
   },
   "anamnesisQuestions": [
     {
@@ -268,7 +270,7 @@
       "temperature": 38.2,
       "respiratoryRate": 22
     },
-    "examBudgetEuro": 80,
+    "examBudgetEuro": 140,
     "demographics": {
       "age": 79,
       "sex": "F",
@@ -323,9 +325,23 @@
           "normalFinding": "Albero bronchiale pervio, senza secrezioni purulente né lesioni.",
           "isAbnormal": false,
           "price": 82.63
+        },
+        "emocolture": {
+          "finding": "Prelievi inviati prima dell'antibiotico. Nessuna crescita nelle prime ore.",
+          "normalFinding": "Nessuna crescita.",
+          "isAbnormal": false
+        },
+        "tamponi": {
+          "finding": "Campione respiratorio non invasivo inviato per colturale e antibiogramma. Risultato in corso.",
+          "normalFinding": "Nessuna crescita di patogeni.",
+          "isAbnormal": false
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "emocolture",
+      "tamponi"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

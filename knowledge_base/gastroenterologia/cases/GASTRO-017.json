@@ -13,20 +13,33 @@
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
-      "optional": [
+      "indicated": [
         {
-          "id": "propranololo",
-          "label": "Propranololo",
-          "aliases": [
-            "propranololo"
+          "label": "Betabloccante non selettivo",
+          "anyOf": [
+            {
+              "id": "propranololo",
+              "label": "Propranololo",
+              "aliases": [
+                "propranololo"
+              ]
+            }
           ]
-        },
+        }
+      ],
+      "optional": [
         {
           "id": "spironolattone",
           "label": "Spironolattone",
           "aliases": [
             "spironolattone"
+          ]
+        },
+        {
+          "id": "furosemide",
+          "label": "Furosemide",
+          "aliases": [
+            "furosemide"
           ]
         }
       ],
@@ -84,7 +97,7 @@
           "price": 10
         },
         "egds": {
-          "finding": "Varici esofagee F2 senza segni rossi, non sanguinanti. Gastropatia portale lieve. Indicazione a profilassi da valutare.",
+          "finding": "Varici esofagee F2, sopra 5 mm, senza segni rossi, non sanguinanti. Gastropatia portale lieve. Con ascite sono ad alto rischio: profilassi indicata.",
           "normalFinding": "Esofago, stomaco e duodeno senza lesioni sanguinanti, ulcere o varici.",
           "isAbnormal": true,
           "price": 90
@@ -100,6 +113,16 @@
           "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": false,
           "price": 120
+        },
+        "liquidi": {
+          "finding": "Liquido ascitico citrino, neutrofili 90/mmc, proteine 1,3 g/dL, gradiente siero-ascite 1,9 g/dL. Ascite da ipertensione portale, non infetta.",
+          "normalFinding": "Nessun liquido da analizzare.",
+          "isAbnormal": true
+        },
+        "ecografia": {
+          "finding": "Fegato a margini irregolari, milza 15 cm, ascite moderata. Vena porta pervia, nessun nodulo epatico.",
+          "normalFinding": "Fegato e milza regolari, nessuna ascite.",
+          "isAbnormal": true
         }
       }
     },
@@ -109,7 +132,7 @@
       "context": "Reparto di Gastroenterologia"
     },
     "physicalExam": {
-      "finding": "Addome disteso, segni di ascite, palpazione dolorosa dell'addome superiore, non segni di ittero."
+      "finding": "Addome disteso con ottusità declive mobile, segni di ascite. Milza palpabile. Lieve dolenzia ai quadranti superiori. Nessun ittero, nessun flapping."
     },
     "emocromo": {
       "finding": "Hb 11,8 g/dL, leucociti 4.200/mmc, piastrine 92.000/mmc. Piastrinopenia da ipersplenismo.",
@@ -122,7 +145,7 @@
       "normalFinding": "AST 10-35 U/L, ALT 10-40 U/L, GGT 8-40 U/L, ALP 40-130 U/L."
     },
     "egds": {
-      "finding": "Varici esofagee F2 senza segni rossi, non sanguinanti. Gastropatia portale lieve. Indicazione a profilassi da valutare.",
+      "finding": "Varici esofagee F2, sopra 5 mm, senza segni rossi, non sanguinanti. Gastropatia portale lieve. Con ascite sono ad alto rischio: profilassi indicata.",
       "isAbnormal": true,
       "normalFinding": "Esofago, stomaco e duodeno senza lesioni sanguinanti, ulcere o varici."
     },
@@ -135,21 +158,35 @@
       "finding": "Colonscopia non di prima linea per la pancia gonfia da epatopatia: colon indenne.",
       "isAbnormal": false,
       "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
-    }
+    },
+    "liquidi": {
+      "finding": "Liquido ascitico citrino, neutrofili 90/mmc, proteine 1,3 g/dL, gradiente siero-ascite 1,9 g/dL. Ascite da ipertensione portale, non infetta.",
+      "isAbnormal": true,
+      "normalFinding": "Nessun liquido da analizzare."
+    },
+    "ecografia": {
+      "finding": "Fegato a margini irregolari, milza 15 cm, ascite moderata. Vena porta pervia, nessun nodulo epatico.",
+      "isAbnormal": true,
+      "normalFinding": "Fegato e milza regolari, nessuna ascite."
+    },
+    "acceptableExams": [
+      "liquidi",
+      "ecografia"
+    ]
   },
-  "correctSolution": "Ipertensione portale compensata, non candidabile ai betabloccanti: endoscopia di screening se l'elastografia è sopra 20 kPa o le piastrine sono sotto 150.000. Se questi criteri non ci sono, controllo annuale di elastografia e piastrine. Se c'è ascite e non è in betabloccante, l'endoscopia di screening è indicata.",
+  "correctSolution": "Cirrosi scompensata con ascite, non in betabloccante: l'endoscopia di screening è indicata, senza attendere le soglie di elastografia e piastrine, che valgono per il paziente compensato. Le varici sono F2, sopra 5 mm, con ascite: profilassi del primo sanguinamento con betabloccante non selettivo o carvedilolo, preferiti alla legatura. Ascite di nuova comparsa: ecografia, paracentesi diagnostica e antimineralocorticoide. Consenso all'EGDS.",
   "patientPrompt": "Mi chiamo N. e ho 63 anni. Sono stato ricoverato qui per problemi al fegato e ho notato che la mia pancia è più grande del solito. Sono un po' preoccupato e non riesco a dormire bene. A volte mi sento ansioso e ho difficoltà a seguire le indicazioni dei medici, anche se ci provo. Non ho molti amici o familiari che possano supportarmi in questo momento, e questo mi fa sentire un po' solo.",
   "id": "GASTRO-017",
   "code": "GASTRO-017",
   "specialty": "gastroenterologia",
   "specialtyLabel": "Gastroenterologia",
-  "condition": "Ipertensione portale — screening varici e profilassi Baveno VII",
+  "condition": "Cirrosi scompensata con ascite — screening delle varici e profilassi Baveno VII",
   "frequencyCategory": "HIGH",
   "matrixDifficulty": "INTERMEDIATE",
   "setting": "REPARTO",
   "guidelineRef": "EASL_Baveno_VII_Portal_Hypertension.pdf",
-  "diagnosis": "Ipertensione portale",
-  "pastMedicalHistory": "Epatopatia cronica, ipertensione arteriosa controllata con farmaci, storia di alcolismo moderato in passato.",
+  "diagnosis": "Cirrosi epatica scompensata con ascite e ipertensione portale, varici esofagee F2 ad alto rischio",
+  "pastMedicalHistory": "Cirrosi epatica alcol-correlata, astinente. Ascite comparsa nelle ultime settimane, mai sanguinamenti. Ipertensione arteriosa controllata con farmaci. Non prende betabloccanti e non ha controindicazioni ad assumerli. Nessuna endoscopia precedente.",
   "presentation": "N., 63 anni, in reparto, ha notato la pancia più grande e digestione difficile. È ansioso e fa fatica a seguire le indicazioni.",
   "redHerrings": [
     "Dolore toracico occasionale, non correlato a sforzi fisici.",
@@ -164,7 +201,9 @@
     "egds": 60,
     "consenso-informato": 10,
     "pet-tc": 180,
-    "colonscopia": 90
+    "colonscopia": 90,
+    "liquidi": 40,
+    "ecografia": 25
   },
   "anamnesisQuestions": [
     {
@@ -246,9 +285,9 @@
     }
   ],
   "physicalExam": {
-    "summary": "Addome disteso, segni di ascite, palpazione dolorosa dell'addome superiore, non segni di ittero."
+    "summary": "Addome disteso con ottusità declive mobile, segni di ascite. Milza palpabile. Lieve dolenzia ai quadranti superiori. Nessun ittero, nessun flapping."
   },
-  "goldPathNarrative": "1) Compensato o ascite. 2) Può prendere un betabloccante? 3) Soglie di elastografia e piastrine. 4) EGDS solo se le soglie sono superate o c'è ascite senza betabloccante. 5) Non la capsula. 6) Follow-up annuale se l'endoscopia si evita. 7) Consenso se l'EGDS si fa.",
+  "goldPathNarrative": "1) Compensato o con ascite: qui c'è ascite. 2) Prende o può prendere un betabloccante? 3) Con ascite e senza betabloccante l'EGDS è indicata. 4) Non la capsula. 5) Varici F2: betabloccante non selettivo, preferito alla legatura. 6) Paracentesi diagnostica alla prima ascite. 7) Consenso.",
   "escCitations": [
     {
       "chunkId": "12805924-951f-49bd-80b4-e7b731430d00-3",
@@ -305,7 +344,7 @@
     {
       "examId": "egds",
       "name": "Esofagogastroduodenoscopia (EGDS)",
-      "finding": "Varici esofagee F2 senza segni rossi, non sanguinanti. Gastropatia portale lieve. Indicazione a profilassi da valutare.",
+      "finding": "Varici esofagee F2, sopra 5 mm, senza segni rossi, non sanguinanti. Gastropatia portale lieve. Con ascite sono ad alto rischio: profilassi indicata.",
       "isAbnormal": true,
       "priceEuro": 90
     }
@@ -368,7 +407,7 @@
       "type": "decision",
       "phase": "diagnostica",
       "title": "Soglie",
-      "prompt": "Elastografia 14 kPa e piastrine 180.000, compensato, intollerante ai betabloccanti. Fai l'EGDS?",
+      "prompt": "Pensa a un altro paziente: compensato, intollerante ai betabloccanti, elastografia 14 kPa e piastrine 180.000. Fai l'EGDS?",
       "cost": 0,
       "score": 14,
       "choices": [
@@ -389,7 +428,7 @@
       "type": "decision",
       "phase": "diagnostica",
       "title": "Soglia superata",
-      "prompt": "Elastografia 24 kPa, niente betabloccante. Cosa fai?",
+      "prompt": "Lo stesso paziente compensato, un anno dopo: elastografia 24 kPa, sempre senza betabloccante. Cosa fai?",
       "cost": 64.9,
       "score": 14,
       "choices": [
@@ -410,7 +449,7 @@
       "type": "decision",
       "phase": "screening",
       "title": "Ascite",
-      "prompt": "Ha ascite e non prende un betabloccante. L'EGDS?",
+      "prompt": "Torni a N.: ha ascite e non prende un betabloccante. L'EGDS?",
       "cost": 0,
       "score": 14,
       "choices": [
@@ -452,7 +491,7 @@
       "type": "decision",
       "phase": "terapia",
       "title": "Varici ad alto rischio e ascite",
-      "prompt": "Varici grandi, sopra 5 mm, con ascite. Cosa preferisci per prevenire il primo sanguinamento?",
+      "prompt": "All'EGDS N. ha varici F2, sopra 5 mm, con ascite. Cosa preferisci per prevenire il primo sanguinamento?",
       "cost": 0,
       "score": 14,
       "choices": [
@@ -493,7 +532,7 @@
       "id": "res-ok",
       "type": "resolution",
       "title": "Screening delle varici selettivo",
-      "prompt": "Endoscopia solo sopra le soglie di Baveno o se c'è ascite senza betabloccante. Nessuna capsula.",
+      "prompt": "N. ha ascite e non è in betabloccante: l'EGDS è indicata e mostra varici ad alto rischio, quindi profilassi con betabloccante non selettivo. Nel paziente compensato valgono invece le soglie di Baveno. Nessuna capsula.",
       "cost": 0,
       "score": 100,
       "outcome": "positive"

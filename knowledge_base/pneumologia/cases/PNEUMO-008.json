@@ -30,7 +30,8 @@
   "examLatencies": {
     "rx-torace": 20,
     "emocromo": 25,
-    "pet-tc": 180
+    "pet-tc": 180,
+    "ecografia": 25
   },
   "anamnesisQuestions": [
     {
@@ -212,7 +213,7 @@
       "temperature": 38.4,
       "respiratoryRate": 24
     },
-    "examBudgetEuro": 50,
+    "examBudgetEuro": 100,
     "demographics": {
       "age": 67,
       "sex": "M",
@@ -261,9 +262,17 @@
           "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 1071.7
+        },
+        "ecografia": {
+          "finding": "Addensamento basale destro con broncogramma aereo, minimo versamento parapneumonico non drenabile.",
+          "normalFinding": "Pleura e parenchima esplorabile senza alterazioni.",
+          "isAbnormal": true
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "ecografia"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

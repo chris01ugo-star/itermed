@@ -52,7 +52,7 @@
       "temperature": 36.6,
       "respiratoryRate": 16
     },
-    "examBudgetEuro": 60,
+    "examBudgetEuro": 120,
     "advancedExams": {
       "values": {
         "enzimi-epatici": {
@@ -84,6 +84,16 @@
           "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": false,
           "price": 120
+        },
+        "pt-ptt-inr": {
+          "finding": "INR 1,0, PT 96%. Nessuna coagulopatia.",
+          "normalFinding": "INR 0,8 – 1,2.",
+          "isAbnormal": false
+        },
+        "ecografia": {
+          "finding": "Fegato di dimensioni regolari, vie biliari non dilatate, colecisti senza calcoli. Nessuna ascite.",
+          "normalFinding": "Fegato, vie biliari e colecisti nella norma.",
+          "isAbnormal": false
         }
       }
     },
@@ -120,7 +130,21 @@
       "finding": "Colonscopia non pertinente all'ittero: colon indenne.",
       "isAbnormal": false,
       "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
-    }
+    },
+    "pt-ptt-inr": {
+      "finding": "INR 1,0, PT 96%. Nessuna coagulopatia.",
+      "isAbnormal": false,
+      "normalFinding": "INR 0,8 – 1,2."
+    },
+    "ecografia": {
+      "finding": "Fegato di dimensioni regolari, vie biliari non dilatate, colecisti senza calcoli. Nessuna ascite.",
+      "isAbnormal": false,
+      "normalFinding": "Fegato, vie biliari e colecisti nella norma."
+    },
+    "acceptableExams": [
+      "pt-ptt-inr",
+      "ecografia"
+    ]
   },
   "correctSolution": "DILI sospetto: il primo atto è sospendere il prodotto implicato. Si classifica il pattern dagli esami. Ittero sotto controllo. Encefalopatia o coagulopatia: ricovero. Non una TC prima della sospensione.",
   "patientPrompt": "Ho 39 anni e da qualche tempo mi sento molto stanca e nauseata. Ho iniziato a prendere degli integratori a base di curcuma e altri prodotti detox che ho visto sui social media. Sono molto preoccupata per la mia salute e ho letto che alcuni integratori possono causare danni al fegato. Ho portato con me delle informazioni sui danni epatici indotti da farmaci perché voglio capire se i miei sintomi possono essere collegati a questi integratori. Sono ansiosa e ho bisogno di chiarimenti.",
@@ -148,7 +172,9 @@
     "bilirubina": 30,
     "hiv-hcv-hbv": 40,
     "pet-tc": 180,
-    "colonscopia": 90
+    "colonscopia": 90,
+    "pt-ptt-inr": 30,
+    "ecografia": 25
   },
   "anamnesisQuestions": [
     {
@@ -259,7 +285,7 @@
     "appropriatenessIndicators": [
       "Eseguire in sequenza il gold path: enzimi-epatici → bilirubina → hiv-hcv-hbv.",
       "Non prescrivere di prima intenzione: pet-tc, colonscopia (EASL_DILI_Guidelines.pdf).",
-      "Budget SSN di riferimento: €60."
+      "Budget SSN di riferimento: €120."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "L. 24/2017 Art. 5 L'adesione alle linee guida (EASL_DILI_Guidelines.pdf) e al gold path costituisce parametro di conformità alle buone pratiche clinico-assistenziali (L. 24/2017 Art. 5 Gelli-Bianco).",

@@ -4,28 +4,109 @@
   "difficulty": "MEDIUM",
   "goldStandardPath": [
     "amilasi-lipasi",
+    "emocromo",
+    "bilirubina",
+    "enzimi-epatici",
     "ecografia",
     "colangio-rm"
   ],
   "baselineExamFindings": {
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "terapia antibiotica",
+          "antibiotic",
+          "antimicrob",
+          "ceftriaxone",
+          "cefotaxim",
+          "ceftazidim",
+          "cefepime",
+          "piperacillina",
+          "tazobactam",
+          "meropenem",
+          "imipenem",
+          "ertapenem",
+          "vancomicina",
+          "linezolid",
+          "amoxicillina",
+          "levofloxacina",
+          "ciprofloxacina",
+          "gentamicina",
+          "amikacina",
+          "aztreonam"
+        ],
+        [
+          "decompressione biliare urgente",
+          "decompressione biliare",
+          "ercp",
+          "cpre",
+          "drenaggio biliare",
+          "colangiopancreatografia",
+          "sfinterotomia",
+          "papillotomia",
+          "stent biliare",
+          "bonifica del coledoco",
+          "bonifica della via biliare"
+        ]
+      ]
+    },
     "allergies": [
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
-      "optional": [
+      "indicated": [
         {
-          "id": "ringer-lattato",
-          "label": "Ringer lattato",
-          "aliases": [
-            "ringer lattato"
+          "label": "Cristalloidi",
+          "anyOf": [
+            {
+              "id": "ringer-lattato",
+              "label": "Ringer lattato",
+              "aliases": [
+                "ringer lattato"
+              ]
+            },
+            {
+              "id": "sodio-cloruro-0-9",
+              "label": "Sodio cloruro 0,9%",
+              "aliases": [
+                "sodio cloruro 0,9%"
+              ]
+            }
           ]
         },
         {
-          "id": "sodio-cloruro-0-9",
-          "label": "Sodio cloruro 0,9%",
+          "label": "Antibiotico endovena per la colangite",
+          "anyOf": [
+            {
+              "id": "piperacillina-tazobactam",
+              "label": "Piperacillina/Tazobactam",
+              "aliases": [
+                "piperacillina/tazobactam"
+              ]
+            },
+            {
+              "id": "ceftriaxone",
+              "label": "Ceftriaxone",
+              "aliases": [
+                "ceftriaxone"
+              ]
+            },
+            {
+              "id": "meropenem",
+              "label": "Meropenem",
+              "aliases": [
+                "meropenem"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "metronidazolo",
+          "label": "Metronidazolo",
           "aliases": [
-            "sodio cloruro 0,9%"
+            "metronidazolo"
           ]
         },
         {
@@ -80,7 +161,7 @@
       "temperature": 37.8,
       "respiratoryRate": 20
     },
-    "examBudgetEuro": 320,
+    "examBudgetEuro": 430,
     "advancedExams": {
       "values": {
         "amilasi-lipasi": {
@@ -112,6 +193,36 @@
           "normalFinding": "Coronarie epicardiche senza stenosi significative.",
           "isAbnormal": false,
           "price": 800
+        },
+        "emocromo": {
+          "finding": "Hb 13,2 g/dL, leucociti 14.800/mmc con neutrofilia, piastrine 210.000/mmc.",
+          "normalFinding": "Hb 12 – 16 g/dL, leucociti 4.000 – 10.000/mmc, piastrine 150.000 – 400.000/mmc.",
+          "isAbnormal": true
+        },
+        "bilirubina": {
+          "finding": "Bilirubina totale 5,4 mg/dL, diretta 4,3 mg/dL.",
+          "normalFinding": "Bilirubina totale sotto 1,2 mg/dL.",
+          "isAbnormal": true
+        },
+        "enzimi-epatici": {
+          "finding": "AST 210 U/L, ALT 268 U/L, GGT 420 U/L, ALP 310 U/L.",
+          "normalFinding": "AST e ALT sotto 40 U/L, GGT sotto 50 U/L, ALP sotto 120 U/L.",
+          "isAbnormal": true
+        },
+        "pcr-pct": {
+          "finding": "PCR 118 mg/L, procalcitonina 2,6 ng/mL.",
+          "normalFinding": "PCR sotto 5 mg/L, procalcitonina sotto 0,5 ng/mL.",
+          "isAbnormal": true
+        },
+        "emocolture": {
+          "finding": "Due set prelevati prima dell'antibiotico. Risultato in corso.",
+          "normalFinding": "Nessuna crescita.",
+          "isAbnormal": false
+        },
+        "pt-ptt-inr": {
+          "finding": "INR 1,1, PT 92%, piastrine adeguate per la sfinterotomia.",
+          "normalFinding": "INR 0,8 – 1,2.",
+          "isAbnormal": false
         }
       }
     },
@@ -121,7 +232,7 @@
       "context": "Pronto Soccorso"
     },
     "physicalExam": {
-      "finding": "Addome dolente alla palpazione, segni di difesa addominale, febbre, tachicardia."
+      "finding": "Ittero sclerale. Addome dolente in epigastrio e ipocondrio destro, difesa localizzata. Febbre 37,8 °C con brividi, tachicardia. Vigile e orientata."
     },
     "amilasi-lipasi": {
       "finding": "Lipasi 980 U/L, amilasi 540 U/L. Pancreatite biochimica in donna con dolore e ittero.",
@@ -147,22 +258,57 @@
       "finding": "Coronarografia non indicata: coronarie senza stenosi, il dolore è bilio-pancreatico.",
       "isAbnormal": false,
       "normalFinding": "Coronarie epicardiche senza stenosi significative."
-    }
+    },
+    "emocromo": {
+      "finding": "Hb 13,2 g/dL, leucociti 14.800/mmc con neutrofilia, piastrine 210.000/mmc.",
+      "isAbnormal": true,
+      "normalFinding": "Hb 12 – 16 g/dL, leucociti 4.000 – 10.000/mmc, piastrine 150.000 – 400.000/mmc."
+    },
+    "bilirubina": {
+      "finding": "Bilirubina totale 5,4 mg/dL, diretta 4,3 mg/dL.",
+      "isAbnormal": true,
+      "normalFinding": "Bilirubina totale sotto 1,2 mg/dL."
+    },
+    "enzimi-epatici": {
+      "finding": "AST 210 U/L, ALT 268 U/L, GGT 420 U/L, ALP 310 U/L.",
+      "isAbnormal": true,
+      "normalFinding": "AST e ALT sotto 40 U/L, GGT sotto 50 U/L, ALP sotto 120 U/L."
+    },
+    "pcr-pct": {
+      "finding": "PCR 118 mg/L, procalcitonina 2,6 ng/mL.",
+      "isAbnormal": true,
+      "normalFinding": "PCR sotto 5 mg/L, procalcitonina sotto 0,5 ng/mL."
+    },
+    "emocolture": {
+      "finding": "Due set prelevati prima dell'antibiotico. Risultato in corso.",
+      "isAbnormal": false,
+      "normalFinding": "Nessuna crescita."
+    },
+    "pt-ptt-inr": {
+      "finding": "INR 1,1, PT 92%, piastrine adeguate per la sfinterotomia.",
+      "isAbnormal": false,
+      "normalFinding": "INR 0,8 – 1,2."
+    },
+    "acceptableExams": [
+      "pcr-pct",
+      "emocolture",
+      "pt-ptt-inr"
+    ]
   },
-  "correctSolution": "Pancreatite biliare lieve, senza colangite: eco all'ingresso, ERCP non indicata, colecistectomia nello stesso ricovero. La colecistectomia si ritarda solo se ci sono raccolte peripancreatiche.",
-  "patientPrompt": "Mi chiamo L. e ho 68 anni. Sono qui perché ho un forte dolore all'addome e mi sento molto nauseata. Questo dolore è iniziato all'improvviso e sembra peggiorare. Sono un po' ansiosa e mi chiedo se dovrò operare la cistifellea. Vorrei sapere cosa mi aspetta, quali esami farete e se ci sarà bisogno di un intervento. Non mi piace il silenzio mentre aspetto, preferisco avere un piano chiaro.",
+  "correctSolution": "Colangite acuta con pancreatite biliare: ittero, flogosi (leucociti 14.800, brividi) e calcolo nel coledoco con via biliare dilatata soddisfano i criteri TG18; con bilirubina sopra 5 mg/dL e leucociti sopra 12.000 il grado è II. Liquidi, emocolture e antibiotico endovena subito, poi decompressione biliare precoce con ERCP, sfinterotomia ed estrazione del calcolo, entro 24-48 ore. Colecistectomia nello stesso ricovero, a colangite risolta. Si ritarda solo se ci sono raccolte peripancreatiche.",
+  "patientPrompt": "Mi chiamo L. e ho 68 anni. Sono qui perché ho un forte dolore all'addome e mi sento molto nauseata. Questo dolore è iniziato all'improvviso e sembra peggiorare. Da ieri ho anche brividi, e mia figlia dice che ho gli occhi gialli. Sono un po' ansiosa e mi chiedo se dovrò operare la cistifellea. Vorrei sapere cosa mi aspetta, quali esami farete e se ci sarà bisogno di un intervento. Non mi piace il silenzio mentre aspetto, preferisco avere un piano chiaro.",
   "id": "GASTRO-008",
   "code": "GASTRO-008",
   "specialty": "gastroenterologia",
   "specialtyLabel": "Gastroenterologia",
-  "condition": "Pancreatite acuta biliare — ecografia, colangio-RM, timing colecistectomia TG18/IAP",
+  "condition": "Colangite acuta da calcolo del coledoco con pancreatite acuta biliare — TG18, IAP/APA",
   "frequencyCategory": "HIGH",
   "matrixDifficulty": "INTERMEDIATE",
   "setting": "PRONTO_SOCCORSO",
   "guidelineRef": "IAP_APA_Acute_Pancreatitis_Guidelines.pdf",
-  "diagnosis": "Pancreatite acuta biliare",
+  "diagnosis": "Colangite acuta da calcolo del coledoco (TG18 grado II) con pancreatite acuta biliare lieve",
   "pastMedicalHistory": "Nessuna patologia pregressa significativa, non fumatore, consumo moderato di alcol.",
-  "presentation": "L., una donna di 68 anni, si presenta al pronto soccorso con un quadro di dolore addominale acuto, nausea e febbre. Riferisce che il dolore è insorto improvvisamente e ha un'intensità crescente. È preoccupata e chiede se dovrà operare la cistifellea. Ha una buona rete di supporto familiare, ma il silenzio durante le attese la rende ansiosa. La sua literacy è media, quindi cerca di comprendere il piano diagnostico che le viene proposto, preferendo un approccio chiaro e dettagliato.",
+  "presentation": "L., una donna di 68 anni, si presenta al pronto soccorso con un quadro di dolore addominale acuto, nausea, febbre con brividi e occhi gialli. Riferisce che il dolore è insorto improvvisamente e ha un'intensità crescente. È preoccupata e chiede se dovrà operare la cistifellea. Ha una buona rete di supporto familiare, ma il silenzio durante le attese la rende ansiosa. La sua literacy è media, quindi cerca di comprendere il piano diagnostico che le viene proposto, preferendo un approccio chiaro e dettagliato.",
   "redHerrings": [
     "Storia di gastrite cronica, che non è correlata al quadro attuale.",
     "Recenti episodi di reflusso gastroesofageo, che non spiegano il dolore addominale.",
@@ -175,7 +321,13 @@
     "ecografia": 25,
     "colangio-rm": 60,
     "pet-tc": 180,
-    "coronarografia": 90
+    "coronarografia": 90,
+    "emocromo": 30,
+    "bilirubina": 30,
+    "enzimi-epatici": 30,
+    "pcr-pct": 30,
+    "emocolture": 60,
+    "pt-ptt-inr": 30
   },
   "anamnesisQuestions": [
     {
@@ -257,9 +409,9 @@
     }
   ],
   "physicalExam": {
-    "summary": "Addome dolente alla palpazione, segni di difesa addominale, febbre, tachicardia."
+    "summary": "Ittero sclerale. Addome dolente in epigastrio e ipocondrio destro, difesa localizzata. Febbre 37,8 °C con brividi, tachicardia. Vigile e orientata."
   },
-  "goldPathNarrative": "1) Due criteri su tre. 2) Eco e ALT. 3) Niente ERCP se è lieve e non c'è colangite. 4) Niente TC immediata. 5) Colecistectomia nel ricovero indice. 6) Consenso all'intervento. 7) Controllo.",
+  "goldPathNarrative": "1) Due criteri su tre per la pancreatite. 2) Eco, bilirubina, enzimi epatici ed emocromo. 3) Criteri TG18: è anche una colangite. 4) Emocolture e antibiotico endovena. 5) ERCP con bonifica del coledoco entro 24-48 ore. 6) Niente TC immediata. 7) Colecistectomia nel ricovero indice, a colangite risolta. 8) Consenso.",
   "escCitations": [
     {
       "chunkId": "ec0d0e09-ffae-479b-96b1-66e480d8351e-70",
@@ -284,9 +436,9 @@
   ],
   "auditMetrics": {
     "appropriatenessIndicators": [
-      "Eseguire in sequenza il gold path: amilasi-lipasi → ecografia → colangio-rm.",
+      "Eseguire in sequenza il gold path: amilasi-lipasi → emocromo → bilirubina → enzimi-epatici → ecografia → colangio-rm.",
       "Non prescrivere di prima intenzione: pet-tc, coronarografia (IAP_APA_Acute_Pancreatitis_Guidelines.pdf).",
-      "Budget SSN di riferimento: €320."
+      "Budget SSN di riferimento: €430."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Adesione alle linee guida L. 24/2017 Art. 5",
@@ -305,6 +457,24 @@
       "finding": "Lipasi 980 U/L, amilasi 540 U/L. Pancreatite biochimica in donna con dolore e ittero.",
       "isAbnormal": true,
       "priceEuro": 9
+    },
+    {
+      "examId": "emocromo",
+      "name": "Emocromo completo con formula",
+      "finding": "Hb 13,2 g/dL, leucociti 14.800/mmc con neutrofilia, piastrine 210.000/mmc.",
+      "isAbnormal": true
+    },
+    {
+      "examId": "bilirubina",
+      "name": "Bilirubina (Totale e Frazionata)",
+      "finding": "Bilirubina totale 5,4 mg/dL, diretta 4,3 mg/dL.",
+      "isAbnormal": true
+    },
+    {
+      "examId": "enzimi-epatici",
+      "name": "Indici di citolisi e colestasi (AST, ALT, GGT, FA)",
+      "finding": "AST 210 U/L, ALT 268 U/L, GGT 420 U/L, ALP 310 U/L.",
+      "isAbnormal": true
     },
     {
       "examId": "ecografia",
@@ -400,18 +570,18 @@
       "type": "decision",
       "phase": "terapia",
       "title": "ERCP",
-      "prompt": "È lieve, senza colangite e senza ostruzione della via biliare. Fai l'ERCP?",
+      "prompt": "Febbre con brividi, leucociti 14.800, bilirubina 5,4 mg/dL, calcolo nel coledoco con via biliare dilatata. Fai l'ERCP?",
       "cost": 0,
       "score": 14,
       "choices": [
         {
           "id": "d3-ok",
-          "label": "No: nell'IAP/APA l'ERCP non è indicata nella pancreatite biliare prevista lieve senza colangite",
+          "label": "Sì: è una colangite. Antibiotico endovena subito e decompressione biliare con ERCP entro 24-48 ore",
           "next": "d4"
         },
         {
           "id": "d3-w",
-          "label": "ERCP di routine",
+          "label": "No: la pancreatite è lieve, solo liquidi e attesa",
           "next": "res-leg-3"
         }
       ]
@@ -421,7 +591,7 @@
       "type": "decision",
       "phase": "terapia",
       "title": "Colecistectomia",
-      "prompt": "Quando togli la colecisti, se il decorso è lieve e non ci sono raccolte?",
+      "prompt": "Coledoco bonificato, colangite risolta, nessuna raccolta. Quando togli la colecisti?",
       "cost": 0,
       "score": 14,
       "choices": [
@@ -503,8 +673,8 @@
     {
       "id": "res-ok",
       "type": "resolution",
-      "title": "Colecisti nello stesso ricovero",
-      "prompt": "Pancreatite biliare lieve senza colangite: niente ERCP, colecistectomia prima della dimissione, con consenso.",
+      "title": "Coledoco bonificato e colecisti nello stesso ricovero",
+      "prompt": "Colangite acuta con pancreatite biliare: antibiotico endovena, ERCP con bonifica del coledoco, colecistectomia prima della dimissione, con consenso.",
       "cost": 0,
       "score": 100,
       "outcome": "positive"
@@ -532,8 +702,8 @@
     {
       "id": "res-leg-3",
       "type": "resolution",
-      "title": "ERCP non indicata",
-      "prompt": "IAP/APA: l'ERCP non è indicata nella pancreatite biliare prevista lieve senza colangite. È indicata se c'è colangite.",
+      "title": "Colangite non drenata",
+      "prompt": "IAP/APA: l'ERCP non è indicata nella pancreatite biliare prevista lieve senza colangite, ma è indicata se c'è colangite. TG18: nella colangite di grado II antibiotico e drenaggio biliare precoce. Qui i criteri sono soddisfatti.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",

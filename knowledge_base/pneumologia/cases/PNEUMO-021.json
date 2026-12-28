@@ -30,7 +30,8 @@
   "examLatencies": {
     "ega": 10,
     "rx-torace": 20,
-    "tc": 40
+    "tc": 40,
+    "emocolture": 60
   },
   "anamnesisQuestions": [
     {
@@ -317,7 +318,7 @@
       "temperature": 38.8,
       "respiratoryRate": 32
     },
-    "examBudgetEuro": 50,
+    "examBudgetEuro": 80,
     "demographics": {
       "age": 54,
       "sex": "F",
@@ -366,9 +367,17 @@
           "normalFinding": "TC del torace senza noduli, infiltrati o versamento.",
           "isAbnormal": false,
           "price": 142.7
+        },
+        "emocolture": {
+          "finding": "Prelievi inviati prima dell'antibiotico. Nessuna crescita nelle prime ore.",
+          "normalFinding": "Nessuna crescita.",
+          "isAbnormal": false
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "emocolture"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",
