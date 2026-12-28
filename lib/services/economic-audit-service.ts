@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { generateObject } from "ai";
+import { runAuditCall } from "@/lib/ai/audit-call";
 import { MODEL_GPT_6_LUNA, openAIObjectCall } from "@/lib/ai/models";
 import { asOpenAIStrictSchema } from "@/lib/ai/strict-schema";
 
@@ -150,13 +151,16 @@ ${economicCorpus || "Nessuna linea guida specifica fornita. Valuta sulla base de
 <<<END_ECONOMIC_CORPUS>>>
 `;
 
-  const { object } = await generateObject({
-    ...openAIObjectCall(MODEL_GPT_6_LUNA),
-    maxRetries: 3,
-    system: ECONOMIC_AUDIT_SYSTEM_PROMPT,
-    prompt: userPrompt,
-    schema: asOpenAIStrictSchema(EconomicAuditResultSchema),
-  });
+  const { object } = await runAuditCall("economic", (abortSignal) =>
+    generateObject({
+      ...openAIObjectCall(MODEL_GPT_6_LUNA),
+      maxRetries: 0,
+      abortSignal,
+      system: ECONOMIC_AUDIT_SYSTEM_PROMPT,
+      prompt: userPrompt,
+      schema: asOpenAIStrictSchema(EconomicAuditResultSchema),
+    }),
+  );
 
   // Enforce server-side euro totals and rebind SSN tariffs (no LLM zero/hallucination).
   const goldCostById = new Map(goldPathExams.map((g) => [g.id, g.costEuro] as const));

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { generateObject } from "ai";
+import { runAuditCall } from "@/lib/ai/audit-call";
 import { MODEL_GPT_6_LUNA, openAIObjectCall } from "@/lib/ai/models";
 import { asOpenAIStrictSchema } from "@/lib/ai/strict-schema";
 import { formatAuditChatTranscript } from "@/lib/services/audit-chat-transcript";
@@ -188,7 +189,7 @@ const emptyAudit = (params?: {
   },
 });
 
-function verdictFromScore(
+export function verdictFromScore(
   score: number,
 ): RelationalAuditResult["overallVerdict"] {
   if (score >= 85) return "EXCELLENT_RELATIONAL_CARE";
@@ -370,7 +371,8 @@ export function mapDRimeToRelationalAudit(params: {
   return {
     status: "EVALUATED",
     overallVerdict: verdictFromScore(dRime.score),
-    careEmpathyScore: dRime.careTrustScore,
+    // Stesso numero da cui nasce il verdetto: composito D-RIME, non la sola componente CARE.
+    careEmpathyScore: dRime.score,
     riasMetrics: {
       empathyValidationCount: validationCount,
       jargonWithoutExplanationCount: paternalism.length,
@@ -455,13 +457,16 @@ Classifica ogni riga [MEDICO] in ordine (turnIndex 0-based sui soli turni medico
 NON restituire Trust, Anxiety, Defensiveness, né alcun punteggio CARE/RIAS/SPIKES.
 `;
 
-  const { object } = await generateObject({
-    ...openAIObjectCall(MODEL_GPT_6_LUNA),
-    maxRetries: 3,
-    system: RELATIONAL_AUDIT_SYSTEM_PROMPT,
-    prompt: userPrompt,
-    schema: asOpenAIStrictSchema(DoctorIntentExtractionSchema),
-  });
+  const { object } = await runAuditCall("intents", (abortSignal) =>
+    generateObject({
+      ...openAIObjectCall(MODEL_GPT_6_LUNA),
+      maxRetries: 0,
+      abortSignal,
+      system: RELATIONAL_AUDIT_SYSTEM_PROMPT,
+      prompt: userPrompt,
+      schema: asOpenAIStrictSchema(DoctorIntentExtractionSchema),
+    }),
+  );
 
   return object.turns.map((turn) => ({
     turnIndex: turn.turnIndex,

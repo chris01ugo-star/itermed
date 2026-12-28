@@ -3,7 +3,7 @@ import type {
   LegalComparativeRow,
   LegalFaultCategory,
 } from "@/lib/services/legal-audit-service";
-import { LEGAL_AUDIT_TECHNICAL_MARKER } from "@/lib/services/legal-audit-service";
+import { LEGAL_AUDIT_TECHNICAL_MARKER } from "@/lib/reports/legal-audit-marker";
 
 export type FormattedLegalComparativeRow = {
   userAction: string;

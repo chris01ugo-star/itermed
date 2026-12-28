@@ -15,7 +15,9 @@ import type {
 import type { LegalAuditResult } from "@/lib/services/legal-audit-service";
 import type { ClinicalAuditResult } from "@/lib/services/clinical-audit-service";
 import type { EconomicAuditResult } from "@/lib/services/economic-audit-service";
-import type { KillerSwitchTrace } from "@/lib/services/simulation-report-data";
+import { readPartialReport, type KillerSwitchTrace } from "@/lib/services/simulation-report-data";
+import { CRITICAL_PILLAR_LABEL } from "@/lib/services/simulation-grading";
+import type { DiagnosisLevel } from "@/lib/services/semantic-diagnosis-aligner";
 import { buildResultsRadar, readRagAuthoritative } from "@/lib/reports/pillar-radar";
 import { buildCaseSolutionPayload } from "@/lib/reports/case-solution-builder";
 import type {
@@ -43,6 +45,7 @@ type SessionTrace = {
     correctSolution?: string;
   };
   dismissed?: boolean;
+  diagnosisVerdict?: { level: DiagnosisLevel | null; entered?: string; rationale?: string } | null;
   evidence?: { legalSources?: string[] };
   analytical?: {
     legalProtectionStatus?: LegalProtectionStatus;
@@ -150,6 +153,7 @@ export default async function CaseResultsPage({ params, searchParams }: ResultsP
 
     const trace = (session.rawTrace ?? {}) as SessionTrace;
 
+    const partial = readPartialReport(trace);
     const killerSwitch = trace.killerSwitch;
     const failedByCap = trace.failedByCap === true;
     const blockingFails = Array.isArray(trace.blockingFails) ? trace.blockingFails : [];
@@ -232,6 +236,13 @@ export default async function CaseResultsPage({ params, searchParams }: ResultsP
             clinicalMatrix={trace.clinicalMatrix ?? null}
             guidelineEvidence={trace.guidelineEvidence ?? null}
             helpTelemetry={trace.helpTelemetry ?? null}
+            completedAt={session.completedAt?.toISOString() ?? null}
+            partial={
+              partial
+                ? { ...partial, labels: partial.failedPillars.map((pillar) => CRITICAL_PILLAR_LABEL[pillar]) }
+                : null
+            }
+            diagnosisVerdict={trace.diagnosisVerdict ?? null}
           />
         </div>
       </div>

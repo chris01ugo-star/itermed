@@ -2,7 +2,8 @@ import { generateObject } from "ai";
 import { MODEL_GPT_61_TERRA, openAIObjectCall } from "@/lib/ai/models";
 import { asOpenAIStrictSchema } from "@/lib/ai/strict-schema";
 import { z } from "zod";
-import { withOpenAIRetry } from "@/lib/ai/openai-retry";
+import { TRACE_PROMPT_MAX_CHARS } from "@/lib/services/unified-simulation-trace";
+import { runAuditCall } from "@/lib/ai/audit-call";
 import { createLogger } from "@/lib/logger";
 import type { RagPillarTrace } from "@/lib/reports/pillar-radar";
 import { isLabEvaluationCase } from "@/lib/reports/lab-evaluation-labels";
@@ -166,7 +167,7 @@ function buildUserPrompt(input: {
     ),
     fenceContext(
       "SIMULATION_TRACE",
-      sanitizeForExternalAI(input.simulationTrace ?? "").slice(0, 6000) || "Traccia non disponibile.",
+      sanitizeForExternalAI(input.simulationTrace ?? "").slice(0, TRACE_PROMPT_MAX_CHARS) || "Traccia non disponibile.",
     ),
   ].join("\n\n");
 }
@@ -188,11 +189,12 @@ export async function evaluateTraceAgainstDocuments(input: {
     caseId: input.caseData.id ?? input.caseId,
   });
 
-  const result = await withOpenAIRetry(() =>
+  const result = await runAuditCall("rag", (abortSignal) =>
     generateObject({
       ...openAIObjectCall(MODEL_GPT_61_TERRA),
       schema: asOpenAIStrictSchema(RagPillarEvaluationSchema),
-      maxRetries: 3,
+      maxRetries: 0,
+      abortSignal,
       system: buildRagExaminerSystemPrompt(retrievedContext),
       prompt: buildUserPrompt({
         caseData: input.caseData,

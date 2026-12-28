@@ -237,7 +237,8 @@ import type { EliteReportData } from "@/lib/services/simulation-report-data";
 type SimulationReportData = EliteReportData;
 
 type ReportStatusPayload = {
-  status: "PENDING" | "PROCESSING" | "COMPLETED" | "FAILED";
+  /** PARTIAL: un audit critico non è riuscito, il report si apre senza voto. */
+  status: "PENDING" | "PROCESSING" | "COMPLETED" | "PARTIAL" | "FAILED";
   progress: number;
   progressMessage: string;
   reportData: SimulationReportData | null;
@@ -249,7 +250,8 @@ const REPORT_POLL_INTERVAL_SLOW_MS = 3_500;
 const REPORT_POLL_BACKOFF_AFTER = 10;
 const REPORT_POLL_MAX_CONSECUTIVE_ERRORS = 5;
 const REPORT_POLL_RETRY_AFTER_FALLBACK_MS = 4_000;
-const REPORT_POLL_TIMEOUT_MS = 3 * 60 * 1000;
+/** Oltre i 4 minuti dopo cui il server riprende un job fermo. */
+const REPORT_POLL_TIMEOUT_MS = 8 * 60 * 1000;
 /** Canonical gold / ESC action id for informed consent (must match registry paths). */
 const CONSENT_INFORMED_ACTION_ID = "consenso-informato";
 const TIME_PENALTY_FEEDBACK_MS = 1_600;
@@ -366,7 +368,7 @@ async function pollReportUntilComplete(
 
     onProgress(data.progress, data.progressMessage);
 
-    if (data.status === "COMPLETED") {
+    if (data.status === "COMPLETED" || data.status === "PARTIAL") {
       if (!data.reportData) {
         throw new Error("Report completato ma dati non disponibili.");
       }
@@ -672,7 +674,6 @@ export function SimulatorClient({
     dischargeNote: "",
     formalClosure: "",
   });
-  const [expectedConditionText, setExpectedConditionText] = useState<string | null>(null);
   const [debugTargetCondition, setDebugTargetCondition] = useState<string | null>(null);
   const [activeReportTab, setActiveReportTab] = useState<
     "clinical" | "legal" | "prescribing" | "empathy" | "economy"
@@ -1899,7 +1900,6 @@ export function SimulatorClient({
         patientStress: patientStressRef.current,
         clinicalSummary: reportSections.dischargeNote.trim(),
       };
-      console.log("[simulation-report] POST /api/simulation/report payload", payload);
       const res = await fetch("/api/simulation/report", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -2222,12 +2222,6 @@ export function SimulatorClient({
 
   const confirmDiagnosis = () => {
     const diagnosisText = extractFinalDiagnosisFromReport(reportSections).trim();
-    if (!diagnosisText) {
-      setFinalDiagnosis("");
-      setDiagnosisCheckError(null);
-      setGameStatus("wrong_diagnosis");
-      return;
-    }
     setFinalDiagnosis(diagnosisText);
     setDiagnosisCheckError(null);
     setGameStatus("checking_diagnosis");
@@ -2255,7 +2249,7 @@ export function SimulatorClient({
         }
 
         const verdict = (await res.json().catch(() => null)) as
-          | { isCorrect: boolean; expectedCondition?: string }
+          | { isCorrect: boolean }
           | null;
 
         if (!verdict) {
@@ -2267,9 +2261,6 @@ export function SimulatorClient({
         }
 
         const isCorrect = Boolean(verdict.isCorrect);
-        setExpectedConditionText(
-          verdict.expectedCondition ? String(verdict.expectedCondition) : null,
-        );
 
         if (isCorrect) {
           // Debug / QA: forza sempre l'imprevisto se richiesto
@@ -3606,12 +3597,6 @@ export function SimulatorClient({
                     {gameStatus === "wrong_diagnosis" && finalDiagnosis.trim() && (
                       <div className="rounded-2xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-rose-800">
                         Diagnosi Errata. Il trattamento somministrato ha peggiorato il quadro.
-                        {isAdmin && expectedConditionText && (
-                          <div className="mt-2 text-[11px] text-rose-700">
-                            <span className="font-medium">Patologia corretta:</span>{" "}
-                            {expectedConditionText}
-                          </div>
-                        )}
                       </div>
                     )}
                     {gameStatus === "success" && (

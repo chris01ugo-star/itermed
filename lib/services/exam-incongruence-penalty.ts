@@ -1,3 +1,5 @@
+import { stripNegatedRisks } from "@/lib/clinical/negation";
+
 /**
  * Penalità di appropriatezza per esame incongruente.
  * Basso costo/rischio −5%, costoso o fuori indicazione −15%,
@@ -13,8 +15,18 @@ export const LOW_WASTE_EURO_CEILING = 80;
 const COSTLY_EXAM =
   /tc\s*total|tac\s*total|total[\s-]*body|rm\s*(total|total[\s-]*body|encefal)|pet\b|scintigraf|coronarograf/i;
 
-const FATAL_EXAM =
-  /((mezzo di contrasto|mdc|contrasto iodato).{0,80}(insufficienza renale|egfr|creatinin|controindic))|((insufficienza renale|egfr\s*<\s*30|controindic).{0,80}(contrasto|mdc|mezzo di contrasto))|(invasiv\w*.{0,50}controindic)|(controindic\w*.{0,50}invasiv)/i;
+const CONTRAST = "(?:mezzo di contrasto|mdc|contrasto(?: iodato)?)";
+const RENAL_RISK =
+  "(?:insufficienza renale|egfr\\s*<\\s*30|egfr\\s*[:=<]?\\s*[12]?\\d\\b(?!\\d)|creatinin\\w*\\s+(?:alta|elevata|aumentata)|controindic)";
+const FATAL_EXAM = new RegExp(
+  `(?:${CONTRAST}.{0,80}${RENAL_RISK})|(?:${RENAL_RISK}.{0,80}${CONTRAST})|(?:invasiv\\w*.{0,50}controindic)|(?:controindic\\w*.{0,50}invasiv)`,
+  "i",
+);
+
+/** Rischio affermato, frase per frase. "Nessuna insufficienza renale: contrasto ammesso" non lo è. */
+function describesFatalExam(text: string): boolean {
+  return text.split(/[.;\n]+/).some((sentence) => FATAL_EXAM.test(stripNegatedRisks(sentence)));
+}
 
 export type ExamPenaltyTier = "low" | "costly" | "fatal";
 
@@ -32,7 +44,7 @@ export function classifyIncongruentExamPenalty(input: {
   description?: string | null;
 }): ExamPenaltyDecision {
   const text = `${input.name ?? ""} ${input.description ?? ""}`.trim();
-  if (input.isFatal === true || FATAL_EXAM.test(text)) {
+  if (input.isFatal === true || describesFatalExam(text)) {
     return {
       percent: EXAM_PENALTY_FATAL_PERCENT,
       tier: "fatal",

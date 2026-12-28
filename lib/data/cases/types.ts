@@ -95,6 +95,8 @@ export type TherapyDrugSpec = {
    * Se assente, l'ideale usa il prezzo del pack effettivamente prescritto.
    */
   priceEuro?: number;
+  /** Solo per `contraindicated`: danno grave. Azzera la clinica e attiva lo sbarramento. */
+  critical?: boolean;
 };
 
 /**
@@ -108,7 +110,7 @@ export type TherapyMatrix = {
   indicated: Array<TherapyDrugSpec | { label?: string; anyOf: TherapyDrugSpec[] }>;
   /** Over-treatment non letale (es. antibiotico in patologia virale). */
   inappropriate?: TherapyDrugSpec[];
-  /** Controindicati non letali: penalità clinica, senza killer switch. */
+  /** Controindicati: −40 sull'intera clinica. Con `critical: true` attivano il killer switch. */
   contraindicated?: TherapyDrugSpec[];
 };
 

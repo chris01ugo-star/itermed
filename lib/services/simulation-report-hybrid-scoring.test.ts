@@ -8,6 +8,7 @@ import {
 } from "@/lib/services/evaluation-scoring";
 import {
   boundedRagAdjustment,
+  citationBacked,
   composeHybridPillarScores,
   stampWaterfallFinals,
   waterfallFinals,
@@ -27,9 +28,12 @@ const baseInput: HybridScoreInput = {
   timeMalusFraction: 0.2,
   failedDiagnosisAttempts: 1,
   clinicalKiller: false,
-  legalBase: 78,
-  informedConsent: true,
-  dischargeValid: true,
+  diagnosisLevel: "EXACT_OR_SYNONYM",
+  contraindicatedDrugs: [],
+  anamnesisCap: null,
+  legalBase: { score: 80, findings: [{ id: "differential", label: "Differenziale", detail: "", penalty: 20 }] },
+  legalAuditScore: 78,
+  consentNote: "Modulo registrato.",
   legalSevereCap: false,
   appropriatenessScore: 70,
   physicalExamDelta: 4,
@@ -37,8 +41,9 @@ const baseInput: HybridScoreInput = {
   economyComment: "Spreco su un esame ridondante.",
   empathyComposite: 90,
   finalStress: 85,
-  ragClinical: { score: 10, feedback: "Scostamento dalla linea guida ESC." },
-  ragLegal: { score: 100, feedback: "Conforme all'art. 5 della Legge 24/2017." },
+  ragClinical: { score: 10, feedback: "Scostamento da ESC STEMI 2023." },
+  ragLegal: { score: 100, feedback: "Conforme a Gelli-Bianco 24/2017, art. 5." },
+  ragSourceTitles: ["Linee guida ESC STEMI 2023.pdf", "Legge Gelli-Bianco 24/2017"],
 };
 
 describe("hybrid pillar scoring", () => {
@@ -60,14 +65,15 @@ describe("hybrid pillar scoring", () => {
     const killed = composeHybridPillarScores({
       ...baseInput,
       clinicalKiller: true,
-      ragClinical: { score: 100, feedback: "Linea guida ESC rispettata." },
+      ragClinical: { score: 100, feedback: "ESC STEMI 2023 rispettata." },
     });
     assert.equal(killed.scores.clinical, 0);
     assert.equal(
       boundedRagAdjustment({
         deterministic: 0,
         ragScore: 100,
-        feedback: "Linea guida ESC",
+        feedback: "ESC STEMI 2023",
+        sourceTitles: baseInput.ragSourceTitles,
         frozen: true,
       }),
       0,
@@ -79,7 +85,7 @@ describe("hybrid pillar scoring", () => {
       ...baseInput,
       timeMalusFraction: 0,
       failedDiagnosisAttempts: 0,
-      ragClinical: { score: 0, feedback: "Violazione della linea guida ESC." },
+      ragClinical: { score: 0, feedback: "Violazione di ESC STEMI 2023." },
     });
     assert.ok(scored.scores.clinical >= 60);
     assert.notEqual(scored.scores.clinical, 0);
@@ -98,13 +104,34 @@ describe("hybrid pillar scoring", () => {
     assert.equal(waterfallFinals(stamped).legal, scored.scores.legal);
     const capped = composeHybridPillarScores({
       ...baseInput,
-      legalBase: 90,
+      legalBase: { score: 100, findings: [] },
       legalSevereCap: true,
-      dischargeValid: false,
     });
     assert.ok(capped.scores.legal <= 35);
     const consented = composeHybridPillarScores(baseInput);
     assert.ok(consented.scores.legal > 0);
+  });
+
+  it("nudges only when the text names a retrieved document", () => {
+    const titles = baseInput.ragSourceTitles;
+    assert.equal(citationBacked("Dolore escluso, processo corretto.", titles), false);
+    assert.equal(citationBacked("Come da linea guida ESC.", titles), false);
+    assert.equal(citationBacked("Condotta coerente con ESC STEMI 2023.", titles), true);
+    assert.equal(citationBacked("Condotta coerente con ESC STEMI 2023.", []), false);
+  });
+
+  it("applies the anamnesis cap and the diagnosis bar after every raise", () => {
+    const generous = { ...baseInput, matrixClinical: 100, clinicalAuditScore: 100, timeMalusFraction: 0, failedDiagnosisAttempts: 0 };
+    assert.equal(composeHybridPillarScores({ ...generous, anamnesisCap: 15 }).scores.clinical, 15);
+    assert.equal(composeHybridPillarScores({ ...generous, diagnosisLevel: "WRONG_OR_EMPTY" }).scores.clinical, 39);
+    assert.ok(composeHybridPillarScores({ ...generous, diagnosisLevel: "PARTIAL_SYNDROMIC" }).scores.clinical >= 80);
+  });
+
+  it("charges a contraindicated drug on the whole clinical pillar", () => {
+    const clean = { ...baseInput, timeMalusFraction: 0, failedDiagnosisAttempts: 0 };
+    const before = composeHybridPillarScores(clean).scores.clinical;
+    const after = composeHybridPillarScores({ ...clean, contraindicatedDrugs: ["Propranololo"] }).scores.clinical;
+    assert.equal(before - after, 40);
   });
 
   it("matches the trentesimi total to the five contributions", () => {
@@ -141,15 +168,29 @@ describe("unified simulation trace", () => {
         ecg: { summary: "Sopraslivellamento anteriore", isAbnormal: true, formattedText: "ECG: STEMI anteriore" },
       },
       indicatedExamIds: ["ecg", "troponin"],
-      correctSolution: "SEGRETO-NON-PUBBLICARE",
       diagnosisEntered: "angina",
+      diagnosisVerdict: { level: "WRONG_OR_EMPTY", rationale: "Patologia diversa da quella del caso." },
     });
     const prompt = formatUnifiedTraceForPrompt(trace);
     assert.match(prompt, /Pressione arteriosa/);
     assert.match(prompt, /Auscultazione cardiaca/);
     assert.match(prompt, /Sopraslivellamento anteriore/);
-    assert.equal(JSON.stringify(trace).includes("SEGRETO-NON-PUBBLICARE"), false);
     assert.equal(trace.diagnosis.matchesReference, false);
+    assert.match(prompt, /WRONG_OR_EMPTY/);
+  });
+
+  it("shortens only the dialogue when the prompt is too long", () => {
+    const trace = buildUnifiedSimulationTrace({
+      chatHistory: Array.from({ length: 400 }, (_, index) => ({ role: "user" as const, content: `Domanda ${index} `.repeat(20) })),
+      requestedExamIds: ["ecg"],
+      exams: [{ id: "ecg", name: "ECG", cost: 20 }],
+      prescriptions: [{ commercialName: "Ticagrelor", activeIngredient: "Ticagrelor", route: "orale", posology: "180 mg", price: 1 }],
+      informedConsent: true,
+      dischargeNote: "Dimissione programmata con doppia antiaggregazione.",
+    });
+    const prompt = formatUnifiedTraceForPrompt(trace, { maxChars: 6000 });
+    assert.ok(prompt.length <= 6000, String(prompt.length));
+    for (const fact of [/ECG/, /Ticagrelor/, /doppia antiaggregazione/, /CONSENSO: raccolto/]) assert.match(prompt, fact);
   });
 
   it("keeps the public referto free of correctSolution", () => {

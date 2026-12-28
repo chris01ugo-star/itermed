@@ -9,6 +9,7 @@ import type {
   ClinicalCase,
   RagLegalReference,
 } from "@/lib/data/cases/types";
+import { assessableItems, examIdMatchesExactly, examIdSatisfies, isPerformableAction } from "@/lib/exam-aliases";
 import { getCachedCaseById } from "@/lib/data/cases/registry-store";
 
 export type ClinicalScoreMotivation = {
@@ -63,15 +64,22 @@ function clampScore(n: number): number {
   return Math.max(0, Math.min(100, Math.round(n)));
 }
 
+/** ESC e AHA sono società di cardiologia: fuori da lì si nomina la specialità. */
+export function guidelineLabel(specialty: string | null | undefined): string {
+  const name = (specialty ?? "").trim();
+  if (/cardio/i.test(name)) return "Linee Guida ESC/AHA (Cardiologia)";
+  return name ? `Linee guida di ${name}` : "Linee guida";
+}
+
 /** Canonical clinical RAG citation templates (anchored to rag_knowledge_base). */
 export const CLINICAL_RAG_REFS = {
   escClassI: (specialty: string) =>
-    `Rif. Linee Guida ESC ${specialty} - Classe di Indicazione I`,
+    `Rif. ${guidelineLabel(specialty)} - Classe di Indicazione I`,
   escClassIII: (specialty: string) =>
-    `Rif. Linee Guida ESC ${specialty} - Classe di Indicazione III`,
+    `Rif. ${guidelineLabel(specialty)} - Classe di Indicazione III`,
   protocol: (caseName: string) =>
     `Rif. Protocollo di Gestione dell'Emergenza ${caseName}`,
-  escGeneric: "Rif. Linee Guida ESC/AHA — Classi di Raccomandazione (I / IIa / IIb / III)",
+  generic: "Rif. Linee guida — Classi di Raccomandazione (I / IIa / IIb / III)",
 } as const;
 
 const NON_ACTION_GOLD_STEPS = new Set([
@@ -87,20 +95,18 @@ const NON_ACTION_GOLD_STEPS = new Set([
 
 /**
  * Builds the immutable session action registry.
- * An action counts as executed ONLY if its exact ID appears here — no fuzzy matching.
+ * An action counts as executed ONLY if its exact ID, or a listed alias, appears here.
+ * The three sources are merged: a partial explicit list never hides a session exam.
  */
 export function buildExecutedActionIds(params: {
   requestedExamIds?: string[] | null;
   exams?: Array<{ id?: string | null; name?: string | null }> | null;
-  /** Optional explicit override (already-normalized immutable list). */
+  /** Ordered list from the simulator. Comes first, so it sets the sequence. */
   executedActionIds?: string[] | null;
 }): string[] {
-  if (Array.isArray(params.executedActionIds) && params.executedActionIds.length > 0) {
-    return dedupePreserveOrder(
-      params.executedActionIds.map((id) => String(id).trim()).filter(Boolean),
-    );
-  }
-
+  const explicit = Array.isArray(params.executedActionIds)
+    ? params.executedActionIds.map((id) => String(id).trim()).filter(Boolean)
+    : [];
   const fromSession = Array.isArray(params.requestedExamIds)
     ? params.requestedExamIds.map((id) => String(id).trim()).filter(Boolean)
     : [];
@@ -110,7 +116,7 @@ export function buildExecutedActionIds(params: {
         .filter(Boolean)
     : [];
 
-  return dedupePreserveOrder([...fromSession, ...fromExams]);
+  return dedupePreserveOrder([...explicit, ...fromSession, ...fromExams]);
 }
 
 function dedupePreserveOrder(ids: string[]): string[] {
@@ -144,18 +150,18 @@ export function canonicalActionId(id: string): string {
   return id.trim().toLowerCase().replace(/_/g, "-");
 }
 
-function executedHas(executed: ReadonlySet<string>, actionId: string): boolean {
+/** `strict`: un pannello generico non prova un esame da evitare. */
+function executedHas(executed: ReadonlySet<string>, actionId: string, strict = false): boolean {
   if (executed.has(actionId)) return true;
-  const want = canonicalActionId(actionId);
-  if (!want) return false;
+  const matches = strict ? examIdMatchesExactly : examIdSatisfies;
   for (const item of executed) {
-    if (canonicalActionId(item) === want) return true;
+    if (matches(item, actionId)) return true;
   }
   return false;
 }
 
 /**
- * Membership by canonical id (hyphen/underscore). Panel algebra: a required
+ * Membership by canonical id or listed alias (`lib/exam-aliases.ts`). Panel algebra: a required
  * component is executed if its own ID is present OR a parent panel that lists
  * it as componentExamId is present. A required panel is executed if its ID is
  * present OR every component ID is present.
@@ -164,8 +170,9 @@ export function isActionIdExecuted(
   actionId: string,
   executed: ReadonlySet<string>,
   catalog: CaseExamDefinition[],
+  options?: { strict?: boolean },
 ): boolean {
-  if (executedHas(executed, actionId)) return true;
+  if (executedHas(executed, actionId, options?.strict)) return true;
 
   for (const exam of catalog) {
     if (!executedHas(executed, exam.examId)) continue;
@@ -184,7 +191,7 @@ export function isActionIdExecuted(
 }
 
 function specialtyLabel(registered?: Pick<ClinicalCase, "specialtyLabel" | "specialty"> | null): string {
-  return registered?.specialtyLabel ?? registered?.specialty ?? "Cardiologia";
+  return registered?.specialtyLabel ?? registered?.specialty ?? "";
 }
 
 function pickPrimarySourceRef(
@@ -339,7 +346,7 @@ function scoreClassIIIAvoidance(params: {
   const executedIds: string[] = [];
 
   for (const action of classIII) {
-    const done = isActionIdExecuted(action.examId, executed, catalog);
+    const done = isActionIdExecuted(action.examId, executed, catalog, { strict: true });
     if (!done) {
       evidence.push(`Evitata Classe III: ${action.name || action.examId}`);
       continue;
@@ -388,7 +395,7 @@ function scoreClassIIIAvoidance(params: {
     motivations.push({
       id: "clin_class_iii_clear",
       type: "positive",
-      text: "Nessun intervento di Classe III eseguito — rispetto delle controindicazioni ESC/AHA",
+      text: "Nessun intervento di Classe III eseguito — rispetto delle controindicazioni",
       sourceRef,
       scoreImpact: 20,
     });
@@ -413,6 +420,18 @@ function scoreClassIIIAvoidance(params: {
   };
 }
 
+/** Minuti dall'inizio della sessione alla richiesta, per id di azione. */
+export type ActionTimings = Readonly<Record<string, number>>;
+
+function requestMinute(actionId: string, timings: ActionTimings | null | undefined): number | null {
+  const minutes = Object.entries(timings ?? {})
+    .filter(([id, minute]) => Number.isFinite(minute) && examIdSatisfies(id, actionId))
+    .map(([, minute]) => minute);
+  return minutes.length > 0 ? Math.min(...minutes) : null;
+}
+
+const LATE_ACTION_PENALTY = 15;
+
 /**
  * Sequenza: esami di I livello / Class I devono precedere procedure invasive
  * o inappropriate di II/III livello nell'ordine del registro.
@@ -425,6 +444,7 @@ function scoreDiagnosticSequencing(params: {
   catalog: CaseExamDefinition[];
   sourceRef: string;
   weight: number;
+  timings?: ActionTimings | null;
 }): ClinicalDimensionScore & { motivations: ClinicalScoreMotivation[] } {
   const { classI, classIII, executedOrder, executed, catalog, sourceRef, weight } = params;
   const motivations: ClinicalScoreMotivation[] = [];
@@ -479,16 +499,31 @@ function scoreDiagnosticSequencing(params: {
 
   let score = 100;
 
-  // Time-critical Class I with maxLatencyMinutes: presence in registry = timely enough for this model
-  // (latency minutes are enforced by clinical-time-engine elsewhere; here we score order).
+  // Finestra temporale: conta il minuto di richiesta registrato dal server. Senza orario
+  // l'azione è eseguita ma la tempestività resta non verificata, senza malus né merito.
   const timeCritical = classI.filter((a) => typeof a.maxLatencyMinutes === "number");
   let timeCriticalMet = 0;
   for (const action of timeCritical) {
     if (isActionIdExecuted(action.examId, executed, catalog)) {
-      timeCriticalMet += 1;
-      evidence.push(
-        `${action.name || action.examId} entro finestra (≤${action.maxLatencyMinutes} min — registro)`,
-      );
+      const name = action.name || action.examId;
+      const minute = requestMinute(action.examId, params.timings);
+      if (minute == null) {
+        timeCriticalMet += 1;
+        evidence.push(`${name}: eseguita, orario non registrato (finestra ≤${action.maxLatencyMinutes} min)`);
+      } else if (minute <= action.maxLatencyMinutes!) {
+        timeCriticalMet += 1;
+        evidence.push(`${name} al minuto ${Math.round(minute)} (finestra ≤${action.maxLatencyMinutes} min)`);
+      } else {
+        score -= LATE_ACTION_PENALTY;
+        deficits.push(`Ritardo: ${name} al minuto ${Math.round(minute)} (max ${action.maxLatencyMinutes} min)`);
+        motivations.push({
+          id: `clin_seq_late_${action.examId}`,
+          type: "negative",
+          text: `Tempistica: «${name}» richiesta al minuto ${Math.round(minute)}, oltre la finestra di ${action.maxLatencyMinutes} min`,
+          sourceRef,
+          scoreImpact: -LATE_ACTION_PENALTY,
+        });
+      }
     } else {
       deficits.push(
         `Azione time-critical omessa: ${action.name || action.examId} (max ${action.maxLatencyMinutes} min)`,
@@ -565,7 +600,7 @@ function buildExpertAnalysis(params: {
 }): string {
   const parts: string[] = [];
   parts.push(
-    `Giudizio di Clinica (matrice ESC/AHA) sul caso «${params.caseTitle}». ` +
+    `Giudizio di Clinica (matrice delle raccomandazioni) sul caso «${params.caseTitle}». ` +
       `Sintesi ponderata: Adesione Classe I ${params.A.score}/100 (peso ${(params.A.weight * 100).toFixed(0)}%), ` +
       `Evitamento Classe III ${params.B.score}/100 (peso ${(params.B.weight * 100).toFixed(0)}%), ` +
       `Sequenziamento/tempistica ${params.C.score}/100 (peso ${(params.C.weight * 100).toFixed(0)}%) ` +
@@ -615,11 +650,11 @@ function qualitativeLabel(params: {
     return "Danno Iatrogeno Critico — errore di Classe III (Accuratezza 0)";
   }
   if (params.classIExpected > 0 && params.classIMet === params.classIExpected && params.score >= 85) {
-    return "Decision-making allineato al Gold Standard ESC (Classe I completa)";
+    return "Decision-making allineato al Gold Standard (Classe I completa)";
   }
   if (params.score >= 70) return "Accuratezza clinica buona — gap minori su sequenza o Classe I";
   if (params.score >= 45) return "Accuratezza clinica insufficiente — omissioni di Classe I rilevanti";
-  return "Decision-making inadeguato rispetto al protocollo ESC/AHA del caso";
+  return "Decision-making inadeguato rispetto al protocollo del caso";
 }
 
 /**
@@ -636,6 +671,7 @@ export function computeEscAhaClinicalAccuracy(params: {
   inappropriateExams?: CaseExamDefinition[] | null;
   goldStandardPath?: string[] | null;
   ragReferences?: RagLegalReference[] | null;
+  actionTimings?: ActionTimings | null;
 }): EscClinicalResult {
   const registered = params.caseId ? getCachedCaseById(params.caseId) : undefined;
 
@@ -659,8 +695,8 @@ export function computeEscAhaClinicalAccuracy(params: {
           id: params.caseId ?? "unknown",
           code: params.caseId ?? "unknown",
           title: params.caseTitle ?? "Caso clinico",
-          specialty: "cardiologia",
-          specialtyLabel: "Cardiologia",
+          specialty: "",
+          specialtyLabel: "",
           goldStandardPath: params.goldStandardPath ?? [],
           mandatoryExams: params.mandatoryExams ?? [],
           inappropriateExams: params.inappropriateExams ?? [],
@@ -699,7 +735,7 @@ export function computeEscAhaClinicalAccuracy(params: {
       score: 0,
       qualitativeLabel: "Accuratezza non valutabile — matrice caso assente",
       expertAnalysis:
-        "Impossibile applicare la matrice ESC/AHA: caso non registrato e assenza di Gold Standard / esami mandatori.",
+        "Impossibile applicare la matrice delle raccomandazioni: caso non registrato e assenza di Gold Standard / esami mandatori.",
       framework: "esc-aha-recommendation-matrix",
       iatrogenicCritical: false,
       iatrogenicEvents: [],
@@ -719,12 +755,12 @@ export function computeEscAhaClinicalAccuracy(params: {
         {
           id: "clin_no_matrix",
           type: "negative",
-          text: "Matrice decisionale ESC/AHA non disponibile per il caso",
-          sourceRef: CLINICAL_RAG_REFS.escGeneric,
+          text: "Matrice decisionale non disponibile per il caso",
+          sourceRef: CLINICAL_RAG_REFS.generic,
           scoreImpact: 0,
         },
       ],
-      primarySourceRef: CLINICAL_RAG_REFS.escGeneric,
+      primarySourceRef: CLINICAL_RAG_REFS.generic,
       legacy: { missedHigh: 0, missedMedium: 0, earnedWeight: 0, totalWeight: 0 },
     };
   }
@@ -733,7 +769,10 @@ export function computeEscAhaClinicalAccuracy(params: {
     ...(syntheticCase.mandatoryExams ?? []),
     ...(syntheticCase.inappropriateExams ?? []),
   ];
-  const classI = resolveClassIActions(syntheticCase);
+  const classI = assessableItems(
+    resolveClassIActions(syntheticCase),
+    (exam) => isPerformableAction(exam.examId) || (exam.componentExamIds ?? []).some(isPerformableAction),
+  );
   const classIII = resolveClassIIIActions(syntheticCase);
   const sourceI = pickPrimarySourceRef(syntheticCase, "I");
   const sourceIII = pickPrimarySourceRef(syntheticCase, "III");
@@ -766,6 +805,7 @@ export function computeEscAhaClinicalAccuracy(params: {
     catalog,
     sourceRef: primarySourceRef,
     weight: weights.sequencing,
+    timings: params.actionTimings,
   });
 
   const { motivations: motA, ...A } = Afull;
@@ -800,7 +840,7 @@ export function computeEscAhaClinicalAccuracy(params: {
     {
       id: "clin_registry",
       type: "neutral",
-      text: `Registro esecutivo deterministico: ${executedActionIds.length} action ID (zero fuzzy matching)${
+      text: `Registro esecutivo deterministico: ${executedActionIds.length} action ID (id esatti e alias di tabella)${
         executedActionIds.length > 0
           ? ` — [${executedActionIds.slice(0, 12).join(", ")}${executedActionIds.length > 12 ? "…" : ""}]`
           : " — vuoto → score 0"

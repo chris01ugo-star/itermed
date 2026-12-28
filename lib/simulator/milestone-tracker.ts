@@ -51,8 +51,10 @@ const CHAT_MILESTONE_RULES: MilestoneRule[] = [
     patterns: [/sospend|interromp|farmaco|terap|prescri/i],
   },
   {
-    milestoneKey: "consenso_informato",
-    label: "Consenso informato / spiegazione procedura",
+    // Parole in chat: informazione data al paziente, non consenso acquisito.
+    // Il consenso vale solo dal modulo (CONSENT_INFORMED_MILESTONE_KEY).
+    milestoneKey: "informazione_procedura",
+    label: "Spiegazione della procedura in chat",
     category: "legal",
     patterns: [/consenso|informat|autorizz|spieg.*rischi/i],
   },
@@ -251,7 +253,7 @@ export async function fetchSessionMilestones(
   sessionId: string,
 ): Promise<SessionMilestoneSnapshot[]> {
   return prisma.simulationMilestone.findMany({
-    where: { sessionId },
+    where: { sessionId, milestoneKey: { not: DIAGNOSIS_VERDICT_MILESTONE_KEY } },
     orderBy: { detectedAt: "asc" },
     select: {
       milestoneKey: true,
@@ -264,6 +266,9 @@ export async function fetchSessionMilestones(
   });
 }
 
+/** Riga di sistema: verdetto della diagnosi finale. Non è un'azione dello studente. */
+export const DIAGNOSIS_VERDICT_MILESTONE_KEY = "final_diagnosis_verdict";
+
 export const HELP_REQUESTED_MILESTONE_KEY = "help_requested";
 export const CONSENT_INFORMED_MILESTONE_KEY = "consenso_informato";
 /** Canonical action id for ESC Class I / gold path matching. */
@@ -275,6 +280,14 @@ export const CONSENT_INFORMED_ACTION_ID = "consenso-informato";
 export async function recordConsentInformedRequest(params: {
   sessionId: string;
 }): Promise<{ consentRequested: true; actionId: string }> {
+  // Una riga nata da parole in chat ha l'orario sbagliato: il modulo la sostituisce.
+  await prisma.simulationMilestone.deleteMany({
+    where: {
+      sessionId: params.sessionId,
+      milestoneKey: CONSENT_INFORMED_MILESTONE_KEY,
+      source: { not: "user_action" },
+    },
+  });
   await prisma.simulationMilestone.upsert({
     where: {
       sessionId_milestoneKey: {

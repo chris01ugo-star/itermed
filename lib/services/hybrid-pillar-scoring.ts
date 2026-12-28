@@ -6,10 +6,13 @@
 import { applyEmergencySettingEmpathyPenalty } from "@/lib/reports/d-rime-engine";
 import {
   DIAGNOSIS_ATTEMPT_PENALTY_POINTS,
+  PILLAR_INSUFFICIENCY_THRESHOLD,
   communicationStressPenalty,
-  computeTotalScoreTrentesimi,
   type DimensionScores,
 } from "@/lib/services/evaluation-scoring";
+import { CONTRAINDICATED_CLINICAL_PENALTY } from "@/lib/services/evaluation-medications";
+import { boundedLegalAdjustment, type LegalBase } from "@/lib/services/legal-deterministic-base";
+import type { DiagnosisLevel } from "@/lib/services/semantic-diagnosis-aligner";
 
 export type WaterfallKind = "base" | "blend" | "bonus" | "penalty" | "rag_adj" | "cap" | "final";
 
@@ -31,7 +34,12 @@ export type GuidelineEvidenceItem = {
 
 const RAG_LIMIT = 5;
 const LEGAL_SEVERE_CAP = 35;
-const DISCHARGE_MALUS = 25;
+/** Inquadramento sindromico corretto ma non specifico. Nessuno sbarramento automatico. */
+export const PARTIAL_DIAGNOSIS_PENALTY = 15;
+/** Diagnosi errata o vuota: la clinica resta sotto la soglia di sufficienza. */
+export const WRONG_DIAGNOSIS_CLINICAL_CAP = PILLAR_INSUFFICIENCY_THRESHOLD - 1;
+/** Paziente che non può parlare: la relazione con lui non è valutabile e non toglie punti. */
+export const NON_VERBAL_NEUTRAL_EMPATHY = 75;
 
 /** Small, targeted physical-exam completeness nudge. Never a second exams score. */
 export function physicalExamAdjustment(maneuverCount: number): number {
@@ -68,10 +76,39 @@ function pushStep(
   return valueAfter;
 }
 
-export function citationBacked(feedback: string | null | undefined): boolean {
-  return /legge|art\.|articolo|ESC|AHA|linea guida|Gelli|219\/2017|24\/2017|choosing wisely|SNLG|protocollo/i.test(
-    feedback ?? "",
-  );
+/** Parole dei titoli che non identificano un documento. */
+const GENERIC_TITLE_WORDS = new Set([
+  "linee", "linea", "guida", "guideline", "guidelines", "protocollo", "protocolli", "documento", "legge", "decreto",
+  "clinico", "clinica", "clinici", "medico", "medica", "medicina", "gestione", "italiane", "italiano", "nazionale",
+  "della", "delle", "dello", "degli", "nella", "sulla", "pazienti", "paziente", "versione", "tutela", "legale", "caso",
+]);
+
+function titleTokens(text: string): string[] {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\.(?:pdf|docx?|txt|md)\b/g, " ")
+    .split(/[^a-z0-9]+/)
+    .filter((token) => (/^\d+$/.test(token) ? token.length >= 2 : token.length >= 3) && !GENERIC_TITLE_WORDS.has(token));
+}
+
+/**
+ * La citazione è reale se il testo nomina uno dei documenti recuperati per il caso.
+ * Una sigla o "linea guida" senza un documento non basta: "dolore escluso" non cita l'ESC.
+ */
+export function citationBacked(
+  feedback: string | null | undefined,
+  sourceTitles: readonly string[] | null | undefined,
+): boolean {
+  const words = new Set(titleTokens(feedback ?? ""));
+  if (words.size === 0) return false;
+  return (sourceTitles ?? []).some((title) => {
+    const tokens = [...new Set(titleTokens(title))];
+    if (tokens.length === 0) return false;
+    const hits = tokens.filter((token) => words.has(token)).length;
+    return hits >= Math.min(2, tokens.length) && hits / tokens.length >= 0.5;
+  });
 }
 
 /** Difference toward the RAG score, clamped to [-5, +5]. Zero when frozen or uncited. */
@@ -79,39 +116,36 @@ export function boundedRagAdjustment(params: {
   deterministic: number;
   ragScore: number | null | undefined;
   feedback?: string | null;
+  sourceTitles?: readonly string[] | null;
   frozen: boolean;
 }): number {
   if (params.frozen) return 0;
   if (params.ragScore == null || !Number.isFinite(params.ragScore)) return 0;
-  if (!citationBacked(params.feedback)) return 0;
+  if (!citationBacked(params.feedback, params.sourceTitles)) return 0;
   const raw = Math.round(params.ragScore - params.deterministic);
   return Math.max(-RAG_LIMIT, Math.min(RAG_LIMIT, raw));
 }
 
-export function undoPostBlendPenalties(
-  finalScore: number,
-  timeMalusFraction: number,
-  failedDiagnosisAttempts: number,
-): number {
-  let score = clampPillar(finalScore) + Math.max(0, failedDiagnosisAttempts) * DIAGNOSIS_ATTEMPT_PENALTY_POINTS;
-  if (timeMalusFraction > 0 && timeMalusFraction < 1) {
-    score = score / (1 - timeMalusFraction);
-  }
-  return clampPillar(score);
-}
-
 export type HybridScoreInput = {
-  /** ESC/AHA + esame obiettivo + terapia, before time and wrong-diagnosis malus. */
+  /** Matrice + terapia, prima di ogni malus (`breakdown.clinical.prePenaltyScore`). */
   matrixClinical: number;
+  /** Verdetto sulla diagnosi finale. `null`: il caso non definisce una diagnosi attesa. */
+  diagnosisLevel: DiagnosisLevel | null;
+  /** Farmaci controindicati prescritti, senza danno grave. */
+  contraindicatedDrugs: readonly string[];
+  /** Tetto per anamnesi insufficiente. `null` se non applicabile. */
+  anamnesisCap: number | null;
   clinicalAuditScore?: number | null;
   clinicalAuditEvaluable: boolean;
   timeMalusFraction: number;
   failedDiagnosisAttempts: number;
   /** Fatal allergy or Class III iatrogenic harm. Forces clinical to 0 after every other step. */
   clinicalKiller: boolean;
-  legalBase: number;
-  informedConsent: boolean;
-  dischargeValid: boolean;
+  /** Fatti accertati sul server. */
+  legalBase: LegalBase;
+  /** Punteggio dell'audit CTU. `null` se non valutato. */
+  legalAuditScore: number | null;
+  consentNote: string;
   legalSevereCap: boolean;
   appropriatenessScore: number;
   physicalExamDelta: number;
@@ -119,6 +153,8 @@ export type HybridScoreInput = {
   economyComment?: string | null;
   empathyComposite: number;
   finalStress: number | null;
+  /** Paziente in arresto, incosciente o che non può parlare. */
+  nonVerbal?: { reason: string; careDelivered: boolean; hostile: boolean } | null;
   emergency?: {
     chatHistory?: Array<{ role: string; content: string }> | null;
     initialPatientStress?: number | null;
@@ -126,6 +162,7 @@ export type HybridScoreInput = {
   };
   ragClinical?: { score: number; feedback: string } | null;
   ragLegal?: { score: number; feedback: string } | null;
+  ragSourceTitles?: readonly string[] | null;
 };
 
 export function composeHybridPillarScores(input: HybridScoreInput): {
@@ -139,7 +176,7 @@ export function composeHybridPillarScores(input: HybridScoreInput): {
     0,
     input.clinicalKiller ? 0 : input.matrixClinical,
     "base",
-    "ESC/AHA, completezza dell'esame obiettivo e blend terapia/posologia.",
+    "Azioni raccomandate, errori evitati, sequenza e terapia con posologia.",
   );
   if (!input.clinicalKiller && input.clinicalAuditEvaluable && input.clinicalAuditScore != null) {
     clinical = pushStep(
@@ -148,7 +185,7 @@ export function composeHybridPillarScores(input: HybridScoreInput): {
       clinical,
       clinical * 0.6 + input.clinicalAuditScore * 0.4,
       "blend",
-      "60% motore deterministico, 40% qualità di anamnesi, differenziale, referti e diario.",
+      `60% motore deterministico, 40% audit su anamnesi, differenziale, referti e diario (${Math.round(input.clinicalAuditScore)}/100).`,
     );
   } else if (!input.clinicalKiller) {
     clinical = pushStep(
@@ -164,6 +201,7 @@ export function composeHybridPillarScores(input: HybridScoreInput): {
     deterministic: clinical,
     ragScore: input.ragClinical?.score,
     feedback: input.ragClinical?.feedback,
+    sourceTitles: input.ragSourceTitles,
     frozen: input.clinicalKiller || clinical === 0,
   });
   clinical = pushStep(
@@ -173,9 +211,19 @@ export function composeHybridPillarScores(input: HybridScoreInput): {
     clinical + clinicalAdj,
     "rag_adj",
     clinicalAdj === 0
-      ? "Nessun aggiustamento: manca una citazione, oppure un killer blocca il rialzo."
+      ? "Nessun aggiustamento: manca la citazione di un documento recuperato, oppure un killer blocca il rialzo."
       : `Aggiustamento citato ${clinicalAdj > 0 ? "+" : ""}${clinicalAdj} (limite ±5).`,
   );
+  if (input.contraindicatedDrugs.length > 0 && !input.clinicalKiller) {
+    clinical = pushStep(
+      clinicalSteps,
+      "Farmaci controindicati",
+      clinical,
+      clinical - input.contraindicatedDrugs.length * CONTRAINDICATED_CLINICAL_PENALTY,
+      "penalty",
+      `−${CONTRAINDICATED_CLINICAL_PENALTY} sull'intera clinica per ciascuno: ${input.contraindicatedDrugs.join(", ")}.`,
+    );
+  }
   if (input.timeMalusFraction > 0) {
     clinical = pushStep(
       clinicalSteps,
@@ -197,6 +245,36 @@ export function composeHybridPillarScores(input: HybridScoreInput): {
       `−${DIAGNOSIS_ATTEMPT_PENALTY_POINTS} per ciascuno dei ${input.failedDiagnosisAttempts} tentativi errati.`,
     );
   }
+  if (input.diagnosisLevel === "PARTIAL_SYNDROMIC") {
+    clinical = pushStep(
+      clinicalSteps,
+      "Diagnosi non specifica",
+      clinical,
+      clinical - PARTIAL_DIAGNOSIS_PENALTY,
+      "penalty",
+      `Inquadramento sindromico corretto, diagnosi specifica assente: −${PARTIAL_DIAGNOSIS_PENALTY}.`,
+    );
+  }
+  if (input.anamnesisCap != null && clinical > input.anamnesisCap) {
+    clinical = pushStep(
+      clinicalSteps,
+      "Tetto anamnesi",
+      clinical,
+      input.anamnesisCap,
+      "cap",
+      `Meno del 20% dei punti chiave dell'anamnesi: clinica non oltre ${input.anamnesisCap}/100.`,
+    );
+  }
+  if (input.diagnosisLevel === "WRONG_OR_EMPTY" && clinical > WRONG_DIAGNOSIS_CLINICAL_CAP) {
+    clinical = pushStep(
+      clinicalSteps,
+      "Sbarramento diagnosi",
+      clinical,
+      WRONG_DIAGNOSIS_CLINICAL_CAP,
+      "cap",
+      `Diagnosi finale errata o assente: clinica non oltre ${WRONG_DIAGNOSIS_CLINICAL_CAP}/100 e voto finale sotto 18/30.`,
+    );
+  }
   if (input.clinicalKiller) {
     clinical = pushStep(
       clinicalSteps,
@@ -204,53 +282,48 @@ export function composeHybridPillarScores(input: HybridScoreInput): {
       clinical,
       0,
       "cap",
-      "Allergia fatale o danno iatrogeno di Classe III: voto clinico 0.",
+      "Allergia violata o danno iatrogeno grave: voto clinico 0.",
     );
   }
 
   const legalSteps: WaterfallStep[] = [];
-  let legal = pushStep(
-    legalSteps,
-    "Audit CTU",
-    0,
-    input.legalBase,
-    "base",
-    "Punteggio graduato dell'audit medico-legale, ancorato ai fatti registrati sul server.",
-  );
+  let legal = pushStep(legalSteps, "Punteggio di partenza", 0, 100, "base", "Si parte da 100 e si tolgono solo fatti accertati sul server.");
+  for (const finding of input.legalBase.findings) {
+    legal = pushStep(legalSteps, finding.label, legal, legal - finding.penalty, "penalty", finding.detail);
+  }
+  if (!input.legalBase.findings.some((finding) => finding.id === "consent" || finding.id === "hiv")) {
+    legal = pushStep(legalSteps, "Consenso informato", legal, legal, "bonus", input.consentNote);
+  }
+  const legalAudit = boundedLegalAdjustment(legal, input.legalAuditScore);
   legal = pushStep(
     legalSteps,
-    "Consenso informato",
+    "Audit CTU",
     legal,
-    legal,
-    input.informedConsent ? "bonus" : "penalty",
-    input.informedConsent
-      ? "Consenso registrato: penalità di consenso azzerata."
-      : "Consenso non registrato: la penalità resta dentro l'audit CTU.",
+    legal + legalAudit,
+    "blend",
+    input.legalAuditScore == null
+      ? "Perizia non disponibile: nessun aggiustamento."
+      : `Perizia ${Math.round(input.legalAuditScore)}/100: sposta la base di ${legalAudit > 0 ? "+" : ""}${legalAudit} (limite ±15, senza attraversare la soglia di ${PILLAR_INSUFFICIENCY_THRESHOLD}).`,
   );
-  if (!input.dischargeValid) {
-    legal = pushStep(
-      legalSteps,
-      "Diario di dimissione",
-      legal,
-      legal - DISCHARGE_MALUS,
-      "penalty",
-      "Diario assente o più corto di 15 caratteri.",
-    );
-  }
   const legalRag = boundedRagAdjustment({
     deterministic: legal,
     ragScore: input.ragLegal?.score,
     feedback: input.ragLegal?.feedback,
+    sourceTitles: input.ragSourceTitles,
     frozen: input.legalSevereCap && legal === 0,
   });
+  const legalWithRag =
+    legal >= PILLAR_INSUFFICIENCY_THRESHOLD
+      ? Math.max(PILLAR_INSUFFICIENCY_THRESHOLD, legal + legalRag)
+      : Math.min(PILLAR_INSUFFICIENCY_THRESHOLD - 1, legal + legalRag);
   legal = pushStep(
     legalSteps,
     "Verifica linee guida",
     legal,
-    legal + legalRag,
+    legalWithRag,
     "rag_adj",
     legalRag === 0
-      ? "Nessun aggiustamento senza citazione concreta."
+      ? "Nessun aggiustamento senza la citazione di un documento recuperato."
       : `Aggiustamento citato ${legalRag > 0 ? "+" : ""}${legalRag} (limite ±5).`,
   );
   if (input.legalSevereCap) {
@@ -312,6 +385,17 @@ export function composeHybridPillarScores(input: HybridScoreInput): {
     "base",
     "Punteggio relazionale composito, già con i tetti per empatia formulaica o OPTION non elicitata.",
   );
+  if (input.nonVerbal && input.nonVerbal.careDelivered && !input.nonVerbal.hostile) {
+    empathy = pushStep(
+      empathySteps,
+      "Paziente che non può parlare",
+      empathy,
+      Math.max(empathy, NON_VERBAL_NEUTRAL_EMPATHY),
+      "bonus",
+      `${input.nonVerbal.reason} Il dialogo mancato non è una colpa: valore neutro ${NON_VERBAL_NEUTRAL_EMPATHY}/100.`,
+    );
+    return finish();
+  }
   const stress = communicationStressPenalty(input.finalStress);
   empathy = pushStep(
     empathySteps,
@@ -342,17 +426,20 @@ export function composeHybridPillarScores(input: HybridScoreInput): {
     );
   }
 
-  const scores: DimensionScores = { clinical, legal, exams, economy, empathy };
-  return {
-    scores,
-    waterfall: {
-      clinical: clinicalSteps,
-      legal: legalSteps,
-      exams: examSteps,
-      economy: economySteps,
-      empathy: empathySteps,
-    },
-  };
+  return finish();
+
+  function finish(): { scores: DimensionScores; waterfall: ScoreWaterfall } {
+    return {
+      scores: { clinical, legal, exams, economy, empathy },
+      waterfall: {
+        clinical: clinicalSteps,
+        legal: legalSteps,
+        exams: examSteps,
+        economy: economySteps,
+        empathy: empathySteps,
+      },
+    };
+  }
 }
 
 /** After killer switch and the non-compensatory cap, the last step equals the saved score. */
@@ -396,14 +483,6 @@ export function waterfallFinals(waterfall: ScoreWaterfall): DimensionScores {
     economy: read("economy"),
     empathy: read("empathy"),
   };
-}
-
-export function contributionsMatchTotal(scores: DimensionScores): {
-  total: number;
-  sum: number;
-} {
-  const total = computeTotalScoreTrentesimi(scores);
-  return { total, sum: total };
 }
 
 export function buildGuidelineEvidence(rag: {

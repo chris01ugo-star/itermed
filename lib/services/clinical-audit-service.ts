@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { generateObject } from "ai";
+import { runAuditCall } from "@/lib/ai/audit-call";
 import { MODEL_GPT_61_SOL, openAIObjectCall } from "@/lib/ai/models";
 import { asOpenAIStrictSchema } from "@/lib/ai/strict-schema";
 
@@ -61,6 +62,8 @@ REGOLE TASSATIVE:
 1. NON INVENTARE CRITERI CLINICI O LINEE GUIDA: CONFRONTA UNICAMENTE L'OPERATO DELL'UTENTE CON IL GOLD PATH E I PROTOCOLLI INVIATI.
 2. SE L'UTENTE HA ESEGUITO AZIONI CONTROINDICATE (CLASS III O IATROGENIC CRITICAL), SEGNALALE NELL'ARRAY 'contraindicatedOrIatrogenicActions' E IMPOSTA OVERALLVERDICT="CRITICAL_CLINICAL_ERROR".
 3. VERIFICA SE LA DIAGNOSI FINALE DELL'UTENTE COINCIDE SOSTANZIALMENTE CON LA DIAGNOSI DEL GOLD PATH.
+3-bis. SE LA TRACCIA RIPORTA UN "VERDETTO SULLA DIAGNOSI", È GIÀ ACCERTATO DAL SERVER: USALO E NON CONTRADDIRLO. EXACT_OR_SYNONYM = CORRETTA; PARTIAL_SYNDROMIC = CORRETTA MA POCO SPECIFICA; WRONG_OR_EMPTY = ERRATA O ASSENTE.
+3-ter. SE IL PAZIENTE È IN ARRESTO, INCOSCIENTE O NON PUÒ PARLARE, NON CONTESTARE L'ANAMNESI O IL COLLOQUIO MANCANTI: VALUTA LE MANOVRE E I FARMACI.
 4. INDICA CON PRECISIONE OGNI AZIONE FONDAMENTALE OMESSA ED OGNI AZIONE CORRETTA ESEGUITA.
 5. COMPILA executiveSummary CON 2-3 FRASI CHE SPIEGANO ERRORI GRAVI, OMISSIONI E ADERENZA AL GOLD PATH. NON LIMITARTI A RIPETERE clinicalAccuracyScore.
 CALCOLO DEL PUNTEGGIO CLINICO (Parti da 100):
@@ -173,13 +176,16 @@ ${simulationTrace || "Traccia clinica non disponibile."}
 <<<END_SIMULATION_TRACE>>>
 `;
 
-  const { object } = await generateObject({
-    ...openAIObjectCall(MODEL_GPT_61_SOL),
-    maxRetries: 3,
-    system: CLINICAL_AUDIT_SYSTEM_PROMPT,
-    prompt: userPrompt,
-    schema: asOpenAIStrictSchema(ClinicalAuditResultSchema),
-  });
+  const { object } = await runAuditCall("clinical", (abortSignal) =>
+    generateObject({
+      ...openAIObjectCall(MODEL_GPT_61_SOL),
+      maxRetries: 0,
+      abortSignal,
+      system: CLINICAL_AUDIT_SYSTEM_PROMPT,
+      prompt: userPrompt,
+      schema: asOpenAIStrictSchema(ClinicalAuditResultSchema),
+    }),
+  );
 
   return object;
 }

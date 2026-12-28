@@ -2,7 +2,7 @@ import { userCanPlayCase } from "@/lib/access";
 import { createLogger, type Logger } from "@/lib/logger";
 import { prisma } from "@/lib/prisma";
 import { evaluationService } from "@/lib/services/evaluation-service";
-import type { AnalyticalEvaluation, EvaluationResult } from "@/lib/services/evaluation-service";
+import type { EvaluationResult } from "@/lib/services/evaluation-service";
 import { ragService } from "@/lib/services/rag-service";
 import {
   canonicalSpecialtyName,
@@ -13,25 +13,25 @@ import {
 import { getExamValuesCatalog } from "@/lib/exam-values-service";
 import {
   extractMandatoryFirstLevelExams,
-  fatalErrorsIncludeInvalidReport,
-  INVALID_CLINICAL_REPORT,
-  normalizeExamSlug,
   resolveExamBudgetEuro,
   resolveExamCostsFromCatalog,
-  communicationStressPenalty,
   writtenReportForEvaluation,
-  type BlockingFail,
-  type DimensionScores,
 } from "@/lib/services/evaluation-scoring";
-import {
-  applyKillerSwitch,
-  computeFinalTrentesimiWithKillerSwitch,
-  detectFatalErrors,
-  type KillerSwitchCaseContext,
-} from "@/lib/services/evaluation-killer-switch";
-import { detectAllergyFatalPrescriptions } from "@/lib/services/evaluation-allergies";
 import { buildExecutedActionIds } from "@/lib/services/evaluation-clinical-esc";
-import type { FatalError } from "@/lib/services/evaluation-report-types";
+import { PHYSICAL_EXAM_ACTION_IDS, examIdSatisfies, isPerformableAction } from "@/lib/exam-aliases";
+import { resolveCommunicationProfile } from "@/lib/services/case-communication-profile";
+import {
+  resolveExpectedDiagnosis,
+  verifyFinalDiagnosis,
+  type DiagnosisVerdict,
+} from "@/lib/services/diagnosis-check-service";
+import { CONSENT_ACTION_IDS, assessInformedConsent } from "@/lib/services/informed-consent-policy";
+import {
+  KILLER_SWITCH_CAP,
+  buildActionTimings,
+  gradeSimulation,
+  type CriticalPillar,
+} from "@/lib/services/simulation-grading";
 import {
   buildSessionReportData,
   type ClinicalCaseSnapshot,
@@ -39,7 +39,7 @@ import {
 import type { ChatMessage, ExamPayload } from "@/lib/services/evaluation-service";
 import { formatGeneratedReportsForAudit } from "@/lib/simulator/exam-report";
 import { buildEmpathyNeuroCoaching, mergeEmpathyCoaching } from "@/lib/services/empathy-neuro-rubric";
-import { runLegalAudit, createLegalAuditTechnicalFallback, resolveReferenceGuidelines, summarizeLegalCoaching, withInformedConsentAction, type LegalAuditResult } from "@/lib/services/legal-audit-service";
+import { isLegalAuditTechnicalFailure, legalVerdictForScore, runLegalAudit, createLegalAuditTechnicalFallback, resolveReferenceGuidelines, summarizeLegalCoaching, withInformedConsentAction, type LegalAuditResult } from "@/lib/services/legal-audit-service";
 import {
   runEconomicAudit,
   type EconomicAuditResult,
@@ -51,6 +51,7 @@ import {
 import {
   extractDoctorIntents,
   runRelationalAudit,
+  verdictFromScore,
   type RelationalAuditResult,
 } from "@/lib/services/relational-audit-service";
 import type { GuidelineChunk } from "@/lib/services/rag-service";
@@ -81,13 +82,7 @@ import { estimateAgeFromTitle, patientDisplayName } from "@/lib/prassi/demo-vita
 import { resolveCaseStressProfile } from "@/lib/simulator/patient-stress-engine";
 import { persistLaboratoryWorkbenchReportIfReady } from "@/lib/simulator/laboratory-evaluator";
 import { loadStoredLabBlueprint } from "@/lib/simulator/load-lab-flow";
-import {
-  buildGuidelineEvidence,
-  composeHybridPillarScores,
-  physicalExamAdjustment,
-  stampWaterfallFinals,
-  undoPostBlendPenalties,
-} from "@/lib/services/hybrid-pillar-scoring";
+import { buildGuidelineEvidence, stampWaterfallFinals } from "@/lib/services/hybrid-pillar-scoring";
 import {
   buildClinicalMatrix,
   buildUnifiedSimulationTrace,
@@ -144,6 +139,8 @@ async function safeRunLegalAudit(params: {
   legalChunks: ReturnType<typeof mapLegalChunksForAudit>;
   referenceGuidelines?: string[];
   caseNotes?: string | null;
+  patientCondition?: string | null;
+  verifiedFacts?: string | null;
   log: Logger;
 }): Promise<LegalAuditResult> {
   try {
@@ -152,6 +149,8 @@ async function safeRunLegalAudit(params: {
       legalChunks: params.legalChunks,
       referenceGuidelines: params.referenceGuidelines,
       caseNotes: params.caseNotes,
+      patientCondition: params.patientCondition,
+      verifiedFacts: params.verifiedFacts,
     });
   } catch (error) {
     params.log.warn("Legal audit LLM failed — persisting NOT_EVALUABLE technical fallback", {
@@ -231,15 +230,8 @@ function buildRequestedExamsForAudit(params: {
     });
   }
 
-  const goldIdSet = new Set(goldPathExams.map((g) => g.id));
-  const goldSlugSet = new Set(goldPathExams.map((g) => normalizeExamSlug(g.id)));
-
   return [...byId.values()].map((exam) => {
-    const slug = normalizeExamSlug(exam.id);
-    const isGoldPath =
-      goldIdSet.has(exam.id) ||
-      goldSlugSet.has(slug) ||
-      [...goldSlugSet].some((g) => slug.includes(g) || g.includes(slug));
+    const isGoldPath = goldPathExams.some((gold) => examIdSatisfies(exam.id, gold.id));
     return {
       id: exam.id,
       name: exam.name || EXAM_NAME_BY_ID.get(exam.id) || exam.id,
@@ -312,11 +304,10 @@ function buildClinicalAuditInputs(params: {
   registeredCase: ClinicalCase | undefined;
   goldStandardPath: string[];
   finalDiagnosis?: string;
-  reportText?: string;
+  expectedDiagnosis: string;
   executedActionIds: string[];
   requestedExamIds: string[];
   exams: ExamPayload[];
-  prismaCorrectSolution?: string | null;
 }): {
   userDiagnosis?: string;
   goldDiagnosis: string;
@@ -334,22 +325,17 @@ function buildClinicalAuditInputs(params: {
     registeredCase,
     goldStandardPath,
     finalDiagnosis,
-    reportText,
+    expectedDiagnosis,
     executedActionIds,
     requestedExamIds,
     exams,
-    prismaCorrectSolution,
   } = params;
 
-  const userDiagnosis =
-    finalDiagnosis?.trim() ||
-    reportText?.trim().slice(0, 500) ||
-    undefined;
+  // Il referto non sostituisce la diagnosi: se manca, resta assente.
+  const userDiagnosis = finalDiagnosis?.trim() || undefined;
 
   const goldDiagnosis =
-    registeredCase?.diagnosis?.trim() ||
-    registeredCase?.correctSolution?.trim() ||
-    prismaCorrectSolution?.trim() ||
+    expectedDiagnosis ||
     (goldStandardPath.length > 0 ? goldStandardPath.join(" → ") : "Diagnosi gold non disponibile");
 
   const path =
@@ -419,9 +405,9 @@ async function safeRunClinicalAudit(params: {
   clinicalGuidelineChunks: Array<{ title: string; text: string }>;
   simulationTrace?: string;
   log: Logger;
-}): Promise<ClinicalAuditResult> {
+}): Promise<{ result: ClinicalAuditResult; failed: boolean }> {
   try {
-    return await runClinicalAudit({
+    const result = await runClinicalAudit({
       userDiagnosis: params.userDiagnosis,
       goldDiagnosis: params.goldDiagnosis,
       goldStandardPath: params.goldStandardPath,
@@ -432,11 +418,12 @@ async function safeRunClinicalAudit(params: {
       clinicalGuidelineChunks: params.clinicalGuidelineChunks,
       simulationTrace: params.simulationTrace,
     });
+    return { result, failed: false };
   } catch (error) {
     params.log.warn("Clinical audit LLM failed — persisting NOT_EVALUABLE fallback", {
       error: error instanceof Error ? error.message : String(error),
     });
-    return {
+    const result: ClinicalAuditResult = {
       status: "NOT_EVALUABLE",
       overallVerdict: "CRITICAL_CLINICAL_ERROR",
       clinicalAccuracyScore: 0,
@@ -459,6 +446,7 @@ async function safeRunClinicalAudit(params: {
         delayNotes: ["Audit clinico non disponibile per errore di sistema."],
       },
     };
+    return { result, failed: true };
   }
 }
 
@@ -579,129 +567,6 @@ export type SimulationReportJobInput = {
   /** Clinical case presentation JSON sent by the client. */
   caseData?: ReportCaseData;
 };
-
-/** Clinical fail ceiling on the trentesimi scale (&lt; 18/30). */
-const KILLER_SWITCH_CAP = 17.9;
-
-/**
- * Narrows EvaluationResult to the analytical checklist shape expected by detectFatalErrors.
- * Graceful fallbacks for partial / missing arrays from a soft AI response.
- */
-function toAnalyticalSnapshot(evaluation: EvaluationResult): AnalyticalEvaluation {
-  return {
-    criticalActions: Array.isArray(evaluation.criticalActions) ? evaluation.criticalActions : [],
-    inappropriateActions: Array.isArray(evaluation.inappropriateActions)
-      ? evaluation.inappropriateActions
-      : [],
-    empathyChecklist: Array.isArray(evaluation.empathyChecklist)
-      ? evaluation.empathyChecklist
-      : [],
-    feedback: evaluation.feedback,
-    evidence: evaluation.evidence ?? { legalSources: [], protocolSources: [] },
-    clinicalDeltaTable: Array.isArray(evaluation.clinicalDeltaTable)
-      ? evaluation.clinicalDeltaTable
-      : [],
-    economicAnalysis: evaluation.economicAnalysis,
-    coachingFeedback: evaluation.coachingFeedback,
-    neurologicalRedFlagDetected: Boolean(evaluation.neurologicalRedFlagDetected),
-    fatalErrors: Array.isArray(evaluation.fatalErrors) ? evaluation.fatalErrors : [],
-  };
-}
-
-function sanitizeDimensionScores(
-  scores: EvaluationResult["scores"] | null | undefined,
-): DimensionScores {
-  const clamp = (n: unknown): number => {
-    const value = typeof n === "number" ? n : Number(n);
-    if (!Number.isFinite(value)) return 0;
-    return Math.max(0, Math.min(100, value));
-  };
-  return {
-    clinical: clamp(scores?.clinical),
-    legal: clamp(scores?.legal),
-    exams: clamp(scores?.exams),
-    economy: clamp(scores?.economy),
-    empathy: clamp(scores?.empathy),
-  };
-}
-
-/**
- * Applies Killer-Switch on the 0–30 trentesimi scale.
- * Guarantees finalTotal ≤ 17.9 whenever any fatal error is present.
- */
-function applyKillerSwitchToEvaluation(
-  evaluation: EvaluationResult,
-  caseContext?: KillerSwitchCaseContext | null,
-): {
-  fatalErrors: FatalError[];
-  rawTotalTrentesimi: number;
-  finalTotalTrentesimi: number;
-  killerSwitchApplied: boolean;
-  scoresForPersist: DimensionScores;
-} {
-  const analytical = toAnalyticalSnapshot(evaluation);
-  let fatalErrors: FatalError[] = [];
-  try {
-    fatalErrors = detectFatalErrors(analytical, caseContext);
-  } catch {
-    // Never abort the job on detector failure — treat as no fatal errors.
-    fatalErrors = [];
-  }
-
-  // ESC Class III iatrogenic critical from deterministic clinical matrix.
-  // Le reazioni allergiche usano già la dicitura completa nel nome evento.
-  const clinical = evaluation.scoreBreakdown?.clinical;
-  if (clinical?.iatrogenicCritical) {
-    for (const ev of clinical.iatrogenicEvents ?? []) {
-      const allergySentence = ev.name.startsWith("Reazione allergica iatrogena grave");
-      fatalErrors.push({
-        description: allergySentence ? ev.name : `Danno Iatrogeno Critico (Classe III): ${ev.name}`,
-        rationale: ev.rationale,
-      });
-    }
-    if ((clinical.iatrogenicEvents?.length ?? 0) === 0) {
-      fatalErrors.push({
-        description: "Danno Iatrogeno Critico — intervento di Classe III ESC/AHA",
-        rationale:
-          clinical.qualitativeLabel ||
-          "Esecuzione di azione controindicata (Classe III) rilevata nel registro esecutivo.",
-      });
-    }
-  }
-
-  for (const examKiller of evaluation.scoreBreakdown?.exams?.killerSwitchExams ?? []) {
-    if (fatalErrors.some((error) => error.description === examKiller.description)) continue;
-    fatalErrors.push(examKiller);
-  }
-
-  const allergyHits = detectAllergyFatalPrescriptions({
-    baselineExamFindings: caseContext?.baselineExamFindings,
-    prescriptions: caseContext?.prescribedMedications,
-  });
-  for (const hit of allergyHits) {
-    if (fatalErrors.some((error) => error.description === hit.description)) continue;
-    fatalErrors.push({ description: hit.description, rationale: hit.rationale });
-  }
-
-  const safeScores = sanitizeDimensionScores(evaluation.scores);
-  if (allergyHits.length > 0 || fatalErrors.some((error) => error.description.startsWith("Reazione allergica iatrogena grave"))) {
-    safeScores.clinical = 0;
-  }
-  const { rawTotal, finalTotal, killerSwitchApplied, scoresForPersist } =
-    computeFinalTrentesimiWithKillerSwitch(safeScores, fatalErrors);
-
-  // Hard ceiling via applyKillerSwitch — never exceeds 17.9/30 when fatal errors exist.
-  const cappedFinal = applyKillerSwitch(finalTotal, fatalErrors);
-
-  return {
-    fatalErrors,
-    rawTotalTrentesimi: rawTotal,
-    finalTotalTrentesimi: cappedFinal,
-    // Cap-only: applied whenever fatals exist (partials stay authentic in scoresForPersist).
-    killerSwitchApplied: killerSwitchApplied || cappedFinal < rawTotal,
-    scoresForPersist,
-  };
-}
 
 /** A PROCESSING row with no progress write for this long may be claimed again. */
 export const REPORT_PROCESSING_STALE_MS = 4 * 60 * 1000;
@@ -912,6 +777,8 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       createdAt: Date;
       failedDiagnosisAttempts: number;
       patientStress: number;
+      currentTargetCondition: string | null;
+      variantSolution: string | null;
     } | null = null;
     let sessionRequestedExamIds = asStringArray(input.requestedExamIds);
     let sessionPrescriptions: SessionPrescription[] = [];
@@ -934,6 +801,8 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
             failedDiagnosisAttempts: true,
             patientStress: true,
             examOverrides: true,
+            currentTargetCondition: true,
+            variantSolution: true,
           },
         });
         sessionClock = liveSession;
@@ -975,19 +844,29 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
     }
 
     const physicalExamIds = (input.physicalExams ?? []).map((exam) => exam.id).filter(Boolean);
-    const executedActionIds = buildExecutedActionIds({
+    const clientActionIds = buildExecutedActionIds({
       executedActionIds: [...asStringArray(input.executedActionIds), ...physicalExamIds],
       requestedExamIds: sessionRequestedExamIds,
       exams: Array.isArray(input.exams) ? input.exams : [],
     });
-    const consentCollected =
-      sessionMilestones.some((milestone) => milestone.milestoneKey === "consenso_informato") ||
-      executedActionIds.some((id) => id === "informed_consent" || id === "consenso-informato");
-    if (consentCollected) {
-      for (const id of ["informed_consent", "consenso-informato"]) {
-        if (!executedActionIds.includes(id)) executedActionIds.push(id);
-      }
-    }
+    const executedActionIds = clientActionIds.filter(
+      (id) => !CONSENT_ACTION_IDS.some((consentId) => examIdSatisfies(id, consentId)),
+    );
+    const communication = resolveCommunicationProfile({
+      title: registeredCase?.title ?? clinicalCase?.title,
+      patientPrompt: registeredCase?.patientPrompt,
+      description: registeredCase?.description ?? clinicalCase?.description,
+      condition: registeredCase?.condition,
+      baselineExamFindings: registeredCase?.baselineExamFindings ?? clinicalCase?.baselineExamFindings,
+    });
+    const consent = assessInformedConsent({
+      milestones: sessionMilestones,
+      executedExamIds: executedActionIds,
+      communication,
+    });
+    // Conta solo il modulo registrato sul server, e solo se firmato prima della procedura.
+    const consentCollected = consent.status === "VALID";
+    if (consentCollected) executedActionIds.push(...CONSENT_ACTION_IDS);
 
     const milestoneHelp = parseHelpTelemetryFromMilestones(sessionMilestones);
     const helpRequestCount = Math.max(
@@ -1019,6 +898,32 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
               Math.round((completedAt.getTime() - liveSession.createdAt.getTime()) / 60_000),
             )
           : null;
+
+    const expectedDiagnosis = resolveExpectedDiagnosis({
+      currentTargetCondition: liveSession?.currentTargetCondition,
+      variantSolution: liveSession?.variantSolution,
+      registryDiagnosis: registeredCase?.diagnosis,
+      registryCondition: registeredCase?.condition,
+      correctSolution: registeredCase?.correctSolution ?? clinicalCase?.correctSolution,
+    });
+    const failedPillars: CriticalPillar[] = [];
+    let diagnosisVerdict: DiagnosisVerdict | null = null;
+    try {
+      diagnosisVerdict = await verifyFinalDiagnosis({
+        sessionId: input.liveSessionId ?? null,
+        diagnosisText: input.finalDiagnosis ?? "",
+        expectedDiagnosis,
+        caseTitle: registeredCase?.title ?? clinicalCase?.title,
+        caseDescription: registeredCase?.description ?? clinicalCase?.description,
+        countAttempt: false,
+      });
+      log.info("Diagnosis verdict", { level: diagnosisVerdict.level, method: diagnosisVerdict.method });
+    } catch (error) {
+      failedPillars.push("diagnosis");
+      log.error("Diagnosis verification failed after retries", {
+        error: error instanceof Error ? error.message : String(error),
+      });
+    }
 
     const writtenReport = writtenReportForEvaluation(input.normalizedReportText);
     if (writtenReport.invalid) {
@@ -1090,11 +995,10 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       registeredCase,
       goldStandardPath,
       finalDiagnosis: input.finalDiagnosis,
-      reportText: input.normalizedReportText,
+      expectedDiagnosis: expectedDiagnosis.expected,
       executedActionIds,
       requestedExamIds: sessionRequestedExamIds,
       exams: Array.isArray(input.exams) ? input.exams : [],
-      prismaCorrectSolution: clinicalCase?.correctSolution,
     });
     const clientChat = Array.isArray(input.evaluationChatHistory)
       ? input.evaluationChatHistory.filter(
@@ -1112,10 +1016,11 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
             id: exam.id,
             label: exam.name,
           }));
+    // Passi senza un comando nel simulatore non sono omissioni del medico.
     const indicatedExamIds = [
       ...(registeredCase?.mandatoryExams ?? []).map((exam) => exam.examId),
       ...goldStandardPath,
-    ];
+    ].filter(isPerformableAction);
     const inappropriateExamIds = (registeredCase?.inappropriateExams ?? []).map((exam) => exam.examId);
     const fatalExamIds = (registeredCase?.inappropriateExams ?? [])
       .filter((exam) => exam.iatrogenicCritical)
@@ -1131,11 +1036,13 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       fatalExamIds,
       prescriptions: sessionPrescriptions,
       informedConsent: consentCollected,
-      consentEvidence: consentCollected ? "Consenso presente nel registro di sessione." : "",
+      consentStatus: consent.status,
+      consentEvidence: consent.rationale,
       dischargeNote: sessionClinicalSummary || (input.liveSessionId ? "" : input.normalizedReportText),
       diagnosisEntered: input.finalDiagnosis,
       failedDiagnosisAttempts: liveSession?.failedDiagnosisAttempts ?? 0,
-      correctSolution: clinicalCase?.correctSolution ?? registeredCase?.correctSolution,
+      diagnosisVerdict,
+      patientCondition: communication.reason,
       elapsedMinutes: simulationElapsedMinutes,
       timeLimitMinutes: registeredCase?.timeLimitMinutes,
       initialStress: null,
@@ -1143,6 +1050,13 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       stressTimeline: sessionStressTimeline,
     });
     const simulationTraceText = formatUnifiedTraceForPrompt(unifiedTrace);
+    // Il valutatore documentale riceve già la chat: qui solo i fatti.
+    const simulationFactsText = formatUnifiedTraceForPrompt(unifiedTrace, { includeTranscript: false });
+    const actionTimings = buildActionTimings({
+      milestones: sessionMilestones,
+      startedAt: liveSession?.createdAt ?? null,
+      elapsedMinutes: simulationElapsedMinutes,
+    });
     const traceCase: ReportCaseData = {
       id: input.caseData?.id || input.caseId,
       title: input.caseData?.title || clinicalCase?.title || registeredCase?.title,
@@ -1205,7 +1119,7 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       evaluation,
       legalAuditResult,
       economicAuditResult,
-      clinicalAuditResult,
+      clinicalAudit,
       ragPillars,
     ] = await Promise.all([
       classifiedIntentsPromise,
@@ -1240,6 +1154,8 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
           timeLimitMinutes: registeredCase?.timeLimitMinutes,
           failedDiagnosisAttempts: liveSession?.failedDiagnosisAttempts ?? 0,
           finalPatientStress: liveSession?.patientStress ?? null,
+          actionTimings,
+          canGiveHistory: communication.canGiveHistory,
         })
         .then((result) => {
           noteBranch("Valutazione analitica completata...");
@@ -1250,6 +1166,8 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
         legalChunks: legalChunksForAudit,
         referenceGuidelines,
         caseNotes: caseLegalNotes,
+        patientCondition: communication.reason,
+        verifiedFacts: simulationFactsText,
         log,
       }).then((result) => {
         noteBranch("Audit medico-legale completato...");
@@ -1291,7 +1209,7 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
         chatHistory: traceChat,
         exams: Array.isArray(input.exams) ? input.exams : [],
         reportText: input.normalizedReportText,
-        simulationTrace: simulationTraceText,
+        simulationTrace: simulationFactsText,
         guidelines,
         specialty: traceCase.specialty,
         caseId: traceCase.id,
@@ -1315,59 +1233,15 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       ragDurationMs,
     });
 
-    // --- Killer-Switch (deterministic, post-AI) ---
-    const {
-      fatalErrors,
-      rawTotalTrentesimi: rawTotalInitial,
-      finalTotalTrentesimi: finalTotalInitial,
-      killerSwitchApplied: killerAppliedInitial,
-      scoresForPersist,
-    } = applyKillerSwitchToEvaluation(evaluation, {
-      mandatoryExams: registeredCase?.mandatoryExams,
-      inappropriateExams: registeredCase?.inappropriateExams,
-      executedActionIds,
-      baselineExamFindings:
-        registeredCase?.baselineExamFindings ?? clinicalCase?.baselineExamFindings,
-      prescribedMedications: sessionPrescriptions,
-      narrativeText: [
-        ...chatHistoryForAudit.map((turn) => turn.content),
-        input.normalizedReportText ?? "",
-        ...executedActionIds,
-      ].join("\n"),
-    });
-
-    if (
-      writtenReport.invalid &&
-      !fatalErrorsIncludeInvalidReport(fatalErrors)
-    ) {
-      fatalErrors.push({
-        description: INVALID_CLINICAL_REPORT,
-        rationale:
-          writtenReport.reason ??
-          "Referto clinico assente, ripetuto o invalido. Validità clinica azzerata.",
-      });
-    }
-
-    let scoresForGrade = sanitizeDimensionScores(scoresForPersist);
-    let finalTotalTrentesimi = Number.isFinite(finalTotalInitial) ? finalTotalInitial : 0;
-    let totalScore = finalTotalTrentesimi;
-    let rawTotalTrentesimi = Number.isFinite(rawTotalInitial) ? rawTotalInitial : 0;
-    let killerSwitchApplied = killerAppliedInitial;
-
-    log.info("Killer-Switch evaluation", {
-      fatalErrorCount: fatalErrors.length,
-      killerSwitchApplied,
-      rawTotalTrentesimi,
-      finalTotalTrentesimi,
-      cap: KILLER_SWITCH_CAP,
-    });
+    const clinicalAuditResult = clinicalAudit.result;
+    // Solo un errore tecnico rende il report parziale. Una sessione vuota ha un voto, e non è sufficiente.
+    if (clinicalAudit.failed) failedPillars.push("clinical");
+    if (isLegalAuditTechnicalFailure(legalAuditResult)) failedPillars.push("legal");
+    const legalEvaluated =
+      legalAuditResult.status === "EVALUATED" && legalAuditResult.overallVerdict !== "NOT_EVALUABLE";
 
     const legalChunks = legalChunksForAudit;
-
-    let evaluationForPersist: EvaluationResult = {
-      ...evaluation,
-      scores: scoresForGrade,
-    };
+    let evaluationForPersist: EvaluationResult = evaluation;
 
     log.info("Legal audit completed", {
       status: legalAuditResult.status,
@@ -1456,9 +1330,7 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       where: { id: input.reportId },
       data: {
         progress: 96,
-        progressMessage: killerSwitchApplied
-          ? "Applicazione Killer-Switch clinico..."
-          : "Finalizzazione punteggi...",
+        progressMessage: "Finalizzazione punteggi...",
       },
     });
 
@@ -1472,60 +1344,49 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
           : null,
       goldStandardPath,
     });
-    const clinicalBreakdown = evaluation.scoreBreakdown?.clinical;
-    const clinicalKiller =
-      Boolean(clinicalBreakdown?.iatrogenicCritical) ||
-      fatalErrors.some((error) => /allerg|iatrogen/i.test(error.description ?? ""));
-    const legalSevereCap =
-      clinicalKiller ||
-      fatalErrors.some((error) => /omiss|salvavita/i.test(`${error.description ?? ""} ${error.rationale ?? ""}`));
-    const timeFraction = clinicalBreakdown?.timeMalusFraction ?? 0;
-    const failedAttempts = clinicalBreakdown?.failedDiagnosisCount ?? liveSession?.failedDiagnosisAttempts ?? 0;
-    const matrixClinical = clinicalKiller
-      ? evaluation.scores.clinical
-      : undoPostBlendPenalties(evaluation.scores.clinical, timeFraction, failedAttempts);
-    const legalEvaluated =
-      legalAuditResult.status === "EVALUATED" && legalAuditResult.overallVerdict !== "NOT_EVALUABLE";
-    const legalBase = legalEvaluated
-      ? Math.max(0, Math.min(100, legalAuditResult.complianceScore))
-      : 0;
-    const stressInfo = communicationStressPenalty(liveSession?.patientStress ?? null);
-    const empathyComposite =
-      relationalAuditResult.status === "EVALUATED"
-        ? relationalAuditResult.careEmpathyScore
-        : Math.min(100, evaluation.scores.empathy + stressInfo.stressPenalty);
-    const hybrid = composeHybridPillarScores({
-      matrixClinical,
-      clinicalAuditScore: clinicalAuditResult.clinicalAccuracyScore,
-      clinicalAuditEvaluable: clinicalAuditResult.status === "EVALUATED",
-      timeMalusFraction: timeFraction,
-      failedDiagnosisAttempts: failedAttempts,
-      clinicalKiller,
-      legalBase,
-      informedConsent: consentCollected,
-      dischargeValid: unifiedTrace.dischargeNote.valid,
-      legalSevereCap,
-      appropriatenessScore: evaluation.scores.exams,
-      physicalExamDelta: physicalExamAdjustment(unifiedTrace.physicalExams.length),
-      economyScore: evaluation.scores.economy,
-      economyComment: economicAuditResult.executiveSummary,
-      empathyComposite,
+    const graded = gradeSimulation({
+      evaluation,
+      caseContext: {
+        mandatoryExams: registeredCase?.mandatoryExams,
+        inappropriateExams: registeredCase?.inappropriateExams,
+        executedActionIds,
+        goldStandardPath,
+        baselineExamFindings: registeredCase?.baselineExamFindings ?? clinicalCase?.baselineExamFindings,
+        prescribedMedications: sessionPrescriptions,
+      },
+      chatHistory: trustedChatHistory,
+      reportText: input.normalizedReportText,
+      writtenReport,
+      dischargeNote: unifiedTrace.dischargeNote.text,
+      diagnosisLevel: diagnosisVerdict?.level ?? null,
+      communication,
+      consent,
+      physicalExamCount: unifiedTrace.physicalExams.length,
+      failedDiagnosisAttempts: liveSession?.failedDiagnosisAttempts ?? 0,
       finalStress: liveSession?.patientStress ?? unifiedTrace.stress.finalStress,
+      clinicalAuditScore: clinicalAuditResult.status === "EVALUATED" ? clinicalAuditResult.clinicalAccuracyScore : null,
+      legalAuditScore: legalEvaluated ? legalAuditResult.complianceScore : null,
+      relationalScore:
+        relationalAuditResult.status === "EVALUATED" ? relationalAuditResult.careEmpathyScore : null,
+      economyComment: economicAuditResult.executiveSummary,
+      classifiedIntents,
       emergency: {
-        chatHistory: traceChat,
+        chatHistory: chatHistoryForAudit,
         initialPatientStress: stressProfile.initialStress,
         reactivityType: stressProfile.reactivityType,
       },
-      ragClinical: ragPillars
-        ? { score: ragPillars.clinica.score, feedback: ragPillars.clinica.feedback }
-        : null,
-      ragLegal: ragPillars
-        ? { score: ragPillars.legale.score, feedback: ragPillars.legale.feedback }
-        : null,
+      ragClinical: ragPillars?.clinica ?? null,
+      ragLegal: ragPillars?.legale ?? null,
+      ragSourceTitles: ragPillars?.sourceTitles ?? null,
     });
-    scoresForGrade = sanitizeDimensionScores(hybrid.scores);
-    if (hybrid.waterfall.empathy.some((step) => step.kind === "cap")) {
-      const reason = hybrid.waterfall.empathy.find((step) => step.kind === "cap")?.detail ?? "";
+    const partial = failedPillars.length > 0;
+    const { fatalErrors } = graded;
+    // Senza voto non si applicano sbarramenti: i pilastri valutati restano quelli misurati.
+    const scores = partial ? graded.measuredScores : graded.scores;
+    const scoreWaterfall = stampWaterfallFinals(graded.waterfall, scores);
+    const empathyCap = scoreWaterfall.empathy.find((step) => step.kind === "cap");
+    if (empathyCap) {
+      const reason = empathyCap.detail;
       const priorNote = evaluationForPersist.feedback?.empathyNote ?? "";
       evaluationForPersist = {
         ...evaluationForPersist,
@@ -1536,72 +1397,98 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       };
     }
 
-    const graded = computeFinalTrentesimiWithKillerSwitch(scoresForGrade, fatalErrors);
-    scoresForGrade = graded.scoresForPersist;
-    const scoreWaterfall = stampWaterfallFinals(hybrid.waterfall, scoresForGrade);
+    const therapy = evaluation.scoreBreakdown?.clinical?.therapy;
     const clinicalMatrix = buildClinicalMatrix(unifiedTrace, {
+      omittedTherapies: therapy?.applicable ? therapy.omitted.map((item) => item.label) : [],
+      omittedManeuvers: unifiedTrace.omittedIndicatedExams.filter((id) =>
+        PHYSICAL_EXAM_ACTION_IDS.some((maneuver) => examIdSatisfies(maneuver, id)),
+      ),
       empathyImpact: scoreWaterfall.empathy
         .filter((step) => step.kind === "penalty" || step.kind === "cap")
         .map((step) => step.detail)
         .join(" "),
     });
     const guidelineEvidence = buildGuidelineEvidence(ragPillars);
-    const legalForPersist = {
-      ...legalAuditResult,
-      complianceScore: scoresForGrade.legal,
-    };
+    // Gli audit salvati mostrano il punteggio del pilastro. Quello originale resta nella cascata.
+    const legalForPersist: LegalAuditResult = !legalEvaluated
+      ? legalAuditResult
+      : {
+          ...legalAuditResult,
+          complianceScore: scores.legal,
+          overallVerdict: legalVerdictForScore(legalAuditResult.overallVerdict, scores.legal),
+        };
+    const economicForPersist: EconomicAuditResult =
+      economicAuditResult.status === "EVALUATED"
+        ? { ...economicAuditResult, efficiencyScore: scores.economy }
+        : economicAuditResult;
     const relationalForPersist = {
       ...relationalAuditResult,
-      careEmpathyScore: scoresForGrade.empathy,
+      careEmpathyScore: scores.empathy,
+      // Il verdetto segue il punteggio salvato, dopo stress, tetti e casi non verbali.
+      ...(relationalAuditResult.status === "EVALUATED"
+        ? { overallVerdict: verdictFromScore(scores.empathy) }
+        : {}),
     };
-    evaluationForPersist = {
-      ...evaluationForPersist,
-      scores: scoresForGrade,
+    const clinicalForPersist: ClinicalAuditResult = {
+      ...clinicalAuditResult,
+      ...(clinicalAuditResult.status === "EVALUATED" ? { clinicalAccuracyScore: scores.clinical } : {}),
+      ...(diagnosisVerdict?.level
+        ? {
+            diagnosticMatch: {
+              ...clinicalAuditResult.diagnosticMatch,
+              isCorrect: diagnosisVerdict.level !== "WRONG_OR_EMPTY",
+              diagnosticAccuracyDescription: diagnosisVerdict.rationale,
+            },
+          }
+        : {}),
     };
-    rawTotalTrentesimi = graded.rawTotal;
-    totalScore = graded.finalTotal;
-    finalTotalTrentesimi = graded.finalTotal;
-    killerSwitchApplied = Boolean(graded.killerSwitchApplied) || killerSwitchApplied;
-    const failedByCap = graded.failedByCap;
-    const blockingFails: BlockingFail[] = graded.blockingFails;
-
-    log.info("Non-compensatory grading", {
-      failedByCap,
-      blockingFails: blockingFails.map((fail) => fail.pillar),
-      rawTotalTrentesimi,
-      finalTotalTrentesimi,
+    evaluationForPersist = { ...evaluationForPersist, scores };
+    log.info("Grading", {
+      partial,
+      failedPillars,
+      failedByCap: graded.failedByCap,
+      blockingFails: graded.blockingFails.map((fail) => fail.pillar),
+      fatalErrorCount: fatalErrors.length,
+      unverifiedClaimCount: graded.unverifiedClaims.length,
+      rawTotalTrentesimi: graded.rawTotal,
+      finalTotalTrentesimi: graded.finalTotal,
     });
 
     const persistStartedAt = Date.now();
-    await prisma.sessionReport.update({
-      where: { id: input.reportId },
+    // Scrive solo se il job è ancora il proprietario della riga: un secondo worker non sovrascrive.
+    const persisted = await prisma.sessionReport.updateMany({
+      where: { id: input.reportId, status: "PROCESSING" },
       data: {
         ...buildSessionReportData({
           userId: input.userId,
           caseId: input.caseId,
           clinicalCase: clinicalCase as ClinicalCaseSnapshot,
-          evaluationChatHistory: traceChat,
+          evaluationChatHistory: chatHistoryForAudit,
           exams: input.exams,
           normalizedReportText: input.normalizedReportText,
           clinicalSummary: sessionClinicalSummary,
           evaluation: evaluationForPersist,
           guidelines,
-          totalScore: Number.isFinite(totalScore) ? totalScore : 0,
+          totalScore: graded.finalTotal,
           completedAt,
           simulationElapsedMinutes,
           fatalErrors,
           prescribedMedications: sessionPrescriptions,
           killerSwitch: {
-            applied: killerSwitchApplied,
-            rawTotalTrentesimi: Number.isFinite(rawTotalTrentesimi) ? rawTotalTrentesimi : 0,
-            finalTotalTrentesimi: Number.isFinite(finalTotalTrentesimi) ? finalTotalTrentesimi : 0,
+            applied: graded.killerSwitchApplied,
+            rawTotalTrentesimi: graded.rawTotal,
+            finalTotalTrentesimi: graded.finalTotal,
             cap: KILLER_SWITCH_CAP,
           },
-          failedByCap,
-          blockingFails,
+          failedByCap: !partial && graded.failedByCap,
+          blockingFails: partial ? [] : graded.blockingFails,
+          partial: partial ? { failedPillars } : null,
+          diagnosisVerdict,
+          consent,
+          unverifiedClaims: graded.unverifiedClaims,
           legalAudit: legalForPersist,
-          economicAudit: economicAuditResult,
-          clinicalAudit: clinicalAuditResult,
+          economicAudit: economicForPersist,
+          clinicalAudit: clinicalForPersist,
           relationalAudit: relationalForPersist,
           ragPillars,
           scoreProvenance: {
@@ -1619,13 +1506,18 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
         ...(liveSession ? { startedAt: liveSession.createdAt } : {}),
       },
     });
+    if (persisted.count === 0) {
+      log.warn("Report row no longer owned by this job — result discarded");
+      return;
+    }
     const persistDurationMs = Date.now() - persistStartedAt;
 
     log.info("Simulation report completed", {
-      totalScore,
-      killerSwitchApplied,
-      failedByCap,
-      blockingFailCount: blockingFails.length,
+      partial,
+      totalScore: graded.finalTotal,
+      killerSwitchApplied: graded.killerSwitchApplied,
+      failedByCap: graded.failedByCap,
+      blockingFailCount: graded.blockingFails.length,
       fatalErrorCount: fatalErrors.length,
       prefetchDurationMs,
       ragDurationMs,

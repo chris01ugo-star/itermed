@@ -6,6 +6,10 @@
 
 import { visibleMedicationName } from "@/lib/medications/dci";
 
+import { examIdMatchesExactly, examIdSatisfies } from "@/lib/exam-aliases";
+import type { ConsentStatus } from "@/lib/services/informed-consent-policy";
+import type { DiagnosisLevel } from "@/lib/services/semantic-diagnosis-aligner";
+
 export type TraceChatTurn = {
   role: "user" | "assistant" | "system";
   content: string;
@@ -50,13 +54,17 @@ export type UnifiedSimulationTrace = {
   diagnosticExams: TraceDiagnosticExam[];
   omittedIndicatedExams: string[];
   prescriptions: TracePrescription[];
-  informedConsent: { collected: boolean; evidence: string };
+  informedConsent: { collected: boolean; status: ConsentStatus | null; evidence: string };
   dischargeNote: { text: string; valid: boolean };
   diagnosis: {
     entered: string;
     failedAttempts: number;
+    /** Solo EXACT_OR_SYNONYM. `null` se la diagnosi non è stata giudicata. */
     matchesReference: boolean | null;
+    verdict: DiagnosisLevel | null;
+    verdictRationale: string;
   };
+  patientCondition: string;
   timing: { elapsedMinutes: number | null; timeLimitMinutes: number | null };
   stress: {
     initialStress: number | null;
@@ -82,7 +90,7 @@ export type ClinicalMatrix = {
   stressSummary: UnifiedSimulationTrace["stress"] & { empathyImpact: string };
 };
 
-const DISCHARGE_MIN_CHARS = 15;
+export const DISCHARGE_MIN_CHARS = 15;
 
 function clean(value: unknown, max = 400): string {
   if (typeof value !== "string") return "";
@@ -148,12 +156,17 @@ function readTimeline(raw: unknown): TraceStressEvent[] {
   return events.slice(-40);
 }
 
-function classifyExam(id: string, indicated: Set<string>, inappropriate: Set<string>, fatal: Set<string>): TraceDiagnosticExam["classification"] {
-  const key = id.trim().toLowerCase();
-  if (fatal.has(key)) return "controindicato";
-  if (inappropriate.has(key)) return "inappropriato";
-  if (indicated.has(key)) return "indicato";
-  return "appropriato";
+function classifyExam(
+  id: string,
+  indicated: Set<string>,
+  inappropriate: Set<string>,
+  fatal: Set<string>,
+): TraceDiagnosticExam["classification"] {
+  if ([...fatal].some((flagged) => examIdMatchesExactly(id, flagged))) return "controindicato";
+  if ([...indicated].some((wanted) => examIdSatisfies(id, wanted))) return "indicato";
+  if ([...inappropriate].some((flagged) => examIdMatchesExactly(id, flagged))) return "inappropriato";
+  // Fuori dal percorso del caso, ma non segnato come errore. Senza un elenco non si giudica.
+  return indicated.size > 0 ? "ridondante" : "appropriato";
 }
 
 function norm(id: string): string {
@@ -181,7 +194,9 @@ export function buildUnifiedSimulationTrace(input: {
   dischargeNote?: string | null;
   diagnosisEntered?: string | null;
   failedDiagnosisAttempts?: number | null;
-  correctSolution?: string | null;
+  diagnosisVerdict?: { level: DiagnosisLevel | null; rationale: string } | null;
+  consentStatus?: ConsentStatus | null;
+  patientCondition?: string | null;
   elapsedMinutes?: number | null;
   timeLimitMinutes?: number | null;
   initialStress?: number | null;
@@ -210,12 +225,15 @@ export function buildUnifiedSimulationTrace(input: {
       summary: report?.summary ?? "",
       isAbnormal: report?.isAbnormal ?? null,
       formattedText: report?.formattedText ?? "",
-      classification: classifyExam(key, indicated, inappropriate, fatal),
+      classification: classifyExam(id, indicated, inappropriate, fatal),
     };
   });
 
   const requestedKeys = new Set(requestedIds.map(norm));
-  const omittedIndicatedExams = [...indicated].filter((id) => !requestedKeys.has(id));
+  const performedKeys = [...requestedKeys, ...(input.physicalExams ?? []).map((exam) => norm(exam.id))];
+  const omittedIndicatedExams = [...indicated].filter(
+    (id) => !performedKeys.some((performed) => examIdSatisfies(performed, id)),
+  );
 
   const physicalExams = (input.physicalExams ?? [])
     .map((exam) => ({
@@ -241,8 +259,7 @@ export function buildUnifiedSimulationTrace(input: {
 
   const discharge = clean(input.dischargeNote, 4000);
   const entered = clean(input.diagnosisEntered, 400);
-  const reference = clean(input.correctSolution, 400);
-  const matchesReference = !entered || !reference ? null : norm(entered) === norm(reference);
+  const verdict = input.diagnosisVerdict?.level ?? null;
   const timeline = readTimeline(input.stressTimeline);
   const stresses = timeline.map((event) => event.stress);
   const finalStress =
@@ -266,7 +283,8 @@ export function buildUnifiedSimulationTrace(input: {
     prescriptions,
     informedConsent: {
       collected: input.informedConsent === true,
-      evidence: clean(input.consentEvidence, 240) || (input.informedConsent ? "Modulo o milestone di consenso registrati." : "Consenso non registrato."),
+      status: input.consentStatus ?? null,
+      evidence: clean(input.consentEvidence, 240) || (input.informedConsent ? "Modulo di consenso registrato." : "Consenso non registrato."),
     },
     dischargeNote: {
       text: discharge,
@@ -275,8 +293,11 @@ export function buildUnifiedSimulationTrace(input: {
     diagnosis: {
       entered,
       failedAttempts: Math.max(0, Math.floor(Number(input.failedDiagnosisAttempts) || 0)),
-      matchesReference,
+      matchesReference: verdict == null ? null : verdict === "EXACT_OR_SYNONYM",
+      verdict,
+      verdictRationale: clean(input.diagnosisVerdict?.rationale, 300),
     },
+    patientCondition: clean(input.patientCondition, 240),
     timing: {
       elapsedMinutes:
         input.elapsedMinutes == null || !Number.isFinite(input.elapsedMinutes)
@@ -296,7 +317,20 @@ export function buildUnifiedSimulationTrace(input: {
   };
 }
 
-export function formatUnifiedTraceForPrompt(trace: UnifiedSimulationTrace): string {
+/** Spazio della traccia nel prompt. I fatti strutturati entrano sempre: si accorcia solo il dialogo. */
+export const TRACE_PROMPT_MAX_CHARS = 24_000;
+
+function fitTranscript(transcript: string, room: number): string {
+  if (transcript.length <= room) return transcript;
+  if (room < 400) return "(dialogo omesso per spazio)";
+  const half = Math.floor((room - 60) / 2);
+  return `${transcript.slice(0, half)}\n[… parte centrale del dialogo omessa …]\n${transcript.slice(-half)}`;
+}
+
+export function formatUnifiedTraceForPrompt(
+  trace: UnifiedSimulationTrace,
+  options: { includeTranscript?: boolean; maxChars?: number } = {},
+): string {
   const exams = trace.diagnosticExams
     .map((exam) => {
       const flag = exam.isAbnormal == null ? "" : exam.isAbnormal ? " alterato" : " nei limiti";
@@ -310,21 +344,30 @@ export function formatUnifiedTraceForPrompt(trace: UnifiedSimulationTrace): stri
   const drugs = trace.prescriptions
     .map((rx) => `- ${rx.commercialName} via ${rx.route}, ${rx.posology}, SSN ${rx.price.toFixed(2)}€`)
     .join("\n");
-  return [
-    "TRASCRIZIONE",
-    trace.transcript || "Nessun dialogo persistito.",
-    "ESAME OBIETTIVO",
-    maneuvers || "Nessuna manovra registrata.",
-    "ESAMI E REFERTI",
-    exams || "Nessun esame richiesto.",
-    "PRESCRIZIONI",
-    drugs || "Nessun farmaco prescritto.",
-    "DIARIO DI DIMISSIONE",
-    trace.dischargeNote.valid ? trace.dischargeNote.text : "Diario assente o più corto di 15 caratteri.",
-    `CONSENSO: ${trace.informedConsent.collected ? "raccolto" : "non raccolto"}`,
+  const verdict = trace.diagnosis.verdict
+    ? `${trace.diagnosis.verdict}${trace.diagnosis.verdictRationale ? ` — ${trace.diagnosis.verdictRationale}` : ""}`
+    : "non disponibile";
+  const facts = [
+    `PAZIENTE: ${trace.patientCondition || "cosciente e in grado di comunicare"}`,
+    `DIAGNOSI FINALE INSERITA: ${trace.diagnosis.entered || "(assente)"}`,
+    `VERDETTO SULLA DIAGNOSI (server): ${verdict}`,
+    `TENTATIVI DI DIAGNOSI ERRATI: ${trace.diagnosis.failedAttempts}`,
+    `CONSENSO: ${trace.informedConsent.collected ? "raccolto con il modulo" : "modulo non raccolto"}${trace.informedConsent.status ? ` (${trace.informedConsent.status})` : ""}. ${trace.informedConsent.evidence}`,
     `TEMPO: ${trace.timing.elapsedMinutes ?? "n.d."} min / limite ${trace.timing.timeLimitMinutes ?? "n.d."}`,
     `STRESS: iniziale ${trace.stress.initialStress ?? "n.d."}, finale ${trace.stress.finalStress ?? "n.d."}, picco ${trace.stress.peakStress ?? "n.d."}`,
+    "PRESCRIZIONI",
+    drugs || "Nessun farmaco prescritto.",
+    "ESAMI E REFERTI",
+    exams || "Nessun esame richiesto.",
+    `ESAMI INDICATI NON RICHIESTI: ${trace.omittedIndicatedExams.join(", ") || "nessuno"}`,
+    "ESAME OBIETTIVO",
+    maneuvers || "Nessuna manovra registrata.",
+    "DIARIO DI DIMISSIONE",
+    trace.dischargeNote.valid ? trace.dischargeNote.text : "Diario assente o più corto di 15 caratteri.",
   ].join("\n");
+  if (options.includeTranscript === false) return facts;
+  const room = (options.maxChars ?? TRACE_PROMPT_MAX_CHARS) - facts.length - 20;
+  return `${facts}\nTRASCRIZIONE\n${fitTranscript(trace.transcript, room) || "Nessun dialogo persistito."}`;
 }
 
 export function buildClinicalMatrix(
