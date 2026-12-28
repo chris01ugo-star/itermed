@@ -315,10 +315,12 @@ before(async () => {
 });
 
 describe("CAR-F01 live session", () => {
-  it("scores exams and economy below 70 with two different texts", () => {
+  it("scores exams below 70 and economy on real waste, with two different texts", () => {
     for (const { row, trace } of [runs.partial, runs.complete]) {
       assert.ok(Number(row.prescribingAppropriateness) < 70, `Esami ${row.prescribingAppropriateness}`);
-      assert.ok(Number(row.economicSustainability) < 70, `Economia ${row.economicSustainability}`);
+      // Spreco reale (53,50 €) e omissioni diagnostiche, senza i 1.800 € della coronarografia.
+      const economy = Number(row.economicSustainability);
+      assert.ok(economy >= 15 && economy <= 50, `Economia ${economy}`);
       const { prescribingNote, economyNote } = trace.feedback;
       assert.ok(prescribingNote && economyNote);
       assert.notEqual(prescribingNote, economyNote);

@@ -37,6 +37,8 @@ describe("CAR-F01", () => {
   it("A: excellent care passes with a high grade", async () => {
     const result = await simulateProfile(CAR_F01_A);
     assert.ok(result.finalTotal >= 27, String(result.finalTotal));
+    // La coronarografia indicata (1.800 €) non pesa, nemmeno quando il voto viene ricalcolato.
+    assert.ok(result.scores.economy >= 90, `Economia ${result.scores.economy}`);
     assert.deepEqual(result.fatalErrors, []);
     assert.equal(result.failedByCap, false);
   });

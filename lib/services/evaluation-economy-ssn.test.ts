@@ -125,3 +125,45 @@ describe("computeEconomySsnScore medications", () => {
     );
   });
 });
+
+describe("computeEconomySsnScore invasive procedures", () => {
+  const angiography: CaseExamDefinition = {
+    examId: "coronarografia",
+    name: "Coronarografia",
+    level: "II",
+    mandatory: true,
+    finding: "Occlusione IVA",
+    priceEuro: 1800,
+  };
+  const order = { id: "coronarografia", name: "Coronarografia", cost: 1800 };
+  const ecgOrder = { id: "ecg", name: "ECG", cost: 80 };
+  const common = { budgetEuro: 200, goldStandardPath: ["ecg", "coronarografia"] };
+
+  it("ignores an indicated costly procedure, performed or omitted", () => {
+    const params = { ...common, mandatoryExams: [ecg, angiography], inappropriateExams: [] };
+    const done = computeEconomySsnScore({ ...params, totalCostEuro: 1880, orderedExams: [ecgOrder, order] });
+    const omitted = computeEconomySsnScore({ ...params, totalCostEuro: 80, orderedExams: [ecgOrder] });
+    for (const result of [done, omitted]) {
+      assert.equal(result.score, 100);
+      assert.equal(result.actualSpendEuro, 80);
+      assert.equal(result.idealSpendEuro, 80);
+      assert.equal(result.prescriptions.omissions.length, 0);
+    }
+    assert.equal(done.excludedProcedureEuro, 1800);
+    assert.equal(omitted.excludedProcedureEuro, 0);
+  });
+
+  it("still counts the same procedure as waste when it is not indicated", () => {
+    const result = computeEconomySsnScore({
+      ...common,
+      goldStandardPath: ["ecg"],
+      mandatoryExams: [ecg],
+      inappropriateExams: [{ ...angiography, mandatory: false }],
+      totalCostEuro: 1880,
+      orderedExams: [ecgOrder, order],
+    });
+    assert.equal(result.wasteEuro, 1800);
+    assert.equal(result.actualSpendEuro, 1880);
+    assert.ok(result.score < 20);
+  });
+});
