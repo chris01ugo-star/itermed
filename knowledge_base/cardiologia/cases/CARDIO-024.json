@@ -11,6 +11,117 @@
     "rx-torace"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Diuretico dell'ansa",
+          "anyOf": [
+            {
+              "id": "furosemide",
+              "label": "Furosemide",
+              "aliases": [
+                "furosemide"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "ACE-inibitore",
+          "anyOf": [
+            {
+              "id": "enalapril",
+              "label": "Enalapril",
+              "aliases": [
+                "enalapril"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Beta-bloccante",
+          "anyOf": [
+            {
+              "id": "bisoprololo",
+              "label": "Bisoprololo",
+              "aliases": [
+                "bisoprololo"
+              ]
+            },
+            {
+              "id": "metoprololo",
+              "label": "Metoprololo",
+              "aliases": [
+                "metoprololo"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Antialdosteronico",
+          "anyOf": [
+            {
+              "id": "spironolattone",
+              "label": "Spironolattone",
+              "aliases": [
+                "spironolattone"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Inibitore SGLT2",
+          "anyOf": [
+            {
+              "id": "dapagliflozin",
+              "label": "Dapagliflozin",
+              "aliases": [
+                "dapagliflozin"
+              ]
+            },
+            {
+              "id": "empagliflozin",
+              "label": "Empagliflozin",
+              "aliases": [
+                "empagliflozin"
+              ]
+            }
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "verapamil",
+          "label": "Verapamil",
+          "aliases": [
+            "verapamil"
+          ]
+        },
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 95,
       "bloodPressure": "120/80",
@@ -18,7 +129,7 @@
       "temperature": 37.5,
       "respiratoryRate": 22
     },
-    "examBudgetEuro": 140,
+    "examBudgetEuro": 220,
     "advancedExams": {
       "values": {
         "ecg": {

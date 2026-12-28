@@ -124,6 +124,30 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 40,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "inappropriate": [
+        {
+          "id": "morfina",
+          "label": "Morfina",
+          "aliases": [
+            "morfina"
+          ]
+        },
+        {
+          "id": "fentanil",
+          "label": "Fentanil",
+          "aliases": [
+            "fentanil"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 72,
       "bloodPressure": "124/78",

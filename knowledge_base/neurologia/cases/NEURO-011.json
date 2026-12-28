@@ -144,6 +144,14 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 370,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 72,
       "bloodPressure": "110/70",

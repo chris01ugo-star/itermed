@@ -158,6 +158,18 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 140,
+    "allergies": [
+      "nessuna"
+    ],
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "calcio endovena",
+          "calcio"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 50,
       "bloodPressure": "110/70",
@@ -190,14 +202,37 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Calcio e insulina 10 unita",
+          "label": "Calcio endovena",
           "anyOf": [
             {
-              "id": "ca",
-              "label": "Cloruro di calcio",
+              "id": "calcio-gluconato",
+              "label": "Calcio gluconato",
               "aliases": [
-                "calcio",
-                "insulina"
+                "calcio gluconato"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Insulina",
+          "anyOf": [
+            {
+              "id": "insulina-umana-regolare",
+              "label": "Insulina umana regolare",
+              "aliases": [
+                "insulina umana regolare"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Glucosio",
+          "anyOf": [
+            {
+              "id": "glucosio-5",
+              "label": "Glucosio 5%",
+              "aliases": [
+                "glucosio 5%"
               ]
             }
           ]
@@ -205,10 +240,54 @@
       ],
       "contraindicated": [
         {
-          "id": "sal-solo",
-          "label": "Salbutamolo da solo",
+          "id": "potassio-cloruro",
+          "label": "Potassio cloruro",
           "aliases": [
-            "salbutamolo da solo"
+            "potassio cloruro"
+          ],
+          "critical": true
+        },
+        {
+          "id": "spironolattone",
+          "label": "Spironolattone",
+          "aliases": [
+            "spironolattone"
+          ],
+          "critical": true
+        },
+        {
+          "id": "enalapril",
+          "label": "Enalapril",
+          "aliases": [
+            "enalapril"
+          ]
+        },
+        {
+          "id": "verapamil",
+          "label": "Verapamil",
+          "aliases": [
+            "verapamil"
+          ]
+        },
+        {
+          "id": "bisoprololo",
+          "label": "Bisoprololo",
+          "aliases": [
+            "bisoprololo"
+          ]
+        },
+        {
+          "id": "metoprololo",
+          "label": "Metoprololo",
+          "aliases": [
+            "metoprololo"
+          ]
+        },
+        {
+          "id": "propranololo",
+          "label": "Propranololo",
+          "aliases": [
+            "propranololo"
           ]
         }
       ]

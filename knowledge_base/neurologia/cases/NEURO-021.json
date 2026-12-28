@@ -134,6 +134,37 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 100,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "inappropriate": [
+        {
+          "id": "prednisone",
+          "label": "Prednisone",
+          "aliases": [
+            "prednisone"
+          ]
+        },
+        {
+          "id": "metilprednisolone",
+          "label": "Metilprednisolone",
+          "aliases": [
+            "metilprednisolone"
+          ]
+        },
+        {
+          "id": "desametasone",
+          "label": "Desametasone",
+          "aliases": [
+            "desametasone"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 96,
       "bloodPressure": "138/84",

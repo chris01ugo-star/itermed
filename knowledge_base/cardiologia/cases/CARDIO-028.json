@@ -10,6 +10,85 @@
     "emocromo"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Eparina fino a INR in range",
+          "anyOf": [
+            {
+              "id": "eparina-sodica",
+              "label": "Eparina sodica",
+              "aliases": [
+                "eparina sodica"
+              ]
+            },
+            {
+              "id": "enoxaparina-sodica",
+              "label": "Enoxaparina sodica",
+              "aliases": [
+                "enoxaparina sodica"
+              ]
+            }
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "apixaban",
+          "label": "Apixaban",
+          "aliases": [
+            "apixaban"
+          ],
+          "critical": true
+        },
+        {
+          "id": "rivaroxaban",
+          "label": "Rivaroxaban",
+          "aliases": [
+            "rivaroxaban"
+          ],
+          "critical": true
+        },
+        {
+          "id": "edoxaban",
+          "label": "Edoxaban",
+          "aliases": [
+            "edoxaban"
+          ],
+          "critical": true
+        },
+        {
+          "id": "enalapril",
+          "label": "Enalapril",
+          "aliases": [
+            "enalapril"
+          ]
+        },
+        {
+          "id": "spironolattone",
+          "label": "Spironolattone",
+          "aliases": [
+            "spironolattone"
+          ]
+        }
+      ]
+    },
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "anticoagulazione della protesi meccanica",
+          "anticoagul",
+          "eparina",
+          "enoxaparina",
+          "warfarin",
+          "coumadin",
+          "acenocumarolo"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 110,
       "bloodPressure": "90/60",
@@ -17,7 +96,7 @@
       "temperature": 37.5,
       "respiratoryRate": 25
     },
-    "examBudgetEuro": 110,
+    "examBudgetEuro": 150,
     "advancedExams": {
       "values": {
         "ecg": {

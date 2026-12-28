@@ -139,6 +139,52 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 80,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "inappropriate": [
+        {
+          "id": "bromocriptina",
+          "label": "Bromocriptina",
+          "aliases": [
+            "bromocriptina"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "metoclopramide",
+          "label": "Metoclopramide",
+          "aliases": [
+            "metoclopramide"
+          ]
+        },
+        {
+          "id": "aloperidolo",
+          "label": "Aloperidolo",
+          "aliases": [
+            "aloperidolo"
+          ]
+        },
+        {
+          "id": "olanzapina",
+          "label": "Olanzapina",
+          "aliases": [
+            "olanzapina"
+          ]
+        },
+        {
+          "id": "risperidone",
+          "label": "Risperidone",
+          "aliases": [
+            "risperidone"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 70,
       "bloodPressure": "128/78",

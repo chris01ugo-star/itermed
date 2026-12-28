@@ -134,6 +134,83 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 170,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Acido acetilsalicilico",
+          "anyOf": [
+            {
+              "id": "acido-acetilsalicilico",
+              "label": "Acido acetilsalicilico",
+              "aliases": [
+                "acido acetilsalicilico"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Clopidogrel",
+          "anyOf": [
+            {
+              "id": "clopidogrel",
+              "label": "Clopidogrel",
+              "aliases": [
+                "clopidogrel"
+              ]
+            }
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "alteplase",
+          "label": "Alteplase",
+          "aliases": [
+            "alteplase"
+          ],
+          "critical": true
+        },
+        {
+          "id": "eparina-sodica",
+          "label": "Eparina sodica",
+          "aliases": [
+            "eparina sodica"
+          ]
+        },
+        {
+          "id": "enoxaparina-sodica",
+          "label": "Enoxaparina sodica",
+          "aliases": [
+            "enoxaparina sodica"
+          ]
+        },
+        {
+          "id": "apixaban",
+          "label": "Apixaban",
+          "aliases": [
+            "apixaban"
+          ]
+        },
+        {
+          "id": "rivaroxaban",
+          "label": "Rivaroxaban",
+          "aliases": [
+            "rivaroxaban"
+          ]
+        },
+        {
+          "id": "edoxaban",
+          "label": "Edoxaban",
+          "aliases": [
+            "edoxaban"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "148/86",

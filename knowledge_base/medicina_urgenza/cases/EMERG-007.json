@@ -155,6 +155,28 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 120,
+    "allergies": [
+      "nessuna"
+    ],
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "ossigeno o supporto ventilatorio",
+          "ossigen",
+          "o2",
+          "cpap",
+          "niv",
+          "bilevel",
+          "bipap",
+          "ventilazion",
+          "vie-aeree",
+          "intubazion",
+          "maschera",
+          "boussignac"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 110,
       "bloodPressure": "160/95",
@@ -189,15 +211,7 @@
     },
     "therapyMatrix": {
       "indicated": [],
-      "contraindicated": [
-        {
-          "id": "shock-niv",
-          "label": "NIV nello shock",
-          "aliases": [
-            "shock"
-          ]
-        }
-      ]
+      "contraindicated": []
     },
     "outcomeRules": {
       "win": [

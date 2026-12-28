@@ -9,6 +9,33 @@
     "hba1c"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Antiaggregante",
+          "anyOf": [
+            {
+              "id": "clopidogrel",
+              "label": "Clopidogrel",
+              "aliases": [
+                "clopidogrel"
+              ]
+            },
+            {
+              "id": "acido-acetilsalicilico",
+              "label": "Acido acetilsalicilico",
+              "aliases": [
+                "acido acetilsalicilico"
+              ]
+            }
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 80,
       "bloodPressure": "130/80",
@@ -16,7 +43,7 @@
       "temperature": 36.5,
       "respiratoryRate": 15
     },
-    "examBudgetEuro": 80,
+    "examBudgetEuro": 110,
     "advancedExams": {
       "values": {
         "ecocolordoppler": {

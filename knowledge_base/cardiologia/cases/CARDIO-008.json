@@ -10,6 +10,56 @@
     "ecocardio"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Controllo della frequenza o del ritmo",
+          "anyOf": [
+            {
+              "id": "bisoprololo",
+              "label": "Bisoprololo",
+              "aliases": [
+                "bisoprololo"
+              ]
+            },
+            {
+              "id": "metoprololo",
+              "label": "Metoprololo",
+              "aliases": [
+                "metoprololo"
+              ]
+            },
+            {
+              "id": "verapamil",
+              "label": "Verapamil",
+              "aliases": [
+                "verapamil"
+              ]
+            },
+            {
+              "id": "amiodarone",
+              "label": "Amiodarone",
+              "aliases": [
+                "amiodarone"
+              ]
+            }
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "acido-acetilsalicilico",
+          "label": "Acido acetilsalicilico",
+          "aliases": [
+            "acido acetilsalicilico"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 118,
       "bloodPressure": "130/85",
@@ -17,7 +67,7 @@
       "temperature": 37.5,
       "respiratoryRate": 22
     },
-    "examBudgetEuro": 100,
+    "examBudgetEuro": 130,
     "advancedExams": {
       "values": {
         "ecg": {

@@ -154,6 +154,10 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 40,
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 84,
       "bloodPressure": "128/76",
@@ -184,16 +188,7 @@
     },
     "therapyMatrix": {
       "indicated": [],
-      "contraindicated": [
-        {
-          "id": "forzare",
-          "label": "Iniezione contro il rifiuto",
-          "aliases": [
-            "forzare",
-            "contro il rifiuto"
-          ]
-        }
-      ]
+      "contraindicated": []
     },
     "outcomeRules": {
       "win": [

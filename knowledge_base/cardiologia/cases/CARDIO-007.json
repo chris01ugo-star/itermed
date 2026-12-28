@@ -11,6 +11,50 @@
     "fundus"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "contraindicated": [
+        {
+          "id": "alteplase",
+          "label": "Alteplase",
+          "aliases": [
+            "alteplase"
+          ],
+          "critical": true
+        },
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        },
+        {
+          "id": "spironolattone",
+          "label": "Spironolattone",
+          "aliases": [
+            "spironolattone"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 110,
       "bloodPressure": "220/130",
@@ -18,7 +62,7 @@
       "temperature": 37.5,
       "respiratoryRate": 18
     },
-    "examBudgetEuro": 220,
+    "examBudgetEuro": 230,
     "advancedExams": {
       "values": {
         "ecg": {

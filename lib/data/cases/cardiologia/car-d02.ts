@@ -42,7 +42,7 @@ const PHYSICAL_SUMMARY =
   "Toni tachicardici ritmici ad altissima frequenza. Non rantoli polmonari franchi alle basi.";
 
 /** Budget I livello gold (11.60+28+43.90) ≈ €83.50 — buffer operativo SSN. */
-const EXAM_BUDGET_EURO = 120;
+const EXAM_BUDGET_EURO = 130;
 
 export const CAR_D02: ClinicalCase = {
   code: "CAR-D02",
@@ -405,6 +405,23 @@ export const CAR_D02: ClinicalCase = {
       ifMoreStable: "amiodarone_ev_150mg_in_10min_poi_infusione",
       disposition: "consenso_UTIC_studio_EP_valutazione_ICD",
       contraindicated: ["verapamil_ev", "diltiazem_ev", "tc_pre_stabilizzazione"],
+    },
+    allergies: ["nessuna"],
+    killerRules: {
+      fatalIfPrescribed: [
+        ["verapamil"],
+      ],
+      fatalIfOmitted: [
+        [
+          "cardioversione elettrica",
+          "cardiover",
+          "defibrill",
+          "shock elettric",
+          "shock sincronizz",
+          "cve",
+          "amiodarone",
+        ],
+      ],
     },
     legalConformityCriteria: [
       "riconoscimento_tv_qrs_largo_post_infarto",

@@ -50,7 +50,7 @@ const PHYSICAL_SUMMARY =
   "Soffio diastolico dolce 2/6 al focus aortico (IAo acuta). Polso radiale sinistro iposfigmico.";
 
 /** Budget I/II livello gold (11.60+180+43.90+20) ≈ €255.50 — buffer operativo SSN. */
-const EXAM_BUDGET_EURO = 280;
+const EXAM_BUDGET_EURO = 480;
 
 export const CAR_D01: ClinicalCase = {
   code: "CAR-D01",
@@ -405,6 +405,37 @@ export const CAR_D01: ClinicalCase = {
     specialty: "cardiologia",
     difficultyLabel: "difficile",
     estimatedTimeMinutes: 30,
+    allergies: ["nessuna"],
+    therapyMatrix: {
+      indicated: [],
+      contraindicated: [
+        { id: "alteplase", label: "Alteplase", aliases: ["alteplase"], critical: true },
+        { id: "eparina-sodica", label: "Eparina sodica", aliases: ["eparina sodica"], critical: true },
+        { id: "enoxaparina-sodica", label: "Enoxaparina sodica", aliases: ["enoxaparina sodica"], critical: true },
+        { id: "apixaban", label: "Apixaban", aliases: ["apixaban"], critical: true },
+        { id: "rivaroxaban", label: "Rivaroxaban", aliases: ["rivaroxaban"], critical: true },
+        { id: "edoxaban", label: "Edoxaban", aliases: ["edoxaban"], critical: true },
+        { id: "acido-acetilsalicilico", label: "Acido acetilsalicilico", aliases: ["acido acetilsalicilico"], critical: true },
+        { id: "clopidogrel", label: "Clopidogrel", aliases: ["clopidogrel"], critical: true },
+        { id: "ticagrelor", label: "Ticagrelor", aliases: ["ticagrelor"], critical: true },
+      ],
+    },
+    killerRules: {
+      fatalIfOmitted: [
+        [
+          "imaging aortico urgente o cardiochirurgia",
+          "angio",
+          "aortografia",
+          "ecocardio",
+          "eco tt",
+          "eco transtorac",
+          "eco transesofag",
+          "eco bedside",
+          "tee",
+          "cardiochirurg",
+        ],
+      ],
+    },
     legalConformityCriteria: [
       "asimmetria_sfigmica_documentata",
       "angio_tc_emergenza_pre_antitrombotici",

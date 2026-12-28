@@ -129,6 +129,71 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 520,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "contraindicated": [
+        {
+          "id": "alteplase",
+          "label": "Alteplase",
+          "aliases": [
+            "alteplase"
+          ],
+          "critical": true
+        },
+        {
+          "id": "eparina-sodica",
+          "label": "Eparina sodica",
+          "aliases": [
+            "eparina sodica"
+          ]
+        },
+        {
+          "id": "enoxaparina-sodica",
+          "label": "Enoxaparina sodica",
+          "aliases": [
+            "enoxaparina sodica"
+          ]
+        },
+        {
+          "id": "apixaban",
+          "label": "Apixaban",
+          "aliases": [
+            "apixaban"
+          ]
+        },
+        {
+          "id": "rivaroxaban",
+          "label": "Rivaroxaban",
+          "aliases": [
+            "rivaroxaban"
+          ]
+        },
+        {
+          "id": "edoxaban",
+          "label": "Edoxaban",
+          "aliases": [
+            "edoxaban"
+          ]
+        }
+      ]
+    },
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "trombectomia meccanica",
+          "trombectom",
+          "endovascolar",
+          "tromboaspirazion",
+          "trombo-aspirazion",
+          "neurointerventis",
+          "sala angiografica"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 84,
       "bloodPressure": "150/88",

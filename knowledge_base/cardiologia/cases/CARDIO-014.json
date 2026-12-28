@@ -9,6 +9,47 @@
     "ecocardio"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Antianginoso di prima linea",
+          "anyOf": [
+            {
+              "id": "bisoprololo",
+              "label": "Bisoprololo",
+              "aliases": [
+                "bisoprololo"
+              ]
+            },
+            {
+              "id": "metoprololo",
+              "label": "Metoprololo",
+              "aliases": [
+                "metoprololo"
+              ]
+            },
+            {
+              "id": "amlodipina",
+              "label": "Amlodipina",
+              "aliases": [
+                "amlodipina"
+              ]
+            },
+            {
+              "id": "verapamil",
+              "label": "Verapamil",
+              "aliases": [
+                "verapamil"
+              ]
+            }
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 80,
       "bloodPressure": "130/85",
@@ -16,7 +57,7 @@
       "temperature": 36.5,
       "respiratoryRate": 18
     },
-    "examBudgetEuro": 90,
+    "examBudgetEuro": 120,
     "advancedExams": {
       "values": {
         "ecg": {

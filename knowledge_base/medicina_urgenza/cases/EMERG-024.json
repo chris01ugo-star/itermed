@@ -154,6 +154,23 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 70,
+    "allergies": [
+      "nessuna"
+    ],
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "naloxone o supporto ventilatorio",
+          "naloxone",
+          "narcan",
+          "ventilazion",
+          "ambu",
+          "intubazion",
+          "vie-aeree"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 60,
       "bloodPressure": "100/60",
@@ -189,7 +206,7 @@
           "label": "Naloxone 0,4-2 mg ripetuto",
           "anyOf": [
             {
-              "id": "nal",
+              "id": "naloxone",
               "label": "Naloxone",
               "aliases": [
                 "naloxone"
@@ -200,11 +217,60 @@
       ],
       "contraindicated": [
         {
-          "id": "4mg",
-          "label": "Dose fuori intervallo",
+          "id": "morfina",
+          "label": "Morfina",
           "aliases": [
-            "4 mg"
-          ]
+            "morfina"
+          ],
+          "critical": true
+        },
+        {
+          "id": "fentanil",
+          "label": "Fentanil",
+          "aliases": [
+            "fentanil"
+          ],
+          "critical": true
+        },
+        {
+          "id": "tramadolo",
+          "label": "Tramadolo",
+          "aliases": [
+            "tramadolo"
+          ],
+          "critical": true
+        },
+        {
+          "id": "diazepam",
+          "label": "Diazepam",
+          "aliases": [
+            "diazepam"
+          ],
+          "critical": true
+        },
+        {
+          "id": "lorazepam",
+          "label": "Lorazepam",
+          "aliases": [
+            "lorazepam"
+          ],
+          "critical": true
+        },
+        {
+          "id": "midazolam",
+          "label": "Midazolam",
+          "aliases": [
+            "midazolam"
+          ],
+          "critical": true
+        },
+        {
+          "id": "alprazolam",
+          "label": "Alprazolam",
+          "aliases": [
+            "alprazolam"
+          ],
+          "critical": true
         }
       ]
     },

@@ -46,7 +46,7 @@ const PHYSICAL_SUMMARY =
   "Rantoli a marea montante fino ai campi medi-superiori. Toni con S3 (galoppo). Giugulari turgide a 45°.";
 
 /** Budget I livello gold (12+11.60+24+38+43.90) ≈ €129.50 — buffer operativo SSN. */
-const EXAM_BUDGET_EURO = 160;
+const EXAM_BUDGET_EURO = 200;
 
 export const CAR_M02: ClinicalCase = {
   code: "CAR-M02",
@@ -414,6 +414,25 @@ export const CAR_M02: ClinicalCase = {
         "O2_CPAP_Boussignac_o_NIMV_PEEP_5_10",
         "furosemide_ev_40_80_mg_entro_30_min",
         "nitroglicerina_ev_se_PAS_gt_110",
+      ],
+    },
+    allergies: ["nessuna"],
+    killerRules: {
+      fatalIfOmitted: [
+        [
+          "ossigeno o supporto ventilatorio",
+          "ossigen",
+          "o2",
+          "cpap",
+          "niv",
+          "bilevel",
+          "bipap",
+          "ventilazion",
+          "vie-aeree",
+          "intubazion",
+          "maschera",
+          "boussignac",
+        ],
       ],
     },
     legalConformityCriteria: [

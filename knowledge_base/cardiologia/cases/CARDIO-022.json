@@ -11,6 +11,62 @@
     "ecocardio"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "contraindicated": [
+        {
+          "id": "verapamil",
+          "label": "Verapamil",
+          "aliases": [
+            "verapamil"
+          ],
+          "critical": true
+        },
+        {
+          "id": "digossina",
+          "label": "Digossina",
+          "aliases": [
+            "digossina"
+          ]
+        },
+        {
+          "id": "bisoprololo",
+          "label": "Bisoprololo",
+          "aliases": [
+            "bisoprololo"
+          ]
+        },
+        {
+          "id": "metoprololo",
+          "label": "Metoprololo",
+          "aliases": [
+            "metoprololo"
+          ]
+        },
+        {
+          "id": "propranololo",
+          "label": "Propranololo",
+          "aliases": [
+            "propranololo"
+          ]
+        }
+      ]
+    },
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "cardioversione elettrica",
+          "cardiover",
+          "defibrill",
+          "shock elettric",
+          "shock sincronizz",
+          "cve"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 120,
       "bloodPressure": "90/60",

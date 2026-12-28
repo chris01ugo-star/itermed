@@ -46,7 +46,7 @@ const PHYSICAL_SUMMARY =
   "Lieve riduzione del murmure vescicolare alle basi senza rantoli franchi. Addome trattabile, dolorabile all'epigastrio senza peritonismo.";
 
 /** Budget I livello gold (11.60+16+6+43.90) ≈ €77.50 — buffer operativo SSN. */
-const EXAM_BUDGET_EURO = 110;
+const EXAM_BUDGET_EURO = 120;
 
 export const CAR_M01: ClinicalCase = {
   code: "CAR-M01",
@@ -400,6 +400,23 @@ export const CAR_M01: ClinicalCase = {
     specialty: "cardiologia",
     difficultyLabel: "medio",
     estimatedTimeMinutes: 25,
+    allergies: ["nessuna"],
+    therapyMatrix: {
+      indicated: [
+        {
+          label: "Acido acetilsalicilico",
+          anyOf: [
+            { id: "acido-acetilsalicilico", label: "Acido acetilsalicilico", aliases: ["acido acetilsalicilico"] },
+          ],
+        },
+      ],
+      contraindicated: [
+        { id: "alteplase", label: "Alteplase", aliases: ["alteplase"], critical: true },
+        { id: "ketorolac", label: "Ketorolac", aliases: ["ketorolac"] },
+        { id: "ibuprofene", label: "Ibuprofene", aliases: ["ibuprofene"] },
+        { id: "diclofenac", label: "Diclofenac", aliases: ["diclofenac"] },
+      ],
+    },
     legalConformityCriteria: [
       "equivalente_anginoso_identificato",
       "troponina_hs_seriale_0h_1h",

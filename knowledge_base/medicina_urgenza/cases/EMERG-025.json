@@ -157,6 +157,10 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 60,
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 78,
       "bloodPressure": "140/80",
@@ -191,16 +195,7 @@
     },
     "therapyMatrix": {
       "indicated": [],
-      "contraindicated": [
-        {
-          "id": "togliere",
-          "label": "Rimozione del collare",
-          "aliases": [
-            "togliere",
-            "nexus"
-          ]
-        }
-      ]
+      "contraindicated": []
     },
     "outcomeRules": {
       "win": [

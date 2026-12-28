@@ -38,7 +38,7 @@ const PHYSICAL_SUMMARY =
   "Toni brady-aritmici, parafonici. Polmoni liberi da stasi acuta. Segni clinici di tossicità digitalica (nausea, xantopsia in anamnesi).";
 
 /** Budget I livello gold (14+24+12+11.60) ≈ €61.60 — buffer operativo SSN. */
-const EXAM_BUDGET_EURO = 90;
+const EXAM_BUDGET_EURO = 970;
 
 export const CAR_D04: ClinicalCase = {
   code: "CAR-D04",
@@ -398,6 +398,29 @@ export const CAR_D04: ClinicalCase = {
       contraindicated: [
         "prosecuzione_digossina",
         "prosecuzione_ramipril_spironolattone_egfr_lt_30_senza_monitoraggio",
+      ],
+    },
+    allergies: ["nessuna"],
+    killerRules: {
+      fatalIfPrescribed: [
+        ["digossina"],
+        ["potassio cloruro"],
+        ["spironolattone"],
+        ["enalapril"],
+        ["verapamil"],
+        ["bisoprololo"],
+        ["metoprololo"],
+        ["propranololo"],
+      ],
+      fatalIfOmitted: [
+        [
+          "trattamento urgente di iperkaliemia e intossicazione",
+          "calcio",
+          "insulina",
+          "fab",
+          "digifab",
+          "anticorpi",
+        ],
       ],
     },
     legalConformityCriteria: [

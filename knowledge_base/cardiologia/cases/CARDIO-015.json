@@ -9,6 +9,59 @@
     "assetto-lipidico"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Antiaggregante",
+          "anyOf": [
+            {
+              "id": "acido-acetilsalicilico",
+              "label": "Acido acetilsalicilico",
+              "aliases": [
+                "acido acetilsalicilico"
+              ]
+            },
+            {
+              "id": "clopidogrel",
+              "label": "Clopidogrel",
+              "aliases": [
+                "clopidogrel"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Antianginoso",
+          "anyOf": [
+            {
+              "id": "bisoprololo",
+              "label": "Bisoprololo",
+              "aliases": [
+                "bisoprololo"
+              ]
+            },
+            {
+              "id": "metoprololo",
+              "label": "Metoprololo",
+              "aliases": [
+                "metoprololo"
+              ]
+            },
+            {
+              "id": "amlodipina",
+              "label": "Amlodipina",
+              "aliases": [
+                "amlodipina"
+              ]
+            }
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 80,
       "bloodPressure": "130/80",
@@ -16,7 +69,7 @@
       "temperature": 36.5,
       "respiratoryRate": 16
     },
-    "examBudgetEuro": 220,
+    "examBudgetEuro": 380,
     "advancedExams": {
       "values": {
         "ecg": {

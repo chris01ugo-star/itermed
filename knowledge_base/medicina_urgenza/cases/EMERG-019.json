@@ -160,6 +160,20 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 170,
+    "allergies": [
+      "nessuna"
+    ],
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "tc encefalo",
+          "tc",
+          "tac",
+          "tomografia"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 118,
       "bloodPressure": "100/60",
@@ -197,10 +211,72 @@
       "indicated": [],
       "contraindicated": [
         {
-          "id": "rx",
-          "label": "Radiografia del cranio",
+          "id": "alteplase",
+          "label": "Alteplase",
           "aliases": [
-            "radiografia"
+            "alteplase"
+          ],
+          "critical": true
+        },
+        {
+          "id": "eparina-sodica",
+          "label": "Eparina sodica",
+          "aliases": [
+            "eparina sodica"
+          ],
+          "critical": true
+        },
+        {
+          "id": "enoxaparina-sodica",
+          "label": "Enoxaparina sodica",
+          "aliases": [
+            "enoxaparina sodica"
+          ],
+          "critical": true
+        },
+        {
+          "id": "apixaban",
+          "label": "Apixaban",
+          "aliases": [
+            "apixaban"
+          ],
+          "critical": true
+        },
+        {
+          "id": "rivaroxaban",
+          "label": "Rivaroxaban",
+          "aliases": [
+            "rivaroxaban"
+          ],
+          "critical": true
+        },
+        {
+          "id": "edoxaban",
+          "label": "Edoxaban",
+          "aliases": [
+            "edoxaban"
+          ],
+          "critical": true
+        },
+        {
+          "id": "acido-acetilsalicilico",
+          "label": "Acido acetilsalicilico",
+          "aliases": [
+            "acido acetilsalicilico"
+          ]
+        },
+        {
+          "id": "clopidogrel",
+          "label": "Clopidogrel",
+          "aliases": [
+            "clopidogrel"
+          ]
+        },
+        {
+          "id": "ticagrelor",
+          "label": "Ticagrelor",
+          "aliases": [
+            "ticagrelor"
           ]
         }
       ]

@@ -12,6 +12,56 @@
     "fundus"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Antipertensivo orale di prima linea",
+          "anyOf": [
+            {
+              "id": "enalapril",
+              "label": "Enalapril",
+              "aliases": [
+                "enalapril"
+              ]
+            },
+            {
+              "id": "amlodipina",
+              "label": "Amlodipina",
+              "aliases": [
+                "amlodipina"
+              ]
+            }
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 85,
       "bloodPressure": "160/100",
@@ -19,7 +69,7 @@
       "temperature": 36.8,
       "respiratoryRate": 16
     },
-    "examBudgetEuro": 90,
+    "examBudgetEuro": 130,
     "advancedExams": {
       "values": {
         "ecg": {

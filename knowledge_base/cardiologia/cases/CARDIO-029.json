@@ -11,6 +11,58 @@
     "urine-sed"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Antibiotico ev dopo le emocolture",
+          "anyOf": [
+            {
+              "id": "ceftriaxone",
+              "label": "Ceftriaxone",
+              "aliases": [
+                "ceftriaxone"
+              ]
+            },
+            {
+              "id": "vancomicina",
+              "label": "Vancomicina",
+              "aliases": [
+                "vancomicina"
+              ]
+            }
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "terapia antibiotica",
+          "antibiotic",
+          "ceftriaxone",
+          "piperacillina",
+          "meropenem",
+          "vancomicina",
+          "daptomicina",
+          "ampicillina",
+          "penicillina",
+          "amoxicillina",
+          "gentamicina",
+          "oxacillina",
+          "cefazolina",
+          "cefepime",
+          "levofloxacina",
+          "clindamicina",
+          "amikacina",
+          "tazocin",
+          "rocefin"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 102,
       "bloodPressure": "110/70",
@@ -18,7 +70,7 @@
       "temperature": 38.8,
       "respiratoryRate": 24
     },
-    "examBudgetEuro": 160,
+    "examBudgetEuro": 180,
     "advancedExams": {
       "values": {
         "emocromo": {

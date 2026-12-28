@@ -160,6 +160,22 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 120,
+    "allergies": [
+      "nessuna"
+    ],
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "cardioversione elettrica",
+          "cardiover",
+          "defibrill",
+          "shock elettric",
+          "shock sincronizz",
+          "cve"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 160,
       "bloodPressure": "85/50",
@@ -193,14 +209,55 @@
       }
     },
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Sedazione prima dello shock",
+          "anyOf": [
+            {
+              "id": "midazolam",
+              "label": "Midazolam",
+              "aliases": [
+                "midazolam"
+              ]
+            },
+            {
+              "id": "diazepam",
+              "label": "Diazepam",
+              "aliases": [
+                "diazepam"
+              ]
+            }
+          ]
+        }
+      ],
       "contraindicated": [
         {
-          "id": "70j",
-          "label": "70-120 J come prima scelta nella FA",
+          "id": "verapamil",
+          "label": "Verapamil",
           "aliases": [
-            "70",
-            "flutter"
+            "verapamil"
+          ],
+          "critical": true
+        },
+        {
+          "id": "bisoprololo",
+          "label": "Bisoprololo",
+          "aliases": [
+            "bisoprololo"
+          ]
+        },
+        {
+          "id": "metoprololo",
+          "label": "Metoprololo",
+          "aliases": [
+            "metoprololo"
+          ]
+        },
+        {
+          "id": "propranololo",
+          "label": "Propranololo",
+          "aliases": [
+            "propranololo"
           ]
         }
       ]

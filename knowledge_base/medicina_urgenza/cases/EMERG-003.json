@@ -158,6 +158,10 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 80,
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 78,
       "bloodPressure": "122/74",
@@ -188,15 +192,7 @@
     },
     "therapyMatrix": {
       "indicated": [],
-      "contraindicated": [
-        {
-          "id": "coro",
-          "label": "Coronarografia contro il rifiuto",
-          "aliases": [
-            "coronarografia"
-          ]
-        }
-      ]
+      "contraindicated": []
     },
     "outcomeRules": {
       "win": [

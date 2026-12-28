@@ -159,6 +159,10 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 160,
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 120,
       "bloodPressure": "130/80",
@@ -190,14 +194,44 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Salbutamolo 5 mg e ipratropio 0,5 mg",
+          "label": "Salbutamolo",
           "anyOf": [
             {
-              "id": "neb",
-              "label": "Nebulizzazione immediata",
+              "id": "salbutamolo",
+              "label": "Salbutamolo",
               "aliases": [
-                "salbutamolo",
-                "ipratropio"
+                "salbutamolo"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Ipratropio",
+          "anyOf": [
+            {
+              "id": "ipratropio-bromuro",
+              "label": "Ipratropio bromuro",
+              "aliases": [
+                "ipratropio bromuro"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Steroide sistemico",
+          "anyOf": [
+            {
+              "id": "prednisone",
+              "label": "Prednisone",
+              "aliases": [
+                "prednisone"
+              ]
+            },
+            {
+              "id": "metilprednisolone",
+              "label": "Metilprednisolone",
+              "aliases": [
+                "metilprednisolone"
               ]
             }
           ]
@@ -205,11 +239,57 @@
       ],
       "contraindicated": [
         {
-          "id": "sedazione",
-          "label": "Sedazione",
+          "id": "diazepam",
+          "label": "Diazepam",
           "aliases": [
-            "sedazione",
-            "benzodiazepina"
+            "diazepam"
+          ],
+          "critical": true
+        },
+        {
+          "id": "lorazepam",
+          "label": "Lorazepam",
+          "aliases": [
+            "lorazepam"
+          ],
+          "critical": true
+        },
+        {
+          "id": "midazolam",
+          "label": "Midazolam",
+          "aliases": [
+            "midazolam"
+          ],
+          "critical": true
+        },
+        {
+          "id": "alprazolam",
+          "label": "Alprazolam",
+          "aliases": [
+            "alprazolam"
+          ],
+          "critical": true
+        },
+        {
+          "id": "propranololo",
+          "label": "Propranololo",
+          "aliases": [
+            "propranololo"
+          ],
+          "critical": true
+        },
+        {
+          "id": "bisoprololo",
+          "label": "Bisoprololo",
+          "aliases": [
+            "bisoprololo"
+          ]
+        },
+        {
+          "id": "metoprololo",
+          "label": "Metoprololo",
+          "aliases": [
+            "metoprololo"
           ]
         }
       ]

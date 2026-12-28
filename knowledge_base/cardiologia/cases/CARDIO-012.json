@@ -11,6 +11,81 @@
     "ecocardio"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Diuretico dell'ansa ev",
+          "anyOf": [
+            {
+              "id": "furosemide",
+              "label": "Furosemide",
+              "aliases": [
+                "furosemide"
+              ]
+            }
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "verapamil",
+          "label": "Verapamil",
+          "aliases": [
+            "verapamil"
+          ],
+          "critical": true
+        },
+        {
+          "id": "nitroglicerina",
+          "label": "Nitroglicerina",
+          "aliases": [
+            "nitroglicerina"
+          ]
+        },
+        {
+          "id": "bisoprololo",
+          "label": "Bisoprololo",
+          "aliases": [
+            "bisoprololo"
+          ]
+        },
+        {
+          "id": "metoprololo",
+          "label": "Metoprololo",
+          "aliases": [
+            "metoprololo"
+          ]
+        },
+        {
+          "id": "propranololo",
+          "label": "Propranololo",
+          "aliases": [
+            "propranololo"
+          ]
+        }
+      ]
+    },
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "ossigeno o supporto ventilatorio",
+          "ossigen",
+          "o2",
+          "cpap",
+          "niv",
+          "bilevel",
+          "bipap",
+          "ventilazion",
+          "vie-aeree",
+          "intubazion",
+          "maschera",
+          "boussignac"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 110,
       "bloodPressure": "90/60",
@@ -18,7 +93,7 @@
       "temperature": 37.5,
       "respiratoryRate": 28
     },
-    "examBudgetEuro": 150,
+    "examBudgetEuro": 190,
     "advancedExams": {
       "values": {
         "ecg": {

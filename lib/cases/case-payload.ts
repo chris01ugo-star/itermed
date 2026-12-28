@@ -51,6 +51,9 @@ export const PLAY_SESSION_FORBIDDEN_KEYS = [
   "ragSourceRefs",
   "expectedKeywords",
   "killerRules",
+  "therapyMatrix",
+  "goldTherapy",
+  "outcomeRules",
   "legalCriteria",
   "appropriatenessIndicators",
 ] as const;

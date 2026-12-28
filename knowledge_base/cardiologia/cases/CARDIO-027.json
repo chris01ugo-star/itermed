@@ -10,6 +10,110 @@
     "elettroliti"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Eparina",
+          "anyOf": [
+            {
+              "id": "eparina-sodica",
+              "label": "Eparina sodica",
+              "aliases": [
+                "eparina sodica"
+              ]
+            },
+            {
+              "id": "enoxaparina-sodica",
+              "label": "Enoxaparina sodica",
+              "aliases": [
+                "enoxaparina sodica"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Analgesia",
+          "anyOf": [
+            {
+              "id": "morfina",
+              "label": "Morfina",
+              "aliases": [
+                "morfina"
+              ]
+            },
+            {
+              "id": "fentanil",
+              "label": "Fentanil",
+              "aliases": [
+                "fentanil"
+              ]
+            },
+            {
+              "id": "tramadolo",
+              "label": "Tramadolo",
+              "aliases": [
+                "tramadolo"
+              ]
+            },
+            {
+              "id": "paracetamolo",
+              "label": "Paracetamolo",
+              "aliases": [
+                "paracetamolo"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Liquidi endovena",
+          "anyOf": [
+            {
+              "id": "sodio-cloruro-0-9",
+              "label": "Sodio cloruro 0,9%",
+              "aliases": [
+                "sodio cloruro 0,9%"
+              ]
+            },
+            {
+              "id": "ringer-lattato",
+              "label": "Ringer lattato",
+              "aliases": [
+                "ringer lattato"
+              ]
+            }
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "alteplase",
+          "label": "Alteplase",
+          "aliases": [
+            "alteplase"
+          ]
+        }
+      ]
+    },
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "eparina o rivascolarizzazione urgente dell'arto",
+          "eparina",
+          "enoxaparina",
+          "anticoagul",
+          "rivascolarizz",
+          "riperfusion",
+          "embolectom",
+          "trombectom",
+          "bypass",
+          "chirurg",
+          "endovascolar"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 102,
       "bloodPressure": "90/60",

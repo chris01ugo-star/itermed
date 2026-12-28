@@ -109,7 +109,9 @@ function auditCase(
 
   const matrix = resolveTherapyMatrix(baseline);
   if (!matrix) {
-    add("no_therapy");
+    // `indicated: []` scritto nel caso dichiara che non serve nessun farmaco.
+    const authored = baseline.therapyMatrix as { indicated?: unknown } | undefined;
+    if (!Array.isArray(authored?.indicated)) add("no_therapy");
   } else {
     const all = evaluateTherapyAppropriateness({ baselineExamFindings: baseline, prescriptions: formulary });
     if (all.omitted.length > 0) add("drug_not_in_formulary", all.omitted.map((drug) => drug.label).join("; "));
@@ -127,9 +129,12 @@ function auditCase(
   const rules = (baseline.killerRules ?? {}) as Record<string, unknown[] | undefined>;
   const hasRules = Boolean(rules.fatalIfPrescribed?.length || rules.fatalIfOmitted?.length || rules.requiredActs?.length);
   const hasFatalExam = mandatory.some((exam) => exam.isFatal) || wrong.some((exam) => exam.isFatal || exam.iatrogenicCritical);
-  if (!hasRules && !hasFatalExam) add("no_red_flags");
+  const hasCriticalDrug = matrix?.contraindicated.some((drug) => drug.critical) ?? false;
+  if (!hasRules && !hasFatalExam && !hasCriticalDrug) add("no_red_flags");
 
-  if (extractPatientAllergies(baseline).length === 0) add("no_allergies");
+  // "nessuna" è un valore esplicito: manca solo ciò che il caso non dichiara.
+  const declaresAllergies = Array.isArray(baseline.allergies) && baseline.allergies.length > 0;
+  if (!declaresAllergies && extractPatientAllergies(baseline).length === 0) add("no_allergies");
   if (!item.patientProfile) add("no_patient_profile");
   if (typeof authoredBudget !== "number") add("no_budget");
   if (!(Number(item.timeLimitMinutes) > 0)) add("no_time_limit");

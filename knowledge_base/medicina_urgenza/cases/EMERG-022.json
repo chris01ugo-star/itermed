@@ -160,6 +160,10 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 110,
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 180,
       "bloodPressure": "0/0",
@@ -207,8 +211,8 @@
           "label": "Adrenalina dopo il terzo shock",
           "anyOf": [
             {
-              "id": "adr",
-              "label": "Adrenalina 1 mg",
+              "id": "adrenalina",
+              "label": "Adrenalina",
               "aliases": [
                 "adrenalina"
               ]
@@ -219,11 +223,10 @@
           "label": "Amiodarone 300 mg dopo tre shock",
           "anyOf": [
             {
-              "id": "amio",
-              "label": "Amiodarone, o lidocaina se manca",
+              "id": "amiodarone",
+              "label": "Amiodarone",
               "aliases": [
-                "amiodarone",
-                "lidocaina"
+                "amiodarone"
               ]
             }
           ]
