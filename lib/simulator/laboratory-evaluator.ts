@@ -1,3 +1,4 @@
+import { clipText } from "@/lib/text/report-text";
 import { generateObject } from "ai";
 import { MODEL_GPT_6_LUNA, openAIObjectCall } from "@/lib/ai/models";
 import { asOpenAIStrictSchema } from "@/lib/ai/strict-schema";
@@ -70,9 +71,7 @@ function isMissingLabColumn(error: unknown): boolean {
 }
 
 function clip(text: string, max: number): string {
-  const trimmed = text.trim();
-  if (trimmed.length <= max) return trimmed;
-  return trimmed.slice(0, max - 1).trim();
+  return clipText(text, max);
 }
 
 function stepsText(steps: LabWaterfallStep[]): string {
@@ -359,7 +358,7 @@ function toEvaluation(input: {
         dismissalPenalty: 0,
         finalScore: grade.scores.empathy,
         final: grade.scores.empathy,
-        qualitativeLabel: communicationFeedback.slice(0, 180),
+        qualitativeLabel: clipText(communicationFeedback, 180),
         motivations: [],
         finalStressLevel: null,
         stressPenalty: 0,

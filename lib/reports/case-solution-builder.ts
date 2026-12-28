@@ -3,6 +3,11 @@
  * Non va mai inserita nel payload di gioco né nel referto pubblico.
  */
 
+import { flattenCatalogExams } from "@/lib/exam-catalog-structure";
+import { formatSourceTitle } from "@/lib/services/rag-relevance";
+
+const CATALOG_NAMES = new Map(flattenCatalogExams().map((exam) => [exam.id, exam.name] as const));
+
 export type CaseSolutionExam = {
   examId?: string;
   id?: string;
@@ -48,6 +53,12 @@ export type CaseSolutionPayload = {
 
 function tidy(value: unknown): string {
   return typeof value === "string" ? value.replace(/\s+/g, " ").trim() : "";
+}
+
+/** Id del percorso ("creat-urea-gfr") → nome dell'esame. I passi scritti per esteso restano invariati. */
+function stepLabel(step: string): string {
+  const text = tidy(step);
+  return CATALOG_NAMES.get(text) ?? (/^[a-z0-9]+(?:[-_][a-z0-9]+)+$/.test(text) ? text.replace(/[-_]+/g, " ") : text);
 }
 
 function examLabel(exam: CaseSolutionExam): string {
@@ -103,12 +114,10 @@ export function buildCaseSolutionPayload(
     tidy(row.id) ||
     "Diagnosi di riferimento non indicata nel fascicolo";
 
-  const steps = (row.goldStandardPath ?? []).map((step) => tidy(step)).filter(Boolean);
+  const steps = (row.goldStandardPath ?? []).map(stepLabel).filter(Boolean);
   const narrative = tidy(row.goldPathNarrative) || tidy(row.correctSolution) || fallback;
-  const rationale = [narrative, steps.length ? `Passi: ${steps.join(" → ")}` : ""]
-    .filter(Boolean)
-    .join(" ")
-    .trim() || diagnosis;
+  // I passi hanno il loro elenco: qui resta la motivazione.
+  const rationale = narrative || (steps.length ? `Passi: ${steps.join(" → ")}` : "") || diagnosis;
 
   const exams = [
     ...(row.mandatoryExams ?? []),
@@ -124,14 +133,14 @@ export function buildCaseSolutionPayload(
   const citations = [
     ...(row.escCitations ?? []),
     ...(row.auditMetrics?.escCitations ?? []),
-  ].map((item) => [tidy(item.title), tidy(item.source), tidy(item.quote)].filter(Boolean).join(" — "));
+  ].map((item) => [formatSourceTitle(tidy(item.title)), formatSourceTitle(tidy(item.source)), tidy(item.quote)].filter(Boolean).join(" — "));
   const shield = row.auditMetrics?.gelliBiancoShield;
   const legal = [
     tidy(shield?.art5Adherence),
     ...(shield?.legalCriteria ?? []).map(tidy),
     ...(row.legalConformity?.criteria ?? []).map((item) => tidy(item.description)),
       ...(row.legalConformity?.ragReferences ?? []).map((item) =>
-      [tidy(item.sourceRef), Array.isArray(item.articles) ? item.articles.map(tidy).filter(Boolean).join(", ") : tidy(item.articles)]
+      [formatSourceTitle(tidy(item.sourceRef)), Array.isArray(item.articles) ? item.articles.map(tidy).filter(Boolean).join(", ") : tidy(item.articles)]
         .filter(Boolean)
         .join(" "),
     ),

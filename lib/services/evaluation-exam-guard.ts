@@ -62,7 +62,8 @@ export function guardEvaluationAgainstFalseOmissions(
         userAction: staleOmissionText(row.userAction)
           ? VERIFIED_USER_ACTION
           : row.userAction,
-        penaltyOrBonusReason: `${row.penaltyOrBonusReason} [Corretto: esame risulta prescritto.]`,
+        // Il motivo contestava un'omissione che non c'è.
+        penaltyOrBonusReason: "",
       };
     }
     return row;

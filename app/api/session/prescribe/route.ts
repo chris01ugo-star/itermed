@@ -54,6 +54,15 @@ export async function POST(req: Request) {
         { status: 404 },
       );
     }
+    if (status === 422) {
+      return Response.json(
+        {
+          error: err instanceof Error ? err.message : "Prescrizione non valida.",
+          code: "INCOMPATIBLE_PRESCRIPTION",
+        },
+        { status: 422 },
+      );
+    }
     console.error("[POST /api/session/prescribe]", err);
     return Response.json({ error: "Internal error", code: "PRESCRIBE_FAILED" }, { status: 500 });
   }

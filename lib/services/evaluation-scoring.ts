@@ -1,3 +1,4 @@
+import { clipText } from "@/lib/text/report-text";
 import type { CaseDifficulty } from "@prisma/client";
 import type { ExamClinicalMeta } from "@/lib/exam-default-values";
 import type { AnamnesisQuestion, CaseExamDefinition } from "@/lib/data/cases/types";
@@ -242,8 +243,10 @@ export type ScoreBreakdown = {
     budgetEuro: number;
     /** Spesa effettiva combinata: esami + farmaci (€). */
     totalCostEuro: number;
-    /** Quota esami della spesa effettiva (€). */
+    /** Quota esami diagnostici della spesa effettiva (€). */
     examSpendEuro?: number;
+    /** Procedure invasive indicate, fuori dal bilancio (€). */
+    excludedProcedureEuro?: number;
     /** Quota farmaci della spesa effettiva (€). */
     medicationSpendEuro?: number;
     formula: string;
@@ -444,12 +447,14 @@ export const DIAGNOSIS_ATTEMPT_PENALTY_POINTS = 10;
 export const PATIENT_STRESS_FREE_BELOW = 50;
 /** Da questa soglia lo stress è critico per la comunicazione. */
 export const PATIENT_STRESS_CRITICAL_FROM = 80;
-export const PATIENT_STRESS_MODERATE_PENALTY = 15;
-export const PATIENT_STRESS_CRITICAL_PENALTY = 30;
+/** Malus a 50, a 80 e a 100. Il D-RIME misura già la relazione: lo stress la corregge, non la azzera. */
+export const PATIENT_STRESS_MIN_PENALTY = 5;
+export const PATIENT_STRESS_CRITICAL_PENALTY = 15;
+export const PATIENT_STRESS_MAX_PENALTY = 20;
 
 /**
  * Malus sul D-RIME in funzione dello stress finale (0–100).
- * < 50 → 0; 50–79 → −15; ≥ 80 → −30 e criticalPatientStress.
+ * < 50 → 0; 50–79 → da −5 a −15; ≥ 80 → da −15 a −20 e criticalPatientStress.
  * Punteggio = max(0, arrotonda(D-RIME − penalità)).
  */
 export function communicationStressPenalty(finalPatientStress: number | null | undefined): {
@@ -464,17 +469,20 @@ export function communicationStressPenalty(finalPatientStress: number | null | u
   if (finalStressLevel < PATIENT_STRESS_FREE_BELOW) {
     return { finalStressLevel, stressPenalty: 0, criticalPatientStress: false };
   }
-  if (finalStressLevel >= PATIENT_STRESS_CRITICAL_FROM) {
-    return {
-      finalStressLevel,
-      stressPenalty: PATIENT_STRESS_CRITICAL_PENALTY,
-      criticalPatientStress: true,
-    };
-  }
+  const criticalPatientStress = finalStressLevel >= PATIENT_STRESS_CRITICAL_FROM;
+  const [fromStress, toStress, fromPenalty, toPenalty] = criticalPatientStress
+    ? [PATIENT_STRESS_CRITICAL_FROM, 100, PATIENT_STRESS_CRITICAL_PENALTY, PATIENT_STRESS_MAX_PENALTY]
+    : [
+        PATIENT_STRESS_FREE_BELOW,
+        PATIENT_STRESS_CRITICAL_FROM,
+        PATIENT_STRESS_MIN_PENALTY,
+        PATIENT_STRESS_CRITICAL_PENALTY,
+      ];
+  const progress = (finalStressLevel - fromStress) / (toStress - fromStress);
   return {
     finalStressLevel,
-    stressPenalty: PATIENT_STRESS_MODERATE_PENALTY,
-    criticalPatientStress: false,
+    stressPenalty: Math.round(fromPenalty + (toPenalty - fromPenalty) * progress),
+    criticalPatientStress,
   };
 }
 
@@ -927,7 +935,7 @@ export function computeClinicalAccuracyScore(
     if (a.performed) {
       earnedWeight += w;
       motivations.push(
-        motivation("positive", `Eseguita azione critica ${a.criticalLevel} — «${a.description.slice(0, 72)}»`, {
+        motivation("positive", `Eseguita azione critica ${a.criticalLevel} — «${clipText(a.description, 160)}»`, {
           id: `clin_ok_${normalizeExamSlug(a.description).slice(0, 24)}`,
           scoreImpact: w,
           sourceRef: LEGAL_SOURCE_REFS.protocollo,
@@ -936,7 +944,7 @@ export function computeClinicalAccuracyScore(
     } else if (a.criticalLevel === "HIGH") {
       missedHigh += 1;
       motivations.push(
-        motivation("negative", `Omessa azione critica HIGH — «${a.description.slice(0, 72)}»`, {
+        motivation("negative", `Omessa azione critica HIGH — «${clipText(a.description, 160)}»`, {
           id: `clin_miss_h_${normalizeExamSlug(a.description).slice(0, 24)}`,
           scoreImpact: -w,
           sourceRef: LEGAL_SOURCE_REFS.protocollo,
@@ -945,7 +953,7 @@ export function computeClinicalAccuracyScore(
     } else {
       missedMedium += 1;
       motivations.push(
-        motivation("negative", `Omessa azione critica MEDIUM — «${a.description.slice(0, 72)}»`, {
+        motivation("negative", `Omessa azione critica MEDIUM — «${clipText(a.description, 160)}»`, {
           id: `clin_miss_m_${normalizeExamSlug(a.description).slice(0, 24)}`,
           scoreImpact: -w,
           sourceRef: LEGAL_SOURCE_REFS.protocollo,
@@ -1214,6 +1222,7 @@ export function computeAppropriatenessScore(
   options?: {
     orderedExams?: Array<{ id?: string; name?: string; cost?: number }> | null;
     goldStandardPath?: string[] | null;
+    mandatoryExams?: CaseExamDefinition[] | null;
     inappropriateExams?: CaseExamDefinition[] | null;
   },
 ): {
@@ -1261,7 +1270,9 @@ export function computeAppropriatenessScore(
 
   const overPrescribed = ordered.filter((exam) => {
     if (goldExams.length === 0) return false;
-    return !examMatchesGold(exam, goldExams);
+    // Una voce di un pannello obbligatorio (l'emocromo negli ematochimici di routine) non è un eccesso.
+    const panelItems = (options?.mandatoryExams ?? []).flatMap((item) => item.componentExamIds ?? []);
+    return !examMatchesGold(exam, [...goldExams, ...panelItems]);
   });
   const caseInappropriate = options?.inappropriateExams ?? [];
 
@@ -1297,7 +1308,7 @@ export function computeAppropriatenessScore(
     if (matched && (overPrescribed.includes(matched) || examMatchesGold(matched, goldExams))) continue;
     if (!matched) {
       motivations.push(
-        motivation("neutral", `Segnalazione non confermata dal registro, senza penalità — «${a.description.slice(0, 72)}»`, {
+        motivation("neutral", `Segnalazione non confermata dal registro, senza penalità — «${clipText(a.description, 160)}»`, {
           id: `exam_unverified_${normalizeExamSlug(a.description).slice(0, 20)}`,
           scoreImpact: 0,
         }),
@@ -1312,7 +1323,7 @@ export function computeAppropriatenessScore(
     motivations.push(
       motivation(
         "negative",
-        `Esame incongruente (${decision.tier}, −${decision.percent}%) — «${a.description.slice(0, 72)}»${citation ? ` — evidenza: ${citation}` : ""}`,
+        `Esame incongruente (${decision.tier}, −${decision.percent}%) — «${clipText(a.description, 160)}»${citation ? ` — evidenza: ${citation}` : ""}`,
         {
           id: `exam_incong_${normalizeExamSlug(a.description).slice(0, 20)}`,
           scoreImpact: -decision.percent,
@@ -1332,7 +1343,7 @@ export function computeAppropriatenessScore(
     motivations.push(
       motivation(
         "negative",
-        `Esame fuori Gold Standard (${decision.tier}, −${decision.percent}%, waste €${Number(exam.cost ?? 0).toFixed(2)}) — «${label.slice(0, 72)}» — evidenza: ${citation}`,
+        `Esame fuori Gold Standard (${decision.tier}, −${decision.percent}%, waste €${Number(exam.cost ?? 0).toFixed(2)}) — «${clipText(label, 160)}» — evidenza: ${citation}`,
         {
           id: `exam_over_${normalizeExamSlug(exam.id || exam.name || "x").slice(0, 20)}`,
           scoreImpact: -decision.percent,
@@ -1443,6 +1454,7 @@ export function computeEconomicSustainabilityScore(
       budgetEuro: result.budgetEuro,
       totalCostEuro: result.actualSpendEuro,
       examSpendEuro: result.examSpendEuro,
+      excludedProcedureEuro: result.excludedProcedureEuro,
       medicationSpendEuro: result.medicationSpendEuro,
       formula: `Efficienza ${result.efficiencyPercent}% su (esami €${result.examSpendEuro.toFixed(2)} + farmaci €${result.medicationSpendEuro.toFixed(2)}) vs ideale €${result.idealSpendEuro.toFixed(2)} − sprechi €${result.wasteEuro.toFixed(2)} − omissioni`,
       final: result.score,
@@ -1735,6 +1747,7 @@ export function deriveDimensionScores(params: {
   const exams = computeAppropriatenessScore(params.inappropriateActions, {
     orderedExams: params.orderedExams,
     goldStandardPath: params.goldStandardPath,
+    mandatoryExams: params.mandatoryExams,
     inappropriateExams: params.inappropriateExams,
   });
   const economy = computeEconomicSustainabilityScore(params.totalCostEuro, params.budgetEuro, {
@@ -1916,7 +1929,7 @@ export function applyPedagogicalSeverityGates(params: {
       (breakdown.economy.totalCostEuro ?? 0) - (breakdown.economy.medicationSpendEuro ?? 0),
     );
   const economyRescored = computeEconomicSustainabilityScore(
-    examOnlyEuro,
+    examOnlyEuro + (breakdown.economy.excludedProcedureEuro ?? 0),
     breakdown.economy.budgetEuro,
     {
       examsAppropriatenessScore: scores.exams,

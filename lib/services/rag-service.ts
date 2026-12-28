@@ -8,6 +8,7 @@ import { prisma } from "@/lib/prisma";
 import { sanitizeForExternalAI } from "@/lib/security/sanitize-for-ai";
 import { truncateForLlmContext } from "@/lib/security/prompt-context";
 import { embedQueryTextCached } from "@/lib/ai/embedding-cache";
+import { formatSourceTitle, selectRelevantChunks } from "@/lib/services/rag-relevance";
 import {
   canonicalSpecialtyName,
   EMPATHY_SPECIALTY,
@@ -21,6 +22,8 @@ import {
 const LEGAL_TOP_K = 8;
 const PROTOCOL_TOP_K = 4;
 const ECONOMIC_TOP_K = 4;
+/** Candidati per ogni posto: una parte cade perché bibliografia, indice o fuori tema. */
+const CANDIDATE_FACTOR = 4;
 const CHUNK_SIZE = 1000;
 const CHUNK_OVERLAP = 200;
 
@@ -84,6 +87,8 @@ export type RelevantGuidelines = {
 export type GetRelevantGuidelinesParams = {
   finalDiagnosis?: string;
   caseContext?: string;
+  /** Diagnosi, condizione e titolo del caso. Esclude i documenti dedicati ad altre patologie. */
+  caseTopic?: string;
   reportText?: string;
   tags?: string[];
   /** Canonical specialty id from `MedicalSpecialty`. */
@@ -560,6 +565,13 @@ export class RagService {
       specialtyName: params.specialtyName,
     });
 
+    const caseTopic = params.caseTopic?.trim() || params.finalDiagnosis;
+    const relevant = (candidates: GuidelineChunk[], limit: number) =>
+      selectRelevantChunks(candidates, caseTopic, limit).map((chunk) => ({
+        ...chunk,
+        title: formatSourceTitle(chunk.title),
+      }));
+
     let legalChunks: GuidelineChunk[] = [];
     let protocolChunks: GuidelineChunk[] = [];
     let economicChunks: GuidelineChunk[] = [];
@@ -578,6 +590,7 @@ export class RagService {
             specialtyId,
             specialtyName,
             secondarySpecialties,
+            LEGAL_TOP_K * CANDIDATE_FACTOR,
           ),
           this.retrieveProtocolFromPinecone(
             embedding,
@@ -585,6 +598,7 @@ export class RagService {
             specialtyId,
             specialtyName,
             secondarySpecialties,
+            PROTOCOL_TOP_K * CANDIDATE_FACTOR,
           ),
           this.retrieveEconomicFromPinecone(
             query,
@@ -593,13 +607,14 @@ export class RagService {
             specialtyId,
             specialtyName,
             secondarySpecialties,
+            ECONOMIC_TOP_K * CANDIDATE_FACTOR,
           ),
         ]);
-        if (legalResult.status === "fulfilled") legalChunks = legalResult.value;
+        if (legalResult.status === "fulfilled") legalChunks = relevant(legalResult.value, LEGAL_TOP_K);
         else log.warn("Pinecone legal retrieval failed", { error: legalResult.reason });
-        if (protocolResult.status === "fulfilled") protocolChunks = protocolResult.value;
+        if (protocolResult.status === "fulfilled") protocolChunks = relevant(protocolResult.value, PROTOCOL_TOP_K);
         else log.warn("Pinecone protocol retrieval failed", { error: protocolResult.reason });
-        if (economicResult.status === "fulfilled") economicChunks = economicResult.value;
+        if (economicResult.status === "fulfilled") economicChunks = relevant(economicResult.value, ECONOMIC_TOP_K);
         else log.warn("Pinecone economic retrieval failed", { error: economicResult.reason });
         if (legalChunks.length > 0) legalSource = "pinecone";
         if (protocolChunks.length > 0) protocolSource = "pinecone";
@@ -612,8 +627,15 @@ export class RagService {
     const postgresFallbacks: Array<Promise<void>> = [];
     if (legalChunks.length === 0) {
       postgresFallbacks.push(
-        this.retrieveLegalFromPostgres(query, specialtyHints, specialtyId, specialtyName)
-          .then((chunks) => {
+        this.retrieveLegalFromPostgres(
+          query,
+          specialtyHints,
+          specialtyId,
+          specialtyName,
+          LEGAL_TOP_K * CANDIDATE_FACTOR,
+        )
+          .then((candidates) => {
+            const chunks = relevant(candidates, LEGAL_TOP_K);
             if (chunks.length > 0) {
               legalChunks = chunks;
               legalSource = "postgres";
@@ -626,8 +648,15 @@ export class RagService {
     }
     if (protocolChunks.length === 0) {
       postgresFallbacks.push(
-        this.retrieveProtocolFromPostgres(query, specialtyHints, specialtyId, specialtyName)
-          .then((chunks) => {
+        this.retrieveProtocolFromPostgres(
+          query,
+          specialtyHints,
+          specialtyId,
+          specialtyName,
+          PROTOCOL_TOP_K * CANDIDATE_FACTOR,
+        )
+          .then((candidates) => {
+            const chunks = relevant(candidates, PROTOCOL_TOP_K);
             if (chunks.length > 0) {
               protocolChunks = chunks;
               protocolSource = "postgres";
@@ -640,8 +669,15 @@ export class RagService {
     }
     if (economicChunks.length === 0) {
       postgresFallbacks.push(
-        this.retrieveEconomicFromPostgres(query, specialtyHints, specialtyId, specialtyName)
-          .then((chunks) => {
+        this.retrieveEconomicFromPostgres(
+          query,
+          specialtyHints,
+          specialtyId,
+          specialtyName,
+          ECONOMIC_TOP_K * CANDIDATE_FACTOR,
+        )
+          .then((candidates) => {
+            const chunks = relevant(candidates, ECONOMIC_TOP_K);
             if (chunks.length > 0) {
               economicChunks = chunks;
               economicSource = "postgres";
@@ -730,7 +766,7 @@ export class RagService {
     const allowed = allowedSpecialtyLabels(specialtyName, secondarySpecialties);
     const legalFilter = mergePineconeFilters({ pillar: { $eq: "LEGAL" } }, specialtyFilter);
     const response = await index.namespace("guidelines").query({
-      topK: Math.max(limit * 3, 18),
+      topK: Math.max(limit * 2, 18),
       vector: embedding,
       includeMetadata: true,
       ...(legalFilter ? { filter: legalFilter } : {}),

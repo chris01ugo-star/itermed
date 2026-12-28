@@ -1,8 +1,9 @@
+import { clipText } from "@/lib/text/report-text";
 import { z } from "zod";
 import { generateObject } from "ai";
 import { runAuditCall } from "@/lib/ai/audit-call";
 import { MODEL_GPT_6_LUNA, openAIObjectCall } from "@/lib/ai/models";
-import { asOpenAIStrictSchema } from "@/lib/ai/strict-schema";
+import { asReportSchema } from "@/lib/ai/strict-schema";
 import { formatAuditChatTranscript } from "@/lib/services/audit-chat-transcript";
 import type { PatientProfile } from "@/lib/data/cases/types";
 import {
@@ -228,7 +229,7 @@ export function gateClassifiedIntentsForFsm(
       const category = classifyDoctorIntentLexical(utterance, { requireClearMatch: true });
       return {
         turnIndex,
-        utteranceExcerpt: utterance.slice(0, 240),
+        utteranceExcerpt: clipText(utterance, 240),
         intents: [
           {
             category,
@@ -265,7 +266,7 @@ export function gateClassifiedIntentsForFsm(
     const category = classifyDoctorIntentLexical(utterance, { requireClearMatch: true });
     return {
       turnIndex: turn.turnIndex,
-      utteranceExcerpt: turn.utteranceExcerpt ?? utterance.slice(0, 240),
+      utteranceExcerpt: turn.utteranceExcerpt ?? clipText(utterance, 240),
       intents: [
         {
           category,
@@ -289,7 +290,7 @@ function evidenceFor(
   category: DoctorIntentCategory,
 ): string | undefined {
   const act = dRime.acts.find((a) => a.intent === category || a.intents.includes(category));
-  return act?.utterance.slice(0, 180);
+  return act ? clipText(act.utterance, 180) : undefined;
 }
 
 export function mapDRimeToRelationalAudit(params: {
@@ -322,7 +323,7 @@ export function mapDRimeToRelationalAudit(params: {
   const flaws: RelationalAuditResult["criticalRelationalFlaws"] = [];
   for (const act of paternalism) {
     flaws.push({
-      doctorUtteranceOrOmission: act.utterance.slice(0, 240),
+      doctorUtteranceOrOmission: clipText(act.utterance, 240),
       psychologicalImpact: "Aumento deterministico di Anxiety e Defensiveness (FSM: PATERNALISTIC_COMMAND).",
       riasViolationType: "Paternalistic / task-only dominance",
       suggestedEvidenceBasedAlternative:
@@ -331,7 +332,7 @@ export function mapDRimeToRelationalAudit(params: {
   }
   for (const act of discord) {
     flaws.push({
-      doctorUtteranceOrOmission: act.utterance.slice(0, 240),
+      doctorUtteranceOrOmission: clipText(act.utterance, 240),
       psychologicalImpact: "Distress non raccolto — transizione FSM DISCORDANCE.",
       riasViolationType: "Ignored socio-emotional cue",
       suggestedEvidenceBasedAlternative:
@@ -340,7 +341,7 @@ export function mapDRimeToRelationalAudit(params: {
   }
   for (const act of bypass) {
     flaws.push({
-      doctorUtteranceOrOmission: act.utterance.slice(0, 240),
+      doctorUtteranceOrOmission: clipText(act.utterance, 240),
       psychologicalImpact:
         "Bypass emotivo: Trust in crollo e Anxiety in picco (FSM: EMOTIONAL_BYPASS).",
       riasViolationType: "Emotional bypass / task intrusion after affect",
@@ -350,7 +351,7 @@ export function mapDRimeToRelationalAudit(params: {
   }
   for (const act of formulaic) {
     flaws.push({
-      doctorUtteranceOrOmission: act.utterance.slice(0, 240),
+      doctorUtteranceOrOmission: clipText(act.utterance, 240),
       psychologicalImpact:
         "Rassicurazione meccanica: il paziente legge inautenticità (FSM: FORMULAIC_EMPATHY, Trust− Defensiveness+).",
       riasViolationType: "Formulaic / non-specific empathy",
@@ -360,7 +361,7 @@ export function mapDRimeToRelationalAudit(params: {
   }
   for (const act of defensive) {
     flaws.push({
-      doctorUtteranceOrOmission: act.utterance.slice(0, 240),
+      doctorUtteranceOrOmission: clipText(act.utterance, 240),
       psychologicalImpact: "Concessione difensiva: appeasement a breve, rinforzo del bias.",
       riasViolationType: "Defensive medicine / inappropriate concession",
       suggestedEvidenceBasedAlternative:
@@ -408,7 +409,11 @@ export function mapDRimeToRelationalAudit(params: {
         clinicalImpactNote: "Shared decision making (OPTION_ELICITATION).",
       },
     ],
-    criticalRelationalFlaws: flaws,
+    // Una frase del medico genera un solo rilievo: il primo è il più grave.
+    criticalRelationalFlaws: flaws.filter(
+      (flaw, index) =>
+        flaws.findIndex((other) => other.doctorUtteranceOrOmission === flaw.doctorUtteranceOrOmission) === index,
+    ),
     spikesProtocolCompliance: {
       isApplicable: Boolean(params.isBadNewsCase) || dRime.acts.length > 0,
       adherenceScorePercentage: dRime.spikesEmpathyScore,
@@ -424,7 +429,7 @@ export function mapDRimeToRelationalAudit(params: {
     empathicOpportunitiesCaptured: dRime.empathicOpportunitiesCaptured,
     ruptureRepairDetected: dRime.ruptureRepairDetected,
     relationalEvidence: dRime.acts.slice(0, 3).map((act) => ({
-      quote: act.utterance.replace(/\s+/g, " ").trim().slice(0, 120),
+      quote: clipText(act.utterance.replace(/\s+/g, " "), 120),
       note: act.intentLabel,
     })),
   };
@@ -464,7 +469,7 @@ NON restituire Trust, Anxiety, Defensiveness, né alcun punteggio CARE/RIAS/SPIK
       abortSignal,
       system: RELATIONAL_AUDIT_SYSTEM_PROMPT,
       prompt: userPrompt,
-      schema: asOpenAIStrictSchema(DoctorIntentExtractionSchema),
+      schema: asReportSchema(DoctorIntentExtractionSchema),
     }),
   );
 

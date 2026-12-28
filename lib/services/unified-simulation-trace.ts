@@ -4,6 +4,7 @@
  * The gold diagnosis is used only to set a boolean and is never copied out.
  */
 
+import { clipText } from "@/lib/text/report-text";
 import { visibleMedicationName } from "@/lib/medications/dci";
 
 import { examIdMatchesExactly, examIdSatisfies } from "@/lib/exam-aliases";
@@ -94,7 +95,7 @@ export const DISCHARGE_MIN_CHARS = 15;
 
 function clean(value: unknown, max = 400): string {
   if (typeof value !== "string") return "";
-  return value.replace(/\s+/g, " ").trim().slice(0, max);
+  return clipText(value.replace(/\s+/g, " "), max);
 }
 
 function asRecord(value: unknown): Record<string, unknown> | null {
@@ -161,10 +162,12 @@ function classifyExam(
   indicated: Set<string>,
   inappropriate: Set<string>,
   fatal: Set<string>,
+  acceptable: Set<string>,
 ): TraceDiagnosticExam["classification"] {
   if ([...fatal].some((flagged) => examIdMatchesExactly(id, flagged))) return "controindicato";
   if ([...indicated].some((wanted) => examIdSatisfies(id, wanted))) return "indicato";
   if ([...inappropriate].some((flagged) => examIdMatchesExactly(id, flagged))) return "inappropriato";
+  if ([...acceptable].some((item) => examIdSatisfies(id, item))) return "appropriato";
   // Fuori dal percorso del caso, ma non segnato come errore. Senza un elenco non si giudica.
   return indicated.size > 0 ? "ridondante" : "appropriato";
 }
@@ -181,6 +184,8 @@ export function buildUnifiedSimulationTrace(input: {
   examOverrides?: unknown;
   indicatedExamIds?: string[] | null;
   inappropriateExamIds?: string[] | null;
+  /** Voci di un pannello obbligatorio: accettate se richieste, non contestate se mancano. */
+  acceptableExamIds?: string[] | null;
   fatalExamIds?: string[] | null;
   prescriptions?: Array<{
     commercialName?: string;
@@ -206,6 +211,7 @@ export function buildUnifiedSimulationTrace(input: {
   const indicated = new Set((input.indicatedExamIds ?? []).map(norm));
   const inappropriate = new Set((input.inappropriateExamIds ?? []).map(norm));
   const fatal = new Set((input.fatalExamIds ?? []).map(norm));
+  const acceptable = new Set((input.acceptableExamIds ?? []).map(norm));
   const overrides = readOverrides(input.examOverrides);
   const catalog = new Map(
     (input.exams ?? [])
@@ -225,7 +231,7 @@ export function buildUnifiedSimulationTrace(input: {
       summary: report?.summary ?? "",
       isAbnormal: report?.isAbnormal ?? null,
       formattedText: report?.formattedText ?? "",
-      classification: classifyExam(id, indicated, inappropriate, fatal),
+      classification: classifyExam(id, indicated, inappropriate, fatal, acceptable),
     };
   });
 

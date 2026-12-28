@@ -578,6 +578,7 @@ export function summarizeMedicationEconomics(params: {
   baselineExamFindings?: unknown;
   prescriptions?: PricedPrescription[] | null;
 }): {
+  hasTherapyMatrix: boolean;
   medicationSpendEuro: number;
   idealMedicationEuro: number;
   lines: MedicationEconomyLine[];
@@ -588,6 +589,7 @@ export function summarizeMedicationEconomics(params: {
   const matrix = resolveTherapyMatrix(params.baselineExamFindings);
   if (!matrix) {
     return {
+      hasTherapyMatrix: false,
       medicationSpendEuro,
       idealMedicationEuro: 0,
       lines: prescriptions.map((rx) => ({
@@ -648,7 +650,7 @@ export function summarizeMedicationEconomics(params: {
     });
   });
 
-  return { medicationSpendEuro, idealMedicationEuro, lines, omittedIndicated };
+  return { hasTherapyMatrix: true, medicationSpendEuro, idealMedicationEuro, lines, omittedIndicated };
 }
 
 function firstMatch(

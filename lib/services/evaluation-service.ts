@@ -14,6 +14,7 @@ import {
   ClinicalDeltaRowSchema,
   CoachingFeedbackSchema,
   EconomicAnalysisSchema,
+  type ClinicalDeltaRow,
 } from "@/lib/services/evaluation-report-types";
 import {
   deriveDimensionScores,
@@ -35,7 +36,8 @@ import { fenceContext, truncateForLlmContext } from "@/lib/security/prompt-conte
 import { mentionsExam } from "@/lib/services/fatal-error-verification";
 import { runAuditCall } from "@/lib/ai/audit-call";
 import { MODEL_GPT_61_TERRA, openAIObjectCall, openAIObjectModel } from "@/lib/ai/models";
-import { asOpenAIStrictSchema } from "@/lib/ai/strict-schema";
+import { asReportSchema } from "@/lib/ai/strict-schema";
+import { clipText } from "@/lib/text/report-text";
 import { parseGoldStandardPath } from "@/lib/cases/simulation-time";
 import { resolveSsnTariffEuro } from "@/lib/services/exam-ssn-tariff-resolver";
 
@@ -107,54 +109,49 @@ export const AnalyticalEvaluationSchema = z.object({
     .nullable(),
 });
 
-/** Soft-trim overlong strings / coerce sparse/null fields after a successful model response. */
+/** Riempie i campi vuoti e accorcia i testi troppo lunghi alla fine di una frase. */
 export function normalizeAnalyticalEvaluation(
   raw: z.infer<typeof AnalyticalEvaluationSchema>,
 ): AnalyticalEvaluation {
-  const clip = (value: string | null | undefined, max: number) => {
-    const s = value ?? "";
-    return s.length > max ? s.slice(0, max) : s;
-  };
-
   return {
     criticalActions: (raw.criticalActions ?? []).slice(0, 12).map((item) => ({
-      description: clip(item.description, 200),
+      description: clipText(item.description, 280),
       performed: Boolean(item.performed),
       criticalLevel: item.criticalLevel === "HIGH" ? ("HIGH" as const) : ("MEDIUM" as const),
-      feedback: clip(item.feedback, 320),
-      evidenceCitation: clip(item.evidenceCitation, 240),
+      feedback: clipText(item.feedback, 480),
+      evidenceCitation: clipText(item.evidenceCitation, 240),
     })),
     inappropriateActions: (raw.inappropriateActions ?? []).slice(0, 12).map((item) => ({
-      description: clip(item.description, 200),
+      description: clipText(item.description, 280),
       performed: Boolean(item.performed),
-      feedback: clip(item.feedback, 320),
+      feedback: clipText(item.feedback, 480),
       penaltyWeight: Math.max(0, Math.min(100, Number(item.penaltyWeight) || 0)),
-      evidenceCitation: clip(item.evidenceCitation, 240),
+      evidenceCitation: clipText(item.evidenceCitation, 240),
     })),
     empathyChecklist: (raw.empathyChecklist ?? []).slice(0, 10).map((item) => ({
-      parameter: clip(item.parameter, 120),
+      parameter: clipText(item.parameter, 160),
       met: Boolean(item.met),
-      feedback: clip(item.feedback, 280),
+      feedback: clipText(item.feedback, 400),
     })),
     feedback: {
-      strengths: (raw.feedback?.strengths ?? []).slice(0, 3).map((s) => clip(s, 160)),
-      weaknesses: (raw.feedback?.weaknesses ?? []).slice(0, 3).map((s) => clip(s, 160)),
-      clinicalNote: clip(raw.feedback?.clinicalNote, 400),
-      prescribingNote: clip(raw.feedback?.prescribingNote, 400),
-      empathyNote: clip(raw.feedback?.empathyNote, 300),
-      economyNote: clip(raw.feedback?.economyNote, 300),
-      correctSolution: clip(raw.feedback?.correctSolution, 320),
+      strengths: (raw.feedback?.strengths ?? []).slice(0, 3).map((s) => clipText(s, 320)),
+      weaknesses: (raw.feedback?.weaknesses ?? []).slice(0, 3).map((s) => clipText(s, 320)),
+      clinicalNote: clipText(raw.feedback?.clinicalNote, 700),
+      prescribingNote: clipText(raw.feedback?.prescribingNote, 700),
+      empathyNote: clipText(raw.feedback?.empathyNote, 600),
+      economyNote: clipText(raw.feedback?.economyNote, 600),
+      correctSolution: clipText(raw.feedback?.correctSolution, 700),
     },
     evidence: {
-      legalSources: (raw.evidence?.legalSources ?? []).slice(0, 8).map((s) => clip(s, 120)),
-      protocolSources: (raw.evidence?.protocolSources ?? []).slice(0, 6).map((s) => clip(s, 120)),
+      legalSources: (raw.evidence?.legalSources ?? []).slice(0, 8).map((s) => clipText(s, 200)),
+      protocolSources: (raw.evidence?.protocolSources ?? []).slice(0, 6).map((s) => clipText(s, 200)),
     },
     clinicalDeltaTable: (raw.clinicalDeltaTable ?? []).slice(0, 20).map((row) => ({
-      protocolAction: clip(row.protocolAction, 200),
-      userAction: clip(row.userAction, 200),
+      protocolAction: clipText(row.protocolAction, 320),
+      userAction: clipText(row.userAction, 320),
       status: row.status ?? "MISSED",
-      penaltyOrBonusReason: clip(row.penaltyOrBonusReason, 320),
-      evidenceCitation: clip(row.evidenceCitation, 240),
+      penaltyOrBonusReason: clipText(row.penaltyOrBonusReason, 480),
+      evidenceCitation: clipText(row.evidenceCitation, 240),
     })),
     economicAnalysis: {
       targetBudget: Math.max(0, Number(raw.economicAnalysis?.targetBudget) || 0),
@@ -162,30 +159,30 @@ export function normalizeAnalyticalEvaluation(
       unnecessaryExpenses: (raw.economicAnalysis?.unnecessaryExpenses ?? [])
         .slice(0, 15)
         .map((e) => ({
-          examName: clip(e.examName, 120),
+          examName: clipText(e.examName, 120),
           cost: Math.max(0, Number(e.cost) || 0),
-          reason: clip(e.reason, 280),
-          evidenceCitation: clip(e.evidenceCitation, 240),
+          reason: clipText(e.reason, 400),
+          evidenceCitation: clipText(e.evidenceCitation, 240),
         })),
       missedRequiredExams: (raw.economicAnalysis?.missedRequiredExams ?? [])
         .slice(0, 15)
         .map((e) => ({
-          examName: clip(e.examName, 120),
+          examName: clipText(e.examName, 120),
           cost: Math.max(0, Number(e.cost) || 0),
-          reason: clip(e.reason, 280),
-          evidenceCitation: clip(e.evidenceCitation, 240),
+          reason: clipText(e.reason, 400),
+          evidenceCitation: clipText(e.evidenceCitation, 240),
         })),
     },
     coachingFeedback: {
-      empatia: clip(raw.coachingFeedback?.empatia, 400),
-      tutelaLegale: clip(raw.coachingFeedback?.tutelaLegale, 400),
-      economicita: clip(raw.coachingFeedback?.economicita, 400),
-      accuratezza: clip(raw.coachingFeedback?.accuratezza, 400),
+      empatia: clipText(raw.coachingFeedback?.empatia, 700),
+      tutelaLegale: clipText(raw.coachingFeedback?.tutelaLegale, 700),
+      economicita: clipText(raw.coachingFeedback?.economicita, 700),
+      accuratezza: clipText(raw.coachingFeedback?.accuratezza, 700),
     },
     neurologicalRedFlagDetected: Boolean(raw.neurologicalRedFlagDetected),
     fatalErrors: (raw.fatalErrors ?? []).slice(0, 8).map((item) => ({
-      description: clip(item.description, 200),
-      rationale: clip(item.rationale, 320),
+      description: clipText(item.description, 280),
+      rationale: clipText(item.rationale, 480),
     })),
   };
 }
@@ -224,13 +221,7 @@ export type AnalyticalEvaluation = {
     legalSources: string[];
     protocolSources: string[];
   };
-  clinicalDeltaTable: Array<{
-    protocolAction: string;
-    userAction: string;
-    status: "MET" | "MISSED" | "DELAYED";
-    penaltyOrBonusReason: string;
-    evidenceCitation: string;
-  }>;
+  clinicalDeltaTable: ClinicalDeltaRow[];
   economicAnalysis: {
     targetBudget: number;
     actualSpent: number;
@@ -325,7 +316,7 @@ export function buildDeterministicAnalyticalFallback(params: {
             examHaystack.includes(key) ||
             key.split(/[\s/_-]+/).some((token) => token.length >= 3 && examHaystack.includes(token));
           return {
-            protocolAction: step.slice(0, 200),
+            protocolAction: clipText(step, 200),
             userAction: met
               ? "Evidenza prescrittiva / milestone (fallback deterministico)"
               : "Non evidenziato nel trascritto esami",
@@ -362,7 +353,7 @@ export function buildDeterministicAnalyticalFallback(params: {
     criticalActions: [
       {
         description:
-          gold[0]?.slice(0, 200) ||
+          clipText(gold[0], 200) ||
           "Avviare anamnesi mirata e stabilizzazione ABC ove indicato",
         performed: hasDoctorTurns || exams.length > 0,
         criticalLevel: "HIGH",
@@ -371,7 +362,7 @@ export function buildDeterministicAnalyticalFallback(params: {
         evidenceCitation: hasDoctorTurns ? "turni MEDICO nel trascritto" : "registro esami",
       },
       ...(gold.slice(1, 3).map((step) => ({
-        description: step.slice(0, 200),
+        description: clipText(step, 200),
         performed:
           examHaystack.includes(step.toLowerCase()) ||
           step
@@ -447,13 +438,13 @@ export function buildDeterministicAnalyticalFallback(params: {
         .map((r) => {
           const examId = r.protocolAction.trim();
           return {
-            examName: examId.slice(0, 120),
+            examName: clipText(examId, 160),
             cost: resolveSsnTariffEuro({
               examId,
               catalog: params.examCatalog,
               authoredPriceEuro: authoredPriceById.get(examId) ?? null,
             }),
-            reason: r.penaltyOrBonusReason.slice(0, 280),
+            reason: clipText(r.penaltyOrBonusReason, 400),
             evidenceCitation: r.evidenceCitation || "Gold Standard non documentato in chat",
           };
         }),
@@ -550,6 +541,8 @@ export type EvaluateSimulationInput = {
   canGiveHistory?: boolean;
   /** Stress finale del paziente (0–100), letto da `CaseSession.patientStress`. */
   finalPatientStress?: number | null;
+  /** Manovre, parametri, esami, referti e terapie registrati dal server. */
+  sessionFacts?: string | null;
 };
 
 export type GenerateObjectFn = typeof generateObject;
@@ -583,8 +576,8 @@ export function sanitizeChatHistory(chatHistory: ChatMessage[] | undefined): Cha
       role: m.role,
       content:
         m.role === "user"
-          ? sanitizeForExternalAI(m.content.trim().slice(0, MAX_CHAT_MESSAGE_CHARS))
-          : m.content.trim().slice(0, MAX_CHAT_MESSAGE_CHARS),
+          ? sanitizeForExternalAI(clipText(m.content, MAX_CHAT_MESSAGE_CHARS))
+          : clipText(m.content, MAX_CHAT_MESSAGE_CHARS),
     }))
     .slice(-MAX_CHAT_MESSAGES);
 }
@@ -871,11 +864,14 @@ ISTRUZIONI ANALITICHE (OBBLIGATORIE):
 
 4) coachingFeedback — consigli actionable per empatia, economicita, accuratezza. Il campo tutelaLegale deve essere una stringa vuota (valutazione medico-legale demandata all'audit legale dedicato).
 
+   SCRITTURA (vale per ogni campo di testo): frasi brevi e complete, rivolte allo studente. Non commentare documenti, estratti o fonti ricevute o mancanti. Non scrivere punteggi, tetti, penalità o calcoli.
+   COERENZA: <<<SESSION_FACTS>>> è il registro del server. Un parametro vitale, una manovra o un esame presenti lì sono eseguiti: status MET. Ciò che il paziente riferisce spontaneamente è anamnesi raccolta: status MET. I referti sono generati dal simulatore: non scrivere che risultato o modalità non sono documentati. strengths, weaknesses e clinicalDeltaTable non si contraddicono.
+
 5) VERIFICA DELLO STATO COGNITIVO (Neurological Red Flag): Analizza le risposte del paziente nel trascritto della chat. Se in qualsiasi momento il paziente manifesta incapacità di ricordare la propria identità, disorientamento temporo-spaziale, o grave incoerenza narrativa (amnesia, confusione), DEVI impostare neurologicalRedFlagDetected a true, anche se risponde correttamente ad altre domande.
 
 6) GRAVITÀ CLINICA: un'omissione su parametri vitali, allergie o red flag neurologiche non è una svista. È un Errore Critico. Qualificala così in penaltyOrBonusReason e in criticalActions (criticalLevel HIGH), con evidenceCitation del turno in cui la rilevazione era dovuta e non è stata fatta. Non attenuare il rilievo perché il resto del colloquio è stato cortese o economico.
 
-7) REPORT VALIDITY GATE: Se il referto (WRITTEN_REPORT) è assente, composto da caratteri ripetuti o palesemente invalido, DEVI generare un errore fatale 'INVALID_CLINICAL_REPORT' e azzerare la validità clinica. Vale anche se WRITTEN_REPORT contiene il flag [REFERTO_INVALIDO]. In quel caso description dell'errore fatale è esattamente INVALID_CLINICAL_REPORT, ogni criticalAction legata al referto ha performed=false e ogni riga di clinicalDeltaTable ha status MISSED.
+7) REPORT VALIDITY GATE: Se il referto (WRITTEN_REPORT) è assente, composto da caratteri ripetuti o palesemente invalido, DEVI generare un errore fatale 'INVALID_CLINICAL_REPORT'. Vale anche se WRITTEN_REPORT contiene il flag [REFERTO_INVALIDO]. In quel caso description dell'errore fatale è esattamente INVALID_CLINICAL_REPORT, ogni criticalAction legata al referto ha performed=false. Le righe di clinicalDeltaTable e i weaknesses restano fedeli ai fatti: un parametro rilevato o una domanda posta non diventano mancanti perché il referto è invalido, e gli effetti sul voto li calcola il server.
 
 Sii rigoroso: evidenzia errori clinici, ritardi e sprechi economici. NON inventare punteggi numerici globali. NON inventare Trust/Anxiety/Defensiveness né delta relazionali. NON inventare fatti clinici assenti dai dati forniti. NON esprimere giudizi medico-legali.
 `.trim();
@@ -897,6 +893,7 @@ function buildUserPrompt(params: {
   retrievedProtocolText: string;
   prescribedMedications?: import("@/lib/simulator/prescription-trace").SessionPrescription[];
   anamnesisQuestions?: Array<{ prompt?: string | null; rationale?: string | null }> | null;
+  sessionFacts?: string | null;
 }): string {
   const {
     guidelines,
@@ -914,6 +911,7 @@ function buildUserPrompt(params: {
     retrievedProtocolText,
     prescribedMedications = [],
     anamnesisQuestions,
+    sessionFacts,
   } = params;
 
   const hasProtocolContext =
@@ -982,7 +980,7 @@ ${fenceContext(
     "Nessun elenco strutturato: ricava le domande anamnestiche dal caso e chiudile se compaiono in chat.",
 )}
 
-${fenceContext("CHAT_TRANSCRIPT", transcript)}
+${sessionFacts?.trim() ? `${fenceContext("SESSION_FACTS", sessionFacts.trim())}\n\n` : ""}${fenceContext("CHAT_TRANSCRIPT", transcript)}
 
 ${fenceContext(
   "REQUESTED_EXAMS",
@@ -1064,7 +1062,7 @@ export class EvaluationService {
           const result = await this.deps.generateObject({
             ...openAIObjectCall(MODEL_GPT_61_TERRA),
             model: this.deps.getEvaluationModel(),
-            schema: asOpenAIStrictSchema(AnalyticalEvaluationSchema),
+            schema: asReportSchema(AnalyticalEvaluationSchema),
             maxRetries: 0,
             system: buildSystemPrompt({
               guidelines: input.guidelines,
@@ -1087,6 +1085,7 @@ export class EvaluationService {
               sessionMilestones: input.sessionMilestones,
               retrievedProtocolText,
               prescribedMedications: input.prescribedMedications,
+              sessionFacts: input.sessionFacts,
               anamnesisQuestions: input.caseId
                 ? getCachedCaseById(input.caseId)?.anamnesisQuestions
                 : undefined,

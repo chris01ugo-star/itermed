@@ -83,7 +83,8 @@ export async function GET(request: Request) {
       progressMessage: report.progressMessage,
     });
 
-    const partial = report.status === "FAILED" ? readPartialReport(report.rawTrace) : null;
+    const partial =
+      report.status === "FAILED" || report.status === "COMPLETED" ? readPartialReport(report.rawTrace) : null;
     const hasReport = report.status === "COMPLETED" || partial !== null;
     const legalReport = hasReport
       ? mapLegalAuditToDTO(
@@ -110,7 +111,7 @@ export async function GET(request: Request) {
       reportId: report.id,
       sessionId: report.id,
       status: partial ? PARTIAL_REPORT_STATUS : report.status,
-      ...(partial ? { failedPillars: partial.failedPillars } : {}),
+      ...(partial ? { failedPillars: partial.failedPillars, canRetry: partial.canRetry } : {}),
       progress: report.progress,
       progressMessage: report.progressMessage,
       ...(report.status === "FAILED" && !partial && typeof report.notes === "string" && report.notes

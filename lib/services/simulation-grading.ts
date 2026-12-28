@@ -3,7 +3,7 @@
  * Il worker e i test dei profili A/B/C usano lo stesso codice.
  */
 import { isPerformableAction } from "@/lib/exam-aliases";
-import type { ClassifiedDoctorTurn } from "@/lib/reports/d-rime-engine";
+import { classifyDoctorIntentLexical, type ClassifiedDoctorTurn } from "@/lib/reports/d-rime-engine";
 import type { CaseCommunicationProfile } from "@/lib/services/case-communication-profile";
 import { detectAllergyFatalPrescriptions } from "@/lib/services/evaluation-allergies";
 import {
@@ -190,6 +190,17 @@ export function gradeSimulation(input: GradingInput): GradingResult {
       turn.intents.some((intent) => HOSTILE_INTENTS.has(intent.category)),
     );
 
+  const doctorTurns = input.chatHistory.filter(
+    (turn) => turn.role === "user" && turn.content.trim() && !turn.content.trim().startsWith("["),
+  );
+  // Anche asciutta, una visita senza ordini né frasi sprezzanti non vale zero.
+  const courteousVisit =
+    doctorTurns.length >= 3 &&
+    !doctorTurns.some((turn) => classifyDoctorIntentLexical(turn.content) === "PATERNALISTIC_COMMAND") &&
+    !(input.classifiedIntents ?? []).some((turn) =>
+      turn.intents.some((intent) => intent.category === "PATERNALISTIC_COMMAND"),
+    );
+
   const hybrid = composeHybridPillarScores({
     matrixClinical: clinical?.prePenaltyScore ?? input.evaluation.scores.clinical,
     diagnosisLevel: input.diagnosisLevel,
@@ -217,6 +228,7 @@ export function gradeSimulation(input: GradingInput): GradingResult {
     nonVerbal: input.communication.canGiveHistory
       ? null
       : { reason: input.communication.reason ?? "Il paziente non può parlare.", careDelivered, hostile },
+    courteousVisit,
     emergency: input.emergency,
     ragClinical: input.ragClinical,
     ragLegal: input.ragLegal,
