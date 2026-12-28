@@ -75,7 +75,7 @@
           "price": 22
         },
         "biopsia": {
-          "finding": "Necrosi epatocitaria a ponte, infiltrato misto, colestasi. Quadro di danno tossico da farmaco, non di epatite autoimmune tipica.",
+          "finding": "Prelievo per via transgiugulare, per l'INR 1,6. Necrosi epatocitaria a ponte, infiltrato misto, colestasi. Quadro di danno tossico da farmaco, non di epatite autoimmune tipica.",
           "normalFinding": "Frammenti bioptici senza displasia, neoplasia o microrganismi.",
           "isAbnormal": true,
           "price": 80
@@ -93,7 +93,7 @@
           "price": 120
         },
         "pt-ptt-inr": {
-          "finding": "INR 1,3, PT 68%. Allungamento lieve, sotto la soglia di 1,5 dell'insufficienza epatica acuta: da ripetere ogni giorno.",
+          "finding": "INR 1,6, PT 52%. Coagulopatia: con l'ittero rende grave il danno. Senza encefalopatia non è un'insufficienza epatica acuta. Da ripetere ogni giorno.",
           "normalFinding": "INR 0,8 – 1,2.",
           "isAbnormal": true
         },
@@ -116,7 +116,7 @@
       "name": "N."
     },
     "physicalExam": {
-      "finding": "Ittero evidente, ansia marcata, segni vitali stabili."
+      "finding": "Ittero evidente. Vigile e orientata, nessun flapping, nessuna ascite. Ansia marcata, segni vitali stabili."
     },
     "enzimi-epatici": {
       "finding": "AST 890 U/L, ALT 1.240 U/L, GGT 160 U/L, ALP 210 U/L. Epatite acuta grave.",
@@ -134,7 +134,7 @@
       "normalFinding": "HBsAg, anti-HCV e HIV non reattivi."
     },
     "biopsia": {
-      "finding": "Necrosi epatocitaria a ponte, infiltrato misto, colestasi. Quadro di danno tossico da farmaco, non di epatite autoimmune tipica.",
+      "finding": "Prelievo per via transgiugulare, per l'INR 1,6. Necrosi epatocitaria a ponte, infiltrato misto, colestasi. Quadro di danno tossico da farmaco, non di epatite autoimmune tipica.",
       "isAbnormal": true,
       "normalFinding": "Frammenti bioptici senza displasia, neoplasia o microrganismi."
     },
@@ -149,7 +149,7 @@
       "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
     },
     "pt-ptt-inr": {
-      "finding": "INR 1,3, PT 68%. Allungamento lieve, sotto la soglia di 1,5 dell'insufficienza epatica acuta: da ripetere ogni giorno.",
+      "finding": "INR 1,6, PT 52%. Coagulopatia: con l'ittero rende grave il danno. Senza encefalopatia non è un'insufficienza epatica acuta. Da ripetere ogni giorno.",
       "isAbnormal": true,
       "normalFinding": "INR 0,8 – 1,2."
     },
@@ -168,7 +168,7 @@
       "ana"
     ]
   },
-  "correctSolution": "DILI grave da nimesulide: sospendere subito la nimesulide e non riprenderla, classificare la gravità, ricoverare se ci sono encefalopatia o coagulopatia, sorvegliare l'ittero. Non dimettere un'insufficienza epatica. Non una TC prima della sospensione.",
+  "correctSolution": "DILI grave da nimesulide: sospendere subito la nimesulide e non riprenderla, classificare la gravità (ittero e INR 1,6 senza encefalopatia: forma grave, non insufficienza epatica acuta), ricoverare per la coagulopatia, contattare un centro trapianti se compare encefalopatia, sorvegliare l'ittero. Non dimettere un'insufficienza epatica. Non una TC prima della sospensione.",
   "patientPrompt": "Ho 42 anni e mi chiamo N. Recentemente ho notato che la mia pelle e i miei occhi sono ingialliti. Da tre settimane prendo la nimesulide da 100 mg due volte al giorno per il mal di schiena, l'ultima ieri: non so se c'entra. Sono molto ansiosa riguardo alla mia salute e ho paura di dover affrontare un trapianto di fegato. Vorrei sapere quali sono le percentuali di successo e cosa posso aspettarmi. Ho cercato informazioni online, ma questo mi ha solo fatto sentire più stressata. Ho una buona rete di supporto, ma non riesco a dormire bene per via delle mie preoccupazioni.",
   "id": "GASTRO-028",
   "code": "GASTRO-028",
@@ -280,7 +280,7 @@
     }
   ],
   "physicalExam": {
-    "summary": "Ittero evidente, ansia marcata, segni vitali stabili."
+    "summary": "Ittero evidente. Vigile e orientata, nessun flapping, nessuna ascite. Ansia marcata, segni vitali stabili."
   },
   "goldPathNarrative": "1) Agente: nimesulide da tre settimane. 2) Stop immediato, senza nuova esposizione. 3) Gravità. 4) Ricovero se INR, encefalopatia o ascite da DILI. 5) Esami frequenti. 6) Non TC da 119 euro come primo atto. 7) Informazione. Pianificazione se l'evoluzione è infausta.",
   "escCitations": [
@@ -339,7 +339,7 @@
     {
       "examId": "pt-ptt-inr",
       "name": "Coagulazione (PT, PTT, INR)",
-      "finding": "INR 1,3, PT 68%. Allungamento lieve, sotto la soglia di 1,5 dell'insufficienza epatica acuta: da ripetere ogni giorno.",
+      "finding": "INR 1,6, PT 52%. Coagulopatia: con l'ittero rende grave il danno. Senza encefalopatia non è un'insufficienza epatica acuta. Da ripetere ogni giorno.",
       "isAbnormal": true
     },
     {
@@ -352,7 +352,7 @@
     {
       "examId": "biopsia",
       "name": "Biopsia (osteomidollare o tissutale mirata)",
-      "finding": "Necrosi epatocitaria a ponte, infiltrato misto, colestasi. Quadro di danno tossico da farmaco, non di epatite autoimmune tipica.",
+      "finding": "Prelievo per via transgiugulare, per l'INR 1,6. Necrosi epatocitaria a ponte, infiltrato misto, colestasi. Quadro di danno tossico da farmaco, non di epatite autoimmune tipica.",
       "isAbnormal": true,
       "priceEuro": 80
     }
@@ -436,7 +436,7 @@
       "type": "decision",
       "phase": "terapia",
       "title": "Ricovero",
-      "prompt": "Se comparisse encefalopatia o l'INR superasse 1,5, dove la curi?",
+      "prompt": "INR 1,6 con ittero, nessuna encefalopatia. Dove la curi?",
       "cost": 0,
       "score": 14,
       "choices": [

@@ -129,7 +129,7 @@
     {
       "examId": "liquidi",
       "name": "Toracentesi ecoguidata: esame del liquido pleurico con pH",
-      "finding": "Liquido torbido, non pus franco. pH 7,10, glucosio 32 mg/dL, LDH 1.450 U/L, prevalenza di neutrofili. Gram e coltura in corso.",
+      "finding": "Liquido torbido, non pus franco. pH 7,10, glucosio 32 mg/dL. Proteine 4,6 g/dL (siero 6,8, rapporto 0,68), LDH 1.450 U/L (siero 310, rapporto 4,7): essudato secondo Light. Prevalenza di neutrofili. Gram e coltura in corso.",
       "isAbnormal": true
     },
     {
@@ -268,7 +268,7 @@
           "price": 142.7
         },
         "liquidi": {
-          "finding": "Liquido torbido, non pus franco. pH 7,10, glucosio 32 mg/dL, LDH 1.450 U/L, prevalenza di neutrofili. Gram e coltura in corso.",
+          "finding": "Liquido torbido, non pus franco. pH 7,10, glucosio 32 mg/dL. Proteine 4,6 g/dL (siero 6,8, rapporto 0,68), LDH 1.450 U/L (siero 310, rapporto 4,7): essudato secondo Light. Prevalenza di neutrofili. Gram e coltura in corso.",
           "normalFinding": "Liquido limpido, pH sopra 7,30, glucosio sopra 60 mg/dL, LDH sotto due terzi del limite sierico.",
           "isAbnormal": true
         }
