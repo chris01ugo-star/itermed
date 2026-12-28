@@ -4,10 +4,151 @@
   "difficulty": "HARD",
   "goldStandardPath": [
     "amilasi-lipasi",
-    "lattati",
-    "tc"
+    "lattati"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Cristalloidi, preferibile Ringer lattato",
+          "anyOf": [
+            {
+              "id": "ringer-lattato",
+              "label": "Ringer lattato",
+              "aliases": [
+                "ringer lattato"
+              ]
+            },
+            {
+              "id": "sodio-cloruro-0-9",
+              "label": "Sodio cloruro 0,9%",
+              "aliases": [
+                "sodio cloruro 0,9%"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "morfina",
+          "label": "Morfina",
+          "aliases": [
+            "morfina"
+          ]
+        },
+        {
+          "id": "fentanil",
+          "label": "Fentanil",
+          "aliases": [
+            "fentanil"
+          ]
+        },
+        {
+          "id": "tramadolo",
+          "label": "Tramadolo",
+          "aliases": [
+            "tramadolo"
+          ]
+        },
+        {
+          "id": "ondansetron",
+          "label": "Ondansetron",
+          "aliases": [
+            "ondansetron"
+          ]
+        },
+        {
+          "id": "metoclopramide",
+          "label": "Metoclopramide",
+          "aliases": [
+            "metoclopramide"
+          ]
+        },
+        {
+          "id": "noradrenalina",
+          "label": "Noradrenalina",
+          "aliases": [
+            "noradrenalina"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "ceftriaxone",
+          "label": "Ceftriaxone",
+          "aliases": [
+            "ceftriaxone"
+          ]
+        },
+        {
+          "id": "piperacillina-tazobactam",
+          "label": "Piperacillina/Tazobactam",
+          "aliases": [
+            "piperacillina/tazobactam"
+          ]
+        },
+        {
+          "id": "meropenem",
+          "label": "Meropenem",
+          "aliases": [
+            "meropenem"
+          ]
+        },
+        {
+          "id": "metronidazolo",
+          "label": "Metronidazolo",
+          "aliases": [
+            "metronidazolo"
+          ]
+        },
+        {
+          "id": "amoxicillina-acido-clavulanico",
+          "label": "Amoxicillina/Acido clavulanico",
+          "aliases": [
+            "amoxicillina/acido clavulanico"
+          ]
+        },
+        {
+          "id": "levofloxacina",
+          "label": "Levofloxacina",
+          "aliases": [
+            "levofloxacina"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "ripristino della volemia",
+          "volemia",
+          "cristalloid",
+          "fisiologica",
+          "ringer",
+          "sodio cloruro",
+          "liquidi",
+          "fluid",
+          "riempimento",
+          "reidrat",
+          "idrataz",
+          "emazie",
+          "trasfus",
+          "emotrasf"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 124,
       "bloodPressure": "96/58",
@@ -82,7 +223,10 @@
       "finding": "Colonscopia non pertinente al dolore pancreatico: colon indenne.",
       "isAbnormal": false,
       "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
-    }
+    },
+    "acceptableExams": [
+      "tc"
+    ]
   },
   "correctSolution": "Pancreatite severa: niente TC prima di 72-96 ore se la diagnosi è nota, niente antibiotico profilattico, nutrizione enterale se serve un supporto, intervento sulla necrosi infetta rinviato se possibile ad almeno 4 settimane, centro specialistico. Il drenaggio percutaneo o endoscopico viene prima della necrosectomia.",
   "patientPrompt": "Mi chiamo R., ho 51 anni e oggi sono venuto qui per un forte dolore all'addome e il fiato corto. Ho pensato fosse solo una colica, ma il dolore è davvero intenso. Ho mangiato cibi grassi recentemente e mi sento molto ansioso. Non voglio rimanere in ospedale, penso che sia esagerato. Non ho nessuno qui con me e mi sento un po' perso. A volte ho difficoltà a capire cosa mi dicono i medici, e questo mi fa sentire ancora più stressato.",
@@ -219,7 +363,7 @@
   ],
   "auditMetrics": {
     "appropriatenessIndicators": [
-      "Eseguire in sequenza il gold path: amilasi-lipasi → lattati → tc.",
+      "Eseguire in sequenza il gold path: amilasi-lipasi → lattati.",
       "Non prescrivere di prima intenzione: pet-tc, colonscopia (IAP_APA_Acute_Pancreatitis_Guidelines.pdf).",
       "Budget SSN di riferimento: €220."
     ],
@@ -247,13 +391,6 @@
       "finding": "Lattato 4,2 mmol/L. Ipoperfusione, da correggere con fluidi prima di ogni imaging tardivo.",
       "isAbnormal": true,
       "priceEuro": 7
-    },
-    {
-      "examId": "tc",
-      "name": "TC Addome/Encefalo/Torace/Rachide (con-senza mdc)",
-      "finding": "TC con contrasto dopo 72 ore: necrosi pancreatica sotto il 30%, raccolte peripancreatiche acute, nessuna aria.",
-      "isAbnormal": true,
-      "priceEuro": 180
     }
   ],
   "inappropriateExams": [

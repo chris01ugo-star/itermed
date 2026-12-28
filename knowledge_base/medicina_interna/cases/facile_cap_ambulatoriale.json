@@ -134,6 +134,10 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 90,
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 96,
       "bloodPressure": "128/76",
@@ -165,28 +169,63 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Amoxicillina più macrolide orale",
+          "label": "Antibiotico orale della CAP lieve",
           "anyOf": [
             {
-              "id": "amox-macro",
-              "label": "Amoxicillina e claritromicina o azitromicina",
+              "id": "amoxicillina-acido-clavulanico",
+              "label": "Amoxicillina/Acido clavulanico",
               "aliases": [
-                "amoxicillina",
-                "claritromicina",
+                "amoxicillina/acido clavulanico"
+              ]
+            },
+            {
+              "id": "azitromicina",
+              "label": "Azitromicina",
+              "aliases": [
                 "azitromicina"
               ]
             }
           ]
         }
       ],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "levofloxacina",
+          "label": "Levofloxacina",
+          "aliases": [
+            "levofloxacina"
+          ]
+        },
+        {
+          "id": "meropenem",
+          "label": "Meropenem",
+          "aliases": [
+            "meropenem"
+          ]
+        },
+        {
+          "id": "vancomicina",
+          "label": "Vancomicina",
+          "aliases": [
+            "vancomicina"
+          ]
+        }
+      ],
       "contraindicated": [
         {
-          "id": "pip-tazo",
-          "label": "Piperacillina-tazobactam in CAP lieve",
+          "id": "piperacillina-tazobactam",
+          "label": "Piperacillina/Tazobactam",
           "aliases": [
-            "piperacillina",
-            "tazobactam",
-            "pip-tazo"
+            "piperacillina/tazobactam"
           ]
         }
       ]

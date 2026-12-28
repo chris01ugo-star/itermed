@@ -135,6 +135,10 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 120,
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 78,
       "bloodPressure": "132/78",
@@ -166,31 +170,35 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Inibitore SGLT2 nello scompenso",
+          "label": "Inibitore SGLT2",
           "anyOf": [
             {
-              "id": "sglt2",
-              "label": "Dapagliflozin o empagliflozin",
+              "id": "dapagliflozin",
+              "label": "Dapagliflozin",
               "aliases": [
-                "dapagliflozin",
-                "empagliflozin",
-                "sglt2"
+                "dapagliflozin"
+              ]
+            },
+            {
+              "id": "empagliflozin",
+              "label": "Empagliflozin",
+              "aliases": [
+                "empagliflozin"
               ]
             }
           ]
         }
       ],
-      "contraindicated": [
+      "inappropriate": [
         {
-          "id": "dpp4-preferito",
-          "label": "DPP4 come scelta preferenziale nello scompenso",
+          "id": "insulina-umana-regolare",
+          "label": "Insulina umana regolare",
           "aliases": [
-            "sitagliptin",
-            "linagliptin",
-            "dpp4"
+            "insulina umana regolare"
           ]
         }
-      ]
+      ],
+      "contraindicated": []
     },
     "outcomeRules": {
       "win": [

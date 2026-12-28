@@ -5,10 +5,47 @@
   "goldStandardPath": [
     "enzimi-epatici",
     "bilirubina",
+    "pt-ptt-inr",
     "hiv-hcv-hbv",
     "biopsia"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "contraindicated": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 92,
       "bloodPressure": "110/68",
@@ -32,13 +69,13 @@
           "price": 6
         },
         "hiv-hcv-hbv": {
-          "finding": "HBsAg, anti-HCV e HIV non reattivi. HAV IgM non reattivo. Il danno resta da farmaco o integratore.",
+          "finding": "HBsAg, anti-HCV e HIV non reattivi. HAV IgM non reattivo. Il danno resta da farmaco.",
           "normalFinding": "HBsAg, anti-HCV e HIV non reattivi.",
           "isAbnormal": false,
           "price": 22
         },
         "biopsia": {
-          "finding": "Necrosi epatocitaria a ponte, infiltrato misto, colestasi. Quadro di danno tossico, non di epatite autoimmune tipica.",
+          "finding": "Prelievo per via transgiugulare, per l'INR 1,6. Necrosi epatocitaria a ponte, infiltrato misto, colestasi. Quadro di danno tossico da farmaco, non di epatite autoimmune tipica.",
           "normalFinding": "Frammenti bioptici senza displasia, neoplasia o microrganismi.",
           "isAbnormal": true,
           "price": 80
@@ -54,6 +91,21 @@
           "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": false,
           "price": 120
+        },
+        "pt-ptt-inr": {
+          "finding": "INR 1,6, PT 52%. Coagulopatia: con l'ittero rende grave il danno. Senza encefalopatia non è un'insufficienza epatica acuta. Da ripetere ogni giorno.",
+          "normalFinding": "INR 0,8 – 1,2.",
+          "isAbnormal": true
+        },
+        "ecografia": {
+          "finding": "Fegato di dimensioni regolari, vie biliari non dilatate, vasi pervi. Nessuna ascite.",
+          "normalFinding": "Fegato, vie biliari e colecisti nella norma.",
+          "isAbnormal": false
+        },
+        "ana": {
+          "finding": "ANA negativi.",
+          "normalFinding": "Titolo sotto 1:80.",
+          "isAbnormal": false
         }
       }
     },
@@ -64,7 +116,7 @@
       "name": "N."
     },
     "physicalExam": {
-      "finding": "Ittero evidente, ansia marcata, segni vitali stabili."
+      "finding": "Ittero evidente. Vigile e orientata, nessun flapping, nessuna ascite. Ansia marcata, segni vitali stabili."
     },
     "enzimi-epatici": {
       "finding": "AST 890 U/L, ALT 1.240 U/L, GGT 160 U/L, ALP 210 U/L. Epatite acuta grave.",
@@ -77,12 +129,12 @@
       "normalFinding": "Bilirubina totale 0,3-1,2 mg/dL, diretta sotto 0,3 mg/dL."
     },
     "hiv-hcv-hbv": {
-      "finding": "HBsAg, anti-HCV e HIV non reattivi. HAV IgM non reattivo. Il danno resta da farmaco o integratore.",
+      "finding": "HBsAg, anti-HCV e HIV non reattivi. HAV IgM non reattivo. Il danno resta da farmaco.",
       "isAbnormal": false,
       "normalFinding": "HBsAg, anti-HCV e HIV non reattivi."
     },
     "biopsia": {
-      "finding": "Necrosi epatocitaria a ponte, infiltrato misto, colestasi. Quadro di danno tossico, non di epatite autoimmune tipica.",
+      "finding": "Prelievo per via transgiugulare, per l'INR 1,6. Necrosi epatocitaria a ponte, infiltrato misto, colestasi. Quadro di danno tossico da farmaco, non di epatite autoimmune tipica.",
       "isAbnormal": true,
       "normalFinding": "Frammenti bioptici senza displasia, neoplasia o microrganismi."
     },
@@ -95,10 +147,29 @@
       "finding": "Colonscopia non pertinente all'ittero grave: colon indenne.",
       "isAbnormal": false,
       "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
-    }
+    },
+    "pt-ptt-inr": {
+      "finding": "INR 1,6, PT 52%. Coagulopatia: con l'ittero rende grave il danno. Senza encefalopatia non è un'insufficienza epatica acuta. Da ripetere ogni giorno.",
+      "isAbnormal": true,
+      "normalFinding": "INR 0,8 – 1,2."
+    },
+    "ecografia": {
+      "finding": "Fegato di dimensioni regolari, vie biliari non dilatate, vasi pervi. Nessuna ascite.",
+      "isAbnormal": false,
+      "normalFinding": "Fegato, vie biliari e colecisti nella norma."
+    },
+    "ana": {
+      "finding": "ANA negativi.",
+      "isAbnormal": false,
+      "normalFinding": "Titolo sotto 1:80."
+    },
+    "acceptableExams": [
+      "ecografia",
+      "ana"
+    ]
   },
-  "correctSolution": "DILI grave: sospendere subito l'agente, classificare la gravità, ricoverare se ci sono encefalopatia o coagulopatia, sorvegliare l'ittero. Non dimettere un'insufficienza epatica. Non una TC prima della sospensione.",
-  "patientPrompt": "Ho 42 anni e mi chiamo N. Recentemente ho notato che la mia pelle e i miei occhi sono ingialliti. Sono molto ansiosa riguardo alla mia salute e ho paura di dover affrontare un trapianto di fegato. Vorrei sapere quali sono le percentuali di successo e cosa posso aspettarmi. Ho cercato informazioni online, ma questo mi ha solo fatto sentire più stressata. Ho una buona rete di supporto, ma non riesco a dormire bene per via delle mie preoccupazioni.",
+  "correctSolution": "DILI grave da nimesulide: sospendere subito la nimesulide e non riprenderla, classificare la gravità (ittero e INR 1,6 senza encefalopatia: forma grave, non insufficienza epatica acuta), ricoverare per la coagulopatia, contattare un centro trapianti se compare encefalopatia, sorvegliare l'ittero. Non dimettere un'insufficienza epatica. Non una TC prima della sospensione.",
+  "patientPrompt": "Ho 42 anni e mi chiamo N. Recentemente ho notato che la mia pelle e i miei occhi sono ingialliti. Da tre settimane prendo la nimesulide da 100 mg due volte al giorno per il mal di schiena, l'ultima ieri: non so se c'entra. Sono molto ansiosa riguardo alla mia salute e ho paura di dover affrontare un trapianto di fegato. Vorrei sapere quali sono le percentuali di successo e cosa posso aspettarmi. Ho cercato informazioni online, ma questo mi ha solo fatto sentire più stressata. Ho una buona rete di supporto, ma non riesco a dormire bene per via delle mie preoccupazioni.",
   "id": "GASTRO-028",
   "code": "GASTRO-028",
   "specialty": "gastroenterologia",
@@ -109,10 +180,10 @@
   "setting": "REPARTO",
   "guidelineRef": "EASL_DILI_Guidelines.pdf",
   "diagnosis": "DILI grave con ittero",
-  "pastMedicalHistory": "N. non ha patologie pregresse significative. Non ha mai avuto epatiti virali note e non ha una storia di malattie epatiche nella sua famiglia.",
-  "presentation": "La paziente si presenta in reparto con ittero evidente e sintomi di ansia. Riferisce di aver notato un ingiallimento della pelle e degli occhi negli ultimi giorni. È molto preoccupata per la sua salute e per le possibili conseguenze della sua condizione. Ha una buona aderenza alle indicazioni mediche e cerca di informarsi il più possibile, ma la sua ansia la porta a sentirsi sopraffatta.",
+  "pastMedicalHistory": "N. non ha patologie pregresse significative. Da tre settimane prende nimesulide 100 mg due volte al giorno per una lombalgia, ultima dose ieri. Nessun altro farmaco, nessun integratore. Non ha mai avuto epatiti virali note e non ha una storia di malattie epatiche nella sua famiglia.",
+  "presentation": "La paziente si presenta in reparto con ittero evidente e sintomi di ansia. Da tre settimane prende nimesulide per il mal di schiena. Riferisce di aver notato un ingiallimento della pelle e degli occhi negli ultimi giorni. È molto preoccupata per la sua salute e per le possibili conseguenze della sua condizione. Ha una buona aderenza alle indicazioni mediche e cerca di informarsi il più possibile, ma la sua ansia la porta a sentirsi sopraffatta.",
   "redHerrings": [
-    "N. ha una storia di uso occasionale di farmaci da banco per il dolore, che ha letto possano causare danni al fegato.",
+    "Una sola compressa di paracetamolo da 500 mg dieci giorni fa, dose che non spiega il danno.",
     "Ha anche avuto un episodio di gastroenterite acuta due settimane fa, che l'ha portata a pensare che i suoi sintomi possano essere legati a quell'episodio.",
     "Inoltre, ha recentemente smesso di bere alcolici, ma teme che questo possa aver peggiorato la sua situazione epatica."
   ],
@@ -124,7 +195,10 @@
     "hiv-hcv-hbv": 40,
     "biopsia": 90,
     "pet-tc": 180,
-    "colonscopia": 90
+    "colonscopia": 90,
+    "pt-ptt-inr": 30,
+    "ecografia": 25,
+    "ana": 60
   },
   "anamnesisQuestions": [
     {
@@ -206,9 +280,9 @@
     }
   ],
   "physicalExam": {
-    "summary": "Ittero evidente, ansia marcata, segni vitali stabili."
+    "summary": "Ittero evidente. Vigile e orientata, nessun flapping, nessuna ascite. Ansia marcata, segni vitali stabili."
   },
-  "goldPathNarrative": "1) Agente. 2) Stop immediato. 3) Gravità. 4) Ricovero se INR, encefalopatia o ascite da DILI. 5) Esami frequenti. 6) Non TC da 119 euro come primo atto. 7) Informazione. Pianificazione se l'evoluzione è infausta.",
+  "goldPathNarrative": "1) Agente: nimesulide da tre settimane. 2) Stop immediato, senza nuova esposizione. 3) Gravità. 4) Ricovero se INR, encefalopatia o ascite da DILI. 5) Esami frequenti. 6) Non TC da 119 euro come primo atto. 7) Informazione. Pianificazione se l'evoluzione è infausta.",
   "escCitations": [
     {
       "chunkId": "8eb70791-e408-4f37-9212-afd90024e23c-205",
@@ -233,7 +307,7 @@
   ],
   "auditMetrics": {
     "appropriatenessIndicators": [
-      "Eseguire in sequenza il gold path: enzimi-epatici → bilirubina → hiv-hcv-hbv → biopsia.",
+      "Eseguire in sequenza il gold path: enzimi-epatici → bilirubina → pt-ptt-inr → hiv-hcv-hbv → biopsia.",
       "Non prescrivere di prima intenzione: pet-tc, colonscopia (EASL_DILI_Guidelines.pdf).",
       "Budget SSN di riferimento: €140."
     ],
@@ -263,16 +337,22 @@
       "priceEuro": 6
     },
     {
+      "examId": "pt-ptt-inr",
+      "name": "Coagulazione (PT, PTT, INR)",
+      "finding": "INR 1,6, PT 52%. Coagulopatia: con l'ittero rende grave il danno. Senza encefalopatia non è un'insufficienza epatica acuta. Da ripetere ogni giorno.",
+      "isAbnormal": true
+    },
+    {
       "examId": "hiv-hcv-hbv",
       "name": "Ab anti HIV, HCV, HBV",
-      "finding": "HBsAg, anti-HCV e HIV non reattivi. HAV IgM non reattivo. Il danno resta da farmaco o integratore.",
+      "finding": "HBsAg, anti-HCV e HIV non reattivi. HAV IgM non reattivo. Il danno resta da farmaco.",
       "isAbnormal": false,
       "priceEuro": 22
     },
     {
       "examId": "biopsia",
       "name": "Biopsia (osteomidollare o tissutale mirata)",
-      "finding": "Necrosi epatocitaria a ponte, infiltrato misto, colestasi. Quadro di danno tossico, non di epatite autoimmune tipica.",
+      "finding": "Prelievo per via transgiugulare, per l'INR 1,6. Necrosi epatocitaria a ponte, infiltrato misto, colestasi. Quadro di danno tossico da farmaco, non di epatite autoimmune tipica.",
       "isAbnormal": true,
       "priceEuro": 80
     }
@@ -314,13 +394,13 @@
       "type": "decision",
       "phase": "anamnesi",
       "title": "Agente",
-      "prompt": "Ittero dopo un farmaco nuovo. Qual è il primo atto?",
+      "prompt": "Ittero dopo tre settimane di nimesulide. Qual è il primo atto?",
       "cost": 0,
       "score": 14,
       "choices": [
         {
           "id": "d1-ok",
-          "label": "Sospendere l'agente implicato",
+          "label": "Sospendere la nimesulide",
           "next": "d2"
         },
         {
@@ -356,7 +436,7 @@
       "type": "decision",
       "phase": "terapia",
       "title": "Ricovero",
-      "prompt": "Ha encefalopatia. Dove sta?",
+      "prompt": "INR 1,6 con ittero, nessuna encefalopatia. Dove la curi?",
       "cost": 0,
       "score": 14,
       "choices": [

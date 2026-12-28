@@ -142,6 +142,141 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Salbutamolo",
+          "anyOf": [
+            {
+              "id": "salbutamolo",
+              "label": "Salbutamolo",
+              "aliases": [
+                "salbutamolo"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Steroide sistemico",
+          "anyOf": [
+            {
+              "id": "prednisone",
+              "label": "Prednisone",
+              "aliases": [
+                "prednisone"
+              ]
+            },
+            {
+              "id": "metilprednisolone",
+              "label": "Metilprednisolone",
+              "aliases": [
+                "metilprednisolone"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "ipratropio-bromuro",
+          "label": "Ipratropio bromuro",
+          "aliases": [
+            "ipratropio bromuro"
+          ]
+        },
+        {
+          "id": "beclometasone-formoterolo",
+          "label": "Beclometasone/Formoterolo",
+          "aliases": [
+            "beclometasone/formoterolo"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "amoxicillina-acido-clavulanico",
+          "label": "Amoxicillina/Acido clavulanico",
+          "aliases": [
+            "amoxicillina/acido clavulanico"
+          ]
+        },
+        {
+          "id": "azitromicina",
+          "label": "Azitromicina",
+          "aliases": [
+            "azitromicina"
+          ]
+        },
+        {
+          "id": "levofloxacina",
+          "label": "Levofloxacina",
+          "aliases": [
+            "levofloxacina"
+          ]
+        },
+        {
+          "id": "ceftriaxone",
+          "label": "Ceftriaxone",
+          "aliases": [
+            "ceftriaxone"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "diazepam",
+          "label": "Diazepam",
+          "aliases": [
+            "diazepam"
+          ]
+        },
+        {
+          "id": "lorazepam",
+          "label": "Lorazepam",
+          "aliases": [
+            "lorazepam"
+          ]
+        },
+        {
+          "id": "midazolam",
+          "label": "Midazolam",
+          "aliases": [
+            "midazolam"
+          ]
+        },
+        {
+          "id": "alprazolam",
+          "label": "Alprazolam",
+          "aliases": [
+            "alprazolam"
+          ]
+        },
+        {
+          "id": "bisoprololo",
+          "label": "Bisoprololo",
+          "aliases": [
+            "bisoprololo"
+          ]
+        },
+        {
+          "id": "metoprololo",
+          "label": "Metoprololo",
+          "aliases": [
+            "metoprololo"
+          ]
+        },
+        {
+          "id": "propranololo",
+          "label": "Propranololo",
+          "aliases": [
+            "propranololo"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 118,
       "bloodPressure": "132/78",
@@ -149,7 +284,7 @@
       "temperature": 36.8,
       "respiratoryRate": 28
     },
-    "examBudgetEuro": 40,
+    "examBudgetEuro": 50,
     "demographics": {
       "age": 34,
       "sex": "M",

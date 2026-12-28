@@ -3,10 +3,59 @@
   "description": "Il paziente è un uomo di 48 anni che si presenta in ambulatorio con sintomi di dispepsia da diversi mesi. Ha una literacy media e si mostra collaborativo, ma ha una certa ansia riguardo alla sua condizione. Chiede chiarimenti sul test per l'H. pylori e perché non è necessario eseguire subito una PET. Ha un sonno buono e un livello di stress medio, con una rete di supporto adeguata.",
   "difficulty": "EASY",
   "goldStandardPath": [
-    "egds",
-    "biopsia"
+    "hp-antigene-fecale"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Inibitore di pompa",
+          "anyOf": [
+            {
+              "id": "pantoprazolo",
+              "label": "Pantoprazolo",
+              "aliases": [
+                "pantoprazolo"
+              ]
+            },
+            {
+              "id": "omeprazolo",
+              "label": "Omeprazolo",
+              "aliases": [
+                "omeprazolo"
+              ]
+            },
+            {
+              "id": "esomeprazolo",
+              "label": "Esomeprazolo",
+              "aliases": [
+                "esomeprazolo"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "metronidazolo",
+          "label": "Metronidazolo",
+          "aliases": [
+            "metronidazolo"
+          ]
+        },
+        {
+          "id": "amoxicillina-acido-clavulanico",
+          "label": "Amoxicillina/Acido clavulanico",
+          "aliases": [
+            "amoxicillina/acido clavulanico"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 74,
       "bloodPressure": "128/80",
@@ -14,20 +63,14 @@
       "temperature": 36.5,
       "respiratoryRate": 14
     },
-    "examBudgetEuro": 180,
+    "examBudgetEuro": 70,
     "advancedExams": {
       "values": {
         "egds": {
-          "finding": "Gastrite antrale erosiva. Test rapido all'ureasi positivo. Nessuna ulcera né lesione sospetta.",
+          "finding": "Mucosa gastrica iperemica, nessuna ulcera né lesione sospetta. L'esame non era il primo passo.",
           "normalFinding": "Esofago, stomaco e duodeno senza lesioni sanguinanti, ulcere o varici.",
           "isAbnormal": true,
           "price": 90
-        },
-        "biopsia": {
-          "finding": "Biopsie antrali: gastrite cronica attiva e Helicobacter pylori presente. Nessuna metaplasia intestinale.",
-          "normalFinding": "Frammenti bioptici senza displasia, neoplasia o microrganismi.",
-          "isAbnormal": true,
-          "price": 80
         },
         "pet-tc": {
           "finding": "PET-TC non indicata nella dispepsia senza calo ponderale: nessun focolaio gastrico.",
@@ -40,6 +83,16 @@
           "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": false,
           "price": 120
+        },
+        "hp-antigene-fecale": {
+          "finding": "Antigene fecale monoclonale per Helicobacter pylori: positivo. Infezione attiva documentata.",
+          "normalFinding": "Antigene fecale per Helicobacter pylori negativo.",
+          "isAbnormal": true
+        },
+        "emocromo": {
+          "finding": "Hb 14,8 g/dL, MCV 89 fL, piastrine 240.000/mmc. Nessuna anemia.",
+          "normalFinding": "Hb 13 – 17 g/dL, MCV 80 – 98 fL.",
+          "isAbnormal": false
         }
       }
     },
@@ -53,14 +106,9 @@
       "finding": "Esame obiettivo nella norma, nessun segno di anemia o ittero, addome non dolente alla palpazione."
     },
     "egds": {
-      "finding": "Gastrite antrale erosiva. Test rapido all'ureasi positivo. Nessuna ulcera né lesione sospetta.",
+      "finding": "Mucosa gastrica iperemica, nessuna ulcera né lesione sospetta. L'esame non era il primo passo.",
       "isAbnormal": true,
       "normalFinding": "Esofago, stomaco e duodeno senza lesioni sanguinanti, ulcere o varici."
-    },
-    "biopsia": {
-      "finding": "Biopsie antrali: gastrite cronica attiva e Helicobacter pylori presente. Nessuna metaplasia intestinale.",
-      "isAbnormal": true,
-      "normalFinding": "Frammenti bioptici senza displasia, neoplasia o microrganismi."
     },
     "pet-tc": {
       "finding": "PET-TC non indicata nella dispepsia senza calo ponderale: nessun focolaio gastrico.",
@@ -71,9 +119,22 @@
       "finding": "Colonscopia non indicata senza anemia né alterazione dell'alvo: colon indenne.",
       "isAbnormal": false,
       "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
-    }
+    },
+    "hp-antigene-fecale": {
+      "finding": "Antigene fecale monoclonale per Helicobacter pylori: positivo. Infezione attiva documentata.",
+      "isAbnormal": true,
+      "normalFinding": "Antigene fecale per Helicobacter pylori negativo."
+    },
+    "emocromo": {
+      "finding": "Hb 14,8 g/dL, MCV 89 fL, piastrine 240.000/mmc. Nessuna anemia.",
+      "isAbnormal": false,
+      "normalFinding": "Hb 13 – 17 g/dL, MCV 80 – 98 fL."
+    },
+    "acceptableExams": [
+      "emocromo"
+    ]
   },
-  "correctSolution": "Dispepsia sotto i 50 anni, senza allarmi: test non invasivo per Helicobacter, non l'EGDS. Il test-and-treat è appropriato. L'IPP della Nota N01 dura 10-14 giorni insieme agli antibiotici e poi si sospende se non c'è ulcera attiva. Il controllo si fa con breath test, dopo 14 giorni senza IPP.",
+  "correctSolution": "Dispepsia sotto i 50 anni, senza allarmi: test non invasivo per Helicobacter, non l'EGDS. Il test-and-treat è appropriato. L'IPP della Nota N01 dura 10-14 giorni insieme agli antibiotici e poi si sospende se non c'è ulcera attiva. Il controllo si fa con lo stesso tipo di test non invasivo (breath test o antigene fecale), dopo 14 giorni senza IPP.",
   "patientPrompt": "Ho 48 anni e da mesi ho bruciore di stomaco e gonfiore. Ho provato a seguire una dieta sana, ma il bruciore non passa. Vorrei sapere perché non è necessario un test PET subito e se il test per l'H. pylori è davvero utile. Vorrei anche un piano scritto per l'eradicazione, se necessario.",
   "id": "GASTRO-015",
   "code": "GASTRO-015",
@@ -96,9 +157,10 @@
   "patientDeteriorationThreshold": 10,
   "examLatencies": {
     "egds": 60,
-    "biopsia": 90,
     "pet-tc": 180,
-    "colonscopia": 90
+    "colonscopia": 90,
+    "hp-antigene-fecale": 60,
+    "emocromo": 30
   },
   "anamnesisQuestions": [
     {
@@ -182,7 +244,7 @@
   "physicalExam": {
     "summary": "Esame obiettivo nella norma, nessun segno di anemia o ittero, addome non dolente alla palpazione."
   },
-  "goldPathNarrative": "1) Età e allarmi. 2) Breath test, non EGDS. 3) Eradicazione. 4) IPP solo per 10-14 giorni. 5) Non ripetere lo stesso schema alla cieca. 6) Controllo a 4-6 settimane senza antibiotici, bismuto e IPP. 7) Consenso.",
+  "goldPathNarrative": "1) Età e allarmi. 2) Test non invasivo (antigene fecale monoclonale o breath test), non EGDS. 3) Eradicazione. 4) IPP solo per 10-14 giorni. 5) Non ripetere lo stesso schema alla cieca. 6) Controllo a 4-6 settimane senza antibiotici, bismuto e IPP. 7) Consenso.",
   "escCitations": [
     {
       "chunkId": "36c13be7-8906-48b9-8ec2-bc71bf9dc29c-2",
@@ -207,9 +269,9 @@
   ],
   "auditMetrics": {
     "appropriatenessIndicators": [
-      "Eseguire in sequenza il gold path: egds → biopsia.",
-      "Non prescrivere di prima intenzione: pet-tc, colonscopia (Maastricht_VI_H_Pylori_Guidelines.pdf).",
-      "Budget SSN di riferimento: €180."
+      "Eseguire in sequenza il gold path: hp-antigene-fecale.",
+      "Non prescrivere di prima intenzione: pet-tc, colonscopia, egds (Maastricht_VI_H_Pylori_Guidelines.pdf).",
+      "Budget SSN di riferimento: €70."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Adesione garantita se segue il gold path.",
@@ -223,18 +285,10 @@
   },
   "mandatoryExams": [
     {
-      "examId": "egds",
-      "name": "Esofagogastroduodenoscopia (EGDS)",
-      "finding": "Gastrite antrale erosiva. Test rapido all'ureasi positivo. Nessuna ulcera né lesione sospetta.",
-      "isAbnormal": true,
-      "priceEuro": 90
-    },
-    {
-      "examId": "biopsia",
-      "name": "Biopsia (osteomidollare o tissutale mirata)",
-      "finding": "Biopsie antrali: gastrite cronica attiva e Helicobacter pylori presente. Nessuna metaplasia intestinale.",
-      "isAbnormal": true,
-      "priceEuro": 80
+      "examId": "hp-antigene-fecale",
+      "name": "Antigene fecale Helicobacter pylori",
+      "finding": "Antigene fecale monoclonale per Helicobacter pylori: positivo. Infezione attiva documentata.",
+      "isAbnormal": true
     }
   ],
   "inappropriateExams": [
@@ -255,6 +309,14 @@
       "priceEuro": 120,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Maastricht_VI_H_Pylori_Guidelines.pdf."
+    },
+    {
+      "examId": "egds",
+      "name": "Esofagogastroduodenoscopia (EGDS)",
+      "finding": "Mucosa gastrica iperemica, nessuna ulcera né lesione sospetta. L'esame non era il primo passo.",
+      "isAbnormal": true,
+      "inappropriate": true,
+      "wasteRationale": "Sotto i 50 anni e senza segni di allarme il primo test è non invasivo (Maastricht VI)."
     }
   ],
   "patientProfile": {

@@ -33,7 +33,9 @@
     "emocromo": 20,
     "egds": 60,
     "pet-tc": 180,
-    "stima-perdita": 5
+    "stima-perdita": 5,
+    "pt-ptt-inr": 30,
+    "gruppo-rh": 20
   },
   "anamnesisQuestions": [
     {
@@ -150,6 +152,30 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 140,
+    "allergies": [
+      "nessuna"
+    ],
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "ripristino della volemia",
+          "volemia",
+          "cristalloid",
+          "fisiologica",
+          "ringer",
+          "sodio cloruro",
+          "liquidi",
+          "fluid",
+          "riempimento",
+          "reidrat",
+          "idrataz",
+          "emazie",
+          "trasfus",
+          "emotrasf"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 118,
       "bloodPressure": "92/58",
@@ -175,33 +201,153 @@
         "pet-tc": {
           "finding": "Esame non indicato.",
           "isAbnormal": false
+        },
+        "pt-ptt-inr": {
+          "finding": "INR 1,3. Con un anticoagulante diretto non misura in modo affidabile l'effetto del farmaco.",
+          "normalFinding": "INR 0,8 – 1,2.",
+          "isAbnormal": true
+        },
+        "gruppo-rh": {
+          "finding": "Gruppo A Rh positivo. Campione inviato per le prove di compatibilità.",
+          "normalFinding": "Gruppo determinato, ricerca di anticorpi irregolari negativa.",
+          "isAbnormal": false
         }
       }
     },
     "therapyMatrix": {
       "indicated": [
         {
-          "id": "cristalloidi",
-          "label": "Cristalloidi o colloidi",
+          "label": "Cristalloidi",
+          "anyOf": [
+            {
+              "id": "ringer-lattato",
+              "label": "Ringer lattato",
+              "aliases": [
+                "ringer lattato"
+              ]
+            },
+            {
+              "id": "sodio-cloruro-0-9",
+              "label": "Sodio cloruro 0,9%",
+              "aliases": [
+                "sodio cloruro 0,9%"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "pantoprazolo",
+          "label": "Pantoprazolo",
           "aliases": [
-            "cristalloidi",
-            "colloidi",
-            "fisiologica",
-            "ringer"
+            "pantoprazolo"
+          ]
+        },
+        {
+          "id": "omeprazolo",
+          "label": "Omeprazolo",
+          "aliases": [
+            "omeprazolo"
+          ]
+        },
+        {
+          "id": "esomeprazolo",
+          "label": "Esomeprazolo",
+          "aliases": [
+            "esomeprazolo"
           ]
         }
       ],
       "contraindicated": [
         {
-          "id": "doac-in-emorragia",
-          "label": "Dose di anticoagulante durante l'emorragia maggiore",
+          "id": "apixaban",
+          "label": "Apixaban",
           "aliases": [
-            "apixaban",
-            "rivaroxaban",
-            "dabigatran",
-            "edoxaban",
-            "warfarin",
-            "doac"
+            "apixaban"
+          ],
+          "critical": true
+        },
+        {
+          "id": "rivaroxaban",
+          "label": "Rivaroxaban",
+          "aliases": [
+            "rivaroxaban"
+          ],
+          "critical": true
+        },
+        {
+          "id": "edoxaban",
+          "label": "Edoxaban",
+          "aliases": [
+            "edoxaban"
+          ],
+          "critical": true
+        },
+        {
+          "id": "eparina-sodica",
+          "label": "Eparina sodica",
+          "aliases": [
+            "eparina sodica"
+          ],
+          "critical": true
+        },
+        {
+          "id": "enoxaparina-sodica",
+          "label": "Enoxaparina sodica",
+          "aliases": [
+            "enoxaparina sodica"
+          ],
+          "critical": true
+        },
+        {
+          "id": "alteplase",
+          "label": "Alteplase",
+          "aliases": [
+            "alteplase"
+          ],
+          "critical": true
+        },
+        {
+          "id": "acido-acetilsalicilico",
+          "label": "Acido acetilsalicilico",
+          "aliases": [
+            "acido acetilsalicilico"
+          ]
+        },
+        {
+          "id": "clopidogrel",
+          "label": "Clopidogrel",
+          "aliases": [
+            "clopidogrel"
+          ]
+        },
+        {
+          "id": "ticagrelor",
+          "label": "Ticagrelor",
+          "aliases": [
+            "ticagrelor"
+          ]
+        },
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
           ]
         }
       ]
@@ -235,7 +381,12 @@
         "ESGE, pantoprazolo e l'intervallo delle 12 o 24 ore non sono in queste cartelle e non sono passi del caso.",
         "L'emoglobina non è fissata: non si inventa un valore sotto 6 o sopra 10."
       ]
-    }
+    },
+    "acceptableExams": [
+      "egds",
+      "gruppo-rh",
+      "pt-ptt-inr"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

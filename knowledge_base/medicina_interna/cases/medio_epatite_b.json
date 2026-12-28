@@ -136,6 +136,10 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 200,
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 70,
       "bloodPressure": "122/74",
@@ -170,28 +174,23 @@
           "label": "Analogo ad alta barriera",
           "anyOf": [
             {
-              "id": "na",
-              "label": "Entecavir o tenofovir",
+              "id": "entecavir",
+              "label": "Entecavir",
               "aliases": [
-                "entecavir",
-                "tenofovir",
-                "taf",
-                "tdf"
+                "entecavir"
+              ]
+            },
+            {
+              "id": "tenofovir-alafenamide",
+              "label": "Tenofovir alafenamide",
+              "aliases": [
+                "tenofovir alafenamide"
               ]
             }
           ]
         }
       ],
-      "contraindicated": [
-        {
-          "id": "ifn-unico",
-          "label": "Solo interferone come scelta di base",
-          "aliases": [
-            "interferone",
-            "peginterferone"
-          ]
-        }
-      ]
+      "contraindicated": []
     },
     "outcomeRules": {
       "win": [

@@ -8,6 +8,49 @@
     "consenso-informato"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "allergie alimentari non specificate"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Inibitore di pompa per 4-8 settimane",
+          "anyOf": [
+            {
+              "id": "pantoprazolo",
+              "label": "Pantoprazolo",
+              "aliases": [
+                "pantoprazolo"
+              ]
+            },
+            {
+              "id": "omeprazolo",
+              "label": "Omeprazolo",
+              "aliases": [
+                "omeprazolo"
+              ]
+            },
+            {
+              "id": "esomeprazolo",
+              "label": "Esomeprazolo",
+              "aliases": [
+                "esomeprazolo"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "sodio-alginato-sodio-bicarbonato",
+          "label": "Sodio alginato / Sodio bicarbonato",
+          "aliases": [
+            "sodio alginato / sodio bicarbonato"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 78,
       "bloodPressure": "118/74",

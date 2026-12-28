@@ -7,6 +7,43 @@
     "egds"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "pantoprazolo",
+          "label": "Pantoprazolo",
+          "aliases": [
+            "pantoprazolo"
+          ]
+        },
+        {
+          "id": "omeprazolo",
+          "label": "Omeprazolo",
+          "aliases": [
+            "omeprazolo"
+          ]
+        },
+        {
+          "id": "esomeprazolo",
+          "label": "Esomeprazolo",
+          "aliases": [
+            "esomeprazolo"
+          ]
+        },
+        {
+          "id": "sodio-alginato-sodio-bicarbonato",
+          "label": "Sodio alginato / Sodio bicarbonato",
+          "aliases": [
+            "sodio alginato / sodio bicarbonato"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 72,
       "bloodPressure": "122/76",

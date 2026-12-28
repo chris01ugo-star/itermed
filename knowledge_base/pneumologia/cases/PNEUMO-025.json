@@ -137,6 +137,43 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "ICS-formoterolo",
+          "anyOf": [
+            {
+              "id": "beclometasone-formoterolo",
+              "label": "Beclometasone/Formoterolo",
+              "aliases": [
+                "beclometasone/formoterolo"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "salbutamolo",
+          "label": "Salbutamolo",
+          "aliases": [
+            "salbutamolo"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "propranololo",
+          "label": "Propranololo",
+          "aliases": [
+            "propranololo"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 78,
       "bloodPressure": "124/76",
@@ -144,7 +181,7 @@
       "temperature": 36.5,
       "respiratoryRate": 16
     },
-    "examBudgetEuro": 50,
+    "examBudgetEuro": 80,
     "demographics": {
       "age": 44,
       "sex": "M",

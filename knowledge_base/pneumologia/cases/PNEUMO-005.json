@@ -139,6 +139,43 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "acari"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "ICS-formoterolo al bisogno",
+          "anyOf": [
+            {
+              "id": "beclometasone-formoterolo",
+              "label": "Beclometasone/Formoterolo",
+              "aliases": [
+                "beclometasone/formoterolo"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "salbutamolo",
+          "label": "Salbutamolo",
+          "aliases": [
+            "salbutamolo"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "propranololo",
+          "label": "Propranololo",
+          "aliases": [
+            "propranololo"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 78,
       "bloodPressure": "118/72",
@@ -146,7 +183,7 @@
       "temperature": 36.4,
       "respiratoryRate": 16
     },
-    "examBudgetEuro": 50,
+    "examBudgetEuro": 80,
     "demographics": {
       "age": 28,
       "sex": "F",

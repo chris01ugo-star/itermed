@@ -144,6 +144,54 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "ICS più LABA",
+          "anyOf": [
+            {
+              "id": "beclometasone-formoterolo",
+              "label": "Beclometasone/Formoterolo",
+              "aliases": [
+                "beclometasone/formoterolo"
+              ]
+            },
+            {
+              "id": "salmeterolo-fluticasone",
+              "label": "Salmeterolo/Fluticasone",
+              "aliases": [
+                "salmeterolo/fluticasone"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "LAMA",
+          "anyOf": [
+            {
+              "id": "tiotropio",
+              "label": "Tiotropio",
+              "aliases": [
+                "tiotropio"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "salbutamolo",
+          "label": "Salbutamolo",
+          "aliases": [
+            "salbutamolo"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "142/80",
@@ -151,7 +199,7 @@
       "temperature": 36.6,
       "respiratoryRate": 20
     },
-    "examBudgetEuro": 70,
+    "examBudgetEuro": 130,
     "demographics": {
       "age": 72,
       "sex": "M",

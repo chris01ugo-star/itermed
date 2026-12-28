@@ -1,5 +1,6 @@
 /**
- * Contenuti clinici del primo lotto: Medicina d'urgenza, Cardiologia, Neurologia (85 casi).
+ * Contenuti clinici dei lotti già compilati (161 casi).
+ * Lotto 1: Medicina d'urgenza, Cardiologia, Neurologia. Lotto 2: Medicina interna, Gastroenterologia, Pneumologia.
  * Ogni regola fatale deve scattare sull'errore che descrive e restare muta sulle condotte lecite.
  */
 import assert from "node:assert/strict";
@@ -7,11 +8,22 @@ import { before, describe, it } from "node:test";
 import { getCaseRegistry } from "@/lib/data/cases/registry";
 import type { ClinicalCase } from "@/lib/data/cases/types";
 import { evaluateTherapyAppropriateness, resolveTherapyMatrix } from "@/lib/services/evaluation-medications";
+import { detectAllergyFatalPrescriptions, extractPatientAllergies } from "@/lib/services/evaluation-allergies";
 import { assessFatalErrors } from "@/lib/services/evaluation-killer-switch";
+import { EXAM_DEFAULT_VALUES } from "@/lib/exam-default-values";
+import { classifyExamRole, examRoleRules } from "@/lib/services/exam-role";
 import { optimalConduct, readFormulary, type FormularyDrug } from "@/lib/services/testing/optimal-conduct";
+import { applyTherapyConditions } from "@/lib/services/therapy-conditions";
 import { emptyAnalytical, simulateProfile } from "@/lib/services/testing/simulate-profile";
 
-const SPECIALTIES = ["cardiologia", "medicina_urgenza", "neurologia"];
+const SPECIALTIES = [
+  "cardiologia",
+  "medicina_urgenza",
+  "neurologia",
+  "medicina_interna",
+  "gastroenterologia",
+  "pneumologia",
+];
 const formulary = readFormulary();
 const ingredients = [...new Set(formulary.map((drug) => drug.activeIngredient))];
 let cases: ClinicalCase[] = [];
@@ -20,7 +32,7 @@ type Drug = { label: string; critical?: boolean };
 type Authored = {
   allergies?: string[];
   examBudgetEuro?: number;
-  therapyMatrix?: { indicated: Array<{ label?: string; anyOf: Drug[] }>; inappropriate?: Drug[]; contraindicated?: Drug[] };
+  therapyMatrix?: { indicated: Array<{ label?: string; anyOf: Drug[] }>; optional?: Drug[]; inappropriate?: Drug[]; contraindicated?: Drug[] };
   killerRules?: { fatalIfPrescribed?: string[][]; fatalIfOmitted?: string[][] };
 };
 const authored = (item: ClinicalCase) => item.baselineExamFindings as unknown as Authored;
@@ -34,9 +46,9 @@ before(async () => {
   cases = (await getCaseRegistry()).filter((item) => SPECIALTIES.includes(item.specialty ?? ""));
 });
 
-describe("catalogo clinico, lotto 1", () => {
-  it("dichiara allergie, terapia e budget in tutti gli 85 casi", () => {
-    assert.equal(cases.length, 85);
+describe("catalogo clinico, lotti 1 e 2", () => {
+  it("dichiara allergie, terapia e budget in tutti i 161 casi", () => {
+    assert.equal(cases.length, 161);
     for (const item of cases) {
       const data = authored(item);
       assert.ok((data.allergies ?? []).length > 0, `${item.id}: allergie`);
@@ -50,8 +62,9 @@ describe("catalogo clinico, lotto 1", () => {
       const matrix = authored(item).therapyMatrix;
       if (!matrix) continue;
       const indicated = matrix.indicated.flatMap((slot) => slot.anyOf);
+      const optional = matrix.optional ?? [];
       const avoided = [...(matrix.inappropriate ?? []), ...(matrix.contraindicated ?? [])];
-      for (const target of [...indicated, ...avoided]) {
+      for (const target of [...indicated, ...optional, ...avoided]) {
         const hits = ingredients.filter(
           (name) =>
             evaluateTherapyAppropriateness({
@@ -61,8 +74,8 @@ describe("catalogo clinico, lotto 1", () => {
         );
         assert.deepEqual(hits, [target.label], item.id);
       }
-      const both = indicated.filter((drug) => avoided.some((other) => other.label === drug.label));
-      assert.deepEqual(both, [], `${item.id}: farmaco indicato e da evitare`);
+      const both = [...indicated, ...optional].filter((drug) => avoided.some((other) => other.label === drug.label));
+      assert.deepEqual(both, [], `${item.id}: farmaco lecito e da evitare`);
     }
   });
 
@@ -104,6 +117,25 @@ describe("catalogo clinico, lotto 1", () => {
     }
   });
 
+  it("registra le allergie del copione senza vietare i farmaci leciti", () => {
+    const declared = new Map<string, string[]>();
+    for (const item of cases) {
+      const known = extractPatientAllergies(item.baselineExamFindings);
+      if (known.length > 0) declared.set(item.id, known);
+      const matrix = authored(item).therapyMatrix;
+      const lawful = [...(matrix?.indicated ?? []).flatMap((slot) => slot.anyOf), ...(matrix?.optional ?? [])];
+      const hits = detectAllergyFatalPrescriptions({
+        baselineExamFindings: item.baselineExamFindings,
+        prescriptions: lawful.map((drug) => drugNamed(drug.label)),
+      });
+      assert.deepEqual(hits, [], item.id);
+    }
+    assert.deepEqual(Object.fromEntries(declared), {
+      "GASTRO-011": ["allergie alimentari non specificate"],
+      "PNEUMO-005": ["acari"],
+    });
+  });
+
   it("segnala l'omissione solo se manca ogni alternativa accettata", () => {
     for (const item of cases) {
       const groups = authored(item).killerRules?.fatalIfOmitted ?? [];
@@ -133,4 +165,59 @@ it("fatalIfPrescribed riconosce la parola intera: noradrenalina non è adrenalin
     }).fatalErrors.length;
   assert.equal(fatal("Noradrenalina"), 0);
   assert.equal(fatal("Adrenalina"), 1);
+});
+
+it("PNEUMO-007: ricordare l'intubazione passata non autorizza la sedazione, disporla sì", () => {
+  const asthma = cases.find((item) => item.id === "PNEUMO-007");
+  assert.ok(asthma);
+  const critical = (narrativeText: string) =>
+    evaluateTherapyAppropriateness({
+      baselineExamFindings: applyTherapyConditions(asthma.baselineExamFindings, { narrativeText }),
+      prescriptions: [drugNamed("Midazolam")],
+    }).contraindicated.length;
+  assert.equal(critical("Due anni fa è stato intubato per un attacco."), 1);
+  assert.equal(critical("Procedo con intubazione orotracheale."), 0);
+});
+
+it("gli esami facoltativi non costano punti, hanno una tariffa e un referto", () => {
+  let checked = 0;
+  for (const item of cases) {
+    const baseline = item.baselineExamFindings as {
+      acceptableExams?: string[];
+      advancedExams?: { values?: Record<string, { finding?: string }> };
+    };
+    const rules = examRoleRules(item);
+    for (const id of baseline.acceptableExams ?? []) {
+      checked += 1;
+      assert.equal(classifyExamRole(id, rules), "appropriato", `${item.id}: ${id}`);
+      assert.ok(EXAM_DEFAULT_VALUES[id]?.price, `${item.id}: ${id} senza tariffa`);
+      assert.ok(baseline.advancedExams?.values?.[id]?.finding, `${item.id}: ${id} senza referto`);
+    }
+  }
+  assert.ok(checked > 0);
+});
+
+it("gli esami che il copione sconsiglia non sono obbligatori", () => {
+  const discouraged: Record<string, string> = {
+    "GASTRO-015": "egds",
+    "GASTRO-012": "coprocultura",
+    "GASTRO-025": "coprocultura",
+    "PNEUMO-012": "polisonnografia",
+    "PNEUMO-018": "tc",
+  };
+  for (const [caseId, examId] of Object.entries(discouraged)) {
+    const item = cases.find((entry) => entry.id === caseId);
+    assert.ok(item);
+    assert.equal(classifyExamRole(examId, examRoleRules(item)), "inappropriato", caseId);
+  }
+});
+
+it("HBV-DNA e HCV-RNA sono esami propri, non il pannello virale esteso", () => {
+  for (const [caseId, examId] of [["INTMED-018", "hbv-dna"], ["INTMED-012", "hcv-rna"]] as const) {
+    const item = cases.find((entry) => entry.id === caseId);
+    assert.ok(item);
+    assert.equal(classifyExamRole(examId, examRoleRules(item)), "indicato");
+    assert.equal(classifyExamRole("pannello-virale", examRoleRules(item)), "ridondante");
+    assert.ok(EXAM_DEFAULT_VALUES[examId]!.price < EXAM_DEFAULT_VALUES["pannello-virale"]!.price / 5);
+  }
 });

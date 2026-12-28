@@ -139,6 +139,45 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "tiotropio",
+          "label": "Tiotropio",
+          "aliases": [
+            "tiotropio"
+          ]
+        },
+        {
+          "id": "salbutamolo",
+          "label": "Salbutamolo",
+          "aliases": [
+            "salbutamolo"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "beclometasone-formoterolo",
+          "label": "Beclometasone/Formoterolo",
+          "aliases": [
+            "beclometasone/formoterolo"
+          ]
+        },
+        {
+          "id": "salmeterolo-fluticasone",
+          "label": "Salmeterolo/Fluticasone",
+          "aliases": [
+            "salmeterolo/fluticasone"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 84,
       "bloodPressure": "138/82",

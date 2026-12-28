@@ -140,6 +140,10 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 160,
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 92,
       "bloodPressure": "104/64",
@@ -174,32 +178,58 @@
           "label": "Albumina dopo paracentesi evacuativa",
           "anyOf": [
             {
-              "id": "albumina",
-              "label": "Albumina 8 g per litro rimosso",
+              "id": "albumina-umana",
+              "label": "Albumina umana",
               "aliases": [
-                "albumina"
+                "albumina umana"
               ]
             }
           ]
         }
       ],
+      "optional": [
+        {
+          "id": "spironolattone",
+          "label": "Spironolattone",
+          "aliases": [
+            "spironolattone"
+          ]
+        },
+        {
+          "id": "furosemide",
+          "label": "Furosemide",
+          "aliases": [
+            "furosemide"
+          ]
+        }
+      ],
       "contraindicated": [
         {
-          "id": "fans",
-          "label": "FANS",
+          "id": "ketorolac",
+          "label": "Ketorolac",
           "aliases": [
-            "nimesulide",
-            "ibuprofene",
-            "fans",
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
             "diclofenac"
           ]
         },
         {
-          "id": "amido",
-          "label": "Amido come espansore",
+          "id": "enalapril",
+          "label": "Enalapril",
           "aliases": [
-            "amido",
-            "hydroxyethyl"
+            "enalapril"
           ]
         }
       ]

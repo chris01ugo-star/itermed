@@ -144,6 +144,42 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Macrolide a lungo termine",
+          "anyOf": [
+            {
+              "id": "azitromicina",
+              "label": "Azitromicina",
+              "aliases": [
+                "azitromicina"
+              ]
+            }
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "beclometasone-formoterolo",
+          "label": "Beclometasone/Formoterolo",
+          "aliases": [
+            "beclometasone/formoterolo"
+          ]
+        },
+        {
+          "id": "salmeterolo-fluticasone",
+          "label": "Salmeterolo/Fluticasone",
+          "aliases": [
+            "salmeterolo/fluticasone"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 84,
       "bloodPressure": "128/76",
@@ -151,7 +187,7 @@
       "temperature": 36.7,
       "respiratoryRate": 18
     },
-    "examBudgetEuro": 140,
+    "examBudgetEuro": 160,
     "demographics": {
       "age": 58,
       "sex": "F",

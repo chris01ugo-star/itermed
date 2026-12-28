@@ -78,6 +78,8 @@ export const EXAM_CATALOG_STRUCTURE: CatalogMacroCategory[] = [
           { id: "hiv-hcv-hbv", name: "Ab anti HIV, HCV, HBV", cost: 0, timeMinutes: 0 },
           { id: "hiv-ag-ab", name: "Test combinato HIV Ag/Ab di IV generazione", cost: 0, timeMinutes: 0 },
           { id: "sierologia-borrelia", name: "Sierologia Borrelia burgdorferi", cost: 0, timeMinutes: 0 },
+          { id: "hbv-dna", name: "HBV-DNA quantitativo", cost: 0, timeMinutes: 0 },
+          { id: "hcv-rna", name: "HCV-RNA quantitativo", cost: 0, timeMinutes: 0 },
           { id: "pannello-virale", name: "Pannello virale esteso", cost: 0, timeMinutes: 0 },
           { id: "anca", name: "ANCA (p-ANCA, c-ANCA)", cost: 0, timeMinutes: 0 },
           { id: "anti-ccp", name: "Anticorpi anti-CCP", cost: 0, timeMinutes: 0 },

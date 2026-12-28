@@ -140,6 +140,10 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 130,
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 98,
       "bloodPressure": "108/64",
@@ -175,25 +179,65 @@
           "label": "Terapia del dolore",
           "anyOf": [
             {
-              "id": "analgesia",
-              "label": "Analgesia annotata",
+              "id": "morfina",
+              "label": "Morfina",
               "aliases": [
-                "analgesia",
-                "morfina",
-                "dolore"
+                "morfina"
+              ]
+            },
+            {
+              "id": "fentanil",
+              "label": "Fentanil",
+              "aliases": [
+                "fentanil"
+              ]
+            },
+            {
+              "id": "tramadolo",
+              "label": "Tramadolo",
+              "aliases": [
+                "tramadolo"
+              ]
+            },
+            {
+              "id": "paracetamolo",
+              "label": "Paracetamolo",
+              "aliases": [
+                "paracetamolo"
               ]
             }
           ]
         }
       ],
+      "optional": [
+        {
+          "id": "midazolam",
+          "label": "Midazolam",
+          "aliases": [
+            "midazolam"
+          ]
+        }
+      ],
       "contraindicated": [
         {
-          "id": "dialisi",
-          "label": "Dialisi contro le DAT",
+          "id": "ketorolac",
+          "label": "Ketorolac",
           "aliases": [
-            "dialisi",
-            "rrt",
-            "emodialisi"
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
           ]
         }
       ]

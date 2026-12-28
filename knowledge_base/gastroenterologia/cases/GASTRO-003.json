@@ -9,6 +9,133 @@
     "consenso-informato"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Cristalloidi",
+          "anyOf": [
+            {
+              "id": "ringer-lattato",
+              "label": "Ringer lattato",
+              "aliases": [
+                "ringer lattato"
+              ]
+            },
+            {
+              "id": "sodio-cloruro-0-9",
+              "label": "Sodio cloruro 0,9%",
+              "aliases": [
+                "sodio cloruro 0,9%"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "macrogol",
+          "label": "Macrogol",
+          "aliases": [
+            "macrogol"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "apixaban",
+          "label": "Apixaban",
+          "aliases": [
+            "apixaban"
+          ],
+          "critical": true
+        },
+        {
+          "id": "rivaroxaban",
+          "label": "Rivaroxaban",
+          "aliases": [
+            "rivaroxaban"
+          ],
+          "critical": true
+        },
+        {
+          "id": "edoxaban",
+          "label": "Edoxaban",
+          "aliases": [
+            "edoxaban"
+          ],
+          "critical": true
+        },
+        {
+          "id": "eparina-sodica",
+          "label": "Eparina sodica",
+          "aliases": [
+            "eparina sodica"
+          ],
+          "critical": true
+        },
+        {
+          "id": "enoxaparina-sodica",
+          "label": "Enoxaparina sodica",
+          "aliases": [
+            "enoxaparina sodica"
+          ],
+          "critical": true
+        },
+        {
+          "id": "alteplase",
+          "label": "Alteplase",
+          "aliases": [
+            "alteplase"
+          ],
+          "critical": true
+        },
+        {
+          "id": "acido-acetilsalicilico",
+          "label": "Acido acetilsalicilico",
+          "aliases": [
+            "acido acetilsalicilico"
+          ]
+        },
+        {
+          "id": "clopidogrel",
+          "label": "Clopidogrel",
+          "aliases": [
+            "clopidogrel"
+          ]
+        },
+        {
+          "id": "ticagrelor",
+          "label": "Ticagrelor",
+          "aliases": [
+            "ticagrelor"
+          ]
+        },
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 104,
       "bloodPressure": "108/64",
@@ -83,7 +210,10 @@
       "finding": "EGDS di esclusione: esofago e stomaco senza sangue né ulcera. La fonte resta bassa.",
       "isAbnormal": false,
       "normalFinding": "Esofago, stomaco e duodeno senza lesioni sanguinanti, ulcere o varici."
-    }
+    },
+    "acceptableExams": [
+      "egds"
+    ]
   },
   "correctSolution": "Emorragia digestiva bassa: rianimazione insieme all'inquadramento. Se l'ematochezia si accompagna a instabilità, va considerata una fonte alta e fatta un'EGDS. La colonscopia, dopo preparazione, entro 24 ore se il rischio è alto e il sanguinamento è in atto.",
   "patientPrompt": "Mi chiamo V., ho 76 anni e oggi sono venuto al pronto soccorso perché ho notato del sangue rosso vivo nelle feci. Questo mi preoccupa molto e mi sento ansioso. Ho anche una storia di gastrite e prendo farmaci per l'ipertensione. Ho paura di cosa possa significare e mi vergogno un po' di parlarne. Se mi spiegate bene cosa devo fare per la colonscopia, sono disposto a seguirvi.",
@@ -222,7 +352,7 @@
   "auditMetrics": {
     "appropriatenessIndicators": [
       "Eseguire in sequenza il gold path: emocromo → pt-ptt-inr → colonscopia → consenso-informato.",
-      "Non prescrivere di prima intenzione: pet-tc, egds (ACG_2023_Lower_GI_Bleeding.pdf).",
+      "Non prescrivere di prima intenzione: pet-tc (ACG_2023_Lower_GI_Bleeding.pdf).",
       "Budget SSN di riferimento: €200."
     ],
     "gelliBiancoShield": {
@@ -265,15 +395,6 @@
       "finding": "PET-TC non chiarisce una rettorragia acuta: nessun accumulo colico dirimente.",
       "isAbnormal": false,
       "priceEuro": 900,
-      "inappropriate": true,
-      "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ACG_2023_Lower_GI_Bleeding.pdf."
-    },
-    {
-      "examId": "egds",
-      "name": "Esofagogastroduodenoscopia (EGDS)",
-      "finding": "EGDS di esclusione: esofago e stomaco senza sangue né ulcera. La fonte resta bassa.",
-      "isAbnormal": false,
-      "priceEuro": 90,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ACG_2023_Lower_GI_Bleeding.pdf."
     }

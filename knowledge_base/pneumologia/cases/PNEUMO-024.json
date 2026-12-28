@@ -134,6 +134,35 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Prednisone",
+          "anyOf": [
+            {
+              "id": "prednisone",
+              "label": "Prednisone",
+              "aliases": [
+                "prednisone"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "metilprednisolone",
+          "label": "Metilprednisolone",
+          "aliases": [
+            "metilprednisolone"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 80,
       "bloodPressure": "118/74",
@@ -141,7 +170,7 @@
       "temperature": 36.6,
       "respiratoryRate": 16
     },
-    "examBudgetEuro": 50,
+    "examBudgetEuro": 60,
     "demographics": {
       "age": 36,
       "sex": "F",

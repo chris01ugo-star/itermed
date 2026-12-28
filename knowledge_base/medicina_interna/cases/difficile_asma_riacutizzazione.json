@@ -140,6 +140,10 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 160,
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 120,
       "bloodPressure": "138/86",
@@ -171,35 +175,165 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "SABA, ipratropio e prednisolone",
+          "label": "Salbutamolo",
           "anyOf": [
             {
-              "id": "saba",
-              "label": "Salbutamolo ripetuto",
+              "id": "salbutamolo",
+              "label": "Salbutamolo",
               "aliases": [
-                "salbutamolo",
-                "saba"
+                "salbutamolo"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Ipratropio",
+          "anyOf": [
+            {
+              "id": "ipratropio-bromuro",
+              "label": "Ipratropio bromuro",
+              "aliases": [
+                "ipratropio bromuro"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Steroide sistemico",
+          "anyOf": [
+            {
+              "id": "prednisone",
+              "label": "Prednisone",
+              "aliases": [
+                "prednisone"
               ]
             },
             {
-              "id": "pred",
-              "label": "Prednisolone 40-50 mg",
+              "id": "metilprednisolone",
+              "label": "Metilprednisolone",
               "aliases": [
-                "prednisolone",
-                "prednisone"
+                "metilprednisolone"
               ]
             }
           ]
         }
       ],
+      "optional": [
+        {
+          "id": "beclometasone-formoterolo",
+          "label": "Beclometasone/Formoterolo",
+          "aliases": [
+            "beclometasone/formoterolo"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "amoxicillina-acido-clavulanico",
+          "label": "Amoxicillina/Acido clavulanico",
+          "aliases": [
+            "amoxicillina/acido clavulanico"
+          ]
+        },
+        {
+          "id": "azitromicina",
+          "label": "Azitromicina",
+          "aliases": [
+            "azitromicina"
+          ]
+        },
+        {
+          "id": "levofloxacina",
+          "label": "Levofloxacina",
+          "aliases": [
+            "levofloxacina"
+          ]
+        },
+        {
+          "id": "ceftriaxone",
+          "label": "Ceftriaxone",
+          "aliases": [
+            "ceftriaxone"
+          ]
+        }
+      ],
       "contraindicated": [
         {
-          "id": "antibiotico",
-          "label": "Antibiotico di routine",
+          "id": "diazepam",
+          "label": "Diazepam",
           "aliases": [
-            "azitromicina",
-            "antibiotico",
-            "amoxicillina"
+            "diazepam"
+          ],
+          "critical": true,
+          "rationale": "Sedazione o ansiolisi senza supporto ventilatorio in un'insufficienza respiratoria acuta: rischio di arresto respiratorio. Il divieto non riguarda l'induzione per intubazione.",
+          "unlessDone": [
+            "intub",
+            "sequenza rapida",
+            "rsi"
+          ]
+        },
+        {
+          "id": "lorazepam",
+          "label": "Lorazepam",
+          "aliases": [
+            "lorazepam"
+          ],
+          "critical": true,
+          "rationale": "Sedazione o ansiolisi senza supporto ventilatorio in un'insufficienza respiratoria acuta: rischio di arresto respiratorio. Il divieto non riguarda l'induzione per intubazione.",
+          "unlessDone": [
+            "intub",
+            "sequenza rapida",
+            "rsi"
+          ]
+        },
+        {
+          "id": "midazolam",
+          "label": "Midazolam",
+          "aliases": [
+            "midazolam"
+          ],
+          "critical": true,
+          "rationale": "Sedazione o ansiolisi senza supporto ventilatorio in un'insufficienza respiratoria acuta: rischio di arresto respiratorio. Il divieto non riguarda l'induzione per intubazione.",
+          "unlessDone": [
+            "intub",
+            "sequenza rapida",
+            "rsi"
+          ]
+        },
+        {
+          "id": "alprazolam",
+          "label": "Alprazolam",
+          "aliases": [
+            "alprazolam"
+          ],
+          "critical": true,
+          "rationale": "Sedazione o ansiolisi senza supporto ventilatorio in un'insufficienza respiratoria acuta: rischio di arresto respiratorio. Il divieto non riguarda l'induzione per intubazione.",
+          "unlessDone": [
+            "intub",
+            "sequenza rapida",
+            "rsi"
+          ]
+        },
+        {
+          "id": "propranololo",
+          "label": "Propranololo",
+          "aliases": [
+            "propranololo"
+          ],
+          "critical": true
+        },
+        {
+          "id": "bisoprololo",
+          "label": "Bisoprololo",
+          "aliases": [
+            "bisoprololo"
+          ]
+        },
+        {
+          "id": "metoprololo",
+          "label": "Metoprololo",
+          "aliases": [
+            "metoprololo"
           ]
         }
       ]

@@ -30,7 +30,8 @@
   "examLatencies": {
     "ecocardio": 25,
     "ecg": 8,
-    "pet-tc": 180
+    "pet-tc": 180,
+    "scintigrafia": 90
   },
   "anamnesisQuestions": [
     {
@@ -144,6 +145,56 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Anticoagulante a vita",
+          "anyOf": [
+            {
+              "id": "apixaban",
+              "label": "Apixaban",
+              "aliases": [
+                "apixaban"
+              ]
+            },
+            {
+              "id": "rivaroxaban",
+              "label": "Rivaroxaban",
+              "aliases": [
+                "rivaroxaban"
+              ]
+            },
+            {
+              "id": "edoxaban",
+              "label": "Edoxaban",
+              "aliases": [
+                "edoxaban"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "eparina-sodica",
+          "label": "Eparina sodica",
+          "aliases": [
+            "eparina sodica"
+          ]
+        },
+        {
+          "id": "enoxaparina-sodica",
+          "label": "Enoxaparina sodica",
+          "aliases": [
+            "enoxaparina sodica"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 86,
       "bloodPressure": "128/78",
@@ -151,7 +202,7 @@
       "temperature": 36.5,
       "respiratoryRate": 18
     },
-    "examBudgetEuro": 70,
+    "examBudgetEuro": 440,
     "demographics": {
       "age": 58,
       "sex": "M",
@@ -200,9 +251,17 @@
           "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 1071.7
+        },
+        "scintigrafia": {
+          "finding": "Scintigrafia ventilo-perfusoria: più difetti segmentari di perfusione bilaterali con ventilazione conservata.",
+          "normalFinding": "Ventilazione e perfusione senza difetti.",
+          "isAbnormal": true
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "scintigrafia"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

@@ -23,8 +23,7 @@
   "patientPrompt": "Sono O. Ho la tubercolosi. Voglio lo schema giusto, tutti i giorni, non a salti. Non allungate i quattro farmaci solo per uno striscio. Il dolore al petto va scritto se mi ricoverate.",
   "correctSolution": "2HRZE/4HR quotidiano. Non trisettimanale. Non estendere la fase intensiva per lo striscio positivo. Preferire l'associazione fissa. Informare. Consenso. Dolore in cartella se ricoverato. Se ci fosse meningite, steroide adiuvante: qui non c'e'.",
   "goldStandardPath": [
-    "rx-torace",
-    "quantiferon"
+    "rx-torace"
   ],
   "goldPathNarrative": "WHO: 2HRZE/4HR, quotidiano, niente estensione della fase intensiva per striscio positivo, FDC.",
   "examLatencies": {
@@ -118,13 +117,6 @@
       "finding": "Infiltrato apicale destro con piccola escavazione. Compatibile, non decide da solo la durata.",
       "isAbnormal": true,
       "priceEuro": 18.6
-    },
-    {
-      "examId": "quantiferon",
-      "name": "Test immunologico",
-      "finding": "Quantiferon reattivo. Non sostituisce lo schema del paziente già confermato dallo striscio.",
-      "isAbnormal": true,
-      "priceEuro": 35
     }
   ],
   "inappropriateExams": [
@@ -139,6 +131,36 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "inappropriate": [
+        {
+          "id": "levofloxacina",
+          "label": "Levofloxacina",
+          "aliases": [
+            "levofloxacina"
+          ]
+        },
+        {
+          "id": "prednisone",
+          "label": "Prednisone",
+          "aliases": [
+            "prednisone"
+          ]
+        },
+        {
+          "id": "metilprednisolone",
+          "label": "Metilprednisolone",
+          "aliases": [
+            "metilprednisolone"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 96,
       "bloodPressure": "118/74",

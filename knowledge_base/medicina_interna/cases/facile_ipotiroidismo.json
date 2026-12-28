@@ -135,6 +135,10 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 70,
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 58,
       "bloodPressure": "110/70",
@@ -166,30 +170,19 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Levotiroxina a digiuno",
+          "label": "Levotiroxina",
           "anyOf": [
             {
-              "id": "lt4",
+              "id": "levotiroxina",
               "label": "Levotiroxina",
               "aliases": [
-                "levotiroxina",
-                "lt4"
+                "levotiroxina"
               ]
             }
           ]
         }
       ],
-      "contraindicated": [
-        {
-          "id": "lt3",
-          "label": "Combinazione con liotironina come prima scelta",
-          "aliases": [
-            "liotironina",
-            "lt3",
-            "combinata"
-          ]
-        }
-      ]
+      "contraindicated": []
     },
     "outcomeRules": {
       "win": [

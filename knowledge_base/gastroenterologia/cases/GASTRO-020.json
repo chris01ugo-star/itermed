@@ -8,6 +8,44 @@
     "colonscopia"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "metronidazolo",
+          "label": "Metronidazolo",
+          "aliases": [
+            "metronidazolo"
+          ]
+        },
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "adalimumab",
+          "label": "Adalimumab",
+          "aliases": [
+            "adalimumab"
+          ],
+          "rationale": "Anti-TNF con un ascesso perianale non ancora drenato: va prima controllata la sepsi. Il divieto cade dopo drenaggio o setone.",
+          "unlessDone": [
+            "setone",
+            "drenaggio",
+            "esplorazione in anestesia",
+            "incisione"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 86,
       "bloodPressure": "122/74",

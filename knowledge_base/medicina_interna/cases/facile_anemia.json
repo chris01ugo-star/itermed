@@ -127,6 +127,10 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 70,
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 94,
       "bloodPressure": "108/68",
@@ -158,49 +162,19 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Ematinico della forma carenziale",
+          "label": "Ferro",
           "anyOf": [
             {
-              "id": "ferro",
-              "label": "Ferro",
+              "id": "ferro-solfato",
+              "label": "Ferro solfato",
               "aliases": [
-                "ferro",
-                "ferroso",
-                "solfato ferroso"
-              ]
-            },
-            {
-              "id": "b12",
-              "label": "Vitamina B12",
-              "aliases": [
-                "cianocobalamina",
-                "vitamina b12",
-                "b12"
-              ]
-            },
-            {
-              "id": "folati",
-              "label": "Folati",
-              "aliases": [
-                "acido folico",
-                "folati",
-                "folina"
+                "ferro solfato"
               ]
             }
           ]
         }
       ],
-      "contraindicated": [
-        {
-          "id": "trasfusione",
-          "label": "Trasfusione di emazie come primo atto",
-          "aliases": [
-            "trasfusione",
-            "emazie",
-            "concentrato eritrocitario"
-          ]
-        }
-      ]
+      "contraindicated": []
     },
     "outcomeRules": {
       "win": [

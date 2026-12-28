@@ -8,6 +8,36 @@
     "cea"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "pantoprazolo",
+          "label": "Pantoprazolo",
+          "aliases": [
+            "pantoprazolo"
+          ]
+        },
+        {
+          "id": "omeprazolo",
+          "label": "Omeprazolo",
+          "aliases": [
+            "omeprazolo"
+          ]
+        },
+        {
+          "id": "esomeprazolo",
+          "label": "Esomeprazolo",
+          "aliases": [
+            "esomeprazolo"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 82,
       "bloodPressure": "132/80",
@@ -47,6 +77,11 @@
           "normalFinding": "Coronarie epicardiche senza stenosi significative.",
           "isAbnormal": false,
           "price": 800
+        },
+        "tc": {
+          "finding": "TC di torace e addome con contrasto: ispessimento del corpo gastrico, tre linfonodi perigastrici. Nessuna metastasi a distanza.",
+          "normalFinding": "TC senza lesioni focali né adenopatie.",
+          "isAbnormal": true
         }
       }
     },
@@ -83,7 +118,15 @@
       "finding": "Coronarografia non indicata dalla dispepsia: coronarie senza stenosi.",
       "isAbnormal": false,
       "normalFinding": "Coronarie epicardiche senza stenosi significative."
-    }
+    },
+    "tc": {
+      "finding": "TC di torace e addome con contrasto: ispessimento del corpo gastrico, tre linfonodi perigastrici. Nessuna metastasi a distanza.",
+      "isAbnormal": true,
+      "normalFinding": "TC senza lesioni focali né adenopatie."
+    },
+    "acceptableExams": [
+      "tc"
+    ]
   },
   "correctSolution": "Sospetto carcinoma gastrico: l'endoscopia con 5-8 biopsie è il gold standard. La FDG-PET-TC non è raccomandata di routine per la stadiazione. Lo screening endoscopico di popolazione non è raccomandato nei Paesi a bassa incidenza.",
   "patientPrompt": "Salve, sono A., ho 71 anni. Da un po' di tempo ho problemi di stomaco, mi sento spesso gonfio e ho perso peso senza volerlo. Non ho mai avuto problemi simili prima. Sono un po' preoccupato e spero che il mio medico possa aiutarmi. Posso fare l'esame solo se mio figlio è qui con me, perché ho bisogno del suo supporto. Non riesco a dormire bene e mi sento stressato per tutto questo.",
@@ -111,7 +154,8 @@
     "biopsia": 90,
     "cea": 40,
     "colonscopia": 90,
-    "coronarografia": 90
+    "coronarografia": 90,
+    "tc": 45
   },
   "anamnesisQuestions": [
     {

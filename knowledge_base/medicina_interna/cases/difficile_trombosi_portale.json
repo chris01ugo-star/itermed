@@ -135,6 +135,10 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 280,
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 96,
       "bloodPressure": "118/74",
@@ -166,19 +170,41 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Anticoagulazione per 6 mesi",
+          "label": "Anticoagulante",
           "anyOf": [
             {
-              "id": "anticoag-6",
-              "label": "Terapia anticoagulante, durata 6 mesi",
+              "id": "enoxaparina-sodica",
+              "label": "Enoxaparina sodica",
               "aliases": [
-                "anticoagulante",
-                "sei mesi",
-                "apixaban",
-                "rivaroxaban",
-                "edoxaban",
-                "enoxaparina",
-                "eparina"
+                "enoxaparina sodica"
+              ]
+            },
+            {
+              "id": "eparina-sodica",
+              "label": "Eparina sodica",
+              "aliases": [
+                "eparina sodica"
+              ]
+            },
+            {
+              "id": "apixaban",
+              "label": "Apixaban",
+              "aliases": [
+                "apixaban"
+              ]
+            },
+            {
+              "id": "rivaroxaban",
+              "label": "Rivaroxaban",
+              "aliases": [
+                "rivaroxaban"
+              ]
+            },
+            {
+              "id": "edoxaban",
+              "label": "Edoxaban",
+              "aliases": [
+                "edoxaban"
               ]
             }
           ]
@@ -186,12 +212,10 @@
       ],
       "contraindicated": [
         {
-          "id": "a-vita",
-          "label": "Anticoagulazione a vita senza disturbo di base",
+          "id": "alteplase",
+          "label": "Alteplase",
           "aliases": [
-            "a vita",
-            "lifelong",
-            "per sempre"
+            "alteplase"
           ]
         }
       ]

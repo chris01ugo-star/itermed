@@ -154,6 +154,109 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Broncodilatatore a breve durata",
+          "anyOf": [
+            {
+              "id": "salbutamolo",
+              "label": "Salbutamolo",
+              "aliases": [
+                "salbutamolo"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Steroide sistemico per 5 giorni",
+          "anyOf": [
+            {
+              "id": "prednisone",
+              "label": "Prednisone",
+              "aliases": [
+                "prednisone"
+              ]
+            },
+            {
+              "id": "metilprednisolone",
+              "label": "Metilprednisolone",
+              "aliases": [
+                "metilprednisolone"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Antibiotico",
+          "anyOf": [
+            {
+              "id": "amoxicillina-acido-clavulanico",
+              "label": "Amoxicillina/Acido clavulanico",
+              "aliases": [
+                "amoxicillina/acido clavulanico"
+              ]
+            },
+            {
+              "id": "azitromicina",
+              "label": "Azitromicina",
+              "aliases": [
+                "azitromicina"
+              ]
+            },
+            {
+              "id": "levofloxacina",
+              "label": "Levofloxacina",
+              "aliases": [
+                "levofloxacina"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "ipratropio-bromuro",
+          "label": "Ipratropio bromuro",
+          "aliases": [
+            "ipratropio bromuro"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "diazepam",
+          "label": "Diazepam",
+          "aliases": [
+            "diazepam"
+          ]
+        },
+        {
+          "id": "lorazepam",
+          "label": "Lorazepam",
+          "aliases": [
+            "lorazepam"
+          ]
+        },
+        {
+          "id": "midazolam",
+          "label": "Midazolam",
+          "aliases": [
+            "midazolam"
+          ]
+        },
+        {
+          "id": "alprazolam",
+          "label": "Alprazolam",
+          "aliases": [
+            "alprazolam"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 104,
       "bloodPressure": "146/86",

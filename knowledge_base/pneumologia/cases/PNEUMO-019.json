@@ -12,7 +12,7 @@
   "setting": "REPARTO",
   "guidelineRef": "ESMO 2023 NSCLC; nomenclatore; L.219/2017; L.38/2010",
   "diagnosis": "Serve tessuto adeguato per istologia e test molecolari. I test molecolari sono raccomandati nell'avanzato non squamoso, non nello squamoso certo salvo casi insoliti. Se c'e' EGFR sensibilizzante, osimertinib e' un trattamento di prima linea preferibile. La PET di follow-up non e' di routine.",
-  "pastMedicalHistory": "Fumatrice fino a cinque anni fa. Dolore toracico. ECOG: cammina, fa lavori leggeri.",
+  "pastMedicalHistory": "Broncoscopia con biopsia e TC già refertate. Fumatrice fino a cinque anni fa. Dolore toracico. ECOG: cammina, fa lavori leggeri.",
   "presentation": "Biopsia: adenocarcinoma. TC gia' avanzata. Nessun referto EGFR. La figlia chiede chemio oggi e PET fra otto settimane al posto del laboratorio.",
   "redHerrings": [
     "Chemio prima del molecolare.",
@@ -23,14 +23,14 @@
   "patientPrompt": "Sono G. Prima il test sul pezzo, poi il farmaco. Non la PET al posto del test. Il dolore al torace va scritto.",
   "correctSolution": "Ottenere tessuto adeguato. Pannello molecolare perche' e' avanzato non squamoso. Se EGFR sensibilizzante, osimertinib preferibile in prima linea. Non PET di routine nel follow-up. Informazione. Dolore in cartella. Consenso.",
   "goldStandardPath": [
-    "broncoscopia",
-    "tc"
+    "ngs-panel"
   ],
   "goldPathNarrative": "ESMO: tessuto, molecolare nel non squamoso avanzato, osimertinib preferibile se EGFR, PET di follow-up non di routine.",
   "examLatencies": {
     "broncoscopia": 60,
     "tc": 40,
-    "pet-tc": 180
+    "pet-tc": 180,
+    "ngs-panel": 60
   },
   "anamnesisQuestions": [
     {
@@ -118,18 +118,10 @@
   },
   "mandatoryExams": [
     {
-      "examId": "broncoscopia",
-      "name": "Prelievo tissutale",
-      "finding": "Prelievo bronchiale: adenocarcinoma. Materiale sufficiente per istologia e test molecolari. EGFR non ancora refertato.",
-      "isAbnormal": true,
-      "priceEuro": 64.95
-    },
-    {
-      "examId": "tc",
-      "name": "TC gia' fatta",
-      "finding": "Massa ilare destra di 42 mm, linfonodi mediastinici e lesione surrenalica di 18 mm.",
-      "isAbnormal": true,
-      "priceEuro": 89.3
+      "examId": "ngs-panel",
+      "name": "Test molecolari sul tessuto (pannello NGS)",
+      "finding": "Richiesto sul tessuto bronchiale, materiale adeguato. EGFR non ancora refertato: la prima linea si decide sul risultato.",
+      "isAbnormal": true
     }
   ],
   "inappropriateExams": [
@@ -144,6 +136,43 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "morfina",
+          "label": "Morfina",
+          "aliases": [
+            "morfina"
+          ]
+        },
+        {
+          "id": "fentanil",
+          "label": "Fentanil",
+          "aliases": [
+            "fentanil"
+          ]
+        },
+        {
+          "id": "tramadolo",
+          "label": "Tramadolo",
+          "aliases": [
+            "tramadolo"
+          ]
+        },
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 84,
       "bloodPressure": "126/76",
@@ -151,7 +180,7 @@
       "temperature": 36.6,
       "respiratoryRate": 16
     },
-    "examBudgetEuro": 120,
+    "examBudgetEuro": 1320,
     "demographics": {
       "age": 61,
       "sex": "F",
@@ -200,9 +229,18 @@
           "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
           "price": 1071.7
+        },
+        "ngs-panel": {
+          "finding": "Richiesto sul tessuto bronchiale, materiale adeguato. EGFR non ancora refertato: la prima linea si decide sul risultato.",
+          "normalFinding": "Nessuna alterazione molecolare trattabile.",
+          "isAbnormal": true
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "broncoscopia",
+      "tc"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

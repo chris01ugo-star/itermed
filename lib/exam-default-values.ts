@@ -59,6 +59,8 @@ export const EXAM_DEFAULT_VALUES: Record<string, ExamClinicalMeta> = {
   "hiv-hcv-hbv": { price: 35, urgencyTiming: "4h", routineTiming: "24h", routineMinutes: 1440, normalFinding: "Assente (Negativo)" },
   "hiv-ag-ab": { price: 35, urgencyTiming: "4h", routineTiming: "24h", routineMinutes: 1440, normalFinding: "Antigene p24 e anticorpi anti-HIV assenti" },
   "sierologia-borrelia": { price: 42, urgencyTiming: "n.p.", routineTiming: "7 gg", routineMinutes: 10080, normalFinding: "IgM e IgG anti-Borrelia negative" },
+  "hbv-dna": { price: 70, urgencyTiming: "n.p.", routineTiming: "3-5 gg", routineMinutes: 5760, normalFinding: "HBV-DNA non rilevabile" },
+  "hcv-rna": { price: 70, urgencyTiming: "n.p.", routineTiming: "3-5 gg", routineMinutes: 5760, normalFinding: "HCV-RNA non rilevabile" },
   "pannello-virale": { price: 1000, urgencyTiming: "n.p.", routineTiming: "7 gg", routineMinutes: 10080, normalFinding: "Pannello virale esteso negativo" },
   anca: { price: 20, urgencyTiming: "n.p.", routineTiming: "5-7 gg", routineMinutes: 7200, normalFinding: "Negativo (p-ANCA e c-ANCA)" },
   "anti-ccp": { price: 15, urgencyTiming: "n.p.", routineTiming: "5-7 gg", routineMinutes: 7200, normalFinding: "< 20 U/mL (Negativo)" },

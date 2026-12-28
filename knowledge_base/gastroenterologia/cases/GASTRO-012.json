@@ -3,10 +3,62 @@
   "description": "La paziente si presenta con sintomi di dolore addominale ricorrente e alterazioni nella frequenza e forma delle feci. Ha una storia di ansia e cybercondria, che la portano a temere che i suoi sintomi possano nascondere condizioni gravi come un tumore. Nonostante le rassicurazioni, esprime il desiderio di esami invasivi come RM e colonscopia.",
   "difficulty": "EASY",
   "goldStandardPath": [
-    "emocromo",
-    "coprocultura"
+    "emocromo"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "scopolamina-butilbromuro",
+          "label": "Scopolamina butilbromuro",
+          "aliases": [
+            "scopolamina butilbromuro"
+          ]
+        },
+        {
+          "id": "loperamide",
+          "label": "Loperamide",
+          "aliases": [
+            "loperamide"
+          ]
+        },
+        {
+          "id": "macrogol",
+          "label": "Macrogol",
+          "aliases": [
+            "macrogol"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "morfina",
+          "label": "Morfina",
+          "aliases": [
+            "morfina"
+          ]
+        },
+        {
+          "id": "fentanil",
+          "label": "Fentanil",
+          "aliases": [
+            "fentanil"
+          ]
+        },
+        {
+          "id": "tramadolo",
+          "label": "Tramadolo",
+          "aliases": [
+            "tramadolo"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "116/72",
@@ -14,7 +66,7 @@
       "temperature": 36.5,
       "respiratoryRate": 16
     },
-    "examBudgetEuro": 40,
+    "examBudgetEuro": 80,
     "advancedExams": {
       "values": {
         "emocromo": {
@@ -24,7 +76,7 @@
           "price": 4.5
         },
         "coprocultura": {
-          "finding": "Coprocoltura senza Salmonella, Shigella, Campylobacter né tossina di Clostridioides.",
+          "finding": "Coprocoltura senza patogeni. Non cambia la condotta.",
           "normalFinding": "Coprocoltura senza crescita di patogeni enterici dopo 72 ore.",
           "isAbnormal": false,
           "price": 16
@@ -40,6 +92,26 @@
           "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse.",
           "isAbnormal": false,
           "price": 120
+        },
+        "anti-ttg-iga": {
+          "finding": "Anti-transglutaminasi IgA 2 U/mL. Negativi.",
+          "normalFinding": "Anti-transglutaminasi IgA sotto 10 U/mL.",
+          "isAbnormal": false
+        },
+        "iga-totali": {
+          "finding": "IgA totali 185 mg/dL. Nessun deficit che renda falsamente negativa la sierologia.",
+          "normalFinding": "IgA totali 70 – 400 mg/dL.",
+          "isAbnormal": false
+        },
+        "calprotectina-fecale": {
+          "finding": "Calprotectina fecale 22 µg/g. Nessun segno di infiammazione intestinale.",
+          "normalFinding": "Calprotectina fecale sotto 50 µg/g.",
+          "isAbnormal": false
+        },
+        "pcr-pct": {
+          "finding": "PCR 1,8 mg/L. Nessuna flogosi.",
+          "normalFinding": "PCR sotto 5 mg/L.",
+          "isAbnormal": false
         }
       }
     },
@@ -58,7 +130,7 @@
       "normalFinding": "Hb 13,5-17,0 g/dL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc."
     },
     "coprocultura": {
-      "finding": "Coprocoltura senza Salmonella, Shigella, Campylobacter né tossina di Clostridioides.",
+      "finding": "Coprocoltura senza patogeni. Non cambia la condotta.",
       "isAbnormal": false,
       "normalFinding": "Coprocoltura senza crescita di patogeni enterici dopo 72 ore."
     },
@@ -71,7 +143,33 @@
       "finding": "Colonscopia non di prima linea in assenza di red flag: se eseguita, mucosa colica indenne.",
       "isAbnormal": false,
       "normalFinding": "Colon fino al cieco senza sangue, diverticoli complicati o masse."
-    }
+    },
+    "anti-ttg-iga": {
+      "finding": "Anti-transglutaminasi IgA 2 U/mL. Negativi.",
+      "isAbnormal": false,
+      "normalFinding": "Anti-transglutaminasi IgA sotto 10 U/mL."
+    },
+    "iga-totali": {
+      "finding": "IgA totali 185 mg/dL. Nessun deficit che renda falsamente negativa la sierologia.",
+      "isAbnormal": false,
+      "normalFinding": "IgA totali 70 – 400 mg/dL."
+    },
+    "calprotectina-fecale": {
+      "finding": "Calprotectina fecale 22 µg/g. Nessun segno di infiammazione intestinale.",
+      "isAbnormal": false,
+      "normalFinding": "Calprotectina fecale sotto 50 µg/g."
+    },
+    "pcr-pct": {
+      "finding": "PCR 1,8 mg/L. Nessuna flogosi.",
+      "isAbnormal": false,
+      "normalFinding": "PCR sotto 5 mg/L."
+    },
+    "acceptableExams": [
+      "anti-ttg-iga",
+      "iga-totali",
+      "calprotectina-fecale",
+      "pcr-pct"
+    ]
   },
   "correctSolution": "IBS: criteri di Roma IV, strategia diagnostica positiva. Se c'è diarrea, sierologia per celiachia, calprotectina fecale e PCR. Niente coprocoltura di routine. Colonscopia non di routine sotto i 45 anni senza segni di allarme.",
   "patientPrompt": "Ho 38 anni e da qualche mese soffro di dolore addominale ricorrente e cambiamenti nelle mie abitudini intestinali. Sono molto preoccupata perché ho letto che l'IBS può nascondere un tumore. Ho paura di non essere ascoltata e vorrei esami approfonditi come una colonscopia o una RM. Non riesco a dormire bene e mi sento spesso ansiosa. Ho provato a seguire una dieta, ma non sembra funzionare. La mia rete di supporto è limitata e mi sento spesso sola in questo.",
@@ -98,7 +196,11 @@
     "emocromo": 30,
     "coprocultura": 48,
     "pet-tc": 180,
-    "colonscopia": 90
+    "colonscopia": 90,
+    "anti-ttg-iga": 60,
+    "iga-totali": 60,
+    "calprotectina-fecale": 60,
+    "pcr-pct": 30
   },
   "anamnesisQuestions": [
     {
@@ -207,9 +309,9 @@
   ],
   "auditMetrics": {
     "appropriatenessIndicators": [
-      "Eseguire in sequenza il gold path: emocromo → coprocultura.",
-      "Non prescrivere di prima intenzione: pet-tc, colonscopia (Rome_IV_IBS_Guidelines.pdf).",
-      "Budget SSN di riferimento: €40."
+      "Eseguire in sequenza il gold path: emocromo.",
+      "Non prescrivere di prima intenzione: pet-tc, colonscopia, coprocultura (Rome_IV_IBS_Guidelines.pdf).",
+      "Budget SSN di riferimento: €80."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Adesione garantita seguendo il gold path.",
@@ -228,13 +330,6 @@
       "finding": "Hb 13,1 g/dL, leucociti 6.200/mmc, piastrine 250.000/mmc, VES non richiesta. Nessun segno di allarme ematologico.",
       "isAbnormal": false,
       "priceEuro": 4.5
-    },
-    {
-      "examId": "coprocultura",
-      "name": "Coprocultura e ricerca parassiti/uova",
-      "finding": "Coprocoltura senza Salmonella, Shigella, Campylobacter né tossina di Clostridioides.",
-      "isAbnormal": false,
-      "priceEuro": 16
     }
   ],
   "inappropriateExams": [
@@ -255,6 +350,14 @@
       "priceEuro": 120,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Rome_IV_IBS_Guidelines.pdf."
+    },
+    {
+      "examId": "coprocultura",
+      "name": "Coprocultura e ricerca parassiti/uova",
+      "finding": "Coprocoltura senza patogeni. Non cambia la condotta.",
+      "isAbnormal": false,
+      "inappropriate": true,
+      "wasteRationale": "La ricerca di patogeni enterici non è raccomandata di routine nell'intestino irritabile (ACG)."
     }
   ],
   "patientProfile": {

@@ -151,6 +151,24 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 190,
+    "allergies": [
+      "nessuna"
+    ],
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "riperfusione (trombolisi o embolectomia)",
+          "trombolisi",
+          "fibrinolisi",
+          "alteplase",
+          "rtpa",
+          "tenecteplase",
+          "embolectomia",
+          "trombectomia"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 128,
       "bloodPressure": "85/60",
@@ -186,22 +204,110 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "id": "ufh",
           "label": "Eparina non frazionata",
-          "aliases": [
-            "eparina non frazionata",
-            "eparina sodica",
-            "ufh"
+          "anyOf": [
+            {
+              "id": "eparina-sodica",
+              "label": "Eparina sodica",
+              "aliases": [
+                "eparina sodica"
+              ]
+            }
           ]
         },
         {
-          "id": "trombolisi",
           "label": "Trombolisi sistemica",
+          "anyOf": [
+            {
+              "id": "alteplase",
+              "label": "Alteplase",
+              "aliases": [
+                "alteplase"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "noradrenalina",
+          "label": "Noradrenalina",
           "aliases": [
-            "trombolisi",
-            "alteplase",
-            "rtpa",
-            "actilyse"
+            "noradrenalina"
+          ]
+        },
+        {
+          "id": "ringer-lattato",
+          "label": "Ringer lattato",
+          "aliases": [
+            "ringer lattato"
+          ]
+        },
+        {
+          "id": "sodio-cloruro-0-9",
+          "label": "Sodio cloruro 0,9%",
+          "aliases": [
+            "sodio cloruro 0,9%"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "apixaban",
+          "label": "Apixaban",
+          "aliases": [
+            "apixaban"
+          ]
+        },
+        {
+          "id": "rivaroxaban",
+          "label": "Rivaroxaban",
+          "aliases": [
+            "rivaroxaban"
+          ]
+        },
+        {
+          "id": "edoxaban",
+          "label": "Edoxaban",
+          "aliases": [
+            "edoxaban"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "nitroglicerina",
+          "label": "Nitroglicerina",
+          "aliases": [
+            "nitroglicerina"
+          ]
+        },
+        {
+          "id": "furosemide",
+          "label": "Furosemide",
+          "aliases": [
+            "furosemide"
+          ]
+        },
+        {
+          "id": "bisoprololo",
+          "label": "Bisoprololo",
+          "aliases": [
+            "bisoprololo"
+          ]
+        },
+        {
+          "id": "metoprololo",
+          "label": "Metoprololo",
+          "aliases": [
+            "metoprololo"
+          ]
+        },
+        {
+          "id": "propranololo",
+          "label": "Propranololo",
+          "aliases": [
+            "propranololo"
           ]
         }
       ]
