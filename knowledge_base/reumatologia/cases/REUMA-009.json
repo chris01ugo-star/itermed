@@ -28,9 +28,7 @@
     "capillaroscopia",
     "ana",
     "creat-urea-gfr",
-    "urine-sed",
-    "azione-no-steroide-alto",
-    "azione-followup-pressione"
+    "urine-sed"
   ],
   "goldPathNarrative": "1) Anamnesi: Raynaud nuovo, ulcera digitale, pirosi, dispnea lieve, pressione alta. 2) Capillaroscopia 45 euro e ANA 12 euro. Insieme 57 euro, dentro un budget di 90. 3) Se il pattern è sclerodermico si chiede un ENA mirato, non FR 8, anti-CCP 15, ANCA 20 e RM 220. 4) Nessuno steroide ad alto dosaggio: il rischio è la crisi renale. Si cura il Raynaud e si misura il rene. 5) Follow-up di pressione, creatinina e fiato.",
   "examLatencies": {

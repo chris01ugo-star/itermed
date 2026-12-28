@@ -24,13 +24,15 @@
   "correctSolution": "Lattati gia noti. Emocolture, poi antibiotico ad ampio spettro senza inventare la molecola. 30 ml/kg di cristalloidi subito. Se resta ipotesa, vasopressore per una media almeno 65. Non aspettare la figlia.",
   "goldStandardPath": [
     "lattati",
-    "pressione"
+    "pressione",
+    "emocolture"
   ],
   "goldPathNarrative": "Emocolture prima dell'antibiotico. 30 ml/kg. Vasopressore se serve, per la media di 65.",
   "examLatencies": {
     "lattati": 5,
     "pressione": 1,
-    "tc-addome": 40
+    "tc-addome": 40,
+    "emocolture": 5
   },
   "anamnesisQuestions": [
     {
@@ -179,20 +181,52 @@
         "tc-addome": {
           "finding": "Non e nel bundle e ritarda emocolture, antibiotico e 30 ml/kg.",
           "isAbnormal": false
+        },
+        "emocolture": {
+          "finding": "Emocolture prelevate prima dell'antibiotico. Esito in corso.",
+          "isAbnormal": false
         }
       }
     },
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "30 ml/kg e antibiotico dopo le colture",
+          "label": "Cristalloidi 30 ml/kg",
           "anyOf": [
             {
-              "id": "bundle",
-              "label": "Bundle",
+              "id": "cristalloidi",
+              "label": "Cristalloide bilanciato o fisiologica",
               "aliases": [
                 "cristalloidi",
-                "emocolture"
+                "fisiologica",
+                "sodio cloruro",
+                "ringer"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Antibiotico ad ampio spettro dopo le colture",
+          "anyOf": [
+            {
+              "id": "ceftriaxone",
+              "label": "Ceftriaxone",
+              "aliases": [
+                "ceftriaxone"
+              ]
+            },
+            {
+              "id": "pip-tazo",
+              "label": "Piperacillina/tazobactam",
+              "aliases": [
+                "piperacillina"
+              ]
+            },
+            {
+              "id": "meropenem",
+              "label": "Meropenem",
+              "aliases": [
+                "meropenem"
               ]
             }
           ]

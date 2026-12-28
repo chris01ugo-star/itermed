@@ -27,10 +27,7 @@
     "anamnesi-letto",
     "valutazione-geriatrica",
     "mmse",
-    "azione-sponde",
-    "azione-mobilizzare",
-    "azione-cute",
-    "azione-no-farmaco"
+    "azione-cute"
   ],
   "goldPathNarrative": "Le sponde non hanno una motivazione eccezionale. VMD e MMSE mostrano un uomo lucido che si sta decondizionando. Si mobilizza e si cura la cute. Non si prescrive l'aloperidolo. Non si fa la TC.",
   "examLatencies": {

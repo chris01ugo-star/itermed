@@ -24,11 +24,12 @@
   "patientPrompt": "Non c'e' la visita e non c'e' la spunta. Non sequenziate.",
   "correctSolution": "Non eseguire il pannello. Il nomenclatore lo rimborsa solo dopo visita specialistica genetica o della branca di pertinenza, con diagnosi o sospetto. La legge 219 vieta di iniziare un accertamento senza consenso libero e informato, e vuole quel consenso in cartella.",
   "goldStandardPath": [
-    "ngs"
+    "verifica-richiesta"
   ],
   "goldPathNarrative": "Quattrocento euro non si spendono senza visita e senza consenso documentato. La casella vuota non e' un si'.",
   "examLatencies": {
-    "ngs": 20
+    "ngs": 20,
+    "verifica-richiesta": 5
   },
   "anamnesisQuestions": [
     {
@@ -92,13 +93,13 @@
   },
   "mandatoryExams": [
     {
-      "examId": "ngs",
+      "examId": "verifica-richiesta",
       "name": "Verifica della richiesta",
       "finding": "Mancano visita genetica, sospetto e spunta del consenso. Pannello non eseguito.",
       "isAbnormal": true
     },
     {
-      "examId": "ngs",
+      "examId": "verifica-richiesta",
       "name": "Consenso",
       "finding": "Non documentato in cartella. Accertamento non iniziato.",
       "isAbnormal": false

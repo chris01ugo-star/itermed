@@ -7,7 +7,9 @@
 import { clipText } from "@/lib/text/report-text";
 import { visibleMedicationName } from "@/lib/medications/dci";
 
-import { examIdMatchesExactly, examIdSatisfies } from "@/lib/exam-aliases";
+import { examIdSatisfies } from "@/lib/exam-aliases";
+import { classifyExamRole, type ExamRole, type ExamRoleRules } from "@/lib/services/exam-role";
+import { isEmergencyProcedure } from "@/lib/simulator/emergency-commands";
 import type { ConsentStatus } from "@/lib/services/informed-consent-policy";
 import type { DiagnosisLevel } from "@/lib/services/semantic-diagnosis-aligner";
 
@@ -29,7 +31,7 @@ export type TraceDiagnosticExam = {
   summary: string;
   isAbnormal: boolean | null;
   formattedText: string;
-  classification: "indicato" | "appropriato" | "ridondante" | "inappropriato" | "controindicato";
+  classification: ExamRole;
 };
 
 export type TracePrescription = {
@@ -52,6 +54,8 @@ export type TraceStressEvent = {
 export type UnifiedSimulationTrace = {
   transcript: string;
   physicalExams: TracePhysicalExam[];
+  /** Procedure del pannello "Emergenza" (RCP, shock, vie aeree). */
+  emergencyActions: TracePhysicalExam[];
   diagnosticExams: TraceDiagnosticExam[];
   omittedIndicatedExams: string[];
   prescriptions: TracePrescription[];
@@ -157,21 +161,6 @@ function readTimeline(raw: unknown): TraceStressEvent[] {
   return events.slice(-40);
 }
 
-function classifyExam(
-  id: string,
-  indicated: Set<string>,
-  inappropriate: Set<string>,
-  fatal: Set<string>,
-  acceptable: Set<string>,
-): TraceDiagnosticExam["classification"] {
-  if ([...fatal].some((flagged) => examIdMatchesExactly(id, flagged))) return "controindicato";
-  if ([...indicated].some((wanted) => examIdSatisfies(id, wanted))) return "indicato";
-  if ([...inappropriate].some((flagged) => examIdMatchesExactly(id, flagged))) return "inappropriato";
-  if ([...acceptable].some((item) => examIdSatisfies(id, item))) return "appropriato";
-  // Fuori dal percorso del caso, ma non segnato come errore. Senza un elenco non si giudica.
-  return indicated.size > 0 ? "ridondante" : "appropriato";
-}
-
 function norm(id: string): string {
   return id.trim().toLowerCase().replace(/_/g, "-");
 }
@@ -182,11 +171,8 @@ export function buildUnifiedSimulationTrace(input: {
   requestedExamIds?: string[] | null;
   exams?: Array<{ id?: string; name?: string; cost?: number }> | null;
   examOverrides?: unknown;
-  indicatedExamIds?: string[] | null;
-  inappropriateExamIds?: string[] | null;
-  /** Voci di un pannello obbligatorio: accettate se richieste, non contestate se mancano. */
-  acceptableExamIds?: string[] | null;
-  fatalExamIds?: string[] | null;
+  /** Le stesse regole usate da appropriatezza ed economia. */
+  examRules?: ExamRoleRules | null;
   prescriptions?: Array<{
     commercialName?: string;
     activeIngredient?: string;
@@ -208,10 +194,8 @@ export function buildUnifiedSimulationTrace(input: {
   finalStress?: number | null;
   stressTimeline?: unknown;
 }): UnifiedSimulationTrace {
-  const indicated = new Set((input.indicatedExamIds ?? []).map(norm));
-  const inappropriate = new Set((input.inappropriateExamIds ?? []).map(norm));
-  const fatal = new Set((input.fatalExamIds ?? []).map(norm));
-  const acceptable = new Set((input.acceptableExamIds ?? []).map(norm));
+  const rules = input.examRules ?? { indicated: [], acceptable: [], inappropriate: [], fatal: [] };
+  const indicated = new Set(rules.indicated.map(norm));
   const overrides = readOverrides(input.examOverrides);
   const catalog = new Map(
     (input.exams ?? [])
@@ -231,7 +215,7 @@ export function buildUnifiedSimulationTrace(input: {
       summary: report?.summary ?? "",
       isAbnormal: report?.isAbnormal ?? null,
       formattedText: report?.formattedText ?? "",
-      classification: classifyExam(id, indicated, inappropriate, fatal, acceptable),
+      classification: classifyExamRole(id, rules),
     };
   });
 
@@ -241,13 +225,15 @@ export function buildUnifiedSimulationTrace(input: {
     (id) => !performedKeys.some((performed) => examIdSatisfies(performed, id)),
   );
 
-  const physicalExams = (input.physicalExams ?? [])
+  const bedside = (input.physicalExams ?? [])
     .map((exam) => ({
       id: clean(exam.id, 80),
       name: clean(exam.name, 160) || clean(exam.id, 80),
       finding: clean(exam.finding, 400),
     }))
     .filter((exam) => exam.id);
+  const physicalExams = bedside.filter((exam) => !isEmergencyProcedure(exam.id));
+  const emergencyActions = bedside.filter((exam) => isEmergencyProcedure(exam.id));
 
   const prescriptions: TracePrescription[] = (input.prescriptions ?? [])
     .map((rx) => {
@@ -284,6 +270,7 @@ export function buildUnifiedSimulationTrace(input: {
   return {
     transcript: formatTraceTranscript(input.chatHistory),
     physicalExams,
+    emergencyActions,
     diagnosticExams,
     omittedIndicatedExams,
     prescriptions,
@@ -347,6 +334,7 @@ export function formatUnifiedTraceForPrompt(
   const maneuvers = trace.physicalExams
     .map((exam) => `- ${exam.name}: ${exam.finding || "reperto non descritto"}`)
     .join("\n");
+  const procedures = trace.emergencyActions.map((item) => `- ${item.name}: ${item.finding}`).join("\n");
   const drugs = trace.prescriptions
     .map((rx) => `- ${rx.commercialName} via ${rx.route}, ${rx.posology}, SSN ${rx.price.toFixed(2)}€`)
     .join("\n");
@@ -368,6 +356,8 @@ export function formatUnifiedTraceForPrompt(
     `ESAMI INDICATI NON RICHIESTI: ${trace.omittedIndicatedExams.join(", ") || "nessuno"}`,
     "ESAME OBIETTIVO",
     maneuvers || "Nessuna manovra registrata.",
+    "PROCEDURE DI EMERGENZA (registro del server)",
+    procedures || "Nessuna procedura registrata.",
     "DIARIO DI DIMISSIONE",
     trace.dischargeNote.valid ? trace.dischargeNote.text : "Diario assente o più corto di 15 caratteri.",
   ].join("\n");
@@ -382,7 +372,7 @@ export function buildClinicalMatrix(
 ): ClinicalMatrix {
   return {
     physicalExams: {
-      performed: trace.physicalExams,
+      performed: [...trace.physicalExams, ...trace.emergencyActions],
       omittedKey: options?.omittedManeuvers ?? [],
     },
     diagnosticExams: {

@@ -26,7 +26,7 @@
   "goldStandardPath": [
     "rimozione-cvc",
     "emocolture",
-    "vancomicina-o-daptomicina"
+    "emocromo"
   ],
   "goldPathNarrative": "1) Catetere, febbre, confusione. 2) Emocolture da due siti. 3) Nuovo accesso e rimozione del CVC. 4) Daptomicina o vancomicina più piperacillina/tazobactam. 5) Non un carbapenemico se non c'è rischio di ESBL. 6) Non la procalcitonina per iniziare. 7) De-escalation quotidiana.",
   "examLatencies": {
@@ -230,11 +230,13 @@
     "killerRules": {
       "fatalIfOmitted": [
         [
+          "rimozione",
           "rimuov",
-          "rimozion",
-          "sfilo il cateter",
-          "sfilato",
-          "catetere rimosso"
+          "rimoss",
+          "sfil",
+          "tolgo il cateter",
+          "togliere il cateter",
+          "controllo della fonte"
         ]
       ]
     },

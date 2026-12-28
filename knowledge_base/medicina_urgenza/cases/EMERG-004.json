@@ -179,21 +179,7 @@
       }
     },
     "therapyMatrix": {
-      "indicated": [
-        {
-          "label": "Nessuna radiografia",
-          "anyOf": [
-            {
-              "id": "visita",
-              "label": "Solo visita secondo Ottawa",
-              "aliases": [
-                "visita",
-                "ottawa"
-              ]
-            }
-          ]
-        }
-      ],
+      "indicated": [],
       "contraindicated": [
         {
           "id": "rx",

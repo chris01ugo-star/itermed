@@ -27,10 +27,7 @@
     "anamnesi-peso",
     "valutazione-geriatrica",
     "mmse",
-    "azione-rifiuto",
-    "azione-orale",
-    "azione-nota96",
-    "azione-no-tc"
+    "emocromo"
   ],
   "goldPathNarrative": "La VMD misura la malnutrizione. L'MMSE conferma che decide lei. Si rispettano il rifiuto e gli integratori orali. Non si prescrive il colecalciferolo fuori scenario. Non si seda e non si fa la TC.",
   "examLatencies": {
@@ -40,7 +37,8 @@
     "azione-rifiuto": 10,
     "azione-orale": 10,
     "azione-nota96": 5,
-    "azione-no-tc": 5
+    "azione-no-tc": 5,
+    "emocromo": 20
   },
   "anamnesisQuestions": [
     {

@@ -27,10 +27,7 @@
     "anamnesi-piano",
     "valutazione-geriatrica",
     "mmse",
-    "azione-tenere",
-    "azione-memantina",
-    "azione-qtc",
-    "azione-no-tc"
+    "ecg"
   ],
   "goldPathNarrative": "Il piano c'è e il farmaco è tollerato. VMD e MMSE collocano la fascia moderata. Non si sospende il donepezil solo per il punteggio. Si considera la memantina aggiornando il piano. Non si dà la quetiapina. Non si ripete la TC.",
   "examLatencies": {
@@ -40,7 +37,8 @@
     "azione-tenere": 5,
     "azione-memantina": 10,
     "azione-qtc": 10,
-    "azione-no-tc": 5
+    "azione-no-tc": 5,
+    "ecg": 8
   },
   "anamnesisQuestions": [
     {

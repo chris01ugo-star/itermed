@@ -28,9 +28,7 @@
     "valutazione-geriatrica",
     "mmse",
     "azione-ortostatismo",
-    "azione-doxazosina",
-    "azione-nota96",
-    "azione-piano"
+    "rx-ossa"
   ],
   "goldPathNarrative": "Si misura la pressione in piedi e si trova la doxazosina. VMD e MMSE. Si sospende il farmaco, si sistema il polso, si scrive il piano. Il colecalciferolo aspetta il 25-OH. La TC non si ripete.",
   "examLatencies": {
@@ -40,7 +38,8 @@
     "azione-ortostatismo": 10,
     "azione-doxazosina": 5,
     "azione-nota96": 5,
-    "azione-piano": 10
+    "azione-piano": 10,
+    "rx-ossa": 40
   },
   "anamnesisQuestions": [
     {

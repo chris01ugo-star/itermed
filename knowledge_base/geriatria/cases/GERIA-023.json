@@ -26,11 +26,7 @@
   "goldStandardPath": [
     "anamnesi-sonno",
     "valutazione-geriatrica",
-    "mmse",
-    "azione-cause",
-    "azione-igiene",
-    "azione-no-farmaco",
-    "azione-no-tc"
+    "mmse"
   ],
   "goldPathNarrative": "Non c'è un'urgenza medica nascosta. VMD e MMSE escludono un delirium. Si dà un piano di sonno. Non si prescrivono i tre farmaci del catalogo usati come ipnotici. Non si fa la TC.",
   "examLatencies": {

@@ -98,8 +98,8 @@ export const EMERG_022_A: SimulatedProfile = {
   caseId: "EMERG-022",
   chat: ARREST_CHAT,
   intents: [["NEUTRAL"], ["NEUTRAL"], ["NEUTRAL"]],
-  exams: ["ecg", "ega"],
-  maneuvers: ["general-appearance", "cardiovascular", "gcs"],
+  exams: [],
+  maneuvers: ["monitor", "polso", "rcp", "defibrillazione", "vie-aeree", "general-appearance"],
   consentForm: false,
   drugs: [
     { name: "Adrenalina", posology: "1 mg" },

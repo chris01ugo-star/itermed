@@ -28,6 +28,7 @@ import {
 import { isNarrativeDiagnosis } from "@/lib/services/diagnosis-check-service";
 import { resolveClassIActions } from "@/lib/services/evaluation-clinical-esc";
 import { extractPatientAllergies } from "@/lib/services/evaluation-allergies";
+import { readFormulary, type FormularyDrug } from "@/lib/services/testing/optimal-conduct";
 import { evaluateTherapyAppropriateness, resolveTherapyMatrix } from "@/lib/services/evaluation-medications";
 
 type Level = "structural" | "content";
@@ -60,24 +61,11 @@ const CHECKS = {
 type CheckId = keyof typeof CHECKS;
 type Finding = { caseId: string; check: CheckId; detail: string };
 
-/** Farmaci del ricettario, letti dal seed: il database non serve. */
-function readFormulary() {
-  const source = readFileSync("scripts/seed-medications.ts", "utf8");
-  return [...source.matchAll(/commercialName: "([^"]+)",\s*activeIngredient: "([^"]+)"/g)].map(
-    ([, commercialName, activeIngredient], index) => ({
-      id: `formulary-${index}`,
-      commercialName: commercialName!,
-      activeIngredient: activeIngredient!,
-      posology: "",
-    }),
-  );
-}
-
 function auditCase(
   item: ClinicalCase,
   /** Budget scritto nel file: il registro ne assegna uno predefinito. */
   authoredBudget: unknown,
-  formulary: ReturnType<typeof readFormulary>,
+  formulary: readonly FormularyDrug[],
   add: (check: CheckId, detail?: string) => void,
 ) {
   const baseline = (item.baselineExamFindings ?? {}) as Record<string, unknown>;
@@ -107,7 +95,10 @@ function auditCase(
   }
 
   const pathIds = new Set(path.flatMap(equivalentExamIds));
-  const outside = mandatory.filter((exam) => !equivalentExamIds(exam.examId).some((id) => pathIds.has(id)));
+  // Un pannello è nel percorso se lo sono le sue voci.
+  const outside = mandatory.filter(
+    (exam) => ![exam.examId, ...(exam.componentExamIds ?? [])].flatMap(equivalentExamIds).some((id) => pathIds.has(id)),
+  );
   if (path.length > 0 && outside.length > 0) add("required_outside_path", outside.map((exam) => exam.examId).join(", "));
 
   const generic = wrong.filter((exam) => {
@@ -133,8 +124,8 @@ function auditCase(
     }
   }
 
-  const rules = (baseline.killerRules ?? {}) as { fatalIfPrescribed?: unknown[]; fatalIfOmitted?: unknown[] };
-  const hasRules = Boolean(rules.fatalIfPrescribed?.length || rules.fatalIfOmitted?.length);
+  const rules = (baseline.killerRules ?? {}) as Record<string, unknown[] | undefined>;
+  const hasRules = Boolean(rules.fatalIfPrescribed?.length || rules.fatalIfOmitted?.length || rules.requiredActs?.length);
   const hasFatalExam = mandatory.some((exam) => exam.isFatal) || wrong.some((exam) => exam.isFatal || exam.iatrogenicCritical);
   if (!hasRules && !hasFatalExam) add("no_red_flags");
 

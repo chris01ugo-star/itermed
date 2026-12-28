@@ -179,20 +179,7 @@
       }
     },
     "therapyMatrix": {
-      "indicated": [
-        {
-          "label": "Nessun radiogramma cervicale",
-          "anyOf": [
-            {
-              "id": "no-rx",
-              "label": "Niente lastre",
-              "aliases": [
-                "osservazione"
-              ]
-            }
-          ]
-        }
-      ],
+      "indicated": [],
       "contraindicated": [
         {
           "id": "rx",

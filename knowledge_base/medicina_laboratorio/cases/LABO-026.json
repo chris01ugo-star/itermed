@@ -25,11 +25,8 @@
   "patientPrompt": "Delta check da 150.000 a 18.000, con flag di schistociti. Non firmate alla cieca.",
   "correctSolution": "Controllo visivo della provetta e striscio. Se gli schistociti sono confermati, chiamata immediata al pronto soccorso per sospetta anemia emolitica microangiopatica. Reflex: LDH, reticolociti, aptoglobina, bilirubina frazionata, PT, aPTT e fibrinogeno. Niente piastrine. Plasma-exchange. Poi emocromo e LDH.",
   "goldStandardPath": [
-    "opt_1b",
-    "opt_2b",
-    "opt_3a",
-    "opt_4b",
-    "opt_5a"
+    "striscio",
+    "emocromo"
   ],
   "goldPathNarrative": "Si escludono i micro-coaguli, si conferma lo striscio, si telefona il panic value, si aggiunge solo il reflex utile in urgenza e si rifiutano le piastrine a favore del plasma-exchange.",
   "examLatencies": {
@@ -142,14 +139,26 @@
         {
           "id": "opt_1a",
           "text": "Valido il referto alla cieca e lo invio al PS: l'analizzatore è tarato di recente.",
-          "score_changes": { "anamnesi": -50, "diagnosi": -30, "empatia": 0, "economia": 0, "legale": -40 },
+          "score_changes": {
+            "anamnesi": -50,
+            "diagnosi": -30,
+            "empatia": 0,
+            "economia": 0,
+            "legale": -40
+          },
           "resolution": "Grave errore. Validare un allarme strumentale alla cieca senza verifica morfologica è una negligenza. Il paziente potrebbe avere una pseudopiastrinopenia da EDTA o una patologia fulminante.",
           "is_fatal": true
         },
         {
           "id": "opt_1b",
           "text": "Controllo visivamente la provetta per escludere micro-coaguli e allestisco immediatamente uno striscio di sangue periferico.",
-          "score_changes": { "anamnesi": 40, "diagnosi": 30, "empatia": 10, "economia": 10, "legale": 10 },
+          "score_changes": {
+            "anamnesi": 40,
+            "diagnosi": 30,
+            "empatia": 10,
+            "economia": 10,
+            "legale": 10
+          },
           "resolution": "Azione perfetta. Il rigore pre-analitico impone di escludere coaguli (che consumano piastrine) e di verificare l'allarme 'Schistociti' direttamente al microscopio.",
           "next_step": "step_2"
         }
@@ -162,14 +171,26 @@
         {
           "id": "opt_2a",
           "text": "Referto il dato, aggiungo il commento 'Numerosi schistociti' e passo alla provetta successiva.",
-          "score_changes": { "anamnesi": 0, "diagnosi": -10, "empatia": -40, "economia": 0, "legale": -30 },
+          "score_changes": {
+            "anamnesi": 0,
+            "diagnosi": -10,
+            "empatia": -40,
+            "economia": 0,
+            "legale": -30
+          },
           "resolution": "Sbagliato. Hai fatto il tecnico, non il medico. La presenza di schistociti associata a piastrinopenia severa in una paziente neurologica è un PANIC VALUE assoluto (sospetto clinico di PTT). Devi chiamare il reparto.",
           "next_step": "step_3"
         },
         {
           "id": "opt_2b",
           "text": "PANIC VALUE: Telefono immediatamente al medico di PS, blocco la refertazione standard e comunico il sospetto di Anemia Emolitica Microangiopatica.",
-          "score_changes": { "anamnesi": 20, "diagnosi": 30, "empatia": 40, "economia": 0, "legale": 20 },
+          "score_changes": {
+            "anamnesi": 20,
+            "diagnosi": 30,
+            "empatia": 40,
+            "economia": 0,
+            "legale": 20
+          },
           "resolution": "Eccellente! Hai usato la 'Comunicazione Inter-professionale' (Empatia) per salvare la paziente. La Porpora Trombotica Trombocitopenica (PTT) è un'emergenza medica che richiede plasmaferesi immediata.",
           "next_step": "step_3"
         }
@@ -182,14 +203,26 @@
         {
           "id": "opt_3a",
           "text": "Aggiungo LDH, Reticolociti, Aptoglobina, Bilirubina frazionata e un test di coagulazione di base (PT, aPTT, Fibrinogeno).",
-          "score_changes": { "anamnesi": 10, "diagnosi": 30, "empatia": 10, "economia": 20, "legale": 10 },
+          "score_changes": {
+            "anamnesi": 10,
+            "diagnosi": 30,
+            "empatia": 10,
+            "economia": 20,
+            "legale": 10
+          },
           "resolution": "Scelta diagnostica economica e mirata. LDH, aptoglobina e reticolociti confermano l'emolisi. La coagulazione normale esclude la CID a favore della PTT.",
           "next_step": "step_4"
         },
         {
           "id": "opt_3b",
           "text": "Aggiungo LDH, Aptoglobina e richiedo in urgenza il dosaggio dell'ADAMTS13 e la ricerca di mutazioni genetiche per aHUS.",
-          "score_changes": { "anamnesi": 0, "diagnosi": 10, "empatia": 0, "economia": -50, "legale": -20 },
+          "score_changes": {
+            "anamnesi": 0,
+            "diagnosi": 10,
+            "empatia": 0,
+            "economia": -50,
+            "legale": -20
+          },
           "resolution": "Inappropriato. L'ADAMTS13 non è un test eseguibile in urgenza (richiede giorni) e i test genetici richiedono consenso scritto (Legge 219/2017). Hai sprecato budget per esami non propedeutici alla terapia salvavita.",
           "next_step": "step_4"
         }
@@ -202,14 +235,26 @@
         {
           "id": "opt_4a",
           "text": "Accetto la richiesta ed evado le sacche piastriniche in emergenza.",
-          "score_changes": { "anamnesi": -30, "diagnosi": -50, "empatia": -20, "economia": -30, "legale": -40 },
+          "score_changes": {
+            "anamnesi": -30,
+            "diagnosi": -50,
+            "empatia": -20,
+            "economia": -30,
+            "legale": -40
+          },
           "resolution": "Errore Fatale. Nella PTT la trasfusione di piastrine è CONTROINDICATA perché alimenta i microtrombi sistemici, aggravando l'ischemia cerebrale e renale.",
           "is_fatal": true
         },
         {
           "id": "opt_4b",
           "text": "Nego l'invio delle piastrine spiegando la controindicazione assoluta nella PTT, e sollecito l'avvio immediato del plasma-exchange (PEX).",
-          "score_changes": { "anamnesi": 20, "diagnosi": 40, "empatia": 30, "economia": 20, "legale": 30 },
+          "score_changes": {
+            "anamnesi": 20,
+            "diagnosi": 40,
+            "empatia": 30,
+            "economia": 20,
+            "legale": 30
+          },
           "resolution": "Clinicamente perfetto. Hai evitato una pratica iatrogena fatale e confermato l'indicazione per l'unica terapia salvavita.",
           "next_step": "step_5"
         }
@@ -222,14 +267,26 @@
         {
           "id": "opt_5a",
           "text": "Emocromo (per conta piastrinica) e LDH sierico.",
-          "score_changes": { "anamnesi": 10, "diagnosi": 30, "empatia": 10, "economia": 20, "legale": 10 },
+          "score_changes": {
+            "anamnesi": 10,
+            "diagnosi": 30,
+            "empatia": 10,
+            "economia": 20,
+            "legale": 10
+          },
           "resolution": "Corretto. La risalita delle piastrine e la discesa dell'LDH (marcatore di lisi ed ischemia tissutale) sono i parametri d'elezione per guidare il trattamento.",
           "is_fatal": false
         },
         {
           "id": "opt_5b",
           "text": "Ripetere lo striscio periferico per la conta degli schistociti tutti i giorni.",
-          "score_changes": { "anamnesi": 10, "diagnosi": 10, "empatia": 0, "economia": -20, "legale": 0 },
+          "score_changes": {
+            "anamnesi": 10,
+            "diagnosi": 10,
+            "empatia": 0,
+            "economia": -20,
+            "legale": 0
+          },
           "resolution": "Sub-ottimale. La conta degli schistociti è operatore-dipendente e meno responsiva a breve termine rispetto all'LDH e alla conta piastrinica. Generi lavoro inutile.",
           "is_fatal": false
         }

@@ -23,14 +23,14 @@
   "patientPrompt": "Sono I. Il braccio brucia. Se c'e un antidoto scritto, ditelo. Non inventate i milligrammi. Scrivete il dolore. Rifiuto esami inutili.",
   "correctSolution": "Dexrazoxane come opzione di prima intenzione, senza una dose per chilo che la raccomandazione non contiene. Segni il dolore. Non faccia una PET. Consenso.",
   "goldStandardPath": [
-    "visita",
+    "visita-braccio",
     "farmaco"
   ],
   "goldPathNarrative": "Lo stravaso di antraciclina ha un'opzione scritta, il dexrazoxane, senza un milligrammo da inventare.",
   "examLatencies": {
-    "visita": 5,
     "farmaco": 5,
-    "pet-total": 80
+    "pet-total": 80,
+    "visita-braccio": 5
   },
   "anamnesisQuestions": [
     {
@@ -96,7 +96,7 @@
   },
   "mandatoryExams": [
     {
-      "examId": "visita",
+      "examId": "visita-braccio",
       "name": "Visita del braccio",
       "finding": "Dolore, rossore e gonfiore nel punto dell'infusione.",
       "isAbnormal": true
@@ -133,16 +133,16 @@
     },
     "advancedExams": {
       "values": {
-        "visita": {
-          "finding": "Dolore, rossore e gonfiore nel punto dell'infusione.",
-          "isAbnormal": true
-        },
         "farmaco": {
           "finding": "Doxorubicina. E un'antraciclina.",
           "isAbnormal": true
         },
         "pet-total": {
           "finding": "Fasdac 780 euro. Non cura lo stravaso.",
+          "isAbnormal": true
+        },
+        "visita-braccio": {
+          "finding": "Dolore, rossore e gonfiore nel punto dell'infusione.",
           "isAbnormal": true
         }
       }

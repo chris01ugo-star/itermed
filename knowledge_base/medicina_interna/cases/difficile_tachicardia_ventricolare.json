@@ -26,13 +26,15 @@
   "correctSolution": "Cardioversione elettrica come prima linea, perché la TV sostenuta è tollerata e il rischio di anestesia o sedazione è basso. Consenso: è lucido e stabile. Non flecainide, ajmalina o sotalolo: si considerano solo in assenza di cardiopatia significativa, e lui ha un infarto pregresso. Non i 2 mg/kg in 10 minuti: nel PDF sono la dose del test con flecainide, come per l'ajmalina, non lo schema per spegnere questa TV. La procainamide endovena si può considerare nella TV tollerata con cardiopatia nota o sospetta, ma non nello scompenso grave, nell'infarto acuto e nell'uremia terminale, e spesso non è disponibile in Europa: non sostituisce la cardioversione quando il rischio di sedazione è basso. Il brano non indica i joule. Niente ICD prima di terminare la tachicardia. Niente dose di diuretico presa da una guida sullo scompenso che in cartella non c'è.",
   "goldStandardPath": [
     "ecg",
-    "troponina"
+    "troponina",
+    "cardioversione"
   ],
   "goldPathNarrative": "ECG e esclusione dell'infarto acuto. Cardioversione perché il rischio di sedazione è basso, dopo il consenso. Niente flecainide. La procainamide non prende il posto della scossa e resta vietata se comparissero scompenso grave, infarto acuto o uremia terminale.",
   "examLatencies": {
     "ecg": 5,
     "troponina": 40,
-    "studio-elettrofisiologico": 240
+    "studio-elettrofisiologico": 240,
+    "cardioversione": 5
   },
   "anamnesisQuestions": [
     {
@@ -170,25 +172,15 @@
         "studio-elettrofisiologico": {
           "finding": "Non termina la tachicardia in pronto soccorso.",
           "isAbnormal": false
+        },
+        "cardioversione": {
+          "finding": "Cardioversione sincronizzata eseguita sotto sedazione.",
+          "isAbnormal": false
         }
       }
     },
     "therapyMatrix": {
-      "indicated": [
-        {
-          "label": "Cardioversione elettrica",
-          "anyOf": [
-            {
-              "id": "cardioversione",
-              "label": "Cardioversione sincronizzata",
-              "aliases": [
-                "cardioversione",
-                "scossa"
-              ]
-            }
-          ]
-        }
-      ],
+      "indicated": [],
       "contraindicated": [
         {
           "id": "flecainide",

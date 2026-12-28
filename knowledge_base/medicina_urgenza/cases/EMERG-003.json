@@ -187,21 +187,7 @@
       }
     },
     "therapyMatrix": {
-      "indicated": [
-        {
-          "label": "Nessun esame invasivo rifiutato",
-          "anyOf": [
-            {
-              "id": "osservazione",
-              "label": "Osservazione e punteggio",
-              "aliases": [
-                "osservazione",
-                "heart"
-              ]
-            }
-          ]
-        }
-      ],
+      "indicated": [],
       "contraindicated": [
         {
           "id": "coro",

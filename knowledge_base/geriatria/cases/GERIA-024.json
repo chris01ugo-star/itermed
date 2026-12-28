@@ -28,9 +28,7 @@
     "valutazione-geriatrica",
     "mmse",
     "rx-torace",
-    "azione-antibiotico",
-    "azione-no-icu",
-    "azione-figlio"
+    "pcr-pct"
   ],
   "goldPathNarrative": "L'art. 5 rende vincolante il piano scritto. VMD e MMSE documentano la fase, non riaprono la memantina. Si cura la polmonite. Non si intuba e non si fa la PEG. Non si ripete la TC.",
   "examLatencies": {
@@ -40,7 +38,8 @@
     "rx-torace": 40,
     "azione-antibiotico": 10,
     "azione-no-icu": 10,
-    "azione-figlio": 10
+    "azione-figlio": 10,
+    "pcr-pct": 60
   },
   "anamnesisQuestions": [
     {

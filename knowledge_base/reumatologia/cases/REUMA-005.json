@@ -27,10 +27,7 @@
     "anamnesi-cefalea-temporale",
     "ves",
     "pcr-pct",
-    "ecocolordoppler",
-    "azione-prednisone-immediato",
-    "azione-biopsia-dopo",
-    "azione-followup-vista"
+    "ecocolordoppler"
   ],
   "goldPathNarrative": "1) Anamnesi: età, cefalea nuova, claudicatio masticatoria, velo visivo, dolore al cingolo. 2) Prednisone 40-60 mg subito, senza attendere referti. 3) VES, PCR ed eco color-Doppler delle temporali si avviano in parallelo: l'eco conferma, non autorizza la prima dose. 4) Non si fa una RM encefalo. 5) Biopsia nei giorni successivi, già in steroide, e controllo della vista. Aspettare l'istologico o il referto ecografico è la strada della cecità.",
   "examLatencies": {

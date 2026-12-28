@@ -26,13 +26,15 @@
   "correctSolution": "ABCDE, poi TC, sempre, perche il GCS e 10. Non l'osservazione di 6 ore, che e per il rischio intermedio, non per il GCS sotto o uguale a 13. Non la radiografia del cranio. Non aspettare l'altro genitore per l'ABCDE. Non inventare i predittori PECARN.",
   "goldStandardPath": [
     "gcs",
-    "abcde"
+    "abcde",
+    "tc-encefalo"
   ],
   "goldPathNarrative": "Stabilizzi con ABCDE. Chiedi la TC. Non la lastra e non le sei ore.",
   "examLatencies": {
     "gcs": 1,
     "abcde": 2,
-    "rx-cranio": 20
+    "rx-cranio": 20,
+    "tc-encefalo": 5
   },
   "anamnesisQuestions": [
     {
@@ -184,25 +186,15 @@
         "rx-cranio": {
           "finding": "Non e raccomandata per la diagnosi di emorragia intracranica e ritarda la TC.",
           "isAbnormal": false
+        },
+        "tc-encefalo": {
+          "finding": "TC encefalo eseguita dopo l'ABCDE, in attesa di refertazione.",
+          "isAbnormal": false
         }
       }
     },
     "therapyMatrix": {
-      "indicated": [
-        {
-          "label": "TC dopo ABCDE",
-          "anyOf": [
-            {
-              "id": "tc",
-              "label": "TC encefalo",
-              "aliases": [
-                "tc",
-                "tac"
-              ]
-            }
-          ]
-        }
-      ],
+      "indicated": [],
       "contraindicated": [
         {
           "id": "rx",

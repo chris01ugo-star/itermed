@@ -23,7 +23,8 @@
   "correctSolution": "AMD: la terapia insulinica è sempre necessaria nella chetoacidosi, anche nel diabete di tipo 2, e nella sindrome iperosmolare non chetosica (I A). Una malattia con vomito e chetosi può essere una chetoacidosi a rischio di vita e richiede l'intervento medico immediato: il vomito qui non è dichiarato, il quadro acido e la glicemia alta sì. Va garantito un adeguato introito di liquidi e calorie. Chi è in ipoglicemizzanti orali o sola dieta può aver bisogno di insulina temporanea. Il paziente ricoverato va seguito da un medico con esperienza di diabete. Dopo il raggiungimento dell'obiettivo si rivaluta se l'insulina può essere sostituita da farmaci non insulinici: non durante la chetoacidosi. La Nota 100, metformina di prima linea dopo lo stile di vita, non sostituisce l'insulina in questo quadro. Il PDF non dice di correggere il potassio prima dell'insulina.",
   "goldStandardPath": [
     "glicemia",
-    "ega"
+    "ega",
+    "elettroliti"
   ],
   "goldPathNarrative": "Riconoscere la chetoacidosi e iniziare l'insulina, perché è sempre necessaria. Garantire liquidi e calorie. Non dimettere. Non usare la metformina al posto dell'insulina. Il potassio prima dell'insulina non è una frase di questi PDF.",
   "examLatencies": {

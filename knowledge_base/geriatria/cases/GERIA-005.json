@@ -29,8 +29,7 @@
     "mmse",
     "densitometria-ossea",
     "azione-25oh",
-    "azione-nota96",
-    "azione-cadute"
+    "rx-colonna"
   ],
   "goldPathNarrative": "VMD e MMSE inquadrano funzione e consenso. La densitometria, 35 euro, documenta l'osteoporosi. Si chiede il 25-OH perché è candidato a terapia remineralizzante e non rientra nello scenario A. Il colecalciferolo, se servirà, viene dopo il livello. Nessuna TC encefalo.",
   "examLatencies": {
@@ -40,7 +39,8 @@
     "densitometria-ossea": 40,
     "azione-25oh": 10,
     "azione-nota96": 10,
-    "azione-cadute": 10
+    "azione-cadute": 10,
+    "rx-colonna": 20
   },
   "anamnesisQuestions": [
     {

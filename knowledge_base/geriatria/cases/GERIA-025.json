@@ -26,11 +26,7 @@
   "goldStandardPath": [
     "anamnesi-risolto",
     "valutazione-geriatrica",
-    "mmse",
-    "azione-non-demenza",
-    "azione-no-farmaco",
-    "azione-cadute",
-    "azione-dimissione"
+    "mmse"
   ],
   "goldPathNarrative": "Il delirium è finito. VMD e MMSE si fanno adesso. Un punteggio precedente, preso nell'agitazione, non è Alzheimer e non autorizza il donepezil. Non si prescrivono aloperidolo e quetiapina. Si scrive il piano cadute e si dimette a casa se la VMD lo consente.",
   "examLatencies": {

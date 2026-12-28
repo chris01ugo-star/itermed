@@ -23,14 +23,14 @@
   "patientPrompt": "Sono R. Se posso controllare senza operare, ditemi vantaggi e svantaggi. Non voglio la PET. Se rifiuto l'intervento, rispettate la scelta.",
   "correctSolution": "Offra la sorveglianza attiva, con informazione e protocollo rigoroso in centro esperto. Non la PET del rischio alto. Se rifiuta l'intervento, non lo operi. Il dolore, se compare in un ricovero, va in cartella: oggi va comunque chiesto e, se c'e, scritto.",
   "goldStandardPath": [
-    "rischio",
+    "classe-rischio-prostata",
     "colloquio"
   ],
   "goldPathNarrative": "Il rischio molto basso si informa e si puo sorvegliare. La PET-PSMA non e lo staging di questo rischio.",
   "examLatencies": {
-    "rischio": 10,
     "colloquio": 20,
-    "pet-total": 80
+    "pet-total": 80,
+    "classe-rischio-prostata": 10
   },
   "anamnesisQuestions": [
     {
@@ -102,7 +102,7 @@
   },
   "mandatoryExams": [
     {
-      "examId": "rischio",
+      "examId": "classe-rischio-prostata",
       "name": "Classe di rischio",
       "finding": "Molto basso. E il criterio della sorveglianza.",
       "isAbnormal": true
@@ -139,16 +139,16 @@
     },
     "advancedExams": {
       "values": {
-        "rischio": {
-          "finding": "Molto basso. E il criterio della sorveglianza.",
-          "isAbnormal": true
-        },
         "colloquio": {
           "finding": "Va informato di vantaggi e svantaggi.",
           "isAbnormal": true
         },
         "pet-total": {
           "finding": "Fasdac DI MN 000003624, 780 euro. Non e lo staging del rischio molto basso.",
+          "isAbnormal": true
+        },
+        "classe-rischio-prostata": {
+          "finding": "Molto basso. E il criterio della sorveglianza.",
           "isAbnormal": true
         }
       }

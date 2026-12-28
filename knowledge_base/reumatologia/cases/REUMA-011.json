@@ -26,9 +26,7 @@
   "goldStandardPath": [
     "anamnesi-cingolo",
     "ves",
-    "pcr-pct",
-    "azione-prednisone-basso",
-    "azione-followup-risposta"
+    "pcr-pct"
   ],
   "goldPathNarrative": "1) Anamnesi: cingolo, età, rigidità, assenza di cefalea nuova e di deficit di forza. 2) VES 3,50 euro, qui normale, e PCR 28 euro che può essere solo poco mossa. La VES normale non chiude il caso. 3) Si esclude l'arterite cranica con le domande, non con un EMG. 4) Prednisone 15 mg, costo didattico 4,50 euro. 5) Controllo a 72 ore sulla vestizione. L'EMG costa 70 euro, sopra un budget di 45, e non diagnostica la polimialgia.",
   "examLatencies": {

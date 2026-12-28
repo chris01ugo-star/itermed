@@ -702,7 +702,10 @@ export function buildDeterministicEvaluation(
     scores = {
       clinical: checklistScores.clinical,
       legal: checklistScores.legal,
-      exams: blend(checklistScores.exams, milestoneDerived.scores.exams, 0.35),
+      // Se il caso non richiede esami, il registro non può contenerne: niente da mescolare.
+      exams: checklistBreakdown.exams.noneRequired
+        ? checklistScores.exams
+        : blend(checklistScores.exams, milestoneDerived.scores.exams, 0.35),
       economy: checklistScores.economy,
       empathy: checklistScores.empathy,
     } satisfies DimensionScores;

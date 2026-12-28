@@ -25,12 +25,9 @@
   "correctSolution": "Stop immediato del metotrexato, acido folico, consulenza ostetrica. Idrossiclorochina continuata. Urine, pressione, emocromo e complemento senza RX. Eco fetale programmata per l'anti-Ro. Nessuna radiografia non schermata. Follow-up ogni trimestre.",
   "goldStandardPath": [
     "anamnesi-gravidanza",
-    "azione-stop-metotrexato",
     "urine-sed",
     "emocromo",
-    "c3-c4",
-    "azione-continua-idrossiclorochina",
-    "azione-followup-fetale"
+    "c3-c4"
   ],
   "goldPathNarrative": "1) Anamnesi: 11 settimane, metotrexato fino a ieri, idrossiclorochina, anti-Ro noto, lupus quieto. 2) Nessuna RX. Urine 6 euro, emocromo 4,80, complemento 14. 3) Lo screening qui è la gravidanza già certa: il teratogeno si ferma oggi. 4) Stop del metotrexato, si tiene l'idrossiclorochina da 8 euro. 5) Follow-up ostetrico ed ecografia fetale per il blocco da anti-Ro. Una RX non schermata e il metotrexato continuato sono i due danni.",
   "examLatencies": {

@@ -26,9 +26,7 @@
   "goldStandardPath": [
     "anamnesi-secchezza",
     "ana",
-    "ena",
-    "azione-lacrime",
-    "azione-followup-ghiandole"
+    "ena"
   ],
   "goldPathNarrative": "1) Anamnesi: xeroftalmia, xerostomia, parotidi, carie, assenza di artrite. 2) ANA 12 euro ed ENA 25 euro, totale 37, dentro un budget di 80. L'anti-SSA è nel pannello ENA. 3) Non si biopsia il labbro prima di questo risultato. 4) Lacrime artificiali, non ciclosporina in collirio da circa 120 euro di prima linea. 5) Follow-up su gonfiori ghiandolari, denti e febbre. La biopsia costa 180 euro e qui non è il primo esame.",
   "examLatencies": {

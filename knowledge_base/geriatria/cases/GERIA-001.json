@@ -28,10 +28,7 @@
     "valutazione-geriatrica",
     "mmse",
     "urine-sed",
-    "elettroliti",
-    "azione-cause",
-    "azione-sospensione",
-    "azione-dimissione"
+    "elettroliti"
   ],
   "goldPathNarrative": "Si riconosce il delirium acuto e fluttuante. La VMD, 25 euro, documenta funzione, nutrizione e cadute: in ortogeriatria è raccomandata per ridurre il delirium. L'MMSE, 15 euro, si esegue a risoluzione. Si trattano dolore, ritenzione, urine ed elettroliti. Si sospendono diazepam e ossibutinina. Non si contiene e non si seda il cammino. Non si ripete la TC encefalo da 70 euro.",
   "examLatencies": {

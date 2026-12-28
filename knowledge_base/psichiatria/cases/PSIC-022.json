@@ -24,7 +24,8 @@
   "correctSolution": "ECT o augmentazione se zero risposta a sette giorni o se e' maligna. Mai l'antipsicotico nella maligna o nella NMS. Clozapina da riprendere, rititolazione da 12,5 o 25 mg se lo stop supera 48 ore. Lo scalaggio, quando si fara', e' lento: 10-25% al giorno in ospedale, non lo stop secco.",
   "goldStandardPath": [
     "glicemia",
-    "emocromo"
+    "emocromo",
+    "cpk"
   ],
   "goldPathNarrative": "Il resource document separa la mancata risposta a 7 giorni, la forma maligna e la sospensione di clozapina.",
   "examLatencies": {

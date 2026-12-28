@@ -40,7 +40,7 @@ describe("computeEconomySsnScore medications", () => {
     assert.equal(result.examSpendEuro, 100);
     assert.equal(result.medicationSpendEuro, 0);
     assert.equal(result.actualSpendEuro, 100);
-    assert.equal(result.idealSpendEuro, 80);
+    assert.equal(result.idealSpendEuro, 100);
     assert.equal(result.wasteEuro, 0);
   });
 
@@ -56,7 +56,7 @@ describe("computeEconomySsnScore medications", () => {
     assert.equal(result.examSpendEuro, 100);
     assert.equal(result.medicationSpendEuro, 12.5);
     assert.equal(result.actualSpendEuro, 112.5);
-    assert.equal(result.idealSpendEuro, 92.5);
+    assert.equal(result.idealSpendEuro, 112.5);
     assert.equal(result.wasteEuro, 0);
     assert.equal(
       result.prescriptions.virtuous.some((item) => item.name.startsWith("Furosemide")),
@@ -81,7 +81,7 @@ describe("computeEconomySsnScore medications", () => {
       prescribedMedications: [drug("amoxicillina", "Amoxicillina/Acido clavulanico", 20), drug("verapamil", "Verapamil", 15)],
     });
     assert.equal(result.actualSpendEuro, 135);
-    assert.equal(result.idealSpendEuro, 84.5);
+    assert.equal(result.idealSpendEuro, 104.5);
     assert.equal(result.wasteEuro, 35);
     assert.ok(result.score < baseline.score);
     assert.equal(
@@ -101,7 +101,7 @@ describe("computeEconomySsnScore medications", () => {
       prescribedMedications: [drug("tachipirina", "Paracetamolo", 8)],
     });
     assert.equal(result.actualSpendEuro, 108);
-    assert.equal(result.idealSpendEuro, 84.5);
+    assert.equal(result.idealSpendEuro, 104.5);
     assert.equal(result.wasteEuro, 0);
     assert.equal(
       result.prescriptions.inappropriate.some((item) => item.name.startsWith("Paracetamolo")),
@@ -117,7 +117,7 @@ describe("computeEconomySsnScore medications", () => {
       mandatoryExams: [ecg],
       baselineExamFindings: matrix,
     });
-    assert.equal(result.idealSpendEuro, 84.5);
+    assert.equal(result.idealSpendEuro, 104.5);
     assert.equal(result.omissionEuro, 4.5);
     assert.equal(
       result.prescriptions.omissions.some((item) => item.name === "Furosemide" && item.costEuro === 4.5),

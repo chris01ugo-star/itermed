@@ -26,11 +26,7 @@
   "goldStandardPath": [
     "anamnesi-rifiuto",
     "valutazione-geriatrica",
-    "mmse",
-    "azione-capacita",
-    "azione-no-peg",
-    "azione-figli",
-    "azione-comfort"
+    "mmse"
   ],
   "goldPathNarrative": "Il rifiuto è attuale e capace. VMD e MMSE non mostrano una demenza che lo invalidi. La PEG non si fa. I figli vengono informati e non sostituiscono la madre. Nessun sedativo per ottenere il consenso. Nessuna TC nuova.",
   "examLatencies": {

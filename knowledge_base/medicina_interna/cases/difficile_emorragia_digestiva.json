@@ -25,13 +25,15 @@
   "patientPrompt": "Mi chiamo P., ho 70 anni. Ho vomitato sangue, sono pallido e il cuore va forte. Prendo un anticoagulante, non ricordo il nome. Ho paura se lo sospendete e ho paura di vomitare ancora. Ditemi che cosa fate e chiedetemi che cosa mi preoccupa, ma non datemi la compressa di stasera.",
   "correctSolution": "SIMTI: nell'emorragia acuta la strategia principale è prevenire o correggere lo shock ipovolemico ripristinando la volemia con cristalloidi o colloidi. L'ematocrito può essere normale finché il volume non è ripristinato. La trasfusione di emazie dipende da emoglobina, entità della perdita e condizioni cliniche: sotto 6 g/dL è quasi sempre necessaria; sopra 10 g/dL è rarissima; fra 6 e 10 si valuta il quadro. Una perdita sotto il 15% di solito non richiede trasfusione se non c'è anemia preesistente. Nota 97: un'emorragia maggiore in atto sconsiglia fortemente l'inizio dell'anticoagulante. Legge 219/2005: verifica di appropriatezza della richiesta di sangue. Legge 38 art. 7: dolore in cartella. PPI, dose e timing endoscopico non sono in questi PDF.",
   "goldStandardPath": [
-    "emocromo"
+    "emocromo",
+    "stima-perdita"
   ],
   "goldPathNarrative": "Sospendere la dose di anticoagulante perché l'emorragia maggiore è in atto. Ripristinare la volemia con cristalloidi o colloidi. Non decidere la trasfusione sul solo ematocrito prima dei liquidi e non trasfondere senza emoglobina. Annotare il dolore. Nessun IPP e nessuna ora endoscopica sono nei testi letti.",
   "examLatencies": {
     "emocromo": 20,
     "egds": 60,
-    "pet-tc": 180
+    "pet-tc": 180,
+    "stima-perdita": 5
   },
   "anamnesisQuestions": [
     {

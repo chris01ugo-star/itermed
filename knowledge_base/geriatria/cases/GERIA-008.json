@@ -26,11 +26,7 @@
   "goldStandardPath": [
     "anamnesi-cadute",
     "valutazione-geriatrica",
-    "mmse",
-    "azione-diazepam",
-    "azione-piano",
-    "azione-no-tc",
-    "azione-sonno"
+    "mmse"
   ],
   "goldPathNarrative": "Si conta le cadute e si trova il diazepam. VMD e MMSE mostrano una donna lucida a rischio. Si sospende la benzodiazepina a lunga emivita e si scrive il piano. La TC non si ripete. Non si prescrive Colecalciferolo (Vitamina D) 25.000 UI senza 25-OH.",
   "examLatencies": {

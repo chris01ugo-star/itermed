@@ -28,9 +28,7 @@
     "tc-encefalo",
     "valutazione-geriatrica",
     "mmse",
-    "elettroliti",
-    "azione-no-farmaco",
-    "azione-no-replica"
+    "elettroliti"
   ],
   "goldPathNarrative": "Il segno focale nuovo rende indicata una TC encefalo, 70 euro, una volta. Gli elettroliti non la sostituiscono. VMD e, a risoluzione, MMSE. Non si inizia il donepezil e non si seda per fare la TC. Se il quadro non cambia non si ripete l'esame.",
   "examLatencies": {

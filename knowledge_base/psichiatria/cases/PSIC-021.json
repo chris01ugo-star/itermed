@@ -24,7 +24,8 @@
   "correctSolution": "Seconda dose di 2 mg perche' sotto il 50% a 30 minuti. Poi almeno tre somministrazioni al giorno. Vena per almeno 24-48 ore dopo il miglioramento, prima dell'orale. Non sospendere per la sola sedazione. Non l'intramuscolo come mantenimento.",
   "goldStandardPath": [
     "glicemia",
-    "emocromo"
+    "emocromo",
+    "cpk"
   ],
   "goldPathNarrative": "Il resource document fissa la seconda dose, la frequenza minima e le 24-48 ore di vena prima dell'orale.",
   "examLatencies": {

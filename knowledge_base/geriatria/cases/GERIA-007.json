@@ -27,10 +27,7 @@
     "anamnesi-umore",
     "valutazione-geriatrica",
     "mmse",
-    "azione-anticolinergico",
-    "azione-depressione",
-    "azione-no-donepezil",
-    "azione-follow-up"
+    "tiroide"
   ],
   "goldPathNarrative": "Si data l'esordio e si trova l'amitriptilina. VMD e MMSE descrivono il momento, non autorizzano il donepezil. Si toglie il triciclico e la benzodiazepina. Si cura l'umore e si ricontrolla la cognizione. Nessuna TC encefalo senza segno focale.",
   "examLatencies": {
@@ -40,7 +37,8 @@
     "azione-anticolinergico": 10,
     "azione-depressione": 10,
     "azione-no-donepezil": 5,
-    "azione-follow-up": 10
+    "azione-follow-up": 10,
+    "tiroide": 1440
   },
   "anamnesisQuestions": [
     {

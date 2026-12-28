@@ -22,6 +22,9 @@ import {
   derivePhysicalExamFromSummary,
   type KillipClass,
 } from "@/lib/clinical/physical-exam-from-summary";
+import { findEmergencyCommand } from "@/lib/simulator/emergency-commands";
+import { emergencyFinding } from "@/lib/simulator/emergency-finding";
+import { recordEmergencyCommand } from "@/lib/simulator/milestone-tracker";
 
 export const maxDuration = 300;
 
@@ -332,6 +335,26 @@ export async function POST(req: Request) {
       }),
       { status: 400, headers: { "Content-Type": "application/json" } },
     );
+  }
+
+  // Comandi di emergenza: esito dal caso, mai dal modello, e registro sul server.
+  const command = findEmergencyCommand(examId);
+  if (command) {
+    const registered = resolvedCaseId ? await getCaseById(resolvedCaseId) : undefined;
+    let baseline = registered?.baselineExamFindings as Record<string, unknown> | undefined;
+    if (!baseline && resolvedCaseId) {
+      const row = await prisma.clinicalCase.findUnique({
+        where: { id: resolvedCaseId },
+        select: { baselineExamFindings: true },
+      });
+      baseline = (row?.baselineExamFindings ?? undefined) as Record<string, unknown> | undefined;
+    }
+    const logged = liveSessionId ? await recordEmergencyCommand({ sessionId: liveSessionId, command }) : null;
+    return Response.json({
+      finding: emergencyFinding(command, baseline),
+      numericValue: null,
+      ...(logged ? { count: logged.count } : {}),
+    });
   }
 
   // 0) Se esiste una sessione con overrides (Parte 2 / Variante), usali prima di tutto

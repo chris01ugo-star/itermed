@@ -26,13 +26,15 @@
   "correctSolution": "Attivare l'emodinamica e trasferire per PCI immediata, perche il tempo e sotto i 120 minuti. Non fare la trombolisi al posto della PCI disponibile in tempo. Non aspettare i familiari: non ci sono criteri per non iniziare il percorso, e le informazioni si completano dopo. Non inventare la morfina: questo brano non la dosa.",
   "goldStandardPath": [
     "ecg",
-    "rosc"
+    "rosc",
+    "coronarografia"
   ],
   "goldPathNarrative": "Riconosci STEMI e ROSC. Attivi la sala entro i 120 minuti. Non trombolisi e non aspetti i parenti.",
   "examLatencies": {
     "ecg": 5,
     "rosc": 1,
-    "trombolisi": 15
+    "trombolisi": 15,
+    "coronarografia": 5
   },
   "anamnesisQuestions": [
     {
@@ -178,25 +180,15 @@
         "trombolisi": {
           "finding": "La sala e a 40 minuti, sotto la soglia dei 120.",
           "isAbnormal": false
+        },
+        "coronarografia": {
+          "finding": "Emodinamica attivata: paziente trasferito per PCI immediata.",
+          "isAbnormal": false
         }
       }
     },
     "therapyMatrix": {
-      "indicated": [
-        {
-          "label": "PCI entro 120 minuti",
-          "anyOf": [
-            {
-              "id": "pci",
-              "label": "Trasferimento in emodinamica",
-              "aliases": [
-                "pci",
-                "emodinamica"
-              ]
-            }
-          ]
-        }
-      ],
+      "indicated": [],
       "contraindicated": [
         {
           "id": "trombolisi",

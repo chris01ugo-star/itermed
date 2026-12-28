@@ -29,10 +29,7 @@
     "anti-dna",
     "c3-c4",
     "urine-sed",
-    "beta-hcg",
-    "azione-idrossiclorochina",
-    "azione-contraccezione",
-    "azione-followup-renale"
+    "beta-hcg"
   ],
   "goldPathNarrative": "1) Anamnesi: rash, sole, afte, artralgie, schiuma urinaria, rapporti non protetti. 2) ANA 12 euro, poi anti-DNA 15, complemento 14, urine 6, creatinina 4,50. 3) Beta-HCG 15 euro prima di qualunque farmaco teratogeno. 4) Idrossiclorochina 8 euro e contraccezione scritta. Non metotrexato. Non NGS da 1200 euro. 5) Follow-up di proteinuria e complemento, non un secondo test genetico.",
   "examLatencies": {

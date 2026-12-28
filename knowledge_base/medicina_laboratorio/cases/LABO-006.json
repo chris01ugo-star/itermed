@@ -24,11 +24,13 @@
   "patientPrompt": "Questa e' EDTA. Non firmatemi il PT.",
   "correctSolution": "Non refertare il PT. La matrice EDTA allunga il tempo rispetto al citrato 3,2%. Il potassio sopra 14 mmol/L conferma l'EDTA. Chiedere un citrato.",
   "goldStandardPath": [
-    "pt"
+    "pt",
+    "potassiemia"
   ],
   "goldPathNarrative": "PT su EDTA 19-27 secondi contro 11,5-13,2 sul citrato. Il potassio sopra 14 mmol/L e' la firma dell'EDTA.",
   "examLatencies": {
-    "pt": 20
+    "pt": 20,
+    "potassiemia": 20
   },
   "anamnesisQuestions": [
     {

@@ -51,6 +51,7 @@ export const CAR_M03: ClinicalCase = {
     "Uomo, 79 anni, iperteso con cardiopatia ipertrofica/sclerotica, condotto in PS dopo sincope improvvisa senza prodromi " +
     "(Adams-Stokes) in ortostatismo, con trauma cranico minore da caduta. Caso gold standard Prassi Clinica — Cardiologia — Medio " +
     "(BAV III → pacing / PMK).",
+  condition: "Blocco atrio-ventricolare completo con sincope aritmica",
   category: "prassi-clinica",
   specialty: "cardiologia",
   specialtyLabel: "Cardiologia",
@@ -61,6 +62,14 @@ export const CAR_M03: ClinicalCase = {
   estimatedDurationMinutes: 25,
   timeLimitMinutes: 25,
   patientDeteriorationThreshold: 8,
+  patientProfile: {
+    healthLiteracy: "LOW",
+    emotionalState: "PASSIVE",
+    adherence: "FULL",
+    lifestyleAndSocial: { sleepQuality: "FAIR", stressLevel: "MEDIUM", socialSupport: "LIMITED" },
+    communicationStyle:
+      "Lento nelle risposte e lievemente confuso dopo la sincope. Racconta poco se non riceve domande semplici, una alla volta. Si sente più sicuro quando gli dicono chi si occuperà di lui.",
+  },
   patientPrompt: [
     "Sei M., 79 anni. Sei svenuto all'improvviso mentre eri in piedi, senza nausea né sudore prima. Ti sei sbattuto la testa cadendo.",
     "Ora sei sveglio ma un po' lento. Senti il cuore lentissimo. Non dare diagnosi né valori vitali numerici.",

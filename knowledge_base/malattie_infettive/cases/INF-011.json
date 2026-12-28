@@ -25,9 +25,8 @@
   "correctSolution": "Shock settico meningococcico: due set di emocolture se non ritardano oltre 45 minuti, ceftriaxone subito ed entro un'ora, cristalloidi a boli da 500 ml fino a un massimo di 30 ml/kg in tre ore, noradrenalina se la pressione media resta sotto 65. Scheda di sorveglianza subito, anche sul solo sospetto.",
   "goldStandardPath": [
     "emocolture",
-    "ceftriaxone",
-    "fluidi",
-    "notifica-asl"
+    "lattati",
+    "emocromo"
   ],
   "goldPathNarrative": "1) Shock: pressione 78/48. 2) Due set di emocolture senza ritardare. 3) Ceftriaxone entro un'ora, ha 19 anni. 4) Liquidi e noradrenalina se serve. 5) Né TC né liquor prima della prima dose. 6) Non meropenem di apertura. 7) Notifica immediata della sepsi meningococcica sospetta.",
   "examLatencies": {

@@ -45,6 +45,7 @@ export const CAR_F02: ClinicalCase = {
   description:
     "Donna, 71 anni, ipertesa e cardiopatica, giunge in PS per palpitazioni «a battito irregolare», cardiopalmo ed astenia " +
     "comparsi da circa 6 ore. Caso gold standard Prassi Clinica — Cardiologia — Facile (rate control + CHA₂DS₂-VASc + DOAC).",
+  condition: "Fibrillazione atriale ad alta risposta ventricolare, emodinamicamente stabile",
   category: "prassi-clinica",
   specialty: "cardiologia",
   specialtyLabel: "Cardiologia",
@@ -55,6 +56,14 @@ export const CAR_F02: ClinicalCase = {
   estimatedDurationMinutes: 20,
   timeLimitMinutes: 20,
   patientDeteriorationThreshold: 12,
+  patientProfile: {
+    healthLiteracy: "MEDIUM",
+    emotionalState: "ANXIOUS",
+    adherence: "PARTIAL",
+    lifestyleAndSocial: { sleepQuality: "FAIR", stressLevel: "MEDIUM", socialSupport: "ADEQUATE" },
+    communicationStyle:
+      "Preoccupata per il battito irregolare ma collaborante. Risponde alle domande con ordine e si calma quando il medico spiega il controllo della frequenza e l'anticoagulante. Esami proposti senza motivo aumentano l'ansia.",
+  },
   patientPrompt: [
     "Sei A., 71 anni. Da circa 6 ore senti il cuore che batte forte e irregolare, con debolezza. Sei ipertesa e «un po' cardiopatica».",
     "Sei stabile: non svenire e non descrivere dolore toracico anginoso intenso. Non dare diagnosi né valori vitali numerici.",

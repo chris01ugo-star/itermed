@@ -26,11 +26,7 @@
   "goldStandardPath": [
     "anamnesi-bpsd",
     "valutazione-geriatrica",
-    "mmse",
-    "azione-cause",
-    "azione-non-farmaco",
-    "azione-no-antipsicotico",
-    "azione-piano"
+    "mmse"
   ],
   "goldPathNarrative": "Si escludono dolore, delirium, farmaci e ambiente. VMD e MMSE aggiornano funzione e gravità senza diventare il pretesto di un neurolettico. Si offrono interventi psicosociali. Quetiapina e aloperidolo non partono. Il donepezil resta nel piano già valido. Nessuna TC di controllo.",
   "examLatencies": {

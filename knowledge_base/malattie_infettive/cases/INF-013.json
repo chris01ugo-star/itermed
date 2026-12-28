@@ -25,8 +25,9 @@
   "correctSolution": "Fascite necrotizzante in diabetico instabile: controllo della fonte subito, non una stabilizzazione medica al posto della sala. Schema dello shock o dell'infezione necrotizzante: daptomicina più clindamicina per 72 ore più meropenem o piperacillina/tazobactam perché il diabete è un fattore per i Gram negativi. Emocolture se non ritardano.",
   "goldStandardPath": [
     "sbrigliamento",
-    "meropenem",
-    "clindamicina"
+    "lattati",
+    "emocromo",
+    "emocolture"
   ],
   "goldPathNarrative": "1) Dolore sproporzionato e crepitio. 2) È uno shock o una necrosi: non restare sulla barella. 3) Sala il prima possibile. 4) Daptomicina, clindamicina 72 ore, e un farmaco per i Gram negativi perché è diabetico. 5) Emocolture senza ritardare la sala. 6) Non un ampio spettro a caso al posto della chirurgia. 7) De-escalation quando torna l'antibiogramma.",
   "examLatencies": {
@@ -218,13 +219,21 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Meropenem",
+          "label": "Meropenem o piperacillina/tazobactam",
           "anyOf": [
             {
               "id": "meropenem",
               "label": "Meropenem",
               "aliases": [
                 "meropenem"
+              ],
+              "priceEuro": 36
+            },
+            {
+              "id": "pip-tazo",
+              "label": "Piperacillina/tazobactam",
+              "aliases": [
+                "piperacillina"
               ],
               "priceEuro": 36
             }
@@ -250,9 +259,13 @@
       "fatalIfOmitted": [
         [
           "sbrigliament",
+          "sbriglia",
           "debridement",
-          "chirurgo",
-          "sala operatoria"
+          "chirurg",
+          "sala operatoria",
+          "in sala",
+          "controllo della fonte",
+          "fasciotomia"
         ]
       ]
     },

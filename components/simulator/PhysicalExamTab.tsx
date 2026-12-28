@@ -22,6 +22,7 @@ import {
 } from "@/app/ui/dialog";
 import { cn } from "@/app/utils/cn";
 import { sanitizeExamFinding } from "@/lib/simulator/exam-finding-text";
+import { requestBedsideFinding } from "./bedside-request";
 import {
   clinicalSignExamId,
   type ClinicalSign,
@@ -112,13 +113,6 @@ const SECTIONS: ExamSection[] = [
   },
 ];
 
-function asLiveSessionId(raw: string | null | undefined): string | undefined {
-  if (typeof raw !== "string") return undefined;
-  const id = raw.trim();
-  if (!id || id.startsWith("registry_")) return undefined;
-  return id;
-}
-
 export function PhysicalExamTab({
   sessionId,
   patientPrompt,
@@ -141,44 +135,11 @@ export function PhysicalExamTab({
     }));
 
     try {
-      let liveSessionId = asLiveSessionId(sessionId);
-
-      if (!liveSessionId && resolveSessionId) {
-        liveSessionId = asLiveSessionId(await resolveSessionId());
-      }
-
-      // Live session preferred; caseId-only is allowed for offline/registry play.
-      if (!liveSessionId && !caseId?.trim()) {
-        throw new Error(
-          "Sessione non disponibile. Accetta il disclaimer e riprova, oppure riavvia il caso.",
-        );
-      }
-
-      const res = await fetch("/api/examine", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...(liveSessionId ? { sessionId: liveSessionId } : {}),
-          caseId,
-          examId: id,
-          examType: label,
-          patientPrompt,
-        }),
-      });
-
-      const payload = (await res.json().catch(() => null)) as
-        | (ExamResult & { error?: string; code?: string })
-        | null;
-
-      if (!res.ok) {
-        const detail = payload?.error || payload?.code || `HTTP ${res.status}`;
-        throw new Error(String(detail));
-      }
-
-      const data = payload as ExamResult;
-      if (!data?.finding) {
-        throw new Error("Risposta esame non valida.");
-      }
+      const data = await requestBedsideFinding(
+        { sessionId, caseId, patientPrompt, resolveSessionId },
+        id,
+        label,
+      );
 
       setExams((prev) => ({
         ...prev,

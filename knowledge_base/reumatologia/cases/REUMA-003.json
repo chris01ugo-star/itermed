@@ -26,9 +26,7 @@
   "goldStandardPath": [
     "anamnesi-dolore-diffuso",
     "emocromo",
-    "pcr-pct",
-    "azione-spiegazione",
-    "azione-followup-funzione"
+    "pcr-pct"
   ],
   "goldPathNarrative": "1) Anamnesi: dolore diffuso, sonno non ristoratore, nessuna sinovite. 2) Primo livello raccomandato: emocromo 4,80 euro e PCR 28 euro. Totale circa 33 euro. 3) Non si aggiungono di routine VES, TSH, ANA, ENA, FR, anti-CCP, ANCA né RM. 4) Si nomina la fibromialgia e si avvia un piano di movimento e sonno, non un immunosoppressore. 5) Follow-up sulla funzione, non sulla ripetizione degli anticorpi.",
   "examLatencies": {

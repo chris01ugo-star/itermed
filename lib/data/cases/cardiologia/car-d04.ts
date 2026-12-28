@@ -47,6 +47,7 @@ export const CAR_D04: ClinicalCase = {
   description:
     "Donna, 82 anni, già seguita per il cuore e per i reni, viene portata in pronto soccorso per nausea, vomito, " +
     "aloni giallo-verdi, confusione e battito lento da 24 ore.",
+  condition: "Intossicazione digitalica con iperkaliemia severa",
   category: "prassi-clinica",
   specialty: "cardiologia",
   specialtyLabel: "Cardiologia",
@@ -57,6 +58,14 @@ export const CAR_D04: ClinicalCase = {
   estimatedDurationMinutes: 30,
   timeLimitMinutes: 30,
   patientDeteriorationThreshold: 6,
+  patientProfile: {
+    healthLiteracy: "LOW",
+    emotionalState: "PASSIVE",
+    adherence: "SELF_MEDICATED",
+    lifestyleAndSocial: { sleepQuality: "POOR", stressLevel: "MEDIUM", socialSupport: "LIMITED" },
+    communicationStyle:
+      "Sonnolenta e confusa, risponde a tratti. Non sa dire le dosi e riferisce l'antidolorifico preso da sola solo se glielo chiedono. Servono domande brevi e, se possibile, un familiare.",
+  },
   patientPrompt: [
     "Sei R., 82 anni. Da un giorno hai nausea, vomito, vedi aloni giallo-verdi, sei confusa e il cuore batte lentissimo.",
     "Prendi digossina, ramipril e spironolattone; di recente hai preso FANS per il ginocchio. Hai i reni malati. Non dare diagnosi né valori vitali numerici.",

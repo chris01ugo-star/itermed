@@ -25,7 +25,8 @@
   "correctSolution": "Sindrome simil-influenzale: non un antibiotico, che sui virus influenzali e parainfluenzali è inefficace. Il test HIV solo con il consenso, salvo necessità clinica nel suo interesse. L'esito si dice solo a lui. Non si parte dal test di resistenza da 773,80 euro.",
   "goldStandardPath": [
     "consenso-hiv",
-    "hiv-ag-ab"
+    "hiv-ag-ab",
+    "emocromo"
   ],
   "goldPathNarrative": "1) Niente antibiotico per una virosi. 2) Consenso prima del test HIV. 3) Necessità clinica solo nel suo interesse. 4) Esito soltanto a lui. 5) Riservatezza dell'assistenza. 6) Non la resistenza da 773,80 euro come primo esame. 7) L'infezione non è un motivo di discriminazione.",
   "examLatencies": {

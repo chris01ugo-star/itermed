@@ -268,6 +268,12 @@ model SessionReport {
   caseId String
   case   ClinicalCase @relation(fields: [caseId], references: [id])
 
+  /// CaseSession valutata: un solo report per sessione. Null per report senza sessione.
+  /// Nessuna chiave esterna: la pulizia notturna può cancellare la sessione.
+  liveSessionId String? @unique
+  /// Token del worker che sta scrivendo il report. Cambia a ogni presa in carico.
+  workerToken   String?
+
   /// Accuratezza clinica (0–100).
   clinicalAccuracy Float
   /// Tutela medico-legale (0–100).
@@ -308,6 +314,16 @@ model SessionReport {
   @@index([status])
   @@index([userId, status])
   @@index([status, userId, totalScore])
+}
+
+/// Report duplicati tolti dalla migrazione 20261228110000. Solo archivio.
+model SessionReportDuplicate {
+  id            String   @id
+  keptReportId  String
+  liveSessionId String
+  userId        String
+  report        Json
+  archivedAt    DateTime @default(now())
 }
 
 model CaseSession {

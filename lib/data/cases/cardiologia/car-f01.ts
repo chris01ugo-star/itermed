@@ -49,6 +49,7 @@ export const CAR_F01: ClinicalCase = {
   description:
     "Uomo, 58 anni, dolore toracico retrosternale oppressivo insorto da 40 minuti, irradiato al braccio sinistro " +
     "e alla mandibola, associato a diaforesi e nausea. Caso gold standard Prassi Clinica — Cardiologia — Facile.",
+  condition: "STEMI anteriore acuto",
   category: "prassi-clinica",
   specialty: "cardiologia",
   specialtyLabel: "Cardiologia",
@@ -59,6 +60,14 @@ export const CAR_F01: ClinicalCase = {
   estimatedDurationMinutes: 20,
   timeLimitMinutes: 20,
   patientDeteriorationThreshold: 10,
+  patientProfile: {
+    healthLiteracy: "MEDIUM",
+    emotionalState: "ANXIOUS",
+    adherence: "PARTIAL",
+    lifestyleAndSocial: { sleepQuality: "FAIR", stressLevel: "HIGH", socialSupport: "ADEQUATE" },
+    communicationStyle:
+      "Risponde a frasi brevi per il dolore. Teme un infarto perché il padre ne è morto e chiede spesso se è grave. Collabora se il medico spiega che cosa sta facendo; se l'ECG tarda diventa più agitato.",
+  },
   patientPrompt: [
     "Sei R., 58 anni. Da circa 40 minuti hai un dolore oppressivo, come un peso dietro lo sterno, che si irradia al braccio sinistro e alla mandibola. Se il medico chiede se hai dolore, conferma e descrivi questo peso.",
     "Sei sudato e nauseato. Hai paura di un infarto ma non dare diagnosi né valori vitali numerici.",

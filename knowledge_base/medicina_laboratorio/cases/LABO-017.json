@@ -103,7 +103,7 @@
   ],
   "inappropriateExams": [
     {
-      "examId": "glicemia",
+      "examId": "glicemia-post-carico",
       "name": "Glicemie del carico non dovuto",
       "finding": "Secondi prelievi dopo 75 g somministrati comunque.",
       "isAbnormal": false,

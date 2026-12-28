@@ -24,7 +24,8 @@
   "correctSolution": "BFCRS. Lorazepam 2 mg IV. Non 1 mg: non e' bambino, anziano o a rischio respiratorio. Non partire dall'aloperidolo ad alta potenza. Non la TC al posto della scala.",
   "goldStandardPath": [
     "glicemia",
-    "emocromo"
+    "emocromo",
+    "cpk"
   ],
   "goldPathNarrative": "Il resource document raccomanda la BFCRS e il lorazepam challenge a 2 mg IV, 1 mg solo nelle categorie scritte.",
   "examLatencies": {

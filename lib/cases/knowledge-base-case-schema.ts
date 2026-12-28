@@ -220,7 +220,7 @@ export const KnowledgeBaseCaseSchema = CaseImportSchema.extend({
       legalCriteria: z.array(z.string().min(8).max(400)).min(2).max(8),
     }),
   }),
-  mandatoryExams: z.array(KbExamFindingSchema).min(2).max(12),
+  mandatoryExams: z.array(KbExamFindingSchema).min(1).max(12),
   inappropriateExams: z.array(KbExamFindingSchema).min(1).max(6),
   baselineExamFindings: KbBaselineExamFindingsSchema,
   /** Optional — omitted on the 30 generated Cardiology cases. */

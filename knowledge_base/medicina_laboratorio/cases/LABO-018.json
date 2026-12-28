@@ -102,7 +102,7 @@
   ],
   "inappropriateExams": [
     {
-      "examId": "glicemia",
+      "examId": "glicemia-60-120-carico",
       "name": "Glicemie a 60 e 120 minuti",
       "finding": "Eseguite dopo un carico non dovuto.",
       "isAbnormal": false,

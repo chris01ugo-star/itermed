@@ -28,9 +28,7 @@
     "valutazione-geriatrica",
     "mmse",
     "urine-sed",
-    "azione-catetere",
-    "azione-antibiotico",
-    "azione-no-tc"
+    "pcr-pct"
   ],
   "goldPathNarrative": "Si riconosce il delirium e si trova il catetere. VMD ora, MMSE dopo. Urine e cura dell'infezione. Nessuna TC. Nessun donepezil. Nessun anticolinergico aggiunto.",
   "examLatencies": {
@@ -40,7 +38,8 @@
     "urine-sed": 50,
     "azione-catetere": 10,
     "azione-antibiotico": 10,
-    "azione-no-tc": 5
+    "azione-no-tc": 5,
+    "pcr-pct": 60
   },
   "anamnesisQuestions": [
     {

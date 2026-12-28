@@ -19,7 +19,15 @@ import {
   writtenReportForEvaluation,
 } from "@/lib/services/evaluation-scoring";
 import { buildExecutedActionIds } from "@/lib/services/evaluation-clinical-esc";
-import { PHYSICAL_EXAM_ACTION_IDS, examIdSatisfies, isPerformableAction } from "@/lib/exam-aliases";
+import {
+  BEDSIDE_ACTION_IDS,
+  DIALOGUE_ACTION_ID,
+  dialogueActionIds,
+  examIdSatisfies,
+  isPerformableAction,
+} from "@/lib/exam-aliases";
+import { examRoleRules } from "@/lib/services/exam-role";
+import { emergencyActionsFromMilestones, mergeEmergencyActions } from "@/lib/simulator/emergency-commands";
 import { resolveCommunicationProfile } from "@/lib/services/case-communication-profile";
 import {
   resolveExpectedDiagnosis,
@@ -45,6 +53,13 @@ import {
   reconcileFeedback,
   type SessionFacts,
 } from "@/lib/services/report-consistency";
+import {
+  REPORT_PROCESSING_STALE_MS,
+  ReportLeaseLostError,
+  claimSimulationReportJob,
+  writeOwnedReport,
+  type ReportLease,
+} from "@/lib/services/simulation-report-lease";
 import { toJobQueuePayload } from "@/lib/services/simulation-report-job-queue";
 import { economyComment, examsComment } from "@/lib/reports/pillar-comments";
 import type { ChatMessage, ExamPayload } from "@/lib/services/evaluation-service";
@@ -331,6 +346,7 @@ function buildClinicalAuditInputs(params: {
 }): {
   userDiagnosis?: string;
   goldDiagnosis: string;
+  goldManagement?: string;
   goldStandardPath: string[];
   performedActions: string[];
   mandatoryExams: Array<{ id: string; name: string; maxLatencyMinutes?: number }>;
@@ -402,6 +418,7 @@ function buildClinicalAuditInputs(params: {
   return {
     ...(userDiagnosis ? { userDiagnosis } : {}),
     goldDiagnosis,
+    ...(registeredCase?.correctSolution ? { goldManagement: registeredCase.correctSolution } : {}),
     goldStandardPath: path,
     performedActions,
     mandatoryExams,
@@ -412,6 +429,7 @@ function buildClinicalAuditInputs(params: {
 async function safeRunClinicalAudit(params: {
   userDiagnosis?: string;
   goldDiagnosis: string;
+  goldManagement?: string;
   goldStandardPath: string[];
   performedActions: string[];
   mandatoryExams: Array<{ id: string; name: string; maxLatencyMinutes?: number }>;
@@ -431,6 +449,7 @@ async function safeRunClinicalAudit(params: {
       userDiagnosis: params.userDiagnosis,
       goldDiagnosis: params.goldDiagnosis,
       goldStandardPath: params.goldStandardPath,
+      goldManagement: params.goldManagement,
       performedActions: params.performedActions,
       mandatoryExams: params.mandatoryExams,
       inappropriateExams: params.inappropriateExams,
@@ -585,9 +604,6 @@ export type SimulationReportJobInput = {
   caseData?: ReportCaseData;
 };
 
-/** A PROCESSING row with no progress write for this long may be claimed again. */
-export const REPORT_PROCESSING_STALE_MS = 4 * 60 * 1000;
-
 export function shouldResumeReportJob(
   status: string,
   updatedAt: Date | null | undefined,
@@ -596,29 +612,6 @@ export function shouldResumeReportJob(
   if (status === "PENDING") return true;
   if (status !== "PROCESSING" || !updatedAt) return false;
   return now - updatedAt.getTime() > REPORT_PROCESSING_STALE_MS;
-}
-
-/**
- * Atomically move PENDING (or a PROCESSING row stale for 4 minutes) to PROCESSING.
- * Returns false when another worker owns the row, or it is already COMPLETED/FAILED.
- */
-export async function claimSimulationReportJob(reportId: string): Promise<boolean> {
-  const staleBefore = new Date(Date.now() - REPORT_PROCESSING_STALE_MS);
-  const claimed = await prisma.sessionReport.updateMany({
-    where: {
-      id: reportId,
-      OR: [
-        { status: "PENDING" },
-        { status: "PROCESSING", updatedAt: { lt: staleBefore } },
-      ],
-    },
-    data: {
-      status: "PROCESSING",
-      progress: 15,
-      progressMessage: "Preparazione analisi caso...",
-    },
-  });
-  return claimed.count > 0;
 }
 
 function readCaseSpecialty(source: unknown): string | undefined {
@@ -634,16 +627,17 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
     userId: input.userId,
   });
   const jobStartedAt = Date.now();
-  let claimed = false;
+  let lease: ReportLease | null = null;
 
   try {
-    claimed = await claimSimulationReportJob(input.reportId);
-    if (!claimed) {
+    lease = await claimSimulationReportJob(input.reportId);
+    if (!lease) {
       log.info("Report claim skipped — row is active, completed, or failed", {
         reportId: input.reportId,
       });
       return;
     }
+    const owned = lease;
 
     const allowed = await userCanPlayCase(input.userId, input.caseId);
     if (!allowed) {
@@ -656,7 +650,7 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
     if (labBlueprintV2) {
       const laboratoryHandled = await persistLaboratoryWorkbenchReportIfReady(
         {
-          reportId: input.reportId,
+          lease: owned,
           userId: input.userId,
           caseId: input.caseId,
           liveSessionId: input.liveSessionId,
@@ -752,19 +746,15 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
     const prefetchDurationMs = Date.now() - prefetchStartedAt;
     const ragDurationMs = Date.now() - ragStartedAt;
 
-    await prisma.sessionReport.update({
-      where: { id: input.reportId },
-      data: {
-        progress: 40,
-        progressMessage: "Confronto con linee guida e tutele legali...",
-      },
+    await writeOwnedReport(owned, {
+      progress: 40,
+      progressMessage: "Confronto con linee guida e tutele legali...",
     });
 
     const caseDifficulty = clinicalCase?.difficulty ?? undefined;
-    const examBudgetEuro = resolveExamBudgetEuro(
-      caseDifficulty,
-      clinicalCase?.baselineExamFindings ?? {},
-    );
+    const baselineExamFindings =
+      registeredCase?.baselineExamFindings ?? clinicalCase?.baselineExamFindings ?? {};
+    const examBudgetEuro = resolveExamBudgetEuro(caseDifficulty, baselineExamFindings);
 
     log.info("Parallel prefetch completed", {
       prefetchDurationMs,
@@ -778,19 +768,20 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       hasClinicalCase: Boolean(clinicalCase),
     });
 
-    await prisma.sessionReport.update({
-      where: { id: input.reportId },
-      data: {
-        progress: 48,
-        progressMessage: "Preparazione del tracciato clinico...",
-      },
+    await writeOwnedReport(owned, {
+      progress: 48,
+      progressMessage: "Preparazione del tracciato clinico...",
     });
 
     const sessionMilestones = input.liveSessionId
       ? await fetchSessionMilestones(input.liveSessionId)
       : [];
 
-    const goldStandardPath = parseGoldStandardPath(clinicalCase?.goldStandardPath);
+    // Il catalogo su disco è la fonte: la copia in PostgreSQL può essere precedente a una correzione.
+    const goldStandardPath =
+      registeredCase?.goldStandardPath && registeredCase.goldStandardPath.length > 0
+        ? registeredCase.goldStandardPath
+        : parseGoldStandardPath(clinicalCase?.goldStandardPath);
 
     let sessionClock: {
       elapsedMinutes: number;
@@ -869,7 +860,12 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       requestedExamIds: sessionRequestedExamIds,
       exams: Array.isArray(input.exams) ? input.exams : [],
     });
-    const executedActionIds = clientActionIds.filter(
+    // Il registro del server completa quello del browser: un refresh non cancella RCP o shock.
+    const emergencyIds = emergencyActionsFromMilestones(sessionMilestones);
+    const physicalExams = mergeEmergencyActions(input.physicalExams ?? [], sessionMilestones);
+    const executedActionIds = [
+      ...new Set([...clientActionIds, ...emergencyIds, ...dialogueActionIds(trustedChatHistory)]),
+    ].filter(
       (id) => !CONSENT_ACTION_IDS.some((consentId) => examIdSatisfies(id, consentId)),
     );
     const communication = resolveCommunicationProfile({
@@ -877,7 +873,7 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       patientPrompt: registeredCase?.patientPrompt,
       description: registeredCase?.description ?? clinicalCase?.description,
       condition: registeredCase?.condition,
-      baselineExamFindings: registeredCase?.baselineExamFindings ?? clinicalCase?.baselineExamFindings,
+      baselineExamFindings,
     });
     const consent = assessInformedConsent({
       milestones: sessionMilestones,
@@ -1037,25 +1033,19 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
             id: exam.id,
             label: exam.name,
           }));
-    // Passi senza un comando nel simulatore non sono omissioni del medico.
-    const indicatedExamIds = [
-      ...(registeredCase?.mandatoryExams ?? []).map((exam) => exam.examId),
-      ...goldStandardPath,
-    ].filter(isPerformableAction);
-    const inappropriateExamIds = (registeredCase?.inappropriateExams ?? []).map((exam) => exam.examId);
-    const fatalExamIds = (registeredCase?.inappropriateExams ?? [])
-      .filter((exam) => exam.iatrogenicCritical)
-      .map((exam) => exam.examId);
+    const examRules = examRoleRules({
+      mandatoryExams: registeredCase?.mandatoryExams,
+      goldStandardPath,
+      inappropriateExams: registeredCase?.inappropriateExams,
+      baselineExamFindings,
+    });
     const unifiedTrace = buildUnifiedSimulationTrace({
       chatHistory: chatHistoryForAudit,
-      physicalExams: input.physicalExams ?? [],
+      physicalExams,
       requestedExamIds: sessionRequestedExamIds,
       exams: Array.isArray(input.exams) ? input.exams : [],
       examOverrides: sessionExamOverrides,
-      indicatedExamIds,
-      inappropriateExamIds,
-      acceptableExamIds: (registeredCase?.mandatoryExams ?? []).flatMap((exam) => exam.componentExamIds ?? []),
-      fatalExamIds,
+      examRules,
       prescriptions: sessionPrescriptions,
       informedConsent: consentCollected,
       consentStatus: consent.status,
@@ -1095,24 +1085,15 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       const progress = Math.min(94, 58 + completedBranches * 6);
       const branch = message;
       progressWrite = progressWrite
-        .then(() =>
-          prisma.sessionReport.update({
-            where: { id: input.reportId },
-            data: { progress, progressMessage: branch },
-          }),
-        )
-        .then(() => undefined)
+        .then(() => writeOwnedReport(owned, { progress, progressMessage: branch }))
         .catch((error: unknown) => {
           log.warn("Progress update failed", { error, message: branch });
         });
     };
 
-    await prisma.sessionReport.update({
-      where: { id: input.reportId },
-      data: {
-        progress: 58,
-        progressMessage: "Analisi clinica, legale ed economica in parallelo...",
-      },
+    await writeOwnedReport(owned, {
+      progress: 58,
+      progressMessage: "Analisi clinica, legale ed economica in parallelo...",
     });
 
     const classifiedIntentsPromise = extractDoctorIntents({
@@ -1163,7 +1144,7 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
           difficulty: caseDifficulty,
           specialty: specialtyName,
           examBudgetEuro,
-          baselineExamFindings: clinicalCase?.baselineExamFindings ?? {},
+          baselineExamFindings,
           examCatalog: examCatalog ?? {},
           goldStandardPath: goldStandardPath.length > 0 ? goldStandardPath : undefined,
           sessionMilestones: Array.isArray(sessionMilestones) ? sessionMilestones : [],
@@ -1329,21 +1310,16 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
     });
     const economicSummary = cleanReportText(economicAuditResult.executiveSummary);
 
-    await prisma.sessionReport.update({
-      where: { id: input.reportId },
-      data: {
-        progress: 96,
-        progressMessage: "Finalizzazione punteggi...",
-      },
+    await writeOwnedReport(owned, {
+      progress: 96,
+      progressMessage: "Finalizzazione punteggi...",
     });
 
     const stressProfile = resolveCaseStressProfile({
       description: `${traceCase.description ?? ""} ${input.caseContext ?? ""}`,
       baselineExamFindings:
-        clinicalCase?.baselineExamFindings &&
-        typeof clinicalCase.baselineExamFindings === "object" &&
-        !Array.isArray(clinicalCase.baselineExamFindings)
-          ? (clinicalCase.baselineExamFindings as Record<string, unknown>)
+        typeof baselineExamFindings === "object" && !Array.isArray(baselineExamFindings)
+          ? (baselineExamFindings as Record<string, unknown>)
           : null,
       goldStandardPath,
     });
@@ -1354,7 +1330,7 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
         inappropriateExams: registeredCase?.inappropriateExams,
         executedActionIds,
         goldStandardPath,
-        baselineExamFindings: registeredCase?.baselineExamFindings ?? clinicalCase?.baselineExamFindings,
+        baselineExamFindings,
         prescribedMedications: sessionPrescriptions,
       },
       chatHistory: trustedChatHistory,
@@ -1388,9 +1364,9 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
     const scores = partial ? graded.measuredScores : graded.scores;
     const scoreWaterfall = stampWaterfallFinals(graded.waterfall, scores);
     const empathyCap = scoreWaterfall.empathy.find((step) => step.kind === "cap");
-    // Il consenso è valutato in Tutela, le manovre nell'esame obiettivo: non sono esami da prescrivere.
+    // Il consenso è valutato in Tutela, manovre e procedure al letto: non sono esami da prescrivere.
     const isExamId = (id: string) =>
-      ![...PHYSICAL_EXAM_ACTION_IDS, ...CONSENT_ACTION_IDS].some((action) => examIdSatisfies(action, id));
+      ![...BEDSIDE_ACTION_IDS, DIALOGUE_ACTION_ID, ...CONSENT_ACTION_IDS].some((action) => examIdSatisfies(action, id));
     const omittedExams = unifiedTrace.omittedIndicatedExams
       .filter(isExamId)
       .map((id) => ({
@@ -1401,7 +1377,7 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
     const facts: SessionFacts = {
       trace: unifiedTrace,
       chatHistory: chatHistoryForAudit,
-      indicatedExams: [...new Set(indicatedExamIds)]
+      indicatedExams: examRules.indicated
         .filter(isExamId)
         .map((id) => ({ id, name: examDisplayName(id, registeredCase) })),
       reportInvalid: writtenReport.invalid,
@@ -1429,7 +1405,7 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
     const clinicalMatrix = buildClinicalMatrix(unifiedTrace, {
       omittedTherapies: therapy?.applicable ? therapy.omitted.map((item) => item.label) : [],
       omittedManeuvers: unifiedTrace.omittedIndicatedExams.filter((id) =>
-        PHYSICAL_EXAM_ACTION_IDS.some((maneuver) => examIdSatisfies(maneuver, id)),
+        BEDSIDE_ACTION_IDS.some((maneuver) => examIdSatisfies(maneuver, id)),
       ),
       empathyImpact: scoreWaterfall.empathy
         .filter((step) => step.kind === "penalty" || step.kind === "cap")
@@ -1526,68 +1502,60 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
     });
 
     const persistStartedAt = Date.now();
-    // Scrive solo se il job è ancora il proprietario della riga: un secondo worker non sovrascrive.
-    const persisted = await prisma.sessionReport.updateMany({
-      where: { id: input.reportId, status: "PROCESSING" },
-      data: {
-        ...buildSessionReportData({
-          userId: input.userId,
-          caseId: input.caseId,
-          clinicalCase: clinicalCase as ClinicalCaseSnapshot,
-          evaluationChatHistory: chatHistoryForAudit,
-          exams: input.exams,
-          normalizedReportText: input.normalizedReportText,
-          clinicalSummary: sessionClinicalSummary,
-          evaluation: evaluationForPersist,
-          guidelines,
-          totalScore: graded.finalTotal,
-          completedAt,
-          simulationElapsedMinutes,
-          fatalErrors,
-          prescribedMedications: sessionPrescriptions,
-          killerSwitch: {
-            applied: graded.killerSwitchApplied,
-            rawTotalTrentesimi: graded.rawTotal,
-            finalTotalTrentesimi: graded.finalTotal,
-            cap: KILLER_SWITCH_CAP,
+    await writeOwnedReport(owned, {
+      ...buildSessionReportData({
+        userId: input.userId,
+        caseId: input.caseId,
+        clinicalCase: clinicalCase as ClinicalCaseSnapshot,
+        evaluationChatHistory: chatHistoryForAudit,
+        exams: input.exams,
+        normalizedReportText: input.normalizedReportText,
+        clinicalSummary: sessionClinicalSummary,
+        evaluation: evaluationForPersist,
+        guidelines,
+        totalScore: graded.finalTotal,
+        completedAt,
+        simulationElapsedMinutes,
+        fatalErrors,
+        prescribedMedications: sessionPrescriptions,
+        killerSwitch: {
+          applied: graded.killerSwitchApplied,
+          rawTotalTrentesimi: graded.rawTotal,
+          finalTotalTrentesimi: graded.finalTotal,
+          cap: KILLER_SWITCH_CAP,
+        },
+        failedByCap: !partial && graded.failedByCap,
+        blockingFails: partial ? [] : graded.blockingFails,
+        partial: partial ? { failedPillars, causes: failureCauses, jobQueue: toJobQueuePayload(input) } : null,
+        engineVersion: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? null,
+        empathyCoaching: {
+          strengths: neuroEmpathy.strengths,
+          missed: neuroEmpathy.missed,
+          suggestions: neuroEmpathy.suggestions,
+          trajectory: neuroEmpathy.trajectory,
+        },
+        diagnosisVerdict,
+        consent,
+        unverifiedClaims: graded.unverifiedClaims,
+        legalAudit: legalForPersist,
+        economicAudit: economicForPersist,
+        clinicalAudit: clinicalForPersist,
+        relationalAudit: relationalForPersist,
+        ragPillars,
+        scoreProvenance: {
+          scoreWaterfall,
+          clinicalMatrix,
+          guidelineEvidence,
+          unifiedTrace,
+          helpTelemetry: {
+            helpRequested,
+            helpRequestCount,
+            note: "I consulti chiesti in simulazione sono annotati e non modificano il voto.",
           },
-          failedByCap: !partial && graded.failedByCap,
-          blockingFails: partial ? [] : graded.blockingFails,
-          partial: partial ? { failedPillars, causes: failureCauses, jobQueue: toJobQueuePayload(input) } : null,
-          engineVersion: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? null,
-          empathyCoaching: {
-            strengths: neuroEmpathy.strengths,
-            missed: neuroEmpathy.missed,
-            suggestions: neuroEmpathy.suggestions,
-            trajectory: neuroEmpathy.trajectory,
-          },
-          diagnosisVerdict,
-          consent,
-          unverifiedClaims: graded.unverifiedClaims,
-          legalAudit: legalForPersist,
-          economicAudit: economicForPersist,
-          clinicalAudit: clinicalForPersist,
-          relationalAudit: relationalForPersist,
-          ragPillars,
-          scoreProvenance: {
-            scoreWaterfall,
-            clinicalMatrix,
-            guidelineEvidence,
-            unifiedTrace,
-            helpTelemetry: {
-              helpRequested,
-              helpRequestCount,
-              note: "I consulti chiesti in simulazione sono annotati e non modificano il voto.",
-            },
-          },
-        }),
-        ...(liveSession ? { startedAt: liveSession.createdAt } : {}),
-      },
+        },
+      }),
+      ...(liveSession ? { startedAt: liveSession.createdAt } : {}),
     });
-    if (persisted.count === 0) {
-      log.warn("Report row no longer owned by this job — result discarded");
-      return;
-    }
     const persistDurationMs = Date.now() - persistStartedAt;
 
     log.info("Simulation report completed", {
@@ -1606,6 +1574,10 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
     });
     // Free-trial usage is consumed at POST /api/session/start, not on report completion.
   } catch (error) {
+    if (error instanceof ReportLeaseLostError) {
+      log.warn("Report row no longer owned by this job — result discarded");
+      return;
+    }
     const detail =
       error instanceof Error
         ? error.message.slice(0, 280)
@@ -1619,19 +1591,14 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       durationMs: Date.now() - jobStartedAt,
     });
 
-    if (!claimed) return;
+    if (!lease) return;
 
-    await prisma.sessionReport
-      .updateMany({
-        where: { id: input.reportId, status: "PROCESSING" },
-        data: {
-          status: "FAILED",
-          progressMessage: "Errore durante la generazione.",
-          notes: `Report generation failed: ${detail}`,
-        },
-      })
-      .catch((updateError) => {
-        log.error("Failed to mark report as FAILED", { updateError });
-      });
+    await writeOwnedReport(lease, {
+      status: "FAILED",
+      progressMessage: "Errore durante la generazione.",
+      notes: `Report generation failed: ${detail}`,
+    }).catch((updateError) => {
+      log.error("Failed to mark report as FAILED", { updateError });
+    });
   }
 }

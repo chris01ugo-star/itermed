@@ -192,6 +192,7 @@ const KNOWN_STEMS = [
   "naprossene",
   "diclofenac",
   "nimesulide",
+  "fisiologica",
 ] as const;
 
 const KNOWN_STEM_SET = new Set<string>(KNOWN_STEMS);
@@ -222,6 +223,7 @@ const CLASS_ALIASES: Record<string, string[]> = {
   diuretici: ["furosemide", "torasemide"],
   nitrati: ["nitroglicerina", "isosorbide"],
   antibiotici: ["amoxicillina", "ceftriaxone", "azitromicina", "ciprofloxacina"],
+  fisiologica: ["sodio cloruro", "ringer"],
   ipp: ["pantoprazolo", "omeprazolo", "lansoprazolo", "esomeprazolo"],
 };
 

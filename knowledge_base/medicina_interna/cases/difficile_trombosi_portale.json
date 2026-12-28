@@ -173,7 +173,12 @@
               "label": "Terapia anticoagulante, durata 6 mesi",
               "aliases": [
                 "anticoagulante",
-                "sei mesi"
+                "sei mesi",
+                "apixaban",
+                "rivaroxaban",
+                "edoxaban",
+                "enoxaparina",
+                "eparina"
               ]
             }
           ]

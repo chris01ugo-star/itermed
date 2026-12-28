@@ -27,9 +27,7 @@
     "anamnesi-monoartrite",
     "artrocentesi",
     "emocromo",
-    "pcr-pct",
-    "azione-antibiotico-dopo-prelievo",
-    "azione-followup-ortopedico"
+    "pcr-pct"
   ],
   "goldPathNarrative": "1) Anamnesi: febbre, infiltrazione recente, diabete, una sola articolazione. 2) Artrocentesi 55 euro prima di ogni antibiotico: liquido purulento, Gram positivo. Emocromo 4,80 euro e PCR 28 euro completano il primo livello. 3) Screening: non serve un pannello autoimmune; serve la coltura in corso e l'assenza di cristalli. 4) Antibiotico solo dopo il prelievo, e drenaggio. 5) Follow-up: rivalutazione del ginocchio e della coltura, non una RM. Il pannello FR+CCP+ANA+ENA+ANCA costa 80 euro e non identifica il germe.",
   "examLatencies": {

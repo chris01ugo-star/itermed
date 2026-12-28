@@ -26,11 +26,7 @@
   "goldStandardPath": [
     "anamnesi-caduta",
     "valutazione-geriatrica",
-    "mmse",
-    "azione-fans",
-    "azione-diazepam",
-    "azione-piano",
-    "azione-no-tc"
+    "mmse"
   ],
   "goldPathNarrative": "La TC dopo la caduta è negativa e lui è lucido. VMD e MMSE confermano l'autonomia. Si sospende il FANS, inappropriato in corso di anticoagulante, e il diazepam che favorisce le cadute. Si scrive il piano. Non si ripete la TC e non si contiene.",
   "examLatencies": {

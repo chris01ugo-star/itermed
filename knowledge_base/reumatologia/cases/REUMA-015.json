@@ -26,9 +26,7 @@
   "goldStandardPath": [
     "anamnesi-ginocchio",
     "rx-ossa",
-    "artrocentesi",
-    "azione-colchicina",
-    "azione-followup"
+    "artrocentesi"
   ],
   "goldPathNarrative": "1) Anamnesi: ginocchio, alluce risparmiato, uricemia storica normale, niente tiazidico, niente febbre settica. 2) RX del ginocchio 30 euro: condrocalcinosi. Artrocentesi 55 euro se si vogliono i cristalli. Totale 85, dentro un budget di 120. 3) Non si screena un percorso di gotta. 4) Colchicina 3,50 euro. Allopurinolo 5 euro vietato: non è urato. 5) Follow-up. Sei radiografie invece di una costano circa 180 euro e non cambiano la colchicina.",
   "examLatencies": {

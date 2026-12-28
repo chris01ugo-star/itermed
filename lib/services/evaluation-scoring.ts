@@ -38,7 +38,8 @@ import {
   type TherapyEvaluation,
 } from "@/lib/services/evaluation-medications";
 import { detectAllergyFatalPrescriptions } from "@/lib/services/evaluation-allergies";
-import { assessableItems, examIdMatchesExactly, examIdSatisfies, isOrderableExam } from "@/lib/exam-aliases";
+import { examIdMatchesExactly, examIdSatisfies, isOrderableExam } from "@/lib/exam-aliases";
+import { classifyExamRole, examRoleRules, isPenalisedRole } from "@/lib/services/exam-role";
 import { mentionsExam } from "@/lib/services/fatal-error-verification";
 import { classifyIncongruentExamPenalty } from "@/lib/services/exam-incongruence-penalty";
 
@@ -234,6 +235,8 @@ export type ScoreBreakdown = {
     final: number;
     motivations: ScoreMotivation[];
     overPrescriptionCount?: number;
+    /** Il percorso del caso non contiene esami da richiedere. */
+    noneRequired?: boolean;
     goldHits?: number;
     goldExpected?: number;
     /** Esami invasivi controindicati: il worker li passa al killer switch. */
@@ -1222,6 +1225,9 @@ export function computeAppropriatenessScore(
     goldStandardPath?: string[] | null;
     mandatoryExams?: CaseExamDefinition[] | null;
     inappropriateExams?: CaseExamDefinition[] | null;
+    baselineExamFindings?: unknown;
+    /** Almeno un atto registrato: senza, non chiedere esami non è un merito. */
+    careDelivered?: boolean;
   },
 ): {
   score: number;
@@ -1229,10 +1235,10 @@ export function computeAppropriatenessScore(
 } {
   const actions = Array.isArray(inappropriateActions) ? inappropriateActions : [];
   const performed = actions.filter((a) => a.performed);
-  const goldExams = assessableItems(
-    extractMandatoryFirstLevelExams(options?.goldStandardPath),
-    isOrderableExam,
-  );
+  const goldExams = extractMandatoryFirstLevelExams(options?.goldStandardPath).filter(isOrderableExam);
+  const rules = examRoleRules(options ?? {});
+  /** Il caso ha un percorso, ma nessun esame da richiedere: basta non chiederne di inutili. */
+  const noExamNeeded = goldExams.length === 0 && rules.indicated.length > 0;
   const ordered = Array.isArray(options?.orderedExams) ? options!.orderedExams! : [];
   const motivations: ScoreMotivation[] = [];
 
@@ -1266,12 +1272,9 @@ export function computeAppropriatenessScore(
     }
   }
 
-  const overPrescribed = ordered.filter((exam) => {
-    if (goldExams.length === 0) return false;
-    // Una voce di un pannello obbligatorio (l'emocromo negli ematochimici di routine) non è un eccesso.
-    const panelItems = (options?.mandatoryExams ?? []).flatMap((item) => item.componentExamIds ?? []);
-    return !examMatchesGold(exam, [...goldExams, ...panelItems]);
-  });
+  const overPrescribed = ordered.filter((exam) =>
+    isPenalisedRole(classifyExamRole(exam.id || exam.name || "", rules)),
+  );
   const caseInappropriate = options?.inappropriateExams ?? [];
 
   // Il killer switch si legge solo dai dati del caso, mai dal commento dell'LLM.
@@ -1303,7 +1306,8 @@ export function computeAppropriatenessScore(
       mentionsExam(a.description, { examId: exam.id ?? "", name: exam.name }),
     );
     // Già contato fra gli esami fuori percorso, oppure esame indicato dal caso.
-    if (matched && (overPrescribed.includes(matched) || examMatchesGold(matched, goldExams))) continue;
+    if (matched && overPrescribed.includes(matched)) continue;
+    if (matched && (rules.indicated.length > 0 || rules.acceptable.length > 0)) continue;
     if (!matched) {
       motivations.push(
         motivation("neutral", `Segnalazione non confermata dal registro, senza penalità — «${clipText(a.description, 160)}»`, {
@@ -1352,7 +1356,16 @@ export function computeAppropriatenessScore(
   }
 
   // Fallback when no gold exams: derive from absence of incongruent only (proportional inverse)
-  if (goldExams.length === 0) {
+  if (noExamNeeded) {
+    score = options?.careDelivered || ordered.length > 0 ? clampScore(100 - penaltySum) : 0;
+    motivations.push(
+      motivation("neutral", "Il caso non richiede esami: contano solo quelli superflui", {
+        id: "exam_none_needed",
+        scoreImpact: score,
+        sourceRef: LEGAL_SOURCE_REFS.protocollo,
+      }),
+    );
+  } else if (goldExams.length === 0) {
     const incongruentCount = verifiedIncongruent;
     score = clampScore(100 - penaltySum);
     if (incongruentCount === 0) {
@@ -1406,6 +1419,7 @@ export function computeAppropriatenessScore(
       final,
       motivations,
       overPrescriptionCount: overCount,
+      noneRequired: noExamNeeded,
       goldHits,
       goldExpected: goldExams.length,
       killerSwitchExams,
@@ -1746,6 +1760,8 @@ export function deriveDimensionScores(params: {
     goldStandardPath: params.goldStandardPath,
     mandatoryExams: params.mandatoryExams,
     inappropriateExams: params.inappropriateExams,
+    baselineExamFindings: params.baselineExamFindings,
+    careDelivered: (params.executedActionIds?.length ?? 0) > 0 || (params.prescribedMedications?.length ?? 0) > 0,
   });
   const economy = computeEconomicSustainabilityScore(params.totalCostEuro, params.budgetEuro, {
     examsAppropriatenessScore: exams.score,
