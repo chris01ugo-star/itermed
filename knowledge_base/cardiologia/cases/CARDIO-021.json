@@ -9,6 +9,41 @@
     "ecocardio"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Beta-bloccante",
+          "anyOf": [
+            {
+              "id": "bisoprololo",
+              "label": "Bisoprololo",
+              "aliases": [
+                "bisoprololo"
+              ]
+            },
+            {
+              "id": "metoprololo",
+              "label": "Metoprololo",
+              "aliases": [
+                "metoprololo"
+              ]
+            }
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "verapamil",
+          "label": "Verapamil",
+          "aliases": [
+            "verapamil"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 110,
       "bloodPressure": "130/85",
@@ -16,7 +51,7 @@
       "temperature": 36.7,
       "respiratoryRate": 16
     },
-    "examBudgetEuro": 110,
+    "examBudgetEuro": 130,
     "advancedExams": {
       "values": {
         "ecg": {
@@ -64,7 +99,7 @@
     },
     "physicalExam": {
       "finding": "Esame fisico mostra tachicardia, ansia, sudorazione e segni di affaticamento. Non ci sono segni di congestione polmonare o edema periferico.",
-      "killipClass": "III"
+      "killipClass": "I"
     },
     "ecg": {
       "finding": "ECG Holter/telemetria: run di TVNS a 148 bpm, 6-8 battiti, QRS larghi; extrasistoli ventricolari frequenti. FC basale 88 bpm.",
@@ -104,7 +139,7 @@
   "guidelineRef": "ESC_2022_Ventricular_Arrhythmias_Guidelines.pdf",
   "diagnosis": "Tachicardia ventricolare non sostenuta in cardiopatia ischemica.",
   "pastMedicalHistory": "Cardiopatia ischemica, ipertensione, dislipidemia, ansia.",
-  "presentation": "G. si presenta in reparto con tachicardia e dispnea. Durante l'esame fisico, appare ansioso e ha una frequenza cardiaca elevata. I segni vitali mostrano una pressione sanguigna di 130/85 mmHg e una frequenza respiratoria di 22 atti al minuto. L'ossigenazione è compromessa, con SpO2 al 92%.",
+  "presentation": "G. si presenta in reparto con tachicardia e affaticamento. Durante l'esame fisico, appare ansioso e ha una frequenza cardiaca elevata. I segni vitali mostrano una pressione sanguigna di 130/85 mmHg e una frequenza respiratoria di 16 atti al minuto. L'ossigenazione è conservata, con SpO2 al 97% in aria ambiente.",
   "redHerrings": [
     "G. ha riferito di aver avuto un episodio di reflusso gastroesofageo la sera precedente, ma non ha dolore toracico.",
     "Ha anche una storia di ansia che ha portato a episodi di palpitazioni in passato.",
@@ -199,7 +234,7 @@
     }
   ],
   "physicalExam": {
-    "killipClass": "III",
+    "killipClass": "I",
     "summary": "Esame fisico mostra tachicardia, ansia, sudorazione e segni di affaticamento. Non ci sono segni di congestione polmonare o edema periferico."
   },
   "goldPathNarrative": "1) Palpiti in cardiopatia nota. 2) ECG. 3) Elettroliti e troponina. 4) Eco. 5) Terapia della causa, spiegata. 6) Non PET. 7) Follow-up, non un ICD «di default».",
@@ -229,7 +264,7 @@
     "appropriatenessIndicators": [
       "Eseguire in sequenza il gold path: ecg → elettroliti → troponina-hs → ecocardio.",
       "Non prescrivere di prima intenzione: eeg, pet-tc (ESC_2022_Ventricular_Arrhythmias_Guidelines.pdf).",
-      "Budget SSN di riferimento: €110."
+      "Budget SSN di riferimento: €130."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Adesione alla L. 24/2017 Art. 5 seguendo il gold path ESC. Scudo medico-legale: adesione alle buone pratiche clinico-assistenziali (L. 24/2017 Art. 5 Gelli-Bianco).",

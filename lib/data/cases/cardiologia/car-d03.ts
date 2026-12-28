@@ -40,7 +40,7 @@ const PHYSICAL_SUMMARY =
   "Polsi periferici iposfigmici/filiformi. Polmoni liberi da stasi (≠ EPA).";
 
 /** Budget I livello gold (43.90+11.60+12) ≈ €67.50 — buffer operativo SSN. */
-const EXAM_BUDGET_EURO = 100;
+const EXAM_BUDGET_EURO = 110;
 
 export const CAR_D03: ClinicalCase = {
   code: "CAR-D03",
@@ -404,6 +404,23 @@ export const CAR_D03: ClinicalCase = {
         "evitare_NIV_CPAP_alte_PEEP_pre_drenaggio",
       ],
       contraindicated: ["furosemide", "diuretici", "nitrati", "nitroglicerina", "tc_prima_del_drenaggio"],
+    },
+    allergies: ["nessuna"],
+    killerRules: {
+      fatalIfPrescribed: [
+        ["furosemide"],
+        ["nitroglicerina"],
+      ],
+      fatalIfOmitted: [
+        [
+          "pericardiocentesi",
+          "drenaggio del pericard",
+          "drenaggio pericard",
+          "drenare il pericard",
+          "finestra pericard",
+          "pericardiotomia",
+        ],
+      ],
     },
     legalConformityCriteria: [
       "diagnosi_clinico_ecografica_tamponamento",

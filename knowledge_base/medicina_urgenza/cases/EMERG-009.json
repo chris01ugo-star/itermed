@@ -158,6 +158,25 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 190,
+    "allergies": [
+      "nessuna"
+    ],
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "anticoagulazione o riperfusione",
+          "eparina",
+          "enoxaparina",
+          "anticoagul",
+          "embolectom",
+          "trombolisi",
+          "fibrinolisi",
+          "alteplase",
+          "tenecteplase"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 120,
       "bloodPressure": "85/50",
@@ -189,13 +208,27 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Eparina 80 UI/kg",
+          "label": "Eparina o trombolisi di salvataggio",
           "anyOf": [
             {
-              "id": "eparina",
-              "label": "Eparina 80 UI/kg",
+              "id": "eparina-sodica",
+              "label": "Eparina sodica",
               "aliases": [
-                "eparina"
+                "eparina sodica"
+              ]
+            },
+            {
+              "id": "enoxaparina-sodica",
+              "label": "Enoxaparina sodica",
+              "aliases": [
+                "enoxaparina sodica"
+              ]
+            },
+            {
+              "id": "alteplase",
+              "label": "Alteplase",
+              "aliases": [
+                "alteplase"
               ]
             }
           ]
@@ -203,11 +236,10 @@
       ],
       "contraindicated": [
         {
-          "id": "alteplase-dose",
-          "label": "Dose di trombolitico inventata",
+          "id": "nitroglicerina",
+          "label": "Nitroglicerina",
           "aliases": [
-            "alteplase",
-            "100 mg"
+            "nitroglicerina"
           ]
         }
       ]

@@ -144,6 +144,27 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 90,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Metilprednisolone ev",
+          "anyOf": [
+            {
+              "id": "metilprednisolone",
+              "label": "Metilprednisolone",
+              "aliases": [
+                "metilprednisolone"
+              ]
+            }
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "118/72",

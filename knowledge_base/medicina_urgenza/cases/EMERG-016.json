@@ -157,6 +157,20 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 130,
+    "allergies": [
+      "nessuna"
+    ],
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "benzodiazepina",
+          "lorazepam",
+          "diazepam",
+          "midazolam"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 110,
       "bloodPressure": "150/90",
@@ -189,14 +203,39 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Lorazepam o diazepam",
+          "label": "Benzodiazepina",
           "anyOf": [
             {
-              "id": "bz",
-              "label": "Benzodiazepina",
+              "id": "lorazepam",
+              "label": "Lorazepam",
               "aliases": [
-                "lorazepam",
+                "lorazepam"
+              ]
+            },
+            {
+              "id": "diazepam",
+              "label": "Diazepam",
+              "aliases": [
                 "diazepam"
+              ]
+            },
+            {
+              "id": "midazolam",
+              "label": "Midazolam",
+              "aliases": [
+                "midazolam"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Tiamina prima del glucosio",
+          "anyOf": [
+            {
+              "id": "tiamina",
+              "label": "Tiamina",
+              "aliases": [
+                "tiamina"
               ]
             }
           ]
@@ -204,11 +243,12 @@
       ],
       "contraindicated": [
         {
-          "id": "glucosata",
-          "label": "Fenitoina in glucosata",
+          "id": "flumazenil",
+          "label": "Flumazenil",
           "aliases": [
-            "glucosata"
-          ]
+            "flumazenil"
+          ],
+          "critical": true
         }
       ]
     },

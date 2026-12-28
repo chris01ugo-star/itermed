@@ -9,6 +9,22 @@
     "emocromo"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "inappropriate": [
+        {
+          "id": "acido-acetilsalicilico",
+          "label": "Acido acetilsalicilico",
+          "aliases": [
+            "acido acetilsalicilico"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "130/80",

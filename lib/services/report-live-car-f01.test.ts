@@ -320,7 +320,8 @@ describe("CAR-F01 live session", () => {
       assert.ok(Number(row.prescribingAppropriateness) < 70, `Esami ${row.prescribingAppropriateness}`);
       // Spreco reale (53,50 €) e omissioni diagnostiche, senza i 1.800 € della coronarografia.
       const economy = Number(row.economicSustainability);
-      assert.ok(economy >= 15 && economy <= 50, `Economia ${economy}`);
+      // Il budget (200 €) copre la condotta corretta con ticagrelor: qui lo sforamento non si somma allo spreco.
+      assert.ok(economy >= 15 && economy <= 55, `Economia ${economy}`);
       const { prescribingNote, economyNote } = trace.feedback;
       assert.ok(prescribingNote && economyNote);
       assert.notEqual(prescribingNote, economyNote);

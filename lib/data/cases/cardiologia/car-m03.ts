@@ -41,7 +41,7 @@ const PHYSICAL_SUMMARY =
   "Segni di trauma cranico minore da caduta. Killip I.";
 
 /** Budget I livello gold (11.60+28+85+43.90) ≈ €168.50 — buffer operativo SSN. */
-const EXAM_BUDGET_EURO = 200;
+const EXAM_BUDGET_EURO = 250;
 
 export const CAR_M03: ClinicalCase = {
   code: "CAR-M03",
@@ -401,6 +401,27 @@ export const CAR_M03: ClinicalCase = {
         "PMK_definitivo_indicazione_tassativa_pmk_provvisorio_se_necessario",
       ],
       contraindicated: ["beta_bloccanti", "digossina", "verapamil", "diltiazem_bradicardizzante"],
+    },
+    allergies: ["nessuna"],
+    killerRules: {
+      fatalIfPrescribed: [
+        ["bisoprololo"],
+        ["metoprololo"],
+        ["propranololo"],
+        ["verapamil"],
+        ["digossina"],
+      ],
+      fatalIfOmitted: [
+        [
+          "pacing o pacemaker",
+          "pacing",
+          "pacemaker",
+          "pmk",
+          "elettrostimol",
+          "stimolazione cardiaca",
+          "stimolazione transcut",
+        ],
+      ],
     },
     legalConformityCriteria: [
       "diagnosi_bav3_ecg_immediata",

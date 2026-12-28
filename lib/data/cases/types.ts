@@ -97,6 +97,10 @@ export type TherapyDrugSpec = {
   priceEuro?: number;
   /** Solo per `contraindicated`: danno grave. Azzera la clinica e attiva lo sbarramento. */
   critical?: boolean;
+  /** Solo per `contraindicated`: quando e perché vale il divieto. Compare nel report. */
+  rationale?: string;
+  /** Solo per `contraindicated`: atti che fanno cadere il divieto (es. induzione per intubazione). */
+  unlessDone?: string[];
 };
 
 /**
@@ -107,7 +111,17 @@ export type TherapyDrugSpec = {
  */
 export type TherapyMatrix = {
   /** Prima linea obbligatoria. Un oggetto `{ anyOf }` è soddisfatto da una sola alternativa. */
-  indicated: Array<TherapyDrugSpec | { label?: string; anyOf: TherapyDrugSpec[] }>;
+  indicated: Array<
+    | TherapyDrugSpec
+    | {
+        label?: string;
+        anyOf: TherapyDrugSpec[];
+        /** Atti che rendono il farmaco non più atteso (es. cardioversione riuscita). */
+        unlessDone?: string[];
+      }
+  >;
+  /** Leciti ma non richiesti: nessun punto in Clinica, costo giustificato in Economia. */
+  optional?: TherapyDrugSpec[];
   /** Over-treatment non letale (es. antibiotico in patologia virale). */
   inappropriate?: TherapyDrugSpec[];
   /** Controindicati: −40 sull'intera clinica. Con `critical: true` attivano il killer switch. */

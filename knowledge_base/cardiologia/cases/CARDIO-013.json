@@ -11,6 +11,48 @@
     "creat-urea-gfr"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Diuretico dell'ansa",
+          "anyOf": [
+            {
+              "id": "furosemide",
+              "label": "Furosemide",
+              "aliases": [
+                "furosemide"
+              ]
+            }
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 90,
       "bloodPressure": "130/80",
@@ -18,7 +60,7 @@
       "temperature": 37.5,
       "respiratoryRate": 22
     },
-    "examBudgetEuro": 140,
+    "examBudgetEuro": 170,
     "advancedExams": {
       "values": {
         "ecg": {
@@ -253,7 +295,7 @@
     "appropriatenessIndicators": [
       "Eseguire in sequenza il gold path: ecg → nt-probnp → rx-torace → ecocardio → elettroliti → creat-urea-gfr.",
       "Non prescrivere di prima intenzione: coronarografia, pet-tc (ESC_2021_Heart_Failure_Guidelines.pdf).",
-      "Budget SSN di riferimento: €140."
+      "Budget SSN di riferimento: €170."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Se si segue il gold path ESC, si è in conformità con la L. 24/2017 Art. 5. Scudo medico-legale: adesione alle buone pratiche clinico-assistenziali (L. 24/2017 Art. 5 Gelli-Bianco).",

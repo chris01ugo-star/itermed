@@ -8,6 +8,13 @@
     "elettroliti"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 85,
       "bloodPressure": "130/80",
@@ -15,7 +22,7 @@
       "temperature": 36.8,
       "respiratoryRate": 20
     },
-    "examBudgetEuro": 90,
+    "examBudgetEuro": 100,
     "advancedExams": {
       "values": {
         "ecg": {
@@ -218,7 +225,7 @@
     "appropriatenessIndicators": [
       "Eseguire in sequenza il gold path: ecg → ecocardio → elettroliti.",
       "Non prescrivere di prima intenzione: coronarografia, pet-tc (ESC_2023_Cardiomyopathies_Guidelines.pdf).",
-      "Budget SSN di riferimento: €90."
+      "Budget SSN di riferimento: €100."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Adesione all'art. 5 L. 24/2017 se si seguono le linee guida ESC. Scudo medico-legale: adesione alle buone pratiche clinico-assistenziali (L. 24/2017 Art. 5 Gelli-Bianco).",

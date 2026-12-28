@@ -36,7 +36,7 @@ const PHYSICAL_SUMMARY =
   "Toni validi, non soffi di nuova insorgenza. Polmoni liberi da rantoli. Perfusione periferica conservata.";
 
 /** Budget I livello gold (11.60+32+43.90) ≈ €87.50 — buffer operativo SSN. */
-const EXAM_BUDGET_EURO = 120;
+const EXAM_BUDGET_EURO = 240;
 
 export const CAR_F02: ClinicalCase = {
   code: "CAR-F02",
@@ -376,6 +376,7 @@ export const CAR_F02: ClinicalCase = {
       rateControl: ["metoprololo iv", "esmololo iv", "diltiazem"],
       anticoagulation: "DOAC (Nota AIFA 95)",
     },
+    allergies: ["nessuna"],
     legalConformityCriteria: [
       "cha2ds2_vasc_calcolato_eq_3",
       "doac_prescritto_nota_95",

@@ -162,7 +162,8 @@ export function assessFatalErrors(
   ].join("\n");
   const rules = readKillerRules(caseContext?.baselineExamFindings);
   for (const aliases of rules.fatalIfPrescribed) {
-    if (!aliases.some((alias) => prescriptionHay.includes(alias))) continue;
+    // Inizio di parola: "adrenalina" non deve riconoscere la noradrenalina.
+    if (!aliases.some((alias) => ` ${prescribedText}`.includes(` ${normalizeTherapyText(alias)}`))) continue;
     push(
       `Azione letale eseguita: ${aliases[0]}`,
       "Farmaco marcato fatale nel caso clinico e presente in ricetta.",

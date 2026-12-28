@@ -40,7 +40,7 @@ const PHYSICAL_SUMMARY =
   "Murmure vescicolare fisiologico su tutto l'ambito polmonare. Perfusione periferica valida, polsi simmetrici.";
 
 /** Budget I livello gold (11.60+8+25+43.90) ≈ €88.50 — buffer operativo SSN. */
-const EXAM_BUDGET_EURO = 120;
+const EXAM_BUDGET_EURO = 200;
 
 export const CAR_F01: ClinicalCase = {
   code: "CAR-F01",
@@ -375,6 +375,49 @@ export const CAR_F01: ClinicalCase = {
     specialty: "cardiologia",
     difficultyLabel: "facile",
     estimatedTimeMinutes: 20,
+    allergies: ["nessuna"],
+    therapyMatrix: {
+      indicated: [
+        {
+          label: "Acido acetilsalicilico",
+          anyOf: [
+            { id: "acido-acetilsalicilico", label: "Acido acetilsalicilico", aliases: ["acido acetilsalicilico"] },
+          ],
+        },
+        {
+          label: "Secondo antiaggregante (P2Y12)",
+          anyOf: [
+            { id: "clopidogrel", label: "Clopidogrel", aliases: ["clopidogrel"] },
+            { id: "ticagrelor", label: "Ticagrelor", aliases: ["ticagrelor"] },
+          ],
+        },
+      ],
+      contraindicated: [
+        { id: "ketorolac", label: "Ketorolac", aliases: ["ketorolac"] },
+        { id: "ibuprofene", label: "Ibuprofene", aliases: ["ibuprofene"] },
+        { id: "diclofenac", label: "Diclofenac", aliases: ["diclofenac"] },
+      ],
+    },
+    killerRules: {
+      fatalIfOmitted: [
+        [
+          "riperfusione urgente (PCI primaria)",
+          "coronarografia",
+          "pci",
+          "ptca",
+          "angioplastica",
+          "emodinamica",
+          "riperfusion",
+          "rivascolarizz",
+          "cateterismo",
+          "stent",
+          "trombolisi",
+          "fibrinolisi",
+          "alteplase",
+          "tenecteplase",
+        ],
+      ],
+    },
     legalConformityCriteria: [
       "ecg_entro_10_min",
       "dapt_dopo_screen_emorragico",

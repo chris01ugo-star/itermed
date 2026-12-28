@@ -13,6 +13,87 @@
     "coronarografia"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Acido acetilsalicilico",
+          "anyOf": [
+            {
+              "id": "acido-acetilsalicilico",
+              "label": "Acido acetilsalicilico",
+              "aliases": [
+                "acido acetilsalicilico"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Secondo antiaggregante (P2Y12)",
+          "anyOf": [
+            {
+              "id": "clopidogrel",
+              "label": "Clopidogrel",
+              "aliases": [
+                "clopidogrel"
+              ]
+            },
+            {
+              "id": "ticagrelor",
+              "label": "Ticagrelor",
+              "aliases": [
+                "ticagrelor"
+              ]
+            }
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        }
+      ]
+    },
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "riperfusione urgente (PCI primaria)",
+          "coronarografia",
+          "pci",
+          "ptca",
+          "angioplastica",
+          "emodinamica",
+          "riperfusion",
+          "rivascolarizz",
+          "cateterismo",
+          "stent",
+          "trombolisi",
+          "fibrinolisi",
+          "alteplase",
+          "tenecteplase"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 98,
       "bloodPressure": "130/85",
@@ -20,7 +101,7 @@
       "temperature": 36.8,
       "respiratoryRate": 20
     },
-    "examBudgetEuro": 120,
+    "examBudgetEuro": 190,
     "advancedExams": {
       "values": {
         "ecg": {

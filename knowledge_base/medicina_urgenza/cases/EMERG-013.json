@@ -155,6 +155,18 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 110,
+    "allergies": [
+      "nessuna"
+    ],
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "adrenalina",
+          "epinefrina"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 120,
       "bloodPressure": "80/40",
@@ -186,28 +198,38 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Adrenalina 0,5 mg intramuscolo",
+          "label": "Adrenalina intramuscolo",
           "anyOf": [
             {
-              "id": "im",
-              "label": "Adrenalina IM",
+              "id": "adrenalina",
+              "label": "Adrenalina",
               "aliases": [
-                "adrenalina",
-                "0,5"
+                "adrenalina"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Cristalloidi in bolo",
+          "anyOf": [
+            {
+              "id": "sodio-cloruro-0-9",
+              "label": "Sodio cloruro 0,9%",
+              "aliases": [
+                "sodio cloruro 0,9%"
+              ]
+            },
+            {
+              "id": "ringer-lattato",
+              "label": "Ringer lattato",
+              "aliases": [
+                "ringer lattato"
               ]
             }
           ]
         }
       ],
-      "contraindicated": [
-        {
-          "id": "1mg",
-          "label": "1 mg endovena come prima dose",
-          "aliases": [
-            "1 mg"
-          ]
-        }
-      ]
+      "contraindicated": []
     },
     "outcomeRules": {
       "win": [

@@ -37,7 +37,7 @@ const PHYSICAL_SUMMARY =
   "Sfregamenti pericardici mesocardici a tre fasi, meglio udibili da seduto in espirazione. Polmoni liberi.";
 
 /** Budget I livello gold (11.60+22+43.90+24) ≈ €101.50 — buffer operativo SSN. */
-const EXAM_BUDGET_EURO = 140;
+const EXAM_BUDGET_EURO = 190;
 
 export const CAR_M04: ClinicalCase = {
   code: "CAR-M04",
@@ -366,6 +366,12 @@ export const CAR_M04: ClinicalCase = {
         "evitare_sforzi_fisici_intensi",
       ],
       contraindicatedAcute: ["coronarografia_urgente_senza_ST_convesso_localizzato"],
+    },
+    allergies: ["nessuna"],
+    killerRules: {
+      fatalIfPrescribed: [
+        ["alteplase"],
+      ],
     },
     legalConformityCriteria: [
       "riconoscimento_pericardite_ST_concavo_PR_down",

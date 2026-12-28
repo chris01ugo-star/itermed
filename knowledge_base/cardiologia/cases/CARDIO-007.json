@@ -11,6 +11,50 @@
     "fundus"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "contraindicated": [
+        {
+          "id": "alteplase",
+          "label": "Alteplase",
+          "aliases": [
+            "alteplase"
+          ],
+          "critical": true
+        },
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        },
+        {
+          "id": "spironolattone",
+          "label": "Spironolattone",
+          "aliases": [
+            "spironolattone"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 110,
       "bloodPressure": "220/130",
@@ -18,7 +62,7 @@
       "temperature": 37.5,
       "respiratoryRate": 18
     },
-    "examBudgetEuro": 220,
+    "examBudgetEuro": 230,
     "advancedExams": {
       "values": {
         "ecg": {
@@ -253,7 +297,7 @@
     "appropriatenessIndicators": [
       "Eseguire in sequenza il gold path: ecg → ega → creat-urea-gfr → troponina-hs → tc → fundus.",
       "Non prescrivere di prima intenzione: abpm, pet-tc (ESC_2024_Hypertension_Guidelines.pdf).",
-      "Budget SSN di riferimento: €220."
+      "Budget SSN di riferimento: €230."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Adesione alla L. 24/2017 Art. 5 seguendo il gold path ESC. Scudo medico-legale: adesione alle buone pratiche clinico-assistenziali (L. 24/2017 Art. 5 Gelli-Bianco).",

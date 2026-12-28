@@ -9,6 +9,33 @@
     "hba1c"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Antiaggregante",
+          "anyOf": [
+            {
+              "id": "clopidogrel",
+              "label": "Clopidogrel",
+              "aliases": [
+                "clopidogrel"
+              ]
+            },
+            {
+              "id": "acido-acetilsalicilico",
+              "label": "Acido acetilsalicilico",
+              "aliases": [
+                "acido acetilsalicilico"
+              ]
+            }
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 80,
       "bloodPressure": "130/80",
@@ -16,7 +43,7 @@
       "temperature": 36.5,
       "respiratoryRate": 15
     },
-    "examBudgetEuro": 80,
+    "examBudgetEuro": 110,
     "advancedExams": {
       "values": {
         "ecocolordoppler": {
@@ -230,7 +257,7 @@
     "appropriatenessIndicators": [
       "Eseguire in sequenza il gold path: ecocolordoppler → assetto-lipidico → glicemia → hba1c.",
       "Non prescrivere di prima intenzione: angio, coronarografia (ESC_2024_Aortic_and_Peripheral_Diseases_Guidelines.pdf).",
-      "Budget SSN di riferimento: €80."
+      "Budget SSN di riferimento: €110."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Adesione L. 24/2017 Art. 5 seguendo il gold path ESC. Scudo medico-legale: adesione alle buone pratiche clinico-assistenziali (L. 24/2017 Art. 5 Gelli-Bianco).",

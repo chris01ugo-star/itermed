@@ -11,6 +11,114 @@
     "ecocardio"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Diuretico dell'ansa",
+          "anyOf": [
+            {
+              "id": "furosemide",
+              "label": "Furosemide",
+              "aliases": [
+                "furosemide"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "ACE-inibitore",
+          "anyOf": [
+            {
+              "id": "enalapril",
+              "label": "Enalapril",
+              "aliases": [
+                "enalapril"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Antialdosteronico",
+          "anyOf": [
+            {
+              "id": "spironolattone",
+              "label": "Spironolattone",
+              "aliases": [
+                "spironolattone"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Inibitore SGLT2",
+          "anyOf": [
+            {
+              "id": "dapagliflozin",
+              "label": "Dapagliflozin",
+              "aliases": [
+                "dapagliflozin"
+              ]
+            },
+            {
+              "id": "empagliflozin",
+              "label": "Empagliflozin",
+              "aliases": [
+                "empagliflozin"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "bisoprololo",
+          "label": "Bisoprololo",
+          "aliases": [
+            "bisoprololo"
+          ]
+        },
+        {
+          "id": "metoprololo",
+          "label": "Metoprololo",
+          "aliases": [
+            "metoprololo"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "verapamil",
+          "label": "Verapamil",
+          "aliases": [
+            "verapamil"
+          ]
+        },
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 92,
       "bloodPressure": "130/80",
@@ -18,7 +126,7 @@
       "temperature": 37.5,
       "respiratoryRate": 22
     },
-    "examBudgetEuro": 130,
+    "examBudgetEuro": 220,
     "advancedExams": {
       "values": {
         "ecg": {
@@ -253,7 +361,7 @@
     "appropriatenessIndicators": [
       "Eseguire in sequenza il gold path: ecg → nt-probnp → rx-torace → elettroliti → creat-urea-gfr → ecocardio.",
       "Non prescrivere di prima intenzione: coronarografia, pet-tc (ESC_2021_Heart_Failure_Guidelines.pdf).",
-      "Budget SSN di riferimento: €130."
+      "Budget SSN di riferimento: €220."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Adesione alla L. 24/2017 Art. 5 seguendo il gold path ESC. Scudo medico-legale: adesione alle buone pratiche clinico-assistenziali (L. 24/2017 Art. 5 Gelli-Bianco).",

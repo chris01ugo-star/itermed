@@ -129,6 +129,30 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 100,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "inappropriate": [
+        {
+          "id": "donepezil",
+          "label": "Donepezil",
+          "aliases": [
+            "donepezil"
+          ]
+        },
+        {
+          "id": "memantina",
+          "label": "Memantina",
+          "aliases": [
+            "memantina"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 74,
       "bloodPressure": "136/78",

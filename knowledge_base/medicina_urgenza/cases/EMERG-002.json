@@ -158,6 +158,10 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 110,
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "138/84",
@@ -192,16 +196,29 @@
           "label": "FANS o paracetamolo",
           "anyOf": [
             {
-              "id": "fans",
-              "label": "FANS",
+              "id": "ibuprofene",
+              "label": "Ibuprofene",
               "aliases": [
-                "ibuprofene",
-                "fans"
+                "ibuprofene"
               ]
             },
             {
-              "id": "para",
-              "label": "Paracetamolo 1 g",
+              "id": "ketorolac",
+              "label": "Ketorolac",
+              "aliases": [
+                "ketorolac"
+              ]
+            },
+            {
+              "id": "diclofenac",
+              "label": "Diclofenac",
+              "aliases": [
+                "diclofenac"
+              ]
+            },
+            {
+              "id": "paracetamolo",
+              "label": "Paracetamolo",
               "aliases": [
                 "paracetamolo"
               ]
@@ -209,16 +226,7 @@
           ]
         }
       ],
-      "contraindicated": [
-        {
-          "id": "petidina",
-          "label": "Petidina",
-          "aliases": [
-            "petidina",
-            "meperidina"
-          ]
-        }
-      ]
+      "contraindicated": []
     },
     "outcomeRules": {
       "win": [

@@ -155,6 +155,10 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 90,
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 130,
       "bloodPressure": "210/120",
@@ -186,15 +190,53 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Alfa-bloccante, calcio-antagonista o nitroglicerina",
+          "label": "Benzodiazepina",
           "anyOf": [
             {
-              "id": "alfa",
-              "label": "Farmaci della tabella",
+              "id": "diazepam",
+              "label": "Diazepam",
               "aliases": [
-                "alfa",
-                "nitroglicerina",
-                "calcio"
+                "diazepam"
+              ]
+            },
+            {
+              "id": "lorazepam",
+              "label": "Lorazepam",
+              "aliases": [
+                "lorazepam"
+              ]
+            },
+            {
+              "id": "midazolam",
+              "label": "Midazolam",
+              "aliases": [
+                "midazolam"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Vasodilatatore",
+          "anyOf": [
+            {
+              "id": "nitroglicerina",
+              "label": "Nitroglicerina",
+              "aliases": [
+                "nitroglicerina"
+              ]
+            },
+            {
+              "id": "amlodipina",
+              "label": "Amlodipina",
+              "aliases": [
+                "amlodipina"
+              ]
+            },
+            {
+              "id": "verapamil",
+              "label": "Verapamil",
+              "aliases": [
+                "verapamil"
               ]
             }
           ]
@@ -202,11 +244,24 @@
       ],
       "contraindicated": [
         {
-          "id": "beta",
-          "label": "Beta-bloccante di prima linea",
+          "id": "bisoprololo",
+          "label": "Bisoprololo",
           "aliases": [
-            "beta-bloccante",
             "bisoprololo"
+          ]
+        },
+        {
+          "id": "metoprololo",
+          "label": "Metoprololo",
+          "aliases": [
+            "metoprololo"
+          ]
+        },
+        {
+          "id": "propranololo",
+          "label": "Propranololo",
+          "aliases": [
+            "propranololo"
           ]
         }
       ]

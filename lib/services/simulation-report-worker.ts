@@ -38,9 +38,11 @@ import { CONSENT_ACTION_IDS, assessInformedConsent } from "@/lib/services/inform
 import {
   KILLER_SWITCH_CAP,
   buildActionTimings,
+  doctorText,
   gradeSimulation,
   type CriticalPillar,
 } from "@/lib/services/simulation-grading";
+import { applyTherapyConditions } from "@/lib/services/therapy-conditions";
 import {
   buildSessionReportData,
   type ClinicalCaseSnapshot,
@@ -883,6 +885,10 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
     // Conta solo il modulo registrato sul server, e solo se firmato prima della procedura.
     const consentCollected = consent.status === "VALID";
     if (consentCollected) executedActionIds.push(...CONSENT_ACTION_IDS);
+    const sessionBaseline = applyTherapyConditions(baselineExamFindings, {
+      executedActionIds,
+      narrativeText: [doctorText(trustedChatHistory), input.normalizedReportText].join("\n"),
+    });
 
     const milestoneHelp = parseHelpTelemetryFromMilestones(sessionMilestones);
     const helpRequestCount = Math.max(
@@ -1037,7 +1043,7 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       mandatoryExams: registeredCase?.mandatoryExams,
       goldStandardPath,
       inappropriateExams: registeredCase?.inappropriateExams,
-      baselineExamFindings,
+      baselineExamFindings: sessionBaseline,
     });
     const unifiedTrace = buildUnifiedSimulationTrace({
       chatHistory: chatHistoryForAudit,
@@ -1144,7 +1150,7 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
           difficulty: caseDifficulty,
           specialty: specialtyName,
           examBudgetEuro,
-          baselineExamFindings,
+          baselineExamFindings: sessionBaseline,
           examCatalog: examCatalog ?? {},
           goldStandardPath: goldStandardPath.length > 0 ? goldStandardPath : undefined,
           sessionMilestones: Array.isArray(sessionMilestones) ? sessionMilestones : [],
@@ -1330,7 +1336,7 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
         inappropriateExams: registeredCase?.inappropriateExams,
         executedActionIds,
         goldStandardPath,
-        baselineExamFindings,
+        baselineExamFindings: sessionBaseline,
         prescribedMedications: sessionPrescriptions,
       },
       chatHistory: trustedChatHistory,

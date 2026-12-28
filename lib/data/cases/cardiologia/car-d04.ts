@@ -400,6 +400,29 @@ export const CAR_D04: ClinicalCase = {
         "prosecuzione_ramipril_spironolattone_egfr_lt_30_senza_monitoraggio",
       ],
     },
+    allergies: ["nessuna"],
+    killerRules: {
+      fatalIfPrescribed: [
+        ["digossina"],
+        ["potassio cloruro"],
+        ["spironolattone"],
+        ["enalapril"],
+        ["verapamil"],
+        ["bisoprololo"],
+        ["metoprololo"],
+        ["propranololo"],
+      ],
+      fatalIfOmitted: [
+        [
+          "trattamento urgente di iperkaliemia e intossicazione",
+          "calcio",
+          "insulina",
+          "fab",
+          "digifab",
+          "anticorpi",
+        ],
+      ],
+    },
     legalConformityCriteria: [
       "diagnosi_tossicita_digitalica_iperkaliemia",
       "sospensione_farmaci_iperkaliemizzanti",

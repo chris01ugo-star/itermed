@@ -145,6 +145,116 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 180,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Trombolisi endovena",
+          "anyOf": [
+            {
+              "id": "alteplase",
+              "label": "Alteplase",
+              "aliases": [
+                "alteplase"
+              ]
+            }
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "acido-acetilsalicilico",
+          "label": "Acido acetilsalicilico",
+          "aliases": [
+            "acido acetilsalicilico"
+          ]
+        },
+        {
+          "id": "clopidogrel",
+          "label": "Clopidogrel",
+          "aliases": [
+            "clopidogrel"
+          ]
+        },
+        {
+          "id": "ticagrelor",
+          "label": "Ticagrelor",
+          "aliases": [
+            "ticagrelor"
+          ]
+        },
+        {
+          "id": "insulina-umana-regolare",
+          "label": "Insulina umana regolare",
+          "aliases": [
+            "insulina umana regolare"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "eparina-sodica",
+          "label": "Eparina sodica",
+          "aliases": [
+            "eparina sodica"
+          ],
+          "critical": true
+        },
+        {
+          "id": "apixaban",
+          "label": "Apixaban",
+          "aliases": [
+            "apixaban"
+          ],
+          "critical": true
+        },
+        {
+          "id": "rivaroxaban",
+          "label": "Rivaroxaban",
+          "aliases": [
+            "rivaroxaban"
+          ],
+          "critical": true
+        },
+        {
+          "id": "edoxaban",
+          "label": "Edoxaban",
+          "aliases": [
+            "edoxaban"
+          ],
+          "critical": true
+        },
+        {
+          "id": "enoxaparina-sodica",
+          "label": "Enoxaparina sodica",
+          "aliases": [
+            "enoxaparina sodica"
+          ]
+        }
+      ]
+    },
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "riperfusione dell'ictus",
+          "trombolisi",
+          "fibrinolisi",
+          "alteplase",
+          "tenecteplase",
+          "rt-pa",
+          "riperfusion",
+          "trombectom",
+          "endovascolar",
+          "tromboaspirazion",
+          "trombo-aspirazion",
+          "neurointerventis",
+          "sala angiografica"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 92,
       "bloodPressure": "168/94",

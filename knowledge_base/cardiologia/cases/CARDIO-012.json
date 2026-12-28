@@ -11,6 +11,81 @@
     "ecocardio"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Diuretico dell'ansa ev",
+          "anyOf": [
+            {
+              "id": "furosemide",
+              "label": "Furosemide",
+              "aliases": [
+                "furosemide"
+              ]
+            }
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "verapamil",
+          "label": "Verapamil",
+          "aliases": [
+            "verapamil"
+          ],
+          "critical": true
+        },
+        {
+          "id": "nitroglicerina",
+          "label": "Nitroglicerina",
+          "aliases": [
+            "nitroglicerina"
+          ]
+        },
+        {
+          "id": "bisoprololo",
+          "label": "Bisoprololo",
+          "aliases": [
+            "bisoprololo"
+          ]
+        },
+        {
+          "id": "metoprololo",
+          "label": "Metoprololo",
+          "aliases": [
+            "metoprololo"
+          ]
+        },
+        {
+          "id": "propranololo",
+          "label": "Propranololo",
+          "aliases": [
+            "propranololo"
+          ]
+        }
+      ]
+    },
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "ossigeno o supporto ventilatorio",
+          "ossigen",
+          "o2",
+          "cpap",
+          "niv",
+          "bilevel",
+          "bipap",
+          "ventilazion",
+          "vie-aeree",
+          "intubazion",
+          "maschera",
+          "boussignac"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 110,
       "bloodPressure": "90/60",
@@ -18,7 +93,7 @@
       "temperature": 37.5,
       "respiratoryRate": 28
     },
-    "examBudgetEuro": 150,
+    "examBudgetEuro": 190,
     "advancedExams": {
       "values": {
         "ecg": {
@@ -253,7 +328,7 @@
     "appropriatenessIndicators": [
       "Eseguire in sequenza il gold path: ecg → ega → nt-probnp → rx-torace → troponina-hs → ecocardio.",
       "Non prescrivere di prima intenzione: angio, colonscopia (ESC_2021_Heart_Failure_Guidelines.pdf).",
-      "Budget SSN di riferimento: €150."
+      "Budget SSN di riferimento: €190."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Adesione alla L. 24/2017 Art. 5 seguendo il gold path ESC. Scudo medico-legale: adesione alle buone pratiche clinico-assistenziali (L. 24/2017 Art. 5 Gelli-Bianco).",

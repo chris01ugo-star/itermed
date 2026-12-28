@@ -11,6 +11,99 @@
     "rx-torace"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Diuretico dell'ansa",
+          "anyOf": [
+            {
+              "id": "furosemide",
+              "label": "Furosemide",
+              "aliases": [
+                "furosemide"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "enalapril",
+          "label": "Enalapril",
+          "aliases": [
+            "enalapril"
+          ]
+        },
+        {
+          "id": "bisoprololo",
+          "label": "Bisoprololo",
+          "aliases": [
+            "bisoprololo"
+          ]
+        },
+        {
+          "id": "metoprololo",
+          "label": "Metoprololo",
+          "aliases": [
+            "metoprololo"
+          ]
+        },
+        {
+          "id": "spironolattone",
+          "label": "Spironolattone",
+          "aliases": [
+            "spironolattone"
+          ]
+        },
+        {
+          "id": "dapagliflozin",
+          "label": "Dapagliflozin",
+          "aliases": [
+            "dapagliflozin"
+          ]
+        },
+        {
+          "id": "empagliflozin",
+          "label": "Empagliflozin",
+          "aliases": [
+            "empagliflozin"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "verapamil",
+          "label": "Verapamil",
+          "aliases": [
+            "verapamil"
+          ]
+        },
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 95,
       "bloodPressure": "120/80",
@@ -18,7 +111,7 @@
       "temperature": 37.5,
       "respiratoryRate": 22
     },
-    "examBudgetEuro": 140,
+    "examBudgetEuro": 220,
     "advancedExams": {
       "values": {
         "ecg": {
@@ -253,7 +346,7 @@
     "appropriatenessIndicators": [
       "Eseguire in sequenza il gold path: ecg → nt-probnp → ecocardio → elettroliti → creat-urea-gfr → rx-torace.",
       "Non prescrivere di prima intenzione: colonscopia, pet-tc (ESC_2023_Cardiomyopathies_Guidelines.pdf).",
-      "Budget SSN di riferimento: €140."
+      "Budget SSN di riferimento: €220."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Adesione alle linee guida L. 24/2017 Art. 5. Scudo medico-legale: adesione alle buone pratiche clinico-assistenziali (L. 24/2017 Art. 5 Gelli-Bianco).",

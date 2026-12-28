@@ -129,6 +129,22 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 60,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "contraindicated": [
+        {
+          "id": "valproato-di-sodio",
+          "label": "Valproato di sodio",
+          "aliases": [
+            "valproato di sodio"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 80,
       "bloodPressure": "116/72",

@@ -162,6 +162,10 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 110,
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 40,
       "bloodPressure": "0/0",
@@ -213,8 +217,8 @@
           "label": "Adrenalina ogni 6-10 minuti",
           "anyOf": [
             {
-              "id": "adr",
-              "label": "Adrenalina 1 mg",
+              "id": "adrenalina",
+              "label": "Adrenalina",
               "aliases": [
                 "adrenalina"
               ]

@@ -154,6 +154,26 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 120,
+    "allergies": [
+      "nessuna"
+    ],
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "riperfusione urgente (PCI primaria)",
+          "coronarografia",
+          "pci",
+          "ptca",
+          "angioplastica",
+          "emodinamica",
+          "riperfusion",
+          "rivascolarizz",
+          "cateterismo",
+          "stent"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 96,
       "bloodPressure": "104/68",
@@ -191,11 +211,10 @@
       "indicated": [],
       "contraindicated": [
         {
-          "id": "trombolisi",
-          "label": "Trombolisi con PCI disponibile in tempo",
+          "id": "alteplase",
+          "label": "Alteplase",
           "aliases": [
-            "trombolisi",
-            "fibrinolisi"
+            "alteplase"
           ]
         }
       ]

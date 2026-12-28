@@ -158,6 +158,22 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 100,
+    "allergies": [
+      "nessuna"
+    ],
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "decompressione toracica",
+          "decompress",
+          "toracostomia",
+          "drenaggio",
+          "agocannula",
+          "puntura"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 130,
       "bloodPressure": "75/40",
@@ -193,15 +209,7 @@
     },
     "therapyMatrix": {
       "indicated": [],
-      "contraindicated": [
-        {
-          "id": "rx",
-          "label": "Lastra prima",
-          "aliases": [
-            "radiografia"
-          ]
-        }
-      ]
+      "contraindicated": []
     },
     "outcomeRules": {
       "win": [

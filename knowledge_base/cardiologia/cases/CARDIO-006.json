@@ -10,6 +10,49 @@
     "troponina-hs"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Antipertensivo orale",
+          "anyOf": [
+            {
+              "id": "amlodipina",
+              "label": "Amlodipina",
+              "aliases": [
+                "amlodipina"
+              ]
+            },
+            {
+              "id": "enalapril",
+              "label": "Enalapril",
+              "aliases": [
+                "enalapril"
+              ]
+            }
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "nitroglicerina",
+          "label": "Nitroglicerina",
+          "aliases": [
+            "nitroglicerina"
+          ]
+        },
+        {
+          "id": "verapamil",
+          "label": "Verapamil",
+          "aliases": [
+            "verapamil"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 102,
       "bloodPressure": "220/120",

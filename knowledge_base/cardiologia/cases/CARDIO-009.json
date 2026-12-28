@@ -10,6 +10,82 @@
     "pt-ptt-inr"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Controllo della frequenza o del ritmo",
+          "anyOf": [
+            {
+              "id": "bisoprololo",
+              "label": "Bisoprololo",
+              "aliases": [
+                "bisoprololo"
+              ]
+            },
+            {
+              "id": "metoprololo",
+              "label": "Metoprololo",
+              "aliases": [
+                "metoprololo"
+              ]
+            },
+            {
+              "id": "amiodarone",
+              "label": "Amiodarone",
+              "aliases": [
+                "amiodarone"
+              ]
+            },
+            {
+              "id": "digossina",
+              "label": "Digossina",
+              "aliases": [
+                "digossina"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Anticoagulante diretto",
+          "anyOf": [
+            {
+              "id": "apixaban",
+              "label": "Apixaban",
+              "aliases": [
+                "apixaban"
+              ]
+            },
+            {
+              "id": "rivaroxaban",
+              "label": "Rivaroxaban",
+              "aliases": [
+                "rivaroxaban"
+              ]
+            },
+            {
+              "id": "edoxaban",
+              "label": "Edoxaban",
+              "aliases": [
+                "edoxaban"
+              ]
+            }
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "acido-acetilsalicilico",
+          "label": "Acido acetilsalicilico",
+          "aliases": [
+            "acido acetilsalicilico"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 120,
       "bloodPressure": "150/90",
@@ -17,7 +93,7 @@
       "temperature": 37.5,
       "respiratoryRate": 22
     },
-    "examBudgetEuro": 110,
+    "examBudgetEuro": 170,
     "advancedExams": {
       "values": {
         "ecg": {
@@ -241,7 +317,7 @@
     "appropriatenessIndicators": [
       "Eseguire in sequenza il gold path: ecg → elettroliti → ega → troponina-hs → pt-ptt-inr.",
       "Non prescrivere di prima intenzione: coronarografia, rm (ESC_2024_Atrial_Fibrillation_Guidelines.pdf).",
-      "Budget SSN di riferimento: €110."
+      "Budget SSN di riferimento: €170."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Adesione alle linee guida L. 24/2017 Art. 5 Scudo medico-legale: adesione alle buone pratiche clinico-assistenziali (L. 24/2017 Art. 5 Gelli-Bianco).",

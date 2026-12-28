@@ -32,6 +32,8 @@ export type TherapyMatch = {
   id: string;
   label: string;
   matchedPrescription?: string;
+  /** Motivo del divieto scritto nel caso. */
+  rationale?: string;
   /** Posologia scritta sul ricettario, se il farmaco è stato prescritto. */
   prescribedPosology?: string;
   /** Posologie accettate dal caso. Presenti quando il dosaggio è stato giudicato. */
@@ -76,6 +78,7 @@ type IndicatedSlot = {
 
 type ParsedTherapy = {
   indicated: IndicatedSlot[];
+  optional: DrugTarget[];
   inappropriate: DrugTarget[];
   contraindicated: DrugTarget[];
 };
@@ -348,6 +351,7 @@ function asDrugSpec(value: unknown): DrugTarget | null {
   const priced = {
     ...(priceEuro != null ? { priceEuro } : {}),
     ...(row.critical === true ? { critical: true } : {}),
+    ...(typeof row.rationale === "string" && row.rationale.trim() ? { rationale: row.rationale.trim() } : {}),
   };
   if (spec) {
     return {
@@ -402,6 +406,7 @@ function parseCanonical(matrix: TherapyMatrix): ParsedTherapy {
   });
   return {
     indicated,
+    optional: (matrix.optional ?? []).map(asDrugSpec).filter((spec): spec is DrugTarget => spec != null),
     inappropriate: (matrix.inappropriate ?? []).map(asDrugSpec).filter((spec): spec is DrugTarget => spec != null),
     contraindicated: (matrix.contraindicated ?? []).map(asDrugSpec).filter((spec): spec is DrugTarget => spec != null),
   };
@@ -469,7 +474,7 @@ function parseLegacyGoldTherapy(raw: Record<string, unknown>): ParsedTherapy {
   pushLegacyList(inappropriate, raw.inappropriate);
   pushLegacyList(inappropriate, raw.notIndicated);
 
-  return { indicated, inappropriate, contraindicated };
+  return { indicated, optional: [], inappropriate, contraindicated };
 }
 
 function isCanonicalMatrix(value: unknown): value is TherapyMatrix {
@@ -571,8 +576,17 @@ function medicationName(rx: PricedPrescription): string {
   return visibleMedicationName(rx.commercialName, rx.activeIngredient) || rx.id;
 }
 
+/** Da questo prezzo un farmaco coprirebbe da solo ogni altra voce del bilancio. */
+export const HIGH_COST_MEDICATION_EURO = 200;
+
+function isHighCost(euro: number): boolean {
+  return euro >= HIGH_COST_MEDICATION_EURO;
+}
+
 /**
  * Spesa farmaci per il bilancio SSN.
+ * I farmaci da 200 € in su restano fuori da spesa, ideale e omissioni, come le procedure
+ * invasive: la loro indicazione pesa in Clinica. Se sono da evitare, contano per intero.
  * Ideale = costo dei farmaci `indicated` (prezzo del pack prescritto, altrimenti `priceEuro`).
  * Inappropriate e contraindicated entrano per intero nello spreco.
  */
@@ -582,29 +596,17 @@ export function summarizeMedicationEconomics(params: {
 }): {
   hasTherapyMatrix: boolean;
   medicationSpendEuro: number;
+  /** Farmaci ad alto costo prescritti e non da evitare, fuori dal bilancio (€). */
+  excludedMedicationEuro: number;
   idealMedicationEuro: number;
   lines: MedicationEconomyLine[];
   omittedIndicated: MedicationEconomyLine[];
 } {
   const prescriptions = Array.isArray(params.prescriptions) ? params.prescriptions : [];
-  const medicationSpendEuro = prescriptions.reduce((sum, rx) => sum + safeMedicationEuro(rx.price), 0);
   const matrix = resolveTherapyMatrix(params.baselineExamFindings);
-  if (!matrix) {
-    return {
-      hasTherapyMatrix: false,
-      medicationSpendEuro,
-      idealMedicationEuro: 0,
-      lines: prescriptions.map((rx) => ({
-        id: rx.id,
-        name: medicationName(rx),
-        costEuro: safeMedicationEuro(rx.price),
-        role: "neutral" as const,
-      })),
-      omittedIndicated: [],
-    };
-  }
 
   const roleOf = (rx: PricedPrescription): MedicationEconomyRole => {
+    if (!matrix) return "neutral";
     const indicated = matrix.indicated.some((slot) =>
       slot.options.some((option) => prescriptionMatches(rx, option)),
     );
@@ -615,15 +617,42 @@ export function summarizeMedicationEconomics(params: {
     return indicated ? "indicated" : "neutral";
   };
 
-  const lines = prescriptions.map((rx) => ({
+  const allLines = prescriptions.map((rx) => ({
     id: rx.id,
     name: medicationName(rx),
     costEuro: safeMedicationEuro(rx.price),
     role: roleOf(rx),
   }));
+  const isExcluded = (line: MedicationEconomyLine) =>
+    isHighCost(line.costEuro) && (line.role === "indicated" || line.role === "neutral");
+  const total = (rows: MedicationEconomyLine[]) => rows.reduce((sum, line) => sum + line.costEuro, 0);
+  const lines = allLines.filter((line) => !isExcluded(line));
+  const medicationSpendEuro = total(lines);
+  const excludedMedicationEuro = total(allLines.filter(isExcluded));
+  if (!matrix) {
+    return {
+      hasTherapyMatrix: false,
+      medicationSpendEuro,
+      excludedMedicationEuro,
+      idealMedicationEuro: 0,
+      lines,
+      omittedIndicated: [],
+    };
+  }
 
   const used = new Set<string>();
-  let idealMedicationEuro = 0;
+  // Come per gli esami ragionevoli ma non obbligatori: spesa giustificata, non scostamento.
+  let idealMedicationEuro = total(
+    lines.filter((line, index) => {
+      const rx = prescriptions.find((item) => item.id === line.id);
+      return (
+        line.role === "neutral" &&
+        lines.findIndex((other) => other.id === line.id) === index &&
+        rx != null &&
+        matrix.optional.some((target) => prescriptionMatches(rx, target))
+      );
+    }),
+  );
   const omittedIndicated: MedicationEconomyLine[] = [];
 
   matrix.indicated.forEach((slot, index) => {
@@ -635,7 +664,8 @@ export function summarizeMedicationEconomics(params: {
     );
     if (hit) {
       used.add(hit.id);
-      idealMedicationEuro += safeMedicationEuro(hit.price);
+      const paid = safeMedicationEuro(hit.price);
+      if (!isHighCost(paid)) idealMedicationEuro += paid;
       return;
     }
     const authored = slot.options
@@ -643,6 +673,7 @@ export function summarizeMedicationEconomics(params: {
       .filter((price) => price > 0);
     if (authored.length === 0) return;
     const costEuro = Math.min(...authored);
+    if (isHighCost(costEuro)) return;
     idealMedicationEuro += costEuro;
     omittedIndicated.push({
       id: slot.id || `indicated_${index}`,
@@ -652,7 +683,7 @@ export function summarizeMedicationEconomics(params: {
     });
   });
 
-  return { hasTherapyMatrix: true, medicationSpendEuro, idealMedicationEuro, lines, omittedIndicated };
+  return { hasTherapyMatrix: true, medicationSpendEuro, excludedMedicationEuro, idealMedicationEuro, lines, omittedIndicated };
 }
 
 function firstMatch(
@@ -759,6 +790,7 @@ export function evaluateTherapyAppropriateness(params: {
       id: target.id,
       label: target.label,
       matchedPrescription: prescriptionLabel(hit),
+      ...(target.rationale ? { rationale: target.rationale } : {}),
     };
     contraindicated.push(row);
     if (target.critical) criticalContraindicated.push(row);

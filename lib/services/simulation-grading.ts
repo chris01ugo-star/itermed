@@ -96,7 +96,7 @@ export function sanitizeDimensionScores(scores: Partial<DimensionScores> | null 
   };
 }
 
-function doctorText(chatHistory: readonly ChatTurn[]): string {
+export function doctorText(chatHistory: readonly ChatTurn[]): string {
   return chatHistory
     .filter((turn) => turn.role === "user")
     .map((turn) => turn.content)

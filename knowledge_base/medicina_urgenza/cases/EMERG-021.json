@@ -155,6 +155,35 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 170,
+    "allergies": [
+      "nessuna"
+    ],
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "terapia antibiotica",
+          "antibiotic",
+          "ceftriaxone",
+          "piperacillina",
+          "meropenem",
+          "vancomicina",
+          "daptomicina",
+          "ampicillina",
+          "penicillina",
+          "amoxicillina",
+          "gentamicina",
+          "oxacillina",
+          "cefazolina",
+          "cefepime",
+          "levofloxacina",
+          "clindamicina",
+          "amikacina",
+          "tazocin",
+          "rocefin"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 120,
       "bloodPressure": "80/40",
@@ -194,13 +223,17 @@
           "label": "Cristalloidi 30 ml/kg",
           "anyOf": [
             {
-              "id": "cristalloidi",
-              "label": "Cristalloide bilanciato o fisiologica",
+              "id": "sodio-cloruro-0-9",
+              "label": "Sodio cloruro 0,9%",
               "aliases": [
-                "cristalloidi",
-                "fisiologica",
-                "sodio cloruro",
-                "ringer"
+                "sodio cloruro 0,9%"
+              ]
+            },
+            {
+              "id": "ringer-lattato",
+              "label": "Ringer lattato",
+              "aliases": [
+                "ringer lattato"
               ]
             }
           ]
@@ -216,10 +249,10 @@
               ]
             },
             {
-              "id": "pip-tazo",
-              "label": "Piperacillina/tazobactam",
+              "id": "piperacillina-tazobactam",
+              "label": "Piperacillina/Tazobactam",
               "aliases": [
-                "piperacillina"
+                "piperacillina/tazobactam"
               ]
             },
             {
@@ -232,15 +265,7 @@
           ]
         }
       ],
-      "contraindicated": [
-        {
-          "id": "ab-prima",
-          "label": "Antibiotico prima delle colture",
-          "aliases": [
-            "prima delle colture"
-          ]
-        }
-      ]
+      "contraindicated": []
     },
     "outcomeRules": {
       "win": [
