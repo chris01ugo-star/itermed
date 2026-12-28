@@ -356,6 +356,13 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "contraindicated": []
+    },
     "demographics": {
       "age": 71,
       "context": "Reparto di medicina, potassio critico"

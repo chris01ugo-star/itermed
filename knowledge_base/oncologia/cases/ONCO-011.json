@@ -124,6 +124,151 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 200,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Metilprednisolone ad alta dose",
+          "anyOf": [
+            {
+              "id": "metilprednisolone",
+              "label": "Metilprednisolone",
+              "aliases": [
+                "metilprednisolone"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "morfina",
+          "label": "Morfina",
+          "aliases": [
+            "morfina"
+          ]
+        },
+        {
+          "id": "fentanil",
+          "label": "Fentanil",
+          "aliases": [
+            "fentanil"
+          ]
+        },
+        {
+          "id": "tramadolo",
+          "label": "Tramadolo",
+          "aliases": [
+            "tramadolo"
+          ]
+        },
+        {
+          "id": "furosemide",
+          "label": "Furosemide",
+          "aliases": [
+            "furosemide"
+          ]
+        },
+        {
+          "id": "pantoprazolo",
+          "label": "Pantoprazolo",
+          "aliases": [
+            "pantoprazolo"
+          ]
+        },
+        {
+          "id": "omeprazolo",
+          "label": "Omeprazolo",
+          "aliases": [
+            "omeprazolo"
+          ]
+        },
+        {
+          "id": "esomeprazolo",
+          "label": "Esomeprazolo",
+          "aliases": [
+            "esomeprazolo"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "bisoprololo",
+          "label": "Bisoprololo",
+          "aliases": [
+            "bisoprololo"
+          ]
+        },
+        {
+          "id": "metoprololo",
+          "label": "Metoprololo",
+          "aliases": [
+            "metoprololo"
+          ]
+        },
+        {
+          "id": "propranololo",
+          "label": "Propranololo",
+          "aliases": [
+            "propranololo"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        },
+        {
+          "id": "verapamil",
+          "label": "Verapamil",
+          "aliases": [
+            "verapamil"
+          ]
+        }
+      ]
+    },
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "glucocorticoide ad alta dose subito",
+          "prednison",
+          "prednisolon",
+          "cortison",
+          "corticosteroid",
+          "glucocorticoid",
+          "steroid",
+          "desametason"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 118,
       "bloodPressure": "96/60",

@@ -125,6 +125,189 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 170,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Antibiotico empirico endovena",
+          "anyOf": [
+            {
+              "id": "piperacillina-tazobactam",
+              "label": "Piperacillina/Tazobactam",
+              "aliases": [
+                "piperacillina/tazobactam"
+              ]
+            },
+            {
+              "id": "meropenem",
+              "label": "Meropenem",
+              "aliases": [
+                "meropenem"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Cristalloidi",
+          "anyOf": [
+            {
+              "id": "ringer-lattato",
+              "label": "Ringer lattato",
+              "aliases": [
+                "ringer lattato"
+              ]
+            },
+            {
+              "id": "sodio-cloruro-0-9",
+              "label": "Sodio cloruro 0,9%",
+              "aliases": [
+                "sodio cloruro 0,9%"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "noradrenalina",
+          "label": "Noradrenalina",
+          "aliases": [
+            "noradrenalina"
+          ]
+        },
+        {
+          "id": "vancomicina",
+          "label": "Vancomicina",
+          "aliases": [
+            "vancomicina"
+          ]
+        },
+        {
+          "id": "morfina",
+          "label": "Morfina",
+          "aliases": [
+            "morfina"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "levofloxacina",
+          "label": "Levofloxacina",
+          "aliases": [
+            "levofloxacina"
+          ]
+        },
+        {
+          "id": "amoxicillina-acido-clavulanico",
+          "label": "Amoxicillina/Acido clavulanico",
+          "aliases": [
+            "amoxicillina/acido clavulanico"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        },
+        {
+          "id": "apixaban",
+          "label": "Apixaban",
+          "aliases": [
+            "apixaban"
+          ]
+        },
+        {
+          "id": "rivaroxaban",
+          "label": "Rivaroxaban",
+          "aliases": [
+            "rivaroxaban"
+          ]
+        },
+        {
+          "id": "edoxaban",
+          "label": "Edoxaban",
+          "aliases": [
+            "edoxaban"
+          ]
+        },
+        {
+          "id": "acido-acetilsalicilico",
+          "label": "Acido acetilsalicilico",
+          "aliases": [
+            "acido acetilsalicilico"
+          ]
+        },
+        {
+          "id": "clopidogrel",
+          "label": "Clopidogrel",
+          "aliases": [
+            "clopidogrel"
+          ]
+        },
+        {
+          "id": "ticagrelor",
+          "label": "Ticagrelor",
+          "aliases": [
+            "ticagrelor"
+          ]
+        }
+      ]
+    },
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "terapia antibiotica",
+          "antibiotic",
+          "antimicrob",
+          "ceftriaxone",
+          "cefotaxim",
+          "ceftazidim",
+          "cefepime",
+          "piperacillina",
+          "tazobactam",
+          "meropenem",
+          "imipenem",
+          "ertapenem",
+          "vancomicina",
+          "linezolid",
+          "amoxicillina",
+          "levofloxacina",
+          "ciprofloxacina",
+          "gentamicina",
+          "amikacina",
+          "aztreonam"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 124,
       "bloodPressure": "82/50",

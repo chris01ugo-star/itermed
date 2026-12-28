@@ -119,6 +119,66 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 110,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Inibitore del sistema renina-angiotensina",
+          "anyOf": [
+            {
+              "id": "enalapril",
+              "label": "Enalapril",
+              "aliases": [
+                "enalapril"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "amlodipina",
+          "label": "Amlodipina",
+          "aliases": [
+            "amlodipina"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 96,
       "bloodPressure": "168/102",

@@ -125,6 +125,128 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 330,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Desametasone",
+          "anyOf": [
+            {
+              "id": "desametasone",
+              "label": "Desametasone",
+              "aliases": [
+                "desametasone"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "morfina",
+          "label": "Morfina",
+          "aliases": [
+            "morfina"
+          ]
+        },
+        {
+          "id": "fentanil",
+          "label": "Fentanil",
+          "aliases": [
+            "fentanil"
+          ]
+        },
+        {
+          "id": "tramadolo",
+          "label": "Tramadolo",
+          "aliases": [
+            "tramadolo"
+          ]
+        },
+        {
+          "id": "pantoprazolo",
+          "label": "Pantoprazolo",
+          "aliases": [
+            "pantoprazolo"
+          ]
+        },
+        {
+          "id": "omeprazolo",
+          "label": "Omeprazolo",
+          "aliases": [
+            "omeprazolo"
+          ]
+        },
+        {
+          "id": "esomeprazolo",
+          "label": "Esomeprazolo",
+          "aliases": [
+            "esomeprazolo"
+          ]
+        },
+        {
+          "id": "eparina-sodica",
+          "label": "Eparina sodica",
+          "aliases": [
+            "eparina sodica"
+          ]
+        },
+        {
+          "id": "enoxaparina-sodica",
+          "label": "Enoxaparina sodica",
+          "aliases": [
+            "enoxaparina sodica"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "decompressione midollare urgente",
+          "decompress",
+          "stabilizzazione vertebrale",
+          "neurochirurg",
+          "laminectom",
+          "radioterapia",
+          "chirurgia spinale"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "128/76",

@@ -341,6 +341,22 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "colecalciferolo",
+          "label": "Colecalciferolo",
+          "aliases": [
+            "colecalciferolo"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "demographics": {
       "age": 82,
       "context": "Struttura, anziano istituzionalizzato"

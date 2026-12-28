@@ -130,6 +130,30 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 110,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "inappropriate": [
+        {
+          "id": "escitalopram",
+          "label": "Escitalopram",
+          "aliases": [
+            "escitalopram"
+          ]
+        },
+        {
+          "id": "sertralina",
+          "label": "Sertralina",
+          "aliases": [
+            "sertralina"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "128/78",

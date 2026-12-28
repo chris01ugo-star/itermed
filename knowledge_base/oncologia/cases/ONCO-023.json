@@ -130,6 +130,92 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 110,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Oppioide per il dolore refrattario",
+          "anyOf": [
+            {
+              "id": "morfina",
+              "label": "Morfina",
+              "aliases": [
+                "morfina"
+              ]
+            },
+            {
+              "id": "fentanil",
+              "label": "Fentanil",
+              "aliases": [
+                "fentanil"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Sedazione palliativa con consenso",
+          "anyOf": [
+            {
+              "id": "midazolam",
+              "label": "Midazolam",
+              "aliases": [
+                "midazolam"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "lorazepam",
+          "label": "Lorazepam",
+          "aliases": [
+            "lorazepam"
+          ]
+        },
+        {
+          "id": "diazepam",
+          "label": "Diazepam",
+          "aliases": [
+            "diazepam"
+          ]
+        },
+        {
+          "id": "aloperidolo",
+          "label": "Aloperidolo",
+          "aliases": [
+            "aloperidolo"
+          ]
+        },
+        {
+          "id": "scopolamina-butilbromuro",
+          "label": "Scopolamina butilbromuro",
+          "aliases": [
+            "scopolamina butilbromuro"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "noradrenalina",
+          "label": "Noradrenalina",
+          "aliases": [
+            "noradrenalina"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 110,
       "bloodPressure": "88/54",

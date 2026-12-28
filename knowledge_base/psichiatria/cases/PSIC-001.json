@@ -139,6 +139,48 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 130,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Un solo antipsicotico",
+          "anyOf": [
+            {
+              "id": "risperidone",
+              "label": "Risperidone",
+              "aliases": [
+                "risperidone"
+              ]
+            },
+            {
+              "id": "olanzapina",
+              "label": "Olanzapina",
+              "aliases": [
+                "olanzapina"
+              ]
+            },
+            {
+              "id": "quetiapina",
+              "label": "Quetiapina",
+              "aliases": [
+                "quetiapina"
+              ]
+            },
+            {
+              "id": "aloperidolo",
+              "label": "Aloperidolo",
+              "aliases": [
+                "aloperidolo"
+              ]
+            }
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "148/92",

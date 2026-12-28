@@ -139,6 +139,35 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 130,
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Lorazepam ripetuto",
+          "anyOf": [
+            {
+              "id": "lorazepam",
+              "label": "Lorazepam",
+              "aliases": [
+                "lorazepam"
+              ]
+            }
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "aloperidolo",
+          "label": "Aloperidolo",
+          "aliases": [
+            "aloperidolo"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "128/78",

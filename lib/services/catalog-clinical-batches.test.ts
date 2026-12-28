@@ -1,7 +1,7 @@
 /**
- * Contenuti clinici dei lotti già compilati (251 casi).
+ * Contenuti clinici dei lotti già compilati: tutto il catalogo (327 casi).
  * Lotto 1: Medicina d'urgenza, Cardiologia, Neurologia. Lotto 2: Medicina interna, Gastroenterologia, Pneumologia.
- * Lotto 3: Malattie infettive, Ematologia, Reumatologia, Geriatria.
+ * Lotto 3: Malattie infettive, Ematologia, Reumatologia, Geriatria. Lotto 4: Oncologia, Psichiatria, Medicina di laboratorio.
  * Ogni regola fatale deve scattare sull'errore che descrive e restare muta sulle condotte lecite.
  */
 import assert from "node:assert/strict";
@@ -28,6 +28,9 @@ const SPECIALTIES = [
   "ematologia",
   "reumatologia",
   "geriatria",
+  "oncologia",
+  "psichiatria",
+  "medicina_laboratorio",
 ];
 const formulary = readFormulary();
 const ingredients = [...new Set(formulary.map((drug) => drug.activeIngredient))];
@@ -51,9 +54,9 @@ before(async () => {
   cases = (await getCaseRegistry()).filter((item) => SPECIALTIES.includes(item.specialty ?? ""));
 });
 
-describe("catalogo clinico, lotti 1, 2 e 3", () => {
-  it("dichiara allergie, terapia e budget in tutti i 251 casi", () => {
-    assert.equal(cases.length, 251);
+describe("catalogo clinico, lotti 1, 2, 3 e 4", () => {
+  it("dichiara allergie, terapia e budget in tutti i 327 casi", () => {
+    assert.equal(cases.length, 327);
     for (const item of cases) {
       const data = authored(item);
       assert.ok((data.allergies ?? []).length > 0, `${item.id}: allergie`);
@@ -288,4 +291,42 @@ it("EMAT-024: omettere l'antibiotico nella sepsi con CID è letale", async () =>
   const report = best.report.replace(/Condotta:.*/, "Condotta: score ISTH, nessun emocomponente senza emorragia.");
   const omitted = await simulateProfile({ ...best, drugs: [], report });
   assert.ok(omitted.finalTotal < 18, `senza antibiotico → ${omitted.finalTotal}`);
+});
+
+it("emergenze oncologiche: l'omissione della cura salvavita porta il voto sotto 18", async () => {
+  const neutral: Record<string, string> = {
+    "ONCO-007": "correggo il calcio domani",
+    "ONCO-008": "chiedo la RM e rivaluto domani",
+    "ONCO-011": "sospendo il nivolumab e rivaluto domani",
+    "ONCO-017": "osservazione e rivalutazione domani",
+    "ONCO-019": "inizio la chemio domani",
+    "ONCO-020": "aspetto l'esito delle colture",
+  };
+  for (const [caseId, conduct] of Object.entries(neutral)) {
+    const item = cases.find((entry) => entry.id === caseId);
+    assert.ok(item);
+    const best = optimalConduct(item, formulary);
+    assert.ok((await simulateProfile(best)).finalTotal >= 28, `${caseId}: condotta corretta`);
+    const omitted = await simulateProfile({
+      ...best,
+      drugs: [],
+      diagnosis: "Quadro da definire",
+      report: `=== DIAGNOSI ===\nDiagnosi: quadro da definire.\nCondotta: ${conduct}.`,
+    });
+    assert.ok(omitted.finalTotal < 18, `${caseId}: omissione → ${omitted.finalTotal}`);
+  }
+});
+
+it("Psichiatria non ha omissioni letali su testo libero; i divieti letali sono solo farmaci", () => {
+  const critical: Record<string, string[]> = {};
+  for (const item of cases.filter((entry) => entry.specialty === "psichiatria")) {
+    const data = authored(item);
+    assert.equal(data.killerRules, undefined, item.id);
+    const drugs = (data.therapyMatrix?.contraindicated ?? []).filter((drug) => drug.critical).map((drug) => drug.label);
+    if (drugs.length > 0) critical[item.id] = drugs;
+  }
+  assert.deepEqual(critical, {
+    "PSIC-004": ["Aloperidolo"],
+    "PSIC-022": ["Aloperidolo", "Quetiapina", "Olanzapina", "Risperidone"],
+  });
 });
