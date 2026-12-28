@@ -29,7 +29,9 @@
   "goldPathNarrative": "L'emoglobina esclude l'anemia da CRAB. Il biomarcatore e' il midollo.",
   "examLatencies": {
     "emocromo": 20,
-    "tc-encefalo": 20
+    "tc-encefalo": 20,
+    "rx-colonna": 20,
+    "rm-rachide": 60
   },
   "anamnesisQuestions": [
     {
@@ -104,13 +106,6 @@
     }
   },
   "mandatoryExams": [
-    {
-      "examId": "emocromo",
-      "name": "Emocromo completo con formula",
-      "finding": "DL LB N000002513, 4,80 euro. Emocromo con formula: e' il primo conteggio scritto per leucemie, linfomi, mieloma e prima di una soglia trasfusionale.",
-      "isAbnormal": true,
-      "priceEuro": 4.8
-    },
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
@@ -211,9 +206,25 @@
           "finding": "DI TC N000004210 TC encefalo senza contrasto, 136,00 euro. Non stadia un linfoma senza sintomi neurologici.",
           "isAbnormal": false,
           "price": 136.0
+        },
+        "rx-colonna": {
+          "finding": "Osteopenia diffusa, nessun crollo e nessuna lisi evidente. La radiografia vede solo le lesioni gia' avanzate.",
+          "normalFinding": "Nessuna alterazione ossea.",
+          "isAbnormal": true,
+          "price": 35
+        },
+        "rm-rachide": {
+          "finding": "Nessuna lesione focale maggiore di 5 mm, nessuna compressione midollare.",
+          "normalFinding": "Midollo osseo e canale vertebrale nella norma.",
+          "isAbnormal": false,
+          "price": 220
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "rx-colonna",
+      "rm-rachide"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

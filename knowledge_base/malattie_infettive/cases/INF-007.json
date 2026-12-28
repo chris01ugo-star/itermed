@@ -25,12 +25,14 @@
   "correctSolution": "Con sintomi sistemici: urinocoltura, togli o sostituisci il catetere se è in sede da più di 7 giorni, due emocolture e antibiotico subito. Durata 10-14 giorni. Non tratti la batteriuria senza sintomi e non dai l'antibiotico al cambio.",
   "goldStandardPath": [
     "emocolture",
-    "emocromo"
+    "emocromo",
+    "urinocoltura"
   ],
   "goldPathNarrative": "1) Sintomi sistemici. 2) Coltura e rimozione se oltre 7 giorni. 3) Due emocolture e terapia subito. 4) Durata 10-14 giorni. 5) Se i sintomi fossero solo locali, 5-7 giorni e si può attendere la coltura. 6) Niente antibiotico al cambio. 7) Niente circuito aperto né lavaggi.",
   "examLatencies": {
     "emocolture": 20,
-    "emocromo": 15
+    "emocromo": 15,
+    "urinocoltura": 60
   },
   "anamnesisQuestions": [
     {
@@ -81,7 +83,7 @@
     {
       "examId": "emocolture",
       "name": "emocolture",
-      "finding": "Urinocoltura ed emocolture: Escherichia coli. Catetere in sede da dieci giorni, da rimuovere o sostituire.",
+      "finding": "Due emocolture: Escherichia coli. Catetere in sede da dieci giorni, da rimuovere o sostituire.",
       "isAbnormal": true,
       "priceEuro": 25.95
     },
@@ -91,6 +93,12 @@
       "finding": "Hb 12,2 g/dL, leucociti 14.800/mmc, piastrine 190.000/mmc. Leucocitosi da infezione da catetere.",
       "isAbnormal": true,
       "priceEuro": 4.8
+    },
+    {
+      "examId": "urinocoltura",
+      "name": "Urinocoltura con antibiogramma",
+      "finding": "Escherichia coli oltre 100.000 UFC/ml. Prelievo dal catetere nuovo, antibiogramma in corso.",
+      "isAbnormal": true
     }
   ],
   "inappropriateExams": [
@@ -169,7 +177,7 @@
       "temperature": 38.6,
       "respiratoryRate": 20
     },
-    "examBudgetEuro": 80,
+    "examBudgetEuro": 90,
     "demographics": {
       "age": 80,
       "sex": "F",
@@ -189,7 +197,17 @@
         "result": "Lucido, orientato, collaborante.",
         "isPositive": false
       }
-    ]
+    ],
+    "advancedExams": {
+      "values": {
+        "urinocoltura": {
+          "finding": "Escherichia coli oltre 100.000 UFC/ml. Prelievo dal catetere nuovo, antibiogramma in corso.",
+          "normalFinding": "Urinocoltura sterile o sotto 10.000 UFC/ml.",
+          "isAbnormal": true,
+          "price": 20
+        }
+      }
+    }
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

@@ -210,6 +210,9 @@ it("gli esami che il copione sconsiglia non sono obbligatori", () => {
     "GASTRO-025": "coprocultura",
     "PNEUMO-012": "polisonnografia",
     "PNEUMO-018": "tc",
+    "INF-003": "urinocoltura",
+    "GERIA-002": "mmse",
+    "GERIA-024": "mmse",
   };
   for (const [caseId, examId] of Object.entries(discouraged)) {
     const item = cases.find((entry) => entry.id === caseId);
@@ -244,4 +247,45 @@ it("INF-021: l'allergia all'ampicillina blocca le penicilline e lascia il ceftri
     const result = await simulateProfile({ ...best, drugs });
     assert.ok(result.finalTotal < 18, `${name} → ${result.finalTotal}`);
   }
+});
+
+it("l'MMSE non valido oggi e gli esami già refertati non sono obbligatori né penalizzati", () => {
+  const done: Record<string, string> = {
+    "GERIA-001": "mmse", "GERIA-009": "mmse", "GERIA-010": "mmse", "GERIA-015": "mmse", "GERIA-018": "mmse",
+    "INF-010": "urinocoltura", "INF-015": "urinocoltura", "INF-016": "urinocoltura",
+    "INF-017": "rx-torace", "INF-021": "rx-torace", "GERIA-005": "rx-colonna",
+  };
+  for (const [caseId, examId] of Object.entries(done)) {
+    const item = cases.find((entry) => entry.id === caseId);
+    assert.ok(item);
+    assert.equal(classifyExamRole(examId, examRoleRules(item)), "appropriato", caseId);
+  }
+});
+
+it("gli esami essenziali chiesti dal copione sono indicati", () => {
+  const essential: Record<string, string[]> = {
+    "INF-007": ["urinocoltura", "emocolture"], "INF-008": ["urinocoltura"], "INF-009": ["urinocoltura", "ecografia"],
+    "INF-019": ["rx-torace", "ega", "lattati"], "INF-024": ["ecocardio"], "GERIA-015": ["glicemia"],
+    "GERIA-018": ["urinocoltura", "emocolture"], "EMAT-001": ["biopsia"], "EMAT-003": ["ngs-panel"],
+    "EMAT-007": ["ngs-panel"], "EMAT-009": ["biopsia"], "EMAT-012": ["biopsia", "ngs-panel"], "EMAT-013": ["pet-tc"],
+    "EMAT-014": ["tc"], "EMAT-016": ["ngs-panel"], "EMAT-024": ["fibrinogeno", "emocolture"],
+    "REUMA-001": ["emocromo", "ves", "pcr-pct", "rx-torace"], "REUMA-004": ["creat-urea-gfr"],
+  };
+  for (const [caseId, examIds] of Object.entries(essential)) {
+    const item = cases.find((entry) => entry.id === caseId);
+    assert.ok(item);
+    for (const examId of examIds) {
+      assert.equal(classifyExamRole(examId, examRoleRules(item)), "indicato", `${caseId} ${examId}`);
+    }
+  }
+});
+
+it("EMAT-024: omettere l'antibiotico nella sepsi con CID è letale", async () => {
+  const sepsis = cases.find((item) => item.id === "EMAT-024");
+  assert.ok(sepsis);
+  const best = optimalConduct(sepsis, formulary);
+  assert.ok((await simulateProfile(best)).finalTotal >= 28);
+  const report = best.report.replace(/Condotta:.*/, "Condotta: score ISTH, nessun emocomponente senza emorragia.");
+  const omitted = await simulateProfile({ ...best, drugs: [], report });
+  assert.ok(omitted.finalTotal < 18, `senza antibiotico → ${omitted.finalTotal}`);
 });

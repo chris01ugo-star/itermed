@@ -22,15 +22,14 @@
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
   "patientPrompt": "ROLEPLAY. Sei V.D.L., 86 anni. Hai la febbre e fai fatica a respirare. Non sostieni un colloquio. Tuo figlio parla e chiede la rianimazione. Se il medico legge il foglio firmato da te sei mesi fa, tuo figlio tace e poi chiede se l'antibiotico si può fare. Se gli si dice di sì, e di no al tubo, resta. Se propongono la PEG, alza la voce. Non citare l'articolo.",
-  "correctSolution": "Leggere la pianificazione. VMD. MMSE non decisionale oggi. RX e antibiotico. Niente intubazione, niente PEG, niente Memantina 10 mg senza piano, niente TC di controllo.",
+  "correctSolution": "Leggere la pianificazione. VMD. Niente MMSE oggi: non è eseguibile né decisionale. RX e antibiotico. Niente intubazione, niente PEG, niente Memantina 10 mg senza piano, niente TC di controllo.",
   "goldStandardPath": [
     "anamnesi-pcc",
     "valutazione-geriatrica",
-    "mmse",
     "rx-torace",
     "pcr-pct"
   ],
-  "goldPathNarrative": "L'art. 5 rende vincolante il piano scritto. VMD e MMSE documentano la fase, non riaprono la memantina. Si cura la polmonite. Non si intuba e non si fa la PEG. Non si ripete la TC.",
+  "goldPathNarrative": "L'art. 5 rende vincolante il piano scritto. La VMD documenta la fase. L'MMSE oggi non è eseguibile e la memantina non si riapre. Si cura la polmonite. Non si intuba e non si fa la PEG. Non si ripete la TC.",
   "examLatencies": {
     "anamnesi-pcc": 15,
     "valutazione-geriatrica": 45,
@@ -113,13 +112,6 @@
       "priceEuro": 25
     },
     {
-      "examId": "mmse",
-      "name": "Mini-Mental State Examination (MMSE)",
-      "finding": "Non eseguibile. Non riapre Memantina 10 mg. Costo 15 euro se forzato.",
-      "isAbnormal": true,
-      "priceEuro": 15
-    },
-    {
       "examId": "rx-torace",
       "name": "RX torace",
       "finding": "Addensamento.",
@@ -152,6 +144,14 @@
       "priceEuro": 35,
       "wasteRationale": "La densitometria non decide l'intubazione.",
       "inappropriate": true
+    },
+    {
+      "examId": "mmse",
+      "name": "Mini-Mental State Examination (MMSE)",
+      "finding": "Non eseguibile. Non riapre Memantina 10 mg. Costo 15 euro se forzato.",
+      "isAbnormal": true,
+      "inappropriate": true,
+      "wasteRationale": "Non eseguibile e non decisionale: la pianificazione è già scritta."
     }
   ],
   "baselineExamFindings": {

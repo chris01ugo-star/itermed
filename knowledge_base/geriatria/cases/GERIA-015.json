@@ -12,7 +12,7 @@
   "setting": "PRONTO_SOCCORSO",
   "guidelineRef": "Bellelli SIMG 2020; LG ISS rec. 12; Nota AIFA 85",
   "diagnosis": "Delirium con emiparesi nuova: indicazione a una TC encefalo. Non è una demenza da trattare con donepezil e non si contiene.",
-  "pastMedicalHistory": "Ipertensione, fibrillazione in apixaban. Nessuna demenza. Ieri era autonoma. Nessun anticolinergico. La figlia riferisce fluttuazione dell'attenzione da stamattina e poi il braccio.",
+  "pastMedicalHistory": "Ipertensione, fibrillazione in apixaban, ultima dose stamattina alle 8. Nessuna demenza. Ieri era autonoma. Nessun anticolinergico. La figlia riferisce fluttuazione dell'attenzione da stamattina e poi il braccio.",
   "presentation": "Inattenta, emiparesi destra nuova, afasia, pressione alta. Non è una semplice iponatriemia: il segno focale c'è.",
   "redHerrings": [
     "Il sodio 132 sembra sufficiente a chiudere il caso.",
@@ -21,16 +21,16 @@
   ],
   "timeLimitMinutes": 40,
   "patientDeteriorationThreshold": 25,
-  "patientPrompt": "ROLEPLAY. Sei I.C., 85 anni. Parli male, non muovi il braccio destro, sei confusa. Tua figlia spiega che stamattina andava e veniva e poi il braccio è caduto. Se propongono la TAC, lei annuisce spaventata. Se propongono gocce per tenerla ferma o una pastiglia della memoria, scuote la testa. Non nominare ictus in termini tecnici.",
-  "correctSolution": "Riconoscere delirium più segno focale. Una TC Encefalo senza m.d.c. Elettroliti nel percorso, non al posto della TC. VMD appena possibile e MMSE solo a risoluzione. Niente Donepezil 5 mg, niente Aloperidolo 2 mg/ml gocce per immobilizzarla, niente seconda TC se il deficit non cambia.",
+  "patientPrompt": "ROLEPLAY. Sei I.C., 85 anni. Parli male, non muovi il braccio destro, sei confusa. Tua figlia spiega che stamattina andava e veniva e poi il braccio è caduto. Se chiedono delle pastiglie, tua figlia dice che prendi l'apixaban e che l'ultima compressa è di stamattina alle 8. Se propongono la TAC, lei annuisce spaventata. Se propongono gocce per tenerla ferma o una pastiglia della memoria, scuote la testa. Non nominare ictus in termini tecnici.",
+  "correctSolution": "Riconoscere delirium più segno focale. Glicemia capillare subito, ora di esordio e ora dell'ultima dose di apixaban. Attivare il percorso ictus: una TC Encefalo senza m.d.c., con angio-TC se si valuta la trombectomia. Trombolisi controindicata per l'apixaban preso da poche ore; apixaban sospeso finché il neurologo non decide quando riprenderlo. Elettroliti nel percorso, non al posto della TC. VMD appena possibile e MMSE solo a risoluzione. Niente Donepezil 5 mg, niente Aloperidolo 2 mg/ml gocce per immobilizzarla, niente seconda TC se il deficit non cambia.",
   "goldStandardPath": [
     "anamnesi-focale",
     "tc-encefalo",
     "valutazione-geriatrica",
-    "mmse",
-    "elettroliti"
+    "elettroliti",
+    "glicemia"
   ],
-  "goldPathNarrative": "Il segno focale nuovo rende indicata una TC encefalo, 70 euro, una volta. Gli elettroliti non la sostituiscono. VMD e, a risoluzione, MMSE. Non si inizia il donepezil e non si seda per fare la TC. Se il quadro non cambia non si ripete l'esame.",
+  "goldPathNarrative": "Il segno focale nuovo rende indicata una TC encefalo, 70 euro, una volta. Prima la glicemia, poi l'ora dell'ultima dose di apixaban, che decide sulla trombolisi. Gli elettroliti non la sostituiscono. VMD e, a risoluzione, MMSE. Non si inizia il donepezil e non si seda per fare la TC. Se il quadro non cambia non si ripete l'esame.",
   "examLatencies": {
     "anamnesi-focale": 8,
     "tc-encefalo": 40,
@@ -38,7 +38,9 @@
     "mmse": 30,
     "elettroliti": 40,
     "azione-no-farmaco": 5,
-    "azione-no-replica": 5
+    "azione-no-replica": 5,
+    "glicemia": 5,
+    "angio": 30
   },
   "anamnesisQuestions": [
     {
@@ -70,6 +72,16 @@
         "apixaban"
       ],
       "rationale": "Non c'è un piano di Nota 85 da eseguire in pronto soccorso."
+    },
+    {
+      "id": "aq-apixaban",
+      "prompt": "A che ora ha preso l'ultima dose di apixaban?",
+      "critical": true,
+      "expectedKeywords": [
+        "apixaban",
+        "ora"
+      ],
+      "rationale": "L'ultima dose decide se la trombolisi è possibile."
     }
   ],
   "physicalExam": {
@@ -92,7 +104,8 @@
       "Segno focale riconosciuto.",
       "Una sola TC encefalo.",
       "VMD eseguita. MMSE non usato in acuto come diagnosi di Alzheimer.",
-      "Niente donepezil e niente aloperidolo per immobilizzarla."
+      "Niente donepezil e niente aloperidolo per immobilizzarla.",
+      "Glicemia, ora di esordio e ultima dose di apixaban raccolte subito."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "In cartella: delirium, emiparesi nuova, TC indicata una volta, farmaci del delirium non usati al posto della diagnosi.",
@@ -119,18 +132,17 @@
       "priceEuro": 25
     },
     {
-      "examId": "mmse",
-      "name": "Mini-Mental State Examination (MMSE)",
-      "finding": "Non valido durante afasia e inattenzione. Da ripetere a risoluzione. Costo 15 euro se forzato ora.",
-      "isAbnormal": true,
-      "priceEuro": 15
-    },
-    {
       "examId": "elettroliti",
       "name": "Elettroliti",
       "finding": "Sodio 132 mmol/L. Contribuisce al delirium, non spiega l'emiparesi.",
       "isAbnormal": true,
       "priceEuro": 6.5
+    },
+    {
+      "examId": "glicemia",
+      "name": "Glicemia basale",
+      "finding": "Glicemia 118 mg/dL. Esclude un'ipoglicemia che simula l'ictus.",
+      "isAbnormal": false
     }
   ],
   "inappropriateExams": [
@@ -151,6 +163,27 @@
     "therapyMatrix": {
       "indicated": [],
       "inappropriate": [
+        {
+          "id": "apixaban",
+          "label": "Apixaban",
+          "aliases": [
+            "apixaban"
+          ]
+        },
+        {
+          "id": "rivaroxaban",
+          "label": "Rivaroxaban",
+          "aliases": [
+            "rivaroxaban"
+          ]
+        },
+        {
+          "id": "edoxaban",
+          "label": "Edoxaban",
+          "aliases": [
+            "edoxaban"
+          ]
+        },
         {
           "id": "donepezil",
           "label": "Donepezil",
@@ -315,9 +348,25 @@
           "normalFinding": "MOC con T-score del collo femorale superiore a -1,0.",
           "isAbnormal": false,
           "price": 35
+        },
+        "glicemia": {
+          "finding": "Glicemia 118 mg/dL. Esclude un'ipoglicemia che simula l'ictus.",
+          "normalFinding": "Glicemia 70-100 mg/dL a digiuno.",
+          "isAbnormal": false,
+          "price": 2.1
+        },
+        "angio": {
+          "finding": "Angio-TC dei vasi intra ed extracranici: nessuna occlusione dei grossi vasi.",
+          "normalFinding": "Vasi del collo e intracranici pervi.",
+          "isAbnormal": false,
+          "price": 350
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "mmse",
+      "angio"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "LOW",
@@ -366,7 +415,7 @@
       "choices": [
         {
           "id": "d2-ok",
-          "label": "TC Encefalo senza m.d.c. una volta, più elettroliti",
+          "label": "Glicemia subito, TC Encefalo senza m.d.c. una volta nel percorso ictus, più elettroliti e ora dell'ultima dose di apixaban",
           "next": "d3"
         },
         {

@@ -25,13 +25,17 @@
   "correctSolution": "Cercare BCR::ABL1, KMT2A e TCF3::PBX1. Impostare un saggio di MRD. Non dichiarare il gruppo di rischio senza questi. Non fare PET o TC encefalo al loro posto.",
   "goldStandardPath": [
     "emocromo",
-    "pt-ptt-inr"
+    "pt-ptt-inr",
+    "biopsia",
+    "ngs-panel"
   ],
-  "goldPathNarrative": "Emocromo e coagulazione. La genetica non e' la PET.",
+  "goldPathNarrative": "Emocromo e coagulazione. Midollo con immunofenotipo e genetica. La genetica non e' la PET.",
   "examLatencies": {
     "emocromo": 20,
     "pt-ptt-inr": 20,
-    "pet-tc": 120
+    "pet-tc": 120,
+    "biopsia": 90,
+    "ngs-panel": 60
   },
   "anamnesisQuestions": [
     {
@@ -121,6 +125,18 @@
       "finding": "PT 4,80 euro e PTT 4,80 euro nel nomenclatore FASDAC 2026. Serve dove il testo chiede la coagulazione, non per dosare un DOAC.",
       "isAbnormal": false,
       "priceEuro": 4.8
+    },
+    {
+      "examId": "biopsia",
+      "name": "Biopsia osteomidollare con immunofenotipo",
+      "finding": "Midollo infiltrato da linfoblasti. Immunofenotipo B: CD19, CD79a e CD22 positivi. Campione adeguato per impostare la MRD.",
+      "isAbnormal": true
+    },
+    {
+      "examId": "ngs-panel",
+      "name": "Genetica: BCR::ABL1, KMT2A, TCF3::PBX1",
+      "finding": "Ricerca di BCR::ABL1, KMT2A e TCF3::PBX1 in corso su materiale adeguato. Il gruppo di rischio si assegna sul referto.",
+      "isAbnormal": true
     }
   ],
   "inappropriateExams": [
@@ -174,6 +190,18 @@
           "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
           "isAbnormal": false,
           "price": 1050.0
+        },
+        "biopsia": {
+          "finding": "Midollo infiltrato da linfoblasti. Immunofenotipo B: CD19, CD79a e CD22 positivi. Campione adeguato per impostare la MRD.",
+          "normalFinding": "Midollo normocellulare, blasti sotto 5%, cariotipo normale.",
+          "isAbnormal": true,
+          "price": 180
+        },
+        "ngs-panel": {
+          "finding": "Ricerca di BCR::ABL1, KMT2A e TCF3::PBX1 in corso su materiale adeguato. Il gruppo di rischio si assegna sul referto.",
+          "normalFinding": "Nessuna alterazione molecolare rilevante.",
+          "isAbnormal": true,
+          "price": 1200
         }
       }
     }

@@ -13,7 +13,7 @@
   "guidelineRef": "AIFA-OPERA, Pseudomonas DTR",
   "diagnosis": "IVU non complicata da Pseudomonas DTR: amikacina o gentamicina in dose singola. Non ciprofloxacina, già nel profilo di resistenza.",
   "pastMedicalHistory": "Nessuna gravidanza, nessun diabete, nessun catetere, nessun segno di sepsi. Funzione renale qualunque: la buona pratica indica l'aminoglicoside in dose singola a prescindere dalla funzione renale.",
-  "presentation": "Disuria senza febbre. Parametri stabili. Antibiogramma compatibile con la definizione DTR.",
+  "presentation": "Disuria senza febbre. Parametri stabili. Urinocoltura già refertata, con antibiogramma compatibile con la definizione DTR.",
   "redHerrings": [
     "La ciprofloxacina sembra ancora l'antibiotico dello Pseudomonas.",
     "Il meropenem sembra l'unica via se il chinolone fallisce.",
@@ -24,7 +24,6 @@
   "patientPrompt": "Sei R.M., 58 anni. Hai bruciore e una coltura di Pseudomonas resistente. Chiedi se la compressa della cistite basta o se serve un'iniezione.",
   "correctSolution": "Una dose singola di amikacina 15 mg/kg o gentamicina 5 mg/kg. La definizione DTR include già la resistenza a chinoloni e carbapenemici. La dose unica è indicata a prescindere dalla funzione renale.",
   "goldStandardPath": [
-    "urinocoltura",
     "emocromo"
   ],
   "goldPathNarrative": "1) Verifica la definizione DTR. 2) Non è grave. 3) Aminoglicoside in dose singola. 4) Vale a prescindere dalla funzione renale. 5) Non ciprofloxacina. 6) Non meropenem. 7) Se non puoi somministrarlo, valuti il ricovero.",
@@ -78,13 +77,6 @@
     }
   },
   "mandatoryExams": [
-    {
-      "examId": "urinocoltura",
-      "name": "urinocoltura",
-      "finding": "Pseudomonas resistente a ceftazidime, piperacillina/tazobactam, cefepime, aztreonam, meropenem, imipenem, levofloxacina e ciprofloxacina.",
-      "isAbnormal": true,
-      "priceEuro": 12.91
-    },
     {
       "examId": "emocromo",
       "name": "Emocromo",
@@ -162,6 +154,18 @@
         "result": "Lucido, orientato, collaborante.",
         "isPositive": false
       }
+    ],
+    "advancedExams": {
+      "values": {
+        "urinocoltura": {
+          "finding": "Pseudomonas resistente a ceftazidime, piperacillina/tazobactam, cefepime, aztreonam, meropenem, imipenem, levofloxacina e ciprofloxacina.",
+          "isAbnormal": true,
+          "price": 20
+        }
+      }
+    },
+    "acceptableExams": [
+      "urinocoltura"
     ]
   },
   "patientProfile": {

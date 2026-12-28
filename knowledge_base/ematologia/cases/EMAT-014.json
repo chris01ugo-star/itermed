@@ -23,12 +23,14 @@
   "patientPrompt": "Sono P. Mi hanno detto che il mio quadro non cattura il glucosio. Non fatemi l'esame da mille euro se non serve. Ho dolore alle ossa di notte. Se ti chiedono i farmaci, di' che adesso non prendi una terapia fissa.",
   "correctSolution": "Valutare la risposta con la TAC. Non con la PET. Registrare il dolore.",
   "goldStandardPath": [
-    "emocromo"
+    "emocromo",
+    "tc"
   ],
-  "goldPathNarrative": "L'emocromo non sostituisce la TAC. La PET qui e' lo spreco.",
+  "goldPathNarrative": "La TAC valuta la risposta. L'emocromo non la sostituisce. La PET qui e' lo spreco.",
   "examLatencies": {
     "emocromo": 20,
-    "pet-tc": 120
+    "pet-tc": 120,
+    "tc": 45
   },
   "anamnesisQuestions": [
     {
@@ -111,11 +113,10 @@
       "priceEuro": 4.8
     },
     {
-      "examId": "emocromo",
-      "name": "Emocromo completo con formula",
-      "finding": "DL LB N000002513, 4,80 euro. Emocromo con formula: e' il primo conteggio scritto per leucemie, linfomi, mieloma e prima di una soglia trasfusionale.",
-      "isAbnormal": true,
-      "priceEuro": 4.8
+      "examId": "tc",
+      "name": "TC di torace, addome e pelvi",
+      "finding": "TC di torace, addome e pelvi: linfonodi ridotti rispetto al basale, nessuna nuova sede. Nessuna lesione ossea aggressiva nei segmenti inclusi.",
+      "isAbnormal": true
     }
   ],
   "inappropriateExams": [
@@ -174,7 +175,7 @@
       "temperature": 36.6,
       "respiratoryRate": 16
     },
-    "examBudgetEuro": 80,
+    "examBudgetEuro": 130,
     "clinicalSigns": {},
     "semeiotics": {},
     "advancedExams": {
@@ -188,6 +189,12 @@
           "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
           "isAbnormal": false,
           "price": 1050.0
+        },
+        "tc": {
+          "finding": "TC di torace, addome e pelvi: linfonodi ridotti rispetto al basale, nessuna nuova sede. Nessuna lesione ossea aggressiva nei segmenti inclusi.",
+          "normalFinding": "Nessuna adenopatia patologica.",
+          "isAbnormal": true,
+          "price": 120
         }
       }
     }

@@ -24,7 +24,6 @@
   "patientPrompt": "Sei D.C., 40 anni. Hai tosse e febbre. La radiografia mostra un'ombra. Chiedi se puoi curarti a casa e con quale compressa.",
   "correctSolution": "Amoxicillina 1 g ogni 8 ore per 5-7 giorni più claritromicina 500 mg ogni 12 ore, oppure azitromicina o doxiciclina. Non un fluorochinolone se non c'è allergia ai beta-lattamici. Se è legionella, sospendi il beta-lattamico e allunghi a 10-14 giorni.",
   "goldStandardPath": [
-    "rx-torace",
     "emocromo"
   ],
   "goldPathNarrative": "1) CAP e non virosi. 2) CURB basso, a casa. 3) Amoxicillina più macrolide. 4) Non il chinolone di apertura. 5) Legionella: stop al beta-lattamico. 6) Macrolide cauto se c'è il cuore. 7) Non meropenem.",
@@ -78,13 +77,6 @@
     }
   },
   "mandatoryExams": [
-    {
-      "examId": "rx-torace",
-      "name": "rx-torace",
-      "finding": "Radiografia: infiltrato compatibile con polmonite comunitaria. CURB-65 basso.",
-      "isAbnormal": true,
-      "priceEuro": 0
-    },
     {
       "examId": "emocromo",
       "name": "Emocromo",
@@ -191,6 +183,18 @@
         "result": "Lucido, orientato, collaborante.",
         "isPositive": false
       }
+    ],
+    "advancedExams": {
+      "values": {
+        "rx-torace": {
+          "finding": "Radiografia: infiltrato compatibile con polmonite comunitaria. CURB-65 basso.",
+          "isAbnormal": true,
+          "price": 25
+        }
+      }
+    },
+    "acceptableExams": [
+      "rx-torace"
     ]
   },
   "patientProfile": {

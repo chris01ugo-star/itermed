@@ -25,13 +25,16 @@
   "correctSolution": "Dimostrare BCR::ABL1 con citogenetica o FISH o RT-PCR, morfologia e cariotipo sul midollo. Poi imatinib 400 mg al giorno, non l'associazione di routine con interferone, non la PET.",
   "goldStandardPath": [
     "emocromo",
-    "pt-ptt-inr"
+    "pt-ptt-inr",
+    "biopsia"
   ],
-  "goldPathNarrative": "Emocromo e coagulazione di inquadramento. La diagnosi e' la fusione, non la PET. La dose scritta dell'imatinib e' 400 mg al giorno.",
+  "goldPathNarrative": "Emocromo e coagulazione di inquadramento. La diagnosi e' la fusione, cercata sul midollo con cariotipo e FISH, non la PET. La dose scritta dell'imatinib e' 400 mg al giorno.",
   "examLatencies": {
     "emocromo": 20,
     "pt-ptt-inr": 20,
-    "pet-tc": 120
+    "pet-tc": 120,
+    "biopsia": 90,
+    "ngs-panel": 60
   },
   "anamnesisQuestions": [
     {
@@ -123,6 +126,12 @@
       "finding": "PT 4,80 euro e PTT 4,80 euro nel nomenclatore FASDAC 2026. Serve dove il testo chiede la coagulazione, non per dosare un DOAC.",
       "isAbnormal": false,
       "priceEuro": 4.8
+    },
+    {
+      "examId": "biopsia",
+      "name": "Biopsia osteomidollare con cariotipo e FISH",
+      "finding": "Midollo ipercellulare a prevalenza granulocitaria, blasti 3%. Cariotipo con t(9;22), FISH positiva per BCR::ABL1: fase cronica.",
+      "isAbnormal": true
     }
   ],
   "inappropriateExams": [
@@ -170,9 +179,24 @@
           "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
           "isAbnormal": false,
           "price": 1050.0
+        },
+        "biopsia": {
+          "finding": "Midollo ipercellulare a prevalenza granulocitaria, blasti 3%. Cariotipo con t(9;22), FISH positiva per BCR::ABL1: fase cronica.",
+          "normalFinding": "Midollo normocellulare, blasti sotto 5%, cariotipo normale.",
+          "isAbnormal": true,
+          "price": 180
+        },
+        "ngs-panel": {
+          "finding": "Trascritto BCR::ABL1 tipico rilevato. Nessuna mutazione del dominio chinasico: all'esordio in fase cronica la ricerca di mutazioni non era necessaria.",
+          "normalFinding": "Nessuna alterazione molecolare rilevante.",
+          "isAbnormal": true,
+          "price": 1200
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "ngs-panel"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

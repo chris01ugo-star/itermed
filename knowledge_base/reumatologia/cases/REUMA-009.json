@@ -360,9 +360,18 @@
           "normalFinding": "Risonanza senza sinovite, edema midollare né lesioni acute.",
           "isAbnormal": false,
           "price": 220
+        },
+        "ena": {
+          "finding": "Anti-RNA polimerasi III positivi, anti-Scl-70 e anti-centromero assenti. Pressione e rene da seguire con attenzione.",
+          "normalFinding": "Pannello ENA negativo.",
+          "isAbnormal": true,
+          "price": 25
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "ena"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

@@ -24,8 +24,7 @@
   "patientPrompt": "Sei M.L., 32 anni. Dici bruciore e urgenza da due giorni, niente perdite, niente febbre. Se ti propongono un antibiotico lungo o un chinolone, chiedi perché non basta la cura breve.",
   "correctSolution": "Due sintomi tipici, niente perdite vaginali: nitrofurantoina 100 mg ogni 6 ore per 5 giorni, senza urinocoltura e senza fluorochinoloni. Niente alcalinizzanti insieme alla nitrofurantoina.",
   "goldStandardPath": [
-    "stick-urine",
-    "emocromo"
+    "stick-urine"
   ],
   "goldPathNarrative": "1) Cistite non complicata. 2) Niente urinocoltura al primo episodio tipico. 3) Nitrofurantoina 5 giorni. 4) Niente chinolone. 5) Niente alcalinizzanti. 6) Coltura solo se non migliora. 7) Fosfomicina o cotrimossazolo solo se non può prendere la nitrofurantoina.",
   "examLatencies": {
@@ -84,13 +83,6 @@
       "finding": "Stick urine: esterasi leucocitaria positiva, nitriti positivi. Non è richiesta l'urinocoltura al primo episodio tipico.",
       "isAbnormal": true,
       "priceEuro": 12.91
-    },
-    {
-      "examId": "emocromo",
-      "name": "Emocromo",
-      "finding": "Hb 13,4 g/dL, leucociti 8.100/mmc, piastrine 240.000/mmc. Nessun segno di infezione sistemica.",
-      "isAbnormal": false,
-      "priceEuro": 4.8
     }
   ],
   "inappropriateExams": [
@@ -178,6 +170,18 @@
         "result": "Lucido, orientato, collaborante.",
         "isPositive": false
       }
+    ],
+    "advancedExams": {
+      "values": {
+        "emocromo": {
+          "finding": "Hb 13,4 g/dL, leucociti 8.100/mmc, piastrine 240.000/mmc. Nessun segno di infezione sistemica.",
+          "isAbnormal": false,
+          "price": 4.8
+        }
+      }
+    },
+    "acceptableExams": [
+      "emocromo"
     ]
   },
   "patientProfile": {

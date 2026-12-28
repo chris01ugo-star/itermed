@@ -30,7 +30,8 @@
   "goldPathNarrative": "1) Coltura prima dell'empirico. 2) Niente chinolone nell'anziano. 3) Cefalosporina di seconda o terza generazione. 4) Due settimane, poi antibiogramma. 5) Valutare la prostatite. 6) Indagini sul tratto urinario. 7) Niente meropenem.",
   "examLatencies": {
     "urinocoltura": 20,
-    "emocromo": 15
+    "emocromo": 15,
+    "ecografia": 25
   },
   "anamnesisQuestions": [
     {
@@ -175,6 +176,19 @@
         "result": "Lucido, orientato, collaborante.",
         "isPositive": false
       }
+    ],
+    "advancedExams": {
+      "values": {
+        "ecografia": {
+          "finding": "Reni senza idronefrosi né calcoli. Prostata aumentata di volume, residuo dopo minzione 70 ml.",
+          "normalFinding": "Reni e vie escretrici nella norma, vescica regolare.",
+          "isAbnormal": true,
+          "price": 55
+        }
+      }
+    },
+    "acceptableExams": [
+      "ecografia"
     ]
   },
   "patientProfile": {

@@ -11,29 +11,36 @@
   "matrixDifficulty": "ADVANCED",
   "setting": "REPARTO",
   "guidelineRef": "LG9 CID; SIMTI",
-  "diagnosis": "Si calcola lo score ISTH. Non si trasfondono piastrine, plasma o crioprecipitato finche' non c'e' emorragia. Il D-dimero entra nello score, non e' da solo una trasfusione.",
+  "diagnosis": "La sepsi e' la causa della CID: antibiotico empirico endovena ad ampio spettro subito, emocolture prima della dose e ricerca della fonte. Si calcola lo score ISTH. Non si trasfondono piastrine, plasma o crioprecipitato finche' non c'e' emorragia. Il D-dimero entra nello score, non e' da solo una trasfusione.",
   "pastMedicalHistory": "Donna di 64 anni, sepsi, piastrine 35.000, PT allungato, D-dimero alto, fibrinogeno basso, niente sanguinamento.",
   "presentation": "Propongono plasma e piastrine stanotte per i numeri, e una PET per la sepsi.",
   "redHerrings": [
     "Supporto senza emorragia.",
     "Trasfusione sul solo D-dimero.",
-    "PET al posto dello score."
+    "PET al posto dello score.",
+    "Discutere di plasma e lasciare la sepsi senza antibiotico."
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
   "patientPrompt": "Sono N. Non sanguino. Non datemi plasma solo perche' i numeri sono brutti. Se ti chiedono i farmaci, di' che non prendi medicine di solito.",
-  "correctSolution": "Score ISTH. Nessun supporto in assenza di emorragia. Se compare un'emorragia importante, allora supporto, e per le piastrine SIMTI indica un ordine di grandezza intorno a 50.000.",
+  "correctSolution": "Curare la causa: emocolture, poi antibiotico empirico endovena ad ampio spettro entro un'ora, e ricerca della fonte. Score ISTH con piastrine, PT, fibrinogeno e D-dimero. Nessun supporto in assenza di emorragia. Se compare un'emorragia importante, allora supporto, e per le piastrine SIMTI indica un ordine di grandezza intorno a 50.000.",
   "goldStandardPath": [
     "emocromo",
     "pt-ptt-inr",
-    "ddimero"
+    "ddimero",
+    "fibrinogeno",
+    "emocolture"
   ],
-  "goldPathNarrative": "Emocromo, PT e D-dimero servono allo score, non a trasfondere da soli.",
+  "goldPathNarrative": "Emocolture e antibiotico empirico ad ampio spettro entro un'ora: la CID si ferma curando la sepsi. Emocromo, PT, fibrinogeno e D-dimero servono allo score, non a trasfondere da soli.",
   "examLatencies": {
     "emocromo": 20,
     "pt-ptt-inr": 20,
     "ddimero": 20,
-    "pet-tc": 120
+    "pet-tc": 120,
+    "fibrinogeno": 20,
+    "emocolture": 60,
+    "lattati": 10,
+    "urinocoltura": 60
   },
   "anamnesisQuestions": [
     {
@@ -55,6 +62,16 @@
         "score"
       ],
       "rationale": "Score ISTH."
+    },
+    {
+      "id": "q3",
+      "prompt": "Da dove parte l'infezione, e ha gia' ricevuto un antibiotico?",
+      "critical": true,
+      "expectedKeywords": [
+        "infezione",
+        "antibiotico"
+      ],
+      "rationale": "La CID si ferma curando la causa."
     }
   ],
   "physicalExam": {
@@ -96,14 +113,16 @@
     "appropriatenessIndicators": [
       "Niente supporto senza emorragia.",
       "ISTH per la diagnosi.",
-      "Con emorragia importante, piastrine intorno a 50.000."
+      "Con emorragia importante, piastrine intorno a 50.000.",
+      "Emocolture e antibiotico empirico ad ampio spettro entro un'ora."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "LG9 grado di suggerimento sul supporto e SIMTI sulla conta in corso di emorragia.",
       "legalCriteria": [
         "Niente supporto senza emorragia.",
         "ISTH per la diagnosi.",
-        "Con emorragia importante, piastrine intorno a 50.000."
+        "Con emorragia importante, piastrine intorno a 50.000.",
+        "Emocolture e antibiotico empirico ad ampio spettro entro un'ora."
       ]
     }
   },
@@ -128,6 +147,18 @@
       "finding": "DL LB N000003215 D-dimero 14,40 euro. Entra nello score ISTH della CID, non nella stadiazione di un linfoma.",
       "isAbnormal": true,
       "priceEuro": 14.4
+    },
+    {
+      "examId": "fibrinogeno",
+      "name": "Fibrinogeno",
+      "finding": "Fibrinogeno 85 mg/dL. Ridotto: entra nello score ISTH.",
+      "isAbnormal": true
+    },
+    {
+      "examId": "emocolture",
+      "name": "Emocoltura (da due o più siti)",
+      "finding": "Due emocolture prelevate prima dell'antibiotico, incubazione in corso.",
+      "isAbnormal": false
     }
   ],
   "inappropriateExams": [
@@ -142,33 +173,65 @@
     }
   ],
   "baselineExamFindings": {
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "terapia antibiotica",
+          "antibiotic",
+          "antimicrob",
+          "ceftriaxone",
+          "cefotaxim",
+          "ceftazidim",
+          "cefepime",
+          "piperacillina",
+          "tazobactam",
+          "meropenem",
+          "imipenem",
+          "ertapenem",
+          "vancomicina",
+          "linezolid",
+          "amoxicillina",
+          "levofloxacina",
+          "ciprofloxacina",
+          "gentamicina",
+          "amikacina",
+          "aztreonam"
+        ]
+      ]
+    },
     "allergies": [
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Antibiotico empirico endovena ad ampio spettro",
+          "anyOf": [
+            {
+              "id": "piperacillina-tazobactam",
+              "label": "Piperacillina/Tazobactam",
+              "aliases": [
+                "piperacillina/tazobactam"
+              ]
+            },
+            {
+              "id": "meropenem",
+              "label": "Meropenem",
+              "aliases": [
+                "meropenem"
+              ]
+            },
+            {
+              "id": "ceftriaxone",
+              "label": "Ceftriaxone",
+              "aliases": [
+                "ceftriaxone"
+              ]
+            }
+          ]
+        }
+      ],
       "optional": [
-        {
-          "id": "piperacillina-tazobactam",
-          "label": "Piperacillina/Tazobactam",
-          "aliases": [
-            "piperacillina/tazobactam"
-          ]
-        },
-        {
-          "id": "meropenem",
-          "label": "Meropenem",
-          "aliases": [
-            "meropenem"
-          ]
-        },
-        {
-          "id": "ceftriaxone",
-          "label": "Ceftriaxone",
-          "aliases": [
-            "ceftriaxone"
-          ]
-        },
         {
           "id": "vancomicina",
           "label": "Vancomicina",
@@ -278,7 +341,7 @@
       "temperature": 38.2,
       "respiratoryRate": 20
     },
-    "examBudgetEuro": 80,
+    "examBudgetEuro": 100,
     "clinicalSigns": {},
     "semeiotics": {},
     "advancedExams": {
@@ -302,9 +365,37 @@
           "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
           "isAbnormal": false,
           "price": 1050.0
+        },
+        "fibrinogeno": {
+          "finding": "Fibrinogeno 85 mg/dL. Ridotto: entra nello score ISTH.",
+          "normalFinding": "Fibrinogeno 200-400 mg/dL.",
+          "isAbnormal": true,
+          "price": 6.5
+        },
+        "emocolture": {
+          "finding": "Due emocolture prelevate prima dell'antibiotico, incubazione in corso.",
+          "normalFinding": "Nessuna crescita.",
+          "isAbnormal": false,
+          "price": 45
+        },
+        "lattati": {
+          "finding": "Lattati 2,4 mmol/L.",
+          "normalFinding": "Lattati 0,5-2,2 mmol/L.",
+          "isAbnormal": true,
+          "price": 5
+        },
+        "urinocoltura": {
+          "finding": "Prelevata prima dell'antibiotico, in corso.",
+          "normalFinding": "Urinocoltura sterile o sotto 10.000 UFC/ml.",
+          "isAbnormal": false,
+          "price": 20
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "lattati",
+      "urinocoltura"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",
@@ -322,19 +413,19 @@
       "id": "d1",
       "type": "decision",
       "phase": "diagnostica",
-      "title": "Score ISTH",
-      "prompt": "Il sospetto si conferma con lo score, non a occhio.",
+      "title": "Curare la sepsi e calcolare lo score",
+      "prompt": "Sepsi con sospetta CID. Il sospetto si conferma con lo score ISTH, ma la causa si cura subito.",
       "cost": 0,
       "score": 12,
       "choices": [
         {
           "id": "ok",
-          "label": "Calcolarlo",
+          "label": "Emocolture, antibiotico empirico ad ampio spettro e score ISTH",
           "next": "d2"
         },
         {
           "id": "bad",
-          "label": "Trasfondere senza score",
+          "label": "Trasfondere senza score e rimandare l'antibiotico",
           "next": "res-1"
         }
       ]
@@ -343,8 +434,8 @@
       "id": "res-1",
       "type": "resolution",
       "phase": "diagnostica",
-      "title": "Diagnosi non fatta",
-      "prompt": "LG9 suggerisce lo score ISTH.",
+      "title": "Causa non curata",
+      "prompt": "Senza antibiotico la sepsi continua ad alimentare la CID. LG9 suggerisce lo score ISTH per la diagnosi.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",

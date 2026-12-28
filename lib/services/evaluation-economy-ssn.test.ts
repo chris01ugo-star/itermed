@@ -180,3 +180,55 @@ describe("computeEconomySsnScore invasive procedures", () => {
     assert.equal(result.score, 100);
   });
 });
+
+describe("computeEconomySsnScore very high cost diagnostics", () => {
+  const pet: CaseExamDefinition = {
+    examId: "pet-tc",
+    name: "PET-TC",
+    level: "II",
+    mandatory: true,
+    finding: "Linfonodi captanti",
+    priceEuro: 950,
+  };
+  const ecgOrder = { id: "ecg", name: "ECG", cost: 80 };
+  const petOrder = { id: "pet-tc", name: "PET-TC", cost: 950 };
+  const common = { budgetEuro: 80, mandatoryExams: [ecg], goldStandardPath: ["ecg"], inappropriateExams: [] };
+
+  it("keeps an indicated PET visible but out of the balance, performed or omitted", () => {
+    const params = { ...common, mandatoryExams: [ecg, pet], goldStandardPath: ["ecg", "pet-tc"] };
+    const done = computeEconomySsnScore({ ...params, totalCostEuro: 1030, orderedExams: [ecgOrder, petOrder] });
+    const omitted = computeEconomySsnScore({ ...params, totalCostEuro: 80, orderedExams: [ecgOrder] });
+    for (const result of [done, omitted]) {
+      assert.equal(result.score, 100);
+      assert.equal(result.actualSpendEuro, 80);
+      assert.equal(result.idealSpendEuro, 80);
+    }
+    assert.equal(done.excludedProcedureEuro, 950);
+    assert.ok(done.motivations.some((item) => item.id === "eco_procedures_excluded" && item.text.includes("950.00")));
+  });
+
+  it("still counts an unwarranted PET as waste", () => {
+    const result = computeEconomySsnScore({
+      ...common,
+      inappropriateExams: [{ ...pet, mandatory: false }],
+      totalCostEuro: 1030,
+      orderedExams: [ecgOrder, petOrder],
+    });
+    assert.equal(result.excludedProcedureEuro, 0);
+    assert.equal(result.wasteEuro, 950);
+    assert.ok(result.score < 20);
+  });
+
+  it("leaves a CT angiography below the threshold in the balance", () => {
+    const result = computeEconomySsnScore({
+      ...common,
+      budgetEuro: 430,
+      mandatoryExams: [ecg, { ...pet, examId: "angio-tc", name: "Angio-TC", priceEuro: 350 }],
+      goldStandardPath: ["ecg", "angio-tc"],
+      totalCostEuro: 430,
+      orderedExams: [ecgOrder, { id: "angio", name: "Angio-TC", cost: 350 }],
+    });
+    assert.equal(result.excludedProcedureEuro, 0);
+    assert.equal(result.idealSpendEuro, 430);
+  });
+});

@@ -24,7 +24,6 @@
   "patientPrompt": "Sei G.N., 68 anni. Stai bene, non bruci e non hai febbre. Se ti dicono che nelle urine c'è un batterio, chiedi se devi prendere una compressa pur stando bene.",
   "correctSolution": "Non tratti. Diabete, catetere e MDR asintomatico non sono indicazioni. Non dai l'antibiotico al cambio del catetere. La sola piuria non indica la coltura.",
   "goldStandardPath": [
-    "urinocoltura",
     "emocromo"
   ],
   "goldPathNarrative": "1) Batteriuria asintomatica. 2) Il diabete non basta. 3) Il catetere non basta. 4) Il germe MDR senza sintomi non si tratta. 5) Niente antibiotico al cambio. 6) La piuria non indica la coltura. 7) Si tratta solo prima di procedure sulla mucosa, chirurgia urinaria, nefrostomia o stent, e in gravidanza.",
@@ -79,13 +78,6 @@
   },
   "mandatoryExams": [
     {
-      "examId": "urinocoltura",
-      "name": "urinocoltura",
-      "finding": "Urinocoltura: E. coli oltre 100.000 UFC/ml, senza sintomi. Batteriuria asintomatica.",
-      "isAbnormal": true,
-      "priceEuro": 12.91
-    },
-    {
       "examId": "emocromo",
       "name": "Emocromo",
       "finding": "Hb 13,1 g/dL, leucociti 6.800/mmc, piastrine 230.000/mmc. Batteriuria senza flogosi sistemica.",
@@ -102,6 +94,14 @@
       "inappropriate": true,
       "priceEuro": 12.91,
       "wasteRationale": "Trattare la batteriuria asintomatica seleziona resistenze."
+    },
+    {
+      "examId": "urinocoltura",
+      "name": "urinocoltura",
+      "finding": "Urinocoltura: E. coli oltre 100.000 UFC/ml, senza sintomi. Batteriuria asintomatica.",
+      "isAbnormal": true,
+      "inappropriate": true,
+      "wasteRationale": "È già refertata e il paziente non ha sintomi: la sola piuria non indica la coltura."
     }
   ],
   "baselineExamFindings": {
@@ -183,7 +183,16 @@
         "result": "Lucido, orientato, collaborante.",
         "isPositive": false
       }
-    ]
+    ],
+    "advancedExams": {
+      "values": {
+        "urinocoltura": {
+          "finding": "Urinocoltura: E. coli oltre 100.000 UFC/ml, senza sintomi. Batteriuria asintomatica.",
+          "isAbnormal": true,
+          "price": 20
+        }
+      }
+    }
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

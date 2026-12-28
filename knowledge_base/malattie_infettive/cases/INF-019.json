@@ -11,7 +11,7 @@
   "matrixDifficulty": "ADVANCED",
   "setting": "PRONTO_SOCCORSO",
   "guidelineRef": "Indicazioni operative, CAP severa",
-  "diagnosis": "CAP severa: piperacillina/tazobactam più macrolide più linezolid o vancomicina, per 7-10 giorni. Valutare idrocortisone 200 mg al giorno per 4-7 giorni. Niente meropenem senza ESBL.",
+  "diagnosis": "CAP severa con shock settico e insufficienza respiratoria. Ossigeno, cristalloidi e noradrenalina subito. Piperacillina/tazobactam più macrolide più linezolid o vancomicina, per 7-10 giorni. Valutare idrocortisone 200 mg al giorno per 4-7 giorni. Niente meropenem senza ESBL.",
   "pastMedicalHistory": "BPCO. Nessuna ESBL nota. Non è la stagione influenzale. Nessuna allergia.",
   "presentation": "S.R., 66 anni, in pronto soccorso, è molto affannato, ha febbre e risponde a fatica. Sta così da stamattina.",
   "redHerrings": [
@@ -22,15 +22,23 @@
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
   "patientPrompt": "Sei S.R., 66 anni, molto affannato, con dispnea e febbre. Rispondi a fatica. Se ti chiedono da quanto sei così, dici da stamattina.",
-  "correctSolution": "Piperacillina/tazobactam 4,5 g quattro volte al giorno più azitromicina o claritromicina più linezolid o vancomicina, per 7-10 giorni. Valuti idrocortisone 200 mg al giorno per i primi 4-7 giorni. Il meropenem solo con ESBL.",
+  "correctSolution": "Shock settico con SpO2 88%: stabilizzare subito. Ossigeno con obiettivo 88-92% per la BPCO, fino agli alti flussi o alla ventilazione se non basta. Emogas e lattati. Cristalloidi 30 ml/kg entro 3 ore, ripetendo i lattati. Noradrenalina con obiettivo di pressione media 65 mmHg se la pressione non risale. Emocolture e antibiotico entro un'ora, terapia intensiva. Schema: piperacillina/tazobactam 4,5 g quattro volte al giorno più azitromicina o claritromicina più linezolid o vancomicina, per 7-10 giorni. Valuti idrocortisone 200 mg al giorno per i primi 4-7 giorni. Il meropenem solo con ESBL.",
   "goldStandardPath": [
     "emocolture",
-    "emocromo"
+    "emocromo",
+    "rx-torace",
+    "ega",
+    "lattati",
+    "vie-aeree"
   ],
-  "goldPathNarrative": "1) CAP severa. 2) Piperacillina/tazobactam, macrolide, linezolid o vancomicina. 3) Idrocortisone da valutare. 4) Niente meropenem. 5) Durata 7-10 giorni. 6) Test molecolari per escalation. 7) Procalcitonina per sospendere, non per decidere l'inizio.",
+  "goldPathNarrative": "1) CAP severa con shock settico. 2) Subito ossigeno, emogas, lattati, cristalloidi 30 ml/kg e noradrenalina per una pressione media di almeno 65 mmHg. 3) Emocolture e radiografia senza ritardare la dose. 4) Piperacillina/tazobactam, macrolide, linezolid o vancomicina entro un'ora. 5) Idrocortisone da valutare. 6) Niente meropenem. 7) Durata 7-10 giorni. 8) Test molecolari per escalation. 9) Procalcitonina per sospendere, non per decidere l'inizio.",
   "examLatencies": {
     "emocolture": 20,
-    "emocromo": 15
+    "emocromo": 15,
+    "rx-torace": 20,
+    "ega": 10,
+    "lattati": 10,
+    "vie-aeree": 3
   },
   "anamnesisQuestions": [
     {
@@ -67,13 +75,15 @@
   "auditMetrics": {
     "appropriatenessIndicators": [
       "Il farmaco di prima scelta è quello nominato dal documento, non un carbapenemico di apertura.",
-      "L'esame si chiede solo se il documento lo indica per quel quadro."
+      "L'esame si chiede solo se il documento lo indica per quel quadro.",
+      "Ossigeno, cristalloidi, vasopressore e lattati nella prima ora dello shock settico."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Il percorso segue Indicazioni operative, CAP severa. Lo scostamento è la scelta contraria alla raccomandazione citata nel nodo.",
       "legalCriteria": [
         "Documentare la regola del testo usata per la scelta.",
-        "Non allargare lo spettro senza il fattore di rischio scritto nel documento."
+        "Non allargare lo spettro senza il fattore di rischio scritto nel documento.",
+        "Registrare gli orari di ossigeno, liquidi, vasopressore e prima dose di antibiotico."
       ]
     }
   },
@@ -91,6 +101,30 @@
       "finding": "Hb 13,3 g/dL, leucociti 18.700/mmc, piastrine 150.000/mmc. Leucocitosi marcata.",
       "isAbnormal": true,
       "priceEuro": 4.8
+    },
+    {
+      "examId": "rx-torace",
+      "name": "RX Torace (2 proiezioni)",
+      "finding": "Addensamenti lobari multipli, base destra e lobo superiore sinistro. Nessuno pneumotorace.",
+      "isAbnormal": true
+    },
+    {
+      "examId": "ega",
+      "name": "Emogasanalisi arteriosa (EGA)",
+      "finding": "In aria: pH 7,29, PaO2 51 mmHg, PaCO2 38 mmHg, HCO3 18 mmol/L. Ipossiemia grave e acidosi metabolica, nessuna ipercapnia.",
+      "isAbnormal": true
+    },
+    {
+      "examId": "lattati",
+      "name": "Acido lattico (Lattati)",
+      "finding": "Lattati 4,6 mmol/L. Ipoperfusione tissutale.",
+      "isAbnormal": true
+    },
+    {
+      "examId": "vie-aeree",
+      "name": "Ossigeno e supporto respiratorio",
+      "finding": "Ossigeno ad alti flussi: SpO2 91%. Ventilazione meccanica pronta se non migliora.",
+      "isAbnormal": true
     }
   ],
   "inappropriateExams": [
@@ -145,30 +179,40 @@
               ]
             }
           ]
+        },
+        {
+          "label": "Cristalloidi",
+          "anyOf": [
+            {
+              "id": "ringer-lattato",
+              "label": "Ringer lattato",
+              "aliases": [
+                "ringer lattato"
+              ]
+            },
+            {
+              "id": "sodio-cloruro-0-9",
+              "label": "Sodio cloruro 0,9%",
+              "aliases": [
+                "sodio cloruro 0,9%"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Vasopressore",
+          "anyOf": [
+            {
+              "id": "noradrenalina",
+              "label": "Noradrenalina",
+              "aliases": [
+                "noradrenalina"
+              ]
+            }
+          ]
         }
       ],
       "optional": [
-        {
-          "id": "ringer-lattato",
-          "label": "Ringer lattato",
-          "aliases": [
-            "ringer lattato"
-          ]
-        },
-        {
-          "id": "sodio-cloruro-0-9",
-          "label": "Sodio cloruro 0,9%",
-          "aliases": [
-            "sodio cloruro 0,9%"
-          ]
-        },
-        {
-          "id": "noradrenalina",
-          "label": "Noradrenalina",
-          "aliases": [
-            "noradrenalina"
-          ]
-        },
         {
           "id": "paracetamolo",
           "label": "Paracetamolo",
@@ -302,7 +346,7 @@
       "temperature": 39,
       "respiratoryRate": 32
     },
-    "examBudgetEuro": 90,
+    "examBudgetEuro": 140,
     "demographics": {
       "age": 66,
       "sex": "M",
@@ -322,7 +366,29 @@
         "result": "Lucido, orientato, collaborante.",
         "isPositive": false
       }
-    ]
+    ],
+    "advancedExams": {
+      "values": {
+        "rx-torace": {
+          "finding": "Addensamenti lobari multipli, base destra e lobo superiore sinistro. Nessuno pneumotorace.",
+          "normalFinding": "Campi polmonari senza addensamenti, seni liberi.",
+          "isAbnormal": true,
+          "price": 25
+        },
+        "ega": {
+          "finding": "In aria: pH 7,29, PaO2 51 mmHg, PaCO2 38 mmHg, HCO3 18 mmol/L. Ipossiemia grave e acidosi metabolica, nessuna ipercapnia.",
+          "normalFinding": "pH 7,35-7,45, PaO2 80-100 mmHg, PaCO2 35-45 mmHg.",
+          "isAbnormal": true,
+          "price": 10
+        },
+        "lattati": {
+          "finding": "Lattati 4,6 mmol/L. Ipoperfusione tissutale.",
+          "normalFinding": "Lattati 0,5-2,2 mmol/L.",
+          "isAbnormal": true,
+          "price": 5
+        }
+      }
+    }
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",
@@ -340,19 +406,19 @@
       "id": "d1",
       "type": "decision",
       "phase": "terapia",
-      "title": "Schema",
-      "prompt": "Qual è la combinazione della CAP severa?",
+      "title": "Prima ora e schema",
+      "prompt": "PA 88/54, SpO2 88%, FR 32. Cosa fai nella prima ora, e con quale combinazione antibiotica?",
       "cost": 0,
       "score": 14,
       "choices": [
         {
           "id": "d1-ok",
-          "label": "Piperacillina/tazobactam 4,5 g quattro volte al giorno più azitromicina o claritromicina più linezolid o vancomicina",
+          "label": "Ossigeno, cristalloidi e noradrenalina se la pressione non risale; poi piperacillina/tazobactam 4,5 g quattro volte al giorno più azitromicina o claritromicina più linezolid o vancomicina",
           "next": "d2"
         },
         {
           "id": "d1-w",
-          "label": "Solo amoxicillina, lo schema ambulatoriale",
+          "label": "Solo amoxicillina, lo schema ambulatoriale, e rivaluti la pressione domani",
           "next": "res-leg-1"
         }
       ]
@@ -487,7 +553,7 @@
       "id": "res-ok",
       "type": "resolution",
       "title": "CAP severa secondo la tabella",
-      "prompt": "Piperacillina/tazobactam, macrolide e anti-MRSA, idrocortisone valutato, niente meropenem.",
+      "prompt": "Ossigeno, cristalloidi e noradrenalina nella prima ora. Piperacillina/tazobactam, macrolide e anti-MRSA, idrocortisone valutato, niente meropenem.",
       "cost": 0,
       "score": 100,
       "outcome": "positive"

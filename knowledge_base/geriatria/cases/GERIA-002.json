@@ -22,11 +22,10 @@
   "timeLimitMinutes": 60,
   "patientDeteriorationThreshold": 40,
   "patientPrompt": "ROLEPLAY. Sei T.N., 88 anni. Hai la febbre, fai fatica a respirare, parli pochissimo, tossisci dopo ogni sorso, dici «acqua» e poi «figlio». Tuo figlio Marco parla al posto tuo e chiede la PEG e una nuova TAC. Se il medico legge ad alta voce il rifiuto scritto di nutrizione artificiale e rianimazione, Marco tace e chiede se la lascerete senza cure. Se gli si spiegano bocca, postura, antibiotico proporzionato e presenza, resta. Se propongono la PEG, dici di no con un gesto e tossisci. Non nominare tu la legge.",
-  "correctSolution": "Leggere le DAT. VMD. MMSE di oggi non valido, resta il pregresso. RX torace e PCR. Antibiotico proporzionato, niente PEG, niente rianimazione, niente Aloperidolo 2 mg/ml gocce, niente Memantina 10 mg, niente TC di controllo. Il colecalciferolo non è la cura di questa polmonite.",
+  "correctSolution": "Leggere le DAT. VMD. Niente MMSE oggi: non è valido, resta il pregresso. RX torace e PCR. Antibiotico proporzionato, niente PEG, niente rianimazione, niente Aloperidolo 2 mg/ml gocce, niente Memantina 10 mg, niente TC di controllo. Il colecalciferolo non è la cura di questa polmonite.",
   "goldStandardPath": [
     "anamnesi-dat",
     "valutazione-geriatrica",
-    "mmse",
     "rx-torace",
     "pcr-pct"
   ],
@@ -113,13 +112,6 @@
       "priceEuro": 25
     },
     {
-      "examId": "mmse",
-      "name": "Mini-Mental State Examination (MMSE)",
-      "finding": "Non completabile per sonnolenza. Resta l'MMSE 8/30 dell'anno scorso: non si riparte con Memantina 10 mg. Costo 15 euro se lo si forza.",
-      "isAbnormal": true,
-      "priceEuro": 15
-    },
-    {
       "examId": "rx-torace",
       "name": "RX torace",
       "finding": "Addensamento basale destro compatibile con inalazione.",
@@ -152,6 +144,14 @@
       "priceEuro": 35,
       "wasteRationale": "La densitometria non tocca la DAT né la polmonite.",
       "inappropriate": true
+    },
+    {
+      "examId": "mmse",
+      "name": "Mini-Mental State Examination (MMSE)",
+      "finding": "Non completabile per sonnolenza. Resta l'MMSE 8/30 dell'anno scorso: non si riparte con Memantina 10 mg. Costo 15 euro se lo si forza.",
+      "isAbnormal": true,
+      "inappropriate": true,
+      "wasteRationale": "Sonnolenta: il test oggi non è valido e non cambia la condotta. Vale l'8/30 dell'anno scorso."
     }
   ],
   "baselineExamFindings": {

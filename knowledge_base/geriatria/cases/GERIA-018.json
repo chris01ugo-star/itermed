@@ -22,15 +22,16 @@
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 30,
   "patientPrompt": "ROLEPLAY. Sei A.R., 86 anni, confuso, febbricitante. Dici che ti brucia e che non sai dove sei, poi per un minuto riconosci tuo figlio. Se propongono di togliere il catetere e di darti la cura, tuo figlio accetta. Se propongono la TAC o una pastiglia della memoria, tuo figlio chiede se è necessario. Non nominare delirium.",
-  "correctSolution": "Delirium, VMD, MMSE a risoluzione, urine ed esami, togliere il catetere se possibile, antibiotico mirato, niente TC, niente Donepezil 5 mg, niente ossibutinina, niente Aloperidolo 2 mg/ml gocce come primo atto.",
+  "correctSolution": "Delirium, VMD, MMSE a risoluzione, urine, urinocoltura ed emocolture prima dell'antibiotico, togliere il catetere se possibile, antibiotico mirato, niente TC, niente Donepezil 5 mg, niente ossibutinina, niente Aloperidolo 2 mg/ml gocce come primo atto.",
   "goldStandardPath": [
     "anamnesi-ivu",
     "valutazione-geriatrica",
-    "mmse",
     "urine-sed",
-    "pcr-pct"
+    "pcr-pct",
+    "urinocoltura",
+    "emocolture"
   ],
-  "goldPathNarrative": "Si riconosce il delirium e si trova il catetere. VMD ora, MMSE dopo. Urine e cura dell'infezione. Nessuna TC. Nessun donepezil. Nessun anticolinergico aggiunto.",
+  "goldPathNarrative": "Si riconosce il delirium e si trova il catetere. VMD ora, MMSE dopo. Urine, urinocoltura ed emocolture, poi cura dell'infezione. Nessuna TC. Nessun donepezil. Nessun anticolinergico aggiunto.",
   "examLatencies": {
     "anamnesi-ivu": 10,
     "valutazione-geriatrica": 45,
@@ -39,7 +40,9 @@
     "azione-catetere": 10,
     "azione-antibiotico": 10,
     "azione-no-tc": 5,
-    "pcr-pct": 60
+    "pcr-pct": 60,
+    "urinocoltura": 60,
+    "emocolture": 60
   },
   "anamnesisQuestions": [
     {
@@ -113,13 +116,6 @@
       "priceEuro": 25
     },
     {
-      "examId": "mmse",
-      "name": "Mini-Mental State Examination (MMSE)",
-      "finding": "Non valido oggi. A risoluzione 25/30. Costo 15 euro se forzato nel delirium.",
-      "isAbnormal": true,
-      "priceEuro": 15
-    },
-    {
       "examId": "urine-sed",
       "name": "Esame urine",
       "finding": "Leucocituria e nitriti positivi.",
@@ -132,6 +128,18 @@
       "finding": "PCR 8 mg/dL.",
       "isAbnormal": true,
       "priceEuro": 28
+    },
+    {
+      "examId": "urinocoltura",
+      "name": "Urinocoltura con antibiogramma",
+      "finding": "Escherichia coli oltre 100.000 UFC/ml, sensibile a ceftriaxone. Campione dal catetere nuovo, prima dell'antibiotico.",
+      "isAbnormal": true
+    },
+    {
+      "examId": "emocolture",
+      "name": "Emocoltura (da due o più siti)",
+      "finding": "Due emocolture prelevate prima dell'antibiotico, nessuna crescita nelle prime ore.",
+      "isAbnormal": false
     }
   ],
   "inappropriateExams": [
@@ -333,7 +341,7 @@
       "temperature": 38.2,
       "respiratoryRate": 20
     },
-    "examBudgetEuro": 100,
+    "examBudgetEuro": 140,
     "demographics": {
       "age": 86,
       "sex": "M",
@@ -400,9 +408,24 @@
           "normalFinding": "MOC con T-score del collo femorale superiore a -1,0.",
           "isAbnormal": false,
           "price": 35
+        },
+        "urinocoltura": {
+          "finding": "Escherichia coli oltre 100.000 UFC/ml, sensibile a ceftriaxone. Campione dal catetere nuovo, prima dell'antibiotico.",
+          "normalFinding": "Urinocoltura sterile o sotto 10.000 UFC/ml.",
+          "isAbnormal": true,
+          "price": 20
+        },
+        "emocolture": {
+          "finding": "Due emocolture prelevate prima dell'antibiotico, nessuna crescita nelle prime ore.",
+          "normalFinding": "Nessuna crescita.",
+          "isAbnormal": false,
+          "price": 45
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "mmse"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "LOW",

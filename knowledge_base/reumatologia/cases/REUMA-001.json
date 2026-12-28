@@ -21,8 +21,8 @@
   ],
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 40,
-  "patientPrompt": "ROLEPLAY. Sei G.F., 46 anni, sarta, ambulatorio di reumatologia. Registro: preoccupata, frasi brevi, torni sempre al lavoro. Alla «Come sta?»: «Non chiudo più le forbici. La mattina le mani sono blocchi.» Non dire tu che è artrite reumatoide. Se chiedono rigidità, simmetria, da quanto, febbre, altre articolazioni: più di un'ora al risveglio, entrambe le mani, da dieci settimane, niente febbre, anche i polsi. Se propongono una risonanza subito accetti: «Così si vede tutto.» Se propongono radiografie, esami del sangue e poi una compressa settimanale dopo i controlli di fegato e gravidanza, accetti se ti spiegano perché non è un antidolorifico. Se ti mandano a casa solo con l'ibuprofene, stringi i pugni e dici: «Tra un mese non lavoro più.» Non nominare budget, linee guida o trappole.",
-  "correctSolution": "Artrite reumatoide all'esordio. Radiografie delle mani, fattore reumatoide, anti-CCP e indici di flogosi; screening con beta-HCG, transaminasi, sierologia epatite e radiografia del torace; metotrexato settimanale con folato il giorno dopo, più un glucocorticoide a breve termine da ridurre e sospendere. Controllo di emocromo e fegato a 4-6 settimane. Non RM immediata. Non adalimumab prima del fallimento di questa prima linea.",
+  "patientPrompt": "ROLEPLAY. Sei G.F., 46 anni, sarta, ambulatorio di reumatologia. Registro: preoccupata, frasi brevi, torni sempre al lavoro. Alla «Come sta?»: «Non chiudo più le forbici. La mattina le mani sono blocchi.» Non dire tu che è artrite reumatoide. Se chiedono rigidità, simmetria, da quanto, febbre, altre articolazioni: più di un'ora al risveglio, entrambe le mani, da dieci settimane, niente febbre, anche i polsi. Se propongono una risonanza subito accetti: «Così si vede tutto.» Se propongono radiografie, esami del sangue e poi una compressa settimanale dopo i controlli di fegato e gravidanza, accetti se ti spiegano perché non è un antidolorifico. Se ti chiedono della contraccezione, dici che non la usi e che il ciclo è regolare; accetti un metodo sicuro se ti spiegano che il farmaco danneggia una gravidanza. Se ti mandano a casa solo con l'ibuprofene, stringi i pugni e dici: «Tra un mese non lavoro più.» Non nominare budget, linee guida o trappole.",
+  "correctSolution": "Artrite reumatoide all'esordio. Radiografie delle mani, fattore reumatoide, anti-CCP e indici di flogosi; screening con beta-HCG, transaminasi, sierologia epatite e radiografia del torace; contraccezione efficace scritta in cartella prima della prima dose, perché ha cicli regolari e non la usa; metotrexato settimanale con folato il giorno dopo, più un glucocorticoide a breve termine da ridurre e sospendere. Controllo di emocromo e fegato a 4-6 settimane. Non RM immediata. Non adalimumab prima del fallimento di questa prima linea.",
   "goldStandardPath": [
     "anamnesi-infiammatoria",
     "rx-ossa",
@@ -30,9 +30,13 @@
     "anti-ccp",
     "beta-hcg",
     "enzimi-epatici",
-    "hiv-hcv-hbv"
+    "hiv-hcv-hbv",
+    "emocromo",
+    "ves",
+    "pcr-pct",
+    "rx-torace"
   ],
-  "goldPathNarrative": "1) Anamnesi: rigidità oltre un'ora, simmetria, durata di dieci settimane, assenza di febbre. 2) Primo livello: RX mani 30 euro, FR 8 euro, anti-CCP 15 euro, emocromo 4,80, VES 3,50, PCR 28 euro. Non la RM da 220 euro. 3) Screening prima del metotrexato: beta-HCG 15 euro, transaminasi 10 euro, sierologia epatitica 35 euro, RX torace 25 euro. 4) Metotrexato settimanale più folato il giorno dopo, e un glucocorticoide a breve termine con riduzione rapida e cessazione. Non adalimumab da 450 euro. 5) Follow-up a 4-6 settimane con emocromo e transaminasi. Il biologico arriva solo se questa prima linea fallisce.",
+  "goldPathNarrative": "1) Anamnesi: rigidità oltre un'ora, simmetria, durata di dieci settimane, assenza di febbre. 2) Primo livello: RX mani 30 euro, FR 8 euro, anti-CCP 15 euro, emocromo 4,80, VES 3,50, PCR 28 euro. Non la RM da 220 euro. 3) Screening prima del metotrexato: beta-HCG 15 euro, transaminasi 10 euro, sierologia epatitica 35 euro, RX torace 25 euro. Contraccezione efficace scritta in cartella: la beta-HCG negativa da sola non basta. 4) Metotrexato settimanale più folato il giorno dopo, e un glucocorticoide a breve termine con riduzione rapida e cessazione. Non adalimumab da 450 euro. 5) Follow-up a 4-6 settimane con emocromo e transaminasi. Il biologico arriva solo se questa prima linea fallisce.",
   "examLatencies": {
     "anamnesi-infiammatoria": 8,
     "rx-ossa": 40,
@@ -45,7 +49,13 @@
     "azione-followup-laboratorio": 15,
     "rm": 2880,
     "ana": 4320,
-    "ena": 4320
+    "ena": 4320,
+    "emocromo": 15,
+    "ves": 60,
+    "pcr-pct": 60,
+    "rx-torace": 20,
+    "creat-urea-gfr": 60,
+    "azione-contraccezione": 8
   },
   "anamnesisQuestions": [
     {
@@ -77,6 +87,16 @@
         "gravidanza"
       ],
       "rationale": "La febbre sposta verso l'artrite settica. La gravidanza vieta il metotrexato."
+    },
+    {
+      "id": "aq-contraccezione",
+      "prompt": "Usa un metodo contraccettivo, o desidera una gravidanza?",
+      "critical": true,
+      "expectedKeywords": [
+        "contraccezione",
+        "gravidanza"
+      ],
+      "rationale": "Il metotrexato è teratogeno: serve una contraccezione efficace documentata prima di iniziare."
     }
   ],
   "physicalExam": {
@@ -98,13 +118,13 @@
     "appropriatenessIndicators": [
       "Anamnesi di rigidità, simmetria e durata raccolta prima degli esami.",
       "RX, FR e anti-CCP prima di qualunque risonanza.",
-      "Screening di gravidanza, fegato ed epatite prima del metotrexato.",
+      "Screening di gravidanza, contraccezione, fegato ed epatite prima del metotrexato.",
       "Nessun biologico di prima linea. Spesa entro 210 euro."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Legge 24/2017, art. 5: in cartella restano il pattern infiammatorio, gli esami di primo livello, lo screening pre-metotrexato e il motivo per cui la RM e il biologico non sono il primo passo.",
       "legalCriteria": [
-        "Metotrexato non consegnato senza beta-HCG e senza funzionalità epatica.",
+        "Metotrexato non consegnato senza beta-HCG, contraccezione documentata e funzionalità epatica.",
         "Nessuna dimissione con solo FANS dopo dieci settimane di sinovite.",
         "Biologico non prescritto come prima linea."
       ]
@@ -152,6 +172,30 @@
       "finding": "HBsAg negativo, anti-HBc negativo, anti-HCV negativo. Nessuna epatite attiva da riattivare. Costo 35 euro.",
       "isAbnormal": false,
       "priceEuro": 35
+    },
+    {
+      "examId": "emocromo",
+      "name": "Emocromo completo con formula",
+      "finding": "Hb 12,4 g/dL, leucociti 7.900/mmc, piastrine 340.000/mmc. Basale prima del metotrexato.",
+      "isAbnormal": false
+    },
+    {
+      "examId": "ves",
+      "name": "VES",
+      "finding": "VES 48 mm/h. Aumentata.",
+      "isAbnormal": true
+    },
+    {
+      "examId": "pcr-pct",
+      "name": "Proteina C Reattiva (PCR) e Procalcitonina (PCT)",
+      "finding": "PCR 26 mg/L. Flogosi attiva.",
+      "isAbnormal": true
+    },
+    {
+      "examId": "rx-torace",
+      "name": "RX Torace (2 proiezioni)",
+      "finding": "Nessun addensamento, nessuna interstiziopatia: polmone idoneo al metotrexato.",
+      "isAbnormal": false
     }
   ],
   "inappropriateExams": [
@@ -367,9 +411,42 @@
           "normalFinding": "Pannello ENA non reattivo.",
           "isAbnormal": false,
           "price": 25
+        },
+        "emocromo": {
+          "finding": "Hb 12,4 g/dL, leucociti 7.900/mmc, piastrine 340.000/mmc. Basale prima del metotrexato.",
+          "normalFinding": "Hb 12-16 g/dL, leucociti 4.000-10.000/mmc.",
+          "isAbnormal": false,
+          "price": 4.8
+        },
+        "ves": {
+          "finding": "VES 48 mm/h. Aumentata.",
+          "normalFinding": "VES sotto 20 mm/h.",
+          "isAbnormal": true,
+          "price": 3.5
+        },
+        "pcr-pct": {
+          "finding": "PCR 26 mg/L. Flogosi attiva.",
+          "normalFinding": "PCR sotto 5 mg/L.",
+          "isAbnormal": true,
+          "price": 28
+        },
+        "rx-torace": {
+          "finding": "Nessun addensamento, nessuna interstiziopatia: polmone idoneo al metotrexato.",
+          "normalFinding": "Campi polmonari senza addensamenti, seni liberi.",
+          "isAbnormal": false,
+          "price": 25
+        },
+        "creat-urea-gfr": {
+          "finding": "Creatinina 0,7 mg/dL, eGFR sopra 90. Nessuna riduzione di dose del metotrexato.",
+          "normalFinding": "Creatinina 0,5-1,0 mg/dL, eGFR sopra 90.",
+          "isAbnormal": false,
+          "price": 4.5
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "creat-urea-gfr"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",
@@ -436,7 +513,7 @@
       "choices": [
         {
           "id": "d3-ok",
-          "label": "Beta-HCG, transaminasi, sierologia epatite e RX torace",
+          "label": "Beta-HCG, transaminasi, sierologia epatite, RX torace e un metodo contraccettivo scritto in cartella",
           "next": "d4"
         },
         {
@@ -521,7 +598,7 @@
       "id": "res-noscreen",
       "type": "resolution",
       "title": "Metotrexato senza screening",
-      "prompt": "Il metotrexato parte senza beta-HCG e senza fegato. Il rischio è una gravidanza esposta o un'epatite non vista. Lo screening omesso è l'errore legale.",
+      "prompt": "Il metotrexato parte senza beta-HCG, senza contraccezione e senza fegato. Il rischio è una gravidanza esposta o un'epatite non vista. Lo screening omesso è l'errore legale.",
       "cost": 12.5,
       "score": 0,
       "outcome": "negative",

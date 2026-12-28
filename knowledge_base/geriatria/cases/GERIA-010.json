@@ -22,15 +22,14 @@
   "timeLimitMinutes": 50,
   "patientDeteriorationThreshold": 35,
   "patientPrompt": "ROLEPLAY. Sei C.D., 90 anni. Hai la febbre e fai fatica a respirare. Rispondi a monosillabi, ti riaddormenti, se ti chiamano dici «sono stanca». Non sei aggressiva. Tua nipote chiede se è la fine. Se il medico spiega febbre e pastiglia della vescica, la nipote accetta le cure. Se propongono gocce per farla stare zitta, la nipote si allarma. Non nominare delirium.",
-  "correctSolution": "4AT compatibile con delirium, VMD, MMSE non diagnostico oggi, RX e PCR, sospendere l'ossibutinina, antibiotico. Niente Aloperidolo 2 mg/ml gocce, niente Quetiapina 25 mg, niente TC. Non dichiararla terminale saltando la polmonite.",
+  "correctSolution": "4AT compatibile con delirium, VMD, MMSE solo a delirium risolto, RX e PCR, sospendere l'ossibutinina, antibiotico. Niente Aloperidolo 2 mg/ml gocce, niente Quetiapina 25 mg, niente TC. Non dichiararla terminale saltando la polmonite.",
   "goldStandardPath": [
     "anamnesi-ipo",
     "valutazione-geriatrica",
-    "mmse",
     "rx-torace",
     "pcr-pct"
   ],
-  "goldPathNarrative": "Si riconosce il delirium ipoattivo. VMD e tentativo di MMSE documentano che oggi il test cognitivo non stadia la demenza. RX e PCR confermano la polmonite. Si toglie l'anticolinergico e si cura l'infezione. Non si seda e non si fa la TC.",
+  "goldPathNarrative": "Si riconosce il delirium ipoattivo. La VMD documenta la funzione. Oggi l'MMSE non è valido: si fa a delirium risolto. RX e PCR confermano la polmonite. Si toglie l'anticolinergico e si cura l'infezione. Non si seda e non si fa la TC.",
   "examLatencies": {
     "anamnesi-ipo": 10,
     "valutazione-geriatrica": 45,
@@ -110,13 +109,6 @@
       "finding": "ADL dipendenti nell'acuto, MNA 16, demenza vascolare lieve di base.",
       "isAbnormal": true,
       "priceEuro": 25
-    },
-    {
-      "examId": "mmse",
-      "name": "Mini-Mental State Examination (MMSE)",
-      "finding": "Non completabile per ipoallerta. Non si usa questo numero per cambiare la terapia antidemenza. Costo 15 euro se forzato.",
-      "isAbnormal": true,
-      "priceEuro": 15
     },
     {
       "examId": "rx-torace",
@@ -401,7 +393,10 @@
           "price": 35
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "mmse"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "LOW",

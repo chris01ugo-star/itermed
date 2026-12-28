@@ -22,15 +22,14 @@
   "timeLimitMinutes": 70,
   "patientDeteriorationThreshold": 45,
   "patientPrompt": "ROLEPLAY. Sei A.G., 82 anni, operato al femore. Sei spaventato, a tratti lucido. Alla domanda iniziale: «Chi siete? Dov'è mia moglie?». Se chiedono da quando, se il quadro va e viene, se hai dolore e se hai urinato: da stanotte, un minuto sì e un minuto no, la gamba fa male, la pancia è gonfia. Se propongono di legarti o l'Aloperidolo 2 mg/ml gocce perché cammini, ti agiti. Se cercano dolore, vescica e le pastiglie che confondono, ti calmi un poco. La figlia insiste per le sponde. Non nominare linee guida né budget.",
-  "correctSolution": "Delirium. VMD ora, MMSE a risoluzione. Analgesia, svuotamento vescicale, sospensione di diazepam e ossibutinina. Nessuna contenzione. Niente Aloperidolo 2 mg/ml gocce per il cammino. Niente Donepezil 5 mg. Non ripetere la TC encefalo.",
+  "correctSolution": "Delirium. VMD ora, MMSE a risoluzione. Analgesia, svuotamento vescicale, sospensione dell'ossibutinina, diazepam da scalare gradualmente: lo prende ogni sera da anni e lo stop brusco può dare astinenza e peggiorare il delirium. Nessuna contenzione. Niente Aloperidolo 2 mg/ml gocce per il cammino. Niente Donepezil 5 mg. Non ripetere la TC encefalo.",
   "goldStandardPath": [
     "anamnesi-delirium",
     "valutazione-geriatrica",
-    "mmse",
     "urine-sed",
     "elettroliti"
   ],
-  "goldPathNarrative": "Si riconosce il delirium acuto e fluttuante. La VMD, 25 euro, documenta funzione, nutrizione e cadute: in ortogeriatria è raccomandata per ridurre il delirium. L'MMSE, 15 euro, si esegue a risoluzione. Si trattano dolore, ritenzione, urine ed elettroliti. Si sospendono diazepam e ossibutinina. Non si contiene e non si seda il cammino. Non si ripete la TC encefalo da 70 euro.",
+  "goldPathNarrative": "Si riconosce il delirium acuto e fluttuante. La VMD, 25 euro, documenta funzione, nutrizione e cadute: in ortogeriatria è raccomandata per ridurre il delirium. L'MMSE, 15 euro, si esegue a risoluzione. Si trattano dolore, ritenzione, urine ed elettroliti. Si sospende l'ossibutinina e si scala il diazepam poco alla volta, senza stop brusco. Non si contiene e non si seda il cammino. Non si ripete la TC encefalo da 70 euro.",
   "examLatencies": {
     "anamnesi-delirium": 12,
     "valutazione-geriatrica": 45,
@@ -93,7 +92,7 @@
     "appropriatenessIndicators": [
       "Delirium riconosciuto prima di qualunque sedativo.",
       "VMD in ortogeriatria e MMSE solo a risoluzione.",
-      "Sospesi diazepam e ossibutinina. Nessuna contenzione.",
+      "Ossibutinina sospesa, diazepam in riduzione graduale. Nessuna contenzione.",
       "Nessuna seconda TC encefalo."
     ],
     "gelliBiancoShield": {
@@ -112,13 +111,6 @@
       "finding": "ADL 2/6 nell'acuto, IADL dipendenti, MNA 18, rischio cadute alto per benzodiazepina.",
       "isAbnormal": true,
       "priceEuro": 25
-    },
-    {
-      "examId": "mmse",
-      "name": "Mini-Mental State Examination (MMSE)",
-      "finding": "Al quarto giorno, a delirium risolto: 23/30. Non andava fatto durante l'agitazione e non autorizza il Donepezil 5 mg.",
-      "isAbnormal": true,
-      "priceEuro": 15
     },
     {
       "examId": "urine-sed",
@@ -195,14 +187,16 @@
           ]
         }
       ],
-      "inappropriate": [
+      "optional": [
         {
           "id": "diazepam",
           "label": "Diazepam",
           "aliases": [
             "diazepam"
           ]
-        },
+        }
+      ],
+      "inappropriate": [
         {
           "id": "lorazepam",
           "label": "Lorazepam",
@@ -364,7 +358,10 @@
           "price": 35
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "mmse"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "LOW",
@@ -480,13 +477,13 @@
       "type": "decision",
       "phase": "terapia",
       "title": "Farmaci inappropriati",
-      "prompt": "Il diazepam ha emivita lunga e aumenta cadute e fratture. L'ossibutinina è un antimuscarinico che in un disturbo cognitivo peggiora confusione e agitazione. Le benzodiazepine nel delirium sono riservate all'astinenza alcolica, che qui non c'è.",
+      "prompt": "Il diazepam ha emivita lunga e aumenta cadute e fratture. L'ossibutinina è un antimuscarinico che in un disturbo cognitivo peggiora confusione e agitazione. Le benzodiazepine nel delirium sono riservate all'astinenza alcolica, che qui non c'è. Il diazepam però lo prende da anni: tolto di colpo può dare astinenza.",
       "cost": 0,
       "score": 15,
       "choices": [
         {
           "id": "d5-ok",
-          "label": "Sospendere diazepam e ossibutinina; non aggiungere un'altra benzodiazepina",
+          "label": "Sospendere l'ossibutinina, scalare gradualmente il diazepam e non aggiungere un'altra benzodiazepina",
           "next": "d6"
         },
         {
@@ -533,7 +530,7 @@
       "choices": [
         {
           "id": "d7-ok",
-          "label": "Piano cadute, sospensioni confermate, MMSE di controllo, niente neurolettico a casa",
+          "label": "Piano cadute, scalaggio del diazepam scritto in lettera, ossibutinina sospesa, MMSE di controllo, niente neurolettico a casa",
           "next": "res-ok"
         },
         {
@@ -547,7 +544,7 @@
       "id": "res-ok",
       "type": "resolution",
       "title": "Delirium trattato senza contenzione",
-      "prompt": "Cause corrette, diazepam e ossibutinina sospesi, scale ai tempi della LG VMD e di Bellelli, nessuna seconda TC e nessuna sedazione del cammino.",
+      "prompt": "Cause corrette, ossibutinina sospesa, diazepam in riduzione graduale, scale ai tempi della LG VMD e di Bellelli, nessuna seconda TC e nessuna sedazione del cammino.",
       "cost": 52.5,
       "score": 100,
       "outcome": "positive"
@@ -566,7 +563,7 @@
       "id": "res-beers",
       "type": "resolution",
       "title": "Benzodiazepina a lunga emivita",
-      "prompt": "Aggiungere o continuare il diazepam ripete un criterio di Beers ad alto rischio: sedazione prolungata, cadute e fratture. Nel delirium di Bellelli le benzodiazepine restano riservate all'astinenza alcolica.",
+      "prompt": "Aggiungere un'altra benzodiazepina, o lasciare il diazepam senza un piano di riduzione, ripete un criterio di Beers ad alto rischio: sedazione prolungata, cadute e fratture. Nel delirium di Bellelli le benzodiazepine restano riservate all'astinenza alcolica.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",

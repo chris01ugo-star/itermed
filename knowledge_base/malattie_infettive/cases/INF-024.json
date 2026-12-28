@@ -6,12 +6,12 @@
   "difficulty": "HARD",
   "specialty": "malattie_infettive",
   "specialtyLabel": "Malattie Infettive",
-  "condition": "Sospetta endocardite su protesi, poi MSSA su valvola nativa sinistra nel referto",
+  "condition": "Endocardite su protesi valvolare aortica, MSSA nelle emocolture",
   "frequencyCategory": "LOW",
   "matrixDifficulty": "ADVANCED",
   "setting": "REPARTO",
   "guidelineRef": "Tesi su endocardite, criteri di Duke e tabella terapeutica",
-  "diagnosis": "Tre emocolture prima dell'antibiotico. MSSA sulla protesi: oxacillina più rifampicina per 6 settimane e gentamicina per 14 giorni. Non la vancomicina senza allergia o MRSA.",
+  "diagnosis": "Endocardite su protesi aortica. Tre emocolture prima dell'antibiotico ed ecocardiogramma. MSSA sulla protesi: oxacillina più rifampicina per 6 settimane e gentamicina per 14 giorni. Non la vancomicina senza allergia o MRSA.",
   "pastMedicalHistory": "Protesi aortica da tre anni, quindi rischio elevato. Nessun antibiotico nelle ultime settimane. Nessuna allergia alla penicillina. Non usa sostanze per vena.",
   "presentation": "E.V., 69 anni, in reparto, ha febbre da dieci giorni, è stanco e ha una protesi al cuore. Non ha ancora preso antibiotici.",
   "redHerrings": [
@@ -22,15 +22,17 @@
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 70,
   "patientPrompt": "Sei E.V., 69 anni. Hai la febbre da dieci giorni e una protesi al cuore. Chiedi se devono prelevarti prima della flebo.",
-  "correctSolution": "Tre prelievi prima dell'antibiotico. Un solo coagulasi-negativo su tre si sospetta contaminante. Se è MSSA sulla protesi: oxacillina più rifampicina per 6 settimane e gentamicina per 14 giorni. La vancomicina è per MRSA o allergia.",
+  "correctSolution": "Tre prelievi prima dell'antibiotico. Ecocardiogramma transtoracico e transesofageo per vegetazioni, ascessi e tenuta della protesi, con valutazione cardiochirurgica. Un solo coagulasi-negativo su tre si sospetta contaminante. Se è MSSA sulla protesi: oxacillina più rifampicina per 6 settimane e gentamicina per 14 giorni. La vancomicina è per MRSA o allergia.",
   "goldStandardPath": [
     "emocolture",
-    "emocromo"
+    "emocromo",
+    "ecocardio"
   ],
-  "goldPathNarrative": "1) Protesi, rischio elevato. 2) Tre emocolture prima della dose. 3) Un solo coagulasi-negativo non basta. 4) La possibile si tratta come definita. 5) MSSA su protesi: oxacillina, rifampicina, gentamicina. 6) Non due settimane. 7) Sulla nativa sinistra la durata è 4-6 settimane.",
+  "goldPathNarrative": "1) Protesi, rischio elevato. 2) Tre emocolture prima della dose, poi ecocardiogramma transtoracico e transesofageo. 3) Un solo coagulasi-negativo non basta. 4) La possibile si tratta come definita. 5) MSSA su protesi: oxacillina, rifampicina, gentamicina. 6) Non due settimane. 7) Sulla nativa sinistra la durata è 4-6 settimane.",
   "examLatencies": {
     "emocolture": 20,
-    "emocromo": 15
+    "emocromo": 15,
+    "ecocardio": 40
   },
   "anamnesisQuestions": [
     {
@@ -91,6 +93,12 @@
       "finding": "Hb 10,6 g/dL, leucociti 13.200/mmc, piastrine 180.000/mmc. Leucocitosi e anemia da flogosi.",
       "isAbnormal": true,
       "priceEuro": 4.8
+    },
+    {
+      "examId": "ecocardio",
+      "name": "Ecocardiografia (Transtoracica/Transesofagea)",
+      "finding": "Ecocardiogramma transtoracico e transesofageo: vegetazione mobile di 9 mm sulla protesi aortica, lieve rigurgito paravalvolare. Nessun ascesso perivalvolare.",
+      "isAbnormal": true
     }
   ],
   "inappropriateExams": [
@@ -158,7 +166,7 @@
       "temperature": 38.4,
       "respiratoryRate": 16
     },
-    "examBudgetEuro": 80,
+    "examBudgetEuro": 130,
     "demographics": {
       "age": 69,
       "sex": "M",
@@ -178,7 +186,17 @@
         "result": "Lucido, orientato, collaborante.",
         "isPositive": false
       }
-    ]
+    ],
+    "advancedExams": {
+      "values": {
+        "ecocardio": {
+          "finding": "Ecocardiogramma transtoracico e transesofageo: vegetazione mobile di 9 mm sulla protesi aortica, lieve rigurgito paravalvolare. Nessun ascesso perivalvolare.",
+          "normalFinding": "Protesi normofunzionante, nessuna vegetazione, nessun rigurgito paravalvolare.",
+          "isAbnormal": true,
+          "price": 75
+        }
+      }
+    }
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

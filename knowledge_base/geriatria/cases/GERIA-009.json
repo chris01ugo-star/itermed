@@ -26,7 +26,6 @@
   "goldStandardPath": [
     "anamnesi-farmaci",
     "valutazione-geriatrica",
-    "mmse",
     "elettroliti"
   ],
   "goldPathNarrative": "Si raccolgono i due anticolinergici. La VMD documenta il rischio. L'MMSE si rimanda a risoluzione. Si sospendono i farmaci e si svuota la vescica. Non si fa la TC. Non si inizia il donepezil.",
@@ -110,13 +109,6 @@
       "finding": "ADL in calo acuto, ritenzione, rischio cadute se viene sedato.",
       "isAbnormal": true,
       "priceEuro": 25
-    },
-    {
-      "examId": "mmse",
-      "name": "Mini-Mental State Examination (MMSE)",
-      "finding": "Da eseguire a risoluzione. Oggi non è interpretabile come demenza. Costo 15 euro se lo si forza durante il delirium.",
-      "isAbnormal": true,
-      "priceEuro": 15
     },
     {
       "examId": "elettroliti",
@@ -305,7 +297,10 @@
           "price": 35
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "mmse"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "LOW",
