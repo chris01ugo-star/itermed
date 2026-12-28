@@ -59,9 +59,9 @@ Un esame indicato da 400 € in su resta visibile come «Fuori bilancio» e non 
 - **PNEUMO-019** (lotto 2): stessa situazione con il pannello genetico, budget da 1.320 a 120 €, il valore originale.
 - **Budget ricalcolati per i nuovi obbligatori**: EMAT-014 80 → 130 €, EMAT-024 80 → 100 €, GERIA-018 100 → 140 €, INF-007 80 → 90 €, INF-009 80 → 140 €, INF-019 80 → 140 €, INF-024 80 → 130 €. GERIA-005 torna a 150 €.
 
-## Scelte discrezionali, da confermare prima del merge
+## Scelte discrezionali, confermate il 28 dicembre 2026
 
-| Caso | Cosa ho scelto | Alternativa |
+| Caso | Scelta confermata | Alternativa scartata |
 |---|---|---|
 | GERIA-015 | Angio-TC facoltativa e senza occlusione di grossi vasi: la trama resta «una TC, niente trombolisi» | Occlusione di un grosso vaso, angio-TC obbligatoria e trombectomia: più realistico con afasia ed emiparesi, ma cambia trama e budget (+350 €) |
 | EMAT-009 | Fase accelerata secondo i criteri ELN. La classificazione WHO 2022 non prevede più questa fase, e la [ELN 2025](https://pmc.ncbi.nlm.nih.gov/articles/PMC12310532) segnala il disaccordo. Due nodi (dose di imatinib, test mutazionale) hanno una nuova risposta corretta | «LMC ad alto rischio» senza nominare la fase |
@@ -412,6 +412,10 @@ Non c'è un errore letale indiscutibile, oppure una regola punirebbe chi segue i
 - **REUMA-012**: Controllo programmato.
 - **REUMA-013**: Malattia cronica.
 - **REUMA-015**: Gram negativo, nessuna sepsi.
+
+## Catalogo esami, voci da sdoppiare (PR 74 o 75)
+
+- **EMAT-020**: il comando generico «TC» copre sia la colonna sia l'encefalo. Serve una TC della colonna separata, da rendere facoltativa nel caso; la TC encefalo resta l'errore.
 
 ## Farmaci mancanti, lista cumulativa lotti 1, 2 e 3 (per la PR 74)
 
