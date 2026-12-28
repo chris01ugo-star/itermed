@@ -243,8 +243,10 @@ export type ScoreBreakdown = {
     budgetEuro: number;
     /** Spesa effettiva combinata: esami + farmaci (€). */
     totalCostEuro: number;
-    /** Quota esami della spesa effettiva (€). */
+    /** Quota esami diagnostici della spesa effettiva (€). */
     examSpendEuro?: number;
+    /** Procedure invasive indicate, fuori dal bilancio (€). */
+    excludedProcedureEuro?: number;
     /** Quota farmaci della spesa effettiva (€). */
     medicationSpendEuro?: number;
     formula: string;
@@ -1452,6 +1454,7 @@ export function computeEconomicSustainabilityScore(
       budgetEuro: result.budgetEuro,
       totalCostEuro: result.actualSpendEuro,
       examSpendEuro: result.examSpendEuro,
+      excludedProcedureEuro: result.excludedProcedureEuro,
       medicationSpendEuro: result.medicationSpendEuro,
       formula: `Efficienza ${result.efficiencyPercent}% su (esami €${result.examSpendEuro.toFixed(2)} + farmaci €${result.medicationSpendEuro.toFixed(2)}) vs ideale €${result.idealSpendEuro.toFixed(2)} − sprechi €${result.wasteEuro.toFixed(2)} − omissioni`,
       final: result.score,
@@ -1926,7 +1929,7 @@ export function applyPedagogicalSeverityGates(params: {
       (breakdown.economy.totalCostEuro ?? 0) - (breakdown.economy.medicationSpendEuro ?? 0),
     );
   const economyRescored = computeEconomicSustainabilityScore(
-    examOnlyEuro,
+    examOnlyEuro + (breakdown.economy.excludedProcedureEuro ?? 0),
     breakdown.economy.budgetEuro,
     {
       examsAppropriatenessScore: scores.exams,
