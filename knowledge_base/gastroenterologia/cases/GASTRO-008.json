@@ -8,6 +8,71 @@
     "colangio-rm"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "ringer-lattato",
+          "label": "Ringer lattato",
+          "aliases": [
+            "ringer lattato"
+          ]
+        },
+        {
+          "id": "sodio-cloruro-0-9",
+          "label": "Sodio cloruro 0,9%",
+          "aliases": [
+            "sodio cloruro 0,9%"
+          ]
+        },
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "morfina",
+          "label": "Morfina",
+          "aliases": [
+            "morfina"
+          ]
+        },
+        {
+          "id": "fentanil",
+          "label": "Fentanil",
+          "aliases": [
+            "fentanil"
+          ]
+        },
+        {
+          "id": "tramadolo",
+          "label": "Tramadolo",
+          "aliases": [
+            "tramadolo"
+          ]
+        },
+        {
+          "id": "ondansetron",
+          "label": "Ondansetron",
+          "aliases": [
+            "ondansetron"
+          ]
+        },
+        {
+          "id": "metoclopramide",
+          "label": "Metoclopramide",
+          "aliases": [
+            "metoclopramide"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 102,
       "bloodPressure": "142/86",
@@ -15,7 +80,7 @@
       "temperature": 37.8,
       "respiratoryRate": 20
     },
-    "examBudgetEuro": 280,
+    "examBudgetEuro": 320,
     "advancedExams": {
       "values": {
         "amilasi-lipasi": {
@@ -221,7 +286,7 @@
     "appropriatenessIndicators": [
       "Eseguire in sequenza il gold path: amilasi-lipasi → ecografia → colangio-rm.",
       "Non prescrivere di prima intenzione: pet-tc, coronarografia (IAP_APA_Acute_Pancreatitis_Guidelines.pdf).",
-      "Budget SSN di riferimento: €280."
+      "Budget SSN di riferimento: €320."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Adesione alle linee guida L. 24/2017 Art. 5",

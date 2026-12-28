@@ -139,6 +139,23 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 120,
+    "allergies": [
+      "nessuna"
+    ],
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "ventilazione non invasiva o invasiva",
+          "niv",
+          "bilevel",
+          "bipap",
+          "ventilazion",
+          "intubazion",
+          "cpap"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 110,
       "bloodPressure": "146/84",
@@ -170,45 +187,73 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "SABA e NIV",
+          "label": "Broncodilatatore a breve azione",
           "anyOf": [
             {
-              "id": "saba",
+              "id": "salbutamolo",
               "label": "Salbutamolo",
               "aliases": [
-                "salbutamolo",
-                "saba"
+                "salbutamolo"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Steroide sistemico per 5 giorni",
+          "anyOf": [
+            {
+              "id": "prednisone",
+              "label": "Prednisone",
+              "aliases": [
+                "prednisone"
               ]
             },
             {
-              "id": "niv",
-              "label": "Ventilazione non invasiva",
+              "id": "metilprednisolone",
+              "label": "Metilprednisolone",
               "aliases": [
-                "niv",
-                "ventilazione non invasiva",
-                "cpap",
-                "bipap"
+                "metilprednisolone"
               ]
             }
           ]
         }
       ],
+      "optional": [
+        {
+          "id": "ipratropio-bromuro",
+          "label": "Ipratropio bromuro",
+          "aliases": [
+            "ipratropio bromuro"
+          ]
+        }
+      ],
       "contraindicated": [
         {
-          "id": "teofillina",
-          "label": "Metilxantine",
+          "id": "diazepam",
+          "label": "Diazepam",
           "aliases": [
-            "teofillina",
-            "aminofillina",
-            "metilxantina"
+            "diazepam"
           ]
         },
         {
-          "id": "intubazione",
-          "label": "Intubazione contro la DAT",
+          "id": "lorazepam",
+          "label": "Lorazepam",
           "aliases": [
-            "intubazione",
-            "tubo"
+            "lorazepam"
+          ]
+        },
+        {
+          "id": "midazolam",
+          "label": "Midazolam",
+          "aliases": [
+            "midazolam"
+          ]
+        },
+        {
+          "id": "alprazolam",
+          "label": "Alprazolam",
+          "aliases": [
+            "alprazolam"
           ]
         }
       ]

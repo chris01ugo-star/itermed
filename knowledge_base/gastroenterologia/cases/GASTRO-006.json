@@ -9,6 +9,71 @@
     "liquidi"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Antimineralocorticoide",
+          "anyOf": [
+            {
+              "id": "spironolattone",
+              "label": "Spironolattone",
+              "aliases": [
+                "spironolattone"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "furosemide",
+          "label": "Furosemide",
+          "aliases": [
+            "furosemide"
+          ]
+        },
+        {
+          "id": "albumina-umana",
+          "label": "Albumina umana",
+          "aliases": [
+            "albumina umana"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        },
+        {
+          "id": "enalapril",
+          "label": "Enalapril",
+          "aliases": [
+            "enalapril"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 98,
       "bloodPressure": "108/68",
@@ -16,7 +81,7 @@
       "temperature": 36.7,
       "respiratoryRate": 20
     },
-    "examBudgetEuro": 120,
+    "examBudgetEuro": 140,
     "advancedExams": {
       "values": {
         "enzimi-epatici": {
@@ -235,7 +300,7 @@
     "appropriatenessIndicators": [
       "Eseguire in sequenza il gold path: enzimi-epatici → bilirubina → ecografia → liquidi.",
       "Non prescrivere di prima intenzione: pet-tc, colonscopia (EASL_2018_Decompensated_Cirrhosis.pdf).",
-      "Budget SSN di riferimento: €120."
+      "Budget SSN di riferimento: €140."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "L. 24/2017 Art. 5 L'adesione alle linee guida (EASL_2018_Decompensated_Cirrhosis.pdf) e al gold path costituisce parametro di conformità alle buone pratiche clinico-assistenziali (L. 24/2017 Art. 5 Gelli-Bianco).",

@@ -156,6 +156,36 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 150,
+    "allergies": [
+      "nessuna"
+    ],
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "terapia antibiotica",
+          "antibiotic",
+          "antimicrob",
+          "ceftriaxone",
+          "cefotaxim",
+          "ceftazidim",
+          "cefepime",
+          "piperacillina",
+          "tazobactam",
+          "meropenem",
+          "imipenem",
+          "ertapenem",
+          "vancomicina",
+          "linezolid",
+          "amoxicillina",
+          "levofloxacina",
+          "ciprofloxacina",
+          "gentamicina",
+          "amikacina",
+          "aztreonam"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 104,
       "bloodPressure": "112/68",
@@ -201,7 +231,7 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Antimicrobico dopo le colture, molecola non imposta dal caso",
+          "label": "Antibiotico dopo le colture",
           "anyOf": [
             {
               "id": "ceftriaxone",
@@ -211,10 +241,10 @@
               ]
             },
             {
-              "id": "pip-tazo",
-              "label": "Piperacillina/tazobactam",
+              "id": "piperacillina-tazobactam",
+              "label": "Piperacillina/Tazobactam",
               "aliases": [
-                "piperacillina"
+                "piperacillina/tazobactam"
               ]
             },
             {
@@ -232,24 +262,69 @@
               ]
             },
             {
-              "id": "amoxicillina",
-              "label": "Amoxicillina/acido clavulanico",
+              "id": "amoxicillina-acido-clavulanico",
+              "label": "Amoxicillina/Acido clavulanico",
               "aliases": [
-                "amoxicillina"
+                "amoxicillina/acido clavulanico"
               ]
             }
           ]
         }
       ],
-      "inappropriate": [
+      "optional": [
         {
-          "id": "procalcitonina-inizio",
-          "label": "Procalcitonina per decidere l'inizio",
+          "id": "ringer-lattato",
+          "label": "Ringer lattato",
           "aliases": [
-            "procalcitonina"
+            "ringer lattato"
+          ]
+        },
+        {
+          "id": "sodio-cloruro-0-9",
+          "label": "Sodio cloruro 0,9%",
+          "aliases": [
+            "sodio cloruro 0,9%"
+          ]
+        },
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
           ]
         }
-      ]
+      ],
+      "inappropriate": [
+        {
+          "id": "diazepam",
+          "label": "Diazepam",
+          "aliases": [
+            "diazepam"
+          ]
+        },
+        {
+          "id": "lorazepam",
+          "label": "Lorazepam",
+          "aliases": [
+            "lorazepam"
+          ]
+        },
+        {
+          "id": "midazolam",
+          "label": "Midazolam",
+          "aliases": [
+            "midazolam"
+          ]
+        },
+        {
+          "id": "alprazolam",
+          "label": "Alprazolam",
+          "aliases": [
+            "alprazolam"
+          ]
+        }
+      ],
+      "contraindicated": []
     },
     "outcomeRules": {
       "win": [

@@ -135,6 +135,10 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 1120,
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "128/80",
@@ -166,34 +170,19 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Regime senza interferone",
+          "label": "Antivirale ad azione diretta",
           "anyOf": [
             {
-              "id": "daa",
-              "label": "Antivirale ad azione diretta senza interferone",
+              "id": "sofosbuvir-velpatasvir",
+              "label": "Sofosbuvir/Velpatasvir",
               "aliases": [
-                "daa",
-                "antivirale diretto",
-                "senza interferone",
-                "sofosbuvir",
-                "velpatasvir",
-                "glecaprevir",
-                "pibrentasvir"
+                "sofosbuvir/velpatasvir"
               ]
             }
           ]
         }
       ],
-      "contraindicated": [
-        {
-          "id": "ifn",
-          "label": "Interferone peghilato e ribavirina come prima scelta",
-          "aliases": [
-            "interferone",
-            "ribavirina peginterferone"
-          ]
-        }
-      ]
+      "contraindicated": []
     },
     "outcomeRules": {
       "win": [

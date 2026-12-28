@@ -144,6 +144,112 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Antibiotico attivo su Pseudomonas e MSSA",
+          "anyOf": [
+            {
+              "id": "piperacillina-tazobactam",
+              "label": "Piperacillina/Tazobactam",
+              "aliases": [
+                "piperacillina/tazobactam"
+              ]
+            },
+            {
+              "id": "meropenem",
+              "label": "Meropenem",
+              "aliases": [
+                "meropenem"
+              ]
+            },
+            {
+              "id": "levofloxacina",
+              "label": "Levofloxacina",
+              "aliases": [
+                "levofloxacina"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "morfina",
+          "label": "Morfina",
+          "aliases": [
+            "morfina"
+          ]
+        },
+        {
+          "id": "fentanil",
+          "label": "Fentanil",
+          "aliases": [
+            "fentanil"
+          ]
+        },
+        {
+          "id": "tramadolo",
+          "label": "Tramadolo",
+          "aliases": [
+            "tramadolo"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "vancomicina",
+          "label": "Vancomicina",
+          "aliases": [
+            "vancomicina"
+          ]
+        },
+        {
+          "id": "daptomicina",
+          "label": "Daptomicina",
+          "aliases": [
+            "daptomicina"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "terapia antibiotica",
+          "antibiotic",
+          "antimicrob",
+          "ceftriaxone",
+          "cefotaxim",
+          "ceftazidim",
+          "cefepime",
+          "piperacillina",
+          "tazobactam",
+          "meropenem",
+          "imipenem",
+          "ertapenem",
+          "vancomicina",
+          "linezolid",
+          "amoxicillina",
+          "levofloxacina",
+          "ciprofloxacina",
+          "gentamicina",
+          "amikacina",
+          "aztreonam"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 110,
       "bloodPressure": "108/64",

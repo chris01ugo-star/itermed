@@ -139,6 +139,72 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Antibiotico empirico",
+          "anyOf": [
+            {
+              "id": "amoxicillina-acido-clavulanico",
+              "label": "Amoxicillina/Acido clavulanico",
+              "aliases": [
+                "amoxicillina/acido clavulanico"
+              ]
+            },
+            {
+              "id": "ceftriaxone",
+              "label": "Ceftriaxone",
+              "aliases": [
+                "ceftriaxone"
+              ]
+            },
+            {
+              "id": "levofloxacina",
+              "label": "Levofloxacina",
+              "aliases": [
+                "levofloxacina"
+              ]
+            },
+            {
+              "id": "piperacillina-tazobactam",
+              "label": "Piperacillina/Tazobactam",
+              "aliases": [
+                "piperacillina/tazobactam"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "azitromicina",
+          "label": "Azitromicina",
+          "aliases": [
+            "azitromicina"
+          ]
+        },
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "daptomicina",
+          "label": "Daptomicina",
+          "aliases": [
+            "daptomicina"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 108,
       "bloodPressure": "130/78",
@@ -146,7 +212,7 @@
       "temperature": 38.4,
       "respiratoryRate": 24
     },
-    "examBudgetEuro": 40,
+    "examBudgetEuro": 50,
     "demographics": {
       "age": 67,
       "sex": "M",

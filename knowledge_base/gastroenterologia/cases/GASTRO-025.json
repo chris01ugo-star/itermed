@@ -7,6 +7,45 @@
     "coprocultura"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "scopolamina-butilbromuro",
+          "label": "Scopolamina butilbromuro",
+          "aliases": [
+            "scopolamina butilbromuro"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "morfina",
+          "label": "Morfina",
+          "aliases": [
+            "morfina"
+          ]
+        },
+        {
+          "id": "fentanil",
+          "label": "Fentanil",
+          "aliases": [
+            "fentanil"
+          ]
+        },
+        {
+          "id": "tramadolo",
+          "label": "Tramadolo",
+          "aliases": [
+            "tramadolo"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 72,
       "bloodPressure": "118/70",

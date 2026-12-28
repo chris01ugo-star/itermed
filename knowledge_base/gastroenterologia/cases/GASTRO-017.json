@@ -9,6 +9,58 @@
     "consenso-informato"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "propranololo",
+          "label": "Propranololo",
+          "aliases": [
+            "propranololo"
+          ]
+        },
+        {
+          "id": "spironolattone",
+          "label": "Spironolattone",
+          "aliases": [
+            "spironolattone"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "ketorolac",
+          "label": "Ketorolac",
+          "aliases": [
+            "ketorolac"
+          ]
+        },
+        {
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
+          "aliases": [
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        },
+        {
+          "id": "enalapril",
+          "label": "Enalapril",
+          "aliases": [
+            "enalapril"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "112/70",

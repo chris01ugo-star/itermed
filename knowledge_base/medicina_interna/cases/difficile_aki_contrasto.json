@@ -145,6 +145,10 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 110,
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 80,
       "bloodPressure": "142/78",
@@ -176,17 +180,20 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Idratazione e mezzo a bassa osmolarità",
+          "label": "Espansione di volume",
           "anyOf": [
             {
-              "id": "idratazione",
-              "label": "Espansione parenterale di volume",
+              "id": "ringer-lattato",
+              "label": "Ringer lattato",
               "aliases": [
-                "fisiologica",
-                "idratazione",
-                "espansione",
-                "sodio cloruro",
-                "ringer"
+                "ringer lattato"
+              ]
+            },
+            {
+              "id": "sodio-cloruro-0-9",
+              "label": "Sodio cloruro 0,9%",
+              "aliases": [
+                "sodio cloruro 0,9%"
               ]
             }
           ]
@@ -194,18 +201,31 @@
       ],
       "contraindicated": [
         {
-          "id": "alta-osm",
-          "label": "Mezzo ad alta osmolarità",
+          "id": "ketorolac",
+          "label": "Ketorolac",
           "aliases": [
-            "alta osmolarità",
-            "ad alta osmolarita"
+            "ketorolac"
           ]
         },
         {
-          "id": "dopamina",
-          "label": "Dopamina a basse dosi",
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
           "aliases": [
-            "dopamina"
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        },
+        {
+          "id": "furosemide",
+          "label": "Furosemide",
+          "aliases": [
+            "furosemide"
           ]
         }
       ]

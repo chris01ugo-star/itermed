@@ -8,6 +8,148 @@
     "tc"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Cristalloidi, preferibile Ringer lattato",
+          "anyOf": [
+            {
+              "id": "ringer-lattato",
+              "label": "Ringer lattato",
+              "aliases": [
+                "ringer lattato"
+              ]
+            },
+            {
+              "id": "sodio-cloruro-0-9",
+              "label": "Sodio cloruro 0,9%",
+              "aliases": [
+                "sodio cloruro 0,9%"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "morfina",
+          "label": "Morfina",
+          "aliases": [
+            "morfina"
+          ]
+        },
+        {
+          "id": "fentanil",
+          "label": "Fentanil",
+          "aliases": [
+            "fentanil"
+          ]
+        },
+        {
+          "id": "tramadolo",
+          "label": "Tramadolo",
+          "aliases": [
+            "tramadolo"
+          ]
+        },
+        {
+          "id": "ondansetron",
+          "label": "Ondansetron",
+          "aliases": [
+            "ondansetron"
+          ]
+        },
+        {
+          "id": "metoclopramide",
+          "label": "Metoclopramide",
+          "aliases": [
+            "metoclopramide"
+          ]
+        },
+        {
+          "id": "noradrenalina",
+          "label": "Noradrenalina",
+          "aliases": [
+            "noradrenalina"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "ceftriaxone",
+          "label": "Ceftriaxone",
+          "aliases": [
+            "ceftriaxone"
+          ]
+        },
+        {
+          "id": "piperacillina-tazobactam",
+          "label": "Piperacillina/Tazobactam",
+          "aliases": [
+            "piperacillina/tazobactam"
+          ]
+        },
+        {
+          "id": "meropenem",
+          "label": "Meropenem",
+          "aliases": [
+            "meropenem"
+          ]
+        },
+        {
+          "id": "metronidazolo",
+          "label": "Metronidazolo",
+          "aliases": [
+            "metronidazolo"
+          ]
+        },
+        {
+          "id": "amoxicillina-acido-clavulanico",
+          "label": "Amoxicillina/Acido clavulanico",
+          "aliases": [
+            "amoxicillina/acido clavulanico"
+          ]
+        },
+        {
+          "id": "levofloxacina",
+          "label": "Levofloxacina",
+          "aliases": [
+            "levofloxacina"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "ripristino della volemia",
+          "volemia",
+          "cristalloid",
+          "fisiologica",
+          "ringer",
+          "sodio cloruro",
+          "liquidi",
+          "fluid",
+          "riempimento",
+          "reidrat",
+          "idrataz",
+          "emazie",
+          "trasfus",
+          "emotrasf"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 124,
       "bloodPressure": "96/58",

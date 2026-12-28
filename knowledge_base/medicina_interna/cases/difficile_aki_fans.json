@@ -154,6 +154,10 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 170,
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 88,
       "bloodPressure": "168/98",
@@ -190,19 +194,31 @@
       "indicated": [],
       "contraindicated": [
         {
-          "id": "dopamina",
-          "label": "Dopamina a basse dosi",
+          "id": "ketorolac",
+          "label": "Ketorolac",
           "aliases": [
-            "dopamina",
-            "dopamina renale"
+            "ketorolac"
           ]
         },
         {
-          "id": "furosemide-aki",
-          "label": "Diuretico per trattare l'AKI senza sovraccarico",
+          "id": "ibuprofene",
+          "label": "Ibuprofene",
           "aliases": [
-            "furosemide",
-            "diuretico dell'ansa"
+            "ibuprofene"
+          ]
+        },
+        {
+          "id": "diclofenac",
+          "label": "Diclofenac",
+          "aliases": [
+            "diclofenac"
+          ]
+        },
+        {
+          "id": "furosemide",
+          "label": "Furosemide",
+          "aliases": [
+            "furosemide"
           ]
         }
       ]

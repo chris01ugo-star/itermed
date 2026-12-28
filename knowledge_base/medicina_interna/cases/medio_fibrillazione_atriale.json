@@ -150,6 +150,10 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 180,
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 122,
       "bloodPressure": "148/86",
@@ -195,7 +199,7 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Anticoagulante di provata efficacia nella FANV",
+          "label": "Anticoagulante diretto",
           "anyOf": [
             {
               "id": "apixaban",
@@ -212,47 +216,41 @@
               ]
             },
             {
-              "id": "dabigatran",
-              "label": "Dabigatran",
-              "aliases": [
-                "dabigatran"
-              ]
-            },
-            {
               "id": "edoxaban",
               "label": "Edoxaban",
               "aliases": [
                 "edoxaban"
               ]
-            },
-            {
-              "id": "warfarin",
-              "label": "Warfarin",
-              "aliases": [
-                "warfarin"
-              ]
-            },
-            {
-              "id": "acenocumarolo",
-              "label": "Acenocumarolo",
-              "aliases": [
-                "acenocumarolo"
-              ]
             }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "bisoprololo",
+          "label": "Bisoprololo",
+          "aliases": [
+            "bisoprololo"
+          ]
+        },
+        {
+          "id": "metoprololo",
+          "label": "Metoprololo",
+          "aliases": [
+            "metoprololo"
           ]
         }
       ],
       "inappropriate": [
         {
-          "id": "aspirina",
-          "label": "Acido acetilsalicilico al posto dell'anticoagulante",
+          "id": "acido-acetilsalicilico",
+          "label": "Acido acetilsalicilico",
           "aliases": [
-            "acido acetilsalicilico",
-            "aspirina",
-            "asa"
+            "acido acetilsalicilico"
           ]
         }
-      ]
+      ],
+      "contraindicated": []
     },
     "outcomeRules": {
       "win": [

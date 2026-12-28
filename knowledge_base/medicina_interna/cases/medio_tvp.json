@@ -149,6 +149,10 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 240,
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 90,
       "bloodPressure": "116/72",
@@ -198,7 +202,7 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "DOAC della fase di trattamento",
+          "label": "Anticoagulante diretto",
           "anyOf": [
             {
               "id": "apixaban",
@@ -208,10 +212,10 @@
               ]
             },
             {
-              "id": "dabigatran",
-              "label": "Dabigatran",
+              "id": "rivaroxaban",
+              "label": "Rivaroxaban",
               "aliases": [
-                "dabigatran"
+                "rivaroxaban"
               ]
             },
             {
@@ -220,31 +224,32 @@
               "aliases": [
                 "edoxaban"
               ]
-            },
-            {
-              "id": "rivaroxaban",
-              "label": "Rivaroxaban",
-              "aliases": [
-                "rivaroxaban"
-              ]
             }
           ]
         }
       ],
-      "inappropriate": [
+      "optional": [
         {
-          "id": "warfarin",
-          "label": "AVK come prima scelta dei primi 3 mesi",
+          "id": "eparina-sodica",
+          "label": "Eparina sodica",
           "aliases": [
-            "warfarin",
-            "acenocumarolo"
+            "eparina sodica"
           ]
         },
         {
-          "id": "nimesulide",
-          "label": "Nimesulide di prima linea SSN",
+          "id": "enoxaparina-sodica",
+          "label": "Enoxaparina sodica",
           "aliases": [
-            "nimesulide"
+            "enoxaparina sodica"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "alteplase",
+          "label": "Alteplase",
+          "aliases": [
+            "alteplase"
           ]
         }
       ]

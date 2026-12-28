@@ -7,6 +7,56 @@
     "biopsia"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Inibitore di pompa",
+          "anyOf": [
+            {
+              "id": "pantoprazolo",
+              "label": "Pantoprazolo",
+              "aliases": [
+                "pantoprazolo"
+              ]
+            },
+            {
+              "id": "omeprazolo",
+              "label": "Omeprazolo",
+              "aliases": [
+                "omeprazolo"
+              ]
+            },
+            {
+              "id": "esomeprazolo",
+              "label": "Esomeprazolo",
+              "aliases": [
+                "esomeprazolo"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "metronidazolo",
+          "label": "Metronidazolo",
+          "aliases": [
+            "metronidazolo"
+          ]
+        },
+        {
+          "id": "amoxicillina-acido-clavulanico",
+          "label": "Amoxicillina/Acido clavulanico",
+          "aliases": [
+            "amoxicillina/acido clavulanico"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 74,
       "bloodPressure": "128/80",

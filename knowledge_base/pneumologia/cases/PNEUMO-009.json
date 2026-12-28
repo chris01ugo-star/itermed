@@ -148,6 +148,119 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Antibiotico della polmonite ospedaliera",
+          "anyOf": [
+            {
+              "id": "piperacillina-tazobactam",
+              "label": "Piperacillina/Tazobactam",
+              "aliases": [
+                "piperacillina/tazobactam"
+              ]
+            },
+            {
+              "id": "meropenem",
+              "label": "Meropenem",
+              "aliases": [
+                "meropenem"
+              ]
+            },
+            {
+              "id": "levofloxacina",
+              "label": "Levofloxacina",
+              "aliases": [
+                "levofloxacina"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "vancomicina",
+          "label": "Vancomicina",
+          "aliases": [
+            "vancomicina"
+          ]
+        },
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        },
+        {
+          "id": "morfina",
+          "label": "Morfina",
+          "aliases": [
+            "morfina"
+          ]
+        },
+        {
+          "id": "fentanil",
+          "label": "Fentanil",
+          "aliases": [
+            "fentanil"
+          ]
+        },
+        {
+          "id": "tramadolo",
+          "label": "Tramadolo",
+          "aliases": [
+            "tramadolo"
+          ]
+        },
+        {
+          "id": "enoxaparina-sodica",
+          "label": "Enoxaparina sodica",
+          "aliases": [
+            "enoxaparina sodica"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "daptomicina",
+          "label": "Daptomicina",
+          "aliases": [
+            "daptomicina"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "terapia antibiotica",
+          "antibiotic",
+          "antimicrob",
+          "ceftriaxone",
+          "cefotaxim",
+          "ceftazidim",
+          "cefepime",
+          "piperacillina",
+          "tazobactam",
+          "meropenem",
+          "imipenem",
+          "ertapenem",
+          "vancomicina",
+          "linezolid",
+          "amoxicillina",
+          "levofloxacina",
+          "ciprofloxacina",
+          "gentamicina",
+          "amikacina",
+          "aztreonam"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 102,
       "bloodPressure": "128/70",
@@ -155,7 +268,7 @@
       "temperature": 38.2,
       "respiratoryRate": 22
     },
-    "examBudgetEuro": 60,
+    "examBudgetEuro": 80,
     "demographics": {
       "age": 79,
       "sex": "F",

@@ -139,6 +139,177 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "ceftriaxone",
+          "label": "Ceftriaxone",
+          "aliases": [
+            "ceftriaxone"
+          ]
+        },
+        {
+          "id": "piperacillina-tazobactam",
+          "label": "Piperacillina/Tazobactam",
+          "aliases": [
+            "piperacillina/tazobactam"
+          ]
+        },
+        {
+          "id": "meropenem",
+          "label": "Meropenem",
+          "aliases": [
+            "meropenem"
+          ]
+        },
+        {
+          "id": "azitromicina",
+          "label": "Azitromicina",
+          "aliases": [
+            "azitromicina"
+          ]
+        },
+        {
+          "id": "levofloxacina",
+          "label": "Levofloxacina",
+          "aliases": [
+            "levofloxacina"
+          ]
+        },
+        {
+          "id": "prednisone",
+          "label": "Prednisone",
+          "aliases": [
+            "prednisone"
+          ]
+        },
+        {
+          "id": "metilprednisolone",
+          "label": "Metilprednisolone",
+          "aliases": [
+            "metilprednisolone"
+          ]
+        },
+        {
+          "id": "ringer-lattato",
+          "label": "Ringer lattato",
+          "aliases": [
+            "ringer lattato"
+          ]
+        },
+        {
+          "id": "sodio-cloruro-0-9",
+          "label": "Sodio cloruro 0,9%",
+          "aliases": [
+            "sodio cloruro 0,9%"
+          ]
+        },
+        {
+          "id": "noradrenalina",
+          "label": "Noradrenalina",
+          "aliases": [
+            "noradrenalina"
+          ]
+        },
+        {
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
+          "aliases": [
+            "paracetamolo"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "diazepam",
+          "label": "Diazepam",
+          "aliases": [
+            "diazepam"
+          ],
+          "critical": true,
+          "rationale": "Sedazione o ansiolisi senza supporto ventilatorio in un'insufficienza respiratoria acuta: rischio di arresto respiratorio. Il divieto non riguarda l'induzione per intubazione.",
+          "unlessDone": [
+            "intubo",
+            "intubiamo",
+            "intubata",
+            "intubazione",
+            "sequenza rapida",
+            "rsi"
+          ]
+        },
+        {
+          "id": "lorazepam",
+          "label": "Lorazepam",
+          "aliases": [
+            "lorazepam"
+          ],
+          "critical": true,
+          "rationale": "Sedazione o ansiolisi senza supporto ventilatorio in un'insufficienza respiratoria acuta: rischio di arresto respiratorio. Il divieto non riguarda l'induzione per intubazione.",
+          "unlessDone": [
+            "intubo",
+            "intubiamo",
+            "intubata",
+            "intubazione",
+            "sequenza rapida",
+            "rsi"
+          ]
+        },
+        {
+          "id": "midazolam",
+          "label": "Midazolam",
+          "aliases": [
+            "midazolam"
+          ],
+          "critical": true,
+          "rationale": "Sedazione o ansiolisi senza supporto ventilatorio in un'insufficienza respiratoria acuta: rischio di arresto respiratorio. Il divieto non riguarda l'induzione per intubazione.",
+          "unlessDone": [
+            "intubo",
+            "intubiamo",
+            "intubata",
+            "intubazione",
+            "sequenza rapida",
+            "rsi"
+          ]
+        },
+        {
+          "id": "alprazolam",
+          "label": "Alprazolam",
+          "aliases": [
+            "alprazolam"
+          ],
+          "critical": true,
+          "rationale": "Sedazione o ansiolisi senza supporto ventilatorio in un'insufficienza respiratoria acuta: rischio di arresto respiratorio. Il divieto non riguarda l'induzione per intubazione.",
+          "unlessDone": [
+            "intubo",
+            "intubiamo",
+            "intubata",
+            "intubazione",
+            "sequenza rapida",
+            "rsi"
+          ]
+        }
+      ]
+    },
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "ossigeno ad alti flussi o ventilazione",
+          "alti flussi",
+          "alto flusso",
+          "hfno",
+          "hfnc",
+          "ossigen",
+          "ventilazion",
+          "intubazion",
+          "niv",
+          "cpap"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 124,
       "bloodPressure": "100/60",

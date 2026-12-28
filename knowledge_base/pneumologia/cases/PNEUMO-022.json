@@ -139,6 +139,36 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "inappropriate": [
+        {
+          "id": "levofloxacina",
+          "label": "Levofloxacina",
+          "aliases": [
+            "levofloxacina"
+          ]
+        },
+        {
+          "id": "prednisone",
+          "label": "Prednisone",
+          "aliases": [
+            "prednisone"
+          ]
+        },
+        {
+          "id": "metilprednisolone",
+          "label": "Metilprednisolone",
+          "aliases": [
+            "metilprednisolone"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 96,
       "bloodPressure": "118/74",
@@ -146,7 +176,7 @@
       "temperature": 37.6,
       "respiratoryRate": 18
     },
-    "examBudgetEuro": 40,
+    "examBudgetEuro": 90,
     "demographics": {
       "age": 36,
       "sex": "M",

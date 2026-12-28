@@ -8,6 +8,22 @@
     "cea"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "optional": [
+        {
+          "id": "macrogol",
+          "label": "Macrogol",
+          "aliases": [
+            "macrogol"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 78,
       "bloodPressure": "138/84",

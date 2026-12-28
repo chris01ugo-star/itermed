@@ -147,6 +147,23 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 140,
+    "allergies": [
+      "nessuna"
+    ],
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "interruzione della tachicardia ventricolare",
+          "cardioversion",
+          "cardiovert",
+          "shock sincronizz",
+          "shock elettric",
+          "amiodarone",
+          "procainamide"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 160,
       "bloodPressure": "128/78",
@@ -181,12 +198,43 @@
     },
     "therapyMatrix": {
       "indicated": [],
+      "optional": [
+        {
+          "id": "midazolam",
+          "label": "Midazolam",
+          "aliases": [
+            "midazolam"
+          ]
+        },
+        {
+          "id": "diazepam",
+          "label": "Diazepam",
+          "aliases": [
+            "diazepam"
+          ]
+        },
+        {
+          "id": "fentanil",
+          "label": "Fentanil",
+          "aliases": [
+            "fentanil"
+          ]
+        }
+      ],
       "contraindicated": [
         {
-          "id": "flecainide",
-          "label": "Flecainide in cardiopatia significativa",
+          "id": "verapamil",
+          "label": "Verapamil",
           "aliases": [
-            "flecainide"
+            "verapamil"
+          ],
+          "critical": true
+        },
+        {
+          "id": "digossina",
+          "label": "Digossina",
+          "aliases": [
+            "digossina"
           ]
         }
       ]

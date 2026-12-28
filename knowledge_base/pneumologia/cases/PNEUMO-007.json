@@ -139,6 +139,183 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Salbutamolo",
+          "anyOf": [
+            {
+              "id": "salbutamolo",
+              "label": "Salbutamolo",
+              "aliases": [
+                "salbutamolo"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Steroide sistemico",
+          "anyOf": [
+            {
+              "id": "prednisone",
+              "label": "Prednisone",
+              "aliases": [
+                "prednisone"
+              ]
+            },
+            {
+              "id": "metilprednisolone",
+              "label": "Metilprednisolone",
+              "aliases": [
+                "metilprednisolone"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "ICS, preferibile con formoterolo",
+          "anyOf": [
+            {
+              "id": "beclometasone-formoterolo",
+              "label": "Beclometasone/Formoterolo",
+              "aliases": [
+                "beclometasone/formoterolo"
+              ]
+            },
+            {
+              "id": "salmeterolo-fluticasone",
+              "label": "Salmeterolo/Fluticasone",
+              "aliases": [
+                "salmeterolo/fluticasone"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "ipratropio-bromuro",
+          "label": "Ipratropio bromuro",
+          "aliases": [
+            "ipratropio bromuro"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "diazepam",
+          "label": "Diazepam",
+          "aliases": [
+            "diazepam"
+          ],
+          "critical": true,
+          "rationale": "Sedazione o ansiolisi senza supporto ventilatorio in un'insufficienza respiratoria acuta: rischio di arresto respiratorio. Il divieto non riguarda l'induzione per intubazione.",
+          "unlessDone": [
+            "intubo",
+            "intubiamo",
+            "ho intubato",
+            "abbiamo intubato",
+            "intubazione orotracheale",
+            "intubazione urgente",
+            "intubazione d'urgenza",
+            "sequenza rapida",
+            "rsi"
+          ]
+        },
+        {
+          "id": "lorazepam",
+          "label": "Lorazepam",
+          "aliases": [
+            "lorazepam"
+          ],
+          "critical": true,
+          "rationale": "Sedazione o ansiolisi senza supporto ventilatorio in un'insufficienza respiratoria acuta: rischio di arresto respiratorio. Il divieto non riguarda l'induzione per intubazione.",
+          "unlessDone": [
+            "intubo",
+            "intubiamo",
+            "ho intubato",
+            "abbiamo intubato",
+            "intubazione orotracheale",
+            "intubazione urgente",
+            "intubazione d'urgenza",
+            "sequenza rapida",
+            "rsi"
+          ]
+        },
+        {
+          "id": "midazolam",
+          "label": "Midazolam",
+          "aliases": [
+            "midazolam"
+          ],
+          "critical": true,
+          "rationale": "Sedazione o ansiolisi senza supporto ventilatorio in un'insufficienza respiratoria acuta: rischio di arresto respiratorio. Il divieto non riguarda l'induzione per intubazione.",
+          "unlessDone": [
+            "intubo",
+            "intubiamo",
+            "ho intubato",
+            "abbiamo intubato",
+            "intubazione orotracheale",
+            "intubazione urgente",
+            "intubazione d'urgenza",
+            "sequenza rapida",
+            "rsi"
+          ]
+        },
+        {
+          "id": "alprazolam",
+          "label": "Alprazolam",
+          "aliases": [
+            "alprazolam"
+          ],
+          "critical": true,
+          "rationale": "Sedazione o ansiolisi senza supporto ventilatorio in un'insufficienza respiratoria acuta: rischio di arresto respiratorio. Il divieto non riguarda l'induzione per intubazione.",
+          "unlessDone": [
+            "intubo",
+            "intubiamo",
+            "ho intubato",
+            "abbiamo intubato",
+            "intubazione orotracheale",
+            "intubazione urgente",
+            "intubazione d'urgenza",
+            "sequenza rapida",
+            "rsi"
+          ]
+        },
+        {
+          "id": "propranololo",
+          "label": "Propranololo",
+          "aliases": [
+            "propranololo"
+          ],
+          "critical": true
+        },
+        {
+          "id": "bisoprololo",
+          "label": "Bisoprololo",
+          "aliases": [
+            "bisoprololo"
+          ]
+        },
+        {
+          "id": "metoprololo",
+          "label": "Metoprololo",
+          "aliases": [
+            "metoprololo"
+          ]
+        },
+        {
+          "id": "morfina",
+          "label": "Morfina",
+          "aliases": [
+            "morfina"
+          ]
+        }
+      ]
+    },
     "vitals": {
       "heartRate": 120,
       "bloodPressure": "140/86",
@@ -146,7 +323,7 @@
       "temperature": 36.7,
       "respiratoryRate": 26
     },
-    "examBudgetEuro": 50,
+    "examBudgetEuro": 110,
     "demographics": {
       "age": 41,
       "sex": "M",

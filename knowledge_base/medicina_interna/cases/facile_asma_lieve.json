@@ -135,6 +135,10 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 120,
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 82,
       "bloodPressure": "118/72",
@@ -166,29 +170,63 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Controllo con ICS",
+          "label": "Controllo con ICS-formoterolo",
           "anyOf": [
             {
-              "id": "ics-form",
-              "label": "ICS-formoterolo o ICS più SABA",
+              "id": "beclometasone-formoterolo",
+              "label": "Beclometasone/Formoterolo",
               "aliases": [
-                "budesonide",
-                "formoterolo",
-                "beclometasone",
-                "cortisone inalatorio",
-                "ics"
+                "beclometasone/formoterolo"
               ]
             }
           ]
         }
       ],
+      "optional": [
+        {
+          "id": "salbutamolo",
+          "label": "Salbutamolo",
+          "aliases": [
+            "salbutamolo"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "pantoprazolo",
+          "label": "Pantoprazolo",
+          "aliases": [
+            "pantoprazolo"
+          ]
+        },
+        {
+          "id": "omeprazolo",
+          "label": "Omeprazolo",
+          "aliases": [
+            "omeprazolo"
+          ]
+        },
+        {
+          "id": "esomeprazolo",
+          "label": "Esomeprazolo",
+          "aliases": [
+            "esomeprazolo"
+          ]
+        },
+        {
+          "id": "sodio-alginato-sodio-bicarbonato",
+          "label": "Sodio alginato / Sodio bicarbonato",
+          "aliases": [
+            "sodio alginato / sodio bicarbonato"
+          ]
+        }
+      ],
       "contraindicated": [
         {
-          "id": "solo-saba",
-          "label": "Solo salbutamolo",
+          "id": "propranololo",
+          "label": "Propranololo",
           "aliases": [
-            "solo salbutamolo",
-            "solo saba"
+            "propranololo"
           ]
         }
       ]

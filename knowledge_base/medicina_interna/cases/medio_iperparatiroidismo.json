@@ -149,6 +149,10 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 90,
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "138/82",
@@ -185,10 +189,10 @@
       "indicated": [],
       "contraindicated": [
         {
-          "id": "cinacalcet",
-          "label": "Cinacalcet in un candidato chirurgico",
+          "id": "calcio-gluconato",
+          "label": "Calcio gluconato",
           "aliases": [
-            "cinacalcet"
+            "calcio gluconato"
           ]
         }
       ]

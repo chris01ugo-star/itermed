@@ -144,6 +144,56 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Anticoagulante a vita",
+          "anyOf": [
+            {
+              "id": "apixaban",
+              "label": "Apixaban",
+              "aliases": [
+                "apixaban"
+              ]
+            },
+            {
+              "id": "rivaroxaban",
+              "label": "Rivaroxaban",
+              "aliases": [
+                "rivaroxaban"
+              ]
+            },
+            {
+              "id": "edoxaban",
+              "label": "Edoxaban",
+              "aliases": [
+                "edoxaban"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "eparina-sodica",
+          "label": "Eparina sodica",
+          "aliases": [
+            "eparina sodica"
+          ]
+        },
+        {
+          "id": "enoxaparina-sodica",
+          "label": "Enoxaparina sodica",
+          "aliases": [
+            "enoxaparina sodica"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 86,
       "bloodPressure": "128/78",
@@ -151,7 +201,7 @@
       "temperature": 36.5,
       "respiratoryRate": 18
     },
-    "examBudgetEuro": 70,
+    "examBudgetEuro": 190,
     "demographics": {
       "age": 58,
       "sex": "M",

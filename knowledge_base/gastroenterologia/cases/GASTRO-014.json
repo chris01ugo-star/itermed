@@ -8,6 +8,143 @@
     "ecografia"
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Liquidi endovena",
+          "anyOf": [
+            {
+              "id": "ringer-lattato",
+              "label": "Ringer lattato",
+              "aliases": [
+                "ringer lattato"
+              ]
+            },
+            {
+              "id": "sodio-cloruro-0-9",
+              "label": "Sodio cloruro 0,9%",
+              "aliases": [
+                "sodio cloruro 0,9%"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Analgesia",
+          "anyOf": [
+            {
+              "id": "paracetamolo",
+              "label": "Paracetamolo",
+              "aliases": [
+                "paracetamolo"
+              ]
+            },
+            {
+              "id": "ketorolac",
+              "label": "Ketorolac",
+              "aliases": [
+                "ketorolac"
+              ]
+            },
+            {
+              "id": "diclofenac",
+              "label": "Diclofenac",
+              "aliases": [
+                "diclofenac"
+              ]
+            },
+            {
+              "id": "morfina",
+              "label": "Morfina",
+              "aliases": [
+                "morfina"
+              ]
+            },
+            {
+              "id": "fentanil",
+              "label": "Fentanil",
+              "aliases": [
+                "fentanil"
+              ]
+            },
+            {
+              "id": "tramadolo",
+              "label": "Tramadolo",
+              "aliases": [
+                "tramadolo"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Antibiotico",
+          "anyOf": [
+            {
+              "id": "ceftriaxone",
+              "label": "Ceftriaxone",
+              "aliases": [
+                "ceftriaxone"
+              ]
+            },
+            {
+              "id": "piperacillina-tazobactam",
+              "label": "Piperacillina/Tazobactam",
+              "aliases": [
+                "piperacillina/tazobactam"
+              ]
+            },
+            {
+              "id": "meropenem",
+              "label": "Meropenem",
+              "aliases": [
+                "meropenem"
+              ]
+            },
+            {
+              "id": "amoxicillina-acido-clavulanico",
+              "label": "Amoxicillina/Acido clavulanico",
+              "aliases": [
+                "amoxicillina/acido clavulanico"
+              ]
+            }
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "metronidazolo",
+          "label": "Metronidazolo",
+          "aliases": [
+            "metronidazolo"
+          ]
+        },
+        {
+          "id": "scopolamina-butilbromuro",
+          "label": "Scopolamina butilbromuro",
+          "aliases": [
+            "scopolamina butilbromuro"
+          ]
+        },
+        {
+          "id": "ondansetron",
+          "label": "Ondansetron",
+          "aliases": [
+            "ondansetron"
+          ]
+        },
+        {
+          "id": "metoclopramide",
+          "label": "Metoclopramide",
+          "aliases": [
+            "metoclopramide"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 104,
       "bloodPressure": "136/84",
@@ -15,7 +152,7 @@
       "temperature": 38.4,
       "respiratoryRate": 20
     },
-    "examBudgetEuro": 70,
+    "examBudgetEuro": 100,
     "advancedExams": {
       "values": {
         "emocromo": {
@@ -222,7 +359,7 @@
     "appropriatenessIndicators": [
       "Eseguire in sequenza il gold path: emocromo → enzimi-epatici → ecografia.",
       "Non prescrivere di prima intenzione: pet-tc, colonscopia (Tokyo_Guidelines_TG18_Cholecystitis.pdf).",
-      "Budget SSN di riferimento: €70."
+      "Budget SSN di riferimento: €100."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Il paziente deve seguire il gold path per garantire una corretta diagnosi e trattamento.",

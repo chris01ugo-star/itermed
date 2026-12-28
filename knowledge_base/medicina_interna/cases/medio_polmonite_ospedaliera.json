@@ -141,6 +141,36 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 110,
+    "allergies": [
+      "nessuna"
+    ],
+    "killerRules": {
+      "fatalIfOmitted": [
+        [
+          "terapia antibiotica",
+          "antibiotic",
+          "antimicrob",
+          "ceftriaxone",
+          "cefotaxim",
+          "ceftazidim",
+          "cefepime",
+          "piperacillina",
+          "tazobactam",
+          "meropenem",
+          "imipenem",
+          "ertapenem",
+          "vancomicina",
+          "linezolid",
+          "amoxicillina",
+          "levofloxacina",
+          "ciprofloxacina",
+          "gentamicina",
+          "amikacina",
+          "aztreonam"
+        ]
+      ]
+    },
     "vitals": {
       "heartRate": 104,
       "bloodPressure": "110/68",
@@ -172,34 +202,63 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Piperacillina-tazobactam senza macrolide",
+          "label": "Antibiotico della polmonite ospedaliera",
           "anyOf": [
             {
-              "id": "pip",
-              "label": "Piperacillina-tazobactam",
+              "id": "piperacillina-tazobactam",
+              "label": "Piperacillina/Tazobactam",
               "aliases": [
-                "piperacillina",
-                "tazobactam"
+                "piperacillina/tazobactam"
               ]
             }
           ]
         }
       ],
-      "contraindicated": [
+      "optional": [
         {
-          "id": "macro",
-          "label": "Macrolide aggiunto",
+          "id": "paracetamolo",
+          "label": "Paracetamolo",
           "aliases": [
-            "azitromicina",
-            "claritromicina"
+            "paracetamolo"
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "levofloxacina",
+          "label": "Levofloxacina",
+          "aliases": [
+            "levofloxacina"
           ]
         },
         {
-          "id": "vanco",
-          "label": "Vancomicina senza fattori MRSA",
+          "id": "amoxicillina-acido-clavulanico",
+          "label": "Amoxicillina/Acido clavulanico",
           "aliases": [
-            "vancomicina",
-            "linezolid"
+            "amoxicillina/acido clavulanico"
+          ]
+        },
+        {
+          "id": "daptomicina",
+          "label": "Daptomicina",
+          "aliases": [
+            "daptomicina"
+          ]
+        }
+      ],
+      "contraindicated": [
+        {
+          "id": "azitromicina",
+          "label": "Azitromicina",
+          "aliases": [
+            "azitromicina"
+          ]
+        },
+        {
+          "id": "vancomicina",
+          "label": "Vancomicina",
+          "aliases": [
+            "vancomicina"
           ]
         }
       ]

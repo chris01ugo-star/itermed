@@ -103,6 +103,54 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [
+        {
+          "label": "Reidratazione",
+          "anyOf": [
+            {
+              "id": "ringer-lattato",
+              "label": "Ringer lattato",
+              "aliases": [
+                "ringer lattato"
+              ]
+            },
+            {
+              "id": "sodio-cloruro-0-9",
+              "label": "Sodio cloruro 0,9%",
+              "aliases": [
+                "sodio cloruro 0,9%"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Antipiretico",
+          "anyOf": [
+            {
+              "id": "paracetamolo",
+              "label": "Paracetamolo",
+              "aliases": [
+                "paracetamolo"
+              ]
+            }
+          ]
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "loperamide",
+          "label": "Loperamide",
+          "aliases": [
+            "loperamide"
+          ]
+        }
+      ],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 105,
       "bloodPressure": "110/70",

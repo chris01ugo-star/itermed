@@ -147,6 +147,13 @@
     }
   ],
   "baselineExamFindings": {
+    "allergies": [
+      "nessuna"
+    ],
+    "therapyMatrix": {
+      "indicated": [],
+      "contraindicated": []
+    },
     "vitals": {
       "heartRate": 76,
       "bloodPressure": "124/78",
@@ -154,7 +161,7 @@
       "temperature": 36.4,
       "respiratoryRate": 14
     },
-    "examBudgetEuro": 40,
+    "examBudgetEuro": 120,
     "demographics": {
       "age": 55,
       "sex": "M",

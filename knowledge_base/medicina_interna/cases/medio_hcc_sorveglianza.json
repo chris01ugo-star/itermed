@@ -135,6 +135,10 @@
     }
   ],
   "baselineExamFindings": {
+    "examBudgetEuro": 120,
+    "allergies": [
+      "nessuna"
+    ],
     "vitals": {
       "heartRate": 74,
       "bloodPressure": "124/76",
@@ -165,16 +169,7 @@
     },
     "therapyMatrix": {
       "indicated": [],
-      "contraindicated": [
-        {
-          "id": "solo-afp",
-          "label": "Solo alfafetoproteina",
-          "aliases": [
-            "alfafetoproteina",
-            "afp"
-          ]
-        }
-      ]
+      "contraindicated": []
     },
     "outcomeRules": {
       "win": [
