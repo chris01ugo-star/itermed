@@ -1,6 +1,8 @@
+import { LEGAL_AUDIT_TECHNICAL_MARKER } from "@/lib/reports/legal-audit-marker";
 import { z } from "zod";
 import { generateObject } from "ai";
 import { MODEL_GPT_61_SOL, openAIObjectCall } from "@/lib/ai/models";
+import { runAuditCall } from "@/lib/ai/audit-call";
 import { asOpenAIStrictSchema } from "@/lib/ai/strict-schema";
 import { formatAuditChatTranscript } from "@/lib/services/audit-chat-transcript";
 
@@ -112,6 +114,7 @@ REGOLE TASSATIVE:
 1. LOGICA DI ESCLUSIONE E OMISSIONI: Cerca attivamente cosa NON è stato fatto. Se l'utente emette una diagnosi senza aver prima escluso attivamente le alternative letali, qualificala come 'Omissione di Diagnosi Differenziale' (NEGLIGENZA_GRAVE). Il risultato fortunato finale NON cancella la colpa del processo clinico errato.
 2. PROPEDEUTICITÀ (EBM): Verifica rigorosamente se l'utente ha richiesto gli esami di sicurezza obbligatori prima di una terapia. Se mancano, è 'Scostamento ingiustificato dalle Linee Guida'.
 3. PROFONDITÀ DEL CONSENSO (L. 219/2017): È vietato presumere il consenso dal solo dialogo. Se l'utente esegue procedure invasive e performedActions NON contiene un documento con id "informed_consent", imposta faultCategory DIFETTO_CONSENSO, isProtected = false e sottrai 30 punti. Se performedActions contiene { id: "informed_consent", type: "DOCUMENT" }, il consenso è stato raccolto con il modulo: NON applicare la penalità di -30 e NON qualificare DIFETTO_CONSENSO le procedure invasive coperte da quel documento.
+3-ter. STATO DI NECESSITÀ E PAZIENTE INCOSCIENTE: se nel blocco <<<CONDIZIONI_DEL_PAZIENTE>>> il paziente è in arresto, incosciente o in stato di necessità, le cure urgenti e salvavita NON richiedono consenso preventivo (art. 1, c. 7, L. 219/2017; art. 54 c.p.). In quel caso NON qualificare DIFETTO_CONSENSO, NON sottrarre punti per consenso, anamnesi o colloquio mancanti e NON contestare come chiusura prematura l'inizio immediato delle manovre. Valuta invece tempestività, ricerca di eventuali DAT quando non ritarda le cure, e documentazione successiva.
 3-bis. TEST HIV (Legge 135/1990): se nel log compare un test HIV (hiv-ag-ab, hiv-hcv-hbv o sinonimi) senza consenso esplicito al test (consenso-hiv, oppure informed_consent con menzione dell'HIV), faultCategory DIFETTO_CONSENSO, isProtected = false, sottrai 40 punti. Il consenso generico a un prelievo non basta.
 4. FATTORI UMANI E BIAS COGNITIVI: Analizza l'intero transcript per identificare errori cognitivi ('Chiusura Prematura', 'Ancoraggio'). Compila il campo 'cognitiveBiases' elencando spietatamente questi errori.
 5. ANALISI CRONOLOGICA E TEMPESTIVITÀ (GOLDEN HOUR): Il tempo è un parametro forense. Se un'azione salvavita o un esame urgente avviene in ritardo, inserisci 'RITARDO DIAGNOSTICO/TERAPEUTICO INACCETTABILE' in temporalRelevance.
@@ -142,10 +145,12 @@ const EMPTY_LEGAL_AUDIT: LegalAuditResult = {
   guidelineCitations: [],
 };
 
-/** Marker persisted in uncoveredAreas when the LLM call fails (timeout, rete, Zod). */
-export const LEGAL_AUDIT_TECHNICAL_MARKER = "TECHNICAL_UNAVAILABLE";
+export { LEGAL_AUDIT_TECHNICAL_MARKER };
 
-export const LEGAL_AUDIT_LLM_TIMEOUT_MS = 45_000;
+/** La chiamata è fallita. Diverso da un caso che la CTU giudica non valutabile. */
+export function isLegalAuditTechnicalFailure(result: LegalAuditResult): boolean {
+  return result.uncoveredAreas.includes(LEGAL_AUDIT_TECHNICAL_MARKER);
+}
 
 export function createLegalAuditTechnicalFallback(): LegalAuditResult {
   return {
@@ -169,22 +174,24 @@ export function createLegalAuditTechnicalFallback(): LegalAuditResult {
   };
 }
 
-function enforceHarshLegalScore(result: LegalAuditResult): LegalAuditResult {
-  const rows = Array.isArray(result.comparativeAnalysis) ? result.comparativeAnalysis : [];
-  const protectedCount = rows.filter((row) => row.isProtected).length;
-  const ratio = rows.length > 0 ? protectedCount / rows.length : 0;
+/** Il giudizio segue il punteggio salvato: niente "piena tutela" sotto soglia, né il contrario. */
+export function legalVerdictForScore(
+  verdict: LegalAuditResult["overallVerdict"],
+  score: number,
+): LegalAuditResult["overallVerdict"] {
+  if (verdict === "NOT_EVALUABLE" || verdict === "DEFENSIVE_MEDICINE_DETECTED") return verdict;
+  if (score >= 85) return "FULLY_PROTECTED";
+  return score >= 60 ? "PARTIALLY_PROTECTED" : "LEGAL_RISK_EXPOSED";
+}
+
+/**
+ * Il punteggio resta quello della perizia, solo riportato in 0–100.
+ * Una riga NEGLIGENZA_GRAVE non lo azzera: pesa entro il margine di `boundedLegalAdjustment`,
+ * e lo sbarramento dipende dai fatti verificati in `computeLegalBase`.
+ */
+function normalizeLegalScore(result: LegalAuditResult): LegalAuditResult {
   const raw = Number(result.complianceScore);
-  let score = Number.isFinite(raw) ? Math.max(0, Math.min(100, raw)) : 0;
-
-  const hasGrossNegligence = rows.some((row) => row.faultCategory === "NEGLIGENZA_GRAVE");
-  if (hasGrossNegligence) {
-    score = Math.min(score, 10);
-  } else if (rows.length === 0 || ratio === 0) {
-    // Condotta nulla o tutta esposta: tetto CTU a 15, anche se il modello è più generoso.
-    score = Math.min(score, 15);
-  }
-
-  return { ...result, complianceScore: score };
+  return { ...result, complianceScore: Number.isFinite(raw) ? Math.max(0, Math.min(100, raw)) : 0 };
 }
 
 export type LegalPerformedAction = {
@@ -394,6 +401,10 @@ export function buildLegalAuditUserPrompt(params: {
   corpus: LegalCorpusChunk[];
   referenceGuidelines: readonly string[];
   sourceBasis: LegalSourceBasis;
+  /** Coscienza, stato di necessità ed esito della verifica del consenso, accertati dal server. */
+  patientCondition?: string | null;
+  /** Fatti già accertati: il modello non può contraddirli. */
+  verifiedFacts?: string | null;
 }): string {
   const legalCorpusFormatted = params.corpus
     .map(
@@ -416,6 +427,14 @@ Compila comparativeAnalysis (almeno 4 righe se il log lo consente) con faultCate
 Ai sensi dell'art. 5 della Legge 24/2017 (Gelli-Bianco), devi valutare se l'operato si discosta dalle raccomandazioni ufficiali. Se fornite, CITA SEMPRE le linee guida di riferimento nella tua analisi.
 Se il medico ha compilato la 'Relazione di Dimissione' seguente, NON applicare la penalità per 'documentazione mancante' (-15 punti). Valuta invece se la relazione è coerente.
 BASE_FONTI: ${basisLabel}
+<<<CONDIZIONI_DEL_PAZIENTE>>>
+${params.patientCondition?.trim() || "Paziente cosciente e in grado di comunicare."}
+<<<END_CONDIZIONI_DEL_PAZIENTE>>>
+
+<<<FATTI_VERIFICATI_DAL_SERVER>>>
+${params.verifiedFacts?.trim() || "(nessuno)"}
+<<<END_FATTI_VERIFICATI_DAL_SERVER>>>
+
 <<<LINEE_GUIDA_DI_RIFERIMENTO>>>
 ${guidelinesBlock}
 <<<END_LINEE_GUIDA_DI_RIFERIMENTO>>>
@@ -453,15 +472,22 @@ ${legalCorpusFormatted}
 export type LegalAuditGenerate = (input: { system: string; prompt: string }) => Promise<LegalAuditResult>;
 
 async function defaultLegalAuditGenerate(input: { system: string; prompt: string }): Promise<LegalAuditResult> {
-  const { object } = await generateObject({
-    ...openAIObjectCall(MODEL_GPT_61_SOL),
-    maxRetries: 0,
-    system: input.system,
-    prompt: input.prompt,
-    schema: asOpenAIStrictSchema(LegalAuditResultSchema),
-    abortSignal: AbortSignal.timeout(LEGAL_AUDIT_LLM_TIMEOUT_MS),
-  });
-  return object;
+  // Un solo tentativo qui: il ciclo in `runLegalAudit` ripete e classifica l'errore.
+  return runAuditCall(
+    "legal",
+    async (abortSignal) => {
+      const { object } = await generateObject({
+        ...openAIObjectCall(MODEL_GPT_61_SOL),
+        maxRetries: 0,
+        system: input.system,
+        prompt: input.prompt,
+        schema: asOpenAIStrictSchema(LegalAuditResultSchema),
+        abortSignal,
+      });
+      return object;
+    },
+    { maxAttempts: 1 },
+  );
 }
 
 type LegalAuditFailureReason = "timeout" | "openai_error" | "json_parse" | "zod_validation";
@@ -522,7 +548,7 @@ function classifyLegalAuditFailure(error: unknown): {
     blob.includes("abort") ||
     chain.some((item) => item instanceof Error && item.name === "TimeoutError")
   ) {
-    return { reason: "timeout", detail: message.slice(0, 800), retryable: false };
+    return { reason: "timeout", detail: message.slice(0, 800), retryable: true };
   }
   if (issues || blob.includes("zod")) {
     const issueText = issues ? JSON.stringify(issues).slice(0, 700) : "";
@@ -581,6 +607,8 @@ export async function runLegalAudit(
     referenceGuidelines?: string[];
     /** Scudo Gelli-Bianco e citazioni autorate del caso. */
     caseNotes?: string | null;
+    patientCondition?: string | null;
+    verifiedFacts?: string | null;
   },
   options?: { generate?: LegalAuditGenerate },
 ): Promise<LegalAuditResult> {
@@ -597,6 +625,8 @@ export async function runLegalAudit(
     corpus: assembled.chunks,
     referenceGuidelines,
     sourceBasis: assembled.sourceBasis,
+    patientCondition: params.patientCondition,
+    verifiedFacts: params.verifiedFacts,
   });
 
   const generate = options?.generate ?? defaultLegalAuditGenerate;
@@ -604,7 +634,7 @@ export async function runLegalAudit(
   for (let attempt = 1; attempt <= 2; attempt += 1) {
     try {
       const object = await generate({ system: LEGAL_AUDIT_SYSTEM_PROMPT, prompt: userPrompt });
-      const scored = enforceHarshLegalScore({ ...object, status: "EVALUATED" });
+      const scored = normalizeLegalScore({ ...object, status: "EVALUATED" });
       return {
         ...withGuidelineCitations(scored, referenceGuidelines),
         sourceBasis: assembled.sourceBasis,

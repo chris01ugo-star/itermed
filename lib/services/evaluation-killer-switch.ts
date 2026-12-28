@@ -13,20 +13,11 @@ import {
   type BlockingFail,
   type CaseFatalExamRef,
 } from "@/lib/services/evaluation-scoring";
-import { detectAllergyFatalPrescriptions } from "@/lib/services/evaluation-allergies";
-import { classifyIncongruentExamPenalty } from "@/lib/services/exam-incongruence-penalty";
+import { mentionsAffirmatively } from "@/lib/clinical/negation";
+import { evaluateTherapyAppropriateness } from "@/lib/services/evaluation-medications";
+import { collectLlmFatalClaims, verifyFatalClaims } from "@/lib/services/fatal-error-verification";
 
 const KILLER_SWITCH_CAP = 17.9;
-
-/**
- * Life-saving actions only — matched against protocolAction / critical description,
- * NOT against free-text rationales (avoids stroke/ACS keyword false positives).
- */
-const FATAL_LIFE_SAVING_ACTION_PATTERN =
-  /tc\s*encefal|tac\s*encefal|angio[\s-]?tc|rm\s*encefal|fibrinol|rt[\s-]?pa|alteplase|trombol|perfus(?:ione)?\s*coronar|pci\s*primar|angioplast(?:ica)?\s*primar|ecg\s*12|aspirina|acetilsalicilico|asa\s*carico|doppio\s*antiaggreg|defibrill|rcp\s*avanzat|intubaz|via\s*aerea|adrenalina|epinefrina|adrenalina\s*im/i;
-
-const FATAL_ALLERGY_DRUG_ACTION_PATTERN =
-  /allerg|anafil|controindicazion[ei].{0,40}farmac|farmaco.{0,40}controindic/i;
 
 export type KillerSwitchCaseContext = {
   mandatoryExams?: CaseFatalExamRef[] | null;
@@ -38,8 +29,10 @@ export type KillerSwitchCaseContext = {
     id: string;
     commercialName: string;
     activeIngredient: string;
+    posology?: string;
   }> | null;
-  /** Chat, referto e azioni: per farmaci e gesti che non sono id di esame. */
+  goldStandardPath?: readonly string[] | null;
+  /** Parole del medico e referto: per farmaci e gesti che non sono id di esame. */
   narrativeText?: string | null;
 };
 
@@ -85,13 +78,24 @@ function textMentionsExam(text: string, exam: CaseFatalExamRef): boolean {
   return false;
 }
 
-/** Detects clinically fatal errors from the case flag `isFatal` and the legacy regex. */
+/**
+ * Errori fatali accertati. Il caso li dichiara (`isFatal`, `killerRules`) oppure l'LLM li
+ * propone e il registro li conferma. Le proposte non confermate finiscono in `comments`.
+ */
 export function detectFatalErrors(
   analytical: AnalyticalEvaluation,
   caseContext?: KillerSwitchCaseContext | null,
 ): FatalError[] {
+  return assessFatalErrors(analytical, caseContext).fatalErrors;
+}
+
+export function assessFatalErrors(
+  analytical: AnalyticalEvaluation,
+  caseContext?: KillerSwitchCaseContext | null,
+): { fatalErrors: FatalError[]; comments: FatalError[] } {
   const seen = new Set<string>();
   const errors: FatalError[] = [];
+  let comments: FatalError[] = [];
 
   const push = (description: string, rationale: string) => {
     const key = description.slice(0, 80);
@@ -100,57 +104,23 @@ export function detectFatalErrors(
     errors.push({ description, rationale });
   };
 
-  for (const action of analytical.criticalActions ?? []) {
-    if (!action?.performed && action?.criticalLevel === "HIGH") {
-      const desc = action.description ?? "";
-      // Only treat HIGH omissions as fatal when the omitted action itself is life-saving.
-      if (FATAL_LIFE_SAVING_ACTION_PATTERN.test(desc) || FATAL_ALLERGY_DRUG_ACTION_PATTERN.test(desc)) {
-        push(desc || "Azione critica salvavita omessa", action.feedback ?? "");
-      }
-    }
-  }
-
-  for (const action of analytical.inappropriateActions ?? []) {
-    if (!action?.performed) continue;
-    const desc = action.description ?? "";
-    const tier = classifyIncongruentExamPenalty({
-      isFatal: (action.penaltyWeight ?? 0) >= 40,
-      name: desc,
-      description: `${action.feedback ?? ""} ${action.evidenceCitation ?? ""}`,
+  const claims = collectLlmFatalClaims(analytical);
+  if (Array.isArray(caseContext?.executedActionIds)) {
+    const verdict = verifyFatalClaims(claims, {
+      executedActionIds: caseContext.executedActionIds,
+      mandatoryExams: caseContext.mandatoryExams,
+      inappropriateExams: caseContext.inappropriateExams,
+      goldStandardPath: caseContext.goldStandardPath,
+      therapy: evaluateTherapyAppropriateness({
+        baselineExamFindings: caseContext.baselineExamFindings,
+        prescriptions: caseContext.prescribedMedications,
+      }),
     });
-    if (tier.triggersKillerSwitch) {
-      push(
-        `Azione letale eseguita: ${desc || "esame controindicato"}`,
-        action.evidenceCitation || action.feedback || tier.rationale,
-      );
-      continue;
-    }
-    if (
-      (action.penaltyWeight ?? 0) >= 40 &&
-      (FATAL_LIFE_SAVING_ACTION_PATTERN.test(desc) || FATAL_ALLERGY_DRUG_ACTION_PATTERN.test(desc))
-    ) {
-      push(`Azione inappropriata: ${desc || "n/d"}`, action.evidenceCitation || action.feedback || "");
-    }
-  }
-
-  for (const row of analytical.clinicalDeltaTable ?? []) {
-    if (!row || (row.status !== "MISSED" && row.status !== "DELAYED")) continue;
-    // Match ONLY the protocol action label — never explanatory penalty text.
-    const protocol = row.protocolAction ?? "";
-    if (!FATAL_LIFE_SAVING_ACTION_PATTERN.test(protocol)) continue;
-    if (row.status === "DELAYED") {
-      // Delayed life-saving step is fatal only when reason explicitly marks time-critical harm.
-      const reason = row.penaltyOrBonusReason ?? "";
-      if (!/entro\s*\d|finestra|tempo.?dipendent|ritardo\s*critico|fatale|catastrof/i.test(reason)) {
-        continue;
-      }
-    }
-    push(protocol || "Omissione critica salvavita", row.penaltyOrBonusReason ?? "");
-  }
-
-  for (const fatal of analytical.fatalErrors ?? []) {
-    if (!fatal) continue;
-    push(fatal.description ?? "Errore fatale", fatal.rationale ?? "");
+    for (const item of verdict.confirmed) push(item.description, item.rationale);
+    comments = verdict.comments;
+  } else {
+    // Senza registro nessuna proposta è verificabile.
+    comments = claims.map(({ description, rationale }) => ({ description, rationale }));
   }
 
   const prescriptionHay = (caseContext?.prescribedMedications ?? [])
@@ -161,9 +131,7 @@ export function detectFatalErrors(
     caseContext?.narrativeText ?? "",
     ...(caseContext?.executedActionIds ?? []),
     prescriptionHay,
-  ]
-    .join("\n")
-    .toLowerCase();
+  ].join("\n");
   const rules = readKillerRules(caseContext?.baselineExamFindings);
   for (const aliases of rules.fatalIfPrescribed) {
     if (!aliases.some((alias) => prescriptionHay.includes(alias))) continue;
@@ -175,7 +143,7 @@ export function detectFatalErrors(
   const canJudgeOmission = narrative.trim().length > 40;
   for (const aliases of rules.fatalIfOmitted) {
     if (!canJudgeOmission) continue;
-    if (aliases.some((alias) => narrative.includes(alias))) continue;
+    if (aliases.some((alias) => mentionsAffirmatively(narrative, alias))) continue;
     push(
       `Omissione salvavita: ${aliases[0]}`,
       "Azione marcata fatale nel caso clinico e assente da chat, prescrizioni e registro esecutivo.",
@@ -225,7 +193,7 @@ export function detectFatalErrors(
     }
   }
 
-  return errors;
+  return { fatalErrors: errors, comments };
 }
 
 /** Killer Switch: fatal clinical error caps final grade at ≤17.9/30. */
@@ -261,7 +229,7 @@ export function buildMacroAreaRationales(
       rationale: (() => {
         const clin = breakdown.clinical;
         if (clin.iatrogenicCritical) {
-          return `Danno Iatrogeno Critico (Classe III ESC/AHA) — Accuratezza 0. Registro: ${(clin.classI?.executed ?? 0)}/${(clin.classI?.expected ?? 0)} Classe I.`;
+          return `Danno Iatrogeno Critico (Classe III) — Accuratezza 0. Registro: ${(clin.classI?.executed ?? 0)}/${(clin.classI?.expected ?? 0)} Classe I.`;
         }
         const dims = clin.dimensions;
         if (dims) {
@@ -272,7 +240,7 @@ export function buildMacroAreaRationales(
                   : ""
               }).`
             : "";
-          return `ESC/AHA: Classe I ${dims.classIAdherence.met}/${dims.classIAdherence.expected} (${dims.classIAdherence.score}/100) · Classe III evitamento ${dims.classIIIAvoidance.score}/100 · Sequenza ${dims.diagnosticSequencing.score}/100${therapy}`;
+          return `Raccomandazioni: Classe I ${dims.classIAdherence.met}/${dims.classIAdherence.expected} (${dims.classIAdherence.score}/100) · Classe III evitamento ${dims.classIIIAvoidance.score}/100 · Sequenza ${dims.diagnosticSequencing.score}/100${therapy}`;
         }
         return clin.qualitativeLabel
           ? clin.qualitativeLabel

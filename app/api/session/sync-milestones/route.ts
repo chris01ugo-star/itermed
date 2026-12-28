@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { getSessionUserId, unauthorizedJson } from "@/lib/api-session";
 import { authorizeOwnedLiveSession, caseIdsReferToSameResolvedCase } from "@/lib/access";
-import { detectMilestonesFromTurn } from "@/lib/simulator/milestone-tracker";
+import { DIAGNOSIS_VERDICT_MILESTONE_KEY, detectMilestonesFromTurn } from "@/lib/simulator/milestone-tracker";
 import { lockCaseSessionForUpdate } from "@/lib/simulator/case-session-lock";
 import { appendStressTimeline, type StressTimelineEntry } from "@/lib/simulator/patient-stress-engine";
 import { prisma } from "@/lib/prisma";
@@ -144,7 +144,7 @@ export async function POST(req: Request) {
   }
 
   const allMilestones = await prisma.simulationMilestone.findMany({
-    where: { sessionId: sessionKey },
+    where: { sessionId: sessionKey, milestoneKey: { not: DIAGNOSIS_VERDICT_MILESTONE_KEY } },
     select: { milestoneKey: true },
   });
 

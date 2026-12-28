@@ -32,7 +32,8 @@ import { getCaseById } from "@/lib/data/cases/registry";
 import { getCachedCaseById } from "@/lib/data/cases/registry-store";
 import { AI_PROMPT_INJECTION_GUARD } from "@/lib/security/ai-prompt-guards";
 import { fenceContext, truncateForLlmContext } from "@/lib/security/prompt-context";
-import { withOpenAIRetry } from "@/lib/ai/openai-retry";
+import { mentionsExam } from "@/lib/services/fatal-error-verification";
+import { runAuditCall } from "@/lib/ai/audit-call";
 import { MODEL_GPT_61_TERRA, openAIObjectCall, openAIObjectModel } from "@/lib/ai/models";
 import { asOpenAIStrictSchema } from "@/lib/ai/strict-schema";
 import { parseGoldStandardPath } from "@/lib/cases/simulation-time";
@@ -543,6 +544,10 @@ export type EvaluateSimulationInput = {
   timeLimitMinutes?: number | null;
   /** Diagnosi finali errate già persistite su `CaseSession.failedDiagnosisAttempts`. */
   failedDiagnosisAttempts?: number | null;
+  /** Minuto di richiesta per azione, dagli orari salvati sul server. */
+  actionTimings?: import("@/lib/services/evaluation-clinical-esc").ActionTimings | null;
+  /** Falso con paziente in arresto, incosciente o non verbale. */
+  canGiveHistory?: boolean;
   /** Stress finale del paziente (0–100), letto da `CaseSession.patientStress`. */
   finalPatientStress?: number | null;
 };
@@ -616,6 +621,8 @@ export function buildDeterministicEvaluation(
     /** Minuti del clock simulato. Senza questo dato il malus temporale non scatta. */
     elapsedMinutes?: number | null;
     timeLimitMinutes?: number | null;
+    actionTimings?: import("@/lib/services/evaluation-clinical-esc").ActionTimings | null;
+    canGiveHistory?: boolean;
     failedDiagnosisAttempts?: number | null;
     finalPatientStress?: number | null;
   },
@@ -670,6 +677,7 @@ export function buildDeterministicEvaluation(
     elapsedMinutes: params.elapsedMinutes,
     timeLimitMinutes: params.timeLimitMinutes ?? registered?.timeLimitMinutes,
     failedDiagnosisAttempts: params.failedDiagnosisAttempts,
+    actionTimings: params.actionTimings,
     finalPatientStress: params.finalPatientStress,
   });
 
@@ -685,7 +693,10 @@ export function buildDeterministicEvaluation(
     const milestoneDerived = deriveMilestoneDimensionScores({
       milestones,
       goldStandardPath: params.goldStandardPath,
-      inappropriateActions: analytical.inappropriateActions,
+      // Solo segnalazioni confermate da un esame davvero richiesto.
+      inappropriateActions: analytical.inappropriateActions.filter((action) =>
+        resolvedExams.some((exam) => mentionsExam(action.description, { examId: exam.id, name: exam.name })),
+      ),
       exams: resolvedExams,
       totalCostEuro,
       budgetEuro: params.examBudgetEuro,
@@ -759,6 +770,7 @@ export function buildDeterministicEvaluation(
     inappropriateExams: registered?.inappropriateExams,
     baselineExamFindings: params.baselineExamFindings ?? registered?.baselineExamFindings,
     prescribedMedications: params.prescribedMedications,
+    canGiveHistory: params.canGiveHistory,
   });
 
   return {
@@ -840,7 +852,7 @@ ISTRUZIONI ANALITICHE (OBBLIGATORIE):
 1) criticalActions / anamnesisQuestions / inappropriateActions / empathyChecklist — la fonte è il CHAT_TRANSCRIPT, non i bottoni.
    - SENSIBILITÀ (niente falsi negativi): executedActionIds elenca solo gli ID dei bottoni cliccati. Non basta. Scansiona OBBLIGATORIAMENTE <<<CHAT_TRANSCRIPT>>> riga per riga. Se lo studente ha posto la domanda anamnestica o ha dedotto il reperto conversando, DEVI considerarlo completato (performed=true / status=MET) anche se non ha cliccato il bottone corrispondente. Cita il turno: "Al turno #12 lo studente ha indagato le allergie".
    - Le anamnesisQuestions del caso, se presenti nel messaggio utente, si chiudono con la stessa regola: domanda fatta in chat = completata.
-   - criticalActions: TELEMETRIA qualitativa (HIGH/MEDIUM). Il voto numerico di Accuratezza Clinica resta la matrice ESC/AHA. performed=true richiede una citazione di turno o di esame, non un ID di bottone isolato.
+   - criticalActions: TELEMETRIA qualitativa (HIGH/MEDIUM). Il voto numerico di Accuratezza Clinica resta la matrice deterministica delle raccomandazioni. performed=true richiede una citazione di turno o di esame, non un ID di bottone isolato.
    - SPECIFICITÀ: per ogni malus (criticalAction non eseguita, inappropriateAction performed=true, riga MISSED/DELAYED, spesa inutile) compila evidenceCitation con il turno esatto (#N) o l'esame sbagliato (id e nome). Vietato togliere punti senza quella citazione. evidenceCitation vuota su un malus invalida il rilievo.
    - penaltyWeight di inappropriateActions: 5 se l'esame è inutile ma a basso costo/rischio, 15 se è costoso o inappropriato (es. TC Total Body inutile), 40 se è invasivo e controindicato (es. mezzo di contrasto in insufficienza renale severa). Il 40 attiva il killer switch lato server.
    - empathyChecklist: ≥4 parametri (ascolto, rassicurazione, spiegazione, gestione stress) come TELEMETRIA qualitativa. Il voto numerico di Comunicazione e Relazione Clinica è calcolato SOLO dalla FSM D-RIME (Trust/Anxiety/Defensiveness) a partire dalle categorie di intento. NON stimare Trust, Anxiety, Defensiveness, NON inventare delta (ΔT/ΔA/ΔD), NON produrre punteggi CARE/RIAS/SPIKES: il tuo unico contributo D-RIME è la telemetria checklist; la classificazione d'intento è demandata all'auditor relazionale. Imposta met=true SOLO con evidenza in <<<CHAT_TRANSCRIPT>>>; non inventare checklist tutta falsa.
@@ -1047,14 +1059,13 @@ export class EvaluationService {
       let lastGenerateError: unknown = null;
       let usedAiAnalytical = false;
 
-      // One retry: structured-output calls occasionally fail Zod once then succeed.
-      for (let attempt = 1; attempt <= 2; attempt += 1) {
+      // Timeout e secondo tentativo stanno in `createEvaluationService` (runAuditCall).
         try {
           const result = await this.deps.generateObject({
             ...openAIObjectCall(MODEL_GPT_61_TERRA),
             model: this.deps.getEvaluationModel(),
             schema: asOpenAIStrictSchema(AnalyticalEvaluationSchema),
-            maxRetries: 3,
+            maxRetries: 0,
             system: buildSystemPrompt({
               guidelines: input.guidelines,
               difficulty: input.difficulty,
@@ -1083,16 +1094,13 @@ export class EvaluationService {
           });
           analytical = normalizeAnalyticalEvaluation(result.object);
           usedAiAnalytical = true;
-          break;
         } catch (generateError) {
           lastGenerateError = generateError;
           this.deps.logger.warn("Simulation evaluation generateObject failed", {
-            attempt,
             error:
               generateError instanceof Error ? generateError.message : String(generateError),
           });
         }
-      }
 
       if (!analytical) {
         const fallbackDetail =
@@ -1154,6 +1162,8 @@ export class EvaluationService {
         elapsedMinutes: input.elapsedMinutes,
         timeLimitMinutes: input.timeLimitMinutes,
         failedDiagnosisAttempts: input.failedDiagnosisAttempts,
+        actionTimings: input.actionTimings,
+        canGiveHistory: input.canGiveHistory,
         finalPatientStress: input.finalPatientStress,
       });
 
@@ -1203,7 +1213,8 @@ export function createEvaluationService(
   const rawGenerate = overrides.generateObject ?? generateObject;
   const generateWithRetry: GenerateObjectFn = ((
     args: Parameters<GenerateObjectFn>[0],
-  ) => withOpenAIRetry(() => rawGenerate(args))) as GenerateObjectFn;
+  ) => 
+    runAuditCall("evaluation", (abortSignal) => rawGenerate({ ...args, abortSignal } as typeof args))) as GenerateObjectFn;
 
   return new EvaluationService({
     generateObject: generateWithRetry,

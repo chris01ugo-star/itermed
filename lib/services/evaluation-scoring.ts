@@ -17,6 +17,7 @@ import {
   computeEscAhaClinicalAccuracy,
   isActionIdExecuted,
   CLINICAL_RAG_REFS,
+  type ActionTimings,
 } from "@/lib/services/evaluation-clinical-esc";
 import {
   computeLegalRagConformity,
@@ -36,6 +37,8 @@ import {
   type TherapyEvaluation,
 } from "@/lib/services/evaluation-medications";
 import { detectAllergyFatalPrescriptions } from "@/lib/services/evaluation-allergies";
+import { assessableItems, examIdMatchesExactly, examIdSatisfies, isOrderableExam } from "@/lib/exam-aliases";
+import { mentionsExam } from "@/lib/services/fatal-error-verification";
 import { classifyIncongruentExamPenalty } from "@/lib/services/exam-incongruence-penalty";
 
 export {
@@ -177,7 +180,9 @@ export type ScoreBreakdown = {
     /** Azioni critiche eseguite / attese (peso). */
     earnedWeight?: number;
     totalWeight?: number;
-    /** Analisi esperta — Professore di Clinica (ESC/AHA). */
+    /** Punteggio prima dei malus di tempo, diagnosi e farmaci controindicati. */
+    prePenaltyScore?: number;
+    /** Analisi esperta — Professore di Clinica. */
     expertAnalysis?: string;
     framework?: "esc-aha-recommendation-matrix";
     qualitativeLabel?: string;
@@ -610,8 +615,8 @@ export function collectCaseFatalErrors(params: {
     ...(params.inappropriateExams ?? []),
   ] as CaseExamDefinition[];
 
-  const wasExecuted = (exam: CaseFatalExamRef): boolean => {
-    if (isActionIdExecuted(exam.examId, executed, catalog)) return true;
+  const wasExecuted = (exam: CaseFatalExamRef, strict = false): boolean => {
+    if (isActionIdExecuted(exam.examId, executed, catalog, { strict })) return true;
     const id = normalizeExamSlug(exam.examId);
     const name = normalizeExamSlug(exam.name ?? "");
     for (const raw of executed) {
@@ -637,7 +642,7 @@ export function collectCaseFatalErrors(params: {
   }
 
   for (const exam of params.inappropriateExams ?? []) {
-    if (!wasExecuted(exam)) continue;
+    if (!wasExecuted(exam, true)) continue;
     const tier = classifyIncongruentExamPenalty({
       isFatal: exam.isFatal,
       name: exam.name ?? exam.examId,
@@ -691,31 +696,14 @@ export function extractMandatoryFirstLevelExams(goldStandardPath?: string[] | nu
     );
 }
 
-/** Id autore → id di catalogo già presenti in simulatore. Match esatto, senza allargare le sottostringhe. */
-const GOLD_EXAM_ALIASES: Record<string, readonly string[]> = {
-  tossicologico: ["tox_screen"],
-  tc_cranio: ["tc"],
-  rm_encefalo: ["rm"],
-};
-
+/** Id del caso contro id o nome dell'esame richiesto: uguaglianza o alias di tabella. */
 function examMatchesGold(
   exam: { id?: string; name?: string },
   goldSlugs: string[],
 ): boolean {
-  const candidates = [exam.id, exam.name]
-    .filter((v): v is string => typeof v === "string" && v.trim().length > 0)
-    .map(normalizeExamSlug);
-  if (candidates.length === 0 || goldSlugs.length === 0) return false;
-  return goldSlugs.some((g) => {
-    if (candidates.some((c) => c.includes(g) || g.includes(c) || c === g)) return true;
-    const aliases = GOLD_EXAM_ALIASES[g] ?? [];
-    return aliases.some((alias) => candidates.some((c) => c === alias));
-  });
-}
-
-function descriptionMatchesGold(description: string, goldSlugs: string[]): boolean {
-  const slug = normalizeExamSlug(description);
-  return goldSlugs.some((g) => slug.includes(g) || g.includes(slug));
+  return [exam.id, exam.name]
+    .filter((value): value is string => typeof value === "string" && value.trim().length > 0)
+    .some((candidate) => goldSlugs.some((gold) => examIdSatisfies(candidate, gold)));
 }
 
 export function resolveLegalConformity(
@@ -831,6 +819,8 @@ export function computeClinicalAccuracyScore(
     timeLimitMinutes?: number | null;
     /** Tentativi di diagnosi finale giudicati errati (`CaseSession.failedDiagnosisAttempts`). */
     failedDiagnosisAttempts?: number | null;
+    /** Minuto di richiesta per azione, dal server. */
+    actionTimings?: ActionTimings | null;
   },
 ): {
   score: number;
@@ -854,6 +844,7 @@ export function computeClinicalAccuracyScore(
       mandatoryExams: options?.mandatoryExams,
       inappropriateExams: options?.inappropriateExams,
       goldStandardPath: options?.goldStandardPath,
+      actionTimings: options?.actionTimings,
     });
 
     const penalized = applyConfusionalStateOmission({
@@ -911,10 +902,10 @@ export function computeClinicalAccuracyScore(
 
     return applyFailedDiagnosisPenalty(
       applyClinicalTimePenalty(
-        withTherapeuticBlend(
+        withPrePenaltyScore(withTherapeuticBlend(
           { score: penalized.score, breakdown: penalized.breakdown },
           options,
-        ),
+        )),
         options,
       ),
       options,
@@ -1010,14 +1001,22 @@ export function computeClinicalAccuracyScore(
 
   return applyFailedDiagnosisPenalty(
     applyClinicalTimePenalty(
-      withTherapeuticBlend(
+      withPrePenaltyScore(withTherapeuticBlend(
         { score: legacyPenalized.score, breakdown: legacyPenalized.breakdown },
         options,
-      ),
+      )),
       options,
     ),
     options,
   );
+}
+
+/** Punteggio prima dei malus di tempo e diagnosi: il blend con l'audit parte da qui. */
+function withPrePenaltyScore(result: { score: number; breakdown: ScoreBreakdown["clinical"] }): {
+  score: number;
+  breakdown: ScoreBreakdown["clinical"];
+} {
+  return { ...result, breakdown: { ...result.breakdown, prePenaltyScore: result.breakdown.prePenaltyScore ?? result.score } };
 }
 
 function applyClinicalTimePenalty(
@@ -1160,11 +1159,34 @@ function withTherapeuticBlend(
     prescriptions: options?.prescribedMedications,
   });
   if (!applied.therapy || !applied.motivation) return working;
+  const critical = applied.therapy.criticalContraindicated;
+  if (critical.length > 0) {
+    return {
+      score: 0,
+      breakdown: {
+        ...working.breakdown,
+        final: 0,
+        therapy: applied.therapy,
+        iatrogenicCritical: true,
+        qualitativeLabel: "Farmaco controindicato con danno grave",
+        iatrogenicEvents: [
+          ...(working.breakdown.iatrogenicEvents ?? []),
+          ...critical.map((item) => ({
+            actionId: item.id,
+            name: item.matchedPrescription ?? item.label,
+            rationale: `Farmaco controindicato nel caso: ${item.label}.`,
+          })),
+        ],
+        motivations: [...(working.breakdown.motivations ?? []), applied.motivation],
+      },
+    };
+  }
   return {
     score: applied.score,
     breakdown: {
       ...working.breakdown,
       final: applied.score,
+      prePenaltyScore: applied.baseScore,
       therapy: applied.therapy,
       motivations: [...(working.breakdown.motivations ?? []), applied.motivation],
       dimensions: working.breakdown.dimensions
@@ -1200,7 +1222,10 @@ export function computeAppropriatenessScore(
 } {
   const actions = Array.isArray(inappropriateActions) ? inappropriateActions : [];
   const performed = actions.filter((a) => a.performed);
-  const goldExams = extractMandatoryFirstLevelExams(options?.goldStandardPath);
+  const goldExams = assessableItems(
+    extractMandatoryFirstLevelExams(options?.goldStandardPath),
+    isOrderableExam,
+  );
   const ordered = Array.isArray(options?.orderedExams) ? options!.orderedExams! : [];
   const motivations: ScoreMotivation[] = [];
 
@@ -1240,23 +1265,22 @@ export function computeAppropriatenessScore(
   });
   const caseInappropriate = options?.inappropriateExams ?? [];
 
-  const penaltyFor = (name: string, description: string, cost?: number | null) => {
-    const hay = normalizeExamSlug(`${name} ${description}`);
-    const def = caseInappropriate.find((exam) => {
-      const id = normalizeExamSlug(exam.examId);
-      const label = normalizeExamSlug(exam.name ?? "");
-      return (id.length >= 3 && hay.includes(id)) || (label.length >= 4 && hay.includes(label));
-    });
+  // Il killer switch si legge solo dai dati del caso, mai dal commento dell'LLM.
+  const penaltyFor = (examId: string | undefined, name: string, cost?: number | null) => {
+    const def = caseInappropriate.find((exam) =>
+      examId ? examIdMatchesExactly(examId, exam.examId) : mentionsExam(name, exam),
+    );
     return classifyIncongruentExamPenalty({
       wasteEuro: cost ?? def?.priceEuro,
       isFatal: def?.isFatal,
       name,
-      description: `${description} ${def?.finding ?? ""} ${def?.wasteRationale ?? ""}`,
+      description: `${def?.finding ?? ""} ${def?.wasteRationale ?? ""}`,
     });
   };
 
   let penaltySum = 0;
   let overCount = 0;
+  let verifiedIncongruent = 0;
   const killerSwitchExams: Array<{ description: string; rationale: string }> = [];
   const rememberKiller = (label: string, citation: string, rationale: string) => {
     killerSwitchExams.push({
@@ -1267,14 +1291,21 @@ export function computeAppropriatenessScore(
 
   for (const a of performed) {
     const matched = ordered.find((exam) =>
-      descriptionMatchesGold(a.description, [
-        normalizeExamSlug(exam.id ?? ""),
-        normalizeExamSlug(exam.name ?? ""),
-      ].filter(Boolean)),
+      mentionsExam(a.description, { examId: exam.id ?? "", name: exam.name }),
     );
-    const alreadyOver = overPrescribed.some((exam) => exam === matched);
-    if (alreadyOver) continue;
-    const decision = penaltyFor(a.description, `${a.feedback} ${a.evidenceCitation ?? ""}`, matched?.cost);
+    // Già contato fra gli esami fuori percorso, oppure esame indicato dal caso.
+    if (matched && (overPrescribed.includes(matched) || examMatchesGold(matched, goldExams))) continue;
+    if (!matched) {
+      motivations.push(
+        motivation("neutral", `Segnalazione non confermata dal registro, senza penalità — «${a.description.slice(0, 72)}»`, {
+          id: `exam_unverified_${normalizeExamSlug(a.description).slice(0, 20)}`,
+          scoreImpact: 0,
+        }),
+      );
+      continue;
+    }
+    verifiedIncongruent += 1;
+    const decision = penaltyFor(matched.id, a.description, matched.cost);
     const citation = a.evidenceCitation?.trim() || matched?.id || matched?.name || "";
     penaltySum += decision.percent;
     if (decision.triggersKillerSwitch) rememberKiller(a.description, citation, decision.rationale);
@@ -1293,7 +1324,7 @@ export function computeAppropriatenessScore(
 
   for (const exam of overPrescribed) {
     const label = exam.name || exam.id || "esame";
-    const decision = penaltyFor(label, exam.id ?? "", exam.cost);
+    const decision = penaltyFor(exam.id, label, exam.cost);
     const citation = exam.id || exam.name || "";
     penaltySum += decision.percent;
     overCount += 1;
@@ -1313,7 +1344,7 @@ export function computeAppropriatenessScore(
 
   // Fallback when no gold exams: derive from absence of incongruent only (proportional inverse)
   if (goldExams.length === 0) {
-    const incongruentCount = performed.length;
+    const incongruentCount = verifiedIncongruent;
     score = clampScore(100 - penaltySum);
     if (incongruentCount === 0) {
       motivations.push(
@@ -1362,7 +1393,7 @@ export function computeAppropriatenessScore(
     breakdown: {
       base: 0,
       penaltySum,
-      performedInappropriateCount: performed.length + overCount,
+      performedInappropriateCount: verifiedIncongruent + overCount,
       final,
       motivations,
       overPrescriptionCount: overCount,
@@ -1675,6 +1706,7 @@ export function deriveDimensionScores(params: {
   timeLimitMinutes?: number | null;
   failedDiagnosisAttempts?: number | null;
   finalPatientStress?: number | null;
+  actionTimings?: ActionTimings | null;
 }): { scores: DimensionScores; breakdown: ScoreBreakdown } {
   const anamnesis = computeAnamnesisProtocolCoverage({
     chatHistory: params.chatHistory,
@@ -1698,6 +1730,7 @@ export function deriveDimensionScores(params: {
     elapsedMinutes: params.elapsedMinutes,
     timeLimitMinutes: params.timeLimitMinutes,
     failedDiagnosisAttempts: params.failedDiagnosisAttempts,
+    actionTimings: params.actionTimings,
   });
   const exams = computeAppropriatenessScore(params.inappropriateActions, {
     orderedExams: params.orderedExams,
@@ -1794,6 +1827,8 @@ export function applyPedagogicalSeverityGates(params: {
   inappropriateExams?: CaseExamDefinition[] | null;
   baselineExamFindings?: unknown;
   prescribedMedications?: SessionPrescription[] | null;
+  /** Falso con paziente in arresto, incosciente o non verbale: nessun tetto anamnesi. */
+  canGiveHistory?: boolean;
 }): { scores: DimensionScores; breakdown: ScoreBreakdown } {
   const scores = { ...params.scores };
   const breakdown: ScoreBreakdown = {
@@ -1834,7 +1869,10 @@ export function applyPedagogicalSeverityGates(params: {
     // Class III iatrogenic critical locks clinical at 0 — never raise via other gates.
     scores.clinical = 0;
     breakdown.clinical.final = 0;
-  } else if (coverage.coveragePercent / 100 < ANAMNESIS_COVERAGE_THRESHOLD) {
+  } else if (
+    params.canGiveHistory !== false &&
+    coverage.coveragePercent / 100 < ANAMNESIS_COVERAGE_THRESHOLD
+  ) {
     const before = scores.clinical;
     scores.clinical = Math.min(scores.clinical, CLINICAL_ANAMNESIS_SEVERITY_CAP);
     breakdown.clinical.final = scores.clinical;
@@ -1947,7 +1985,17 @@ export const COMPENSATORY_PILLAR_CEILING = 15;
 export const INVALID_CLINICAL_REPORT = "INVALID_CLINICAL_REPORT";
 export const REFERTO_INVALIDO_FLAG = "[REFERTO_INVALIDO]";
 export const WRITTEN_REPORT_MIN_CHARS = 15;
-const REPEATED_REPORT_CHAR_RE = /(.)\1{5,}/;
+
+/** Testo senza contenuto: pochi caratteri diversi, o la stessa parola ripetuta. Una riga "......" è lecita. */
+function isDegenerateText(body: string): boolean {
+  const letters = body.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+  if (letters.length < 10) return true;
+  const collapsed = letters.replace(/(.)\1{3,}/gu, "$1");
+  if (collapsed.length < 10 && collapsed.length < letters.length / 2) return true;
+  if (new Set(letters).size < 5) return true;
+  const words = body.toLowerCase().match(/[\p{L}\p{N}]+/gu) ?? [];
+  return words.length >= 6 && new Set(words).size === 1;
+}
 
 export type BlockingFail = {
   pillar: "clinical" | "legal" | "report";
@@ -1971,10 +2019,10 @@ export function inspectWrittenReport(text: string | null | undefined): {
       reason: "Referto assente o più corto di 15 caratteri.",
     };
   }
-  if (REPEATED_REPORT_CHAR_RE.test(body)) {
+  if (isDegenerateText(body)) {
     return {
       invalid: true,
-      reason: "Referto composto da caratteri ripetuti.",
+      reason: "Referto senza contenuto leggibile, o composto da caratteri ripetuti.",
     };
   }
   if (flagged) {

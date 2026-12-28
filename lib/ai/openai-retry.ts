@@ -10,6 +10,8 @@ export type OpenAIRetryOptions = {
   baseDelayMs?: number;
   /** Cap on exponential delay (default 8s). */
   maxDelayMs?: number;
+  /** Extra errors to retry, on top of `isRetryableOpenAIError`. */
+  isRetryable?: (error: unknown) => boolean;
 };
 
 function sleep(ms: number): Promise<void> {
@@ -87,7 +89,7 @@ export async function withOpenAIRetry<T>(
       return await fn();
     } catch (error) {
       lastError = error;
-      const retryable = isRetryableOpenAIError(error);
+      const retryable = options.isRetryable?.(error) === true || isRetryableOpenAIError(error);
       if (!retryable || attempt >= maxAttempts) {
         throw error;
       }

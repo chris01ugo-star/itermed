@@ -1,3 +1,4 @@
+import { after } from "next/server";
 import { getSessionUserId, unauthorizedJson } from "@/lib/api-session";
 import { toApiErrorResponse, ValidationError } from "@/lib/errors";
 import { createLogger } from "@/lib/logger";
@@ -10,13 +11,15 @@ import type { ClinicalAuditResult } from "@/lib/services/clinical-audit-service"
 import type { EconomicAuditResult } from "@/lib/services/economic-audit-service";
 import type { LegalAuditResult } from "@/lib/services/legal-audit-service";
 import type { RelationalAuditResult } from "@/lib/services/relational-audit-service";
-import { buildReportDataFromSession } from "@/lib/services/simulation-report-data";
+import { PARTIAL_REPORT_STATUS, buildReportDataFromSession, readPartialReport } from "@/lib/services/simulation-report-data";
 import {
   ensureSimulationReportProcessing,
   shouldResumeReportJob,
 } from "@/lib/services/simulation-report-scheduler";
 
 export const runtime = "nodejs";
+/** La ripresa di un job interrotto gira dopo la risposta e serve tutto il tempo del job. */
+export const maxDuration = 300;
 
 function extractAuditFromRawTrace<T extends object>(
   rawTrace: unknown,
@@ -68,7 +71,9 @@ export async function GET(request: Request) {
     }
 
     if (shouldResumeReportJob(report.status, report.updatedAt)) {
-      await ensureSimulationReportProcessing(reportId, userId);
+      const resumed = await ensureSimulationReportProcessing(reportId, userId);
+      // Senza `after` Vercel congela l'istanza alla risposta e il job ripreso si perde di nuovo.
+      if (resumed && process.env.VERCEL) after(() => resumed.job);
     }
 
     routeLogger.info("Polling status checked", {
@@ -78,23 +83,24 @@ export async function GET(request: Request) {
       progressMessage: report.progressMessage,
     });
 
-    const isCompleted = report.status === "COMPLETED";
-    const legalReport = isCompleted
+    const partial = report.status === "FAILED" ? readPartialReport(report.rawTrace) : null;
+    const hasReport = report.status === "COMPLETED" || partial !== null;
+    const legalReport = hasReport
       ? mapLegalAuditToDTO(
           extractAuditFromRawTrace<LegalAuditResult>(report.rawTrace, "legalAudit"),
         )
       : null;
-    const economicReport = isCompleted
+    const economicReport = hasReport
       ? mapEconomicAuditToDTO(
           extractAuditFromRawTrace<EconomicAuditResult>(report.rawTrace, "economicAudit"),
         )
       : null;
-    const clinicalReport = isCompleted
+    const clinicalReport = hasReport
       ? mapClinicalAuditToDTO(
           extractAuditFromRawTrace<ClinicalAuditResult>(report.rawTrace, "clinicalAudit"),
         )
       : null;
-    const relationalReport = isCompleted
+    const relationalReport = hasReport
       ? mapRelationalAuditToDTO(
           extractAuditFromRawTrace<RelationalAuditResult>(report.rawTrace, "relationalAudit"),
         )
@@ -103,13 +109,14 @@ export async function GET(request: Request) {
     return Response.json({
       reportId: report.id,
       sessionId: report.id,
-      status: report.status,
+      status: partial ? PARTIAL_REPORT_STATUS : report.status,
+      ...(partial ? { failedPillars: partial.failedPillars } : {}),
       progress: report.progress,
       progressMessage: report.progressMessage,
-      ...(report.status === "FAILED" && typeof report.notes === "string" && report.notes
+      ...(report.status === "FAILED" && !partial && typeof report.notes === "string" && report.notes
         ? { error: report.notes }
         : {}),
-      reportData: isCompleted ? buildReportDataFromSession(report) : null,
+      reportData: hasReport ? buildReportDataFromSession(report) : null,
       legalReport,
       economicReport,
       clinicalReport,

@@ -6,6 +6,8 @@
 
 import type { CaseExamDefinition, RagLegalReference } from "@/lib/data/cases/types";
 import { getCachedCaseById } from "@/lib/data/cases/registry-store";
+import { examIdMatchesExactly, examIdSatisfies } from "@/lib/exam-aliases";
+import { isActionIdExecuted } from "@/lib/services/evaluation-clinical-esc";
 import { EXAM_DEFAULT_VALUES, type ExamClinicalMeta } from "@/lib/exam-default-values";
 import { summarizeMedicationEconomics } from "@/lib/services/evaluation-medications";
 import { resolveSsnTariffEuro } from "@/lib/services/exam-ssn-tariff-resolver";
@@ -212,16 +214,7 @@ function isExecuted(
   executed: ReadonlySet<string>,
   catalog: CaseExamDefinition[],
 ): boolean {
-  if (executed.has(actionId)) return true;
-  for (const exam of catalog) {
-    if (!executed.has(exam.examId)) continue;
-    if (exam.componentExamIds?.includes(actionId)) return true;
-  }
-  const panel = catalog.find((e) => e.examId === actionId);
-  if (panel?.componentExamIds?.length) {
-    return panel.componentExamIds.every((c) => executed.has(c));
-  }
-  return false;
+  return isActionIdExecuted(actionId, executed, catalog);
 }
 
 function priceForExam(
@@ -410,11 +403,11 @@ export function computeEconomySsnScore(params: {
     const name = (typeof exam.name === "string" && exam.name.trim()) || id;
     const cost = safeEuro(exam.cost);
     const isIdeal = idealDefs.some(
-      (d) => d.examId === id || d.componentExamIds?.includes(id),
+      (d) => examIdSatisfies(id, d.examId) || d.componentExamIds?.some((component) => examIdSatisfies(id, component)),
     );
     const isInapp =
       inappropriateIdSet.has(id) ||
-      inappropriateDefs.some((d) => d.inappropriate && d.examId === id);
+      (!isIdeal && inappropriateDefs.some((d) => examIdMatchesExactly(id, d.examId)));
 
     if (isInapp || (!isIdeal && idealDefs.length > 0)) {
       inappropriate.push({

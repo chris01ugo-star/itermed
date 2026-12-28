@@ -77,11 +77,14 @@ export function scheduleSimulationReportJob(
   return job;
 }
 
-/** Re-attach processing when background work was dropped (common in local Next.js dev). */
+/**
+ * Riprende un job perso. Restituisce la promessa del job, così la route può tenerlo
+ * vivo con `after()`; `null` se non c'è nulla da riprendere.
+ */
 export async function ensureSimulationReportProcessing(
   reportId: string,
   userId: string,
-): Promise<void> {
+): Promise<{ job: Promise<void> } | null> {
   const report = await prisma.sessionReport.findUnique({
     where: { id: reportId },
     select: {
@@ -95,23 +98,23 @@ export async function ensureSimulationReportProcessing(
   });
 
   if (!report || report.userId !== userId) {
-    return;
+    return null;
   }
 
   if (!shouldResumeReportJob(report.status, report.updatedAt)) {
-    return;
+    return null;
   }
 
   // Same-isolate dedup only while the row is still PENDING. A stale PROCESSING
   // row must be reclaimable even if this process still holds a hung promise.
   if (report.status === "PENDING" && activeJobs.has(reportId)) {
-    return;
+    return null;
   }
 
   const queue = (report.rawTrace as { jobQueue?: JobQueuePayload } | null)?.jobQueue;
   if (!queue) {
     schedulerLogger.warn("Cannot kick report job — missing jobQueue payload", { reportId });
-    return;
+    return null;
   }
 
   schedulerLogger.info("Kicking simulation report job from status poll", {
@@ -119,7 +122,7 @@ export async function ensureSimulationReportProcessing(
     status: report.status,
   });
 
-  void scheduleSimulationReportJob(
+  const job = scheduleSimulationReportJob(
     {
       reportId: report.id,
       userId: report.userId,
@@ -140,6 +143,7 @@ export async function ensureSimulationReportProcessing(
     },
     { reclaim: report.status === "PROCESSING" },
   );
+  return { job };
 }
 
 export function isSimulationReportJobActive(reportId: string): boolean {

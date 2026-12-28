@@ -1,10 +1,11 @@
 import type { TherapyDrugSpec, TherapyMatrix } from "@/lib/data/cases/types";
 import { dciForBrand, expandMedicationSearchText, visibleMedicationName } from "@/lib/medications/dci";
+import { posologyIsAccepted } from "@/lib/services/posology-match";
 import type { SessionPrescription } from "@/lib/simulator/prescription-trace";
 
 /**
  * Quota della terapia sul pilastro clinico, solo se il caso ha una matrice terapeutica.
- * Clinica = matrice ESC/AHA × (1 − 0,20) + appropriatezza terapeutica × 0,20.
+ * Clinica = matrice delle raccomandazioni × (1 − 0,20) + appropriatezza terapeutica × 0,20.
  */
 export const THERAPY_SHARE_OF_CLINICAL = 0.2;
 
@@ -19,6 +20,11 @@ export const CONTRAINDICATED_MEDICATION_PENALTY = 40;
  * Il match conta metà copertura, non come omissione.
  */
 export const WRONG_DOSAGE_SLOT_CREDIT = 0.5;
+
+/** Ogni farmaco controindicato pesa sull'intero pilastro clinico, non solo sulla quota terapia. */
+export const CONTRAINDICATED_CLINICAL_PENALTY = 40;
+
+export { normalizePosology, posologyIsAccepted } from "@/lib/services/posology-match";
 
 const SOURCE_REF = "Rif. Gold therapy / prontuario del caso";
 
@@ -47,6 +53,8 @@ export type TherapyEvaluation = {
   omitted: TherapyMatch[];
   inappropriate: TherapyMatch[];
   contraindicated: TherapyMatch[];
+  /** Controindicati marcati `critical` nel caso: attivano lo sbarramento clinico. */
+  criticalContraindicated: TherapyMatch[];
   /**
    * Copertura = (pieni + 0,5 × posologie errate) / indicati attesi × 100.
    * Senza indicati la copertura parte da 100.
@@ -335,7 +343,10 @@ function asDrugSpec(value: unknown): DrugTarget | null {
   const spec = specFromText(aliases.length > 0 ? `${label} ${aliases.join(" ")}` : label, id || undefined);
   const validDosages = readValidDosages(row);
   const priceEuro = readPriceEuro(row);
-  const priced = priceEuro != null ? { priceEuro } : {};
+  const priced = {
+    ...(priceEuro != null ? { priceEuro } : {}),
+    ...(row.critical === true ? { critical: true } : {}),
+  };
   if (spec) {
     return {
       id: id || spec.id,
@@ -518,7 +529,12 @@ function needlesFor(target: DrugTarget): string[] {
 }
 
 function includesTerm(haystack: string, needle: string): boolean {
-  if (needle.length >= 5) return haystack.includes(needle);
+  // Inizio di parola: "adrenalina" non deve riconoscere la noradrenalina.
+  if (needle.length >= 5) {
+    // Il metilprednisolone vale come prednisolone nelle terapie steroidee sistemiche.
+    if (needle === "prednisolone" && haystack.includes("metilprednisolone")) return true;
+    return ` ${haystack}`.includes(` ${needle}`);
+  }
   return new RegExp(`(?:^|\\s)${needle}(?:\\s|$)`).test(haystack);
 }
 
@@ -585,12 +601,14 @@ export function summarizeMedicationEconomics(params: {
   }
 
   const roleOf = (rx: PricedPrescription): MedicationEconomyRole => {
-    if (matrix.contraindicated.some((target) => prescriptionMatches(rx, target))) return "contraindicated";
-    if (matrix.inappropriate.some((target) => prescriptionMatches(rx, target))) return "inappropriate";
-    if (matrix.indicated.some((slot) => slot.options.some((option) => prescriptionMatches(rx, option)))) {
-      return "indicated";
+    const indicated = matrix.indicated.some((slot) =>
+      slot.options.some((option) => prescriptionMatches(rx, option)),
+    );
+    if (matrix.contraindicated.some((target) => (target.critical || !indicated) && prescriptionMatches(rx, target))) {
+      return "contraindicated";
     }
-    return "neutral";
+    if (matrix.inappropriate.some((target) => prescriptionMatches(rx, target))) return "inappropriate";
+    return indicated ? "indicated" : "neutral";
   };
 
   const lines = prescriptions.map((rx) => ({
@@ -634,7 +652,7 @@ export function summarizeMedicationEconomics(params: {
 }
 
 function firstMatch(
-  prescriptions: PrescriptionLike[],
+  prescriptions: readonly PrescriptionLike[],
   targets: DrugTarget[],
 ): PrescriptionLike | null {
   for (const rx of prescriptions) {
@@ -643,23 +661,8 @@ function firstMatch(
   return null;
 }
 
-export function normalizePosology(value: string | null | undefined): string {
-  return (value ?? "").trim().toLowerCase().replace(/\s+/g, " ");
-}
-
-/** Senza elenco, qualunque posologia è accettata. Con elenco, serve uguaglianza normalizzata. */
-export function posologyIsAccepted(
-  prescribed: string | null | undefined,
-  validDosages: readonly string[] | null | undefined,
-): boolean {
-  if (!validDosages || validDosages.length === 0) return true;
-  const hay = normalizePosology(prescribed);
-  if (!hay) return false;
-  return validDosages.some((dose) => normalizePosology(dose) === hay);
-}
-
 function matchIndicatedSlot(
-  prescriptions: PrescriptionLike[],
+  prescriptions: readonly PrescriptionLike[],
   slot: IndicatedSlot,
 ): { rx: PrescriptionLike; option: DrugTarget; dosageOk: boolean } | null {
   let partial: { rx: PrescriptionLike; option: DrugTarget; dosageOk: boolean } | null = null;
@@ -686,7 +689,8 @@ function emptyEvaluation(): TherapyEvaluation {
     omitted: [],
     inappropriate: [],
     contraindicated: [],
-    formula: "Nessuna matrice terapeutica: il pilastro clinico resta la sola matrice ESC/AHA.",
+    criticalContraindicated: [],
+    formula: "Nessuna matrice terapeutica: il pilastro clinico resta la sola matrice delle raccomandazioni.",
     summary: "Terapia non valutata: il caso non definisce farmaci indicati o controindicati.",
   };
 }
@@ -698,7 +702,7 @@ function emptyEvaluation(): TherapyEvaluation {
  */
 export function evaluateTherapyAppropriateness(params: {
   baselineExamFindings?: unknown;
-  prescriptions?: PrescriptionLike[] | null;
+  prescriptions?: readonly PrescriptionLike[] | null;
 }): TherapyEvaluation {
   const matrix = resolveTherapyMatrix(params.baselineExamFindings);
   if (!matrix) return emptyEvaluation();
@@ -736,15 +740,24 @@ export function evaluateTherapyAppropriateness(params: {
     });
   }
 
+  // Lo stesso farmaco indicato e controindicato: la controindicazione riguarda il momento
+  // ("prima del primo shock"), e la ricetta da sola non lo prova.
+  const indicatedOptions = matrix.indicated.flatMap((slot) => slot.options);
+  const judgeable = prescriptions.filter(
+    (rx) => !indicatedOptions.some((option) => prescriptionMatches(rx, option)),
+  );
   const contraindicated: TherapyMatch[] = [];
+  const criticalContraindicated: TherapyMatch[] = [];
   for (const target of matrix.contraindicated) {
-    const hit = firstMatch(prescriptions, [target]);
+    const hit = firstMatch(target.critical ? prescriptions : judgeable, [target]);
     if (!hit) continue;
-    contraindicated.push({
+    const row = {
       id: target.id,
       label: target.label,
       matchedPrescription: prescriptionLabel(hit),
-    });
+    };
+    contraindicated.push(row);
+    if (target.critical) criticalContraindicated.push(row);
   }
 
   const indicatedExpected = matrix.indicated.length;
@@ -761,8 +774,11 @@ export function evaluateTherapyAppropriateness(params: {
     ` su ${indicatedExpected || 0}) ${Math.round(coverage)}/100` +
     ` − ${INAPPROPRIATE_MEDICATION_PENALTY}×${inappropriate.length} inappropriati` +
     ` − ${CONTRAINDICATED_MEDICATION_PENALTY}×${contraindicated.length} controindicati = ${score}/100. ` +
+    (contraindicated.length > 0
+      ? `In più −${CONTRAINDICATED_CLINICAL_PENALTY} sull'intera clinica per ogni farmaco controindicato. `
+      : "") +
     `Senza validDosages la posologia non è giudicata. ` +
-    `Clinica = ESC/AHA × ${((1 - THERAPY_SHARE_OF_CLINICAL) * 100).toFixed(0)}% + terapia × ${(THERAPY_SHARE_OF_CLINICAL * 100).toFixed(0)}%.`;
+    `Clinica = matrice × ${((1 - THERAPY_SHARE_OF_CLINICAL) * 100).toFixed(0)}% + terapia × ${(THERAPY_SHARE_OF_CLINICAL * 100).toFixed(0)}%.`;
 
   const summary =
     `Terapia ${score}/100 (peso ${(THERAPY_SHARE_OF_CLINICAL * 100).toFixed(0)}% della clinica): ` +
@@ -789,6 +805,7 @@ export function evaluateTherapyAppropriateness(params: {
     omitted,
     inappropriate,
     contraindicated,
+    criticalContraindicated,
     formula,
     summary,
   };
@@ -811,9 +828,11 @@ export function applyTherapyToClinicalScore(params: {
   examScore: number;
   iatrogenicCritical?: boolean;
   baselineExamFindings?: unknown;
-  prescriptions?: PrescriptionLike[] | null;
+  prescriptions?: readonly PrescriptionLike[] | null;
 }): {
   score: number;
+  /** Prima del malus per farmaci controindicati. */
+  baseScore: number;
   therapy: TherapyEvaluation | null;
   motivation: {
     id: string;
@@ -828,12 +847,14 @@ export function applyTherapyToClinicalScore(params: {
     prescriptions: params.prescriptions,
   });
   if (!therapy.applicable) {
-    return { score: clampScore(params.examScore), therapy: null, motivation: null };
+    const examOnly = clampScore(params.examScore);
+    return { score: examOnly, baseScore: examOnly, therapy: null, motivation: null };
   }
-  const score = blendClinicalScoreWithTherapy(params.examScore, therapy.score, {
+  const blended = blendClinicalScoreWithTherapy(params.examScore, therapy.score, {
     applicable: true,
     iatrogenicCritical: params.iatrogenicCritical,
   });
+  const score = clampScore(blended - therapy.contraindicated.length * CONTRAINDICATED_CLINICAL_PENALTY);
   const published: TherapyEvaluation = params.iatrogenicCritical
     ? {
         ...therapy,
@@ -842,6 +863,7 @@ export function applyTherapyToClinicalScore(params: {
     : therapy;
   return {
     score,
+    baseScore: blended,
     therapy: published,
     motivation: therapyMotivation({
       examScore: params.examScore,

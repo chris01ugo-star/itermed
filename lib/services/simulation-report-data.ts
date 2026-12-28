@@ -21,6 +21,9 @@ import {
   type ScoreBreakdown,
 } from "@/lib/services/evaluation-scoring";
 import { readRagAuthoritative } from "@/lib/reports/pillar-radar";
+import type { DiagnosisVerdict } from "@/lib/services/diagnosis-check-service";
+import type { ConsentAssessment } from "@/lib/services/informed-consent-policy";
+import { CRITICAL_PILLAR_LABEL, type CriticalPillar } from "@/lib/services/simulation-grading";
 import type { SessionPrescription } from "@/lib/simulator/prescription-trace";
 
 export type ClinicalCaseSnapshot = {
@@ -38,6 +41,18 @@ export type KillerSwitchTrace = {
   finalTotalTrentesimi: number;
   cap: number;
 };
+
+export const PARTIAL_REPORT_STATUS = "PARTIAL";
+
+/** Pilastri non valutati di un report parziale. `null` per ogni altro report. */
+export function readPartialReport(rawTrace: unknown): { failedPillars: CriticalPillar[] } | null {
+  if (!rawTrace || typeof rawTrace !== "object") return null;
+  const trace = rawTrace as { reportStatus?: unknown; failedPillars?: unknown };
+  if (trace.reportStatus !== PARTIAL_REPORT_STATUS) return null;
+  const known = Object.keys(CRITICAL_PILLAR_LABEL) as CriticalPillar[];
+  const failed = Array.isArray(trace.failedPillars) ? trace.failedPillars : [];
+  return { failedPillars: known.filter((pillar) => failed.includes(pillar)) };
+}
 
 export function buildSessionReportData(params: {
   userId: string;
@@ -73,6 +88,12 @@ export function buildSessionReportData(params: {
   clinicalSummary?: string | null;
   /** Document-bound examiner. Citations only: it does not replace the five scores. */
   ragPillars?: RagPillarTrace | null;
+  /** Un audit critico non è riuscito dopo i retry: nessun voto finale. */
+  partial?: { failedPillars: CriticalPillar[] } | null;
+  diagnosisVerdict?: DiagnosisVerdict | null;
+  consent?: ConsentAssessment | null;
+  /** Errori proposti dall'LLM e non confermati dal registro. */
+  unverifiedClaims?: FatalError[];
   scoreProvenance?: {
     scoreWaterfall: unknown;
     clinicalMatrix: unknown;
@@ -108,6 +129,10 @@ export function buildSessionReportData(params: {
     clinicalSummary,
     ragPillars,
     scoreProvenance,
+    partial = null,
+    diagnosisVerdict = null,
+    consent = null,
+    unverifiedClaims = [],
   } = params;
 
   const scores = evaluation.scores ?? {
@@ -181,16 +206,25 @@ export function buildSessionReportData(params: {
     prescribingAppropriateness,
     economicSustainability,
     empathy: scores.empathy,
-    totalScore,
+    // Un report parziale non ha voto: 0 è solo il valore della colonna, la UI non lo mostra.
+    totalScore: partial ? 0 : totalScore,
     medicalSpecialtyIdSnapshot: clinicalCase?.medicalSpecialtyId ?? null,
     medicalSpecialtyNameSnapshot:
       clinicalCase?.medicalSpecialty?.name ?? clinicalCase?.specialty ?? null,
     difficultySnapshot: clinicalCase?.difficulty ?? null,
     completedAt,
-    status: "COMPLETED",
+    // FAILED tiene il report parziale fuori da medie, classifiche e tentativi superati.
+    status: partial ? "FAILED" : "COMPLETED",
     progress: 100,
-    progressMessage: "Report pronto!",
+    progressMessage: partial ? "Report parziale: voto non disponibile." : "Report pronto!",
     rawTrace: {
+      ...(partial ? { reportStatus: PARTIAL_REPORT_STATUS, failedPillars: partial.failedPillars } : {}),
+      diagnosisVerdict: diagnosisVerdict
+        ? { level: diagnosisVerdict.level, entered: diagnosisVerdict.diagnosisText, rationale: diagnosisVerdict.rationale }
+        : null,
+      informedConsent: consent,
+      unverifiedClaims,
+
       /** Explicit false so dashboard JSON filters never treat missing keys as dismissed. */
       dismissed: false,
       chatHistory: Array.isArray(evaluationChatHistory) ? evaluationChatHistory : [],
@@ -278,7 +312,9 @@ export function buildSessionReportData(params: {
       ...(relationalAudit ? { relationalAudit } : {}),
       ...(ragPillars ? { ragPillars } : {}),
     },
-    notes: legalAudit
+    notes: partial
+      ? `Report parziale: ${partial.failedPillars.map((pillar) => CRITICAL_PILLAR_LABEL[pillar]).join(", ")} non disponibile.`
+      : legalAudit
       ? `Audit legale: ${legalAudit.overallVerdict} (${legalAudit.complianceScore}%)`
       : "",
   };

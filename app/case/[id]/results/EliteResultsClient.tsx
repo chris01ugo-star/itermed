@@ -53,21 +53,20 @@ import {
   labPillarCopy,
   labPillarLabel,
 } from "@/lib/reports/lab-evaluation-labels";
+import { economyComment, examsComment, sumContributions } from "@/lib/reports/pillar-comments";
+import type { CriticalPillar } from "@/lib/services/simulation-grading";
 import {
   coerceLegalReportDto,
   type FormattedLegalReportDTO,
 } from "@/lib/mappers/legal-audit-mapper";
 import type { LegalAuditResult } from "@/lib/services/legal-audit-service";
+import type { DiagnosisLevel } from "@/lib/services/semantic-diagnosis-aligner";
 import type { ClinicalAuditResult } from "@/lib/services/clinical-audit-service";
 import type { EconomicAuditResult } from "@/lib/services/economic-audit-service";
 import {
-  clinicalAccuracyPercentFromAudit,
   clinicalNarrativeFromAudit,
 } from "@/lib/mappers/clinical-audit-mapper";
-import {
-  economicNarrativeFromAudit,
-  efficiencyPercentFromAudit,
-} from "@/lib/mappers/economic-audit-mapper";
+import { economicNarrativeFromAudit } from "@/lib/mappers/economic-audit-mapper";
 
 type RadarDatumWithKey = RadarDatum & { key?: string };
 
@@ -110,6 +109,17 @@ type EliteResultsClientProps = {
   clinicalMatrix?: ClinicalMatrixView | null;
   guidelineEvidence?: Array<{ pillar: string; text: string; sources?: string[] }> | null;
   helpTelemetry?: { helpRequested?: boolean; helpRequestCount?: number; note?: string } | null;
+  /** Data di emissione salvata con il report (ISO). */
+  completedAt?: string | null;
+  /** Un audit critico non è riuscito: nessun voto finale. */
+  partial?: { failedPillars: CriticalPillar[]; labels: string[] } | null;
+  diagnosisVerdict?: { level: DiagnosisLevel | null; entered?: string; rationale?: string } | null;
+};
+
+const DIAGNOSIS_LABEL: Record<DiagnosisLevel, string> = {
+  EXACT_OR_SYNONYM: "Diagnosi corretta",
+  PARTIAL_SYNDROMIC: "Inquadramento corretto, diagnosi non specifica",
+  WRONG_OR_EMPTY: "Diagnosi errata o assente",
 };
 
 const PILLARS: Array<{
@@ -181,6 +191,10 @@ const COACH_ROWS: Array<{ key: keyof CoachingFeedback; label: string }> = [
   { key: "empatia", label: "Empatia" },
 ];
 
+function formatPoints(value: number): string {
+  return String(value).replace(".", ",");
+}
+
 function pickMotivationText(motivations: ScoreMotivation[] | undefined): string | null {
   if (!motivations?.length) return null;
   const negative = motivations.find((m) => m.type === "negative" && m.text?.trim());
@@ -194,14 +208,21 @@ function resolvePillarInsight(
   coachingFeedback: CoachingFeedback | undefined,
   scoreBreakdown: ScoreBreakdown | null | undefined,
   empathyNote: string | null,
-  auditNarratives?: { clinical?: string | null; economic?: string | null; legal?: string | null },
+  auditNarratives: {
+    clinical?: string | null;
+    exams?: string | null;
+    economic?: string | null;
+    legal?: string | null;
+  },
   ragAuthoritative?: boolean,
 ): string | null {
+  // Esami ed Economia hanno due commenti distinti: il primo sulla scelta, il secondo sulla spesa.
+  if (pillar.key === "prescribingAppropriateness" && auditNarratives.exams) return auditNarratives.exams;
   if (ragAuthoritative) {
     if (pillar.key === "legalComplianceGelliBianco") {
       return coachingFeedback?.tutelaLegale?.trim() || null;
     }
-    if (pillar.key === "prescribingAppropriateness" || pillar.key === "economicSustainability") {
+    if (pillar.key === "economicSustainability") {
       return coachingFeedback?.economicita?.trim() || null;
     }
   } else {
@@ -216,10 +237,7 @@ function resolvePillarInsight(
     if (pillar.key === "clinicalAccuracy" && auditNarratives?.clinical) {
       return auditNarratives.clinical;
     }
-    if (
-      (pillar.key === "economicSustainability" || pillar.key === "prescribingAppropriateness") &&
-      auditNarratives?.economic
-    ) {
+    if (pillar.key === "economicSustainability" && auditNarratives?.economic) {
       return auditNarratives.economic;
     }
   }
@@ -314,6 +332,20 @@ function verdictForScore(score: number, dismissed?: boolean, killer?: boolean) {
     barClass: "bg-[color-mix(in_srgb,var(--aequan-status-safe)_50%,white)]",
   };
 }
+
+const PARTIAL_VERDICT = {
+  label: "Voto non disponibile",
+  detail: "Una parte della valutazione non è riuscita. Nessun voto è stato assegnato.",
+  scoreClass: "text-[#D97706]",
+  badgeClass: STATUS_WASH.warn,
+  barClass: "bg-[#FFE08A]",
+};
+
+const UNAVAILABLE_FLAG = {
+  label: "Non valutato",
+  tone: "text-[var(--aequan-text-secondary)]",
+  badge: STATUS_WASH.warn,
+};
 
 function pillarFlag(score: number) {
   if (score < 50) {
@@ -513,44 +545,43 @@ export function EliteResultsClient({
   clinicalMatrix = null,
   guidelineEvidence = null,
   helpTelemetry = null,
+  completedAt = null,
+  partial = null,
+  diagnosisVerdict = null,
 }: EliteResultsClientProps) {
   const [openPillar, setOpenPillar] = useState<string | null>(null);
   const legalDto = coerceLegalReportDto(legalReport);
   const clinicalNarrative = clinicalNarrativeFromAudit(clinicalAudit);
   const economicNarrative = economicNarrativeFromAudit(economicAudit);
   const isLab = isLabEvaluationCase({ specialty, caseId: currentCaseId });
-  const resolvedRadarData = radarData.map((point) => {
-    const scored = (() => {
-      if (ragAuthoritative) return point;
-      if (point.key === "legalComplianceGelliBianco" && legalDto) {
-        return { ...point, score: legalDto.compliancePercentage };
-      }
-      if (point.key === "clinicalAccuracy") {
-        const audited = clinicalAccuracyPercentFromAudit(clinicalAudit);
-        if (audited != null) return { ...point, score: audited };
-      }
-      if (point.key === "prescribingAppropriateness" || point.key === "economicSustainability") {
-        const audited = efficiencyPercentFromAudit(economicAudit);
-        if (audited != null) return { ...point, score: audited };
-      }
-      return point;
-    })();
-    if (!isLab) return scored;
-    return { ...scored, metric: labPillarLabel(scored.key, scored.metric) };
-  });
+  // Unica fonte dei punteggi: quelli salvati con il voto. Gli audit danno solo testo.
+  const resolvedRadarData = isLab
+    ? radarData.map((point) => ({ ...point, metric: labPillarLabel(point.key, point.metric) }))
+    : radarData;
+  const isPartial = partial !== null;
+  const unavailable = new Set(partial?.failedPillars ?? []);
+  // Senza il verdetto sulla diagnosi la clinica non è completa.
+  const isUnavailable = (key: string) =>
+    (key === "clinicalAccuracy" && (unavailable.has("clinical") || unavailable.has("diagnosis"))) ||
+    (key === "legalComplianceGelliBianco" && unavailable.has("legal"));
+  const contributionSum = sumContributions(
+    PILLARS.map((pillar) =>
+      dimensionContributionTrentesimi(resolvePillarScore(resolvedRadarData, pillar), pillar.gradeWeight),
+    ),
+  );
+  const appliedStressPenalty = scoreWaterfall
+    ? Math.max(0, -(scoreWaterfall.empathy?.find((step) => step.label === "Stress del paziente")?.delta ?? 0))
+    : (scoreBreakdown?.communication?.stressPenalty ?? 0);
 
   const normalizedScore = safeDisplayTrentesimi(totalScore);
   const showKillerSwitchBanner =
-    killerSwitch?.applied === true ||
-    (!dismissed &&
-      normalizedScore < CLINICAL_PASS_TRENTESIMI &&
-      fatalErrors.length > 0);
+    !isPartial &&
+    (killerSwitch?.applied === true ||
+      (!dismissed && normalizedScore < CLINICAL_PASS_TRENTESIMI && fatalErrors.length > 0));
   const killerCap = killerSwitch?.cap ?? 17.9;
-  const verdict = verdictForScore(
-    normalizedScore,
-    dismissed,
-    showKillerSwitchBanner || killerSwitch?.applied === true,
-  );
+  const verdict = isPartial
+    ? PARTIAL_VERDICT
+    : verdictForScore(normalizedScore, dismissed, showKillerSwitchBanner);
 
   const economy = scoreBreakdown?.economy;
   const examSpendLabel = economy?.examSpendEuro;
@@ -587,13 +618,18 @@ export function EliteResultsClient({
     setResolvedShareUrl(reportShareUrl(sessionId, window.location.origin));
   }, [shareUrl, sessionId]);
 
-  const dateLabel = new Intl.DateTimeFormat("it-IT", {
+  const dateFormat = new Intl.DateTimeFormat("it-IT", {
     day: "2-digit",
     month: "short",
     year: "numeric",
-  }).format(new Date());
-  const scoreDisplay = normalizedScore.toFixed(1).replace(".", ",");
-  const barPct = Math.min(100, Math.max(0, (normalizedScore / 30) * 100));
+    timeZone: "Europe/Rome",
+  });
+  const emittedAt = completedAt ? new Date(completedAt) : null;
+  const dateLabel =
+    emittedAt && !Number.isNaN(emittedAt.getTime()) ? dateFormat.format(emittedAt) : "data non disponibile";
+  const scoreDisplay = isPartial ? "n.d." : normalizedScore.toFixed(1).replace(".", ",");
+  const scoreScale = isPartial ? null : "/30";
+  const barPct = isPartial ? 0 : Math.min(100, Math.max(0, (normalizedScore / 30) * 100));
 
   return (
     <div id="aequan-results-print" className="space-y-8">
@@ -631,7 +667,7 @@ export function EliteResultsClient({
               </h1>
               <p className="print-header mt-2 text-sm text-slate-700">
                 {caseTitle?.trim() || "Caso clinico"}
-                {specialty ? ` · ${specialty}` : ""} · {dateLabel} · {scoreDisplay}/30
+                {specialty ? ` · ${specialty}` : ""} · {dateLabel} · {isPartial ? "voto non disponibile" : `${scoreDisplay}/30`}
               </p>
               <p className="mt-1 text-[11px] tabular-nums text-[var(--aequan-text-secondary)]">
                 Emesso {dateLabel}
@@ -687,7 +723,7 @@ export function EliteResultsClient({
                   )}
                 >
                   {scoreDisplay}
-                  <span className="ml-1 align-baseline text-lg font-medium text-[var(--aequan-text-secondary)]">/30</span>
+                  <span className="ml-1 align-baseline text-lg font-medium text-[var(--aequan-text-secondary)]">{scoreScale}</span>
                 </p>
                 <span
                   className={cn(
@@ -729,7 +765,7 @@ export function EliteResultsClient({
                       )}
                     >
                       {scoreDisplay}
-                      <span className="ml-1 align-baseline text-lg font-medium text-[var(--aequan-text-secondary)]">/30</span>
+                      <span className="ml-1 align-baseline text-lg font-medium text-[var(--aequan-text-secondary)]">{scoreScale}</span>
                     </p>
                   </td>
                   <td className="border-t border-[var(--aequan-border)] px-4 py-5">
@@ -772,6 +808,45 @@ export function EliteResultsClient({
             </div>
           ) : null}
         </section>
+
+        {partial ? (
+          <section role="status" className="border-b border-[#FFE08A] bg-[#FFF8E1] px-5 py-4 sm:px-7">
+            <div className="flex items-start gap-2.5">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#D97706]" />
+              <div className="space-y-1.5 text-xs leading-relaxed text-[#92400E]">
+                <p className="font-extrabold uppercase tracking-wider">Report parziale · nessun voto assegnato</p>
+                <p>
+                  Non completato per un problema tecnico: {partial.labels.join(", ")}. I pilastri disponibili restano
+                  consultabili e questa simulazione non entra nelle medie.
+                </p>
+              </div>
+            </div>
+          </section>
+        ) : null}
+
+        {diagnosisVerdict?.level ? (
+          <section className="border-b border-[var(--aequan-border)] px-5 py-4 sm:px-7">
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[var(--aequan-text-secondary)]">
+              Diagnosi finale
+            </p>
+            <p
+              className={cn(
+                "mt-1 text-sm font-semibold",
+                diagnosisVerdict.level === "EXACT_OR_SYNONYM"
+                  ? "text-[var(--aequan-status-safe)]"
+                  : diagnosisVerdict.level === "PARTIAL_SYNDROMIC"
+                    ? "text-[#D97706]"
+                    : "text-[#E11D48]",
+              )}
+            >
+              {DIAGNOSIS_LABEL[diagnosisVerdict.level]}
+            </p>
+            <p className="mt-0.5 text-[13px] text-[var(--aequan-text-secondary)]">
+              Inserita: {diagnosisVerdict.entered?.trim() || "nessuna"}
+              {diagnosisVerdict.rationale ? ` · ${diagnosisVerdict.rationale}` : ""}
+            </p>
+          </section>
+        ) : null}
 
         {showKillerSwitchBanner ? (
           <section className="border-b border-[#FFC0CD] bg-[#FFEBEF] px-5 py-4 sm:px-7">
@@ -854,7 +929,12 @@ export function EliteResultsClient({
                     coachingFeedback,
                     scoreBreakdown,
                     empathyNote,
-                    { clinical: clinicalNarrative, economic: economicNarrative, legal: legalDto?.executiveSummary },
+                    {
+                      clinical: clinicalNarrative,
+                      exams: examsComment(clinicalMatrix?.diagnosticExams),
+                      economic: economicNarrative ?? economyComment(scoreBreakdown?.economy),
+                      legal: legalDto?.executiveSummary,
+                    },
                     ragAuthoritative,
                   );
                   const isTutela = pillar.key === "legalComplianceGelliBianco";
@@ -864,11 +944,11 @@ export function EliteResultsClient({
                       ? legalDto?.executiveSummary?.trim()
                       : pillar.key === "clinicalAccuracy"
                         ? clinicalNarrative
-                        : pillar.key === "economicSustainability" ||
-                            pillar.key === "prescribingAppropriateness"
+                        : pillar.key === "economicSustainability"
                           ? economicNarrative
                           : "";
-                  const flag = pillarFlag(score);
+                  const missing = isUnavailable(pillar.key);
+                  const flag = missing ? UNAVAILABLE_FLAG : pillarFlag(score);
                   const Icon = pillar.icon;
                   const labCopy = isLab ? labPillarCopy(pillar.key) : null;
                   const pillarLabel = labCopy?.label ?? pillar.label;
@@ -915,7 +995,7 @@ export function EliteResultsClient({
                             </SafeLlmText>
                           </p>
                         ) : null}
-                        {pillar.key === "empathy" && (scoreBreakdown?.communication?.stressPenalty ?? 0) > 0 ? (
+                        {pillar.key === "empathy" && appliedStressPenalty > 0 ? (
                           <p
                             className={cn(
                               "mt-1.5 max-w-sm text-[12px] font-semibold leading-snug",
@@ -925,8 +1005,8 @@ export function EliteResultsClient({
                             )}
                           >
                             {isLab
-                              ? `Penalità di comunicazione: la notifica al reparto non è stata tempestiva (-${scoreBreakdown?.communication?.stressPenalty} punti)`
-                              : `Penalità per stress: il paziente ha terminato la visita in stato di agitazione (-${scoreBreakdown?.communication?.stressPenalty} punti)`}
+                              ? `Penalità di comunicazione: la notifica al reparto non è stata tempestiva (-${appliedStressPenalty} punti)`
+                              : `Penalità per stress: il paziente ha terminato la visita in stato di agitazione (-${appliedStressPenalty} punti)`}
                           </p>
                         ) : null}
                       </td>
@@ -936,11 +1016,13 @@ export function EliteResultsClient({
                           flag.tone,
                         )}
                       >
-                        {Math.round(score)}
-                        <span className="ml-0.5 text-sm font-medium text-[var(--aequan-text-secondary)]">/100</span>
+                        {missing ? "n.d." : Math.round(score)}
+                        {missing ? null : (
+                          <span className="ml-0.5 text-sm font-medium text-[var(--aequan-text-secondary)]">/100</span>
+                        )}
                       </td>
                       <td className="border-t border-[var(--aequan-border)] px-3 py-3 align-top text-[13px] tabular-nums text-[var(--aequan-brand-primary)]">
-                        {`${String(contribution).replace(".", ",")}/${String(maxPts).replace(".", ",")}`}
+                        {`${missing ? "n.d." : formatPoints(contribution)}/${formatPoints(maxPts)}`}
                       </td>
                       <td className="border-t border-[var(--aequan-border)] px-3 py-3 align-top text-[12px] text-[var(--aequan-text-secondary)]">
                         ≥ 70/100 nei limiti
@@ -967,6 +1049,26 @@ export function EliteResultsClient({
                   );
                 })}
               </tbody>
+              {isPartial ? null : (
+                <tfoot>
+                  <tr className="font-semibold text-[var(--aequan-brand-primary)]">
+                    <td className="border-t-2 border-[var(--aequan-brand-primary)] px-3 py-3" colSpan={2}>
+                      Somma dei contributi
+                    </td>
+                    <td className="border-t-2 border-[var(--aequan-brand-primary)] px-3 py-3 tabular-nums">
+                      {formatPoints(contributionSum)}/30
+                    </td>
+                    <td
+                      className="border-t-2 border-[var(--aequan-brand-primary)] px-3 py-3 text-[12px] font-medium"
+                      colSpan={2}
+                    >
+                      {Math.abs(contributionSum - normalizedScore) < 0.05
+                        ? `Voto finale ${scoreDisplay}/30`
+                        : `Voto finale ${scoreDisplay}/30, dopo lo sbarramento`}
+                    </td>
+                  </tr>
+                </tfoot>
+              )}
             </table>
           </div>
           {clinicalMatrix ? (
