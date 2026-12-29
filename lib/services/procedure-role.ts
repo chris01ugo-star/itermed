@@ -10,11 +10,17 @@ export type ProcedureRole = "indicata" | "facoltativa" | "non indicata" | "contr
 
 export type AssessedProcedure = { id: string; name: string; role: ProcedureRole; reason: string };
 
-/** Punti tolti all'appropriatezza (pilastro Esami, 15% del voto): −10 valgono 0,45/30. */
-export const NON_INDICATED_PROCEDURE_PENALTY = 10;
-export const CONTRAINDICATED_PROCEDURE_PENALTY = 15;
-/** Tetto per sessione: 1,8/30. */
-export const PROCEDURE_PENALTY_CAP = 40;
+/**
+ * Punti tolti ai pilastri. Esami vale 4,5/30 e da solo non basta per un tetto di 6: il resto va su Clinica (9/30).
+ * Il primo errore isolato pesa solo su Esami (−10 = 0,45/30). Dal secondo in poi, e sempre per le
+ * controindicate, pesa anche su Clinica.
+ */
+export const NON_INDICATED_PROCEDURE_PENALTY = { exams: 10, clinical: 5 } as const;
+export const CONTRAINDICATED_PROCEDURE_PENALTY = { exams: 15, clinical: 10 } as const;
+/** Tetto per sessione: 60 punti di Esami (2,7/30) e 37 di Clinica (3,3/30), in tutto 6,0/30. */
+export const PROCEDURE_PENALTY_CAP = { exams: 60, clinical: 37 } as const;
+
+export type ProcedurePenalty = { exams: number; clinical: number; detail: string };
 
 /** Rilevazioni e supporto di base: non sono atti invasivi. Costano solo se il caso li controindica. */
 const TOLERATED_IDS = new Set(["ossigenoterapia", "monitor", "polso", "vie-aeree"]);
@@ -163,20 +169,23 @@ export function isIncongruousProcedure(item: Pick<AssessedProcedure, "role">): b
 }
 
 /** Penalità deterministica con tetto. `null` se non c'è nulla da togliere. */
-export function procedurePenalty(assessed: readonly AssessedProcedure[]): { points: number; detail: string } | null {
-  const wrong = assessed.filter(isIncongruousProcedure);
-  if (wrong.length === 0) return null;
-  const harmful = wrong.filter((item) => item.role === "controindicata");
-  const extra = wrong.filter((item) => item.role === "non indicata");
-  const raw = harmful.length * CONTRAINDICATED_PROCEDURE_PENALTY + extra.length * NON_INDICATED_PROCEDURE_PENALTY;
-  const points = Math.min(PROCEDURE_PENALTY_CAP, raw);
+export function procedurePenalty(assessed: readonly AssessedProcedure[]): ProcedurePenalty | null {
+  const harmful = assessed.filter((item) => item.role === "controindicata");
+  const extra = assessed.filter((item) => item.role === "non indicata");
+  if (harmful.length + extra.length === 0) return null;
+  // Un solo errore non indicato è perdonato in Clinica.
+  const repeated = harmful.length > 0 ? extra.length : extra.length - 1;
+  const raw = {
+    exams: harmful.length * CONTRAINDICATED_PROCEDURE_PENALTY.exams + extra.length * NON_INDICATED_PROCEDURE_PENALTY.exams,
+    clinical: harmful.length * CONTRAINDICATED_PROCEDURE_PENALTY.clinical + repeated * NON_INDICATED_PROCEDURE_PENALTY.clinical,
+  };
   const names = (items: AssessedProcedure[]) => items.map((item) => item.name).join(", ");
   return {
-    points,
+    exams: Math.min(PROCEDURE_PENALTY_CAP.exams, raw.exams),
+    clinical: Math.min(PROCEDURE_PENALTY_CAP.clinical, raw.clinical),
     detail: [
-      extra.length > 0 ? `Non indicate, −${NON_INDICATED_PROCEDURE_PENALTY} ciascuna: ${names(extra)}.` : "",
-      harmful.length > 0 ? `Controindicate, −${CONTRAINDICATED_PROCEDURE_PENALTY} ciascuna: ${names(harmful)}.` : "",
-      raw > points ? `Tetto di −${PROCEDURE_PENALTY_CAP}.` : "",
+      extra.length > 0 ? `Non indicate: ${names(extra)}.` : "",
+      harmful.length > 0 ? `Controindicate: ${names(harmful)}.` : "",
     ]
       .filter(Boolean)
       .join(" "),

@@ -13,6 +13,7 @@ import {
 } from "@/lib/services/evaluation-scoring";
 import { CONTRAINDICATED_CLINICAL_PENALTY } from "@/lib/services/evaluation-medications";
 import { boundedLegalAdjustment, type LegalBase } from "@/lib/services/legal-deterministic-base";
+import type { ProcedurePenalty } from "@/lib/services/procedure-role";
 import type { DiagnosisLevel } from "@/lib/services/semantic-diagnosis-aligner";
 
 export type WaterfallKind = "base" | "blend" | "bonus" | "penalty" | "rag_adj" | "cap" | "final";
@@ -154,7 +155,7 @@ export type HybridScoreInput = {
   appropriatenessScore: number;
   physicalExamDelta: number;
   /** Procedure registrate né attese né facoltative (`procedurePenalty`). */
-  procedurePenalty?: { points: number; detail: string } | null;
+  procedurePenalty?: ProcedurePenalty | null;
   economyScore: number;
   economyComment?: string | null;
   empathyComposite: number;
@@ -261,6 +262,18 @@ export function composeHybridPillarScores(input: HybridScoreInput): {
       clinical - PARTIAL_DIAGNOSIS_PENALTY,
       "penalty",
       `Inquadramento sindromico corretto, diagnosi specifica assente: −${PARTIAL_DIAGNOSIS_PENALTY}.`,
+    );
+  }
+  if (input.procedurePenalty && input.procedurePenalty.clinical > 0 && !input.clinicalKiller) {
+    // Da sola non porta la clinica sotto la soglia: lo sbarramento resta agli errori fatali.
+    const floor = Math.min(clinical, PILLAR_INSUFFICIENCY_THRESHOLD);
+    clinical = pushStep(
+      clinicalSteps,
+      "Procedure non appropriate",
+      clinical,
+      Math.max(floor, clinical - input.procedurePenalty.clinical),
+      "penalty",
+      input.procedurePenalty.detail,
     );
   }
   if (input.anamnesisCap != null && clinical > input.anamnesisCap) {
@@ -370,7 +383,7 @@ export function composeHybridPillarScores(input: HybridScoreInput): {
       examSteps,
       "Procedure non appropriate",
       exams,
-      exams - input.procedurePenalty.points,
+      exams - input.procedurePenalty.exams,
       "penalty",
       input.procedurePenalty.detail,
     );

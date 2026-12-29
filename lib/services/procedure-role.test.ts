@@ -90,19 +90,41 @@ describe("penalità", () => {
   it("toglie 10 punti di appropriatezza per una procedura invasiva non indicata, senza bocciare", async () => {
     const clean = await grade("car-m04", []);
     const wrong = await grade("car-m04", ["emodinamica-pci"]);
-    assert.equal(clean.scores.exams - wrong.scores.exams, NON_INDICATED_PROCEDURE_PENALTY);
+    assert.equal(clean.scores.exams - wrong.scores.exams, NON_INDICATED_PROCEDURE_PENALTY.exams);
+    assert.equal(wrong.scores.clinical, clean.scores.clinical);
+    assert.ok(clean.finalTotal - wrong.finalTotal <= 0.5);
     assert.ok(wrong.finalTotal < clean.finalTotal && wrong.finalTotal > 28);
     assert.deepEqual(wrong.fatalErrors, []);
     assert.match(wrong.waterfall.exams.find((step) => step.label === "Procedure non appropriate")?.detail ?? "", /Emodinamica/);
   });
 
-  it("ferma lo spam-click al tetto", async () => {
+  it("porta CAR-M04 sotto 24/30 con tutte le procedure, e si ferma a 6 punti", async () => {
     const clean = await grade("car-m04", []);
     const spam = await grade("car-m04", SPECIALIST_IDS);
-    assert.equal(clean.scores.exams - spam.scores.exams, PROCEDURE_PENALTY_CAP);
-    assert.equal(procedurePenalty(assess("car-m04", SPECIALIST_IDS))?.points, PROCEDURE_PENALTY_CAP);
+    assert.equal(SPECIALIST_IDS.length, 26);
+    assert.equal(clean.scores.exams - spam.scores.exams, PROCEDURE_PENALTY_CAP.exams);
+    assert.equal(clean.scores.clinical - spam.scores.clinical, PROCEDURE_PENALTY_CAP.clinical);
+    assert.equal(Math.round((clean.finalTotal - spam.finalTotal) * 10) / 10, 6);
+    assert.ok(spam.finalTotal < 24, String(spam.finalTotal));
+    assert.deepEqual(spam.fatalErrors, []);
     // Lo stesso comando premuto più volte conta una volta.
-    assert.equal(procedurePenalty(assess("car-m04", ["ercp", "ercp"]))?.points, NON_INDICATED_PROCEDURE_PENALTY);
+    assert.equal(procedurePenalty(assess("car-m04", ["ercp", "ercp"]))?.exams, NON_INDICATED_PROCEDURE_PENALTY.exams);
+  });
+
+  it("cresce con le ripetizioni e pesa di più per le controindicate", () => {
+    const { exams, clinical } = procedurePenalty(assess("car-m04", ["ercp", "pacing", "ecls"]))!;
+    assert.deepEqual([exams, clinical], [30, 10]);
+    const harmful = procedurePenalty(assess("PNEUMO-004", ["intubazione"]))!;
+    assert.deepEqual([harmful.exams, harmful.clinical], [15, 10]);
+  });
+
+  it("da sola non porta la clinica sotto la soglia di sufficienza", async () => {
+    const profile = optimalConduct(byId("car-m04"), formulary);
+    const weak = { ...profile, drugs: [], clinicalAudit: 20 };
+    const before = await simulateProfile(weak);
+    const after = await simulateProfile({ ...weak, maneuvers: [...weak.maneuvers, ...SPECIALIST_IDS] });
+    assert.ok(before.measuredScores.clinical > 40 && before.measuredScores.clinical < 77, String(before.measuredScores.clinical));
+    assert.equal(after.measuredScores.clinical, 40);
   });
 
   it("non tocca ossigenoterapia, procedure attese e facoltative", async () => {
@@ -121,7 +143,7 @@ describe("penalità", () => {
     };
     const assessed = assessProcedures(item, ["ossigenoterapia"]);
     assert.deepEqual(assessed.map((entry) => [entry.role, entry.reason]), [["controindicata", "Saturazione normale."]]);
-    assert.equal(procedurePenalty(assessed)?.points, CONTRAINDICATED_PROCEDURE_PENALTY);
+    assert.equal(procedurePenalty(assessed)?.exams, CONTRAINDICATED_PROCEDURE_PENALTY.exams);
   });
 
   it("non tocca la condotta ottimale di nessun caso", () => {

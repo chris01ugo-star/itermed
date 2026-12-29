@@ -48,17 +48,30 @@ CPAP / NIV, cardioversione, pacing, decompressione toracica, pericardiocentesi, 
 
 Ogni comando registrato riceve un ruolo dal server (`lib/services/procedure-role.ts`): indicata, facoltativa, non indicata, controindicata.
 
-| Ruolo | Pilastro Esami | Sul voto |
+| Ruolo | Pilastro Esami | Pilastro Clinica |
 |---|---|---|
 | Indicata, facoltativa | 0 | 0 |
-| Non indicata | −10 ciascuna | circa −0,45/30 |
-| Controindicata | −15 ciascuna | circa −0,7/30 |
-| Tetto per sessione | −40 | −1,8/30 |
+| Primo errore, non indicata | −10 | 0 |
+| Ogni altra non indicata | −10 | −5 |
+| Controindicata | −15 | −10 |
+| Tetto per sessione | −60 (2,7/30) | −37 (3,3/30) |
+
+Il tetto totale è **6,0/30**. Coinvolge due pilastri perché Esami, da solo, vale al massimo 4,5/30.
+
+| Procedure incongrue, con il resto perfetto | Voto prima degli audit |
+|---|---|
+| Nessuna (CAR-M04) | 29,9 |
+| 1 non indicata | 29,5 |
+| 2 non indicate | 28,5 |
+| 3 non indicate | 27,7 |
+| 5 non indicate | 25,9 |
+| Tutte le 26 procedure | 23,9 |
+| 1 controindicata (PNEUMO-004, intubazione) | 28,3 |
 
 - Tra le procedure del pannello è esente **solo l'ossigenoterapia**, salvo che il caso la controindichi (oggi nessun caso lo fa). Del pannello «Emergenza» restano fuori monitor, polso e vie aeree, che non sono atti invasivi. RCP e defibrillazione contano.
 - Una procedura **indicata** è quella che il caso già chiede: killer rules, atti salvavita, azioni obbligatorie, percorso.
 - Lo stesso comando premuto più volte conta una volta. Un caso senza percorso non viene giudicato.
-- La penalità da sola non boccia. Esempi con la condotta ottimale e gli audit a 100: CAR-M04 con l'emodinamica passa da 29,9 a 29,5; con tutte le 26 procedure arriva a 28,1. Nel voto reale si aggiunge il giudizio dell'audit clinico e legale.
+- La penalità da sola non porta la Clinica sotto 40/100, la soglia che boccia. Per questo, con una Clinica già bassa, può togliere meno di 6 punti. Nel voto reale si aggiunge il giudizio degli audit.
 - Gli audit clinico, legale e documentale ricevono **tutte** le procedure eseguite con il ruolo, in testa ai fatti, così restano anche quando il testo viene accorciato. Le istruzioni chiedono di nominare quelle incongrue e di non applicare da sole il tetto da errore critico. L'effetto sulle risposte del modello non è stato provato con chiamate reali.
 - Il referto ha una scheda «Procedure e attivazioni» nella matrice clinica, anche nel referto condiviso. Le procedure incongrue compaiono anche nel commento del pilastro Esami, nel debrief e nella cascata del punteggio. I referti già salvati non cambiano.
 
@@ -114,6 +127,6 @@ Il pannello non ha un comando per il catetere vescicale: per questo «Rimozione 
 | Controllo | Esito |
 |---|---|
 | `npx tsc --noEmit` | 0 errori |
-| `npm test` | 491 su 491 (446 su `main`, 45 nuovi) |
+| `npm test` | 493 su 493 (446 su `main`, 47 nuovi) |
 | `ci-audit-all-cases.ts` | superato, 0 errori |
 | Voto massimo su 327 casi | minimo 28,9/30, nessun caso cambiato rispetto a `main` |
