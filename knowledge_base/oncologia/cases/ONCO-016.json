@@ -104,6 +104,12 @@
       "name": "Visita",
       "finding": "Operabile sul piano clinico. Dolore di parete.",
       "isAbnormal": true
+    },
+    {
+      "examId": "toracoscopia",
+      "name": "Toracoscopia diagnostica",
+      "finding": "Toracoscopia programmata, con prelievi pleurici per l'esame istologico.",
+      "isAbnormal": false
     }
   ],
   "inappropriateExams": [

@@ -119,6 +119,13 @@
       "finding": "Niente fibrillazione. Il TIA resta aterotrombotico su questa stenosi.",
       "isAbnormal": false,
       "isFatal": false
+    },
+    {
+      "examId": "endoarteriectomia",
+      "name": "Endoarteriectomia carotidea entro due settimane",
+      "finding": "Chirurgia vascolare contattata, intervento sulla carotide sintomatica programmato entro due settimane.",
+      "isAbnormal": false,
+      "isFatal": false
     }
   ],
   "inappropriateExams": [

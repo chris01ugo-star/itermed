@@ -25,6 +25,7 @@ import {
 import { CONSENT_ACTION_IDS, assessInformedConsent } from "@/lib/services/informed-consent-policy";
 import { classifyDiagnosisDeterministic, type DiagnosisLevel } from "@/lib/services/semantic-diagnosis-aligner";
 import { doctorText, gradeSimulation, type GradingResult } from "@/lib/services/simulation-grading";
+import { narratedProcedureIds } from "@/lib/services/procedure-evidence";
 import { applyTherapyConditions } from "@/lib/services/therapy-conditions";
 import { detectMilestonesFromTurn, type SessionMilestoneSnapshot } from "@/lib/simulator/milestone-tracker";
 import { resolveCaseStressProfile } from "@/lib/simulator/patient-stress-engine";
@@ -148,13 +149,17 @@ export async function simulateProfile(
   }));
   const prescriptions = profile.drugs.map(prescription);
   const milestones = sessionMilestones(profile);
+  const narrativeText = [doctorText(chatHistory), profile.report].join("\n");
   const executed = [...profile.exams, ...profile.maneuvers, ...dialogueActionIds(chatHistory)];
   const communication = resolveCommunicationProfile(clinicalCase);
   const consent = assessInformedConsent({ milestones, executedExamIds: executed, communication });
   if (consent.status === "VALID") executed.push(...CONSENT_ACTION_IDS);
+  for (const id of narratedProcedureIds(clinicalCase.mandatoryExams, narrativeText)) {
+    if (!executed.includes(id)) executed.push(id);
+  }
   const sessionBaseline = applyTherapyConditions(clinicalCase.baselineExamFindings, {
     executedActionIds: executed,
-    narrativeText: [doctorText(chatHistory), profile.report].join("\n"),
+    narrativeText,
   });
 
   const expected = resolveExpectedDiagnosis({

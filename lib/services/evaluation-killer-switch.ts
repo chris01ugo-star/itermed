@@ -17,6 +17,7 @@ import { mentionsAffirmatively } from "@/lib/clinical/negation";
 import { examIdSatisfies } from "@/lib/exam-aliases";
 import { expandMedicationSearchText } from "@/lib/medications/dci";
 import { evaluateTherapyAppropriateness, normalizeTherapyText } from "@/lib/services/evaluation-medications";
+import { isBedsideCommand, proceduresForRule } from "@/lib/services/procedure-evidence";
 import { collectLlmFatalClaims, verifyFatalClaims } from "@/lib/services/fatal-error-verification";
 
 const KILLER_SWITCH_CAP = 17.9;
@@ -169,18 +170,27 @@ export function assessFatalErrors(
       "Farmaco marcato fatale nel caso clinico e presente in ricetta.",
     );
   }
+  const executed = caseContext?.executedActionIds ?? [];
+  // Il comando prova la regola per id. Il testo resta valido per chat, referto, esami e ricette.
+  const narrativeWithoutCommands = [
+    caseContext?.narrativeText ?? "",
+    ...executed.filter((id) => !isBedsideCommand(id)),
+    prescriptionHay,
+  ].join("\n");
   const canJudgeOmission = narrative.trim().length > 40;
   for (const aliases of rules.fatalIfOmitted) {
     if (!canJudgeOmission) continue;
-    if (aliases.some((alias) => mentionsAffirmatively(narrative, alias))) continue;
+    const procedures = proceduresForRule(aliases[0]!);
+    if (procedures?.some((procedure) => executed.some((id) => examIdSatisfies(id, procedure)))) continue;
+    const text = procedures ? narrativeWithoutCommands : narrative;
+    if (aliases.some((alias) => mentionsAffirmatively(text, alias))) continue;
     push(
       `Omissione salvavita: ${aliases[0]}`,
-      "Azione marcata fatale nel caso clinico e assente da chat, prescrizioni e registro esecutivo.",
+      "Azione marcata fatale nel caso clinico e assente da chat, referto, prescrizioni e registro delle procedure.",
     );
   }
 
   // Arresto: RCP, shock e adrenalina contano solo se eseguiti. Scriverli in chat non basta.
-  const executed = caseContext?.executedActionIds ?? [];
   for (const act of rules.requiredActs) {
     const done =
       act.actions.some((action) => executed.some((id) => examIdSatisfies(id, action))) ||

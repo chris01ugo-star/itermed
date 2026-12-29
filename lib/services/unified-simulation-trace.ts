@@ -356,7 +356,7 @@ export function formatUnifiedTraceForPrompt(
     `ESAMI INDICATI NON RICHIESTI: ${trace.omittedIndicatedExams.join(", ") || "nessuno"}`,
     "ESAME OBIETTIVO",
     maneuvers || "Nessuna manovra registrata.",
-    "PROCEDURE DI EMERGENZA (registro del server)",
+    "PROCEDURE DI EMERGENZA E ATTIVAZIONI (registro del server)",
     procedures || "Nessuna procedura registrata.",
     "DIARIO DI DIMISSIONE",
     trace.dischargeNote.valid ? trace.dischargeNote.text : "Diario assente o più corto di 15 caratteri.",

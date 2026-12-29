@@ -58,6 +58,7 @@ import {
   markSimulatorTutorialSeen,
 } from "@/lib/simulator/onboarding-storage";
 import { EmergencyPanel } from "./EmergencyPanel";
+import { ProceduresPanel } from "./ProceduresPanel";
 import { PhysicalExamTab } from "./PhysicalExamTab";
 import { PatientStressBar } from "./PatientStressBar";
 import { SkeletonChatBubble } from "@/components/ui/Skeleton";
@@ -2931,6 +2932,15 @@ export function SimulatorClient({
                           onResult={handleExamFinding}
                           disabled={isPaused}
                         />
+                        <ProceduresPanel
+                          sessionId={effectiveSessionId}
+                          resolveSessionId={ensureSessionId}
+                          patientPrompt={initialCaseData.patientPrompt}
+                          caseId={initialCaseData.id}
+                          performed={examFindings}
+                          onResult={handleExamFinding}
+                          disabled={isPaused}
+                        />
                         <PhysicalExamTab
                           sessionId={effectiveSessionId}
                           resolveSessionId={ensureSessionId}
@@ -3144,6 +3154,15 @@ export function SimulatorClient({
                           <TabsContent value="exam" currentValue={activeTab} className="mt-0">
                             <div className="space-y-4">
                               <EmergencyPanel
+                                sessionId={effectiveSessionId}
+                                resolveSessionId={ensureSessionId}
+                                patientPrompt={initialCaseData.patientPrompt}
+                                caseId={initialCaseData.id}
+                                performed={examFindings}
+                                onResult={handleExamFinding}
+                                disabled={isPaused}
+                              />
+                              <ProceduresPanel
                                 sessionId={effectiveSessionId}
                                 resolveSessionId={ensureSessionId}
                                 patientPrompt={initialCaseData.patientPrompt}

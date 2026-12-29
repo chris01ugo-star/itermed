@@ -27,6 +27,7 @@ import {
   isPerformableAction,
 } from "@/lib/exam-aliases";
 import { examRoleRules } from "@/lib/services/exam-role";
+import { narratedProcedureIds } from "@/lib/services/procedure-evidence";
 import { emergencyActionsFromMilestones, mergeEmergencyActions } from "@/lib/simulator/emergency-commands";
 import { resolveCommunicationProfile } from "@/lib/services/case-communication-profile";
 import {
@@ -865,6 +866,7 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
     // Il registro del server completa quello del browser: un refresh non cancella RCP o shock.
     const emergencyIds = emergencyActionsFromMilestones(sessionMilestones);
     const physicalExams = mergeEmergencyActions(input.physicalExams ?? [], sessionMilestones);
+    const doctorNarrative = [doctorText(trustedChatHistory), input.normalizedReportText].join("\n");
     const executedActionIds = [
       ...new Set([...clientActionIds, ...emergencyIds, ...dialogueActionIds(trustedChatHistory)]),
     ].filter(
@@ -885,9 +887,13 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
     // Conta solo il modulo registrato sul server, e solo se firmato prima della procedura.
     const consentCollected = consent.status === "VALID";
     if (consentCollected) executedActionIds.push(...CONSENT_ACTION_IDS);
+    // Dopo il consenso: una procedura solo proposta a parole non richiede ancora il modulo.
+    for (const id of narratedProcedureIds(registeredCase?.mandatoryExams, doctorNarrative)) {
+      if (!executedActionIds.includes(id)) executedActionIds.push(id);
+    }
     const sessionBaseline = applyTherapyConditions(baselineExamFindings, {
       executedActionIds,
-      narrativeText: [doctorText(trustedChatHistory), input.normalizedReportText].join("\n"),
+      narrativeText: doctorNarrative,
     });
 
     const milestoneHelp = parseHelpTelemetryFromMilestones(sessionMilestones);

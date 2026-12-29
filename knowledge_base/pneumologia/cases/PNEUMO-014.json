@@ -138,6 +138,12 @@
       "finding": "Versamento basale destro che cancella il seno costofrenico.",
       "isAbnormal": true,
       "priceEuro": 18.6
+    },
+    {
+      "examId": "drenaggio-pleurico",
+      "name": "Drenaggio pleurico di piccolo calibro",
+      "finding": "Drenaggio di piccolo calibro posizionato sotto guida ecografica. Esce liquido torbido.",
+      "isAbnormal": true
     }
   ],
   "inappropriateExams": [
