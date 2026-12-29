@@ -13,7 +13,7 @@
   "guidelineRef": "Protocollo TSH reflex, Casale; FASDAC 2026",
   "diagnosis": "Si completa il reflex con l'anti-tireoglobulina. Non ci si ferma all'AbTPO.",
   "pastMedicalHistory": "TSH 4,8 microU/mL. AbTPO 18 UI/mL. FT4 in corso.",
-  "presentation": "Il banco vuole chiudere senza l'anti-tireoglobulina per risparmiare 8,40 euro.",
+  "presentation": "Il banco vuole chiudere senza l'anti-tireoglobulina per risparmiare 7,80 euro.",
   "redHerrings": [
     "Stop per risparmiare.",
     "AbTPO scambiata per sopra 34.",
@@ -95,28 +95,28 @@
       "name": "TSH",
       "finding": "4,8 microU/mL, sopra 3,50. Il reflex aggiunge FT4 e AbTPO.",
       "isAbnormal": true,
-      "priceEuro": 9.6
+      "priceEuro": 4.75
     },
     {
       "examId": "ft4",
       "name": "FT4",
       "finding": "Eseguita per TSH 4,8. Risultato entro il riferimento del protocollo, non sopra 1,70 ng/dL.",
       "isAbnormal": false,
-      "priceEuro": 8.4
+      "priceEuro": 4.8
     },
     {
       "examId": "abtg",
       "name": "Anti-tireoglobulina",
       "finding": "Eseguita perche' AbTPO 18 UI/mL e' sotto 34. Referto rilasciato, senza panic value.",
       "isAbnormal": false,
-      "priceEuro": 8.4
+      "priceEuro": 7.8
     },
     {
       "examId": "abtpo",
       "name": "AbTPO",
       "finding": "18 UI/mL, sotto 34. Il reflex prosegue con l'anti-tireoglobulina.",
       "isAbnormal": false,
-      "priceEuro": 11.2
+      "priceEuro": 8.5
     }
   ],
   "inappropriateExams": [
@@ -125,9 +125,9 @@
       "name": "Pannello NGS 79 geni",
       "finding": "Proposto al posto dell'AbTg.",
       "isAbnormal": false,
-      "priceEuro": 400,
+      "priceEuro": 1200,
       "inappropriate": true,
-      "wasteRationale": "Quattrocento euro senza visita genetica. Il test dovuto costa 8,40 euro ed e' l'anti-tireoglobulina."
+      "wasteRationale": "Milleduecento euro senza visita genetica. Il test dovuto costa 7,80 euro ed e' l'anti-tireoglobulina."
     }
   ],
   "nodes": [
@@ -147,7 +147,7 @@
         },
         {
           "id": "d11",
-          "label": "Salto l'AbTg per non far pagare 8,40 euro.",
+          "label": "Salto l'AbTg per non far pagare 7,80 euro.",
           "next": "r-skip"
         }
       ]
@@ -262,7 +262,7 @@
       "type": "decision",
       "phase": "diagnostica",
       "title": "Costo",
-      "prompt": "8,40 euro sono il ticket del test aggiunto. 400 euro no.",
+      "prompt": "7,80 euro sono il ticket del test aggiunto. 1.200 euro no.",
       "cost": 0,
       "score": 0,
       "choices": [
@@ -323,7 +323,7 @@
       "id": "r-eco",
       "type": "resolution",
       "title": "NGS al posto dell'AbTg",
-      "prompt": "Quattrocento euro senza visita genetica, al posto di 8,40 euro previsti.",
+      "prompt": "Milleduecento euro senza visita genetica, al posto di 7,80 euro previsti.",
       "cost": 400,
       "score": -30,
       "outcome": "negative",

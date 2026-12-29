@@ -234,6 +234,13 @@
           "aliases": [
             "fentanil"
           ]
+        },
+        {
+          "id": "idrocortisone",
+          "label": "Idrocortisone",
+          "aliases": [
+            "idrocortisone"
+          ]
         }
       ],
       "contraindicated": []
@@ -297,10 +304,10 @@
           "price": 28
         },
         "tiroide": {
-          "finding": "TSH 2,1 µUI/mL. Costo 22 euro. La stanchezza non è un ipotiroidismo.",
+          "finding": "TSH 2,1 µUI/mL. Costo 14,35 euro. La stanchezza non è un ipotiroidismo.",
           "normalFinding": "TSH 0,4-4,0 mUI/L.",
           "isAbnormal": false,
-          "price": 22
+          "price": 14.35
         },
         "ana": {
           "finding": "ANA 1:80, titolo basso, senza specificità. Costo 12 euro. Non autorizza ENA né una diagnosi di lupus.",

@@ -22,6 +22,7 @@ import {
   isPosologyCompatible,
   prescriptionConflict,
 } from "@/lib/medications/route-compatibility";
+import { billingUnitLabel, resolveBillingUnit, type BillingUnit } from "@/lib/medications/billing-unit";
 import {
   formatSsnPrice,
   POSOLOGY_CUSTOM,
@@ -37,6 +38,7 @@ export type PrescriptionPadMedication = {
   price: number;
   category: string;
   aifaBand?: string;
+  billingUnit?: BillingUnit;
 };
 
 export type ConfirmedPrescription = {
@@ -347,7 +349,7 @@ export function PrescriptionPad({
                           <p className="font-mono text-[11px] tabular-nums text-slate-800">
                             €{formatSsnPrice(med.price)}{" "}
                             <span className="text-[9px] font-sans uppercase tracking-wide text-slate-400">
-                              SSN
+                              SSN {billingUnitLabel(resolveBillingUnit(med))}
                             </span>
                           </p>
                         </div>
@@ -388,7 +390,7 @@ export function PrescriptionPad({
                 </div>
                 <div className="text-right">
                   <p className="text-[9px] font-semibold uppercase tracking-[0.14em] text-slate-400">
-                    Prezzo SSN
+                    Prezzo SSN {billingUnitLabel(resolveBillingUnit(selected))}
                   </p>
                   <p className="font-mono text-lg tabular-nums text-slate-900">
                     €{formatSsnPrice(selected.price)}

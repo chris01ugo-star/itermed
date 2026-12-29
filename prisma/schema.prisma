@@ -535,6 +535,8 @@ model Medication {
   category         String
   /// AIFA reimbursement class: A (SSN), C (out of pocket), H (hospital).
   aifaBand         String @default("A")
+  /// Cosa copre `price`: singola_dose | confezione | ciclo.
+  billingUnit      String @default("confezione")
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

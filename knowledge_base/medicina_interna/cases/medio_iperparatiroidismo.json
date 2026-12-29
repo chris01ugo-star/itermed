@@ -194,6 +194,13 @@
           "aliases": [
             "calcio gluconato"
           ]
+        },
+        {
+          "id": "calcio-cloruro",
+          "label": "Calcio cloruro",
+          "aliases": [
+            "calcio cloruro"
+          ]
         }
       ]
     },

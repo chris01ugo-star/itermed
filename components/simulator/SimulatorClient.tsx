@@ -126,6 +126,7 @@ import { clinicalNarrativeFromAudit } from "@/lib/mappers/clinical-audit-mapper"
 import { economicNarrativeFromAudit } from "@/lib/mappers/economic-audit-mapper";
 import { MEDICAL_DISCLAIMER_VERSION } from "@/lib/simulator/medical-disclaimer";
 import { PATIENT_MAX_TURNS } from "@/lib/simulator/chat-context-window";
+import { billingUnitLabel } from "@/lib/medications/billing-unit";
 import {
   formatPrescriptionTrace,
   formatSsnPrice,
@@ -1285,6 +1286,7 @@ export function SimulatorClient({
             price: medication.price,
             route,
             posology,
+            billingUnit: medication.billingUnit,
           });
 
         if (!saved) {
@@ -1296,6 +1298,7 @@ export function SimulatorClient({
             price: medication.price,
             category: medication.category,
             aifaBand: medication.aifaBand,
+            billingUnit: medication.billingUnit,
             route,
             posology,
             trace,
@@ -3273,6 +3276,11 @@ export function SimulatorClient({
                         </span>
                         <span className="shrink-0 font-mono text-[11px] tabular-nums text-slate-500">
                           €{formatSsnPrice(rx.price)}
+                          {rx.billingUnit ? (
+                            <span className="block text-right font-sans text-[9px] text-slate-400">
+                              {billingUnitLabel(rx.billingUnit)}
+                            </span>
+                          ) : null}
                         </span>
                       </li>
                     ))}

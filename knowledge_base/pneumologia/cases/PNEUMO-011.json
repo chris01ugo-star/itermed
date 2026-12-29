@@ -124,7 +124,7 @@
       "name": "ECG",
       "finding": "Ritmo da registrazione ambulatoriale, QTc 418 ms, segni di ipertrofia ventricolare sinistra da ipertensione.",
       "isAbnormal": true,
-      "priceEuro": 12.5
+      "priceEuro": 11.6
     }
   ],
   "inappropriateExams": [

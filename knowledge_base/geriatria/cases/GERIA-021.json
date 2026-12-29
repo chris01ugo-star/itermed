@@ -123,7 +123,7 @@
       "name": "TC Encefalo senza m.d.c. annuale",
       "finding": "Esiti noti, nessun segno nuovo.",
       "isAbnormal": false,
-      "priceEuro": 70,
+      "priceEuro": 86.1,
       "wasteRationale": "Diagnosi e sottotipo sono già chiari.",
       "inappropriate": true
     },
@@ -229,6 +229,27 @@
           "aliases": [
             "alprazolam"
           ]
+        },
+        {
+          "id": "aripiprazolo",
+          "label": "Aripiprazolo",
+          "aliases": [
+            "aripiprazolo"
+          ]
+        },
+        {
+          "id": "paliperidone",
+          "label": "Paliperidone",
+          "aliases": [
+            "paliperidone"
+          ]
+        },
+        {
+          "id": "clozapina",
+          "label": "Clozapina",
+          "aliases": [
+            "clozapina"
+          ]
         }
       ],
       "contraindicated": []
@@ -289,7 +310,7 @@
           "finding": "Esiti noti, nessun segno nuovo.",
           "normalFinding": "TC encefalo senza emorragia, ischemia acuta o effetto massa.",
           "isAbnormal": false,
-          "price": 70
+          "price": 86.1
         },
         "densitometria-ossea": {
           "finding": "Non indicata da questo quesito.",
@@ -475,7 +496,7 @@
       "id": "res-tc",
       "type": "resolution",
       "title": "TC seriale",
-      "prompt": "Con diagnosi e sottotipo chiari la raccomandazione 12 non chiede una nuova TC. Rifare la diagnosi solo sulle lesioni contraddice anche la 26. Ogni TC costa 70 euro.",
+      "prompt": "Con diagnosi e sottotipo chiari la raccomandazione 12 non chiede una nuova TC. Rifare la diagnosi solo sulle lesioni contraddice anche la 26. Ogni TC costa 86,10 euro.",
       "cost": 70,
       "score": 0,
       "outcome": "negative",

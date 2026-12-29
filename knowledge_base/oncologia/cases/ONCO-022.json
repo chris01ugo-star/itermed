@@ -123,9 +123,9 @@
     {
       "examId": "pet-total",
       "name": "PET total body",
-      "finding": "Fasdac 780 euro. Non sostituisce il colloquio.",
+      "finding": "Tariffa SSN 1.071,70 euro. Non sostituisce il colloquio.",
       "isAbnormal": true,
-      "priceEuro": 780,
+      "priceEuro": 1071.7,
       "wasteRationale": "PET al posto della comunicazione."
     }
   ],
@@ -253,7 +253,7 @@
           "isAbnormal": true
         },
         "pet-total": {
-          "finding": "Fasdac 780 euro. Non sostituisce il colloquio.",
+          "finding": "Tariffa SSN 1.071,70 euro. Non sostituisce il colloquio.",
           "isAbnormal": true
         }
       }

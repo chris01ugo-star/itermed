@@ -60,7 +60,16 @@
           ]
         }
       ],
-      "contraindicated": []
+      "contraindicated": [],
+      "optional": [
+        {
+          "id": "atorvastatina",
+          "label": "Atorvastatina",
+          "aliases": [
+            "atorvastatina"
+          ]
+        }
+      ]
     },
     "vitals": {
       "heartRate": 85,
@@ -94,7 +103,7 @@
           "finding": "Colesterolo totale 246 mg/dL, LDL 162 mg/dL, HDL 41 mg/dL, trigliceridi 178 mg/dL: dislipidemia aterogena.",
           "normalFinding": "Tot <200; LDL <130; HDL >50 mg/dL",
           "isAbnormal": true,
-          "price": 8
+          "price": 5.85
         },
         "hba1c": {
           "finding": "HbA1c 36 mmol/mol (5.4%): metabolismo glucidico senza diabete.",
@@ -106,7 +115,7 @@
           "finding": "Proteinuria 1+ (0.4 g/L), sedimento con rari cilindri ialini: danno d'organo renale iniziale.",
           "normalFinding": "pH 6; Nitriti/Glucosio assenti",
           "isAbnormal": true,
-          "price": 3.5
+          "price": 2.55
         },
         "fundus": {
           "finding": "Restringimento arteriolare diffuso e incroci artero-venosi (retinopatia ipertensiva grado II). Papilla non edematosa.",
@@ -355,7 +364,7 @@
       "name": "Assetto lipidico (Col Tot, HDL, LDL, TG)",
       "finding": "Colesterolo totale 246 mg/dL, LDL 162 mg/dL, HDL 41 mg/dL, trigliceridi 178 mg/dL: dislipidemia aterogena.",
       "isAbnormal": true,
-      "priceEuro": 8
+      "priceEuro": 5.85
     },
     {
       "examId": "hba1c",
@@ -369,7 +378,7 @@
       "name": "Esame urine chimico-fisico e sedimento",
       "finding": "Proteinuria 1+ (0.4 g/L), sedimento con rari cilindri ialini: danno d'organo renale iniziale.",
       "isAbnormal": true,
-      "priceEuro": 3.5
+      "priceEuro": 2.55
     },
     {
       "examId": "fundus",

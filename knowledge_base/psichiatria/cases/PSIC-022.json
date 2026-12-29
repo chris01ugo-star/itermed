@@ -126,7 +126,7 @@
       "name": "Creatinchinasi (CPK)",
       "finding": "CPK 1.840 U/L. Rabdomiolisi da rigidità, coerente con la forma maligna.",
       "isAbnormal": true,
-      "priceEuro": 4
+      "priceEuro": 1.75
     }
   ],
   "inappropriateExams": [
@@ -141,7 +141,7 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 120,
+    "examBudgetEuro": 110,
     "allergies": [
       "nessuna"
     ],
@@ -153,6 +153,9 @@
           "label": "Lorazepam",
           "aliases": [
             "lorazepam"
+          ],
+          "dosageForms": [
+            "fiale"
           ]
         },
         {
@@ -196,6 +199,13 @@
           "aliases": [
             "paracetamolo"
           ]
+        },
+        {
+          "id": "clozapina",
+          "label": "Clozapina",
+          "aliases": [
+            "clozapina"
+          ]
         }
       ],
       "contraindicated": [
@@ -237,6 +247,22 @@
           "aliases": [
             "metoclopramide"
           ]
+        },
+        {
+          "id": "aripiprazolo",
+          "label": "Aripiprazolo",
+          "aliases": [
+            "aripiprazolo"
+          ],
+          "critical": true
+        },
+        {
+          "id": "paliperidone",
+          "label": "Paliperidone",
+          "aliases": [
+            "paliperidone"
+          ],
+          "critical": true
         }
       ]
     },

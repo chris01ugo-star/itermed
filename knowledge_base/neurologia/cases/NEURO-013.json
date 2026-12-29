@@ -144,12 +144,25 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 40,
+    "examBudgetEuro": 50,
     "allergies": [
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Triptano nella crisi forte",
+          "anyOf": [
+            {
+              "id": "sumatriptan",
+              "label": "Sumatriptan",
+              "aliases": [
+                "sumatriptan"
+              ]
+            }
+          ]
+        }
+      ],
       "inappropriate": [
         {
           "id": "morfina",

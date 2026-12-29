@@ -123,7 +123,7 @@
       "name": "TC Encefalo senza m.d.c.",
       "finding": "Non indicata di notte per l'insonnia.",
       "isAbnormal": false,
-      "priceEuro": 70,
+      "priceEuro": 86.1,
       "wasteRationale": "La TC non fa dormire.",
       "inappropriate": true
     },
@@ -199,6 +199,27 @@
           "aliases": [
             "risperidone"
           ]
+        },
+        {
+          "id": "aripiprazolo",
+          "label": "Aripiprazolo",
+          "aliases": [
+            "aripiprazolo"
+          ]
+        },
+        {
+          "id": "paliperidone",
+          "label": "Paliperidone",
+          "aliases": [
+            "paliperidone"
+          ]
+        },
+        {
+          "id": "clozapina",
+          "label": "Clozapina",
+          "aliases": [
+            "clozapina"
+          ]
         }
       ],
       "contraindicated": []
@@ -259,7 +280,7 @@
           "finding": "Non indicata di notte per l'insonnia.",
           "normalFinding": "TC encefalo senza emorragia, ischemia acuta o effetto massa.",
           "isAbnormal": false,
-          "price": 70
+          "price": 86.1
         },
         "densitometria-ossea": {
           "finding": "Non indicata.",
@@ -475,7 +496,7 @@
       "id": "res-tc",
       "type": "resolution",
       "title": "TC per l'insonnia",
-      "prompt": "Non c'è indicazione di Bellelli. La TC encefalo costa 70 euro e non tratta il sonno.",
+      "prompt": "Non c'è indicazione di Bellelli. La TC encefalo costa 86,10 euro e non tratta il sonno.",
       "cost": 70,
       "score": 0,
       "outcome": "negative",

@@ -152,12 +152,12 @@
       "isAbnormal": false,
       "isFatal": false,
       "inappropriate": true,
-      "wasteRationale": "TC encefalo senza contrasto a 136,00 euro prima della benzodiazepina dei primi 20-30 minuti. Tariffa del nomenclatore citata nel nodo.",
-      "priceEuro": 136
+      "wasteRationale": "TC encefalo senza contrasto a 86,10 euro prima della benzodiazepina dei primi 20-30 minuti. Tariffa del nomenclatore citata nel nodo.",
+      "priceEuro": 86.1
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 130,
+    "examBudgetEuro": 120,
     "allergies": [
       "nessuna"
     ],
@@ -210,6 +210,9 @@
               "label": "Lorazepam",
               "aliases": [
                 "lorazepam"
+              ],
+              "dosageForms": [
+                "fiale"
               ]
             },
             {
@@ -249,6 +252,18 @@
             "flumazenil"
           ],
           "critical": true
+        }
+      ],
+      "optional": [
+        {
+          "id": "levetiracetam-fiale",
+          "label": "Levetiracetam",
+          "aliases": [
+            "levetiracetam"
+          ],
+          "dosageForms": [
+            "fiale"
+          ]
         }
       ]
     },
@@ -426,7 +441,7 @@
         },
         {
           "id": "d5-bad",
-          "label": "TC encefalo senza contrasto a 136,00 euro prima della benzodiazepina dei primi 20-30 minuti",
+          "label": "TC encefalo senza contrasto a 86,10 euro prima della benzodiazepina dei primi 20-30 minuti",
           "next": "res-d5"
         }
       ]
@@ -436,7 +451,7 @@
       "type": "resolution",
       "phase": "diagnostica",
       "title": "Tariffa del nomenclatore",
-      "prompt": "Nomenclatore tariffario FASDAC, aggiornamento 01-01-2025: DI TC 000004210 TC encefalo senza contrasto 136,00. TC encefalo senza contrasto a 136,00 euro prima della benzodiazepina dei primi 20-30 minuti. La prestazione costa la tariffa scritta e, fatta prima della stabilizzazione o fuori indicazione, ritarda la cura.",
+      "prompt": "Nomenclatore tariffario FASDAC, aggiornamento 01-01-2025: DI TC 000004210 TC encefalo senza contrasto 136,00. TC encefalo senza contrasto a 86,10 euro prima della benzodiazepina dei primi 20-30 minuti. La prestazione costa la tariffa scritta e, fatta prima della stabilizzazione o fuori indicazione, ritarda la cura.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",

@@ -157,13 +157,20 @@
           ]
         },
         {
-          "label": "Azitromicina",
+          "label": "Macrolide",
           "anyOf": [
             {
               "id": "azitromicina",
               "label": "Azitromicina",
               "aliases": [
                 "azitromicina"
+              ]
+            },
+            {
+              "id": "claritromicina",
+              "label": "Claritromicina",
+              "aliases": [
+                "claritromicina"
               ]
             }
           ]
@@ -176,6 +183,9 @@
               "label": "Vancomicina",
               "aliases": [
                 "vancomicina"
+              ],
+              "dosageForms": [
+                "fiale"
               ]
             }
           ]
@@ -246,6 +256,13 @@
           "label": "Metilprednisolone",
           "aliases": [
             "metilprednisolone"
+          ]
+        },
+        {
+          "id": "idrocortisone",
+          "label": "Idrocortisone",
+          "aliases": [
+            "idrocortisone"
           ]
         }
       ],
@@ -335,7 +352,11 @@
           "ciprofloxacina",
           "gentamicina",
           "amikacina",
-          "aztreonam"
+          "aztreonam",
+          "oxacillina",
+          "cefazolina",
+          "ampicillina",
+          "benzilpenicillina"
         ]
       ]
     },
@@ -373,7 +394,7 @@
           "finding": "Addensamenti lobari multipli, base destra e lobo superiore sinistro. Nessuno pneumotorace.",
           "normalFinding": "Campi polmonari senza addensamenti, seni liberi.",
           "isAbnormal": true,
-          "price": 25
+          "price": 18.6
         },
         "ega": {
           "finding": "In aria: pH 7,29, PaO2 51 mmHg, PaCO2 38 mmHg, HCO3 18 mmol/L. Ipossiemia grave e acidosi metabolica, nessuna ipercapnia.",

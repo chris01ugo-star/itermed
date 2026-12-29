@@ -51,7 +51,7 @@
         "1050",
         "1.050"
       ],
-      "rationale": "1.050 euro nel FASDAC 2026."
+      "rationale": "1.071,70 euro di tariffa SSN."
     }
   ],
   "physicalExam": {
@@ -92,14 +92,14 @@
   "auditMetrics": {
     "appropriatenessIndicators": [
       "TAC nel non avido.",
-      "Niente PET da 1.050 euro.",
+      "Niente PET da 1.071,70 euro.",
       "Dolore in cartella."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Frase AIOM sulla malattia non avida e tariffa PET.",
       "legalCriteria": [
         "TAC nel non avido.",
-        "Niente PET da 1.050 euro.",
+        "Niente PET da 1.071,70 euro.",
         "Dolore in cartella."
       ]
     }
@@ -123,11 +123,11 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
+      "finding": "PET-TC, tariffa SSN 1.071,70 euro. Si sanziona se il testo non la mette in questo passo.",
       "isAbnormal": false,
-      "priceEuro": 1050.0,
+      "priceEuro": 1071.7,
       "inappropriate": true,
-      "wasteRationale": "PET-TC da 1.050 euro fuori dal passo scritto nel testo."
+      "wasteRationale": "PET-TC da 1.071,70 euro fuori dal passo scritto nel testo."
     }
   ],
   "baselineExamFindings": {
@@ -186,9 +186,9 @@
           "price": 4.8
         },
         "pet-tc": {
-          "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
+          "finding": "PET-TC, tariffa SSN 1.071,70 euro. Si sanziona se il testo non la mette in questo passo.",
           "isAbnormal": false,
-          "price": 1050.0
+          "price": 1071.7
         },
         "tc": {
           "finding": "TC di torace, addome e pelvi: linfonodi ridotti rispetto al basale, nessuna nuova sede. Nessuna lesione ossea aggressiva nei segmenti inclusi.",
@@ -236,7 +236,7 @@
       "id": "res-1",
       "type": "resolution",
       "phase": "diagnostica",
-      "title": "PET da 1.050 euro",
+      "title": "PET da 1.071,70 euro",
       "prompt": "Nel non avido il testo consente la TAC.",
       "cost": 1050,
       "score": 0,
@@ -408,7 +408,7 @@
       "type": "decision",
       "phase": "follow-up",
       "title": "Non la TC encefalo",
-      "prompt": "Il dolore e' lombare, non neurologico. La TC encefalo e' 136 euro.",
+      "prompt": "Il dolore e' lombare, non neurologico. La TC encefalo e' 86,10 euro.",
       "cost": 0,
       "score": 12,
       "choices": [
@@ -429,7 +429,7 @@
       "type": "resolution",
       "phase": "follow-up",
       "title": "TC fuori sede",
-      "prompt": "136 euro senza un segno encefalico.",
+      "prompt": "86,10 euro senza un segno encefalico.",
       "cost": 136,
       "score": 0,
       "outcome": "negative",

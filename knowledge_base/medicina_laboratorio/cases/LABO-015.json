@@ -13,7 +13,7 @@
   "guidelineRef": "Protocollo TSH reflex, Casale; FASDAC 2026",
   "diagnosis": "FT4 e AbTPO si. Anti-tireoglobulina no, perche' l'AbTPO non e' sotto 34.",
   "pastMedicalHistory": "TSH reflex. TSH 5,8 microU/mL. AbTPO 60 UI/mL. FT4 gia' in corso.",
-  "presentation": "Il LIS vuole aggiungere anche l'anti-tireoglobulina, 8,40 euro.",
+  "presentation": "Il LIS vuole aggiungere anche l'anti-tireoglobulina, 7,80 euro.",
   "redHerrings": [
     "AbTg aggiunta.",
     "Si salta l'FT4.",
@@ -95,21 +95,21 @@
       "name": "TSH",
       "finding": "5,8 microU/mL, sopra 3,50. Il reflex aggiunge FT4 e AbTPO.",
       "isAbnormal": true,
-      "priceEuro": 9.6
+      "priceEuro": 4.75
     },
     {
       "examId": "ft4",
       "name": "FT4",
       "finding": "Eseguita per TSH 5,8. Risultato entro il riferimento del protocollo, non sopra 1,70 ng/dL.",
       "isAbnormal": false,
-      "priceEuro": 8.4
+      "priceEuro": 4.8
     },
     {
       "examId": "abtpo",
       "name": "AbTPO",
       "finding": "60 UI/mL, non sotto 34. Reflex dell'AbTg fermo.",
       "isAbnormal": true,
-      "priceEuro": 11.2
+      "priceEuro": 8.5
     }
   ],
   "inappropriateExams": [
@@ -118,9 +118,18 @@
       "name": "Anti-tireoglobulina",
       "finding": "Aggiunta con AbTPO a 60.",
       "isAbnormal": false,
-      "priceEuro": 8.4,
+      "priceEuro": 7.8,
       "inappropriate": true,
-      "wasteRationale": "Otto euro e quaranta. Il protocollo la aggiunge solo se l'AbTPO e' sotto 34 UI/mL."
+      "wasteRationale": "Sette euro e ottanta. Il protocollo la aggiunge solo se l'AbTPO e' sotto 34 UI/mL."
+    },
+    {
+      "examId": "anti-tpo-tg",
+      "name": "Pannello anti-TPO e anti-tireoglobulina",
+      "finding": "Aggiunge l'anti-tireoglobulina con AbTPO a 60.",
+      "isAbnormal": false,
+      "priceEuro": 16.3,
+      "inappropriate": true,
+      "wasteRationale": "Il pannello comprende l'anti-tireoglobulina, che qui non serve: basta l'AbTPO."
     }
   ],
   "nodes": [
@@ -255,7 +264,7 @@
       "type": "decision",
       "phase": "diagnostica",
       "title": "Costo",
-      "prompt": "8,40 euro di AbTg non sono dovuti.",
+      "prompt": "7,80 euro di AbTg non sono dovuti.",
       "cost": 0,
       "score": 0,
       "choices": [
@@ -296,7 +305,7 @@
       "id": "r-eco",
       "type": "resolution",
       "title": "AbTg fuori protocollo",
-      "prompt": "Con AbTPO a 60 UI/mL l'anti-tireoglobulina non si aggiunge. Costa 8,40 euro.",
+      "prompt": "Con AbTPO a 60 UI/mL l'anti-tireoglobulina non si aggiunge. Costa 7,80 euro.",
       "cost": 8.4,
       "score": -30,
       "outcome": "negative",

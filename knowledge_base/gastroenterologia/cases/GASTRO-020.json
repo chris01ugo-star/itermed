@@ -78,7 +78,7 @@
           "finding": "PET-TC non mappa una fistola perianale: la risonanza pelvica è l'esame adatto.",
           "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
-          "price": 900
+          "price": 1071.7
         },
         "moc": {
           "finding": "MOC non urgente nella fistola attiva: T-score lombare -0,8.",
@@ -300,7 +300,7 @@
       "name": "PET-TC",
       "finding": "PET-TC non mappa una fistola perianale: la risonanza pelvica è l'esame adatto.",
       "isAbnormal": false,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ECCO_2023_IBD_Guidelines.pdf."
     },

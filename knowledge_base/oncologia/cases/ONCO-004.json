@@ -112,9 +112,9 @@
     {
       "examId": "pet-total",
       "name": "PET total body",
-      "finding": "Fasdac 780 euro. Non cambia il limite IMDC gia noto.",
+      "finding": "Tariffa SSN 1.071,70 euro. Non cambia il limite IMDC gia noto.",
       "isAbnormal": true,
-      "priceEuro": 780,
+      "priceEuro": 1071.7,
       "wasteRationale": "Tariffa non richiesta per scegliere la combinazione."
     },
     {
@@ -132,7 +132,53 @@
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Anti-PD-1",
+          "anyOf": [
+            {
+              "id": "pembrolizumab",
+              "label": "Pembrolizumab",
+              "aliases": [
+                "pembrolizumab"
+              ]
+            },
+            {
+              "id": "nivolumab",
+              "label": "Nivolumab",
+              "aliases": [
+                "nivolumab"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Inibitore di VEGFR",
+          "anyOf": [
+            {
+              "id": "axitinib",
+              "label": "Axitinib",
+              "aliases": [
+                "axitinib"
+              ]
+            },
+            {
+              "id": "cabozantinib",
+              "label": "Cabozantinib",
+              "aliases": [
+                "cabozantinib"
+              ]
+            },
+            {
+              "id": "lenvatinib",
+              "label": "Lenvatinib",
+              "aliases": [
+                "lenvatinib"
+              ]
+            }
+          ]
+        }
+      ],
       "optional": [
         {
           "id": "paracetamolo",
@@ -184,6 +230,13 @@
           "aliases": [
             "diclofenac"
           ]
+        },
+        {
+          "id": "ipilimumab",
+          "label": "Ipilimumab",
+          "aliases": [
+            "ipilimumab"
+          ]
         }
       ],
       "contraindicated": []
@@ -203,7 +256,7 @@
     "advancedExams": {
       "values": {
         "pet-total": {
-          "finding": "Fasdac 780 euro. Non cambia il limite IMDC gia noto.",
+          "finding": "Tariffa SSN 1.071,70 euro. Non cambia il limite IMDC gia noto.",
           "isAbnormal": true
         },
         "biopsia": {

@@ -77,7 +77,7 @@
           "finding": "PET-TC non indicata nella pirosi tipica: nessun accumulo esofageo.",
           "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
-          "price": 900
+          "price": 1071.7
         },
         "colonscopia": {
           "finding": "Colonscopia non indicata senza anemia né rettorragia: colon indenne.",
@@ -288,7 +288,7 @@
       "name": "PET-TC",
       "finding": "PET-TC non indicata nella pirosi tipica: nessun accumulo esofageo.",
       "isAbnormal": false,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Lyon_Consensus_GERD_Guidelines.pdf."
     },

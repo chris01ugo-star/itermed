@@ -167,7 +167,11 @@
           "ciprofloxacina",
           "gentamicina",
           "amikacina",
-          "aztreonam"
+          "aztreonam",
+          "oxacillina",
+          "cefazolina",
+          "ampicillina",
+          "benzilpenicillina"
         ]
       ]
     },
@@ -244,6 +248,14 @@
           "aliases": [
             "daptomicina"
           ]
+        },
+        {
+          "id": "amoxicillina",
+          "label": "Amoxicillina",
+          "aliases": [
+            "amoxicillina"
+          ],
+          "exact": true
         }
       ],
       "contraindicated": [
@@ -259,6 +271,20 @@
           "label": "Vancomicina",
           "aliases": [
             "vancomicina"
+          ]
+        },
+        {
+          "id": "claritromicina",
+          "label": "Claritromicina",
+          "aliases": [
+            "claritromicina"
+          ]
+        },
+        {
+          "id": "doxiciclina",
+          "label": "Doxiciclina",
+          "aliases": [
+            "doxiciclina"
           ]
         }
       ]

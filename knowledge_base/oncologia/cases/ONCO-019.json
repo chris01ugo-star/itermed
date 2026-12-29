@@ -26,7 +26,8 @@
     "uricemia",
     "carico",
     "elettroliti",
-    "creat-urea-gfr"
+    "creat-urea-gfr",
+    "g6pd"
   ],
   "goldPathNarrative": "L'alto rischio si prepara con i fluidi e, se si sceglie, con la rasburicase prima del farmaco, verificato il G6PD. L'allopurinolo non abbassa l'urato gia alto.",
   "examLatencies": {
@@ -34,7 +35,8 @@
     "carico": 10,
     "pet-total": 80,
     "elettroliti": 30,
-    "creat-urea-gfr": 30
+    "creat-urea-gfr": 30,
+    "g6pd": 60
   },
   "anamnesisQuestions": [
     {
@@ -140,20 +142,26 @@
       "name": "Creatinina e Urea (Azotemia) con stima GFR",
       "finding": "Creatinina 1,5 mg/dL, urea 68 mg/dL, GFR 65 ml/min: disidratazione.",
       "isAbnormal": true
+    },
+    {
+      "examId": "g6pd",
+      "name": "Glucosio-6-fosfato deidrogenasi (G6PD)",
+      "finding": "G6PD 9,8 U/g Hb: attività normale, la rasburicase non è controindicata.",
+      "isAbnormal": false
     }
   ],
   "inappropriateExams": [
     {
       "examId": "pet-total",
       "name": "PET total body",
-      "finding": "Fasdac 780 euro. Non previene la lisi di domani.",
+      "finding": "Tariffa SSN 1.071,70 euro. Non previene la lisi di domani.",
       "isAbnormal": true,
-      "priceEuro": 780,
+      "priceEuro": 1071.7,
       "wasteRationale": "PET prima della chemio ad alto rischio."
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 120,
+    "examBudgetEuro": 240,
     "allergies": [
       "nessuna"
     ],
@@ -167,6 +175,18 @@
               "label": "Sodio cloruro 0,9%",
               "aliases": [
                 "sodio cloruro 0,9%"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Rasburicase",
+          "anyOf": [
+            {
+              "id": "rasburicase",
+              "label": "Rasburicase",
+              "aliases": [
+                "rasburicase"
               ]
             }
           ]
@@ -244,6 +264,13 @@
           "aliases": [
             "furosemide"
           ]
+        },
+        {
+          "id": "idrocortisone",
+          "label": "Idrocortisone",
+          "aliases": [
+            "idrocortisone"
+          ]
         }
       ],
       "contraindicated": [
@@ -315,7 +342,7 @@
           "isAbnormal": true
         },
         "pet-total": {
-          "finding": "Fasdac 780 euro. Non previene la lisi di domani.",
+          "finding": "Tariffa SSN 1.071,70 euro. Non previene la lisi di domani.",
           "isAbnormal": true
         },
         "elettroliti": {
@@ -329,6 +356,12 @@
           "normalFinding": "Creatinina 0,6-1,2 mg/dL, urea 10-50 mg/dL, GFR oltre 90 ml/min.",
           "isAbnormal": true,
           "price": 4.5
+        },
+        "g6pd": {
+          "finding": "G6PD 9,8 U/g Hb: attività normale, la rasburicase non è controindicata.",
+          "normalFinding": "G6PD 7,0-20,5 U/g Hb.",
+          "isAbnormal": false,
+          "price": 5.4
         }
       }
     }

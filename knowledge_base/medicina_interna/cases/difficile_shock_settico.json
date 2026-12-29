@@ -181,7 +181,11 @@
           "ciprofloxacina",
           "gentamicina",
           "amikacina",
-          "aztreonam"
+          "aztreonam",
+          "oxacillina",
+          "cefazolina",
+          "ampicillina",
+          "benzilpenicillina"
         ],
         [
           "ripristino della volemia",
@@ -395,6 +399,13 @@
           "label": "Diclofenac",
           "aliases": [
             "diclofenac"
+          ]
+        },
+        {
+          "id": "labetalolo",
+          "label": "Labetalolo",
+          "aliases": [
+            "labetalolo"
           ]
         }
       ]

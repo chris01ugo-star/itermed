@@ -263,6 +263,13 @@
           "aliases": [
             "empagliflozin"
           ]
+        },
+        {
+          "id": "metformina",
+          "label": "Metformina",
+          "aliases": [
+            "metformina"
+          ]
         }
       ]
     },

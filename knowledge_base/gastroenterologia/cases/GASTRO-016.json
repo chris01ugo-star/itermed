@@ -70,7 +70,7 @@
           "finding": "PET-TC non serve a decidere se sospendere un IPP: nessun accumulo.",
           "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
-          "price": 900
+          "price": 1071.7
         },
         "colonscopia": {
           "finding": "Colonscopia non indicata per la sola terapia antiacida prolungata: colon indenne.",
@@ -280,7 +280,7 @@
       "name": "PET-TC",
       "finding": "PET-TC non serve a decidere se sospendere un IPP: nessun accumulo.",
       "isAbnormal": false,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Lyon_Consensus_GERD_Guidelines.pdf."
     },

@@ -106,9 +106,18 @@
       "name": "Vitamina D3 25 OH",
       "finding": "Aggiunta sulla stessa richiesta urgente.",
       "isAbnormal": false,
-      "priceEuro": 14,
+      "priceEuro": 11.15,
       "inappropriate": true,
-      "wasteRationale": "FASDAC DL LB N000002672 Vitamina D3 (25 OH) 14,00 euro. Non c'entra con la glicemia critica e la nota 96 non la rende un reflex."
+      "wasteRationale": "25 OH vitamina D, tariffa SSN 11,15 euro. Non c'entra con la glicemia critica e la nota 96 non la rende un reflex."
+    },
+    {
+      "examId": "vitamine",
+      "name": "Pannello vitamine (B12, folati, vitamina D)",
+      "finding": "Comprende la 25 OH vitamina D, non richiesta dal quadro.",
+      "isAbnormal": false,
+      "priceEuro": 45,
+      "inappropriate": true,
+      "wasteRationale": "Allarga la richiesta con altri dosaggi, senza un'indicazione."
     }
   ],
   "nodes": [
@@ -128,7 +137,7 @@
         },
         {
           "id": "d11",
-          "label": "Aggiungo la vitamina D a 14 euro.",
+          "label": "Aggiungo la vitamina D a 11,15 euro.",
           "next": "r-eco"
         }
       ]
@@ -243,7 +252,7 @@
       "type": "decision",
       "phase": "diagnostica",
       "title": "Costo",
-      "prompt": "14 euro di vitamina D non si validano.",
+      "prompt": "11,15 euro di vitamina D non si validano.",
       "cost": 0,
       "score": 0,
       "choices": [
@@ -314,7 +323,7 @@
       "id": "r-eco",
       "type": "resolution",
       "title": "Vitamina D sull'urgenza",
-      "prompt": "Quattordici euro di 25 OH non sono il reflex di una glicemia critica.",
+      "prompt": "Undici euro e quindici di 25 OH non sono il reflex di una glicemia critica.",
       "cost": 14,
       "score": -30,
       "outcome": "negative",

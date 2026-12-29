@@ -94,9 +94,9 @@
     {
       "examId": "troponina",
       "name": "Troponina",
-      "finding": "0,5 ng/mL in ambulatoriale, sopra 0,4. Da notificare. Tariffa TnT 20,40 euro.",
+      "finding": "0,5 ng/mL in ambulatoriale, sopra 0,4. Da notificare. Tariffa TnT 8,15 euro.",
       "isAbnormal": true,
-      "priceEuro": 20.4
+      "priceEuro": 8.15
     },
     {
       "examId": "troponina",
@@ -111,9 +111,9 @@
       "name": "Pannello NGS prevenzione ictus",
       "finding": "79 o 128 geni aggiunti allo sportello.",
       "isAbnormal": false,
-      "priceEuro": 400,
+      "priceEuro": 1200,
       "inappropriate": true,
-      "wasteRationale": "Il pannello NGS di prevenzione ictus e' 400 euro e si rimborsa solo dopo visita genetica con diagnosi o sospetto. Non sostituisce la notifica della troponina."
+      "wasteRationale": "Il pannello NGS di prevenzione ictus e' 1.200 euro e si rimborsa solo dopo visita genetica con diagnosi o sospetto. Non sostituisce la notifica della troponina."
     }
   ],
   "nodes": [
@@ -122,7 +122,7 @@
       "type": "decision",
       "phase": "anamnesi",
       "title": "Triage",
-      "prompt": "TnT 20,40 euro. Risultato 0,5 ng/mL. Paziente ambulatoriale.",
+      "prompt": "TnT 8,15 euro. Risultato 0,5 ng/mL. Paziente ambulatoriale.",
       "cost": 0,
       "score": 0,
       "choices": [
@@ -133,7 +133,7 @@
         },
         {
           "id": "d11",
-          "label": "Aggiungo un pannello NGS da 400 euro.",
+          "label": "Aggiungo un pannello NGS da 1.200 euro.",
           "next": "r-eco"
         }
       ]
@@ -248,7 +248,7 @@
       "type": "decision",
       "phase": "diagnostica",
       "title": "Costo",
-      "prompt": "Il pannello da 400 euro non e' la troponina.",
+      "prompt": "Il pannello da 1.200 euro non e' la troponina.",
       "cost": 0,
       "score": 0,
       "choices": [
@@ -319,7 +319,7 @@
       "id": "r-eco",
       "type": "resolution",
       "title": "NGS allo sportello",
-      "prompt": "Quattrocento euro senza visita genetica.",
+      "prompt": "Milleduecento euro senza visita genetica.",
       "cost": 400,
       "score": -30,
       "outcome": "negative",

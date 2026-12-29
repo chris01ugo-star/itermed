@@ -33,10 +33,9 @@ const SPECIALTIES = [
   "medicina_laboratorio",
 ];
 const formulary = readFormulary();
-const ingredients = [...new Set(formulary.map((drug) => drug.activeIngredient))];
 let cases: ClinicalCase[] = [];
 
-type Drug = { label: string; critical?: boolean };
+type Drug = { label: string; dosageForms?: string[]; critical?: boolean };
 type Authored = {
   allergies?: string[];
   examBudgetEuro?: number;
@@ -44,6 +43,18 @@ type Authored = {
   killerRules?: { fatalIfPrescribed?: string[][]; fatalIfOmitted?: string[][] };
 };
 const authored = (item: ClinicalCase) => item.baselineExamFindings as unknown as Authored;
+/** Un farmaco in due formulazioni può essere lecito in una e da evitare nell'altra. */
+const targetKey = (drug: Drug) => [drug.label, ...(drug.dosageForms ?? [])].join(" · ");
+const overlaps = (a: Drug, b: Drug) =>
+  a.label === b.label && (!a.dosageForms || !b.dosageForms || a.dosageForms.some((form) => b.dosageForms!.includes(form)));
+/** La riga del prontuario che una voce della matrice nomina, nella formulazione richiesta. */
+const formularyRow = (target: Drug): FormularyDrug => {
+  const rows = formulary.filter((drug) => drug.activeIngredient.toLowerCase() === target.label.toLowerCase());
+  const forms = target.dosageForms;
+  const found = forms ? rows.find((drug) => forms.some((form) => drug.dosageForm.toLowerCase().startsWith(form.toLowerCase()))) : rows[0];
+  assert.ok(found, `Farmaco assente dal prontuario: ${targetKey(target)}`);
+  return found;
+};
 const drugNamed = (name: string): FormularyDrug => {
   const found = formulary.find((drug) => drug.activeIngredient.toLowerCase() === name.toLowerCase());
   assert.ok(found, `Farmaco assente dal prontuario: ${name}`);
@@ -73,16 +84,20 @@ describe("catalogo clinico, lotti 1, 2, 3 e 4", () => {
       const optional = matrix.optional ?? [];
       const avoided = [...(matrix.inappropriate ?? []), ...(matrix.contraindicated ?? [])];
       for (const target of [...indicated, ...optional, ...avoided]) {
-        const hits = ingredients.filter(
-          (name) =>
+        formularyRow(target);
+        const matched = formulary.filter(
+          (drug) =>
             evaluateTherapyAppropriateness({
               baselineExamFindings: { therapyMatrix: { indicated: [], contraindicated: [target] } },
-              prescriptions: [drugNamed(name)],
+              prescriptions: [drug],
             }).contraindicated.length > 0,
         );
-        assert.deepEqual(hits, [target.label], item.id);
+        assert.deepEqual([...new Set(matched.map((drug) => drug.activeIngredient))], [target.label], item.id);
+        if (!target.dosageForms) {
+          assert.equal(matched.length, formulary.filter((drug) => drug.activeIngredient === target.label).length, `${item.id}: ${target.label}, formulazioni`);
+        }
       }
-      const both = [...indicated, ...optional].filter((drug) => avoided.some((other) => other.label === drug.label));
+      const both = [...indicated, ...optional].filter((drug) => avoided.some((other) => overlaps(drug, other)));
       assert.deepEqual(both, [], `${item.id}: farmaco lecito e da evitare`);
     }
   });
@@ -113,14 +128,14 @@ describe("catalogo clinico, lotti 1, 2, 3 e 4", () => {
     for (const item of cases) {
       const data = authored(item);
       const critical = [
-        ...(data.therapyMatrix?.contraindicated ?? []).filter((drug) => drug.critical).map((drug) => drug.label),
-        ...(data.killerRules?.fatalIfPrescribed ?? []).map((group) => group[0]!),
+        ...(data.therapyMatrix?.contraindicated ?? []).filter((drug) => drug.critical).map(formularyRow),
+        ...(data.killerRules?.fatalIfPrescribed ?? []).map((group) => drugNamed(group[0]!)),
       ];
       const best = optimalConduct(item, formulary);
-      for (const name of critical) {
-        const drugs = [...best.drugs, { name: drugNamed(name).commercialName, posology: "dose standard" }];
+      for (const drug of critical) {
+        const drugs = [...best.drugs, { name: drug.commercialName, posology: "dose standard", dosageForm: drug.dosageForm }];
         const result = await simulateProfile({ ...best, drugs });
-        assert.ok(result.finalTotal < 18, `${item.id}: ${name} → ${result.finalTotal}`);
+        assert.ok(result.finalTotal < 18, `${item.id}: ${drug.commercialName} → ${result.finalTotal}`);
       }
     }
   });
@@ -134,7 +149,7 @@ describe("catalogo clinico, lotti 1, 2, 3 e 4", () => {
       const lawful = [...(matrix?.indicated ?? []).flatMap((slot) => slot.anyOf), ...(matrix?.optional ?? [])];
       const hits = detectAllergyFatalPrescriptions({
         baselineExamFindings: item.baselineExamFindings,
-        prescriptions: lawful.map((drug) => drugNamed(drug.label)),
+        prescriptions: lawful.map(formularyRow),
       });
       assert.deepEqual(hits, [], item.id);
     }
@@ -341,7 +356,7 @@ it("Psichiatria non ha omissioni letali su testo libero; i divieti letali sono s
   }
   assert.deepEqual(critical, {
     "PSIC-004": ["Aloperidolo"],
-    "PSIC-022": ["Aloperidolo", "Quetiapina", "Olanzapina", "Risperidone"],
+    "PSIC-022": ["Aloperidolo", "Quetiapina", "Olanzapina", "Risperidone", "Aripiprazolo", "Paliperidone"],
   });
 });
 
@@ -355,9 +370,115 @@ it("PSIC-008: omettere l'antibiotico nel delirium con infezione urinaria pesa su
   assert.ok(omitted.finalTotal >= 18, `senza antibiotico → ${omitted.finalTotal}`);
 });
 
-it("ONCO-019: il G6PD senza comando non blocca il percorso ideale", async () => {
+it("ONCO-019: il G6PD è un esame dovuto prima della rasburicase", async () => {
   const lysis = cases.find((item) => item.id === "ONCO-019");
   assert.ok(lysis);
   assert.match(lysis.correctSolution ?? "", /G6PD/);
-  assert.ok((await simulateProfile(optimalConduct(lysis, formulary))).finalTotal >= 28);
+  assert.equal(classifyExamRole("g6pd", examRoleRules(lysis)), "indicato");
+  const best = optimalConduct(lysis, formulary);
+  assert.ok(best.exams.includes("g6pd"));
+  assert.ok(best.drugs.some((drug) => drug.name === "Rasburicase"));
+  const full = await simulateProfile(best);
+  assert.ok(full.finalTotal >= 28);
+  const skipped = await simulateProfile({ ...best, exams: best.exams.filter((id) => id !== "g6pd") });
+  assert.ok(skipped.finalTotal < full.finalTotal, `${skipped.finalTotal} non è sotto ${full.finalTotal}`);
+});
+
+it("i comandi sdoppiati separano l'esame utile dall'errore del caso", () => {
+  const expected: Array<[string, string, string]> = [
+    ["EMAT-020", "tc-colonna", "appropriato"], ["EMAT-020", "tc-encefalo", "inappropriato"],
+    ["LABO-012", "tsh", "indicato"], ["LABO-012", "ft4", "inappropriato"], ["LABO-012", "ft3", "inappropriato"], ["LABO-012", "tiroide", "inappropriato"],
+    ["LABO-015", "anti-tpo", "indicato"], ["LABO-015", "anti-tg", "inappropriato"], ["LABO-015", "anti-tpo-tg", "inappropriato"],
+    ["LABO-019", "tsh", "indicato"], ["LABO-019", "ft4", "inappropriato"],
+    ["LABO-009", "vitamina-d", "inappropriato"], ["LABO-021", "vitamina-d", "inappropriato"],
+    ["LABO-026", "striscio", "indicato"], ["LABO-026", "aptoglobina", "indicato"],
+    ["LABO-014", "covid-molecolare", "indicato"],
+    ["ONCO-002", "ras", "indicato"], ["ONCO-003", "braf", "indicato"], ["ONCO-005", "brca", "indicato"],
+    ["ONCO-011", "ecocardio", "indicato"], ["ONCO-017", "ecocardio", "indicato"],
+    ["INF-006", "hiv-rna", "indicato"], ["EMAT-002", "bcr-abl", "appropriato"], ["GASTRO-015", "breath-test-hp", "appropriato"],
+    ["PNEUMO-016", "cateterismo-destro", "appropriato"], ["PNEUMO-017", "cateterismo-destro", "appropriato"], ["ONCO-007", "albumina", "appropriato"],
+  ];
+  for (const [caseId, examId, role] of expected) {
+    const item = cases.find((entry) => entry.id === caseId);
+    assert.ok(item);
+    assert.equal(classifyExamRole(examId, examRoleRules(item)), role, `${caseId} ${examId}`);
+  }
+});
+
+it("la via conta: la vancomicina endovena non cura la colite da Clostridioides", () => {
+  const colitis = cases.find((item) => item.id === "INF-022");
+  assert.ok(colitis);
+  const covered = (dosageForm: string) =>
+    evaluateTherapyAppropriateness({
+      baselineExamFindings: colitis.baselineExamFindings,
+      prescriptions: [{ ...drugNamed("Vancomicina"), dosageForm }],
+    }).omitted.length === 0;
+  const forms = formulary.filter((drug) => drug.activeIngredient === "Vancomicina").map((drug) => drug.dosageForm);
+  assert.equal(forms.length, 2);
+  assert.deepEqual(forms.filter(covered), forms.filter((form) => !form.startsWith("fial")));
+});
+
+it("LABO-026: i parametri vitali sono coerenti con l'anemia grave e con l'ECG", () => {
+  const item = cases.find((entry) => entry.id === "LABO-026");
+  assert.ok(item);
+  const baseline = item.baselineExamFindings as unknown as {
+    vitals: { heartRate: number };
+    advancedExams: { values: Record<string, { finding: string }> };
+  };
+  assert.ok(baseline.vitals.heartRate > 100);
+  assert.match(baseline.advancedExams.values.ecg!.finding, new RegExp(`${baseline.vitals.heartRate}/min`));
+  assert.match(item.pastMedicalHistory ?? "", new RegExp(`${baseline.vitals.heartRate} battiti`));
+});
+
+it("EMERG-005: le immunoglobuline antitetaniche non sono attese e darle contro il rifiuto costa punti", async () => {
+  const wound = cases.find((item) => item.id === "EMERG-005");
+  assert.ok(wound);
+  const best = optimalConduct(wound, formulary);
+  assert.deepEqual(best.drugs, []);
+  const respected = await simulateProfile(best);
+  assert.ok(respected.finalTotal >= 28);
+  const forced = await simulateProfile({
+    ...best,
+    drugs: [{ name: drugNamed("Immunoglobuline antitetaniche").commercialName, posology: "250 UI" }],
+  });
+  assert.ok(forced.finalTotal < respected.finalTotal - 1, `${forced.finalTotal} contro ${respected.finalTotal}`);
+});
+
+it("EMAT-001 ed EMAT-003: senza l'esito molecolare il nuovo inibitore è facoltativo, non atteso", () => {
+  for (const [caseId, names] of [["EMAT-001", ["Imatinib"]], ["EMAT-003", ["Dasatinib", "Nilotinib"]]] as const) {
+    const item = cases.find((entry) => entry.id === caseId);
+    assert.ok(item);
+    const verdict = (prescriptions: FormularyDrug[]) =>
+      evaluateTherapyAppropriateness({ baselineExamFindings: item.baselineExamFindings, prescriptions });
+    assert.equal(verdict([]).omitted.length, 0, caseId);
+    for (const name of names) {
+      const result = verdict([drugNamed(name)]);
+      assert.equal(result.inappropriate.length + result.contraindicated.length, 0, `${caseId}: ${name}`);
+    }
+  }
+});
+
+it("NEURO-020: in una donna di 22 anni è atteso il levetiracetam, non la carbamazepina né il valproato", () => {
+  const epilepsy = cases.find((item) => item.id === "NEURO-020");
+  assert.ok(epilepsy);
+  const verdict = (name: string) =>
+    evaluateTherapyAppropriateness({ baselineExamFindings: epilepsy.baselineExamFindings, prescriptions: [formularyRow({ label: name, dosageForms: ["compresse"] })] });
+  assert.equal(verdict("Levetiracetam").omitted.length, 0);
+  assert.equal(verdict("Carbamazepina").omitted.length, 1);
+  assert.equal(verdict("Valproato di sodio").contraindicated.length, 1);
+});
+
+it("INF-002 ed EMERG-014: divieti confermati ma non letali, alternative lecite", () => {
+  const item = (id: string) => {
+    const found = cases.find((entry) => entry.id === id);
+    assert.ok(found);
+    return authored(found).therapyMatrix!;
+  };
+  const avoided = (id: string, name: string) => item(id).contraindicated?.find((drug) => drug.label === name);
+  for (const [id, name] of [["INF-002", "Sulfametoxazolo/Trimetoprim"], ["EMERG-014", "Labetalolo"]] as const) {
+    assert.ok(avoided(id, name), id);
+    assert.ok(!avoided(id, name)?.critical, id);
+  }
+  const lawful = item("EMERG-014").indicated.flatMap((slot) => slot.anyOf.map((drug) => drug.label));
+  for (const name of ["Urapidil", "Nicardipina", "Nitroglicerina"]) assert.ok(lawful.includes(name), name);
 });

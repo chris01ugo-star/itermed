@@ -110,9 +110,9 @@
       "name": "Pannello NGS 79 geni",
       "finding": "Proposto sulla provetta non identificata.",
       "isAbnormal": false,
-      "priceEuro": 400,
+      "priceEuro": 1200,
       "inappropriate": true,
-      "wasteRationale": "Quattrocento euro, e comunque non si processa un campione con identita' dubbia."
+      "wasteRationale": "Milleduecento euro, e comunque non si processa un campione con identita' dubbia."
     }
   ],
   "nodes": [
@@ -318,7 +318,7 @@
       "id": "r-eco",
       "type": "resolution",
       "title": "NGS sulla provetta sbagliata",
-      "prompt": "Quattrocento euro su un campione che non si puo' processare.",
+      "prompt": "Milleduecento euro su un campione che non si puo' processare.",
       "cost": 400,
       "score": -30,
       "outcome": "negative",

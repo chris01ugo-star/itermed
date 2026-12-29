@@ -157,12 +157,12 @@
       "isAbnormal": false,
       "isFatal": false,
       "inappropriate": true,
-      "wasteRationale": "RX torace due proiezioni a 40,00 euro prima del trasferimento nel centro ECLS. Tariffa del nomenclatore citata nel nodo.",
-      "priceEuro": 40
+      "wasteRationale": "RX torace due proiezioni a 18,60 euro prima del trasferimento nel centro ECLS. Tariffa del nomenclatore citata nel nodo.",
+      "priceEuro": 18.6
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 110,
+    "examBudgetEuro": 120,
     "allergies": [
       "nessuna"
     ],
@@ -461,7 +461,7 @@
         },
         {
           "id": "d6-bad",
-          "label": "RX torace due proiezioni a 40,00 euro prima del trasferimento nel centro ECLS",
+          "label": "RX torace due proiezioni a 18,60 euro prima del trasferimento nel centro ECLS",
           "next": "res-d6"
         }
       ]
@@ -471,7 +471,7 @@
       "type": "resolution",
       "phase": "diagnostica",
       "title": "Tariffa del nomenclatore",
-      "prompt": "Nomenclatore tariffario FASDAC, aggiornamento 01-01-2025: DI RX 000000701 RX torace (due proiezioni) 40,00. RX torace due proiezioni a 40,00 euro prima del trasferimento nel centro ECLS. La prestazione costa la tariffa scritta e, fatta prima della stabilizzazione o fuori indicazione, ritarda la cura.",
+      "prompt": "Nomenclatore tariffario FASDAC, aggiornamento 01-01-2025: DI RX 000000701 RX torace (due proiezioni) 40,00. RX torace due proiezioni a 18,60 euro prima del trasferimento nel centro ECLS. La prestazione costa la tariffa scritta e, fatta prima della stabilizzazione o fuori indicazione, ritarda la cura.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",

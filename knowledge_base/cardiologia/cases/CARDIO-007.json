@@ -15,7 +15,41 @@
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Antipertensivo endovena titolabile",
+          "anyOf": [
+            {
+              "id": "labetalolo",
+              "label": "Labetalolo",
+              "aliases": [
+                "labetalolo"
+              ]
+            },
+            {
+              "id": "nicardipina",
+              "label": "Nicardipina",
+              "aliases": [
+                "nicardipina"
+              ]
+            },
+            {
+              "id": "urapidil",
+              "label": "Urapidil",
+              "aliases": [
+                "urapidil"
+              ]
+            },
+            {
+              "id": "nitroprussiato-di-sodio",
+              "label": "Nitroprussiato di sodio",
+              "aliases": [
+                "nitroprussiato di sodio"
+              ]
+            }
+          ]
+        }
+      ],
       "contraindicated": [
         {
           "id": "alteplase",
@@ -52,6 +86,14 @@
           "aliases": [
             "spironolattone"
           ]
+        },
+        {
+          "id": "tenecteplase",
+          "label": "Tenecteplase",
+          "aliases": [
+            "tenecteplase"
+          ],
+          "critical": true
         }
       ]
     },
@@ -62,7 +104,7 @@
       "temperature": 37.5,
       "respiratoryRate": 18
     },
-    "examBudgetEuro": 230,
+    "examBudgetEuro": 260,
     "advancedExams": {
       "values": {
         "ecg": {
@@ -87,7 +129,7 @@
           "finding": "Troponina hs 11 ng/L (URL <14): nessun incremento diagnostico per SCA come causa primaria.",
           "normalFinding": "< 14 ng/L",
           "isAbnormal": false,
-          "price": 8
+          "price": 8.15
         },
         "tc": {
           "finding": "TC cranio senza mdc: ipodensità sottocorticali posteriori compatibili con encefalopatia posteriore; non emorragia.",
@@ -111,7 +153,7 @@
           "finding": "PET-TC: nessun iperaccumulo focale; esame non pertinente all'encefalopatia ipertensiva acuta.",
           "normalFinding": "Assenza di iperaccumuli patologici",
           "isAbnormal": false,
-          "price": 900
+          "price": 1071.7
         }
       }
     },
@@ -297,7 +339,7 @@
     "appropriatenessIndicators": [
       "Eseguire in sequenza il gold path: ecg → ega → creat-urea-gfr → troponina-hs → tc → fundus.",
       "Non prescrivere di prima intenzione: abpm, pet-tc (ESC_2024_Hypertension_Guidelines.pdf).",
-      "Budget SSN di riferimento: €230."
+      "Budget SSN di riferimento: €260."
     ],
     "gelliBiancoShield": {
       "art5Adherence": "Adesione alla L. 24/2017 Art. 5 seguendo il gold path ESC. Scudo medico-legale: adesione alle buone pratiche clinico-assistenziali (L. 24/2017 Art. 5 Gelli-Bianco).",
@@ -336,7 +378,7 @@
       "name": "Troponina (alta sensibilità)",
       "finding": "Troponina hs 11 ng/L (URL <14): nessun incremento diagnostico per SCA come causa primaria.",
       "isAbnormal": false,
-      "priceEuro": 8
+      "priceEuro": 8.15
     },
     {
       "examId": "tc",
@@ -368,7 +410,7 @@
       "name": "PET-TC",
       "finding": "PET-TC: nessun iperaccumulo focale; esame non pertinente all'encefalopatia ipertensiva acuta.",
       "isAbnormal": false,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2024_Hypertension_Guidelines.pdf."
     }

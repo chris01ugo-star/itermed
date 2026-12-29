@@ -85,13 +85,13 @@
           "finding": "pH 6.0, nitriti assenti, proteine assenti, sedimento inerte: nessun danno renale acuto.",
           "normalFinding": "pH 6; Nitriti/Glucosio assenti",
           "isAbnormal": false,
-          "price": 3.5
+          "price": 2.55
         },
         "troponina-hs": {
           "finding": "Troponina hs 7 ng/L (URL <14): nessun danno miocardico acuto.",
           "normalFinding": "< 14 ng/L",
           "isAbnormal": false,
-          "price": 8
+          "price": 8.15
         },
         "abpm": {
           "finding": "Holter pressorio 24 h non eseguibile in urgenza: media diurna attesa >160/100 se non trattata; non è esame di prima linea in Guardia Medica.",
@@ -323,14 +323,14 @@
       "name": "Esame urine chimico-fisico e sedimento",
       "finding": "pH 6.0, nitriti assenti, proteine assenti, sedimento inerte: nessun danno renale acuto.",
       "isAbnormal": false,
-      "priceEuro": 3.5
+      "priceEuro": 2.55
     },
     {
       "examId": "troponina-hs",
       "name": "Troponina (alta sensibilità)",
       "finding": "Troponina hs 7 ng/L (URL <14): nessun danno miocardico acuto.",
       "isAbnormal": false,
-      "priceEuro": 8
+      "priceEuro": 8.15
     }
   ],
   "inappropriateExams": [

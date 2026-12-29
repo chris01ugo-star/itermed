@@ -29,7 +29,7 @@
     "anamnesi-rischio-suicidario",
     "valutazione-geriatrica",
     "mmse",
-    "tiroide"
+    "tsh"
   ],
   "goldPathNarrative": "Si data l'esordio e si trova l'amitriptilina. Si valuta il rischio di suicidio con domande dirette e si mette in sicurezza il paziente. VMD e MMSE descrivono il momento, non autorizzano il donepezil. Si toglie il triciclico e la benzodiazepina. Si cura l'umore e si ricontrolla la cognizione. Nessuna TC encefalo senza segno focale.",
   "examLatencies": {
@@ -40,7 +40,7 @@
     "azione-depressione": 10,
     "azione-no-donepezil": 5,
     "azione-follow-up": 10,
-    "tiroide": 1440,
+    "tsh": 1440,
     "anamnesi-rischio-suicidario": 10
   },
   "anamnesisQuestions": [
@@ -134,11 +134,11 @@
       "priceEuro": 15
     },
     {
-      "examId": "tiroide",
+      "examId": "tsh",
       "name": "TSH",
-      "finding": "TSH nei limiti. Non spiega il quadro.",
+      "finding": "TSH 1,8 mUI/L, nei limiti. Non spiega il quadro.",
       "isAbnormal": false,
-      "priceEuro": 22
+      "priceEuro": 4.75
     }
   ],
   "inappropriateExams": [
@@ -147,7 +147,7 @@
       "name": "TC Encefalo senza m.d.c.",
       "finding": "Nessuna lesione acuta attesa e nessun segno focale.",
       "isAbnormal": false,
-      "priceEuro": 70,
+      "priceEuro": 86.1,
       "wasteRationale": "Prima si toglie l'anticolinergico. La TC non sostituisce la raccomandazione 5.",
       "inappropriate": true
     },
@@ -257,6 +257,27 @@
           "aliases": [
             "alprazolam"
           ]
+        },
+        {
+          "id": "aripiprazolo",
+          "label": "Aripiprazolo",
+          "aliases": [
+            "aripiprazolo"
+          ]
+        },
+        {
+          "id": "paliperidone",
+          "label": "Paliperidone",
+          "aliases": [
+            "paliperidone"
+          ]
+        },
+        {
+          "id": "clozapina",
+          "label": "Clozapina",
+          "aliases": [
+            "clozapina"
+          ]
         }
       ],
       "contraindicated": []
@@ -313,17 +334,17 @@
           "isAbnormal": true,
           "price": 15
         },
-        "tiroide": {
-          "finding": "TSH nei limiti. Non spiega il quadro.",
-          "normalFinding": "TSH 0,4-4,0 mUI/L e FT4 nel intervallo del laboratorio.",
+        "tsh": {
+          "finding": "TSH 1,8 mUI/L, nei limiti. Non spiega il quadro.",
+          "normalFinding": "TSH 0,4-4,0 mUI/L.",
           "isAbnormal": false,
-          "price": 22
+          "price": 4.75
         },
         "tc-encefalo": {
           "finding": "Nessuna lesione acuta attesa e nessun segno focale.",
           "normalFinding": "TC encefalo senza emorragia, ischemia acuta o effetto massa.",
           "isAbnormal": false,
-          "price": 70
+          "price": 86.1
         },
         "densitometria-ossea": {
           "finding": "Non indicata.",
@@ -519,7 +540,7 @@
       "id": "res-tc",
       "type": "resolution",
       "title": "TC encefalo al posto della revisione",
-      "prompt": "Non c'è segno focale né sospetto cerebrovascolare. La TC costa 70 euro e non sostituisce la sospensione dell'amitriptilina.",
+      "prompt": "Non c'è segno focale né sospetto cerebrovascolare. La TC costa 86,10 euro e non sostituisce la sospensione dell'amitriptilina.",
       "cost": 70,
       "score": 0,
       "outcome": "negative",

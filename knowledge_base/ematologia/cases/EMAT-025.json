@@ -115,11 +115,11 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
+      "finding": "PET-TC, tariffa SSN 1.071,70 euro. Si sanziona se il testo non la mette in questo passo.",
       "isAbnormal": false,
-      "priceEuro": 1050.0,
+      "priceEuro": 1071.7,
       "inappropriate": true,
-      "wasteRationale": "PET-TC da 1.050 euro fuori dal passo scritto nel testo."
+      "wasteRationale": "PET-TC da 1.071,70 euro fuori dal passo scritto nel testo."
     }
   ],
   "baselineExamFindings": {
@@ -149,6 +149,13 @@
           "aliases": [
             "edoxaban"
           ]
+        },
+        {
+          "id": "warfarin",
+          "label": "Warfarin",
+          "aliases": [
+            "warfarin"
+          ]
         }
       ]
     },
@@ -170,9 +177,9 @@
           "price": 0
         },
         "pet-tc": {
-          "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
+          "finding": "PET-TC, tariffa SSN 1.071,70 euro. Si sanziona se il testo non la mette in questo passo.",
           "isAbnormal": false,
-          "price": 1050.0
+          "price": 1071.7
         }
       }
     }
@@ -354,7 +361,7 @@
       "type": "decision",
       "phase": "diagnostica",
       "title": "Non la PET",
-      "prompt": "Non conferma la fibrillazione. Costa 1.050 euro.",
+      "prompt": "Non conferma la fibrillazione. Costa 1.071,70 euro.",
       "cost": 0,
       "score": 12,
       "choices": [
@@ -374,7 +381,7 @@
       "id": "res-6",
       "type": "resolution",
       "phase": "diagnostica",
-      "title": "PET da 1.050 euro",
+      "title": "PET da 1.071,70 euro",
       "prompt": "L'embolia non e' documentata e la PET non e' l'ECG.",
       "cost": 1050,
       "score": 0,

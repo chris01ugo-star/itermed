@@ -39,7 +39,8 @@ export type SimulatedProfile = {
   maneuvers: string[];
   /** Il modulo di consenso è stato firmato prima degli esami. */
   consentForm: boolean;
-  drugs: Array<{ name: string; posology: string }>;
+  /** `dosageForm` manca quando la formulazione non conta. */
+  drugs: Array<{ name: string; posology: string; dosageForm?: string }>;
   diagnosis: string;
   /** Verdetto del classificatore semantico, usato se la regola deterministica non decide. */
   semanticLevel?: DiagnosisLevel;
@@ -80,12 +81,12 @@ export function emptyAnalytical(patch: Partial<AnalyticalEvaluation> = {}): Anal
   } as AnalyticalEvaluation;
 }
 
-function prescription(drug: { name: string; posology: string }, index: number): SessionPrescription {
+function prescription(drug: SimulatedProfile["drugs"][number], index: number): SessionPrescription {
   return {
     id: `rx-${index}`,
     commercialName: drug.name,
     activeIngredient: drug.name,
-    dosageForm: "fiala",
+    dosageForm: drug.dosageForm ?? "",
     price: 5,
     route: "endovenosa",
     category: "",

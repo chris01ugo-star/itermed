@@ -111,9 +111,9 @@
     {
       "examId": "pet-total",
       "name": "PET total body",
-      "finding": "Fasdac 780 euro. Non sceglie lo schema adiuvante.",
+      "finding": "Tariffa SSN 1.071,70 euro. Non sceglie lo schema adiuvante.",
       "isAbnormal": true,
-      "priceEuro": 780,
+      "priceEuro": 1071.7,
       "wasteRationale": "PET al posto della scelta scritta."
     },
     {
@@ -126,12 +126,56 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 180,
+    "examBudgetEuro": 280,
     "allergies": [
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Antraciclina",
+          "anyOf": [
+            {
+              "id": "doxorubicina",
+              "label": "Doxorubicina",
+              "aliases": [
+                "doxorubicina"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Ciclofosfamide",
+          "anyOf": [
+            {
+              "id": "ciclofosfamide",
+              "label": "Ciclofosfamide",
+              "aliases": [
+                "ciclofosfamide"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Taxano",
+          "anyOf": [
+            {
+              "id": "paclitaxel",
+              "label": "Paclitaxel",
+              "aliases": [
+                "paclitaxel"
+              ]
+            },
+            {
+              "id": "docetaxel",
+              "label": "Docetaxel",
+              "aliases": [
+                "docetaxel"
+              ]
+            }
+          ]
+        }
+      ],
       "optional": [
         {
           "id": "paracetamolo",
@@ -197,7 +241,16 @@
           ]
         }
       ],
-      "contraindicated": []
+      "contraindicated": [],
+      "inappropriate": [
+        {
+          "id": "trastuzumab",
+          "label": "Trastuzumab",
+          "aliases": [
+            "trastuzumab"
+          ]
+        }
+      ]
     },
     "vitals": {
       "heartRate": 88,
@@ -218,7 +271,7 @@
           "isAbnormal": false
         },
         "pet-total": {
-          "finding": "Fasdac 780 euro. Non sceglie lo schema adiuvante.",
+          "finding": "Tariffa SSN 1.071,70 euro. Non sceglie lo schema adiuvante.",
           "isAbnormal": true
         },
         "biopsia": {

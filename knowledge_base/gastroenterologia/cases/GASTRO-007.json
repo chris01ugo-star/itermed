@@ -119,6 +119,14 @@
           "aliases": [
             "levofloxacina"
           ]
+        },
+        {
+          "id": "amoxicillina",
+          "label": "Amoxicillina",
+          "aliases": [
+            "amoxicillina"
+          ],
+          "exact": true
         }
       ],
       "contraindicated": []
@@ -155,7 +163,7 @@
           "finding": "PET-TC non diagnostica una pancreatite acuta: nessun ruolo al posto di lipasi ed ecografia.",
           "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
-          "price": 900
+          "price": 1071.7
         },
         "colonscopia": {
           "finding": "Colonscopia non pertinente al dolore epigastrico acuto: colon senza lesioni.",
@@ -378,7 +386,7 @@
       "name": "PET-TC",
       "finding": "PET-TC non diagnostica una pancreatite acuta: nessun ruolo al posto di lipasi ed ecografia.",
       "isAbnormal": false,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: IAP_APA_Acute_Pancreatitis_Guidelines.pdf."
     },

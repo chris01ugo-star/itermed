@@ -2,7 +2,7 @@
  * Ruolo di un esame richiesto rispetto al caso. Una sola regola per matrice del report,
  * appropriatezza ed economia: un esame "appropriato" non può essere penalizzato altrove.
  */
-import { canonicalExamId, examIdMatchesExactly, examIdSatisfies, isPerformableAction } from "@/lib/exam-aliases";
+import { canonicalExamId, examIdMatchesExactly, examIdSatisfies, isPerformableAction, panelOfComponent } from "@/lib/exam-aliases";
 
 export type ExamRole = "indicato" | "appropriato" | "ridondante" | "inappropriato" | "controindicato";
 
@@ -54,6 +54,11 @@ export function classifyExamRole(id: string, rules: ExamRoleRules): ExamRole {
   if (rules.indicated.some((wanted) => examIdSatisfies(id, wanted))) return "indicato";
   if (rules.inappropriate.some((flagged) => examIdMatchesExactly(id, flagged))) return "inappropriato";
   if (rules.acceptable.some((item) => examIdSatisfies(id, item))) return "appropriato";
+  // La sodiemia dove il caso chiede gli elettroliti è una parte della richiesta, non uno spreco.
+  const panel = panelOfComponent(id);
+  if (panel && [...rules.indicated, ...rules.acceptable].some((item) => canonicalExamId(item) === panel)) {
+    return "appropriato";
+  }
   // Fuori dal percorso del caso, ma non segnato come errore. Senza un percorso non si giudica.
   return rules.indicated.length + rules.acceptable.length > 0 ? "ridondante" : "appropriato";
 }

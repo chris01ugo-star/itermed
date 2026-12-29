@@ -109,7 +109,7 @@
       "name": "Emocolture",
       "finding": "Emocolture: cocchi gram-positivi a coppie. Identificazione in corso, compatibile con pneumococco. Prelievo fatto prima delle dosi.",
       "isAbnormal": true,
-      "priceEuro": 45
+      "priceEuro": 25.95
     },
     {
       "examId": "liquidi",
@@ -134,7 +134,7 @@
       "isAbnormal": false,
       "priceEuro": 120,
       "inappropriate": true,
-      "wasteRationale": "Senza segni di lato la TC cranio prima di steroide e antibiotico costa 120 euro e ritarda la prima dose."
+      "wasteRationale": "Senza segni di lato la TC cranio prima di steroide e antibiotico costa 86,10 euro e ritarda la prima dose."
     }
   ],
   "baselineExamFindings": {
@@ -184,7 +184,7 @@
         "emocolture": {
           "finding": "Emocolture: cocchi gram-positivi a coppie. Identificazione in corso, compatibile con pneumococco. Prelievo fatto prima delle dosi.",
           "isAbnormal": true,
-          "price": 45
+          "price": 25.95
         },
         "liquidi": {
           "finding": "Esame del liquor: liquor torbido, 1.800 leucociti/mmc di cui 92% polimorfonucleati, glucosio 22 mg/dL, proteine 210 mg/dL. Gram: diplococchi gram-positivi.",
@@ -237,6 +237,9 @@
               "label": "Vancomicina",
               "aliases": [
                 "vancomicina"
+              ],
+              "dosageForms": [
+                "fiale"
               ]
             }
           ]

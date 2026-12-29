@@ -103,13 +103,26 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Antibiotico orale della CAP lieve",
+          "label": "Amoxicillina",
           "anyOf": [
             {
-              "id": "amoxicillina-acido-clavulanico",
-              "label": "Amoxicillina/Acido clavulanico",
+              "id": "amoxicillina",
+              "label": "Amoxicillina",
               "aliases": [
-                "amoxicillina/acido clavulanico"
+                "amoxicillina"
+              ],
+              "exact": true
+            }
+          ]
+        },
+        {
+          "label": "Macrolide o doxiciclina",
+          "anyOf": [
+            {
+              "id": "claritromicina",
+              "label": "Claritromicina",
+              "aliases": [
+                "claritromicina"
               ]
             },
             {
@@ -117,6 +130,13 @@
               "label": "Azitromicina",
               "aliases": [
                 "azitromicina"
+              ]
+            },
+            {
+              "id": "doxiciclina",
+              "label": "Doxiciclina",
+              "aliases": [
+                "doxiciclina"
               ]
             }
           ]
@@ -128,6 +148,13 @@
           "label": "Paracetamolo",
           "aliases": [
             "paracetamolo"
+          ]
+        },
+        {
+          "id": "amoxicillina-acido-clavulanico",
+          "label": "Amoxicillina/Acido clavulanico",
+          "aliases": [
+            "amoxicillina/acido clavulanico"
           ]
         }
       ],
@@ -189,7 +216,7 @@
         "rx-torace": {
           "finding": "Radiografia: infiltrato compatibile con polmonite comunitaria. CURB-65 basso.",
           "isAbnormal": true,
-          "price": 25
+          "price": 18.6
         }
       }
     },

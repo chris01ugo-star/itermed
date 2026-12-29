@@ -118,9 +118,9 @@
     {
       "examId": "pet-total",
       "name": "PET total body",
-      "finding": "Fasdac 780 euro. Non cambia la profilassi di domani.",
+      "finding": "Tariffa SSN 1.071,70 euro. Non cambia la profilassi di domani.",
       "isAbnormal": true,
-      "priceEuro": 780,
+      "priceEuro": 1071.7,
       "wasteRationale": "Tariffa preoperatoria non richiesta."
     }
   ],
@@ -223,6 +223,13 @@
           "aliases": [
             "diclofenac"
           ]
+        },
+        {
+          "id": "warfarin",
+          "label": "Warfarin",
+          "aliases": [
+            "warfarin"
+          ]
         }
       ],
       "contraindicated": []
@@ -250,7 +257,7 @@
           "isAbnormal": true
         },
         "pet-total": {
-          "finding": "Fasdac 780 euro. Non cambia la profilassi di domani.",
+          "finding": "Tariffa SSN 1.071,70 euro. Non cambia la profilassi di domani.",
           "isAbnormal": true
         }
       }

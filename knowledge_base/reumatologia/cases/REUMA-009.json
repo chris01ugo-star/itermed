@@ -134,9 +134,9 @@
     {
       "examId": "urine-sed",
       "name": "Urine",
-      "finding": "Nessuna proteinuria oggi. Costo 6 euro. Va ripetuta se la pressione resta alta.",
+      "finding": "Nessuna proteinuria oggi. Costo 2,55 euro. Va ripetuta se la pressione resta alta.",
       "isAbnormal": false,
-      "priceEuro": 6
+      "priceEuro": 2.55
     }
   ],
   "inappropriateExams": [
@@ -270,6 +270,20 @@
           "aliases": [
             "propranololo"
           ]
+        },
+        {
+          "id": "idrocortisone",
+          "label": "Idrocortisone",
+          "aliases": [
+            "idrocortisone"
+          ]
+        },
+        {
+          "id": "labetalolo",
+          "label": "Labetalolo",
+          "aliases": [
+            "labetalolo"
+          ]
         }
       ]
     },
@@ -332,10 +346,10 @@
           "price": 4.5
         },
         "urine-sed": {
-          "finding": "Nessuna proteinuria oggi. Costo 6 euro. Va ripetuta se la pressione resta alta.",
+          "finding": "Nessuna proteinuria oggi. Costo 2,55 euro. Va ripetuta se la pressione resta alta.",
           "normalFinding": "Urine senza proteine, emazie né cilindri.",
           "isAbnormal": false,
-          "price": 6
+          "price": 2.55
         },
         "fr": {
           "finding": "FR negativo. Costo 8 euro. Non c'entra con questo Raynaud.",

@@ -232,6 +232,13 @@
           "aliases": [
             "idrossiclorochina"
           ]
+        },
+        {
+          "id": "idrocortisone",
+          "label": "Idrocortisone",
+          "aliases": [
+            "idrocortisone"
+          ]
         }
       ],
       "contraindicated": []

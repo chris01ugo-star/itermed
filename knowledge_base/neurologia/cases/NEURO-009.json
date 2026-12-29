@@ -134,7 +134,7 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 160,
+    "examBudgetEuro": 170,
     "allergies": [
       "nessuna"
     ],
@@ -155,6 +155,18 @@
               "label": "Clopidogrel",
               "aliases": [
                 "clopidogrel"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Statina",
+          "anyOf": [
+            {
+              "id": "atorvastatina",
+              "label": "Atorvastatina",
+              "aliases": [
+                "atorvastatina"
               ]
             }
           ]
@@ -203,6 +215,21 @@
           "aliases": [
             "edoxaban"
           ]
+        },
+        {
+          "id": "warfarin",
+          "label": "Warfarin",
+          "aliases": [
+            "warfarin"
+          ]
+        },
+        {
+          "id": "tenecteplase",
+          "label": "Tenecteplase",
+          "aliases": [
+            "tenecteplase"
+          ],
+          "critical": true
         }
       ]
     },

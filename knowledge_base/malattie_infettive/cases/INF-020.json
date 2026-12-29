@@ -142,6 +142,9 @@
           "label": "Vancomicina",
           "aliases": [
             "vancomicina"
+          ],
+          "dosageForms": [
+            "fiale"
           ]
         },
         {
@@ -185,7 +188,11 @@
           "ciprofloxacina",
           "gentamicina",
           "amikacina",
-          "aztreonam"
+          "aztreonam",
+          "oxacillina",
+          "cefazolina",
+          "ampicillina",
+          "benzilpenicillina"
         ]
       ]
     },
@@ -223,7 +230,7 @@
           "finding": "Nuovo addensamento basale sinistro, assente all'ingresso. Nessun versamento.",
           "normalFinding": "Campi polmonari senza addensamenti, seni liberi.",
           "isAbnormal": true,
-          "price": 25
+          "price": 18.6
         }
       }
     },

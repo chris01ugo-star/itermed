@@ -223,6 +223,13 @@
           "aliases": [
             "metotrexato"
           ]
+        },
+        {
+          "id": "idrocortisone",
+          "label": "Idrocortisone",
+          "aliases": [
+            "idrocortisone"
+          ]
         }
       ],
       "contraindicated": []

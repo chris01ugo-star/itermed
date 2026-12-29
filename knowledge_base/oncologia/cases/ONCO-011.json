@@ -148,7 +148,7 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 280,
+    "examBudgetEuro": 270,
     "allergies": [
       "nessuna"
     ],
@@ -246,6 +246,13 @@
           "aliases": [
             "propranololo"
           ]
+        },
+        {
+          "id": "labetalolo",
+          "label": "Labetalolo",
+          "aliases": [
+            "labetalolo"
+          ]
         }
       ],
       "contraindicated": [
@@ -324,7 +331,7 @@
           "finding": "Tachicardia sinusale a 118/min, blocco atrioventricolare di primo grado, alterazioni aspecifiche della ripolarizzazione.",
           "normalFinding": "Ritmo sinusale, conduzione atrioventricolare regolare.",
           "isAbnormal": true,
-          "price": 15
+          "price": 11.6
         },
         "nt-probnp": {
           "finding": "NT-proBNP 3.850 pg/mL: sovraccarico ventricolare.",
@@ -336,7 +343,7 @@
           "finding": "Ombra cardiaca lievemente ingrandita, congestione ilare iniziale. Nessun addensamento.",
           "normalFinding": "Parenchima libero, ombra cardiaca nei limiti.",
           "isAbnormal": true,
-          "price": 25
+          "price": 18.6
         }
       }
     }

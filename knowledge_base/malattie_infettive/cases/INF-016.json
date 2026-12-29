@@ -101,7 +101,27 @@
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Aminoglicoside in dose singola",
+          "anyOf": [
+            {
+              "id": "amikacina",
+              "label": "Amikacina",
+              "aliases": [
+                "amikacina"
+              ]
+            },
+            {
+              "id": "gentamicina",
+              "label": "Gentamicina",
+              "aliases": [
+                "gentamicina"
+              ]
+            }
+          ]
+        }
+      ],
       "inappropriate": [
         {
           "id": "levofloxacina",
@@ -160,7 +180,7 @@
         "urinocoltura": {
           "finding": "Pseudomonas resistente a ceftazidime, piperacillina/tazobactam, cefepime, aztreonam, meropenem, imipenem, levofloxacina e ciprofloxacina.",
           "isAbnormal": true,
-          "price": 20
+          "price": 16.4
         }
       }
     },

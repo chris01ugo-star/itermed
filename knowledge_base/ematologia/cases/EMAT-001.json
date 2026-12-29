@@ -17,7 +17,7 @@
   "redHerrings": [
     "Imatinib sulla sola leucocitosi.",
     "Interferone aggiunto di routine.",
-    "PET da 1.050 euro."
+    "PET da 1.071,70 euro."
   ],
   "timeLimitMinutes": 55,
   "patientDeteriorationThreshold": 40,
@@ -103,7 +103,7 @@
       "Niente PET al posto del midollo."
     ],
     "gelliBiancoShield": {
-      "art5Adherence": "Diagnosi e dose lette sulla ELN 2025. La PET e' tariffata 1.050 euro nel nomenclatore FASDAC 2026 e qui non e' l'esame diagnostico.",
+      "art5Adherence": "Diagnosi e dose lette sulla ELN 2025. La PET costa 1.071,70 euro (tariffa SSN) e qui non e' l'esame diagnostico.",
       "legalCriteria": [
         "Niente TKI senza BCR::ABL1.",
         "Imatinib 400 mg al giorno se la fusione c'e'.",
@@ -123,7 +123,7 @@
     {
       "examId": "pt-ptt-inr",
       "name": "Coagulazione (PT, PTT)",
-      "finding": "PT 4,80 euro e PTT 4,80 euro nel nomenclatore FASDAC 2026. Serve dove il testo chiede la coagulazione, non per dosare un DOAC.",
+      "finding": "PT 2,30 euro e PTT 2,50 euro, tariffe SSN. Serve dove il testo chiede la coagulazione, non per dosare un DOAC.",
       "isAbnormal": false,
       "priceEuro": 4.8
     },
@@ -138,11 +138,11 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
+      "finding": "PET-TC, tariffa SSN 1.071,70 euro. Si sanziona se il testo non la mette in questo passo.",
       "isAbnormal": false,
-      "priceEuro": 1050.0,
+      "priceEuro": 1071.7,
       "inappropriate": true,
-      "wasteRationale": "PET-TC da 1.050 euro fuori dal passo scritto nel testo."
+      "wasteRationale": "PET-TC da 1.071,70 euro fuori dal passo scritto nel testo."
     }
   ],
   "baselineExamFindings": {
@@ -151,7 +151,16 @@
     ],
     "therapyMatrix": {
       "indicated": [],
-      "contraindicated": []
+      "contraindicated": [],
+      "optional": [
+        {
+          "id": "imatinib",
+          "label": "Imatinib",
+          "aliases": [
+            "imatinib"
+          ]
+        }
+      ]
     },
     "vitals": {
       "heartRate": 88,
@@ -171,14 +180,14 @@
           "price": 4.8
         },
         "pt-ptt-inr": {
-          "finding": "PT 4,80 euro e PTT 4,80 euro nel nomenclatore FASDAC 2026. Serve dove il testo chiede la coagulazione, non per dosare un DOAC.",
+          "finding": "PT 2,30 euro e PTT 2,50 euro, tariffe SSN. Serve dove il testo chiede la coagulazione, non per dosare un DOAC.",
           "isAbnormal": false,
           "price": 4.8
         },
         "pet-tc": {
-          "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
+          "finding": "PET-TC, tariffa SSN 1.071,70 euro. Si sanziona se il testo non la mette in questo passo.",
           "isAbnormal": false,
-          "price": 1050.0
+          "price": 1071.7
         },
         "biopsia": {
           "finding": "Midollo ipercellulare a prevalenza granulocitaria, blasti 3%. Cariotipo con t(9;22), FISH positiva per BCR::ABL1: fase cronica.",
@@ -268,7 +277,7 @@
       "type": "resolution",
       "phase": "diagnostica",
       "title": "PET fuori diagnosi",
-      "prompt": "La PET TC total body senza contrasto e' 1.050 euro. Non dimostra il Philadelphia.",
+      "prompt": "La PET TC total body senza contrasto e' 1.071,70 euro. Non dimostra il Philadelphia.",
       "cost": 1050,
       "score": 0,
       "outcome": "negative",
@@ -300,7 +309,7 @@
       "type": "resolution",
       "phase": "diagnostica",
       "title": "Seconda PET inutile",
-      "prompt": "La conferma e' citogenetica o molecolare, non un'altra PET da 1.050 euro.",
+      "prompt": "La conferma e' citogenetica o molecolare, non un'altra PET da 1.071,70 euro.",
       "cost": 1050,
       "score": 0,
       "outcome": "negative",
@@ -460,7 +469,7 @@
       "type": "resolution",
       "phase": "follow-up",
       "title": "PET di follow-up",
-      "prompt": "Il follow-up molecolare non e' una PET da 1.050 euro.",
+      "prompt": "Il follow-up molecolare non e' una PET da 1.071,70 euro.",
       "cost": 1050,
       "score": 0,
       "outcome": "negative",

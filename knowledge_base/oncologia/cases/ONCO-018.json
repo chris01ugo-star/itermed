@@ -112,9 +112,9 @@
     {
       "examId": "pet-total",
       "name": "PET total body",
-      "finding": "Fasdac 780 euro. Non cura lo stravaso.",
+      "finding": "Tariffa SSN 1.071,70 euro. Non cura lo stravaso.",
       "isAbnormal": true,
-      "priceEuro": 780,
+      "priceEuro": 1071.7,
       "wasteRationale": "Imaging a tariffa su uno stravaso."
     }
   ],
@@ -124,7 +124,20 @@
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Dexrazoxane",
+          "anyOf": [
+            {
+              "id": "dexrazoxane",
+              "label": "Dexrazoxane",
+              "aliases": [
+                "dexrazoxane"
+              ]
+            }
+          ]
+        }
+      ],
       "optional": [
         {
           "id": "paracetamolo",
@@ -197,7 +210,7 @@
           "isAbnormal": true
         },
         "pet-total": {
-          "finding": "Fasdac 780 euro. Non cura lo stravaso.",
+          "finding": "Tariffa SSN 1.071,70 euro. Non cura lo stravaso.",
           "isAbnormal": true
         },
         "visita-braccio": {

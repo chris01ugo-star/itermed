@@ -11,7 +11,7 @@ const FORM_RULES: ReadonlyArray<readonly [RegExp, FormKind]> = [
   [/inala|nebulizz|aerosol/i, "inhaled"],
   [/cerott|transderm/i, "patch"],
   [/suppost|rettal|clisma|microclism/i, "rectal"],
-  [/crema|pomata|unguento|\bgel\b|collirio|cutane/i, "topical"],
+  [/crema|pomata|unguento|\bgel\b|collirio|cutane|intrapleur/i, "topical"],
   [/sublingual|orosolubil|orodispers/i, "sublingual"],
   [/compress|capsul|\bcpr\b|\bcps\b/i, "oral_solid"],
   [/oral[ei]|sciropp|gocce|bustin|granulat/i, "oral_liquid"],

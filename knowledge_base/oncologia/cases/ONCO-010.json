@@ -129,14 +129,14 @@
     {
       "examId": "pet-total",
       "name": "PET total body",
-      "finding": "Fasdac 780 euro. Non cura la colite di oggi.",
+      "finding": "Tariffa SSN 1.071,70 euro. Non cura la colite di oggi.",
       "isAbnormal": true,
-      "priceEuro": 780,
+      "priceEuro": 1071.7,
       "wasteRationale": "Tariffa che ritarda lo steroide."
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 170,
+    "examBudgetEuro": 190,
     "allergies": [
       "nessuna"
     ],
@@ -248,7 +248,7 @@
           "isAbnormal": true
         },
         "pet-total": {
-          "finding": "Fasdac 780 euro. Non cura la colite di oggi.",
+          "finding": "Tariffa SSN 1.071,70 euro. Non cura la colite di oggi.",
           "isAbnormal": true
         },
         "coprocultura": {
@@ -261,7 +261,7 @@
           "finding": "GDH e tossine A/B del Clostridioides difficile assenti.",
           "normalFinding": "GDH e tossine assenti.",
           "isAbnormal": false,
-          "price": 30
+          "price": 43.7
         }
       }
     }

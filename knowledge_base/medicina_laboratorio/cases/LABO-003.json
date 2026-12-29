@@ -93,14 +93,14 @@
       "name": "Potassiemia",
       "finding": "Non refertabile: matrice citrato, potassio falsamente basso.",
       "isAbnormal": true,
-      "priceEuro": 2.8
+      "priceEuro": 1.25
     },
     {
       "examId": "sodiemia",
       "name": "Sodiemia",
       "finding": "Non refertabile: matrice citrato, sodio falsamente alto.",
       "isAbnormal": true,
-      "priceEuro": 2.8
+      "priceEuro": 0.85
     }
   ],
   "inappropriateExams": [
@@ -120,7 +120,7 @@
       "type": "decision",
       "phase": "anamnesi",
       "title": "Triage",
-      "prompt": "Il quesito e' sodio e potassio, 2,80 euro ciascuno. La provetta e' citrato 3,2%.",
+      "prompt": "Il quesito e' sodio e potassio, 0,85 e 1,25 euro. La provetta e' citrato 3,2%.",
       "cost": 0,
       "score": 0,
       "choices": [
@@ -246,7 +246,7 @@
       "type": "decision",
       "phase": "diagnostica",
       "title": "Costo",
-      "prompt": "Sodiemia e potassiemia sono 2,80 euro solo su matrice idonea.",
+      "prompt": "Sodiemia e potassiemia costano 0,85 e 1,25 euro solo su matrice idonea.",
       "cost": 0,
       "score": 0,
       "choices": [

@@ -129,12 +129,25 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 110,
+    "examBudgetEuro": 130,
     "allergies": [
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Dexmedetomidina",
+          "anyOf": [
+            {
+              "id": "dexmedetomidina",
+              "label": "Dexmedetomidina",
+              "aliases": [
+                "dexmedetomidina"
+              ]
+            }
+          ]
+        }
+      ],
       "optional": [
         {
           "id": "paracetamolo",

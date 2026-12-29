@@ -135,7 +135,7 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 120,
+    "examBudgetEuro": 140,
     "allergies": [
       "nessuna"
     ],
@@ -170,13 +170,27 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Controllo con ICS-formoterolo",
+          "label": "Controllo che contenga ICS",
           "anyOf": [
             {
               "id": "beclometasone-formoterolo",
               "label": "Beclometasone/Formoterolo",
               "aliases": [
                 "beclometasone/formoterolo"
+              ]
+            },
+            {
+              "id": "budesonide-formoterolo",
+              "label": "Budesonide/Formoterolo",
+              "aliases": [
+                "budesonide/formoterolo"
+              ]
+            },
+            {
+              "id": "fluticasone-propionato",
+              "label": "Fluticasone propionato",
+              "aliases": [
+                "fluticasone propionato"
               ]
             }
           ]
@@ -227,6 +241,13 @@
           "label": "Propranololo",
           "aliases": [
             "propranololo"
+          ]
+        },
+        {
+          "id": "labetalolo",
+          "label": "Labetalolo",
+          "aliases": [
+            "labetalolo"
           ]
         }
       ]

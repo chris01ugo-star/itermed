@@ -132,7 +132,7 @@
       "name": "TC Encefalo senza m.d.c.",
       "finding": "Nessun segno focale.",
       "isAbnormal": false,
-      "priceEuro": 70,
+      "priceEuro": 86.1,
       "wasteRationale": "La TC non fa accettare la PEG e non nutre.",
       "inappropriate": true
     },
@@ -215,6 +215,27 @@
           "aliases": [
             "alprazolam"
           ]
+        },
+        {
+          "id": "aripiprazolo",
+          "label": "Aripiprazolo",
+          "aliases": [
+            "aripiprazolo"
+          ]
+        },
+        {
+          "id": "paliperidone",
+          "label": "Paliperidone",
+          "aliases": [
+            "paliperidone"
+          ]
+        },
+        {
+          "id": "clozapina",
+          "label": "Clozapina",
+          "aliases": [
+            "clozapina"
+          ]
         }
       ],
       "contraindicated": []
@@ -281,7 +302,7 @@
           "finding": "Nessun segno focale.",
           "normalFinding": "TC encefalo senza emorragia, ischemia acuta o effetto massa.",
           "isAbnormal": false,
-          "price": 70
+          "price": 86.1
         },
         "densitometria-ossea": {
           "finding": "Non è il primo esame di questa malnutrizione senza frattura.",
@@ -507,7 +528,7 @@
       "id": "res-tc",
       "type": "resolution",
       "title": "TC per spiegare il no",
-      "prompt": "Non c'è indicazione di Bellelli. La TC costa 70 euro e non revoca il rifiuto.",
+      "prompt": "Non c'è indicazione di Bellelli. La TC costa 86,10 euro e non revoca il rifiuto.",
       "cost": 70,
       "score": 0,
       "outcome": "negative",

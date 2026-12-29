@@ -143,7 +143,27 @@
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Antifibrotico",
+          "anyOf": [
+            {
+              "id": "nintedanib",
+              "label": "Nintedanib",
+              "aliases": [
+                "nintedanib"
+              ]
+            },
+            {
+              "id": "pirfenidone",
+              "label": "Pirfenidone",
+              "aliases": [
+                "pirfenidone"
+              ]
+            }
+          ]
+        }
+      ],
       "optional": [
         {
           "id": "morfina",
@@ -187,6 +207,27 @@
           "label": "Edoxaban",
           "aliases": [
             "edoxaban"
+          ]
+        },
+        {
+          "id": "warfarin",
+          "label": "Warfarin",
+          "aliases": [
+            "warfarin"
+          ]
+        },
+        {
+          "id": "imatinib",
+          "label": "Imatinib",
+          "aliases": [
+            "imatinib"
+          ]
+        },
+        {
+          "id": "idrocortisone",
+          "label": "Idrocortisone",
+          "aliases": [
+            "idrocortisone"
           ]
         }
       ],

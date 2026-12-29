@@ -137,7 +137,11 @@
           "ciprofloxacina",
           "gentamicina",
           "amikacina",
-          "aztreonam"
+          "aztreonam",
+          "oxacillina",
+          "cefazolina",
+          "ampicillina",
+          "benzilpenicillina"
         ]
       ]
     },
@@ -167,13 +171,13 @@
           "finding": "Emocolture in incubazione. Gram del liquido ascitico: bacilli Gram.",
           "normalFinding": "Emocolture senza crescita dopo incubazione.",
           "isAbnormal": true,
-          "price": 22
+          "price": 25.95
         },
         "pet-tc": {
           "finding": "PET-TC non diagnostica un'infezione del liquido ascitico: la paracentesi viene prima.",
           "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
-          "price": 900
+          "price": 1071.7
         },
         "colonscopia": {
           "finding": "Colonscopia controindicata in addome settico con ascite: non è il primo esame.",
@@ -386,7 +390,7 @@
       "name": "Emocoltura (da due o più siti)",
       "finding": "Emocolture in incubazione. Gram del liquido ascitico: bacilli Gram.",
       "isAbnormal": true,
-      "priceEuro": 22
+      "priceEuro": 25.95
     }
   ],
   "inappropriateExams": [
@@ -395,7 +399,7 @@
       "name": "PET-TC",
       "finding": "PET-TC non diagnostica un'infezione del liquido ascitico: la paracentesi viene prima.",
       "isAbnormal": false,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: EASL_2018_Decompensated_Cirrhosis.pdf."
     },

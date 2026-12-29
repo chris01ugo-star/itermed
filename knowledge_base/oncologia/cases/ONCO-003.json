@@ -116,9 +116,9 @@
     {
       "examId": "pet-total",
       "name": "PET total body",
-      "finding": "Fasdac 780 euro. Non sostituisce la determinazione di BRAF.",
+      "finding": "Tariffa SSN 1.071,70 euro. Non sostituisce la determinazione di BRAF.",
       "isAbnormal": true,
-      "priceEuro": 780,
+      "priceEuro": 1071.7,
       "wasteRationale": "Tariffa al posto del test BRAF."
     },
     {
@@ -131,12 +131,37 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 100,
+    "examBudgetEuro": 260,
     "allergies": [
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Inibitore di BRAF",
+          "anyOf": [
+            {
+              "id": "dabrafenib",
+              "label": "Dabrafenib",
+              "aliases": [
+                "dabrafenib"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Inibitore di MEK",
+          "anyOf": [
+            {
+              "id": "trametinib",
+              "label": "Trametinib",
+              "aliases": [
+                "trametinib"
+              ]
+            }
+          ]
+        }
+      ],
       "optional": [
         {
           "id": "paracetamolo",
@@ -209,7 +234,7 @@
           "isAbnormal": true
         },
         "pet-total": {
-          "finding": "Fasdac 780 euro. Non sostituisce la determinazione di BRAF.",
+          "finding": "Tariffa SSN 1.071,70 euro. Non sostituisce la determinazione di BRAF.",
           "isAbnormal": true
         },
         "biopsia": {

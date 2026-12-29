@@ -29,7 +29,7 @@
     "emocromo",
     "c3-c4"
   ],
-  "goldPathNarrative": "1) Anamnesi: 11 settimane, metotrexato fino a ieri, idrossiclorochina, anti-Ro noto, lupus quieto. 2) Nessuna RX. Urine 6 euro, emocromo 4,80, complemento 14. 3) Lo screening qui è la gravidanza già certa: il teratogeno si ferma oggi. 4) Stop del metotrexato, si tiene l'idrossiclorochina da 8 euro. 5) Follow-up ostetrico ed ecografia fetale per il blocco da anti-Ro. Una RX non schermata e il metotrexato continuato sono i due danni.",
+  "goldPathNarrative": "1) Anamnesi: 11 settimane, metotrexato fino a ieri, idrossiclorochina, anti-Ro noto, lupus quieto. 2) Nessuna RX. Urine 2,55 euro, emocromo 4,80, complemento 14. 3) Lo screening qui è la gravidanza già certa: il teratogeno si ferma oggi. 4) Stop del metotrexato, si tiene l'idrossiclorochina da 8 euro. 5) Follow-up ostetrico ed ecografia fetale per il blocco da anti-Ro. Una RX non schermata e il metotrexato continuato sono i due danni.",
   "examLatencies": {
     "anamnesi-gravidanza": 6,
     "azione-stop-metotrexato": 2,
@@ -108,9 +108,9 @@
     {
       "examId": "urine-sed",
       "name": "Urine",
-      "finding": "Nessuna proteinuria. Costo 6 euro. Il rene, oggi, è quieto.",
+      "finding": "Nessuna proteinuria. Costo 2,55 euro. Il rene, oggi, è quieto.",
       "isAbnormal": false,
-      "priceEuro": 6
+      "priceEuro": 2.55
     },
     {
       "examId": "emocromo",
@@ -253,10 +253,10 @@
     "advancedExams": {
       "values": {
         "urine-sed": {
-          "finding": "Nessuna proteinuria. Costo 6 euro. Il rene, oggi, è quieto.",
+          "finding": "Nessuna proteinuria. Costo 2,55 euro. Il rene, oggi, è quieto.",
           "normalFinding": "Urine senza proteine, emazie né cilindri.",
           "isAbnormal": false,
-          "price": 6
+          "price": 2.55
         },
         "emocromo": {
           "finding": "Emoglobina 11,8 g/dL, compatibile con la gravidanza. Piastrine 210.000/mmc. Costo 4,80 euro.",

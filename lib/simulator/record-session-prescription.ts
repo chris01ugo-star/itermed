@@ -50,6 +50,7 @@ export async function recordSessionPrescription(params: {
     price: medication.price,
     route: params.route,
     posology,
+    billingUnit: medication.billingUnit,
   });
   const prescription: SessionPrescription = {
     id: medication.id,
@@ -59,6 +60,7 @@ export async function recordSessionPrescription(params: {
     price: medication.price,
     category: medication.category,
     aifaBand: medication.aifaBand,
+    billingUnit: medication.billingUnit,
     route: params.route,
     posology,
     trace,

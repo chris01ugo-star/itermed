@@ -59,6 +59,14 @@
           "aliases": [
             "diclofenac"
           ]
+        },
+        {
+          "id": "tenecteplase",
+          "label": "Tenecteplase",
+          "aliases": [
+            "tenecteplase"
+          ],
+          "critical": true
         }
       ]
     },
@@ -82,7 +90,7 @@
           "finding": "Troponina hs t0 64 ng/L, t1h 118 ng/L (URL <14): cinetica da NSTEMI.",
           "normalFinding": "< 14 ng/L",
           "isAbnormal": true,
-          "price": 8
+          "price": 8.15
         },
         "elettroliti": {
           "finding": "Na 138 mmol/L, K 4.4 mmol/L: assetto elettrolitico di ingresso senza disionie.",
@@ -100,7 +108,7 @@
           "finding": "INR 1.05, aPTT 31 s: coagulazione di ingresso senza deficit.",
           "normalFinding": "INR 0.8 – 1.2",
           "isAbnormal": false,
-          "price": 9
+          "price": 4.8
         },
         "nt-probnp": {
           "finding": "NT-proBNP 680 pg/mL: incremento congruo con stress di parete in SCA, senza edema polmonare franco.",
@@ -118,7 +126,7 @@
           "finding": "PET-TC total body: distribuzione del tracciante senza iperaccumuli focali oncologici; esame non dirimente per la SCA.",
           "normalFinding": "Assenza di iperaccumuli patologici",
           "isAbnormal": false,
-          "price": 900
+          "price": 1071.7
         },
         "rm": {
           "finding": "RM cardiaca differibile: cine-RM con FE 50% e edema laterale lieve; non modifica la strategia acuta.",
@@ -340,7 +348,7 @@
       "name": "Troponina (alta sensibilità)",
       "finding": "Troponina hs t0 64 ng/L, t1h 118 ng/L (URL <14): cinetica da NSTEMI.",
       "isAbnormal": true,
-      "priceEuro": 8
+      "priceEuro": 8.15
     },
     {
       "examId": "elettroliti",
@@ -361,7 +369,7 @@
       "name": "Coagulazione (PT, PTT, INR)",
       "finding": "INR 1.05, aPTT 31 s: coagulazione di ingresso senza deficit.",
       "isAbnormal": false,
-      "priceEuro": 9
+      "priceEuro": 4.8
     },
     {
       "examId": "nt-probnp",
@@ -384,7 +392,7 @@
       "name": "PET-TC",
       "finding": "PET-TC total body: distribuzione del tracciante senza iperaccumuli focali oncologici; esame non dirimente per la SCA.",
       "isAbnormal": false,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESC_2023_ACS_Guidelines.pdf."
     },

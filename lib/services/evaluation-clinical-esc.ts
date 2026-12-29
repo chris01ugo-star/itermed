@@ -9,7 +9,7 @@ import type {
   ClinicalCase,
   RagLegalReference,
 } from "@/lib/data/cases/types";
-import { assessableItems, examIdMatchesExactly, examIdSatisfies, isPerformableAction } from "@/lib/exam-aliases";
+import { assessableItems, examIdMatchesExactly, examIdSatisfies, isPanelRebuilt, isPerformableAction } from "@/lib/exam-aliases";
 import { getCachedCaseById } from "@/lib/data/cases/registry-store";
 
 export type ClinicalScoreMotivation = {
@@ -187,7 +187,7 @@ export function isActionIdExecuted(
     return panel.componentExamIds.every((component) => executedHas(executed, component));
   }
 
-  return false;
+  return isPanelRebuilt(actionId, executed);
 }
 
 function specialtyLabel(registered?: Pick<ClinicalCase, "specialtyLabel" | "specialty"> | null): string {

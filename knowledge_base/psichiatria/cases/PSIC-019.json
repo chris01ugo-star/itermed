@@ -123,7 +123,7 @@
       "name": "Elettrocardiogramma",
       "finding": "QTc 428 ms, PR 158 ms. Controllo prima di un eventuale farmaco per l'agitazione.",
       "isAbnormal": false,
-      "priceEuro": 12.5
+      "priceEuro": 11.6
     }
   ],
   "inappropriateExams": [
@@ -138,7 +138,7 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 130,
+    "examBudgetEuro": 120,
     "allergies": [
       "nessuna"
     ],
@@ -199,6 +199,20 @@
           "label": "Alprazolam",
           "aliases": [
             "alprazolam"
+          ]
+        },
+        {
+          "id": "aripiprazolo",
+          "label": "Aripiprazolo",
+          "aliases": [
+            "aripiprazolo"
+          ]
+        },
+        {
+          "id": "paliperidone",
+          "label": "Paliperidone",
+          "aliases": [
+            "paliperidone"
           ]
         }
       ],

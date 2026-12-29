@@ -85,7 +85,7 @@
           "finding": "PET-TC non indicata nel dolore funzionale senza calo ponderale: nessun focolaio.",
           "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
-          "price": 900
+          "price": 1071.7
         },
         "colonscopia": {
           "finding": "Colonscopia non di prima linea in assenza di red flag: se eseguita, mucosa colica indenne.",
@@ -338,7 +338,7 @@
       "name": "PET-TC",
       "finding": "PET-TC non indicata nel dolore funzionale senza calo ponderale: nessun focolaio.",
       "isAbnormal": false,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Rome_IV_IBS_Guidelines.pdf."
     },

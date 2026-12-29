@@ -83,7 +83,7 @@
       "name": "tossine-feci",
       "finding": "Tossine A e B di Clostridioides difficile presenti. La coprocoltura non è l'esame di scelta.",
       "isAbnormal": true,
-      "priceEuro": 20.66
+      "priceEuro": 43.7
     },
     {
       "examId": "emocromo",
@@ -109,7 +109,30 @@
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Antibiotico orale per Clostridioides difficile",
+          "anyOf": [
+            {
+              "id": "fidaxomicina",
+              "label": "Fidaxomicina",
+              "aliases": [
+                "fidaxomicina"
+              ]
+            },
+            {
+              "id": "vancomicina-capsule",
+              "label": "Vancomicina",
+              "aliases": [
+                "vancomicina"
+              ],
+              "dosageForms": [
+                "capsule"
+              ]
+            }
+          ]
+        }
+      ],
       "optional": [
         {
           "id": "ringer-lattato",
@@ -142,10 +165,13 @@
       ],
       "inappropriate": [
         {
-          "id": "vancomicina",
+          "id": "vancomicina-fiale",
           "label": "Vancomicina",
           "aliases": [
             "vancomicina"
+          ],
+          "dosageForms": [
+            "fiale"
           ]
         },
         {
@@ -189,6 +215,14 @@
           "aliases": [
             "amoxicillina/acido clavulanico"
           ]
+        },
+        {
+          "id": "amoxicillina",
+          "label": "Amoxicillina",
+          "aliases": [
+            "amoxicillina"
+          ],
+          "exact": true
         }
       ],
       "contraindicated": [
@@ -208,7 +242,7 @@
       "temperature": 38.1,
       "respiratoryRate": 18
     },
-    "examBudgetEuro": 80,
+    "examBudgetEuro": 100,
     "demographics": {
       "age": 74,
       "sex": "F",

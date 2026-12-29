@@ -214,6 +214,13 @@
               "aliases": [
                 "metilprednisolone"
               ]
+            },
+            {
+              "id": "idrocortisone",
+              "label": "Idrocortisone",
+              "aliases": [
+                "idrocortisone"
+              ]
             }
           ]
         }
@@ -224,6 +231,20 @@
           "label": "Beclometasone/Formoterolo",
           "aliases": [
             "beclometasone/formoterolo"
+          ]
+        },
+        {
+          "id": "magnesio-solfato",
+          "label": "Magnesio solfato",
+          "aliases": [
+            "magnesio solfato"
+          ]
+        },
+        {
+          "id": "budesonide-formoterolo",
+          "label": "Budesonide/Formoterolo",
+          "aliases": [
+            "budesonide/formoterolo"
           ]
         }
       ],
@@ -254,6 +275,28 @@
           "label": "Ceftriaxone",
           "aliases": [
             "ceftriaxone"
+          ]
+        },
+        {
+          "id": "claritromicina",
+          "label": "Claritromicina",
+          "aliases": [
+            "claritromicina"
+          ]
+        },
+        {
+          "id": "amoxicillina",
+          "label": "Amoxicillina",
+          "aliases": [
+            "amoxicillina"
+          ],
+          "exact": true
+        },
+        {
+          "id": "doxiciclina",
+          "label": "Doxiciclina",
+          "aliases": [
+            "doxiciclina"
           ]
         }
       ],
@@ -335,6 +378,14 @@
           "aliases": [
             "metoprololo"
           ]
+        },
+        {
+          "id": "labetalolo",
+          "label": "Labetalolo",
+          "aliases": [
+            "labetalolo"
+          ],
+          "critical": true
         }
       ]
     },

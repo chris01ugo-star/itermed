@@ -85,6 +85,16 @@ export type TherapyDrugSpec = {
   label: string;
   aliases: string[];
   /**
+   * Formulazioni a cui si limita la voce, come inizio di `dosageForm` (es. ["fiale"]):
+   * il lorazepam in compresse non sostituisce quello in vena. Se assente vale ogni formulazione.
+   */
+  dosageForms?: string[];
+  /**
+   * True se vale solo la molecola con questo nome: "Ampicillina" non accetta
+   * l'associazione con sulbactam, che ha uno spettro diverso.
+   */
+  exact?: boolean;
+  /**
    * Posologie accettate, allineate a `POSOLOGY_PRESETS` del ricettario
    * (`lib/simulator/prescription-trace.ts`). Se assente o vuoto, la dose non è giudicata.
    * Vale solo per i farmaci `indicated`.

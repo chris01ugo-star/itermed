@@ -239,6 +239,20 @@
           "aliases": [
             "metoprololo"
           ]
+        },
+        {
+          "id": "warfarin",
+          "label": "Warfarin",
+          "aliases": [
+            "warfarin"
+          ]
+        },
+        {
+          "id": "metformina",
+          "label": "Metformina",
+          "aliases": [
+            "metformina"
+          ]
         }
       ],
       "inappropriate": [

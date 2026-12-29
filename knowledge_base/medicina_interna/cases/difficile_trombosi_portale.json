@@ -217,6 +217,22 @@
           "aliases": [
             "alteplase"
           ]
+        },
+        {
+          "id": "tenecteplase",
+          "label": "Tenecteplase",
+          "aliases": [
+            "tenecteplase"
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "warfarin",
+          "label": "Warfarin",
+          "aliases": [
+            "warfarin"
+          ]
         }
       ]
     },

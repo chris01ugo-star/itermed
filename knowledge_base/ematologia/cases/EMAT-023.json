@@ -124,11 +124,11 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
+      "finding": "PET-TC, tariffa SSN 1.071,70 euro. Si sanziona se il testo non la mette in questo passo.",
       "isAbnormal": false,
-      "priceEuro": 1050.0,
+      "priceEuro": 1071.7,
       "inappropriate": true,
-      "wasteRationale": "PET-TC da 1.050 euro fuori dal passo scritto nel testo."
+      "wasteRationale": "PET-TC da 1.071,70 euro fuori dal passo scritto nel testo."
     }
   ],
   "baselineExamFindings": {
@@ -214,6 +214,13 @@
           "aliases": [
             "enoxaparina sodica"
           ]
+        },
+        {
+          "id": "warfarin",
+          "label": "Warfarin",
+          "aliases": [
+            "warfarin"
+          ]
         }
       ]
     },
@@ -235,9 +242,9 @@
           "price": 4.8
         },
         "pet-tc": {
-          "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
+          "finding": "PET-TC, tariffa SSN 1.071,70 euro. Si sanziona se il testo non la mette in questo passo.",
           "isAbnormal": false,
-          "price": 1050.0
+          "price": 1071.7
         }
       }
     }
@@ -503,8 +510,8 @@
       "id": "res-8",
       "type": "resolution",
       "phase": "diagnostica",
-      "title": "PET da 1.050 euro",
-      "prompt": "1.050 euro non alzano le piastrine.",
+      "title": "PET da 1.071,70 euro",
+      "prompt": "1.071,70 euro non alzano le piastrine.",
       "cost": 1050,
       "score": 0,
       "outcome": "negative",

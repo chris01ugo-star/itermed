@@ -134,7 +134,7 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 180,
+    "examBudgetEuro": 200,
     "allergies": [
       "nessuna"
     ],
@@ -228,6 +228,40 @@
           "label": "Diclofenac",
           "aliases": [
             "diclofenac"
+          ]
+        },
+        {
+          "id": "warfarin",
+          "label": "Warfarin",
+          "aliases": [
+            "warfarin"
+          ],
+          "critical": true
+        },
+        {
+          "id": "tenecteplase",
+          "label": "Tenecteplase",
+          "aliases": [
+            "tenecteplase"
+          ],
+          "critical": true
+        }
+      ],
+      "inappropriate": [
+        {
+          "id": "fitomenadione",
+          "label": "Fitomenadione",
+          "aliases": [
+            "fitomenadione",
+            "vitamina k"
+          ]
+        },
+        {
+          "id": "complesso-protrombinico-umano",
+          "label": "Complesso protrombinico umano",
+          "aliases": [
+            "complesso protrombinico umano",
+            "complesso protrombinico"
           ]
         }
       ]

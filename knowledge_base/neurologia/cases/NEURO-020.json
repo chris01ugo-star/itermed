@@ -21,7 +21,7 @@
   "timeLimitMinutes": 35,
   "patientDeteriorationThreshold": 30,
   "patientPrompt": "Sono L. Sono caduta due volte, a settimane di distanza. Voglio il nome giusto. Non chiamatelo Grande Male. Non firmatemi la guida. Se c'e un farmaco autorizzato, non inventate i milligrammi.",
-  "correctSolution": "Diagnosi di epilessia per le due crisi. Niente Grande Male. Niente guida fino a un anno senza crisi, certificato. Se usa carbamazepina, e un'indicazione autorizzata per le epilessie, senza dose in questo allegato, e non per le assenze. Niente RM come permesso di guida.",
+  "correctSolution": "Diagnosi di epilessia per le due crisi. Niente Grande Male. Niente guida fino a un anno senza crisi, certificato. L. ha 22 anni ed e in eta fertile: la prima scelta e levetiracetam, con contraccezione e gravidanza discusse. Non il valproato. La carbamazepina e autorizzata per le epilessie, non per le assenze, ma qui non e la prima scelta. Niente RM come permesso di guida.",
   "goldStandardPath": [
     "storia-due",
     "visita"
@@ -129,12 +129,28 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 60,
+    "examBudgetEuro": 80,
     "allergies": [
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Antiepilettico compatibile con l'età fertile",
+          "anyOf": [
+            {
+              "id": "levetiracetam-compresse",
+              "label": "Levetiracetam",
+              "aliases": [
+                "levetiracetam"
+              ],
+              "dosageForms": [
+                "compresse"
+              ]
+            }
+          ]
+        }
+      ],
       "contraindicated": [
         {
           "id": "valproato-di-sodio",

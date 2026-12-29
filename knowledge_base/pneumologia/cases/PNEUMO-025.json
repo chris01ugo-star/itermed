@@ -151,6 +151,13 @@
               "aliases": [
                 "beclometasone/formoterolo"
               ]
+            },
+            {
+              "id": "budesonide-formoterolo",
+              "label": "Budesonide/Formoterolo",
+              "aliases": [
+                "budesonide/formoterolo"
+              ]
             }
           ]
         }
@@ -171,6 +178,13 @@
           "aliases": [
             "propranololo"
           ]
+        },
+        {
+          "id": "labetalolo",
+          "label": "Labetalolo",
+          "aliases": [
+            "labetalolo"
+          ]
         }
       ]
     },
@@ -181,7 +195,7 @@
       "temperature": 36.5,
       "respiratoryRate": 16
     },
-    "examBudgetEuro": 80,
+    "examBudgetEuro": 90,
     "demographics": {
       "age": 44,
       "sex": "M",

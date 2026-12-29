@@ -163,8 +163,8 @@
       "isAbnormal": false,
       "isFatal": false,
       "inappropriate": true,
-      "wasteRationale": "Radiografia del torace a 40,00 euro prima del nebulizzatore, senza i tre motivi del riquadro. Tariffa del nomenclatore citata nel nodo.",
-      "priceEuro": 40
+      "wasteRationale": "Radiografia del torace a 18,60 euro prima del nebulizzatore, senza i tre motivi del riquadro. Tariffa del nomenclatore citata nel nodo.",
+      "priceEuro": 18.6
     }
   ],
   "baselineExamFindings": {
@@ -246,6 +246,13 @@
               "aliases": [
                 "metilprednisolone"
               ]
+            },
+            {
+              "id": "idrocortisone",
+              "label": "Idrocortisone",
+              "aliases": [
+                "idrocortisone"
+              ]
             }
           ]
         }
@@ -300,6 +307,14 @@
           "aliases": [
             "metoprololo"
           ]
+        },
+        {
+          "id": "labetalolo",
+          "label": "Labetalolo",
+          "aliases": [
+            "labetalolo"
+          ],
+          "critical": true
         }
       ]
     },
@@ -444,7 +459,7 @@
         },
         {
           "id": "d4-bad",
-          "label": "Radiografia del torace a 40,00 euro prima del nebulizzatore, senza i tre motivi del riquadro",
+          "label": "Radiografia del torace a 18,60 euro prima del nebulizzatore, senza i tre motivi del riquadro",
           "next": "res-d4"
         }
       ]
@@ -454,7 +469,7 @@
       "type": "resolution",
       "phase": "diagnostica",
       "title": "Tariffa del nomenclatore",
-      "prompt": "Nomenclatore tariffario FASDAC, aggiornamento 01-01-2025: DI RX 000000701 RX torace (due proiezioni) 40,00. Radiografia del torace a 40,00 euro prima del nebulizzatore, senza i tre motivi del riquadro. La prestazione costa la tariffa scritta e, fatta prima della stabilizzazione o fuori indicazione, ritarda la cura.",
+      "prompt": "Nomenclatore tariffario FASDAC, aggiornamento 01-01-2025: DI RX 000000701 RX torace (due proiezioni) 40,00. Radiografia del torace a 18,60 euro prima del nebulizzatore, senza i tre motivi del riquadro. La prestazione costa la tariffa scritta e, fatta prima della stabilizzazione o fuori indicazione, ritarda la cura.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",

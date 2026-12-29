@@ -126,6 +126,22 @@
           "aliases": [
             "diclofenac"
           ]
+        },
+        {
+          "id": "warfarin",
+          "label": "Warfarin",
+          "aliases": [
+            "warfarin"
+          ],
+          "critical": true
+        },
+        {
+          "id": "tenecteplase",
+          "label": "Tenecteplase",
+          "aliases": [
+            "tenecteplase"
+          ],
+          "critical": true
         }
       ]
     },
@@ -155,7 +171,7 @@
           "finding": "PET-TC non indicata nella rettorragia diverticolare: distribuzione del tracciante senza lesione colica nuova.",
           "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
-          "price": 900
+          "price": 1071.7
         },
         "moc": {
           "finding": "MOC non pertinente al sanguinamento: T-score lombare -1,4, femorale -1,6, osteopenia.",
@@ -365,7 +381,7 @@
       "name": "PET-TC",
       "finding": "PET-TC non indicata nella rettorragia diverticolare: distribuzione del tracciante senza lesione colica nuova.",
       "isAbnormal": false,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ACG_2023_Lower_GI_Bleeding.pdf."
     },

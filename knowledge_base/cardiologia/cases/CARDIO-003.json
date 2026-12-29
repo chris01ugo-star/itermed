@@ -118,6 +118,14 @@
           "aliases": [
             "digossina"
           ]
+        },
+        {
+          "id": "labetalolo",
+          "label": "Labetalolo",
+          "aliases": [
+            "labetalolo"
+          ],
+          "critical": true
         }
       ]
     },
@@ -161,7 +169,7 @@
           "finding": "Troponina hs 312 ng/L (URL <14): danno miocardico acuto in corso.",
           "normalFinding": "< 14 ng/L",
           "isAbnormal": true,
-          "price": 8
+          "price": 8.15
         },
         "elettroliti": {
           "finding": "K 3.3 mmol/L, Mg 0.70 mmol/L, Na 137 mmol/L: ipokaliemia e ipomagnesiemia lievi, da correggere nel BAV.",
@@ -408,7 +416,7 @@
       "name": "Troponina (alta sensibilità)",
       "finding": "Troponina hs 312 ng/L (URL <14): danno miocardico acuto in corso.",
       "isAbnormal": true,
-      "priceEuro": 8
+      "priceEuro": 8.15
     },
     {
       "examId": "elettroliti",

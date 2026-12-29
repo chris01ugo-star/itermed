@@ -45,7 +45,7 @@
           "finding": "INR 1.08, aPTT 29 s: paziente non anticoagulata, coagulazione di base prima di avviare DOAC/AVK.",
           "normalFinding": "INR 0.8 – 1.2",
           "isAbnormal": false,
-          "price": 9
+          "price": 4.8
         },
         "creat-urea-gfr": {
           "finding": "Creatinina 1.12 mg/dL, eGFR 46 mL/min: funzione renale da usare per la dose del DOAC.",
@@ -270,7 +270,7 @@
       "name": "Coagulazione (PT, PTT, INR)",
       "finding": "INR 1.08, aPTT 29 s: paziente non anticoagulata, coagulazione di base prima di avviare DOAC/AVK.",
       "isAbnormal": false,
-      "priceEuro": 9
+      "priceEuro": 4.8
     },
     {
       "examId": "creat-urea-gfr",

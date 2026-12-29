@@ -22,7 +22,7 @@
   "timeLimitMinutes": 45,
   "patientDeteriorationThreshold": 30,
   "patientPrompt": "Non firmatemi la sierologia come diagnosi di infezione.",
-  "correctSolution": "Non usare la sierologia per la diagnosi. Puo' affiancare la molecolare solo se i molecolari ripetuti sono negativi e il sospetto clinico e' alto. Tariffa sierologica venosa 36 euro: non sostituisce il molecolare da 68 euro.",
+  "correctSolution": "Non usare la sierologia per la diagnosi. Puo' affiancare la molecolare solo se i molecolari ripetuti sono negativi e il sospetto clinico e' alto. Tariffa sierologica venosa 36 euro: non sostituisce il molecolare da 35 euro.",
   "goldStandardPath": [
     "covid-molecolare"
   ],
@@ -84,9 +84,9 @@
     {
       "examId": "covid-molecolare",
       "name": "Test molecolare",
-      "finding": "E' l'esame della diagnosi. Tariffa 68 euro. Qui non e' stato fatto.",
+      "finding": "E' l'esame della diagnosi. Tariffa 35 euro. Qui non e' stato fatto.",
       "isAbnormal": true,
-      "priceEuro": 68
+      "priceEuro": 35
     }
   ],
   "inappropriateExams": [
@@ -97,7 +97,7 @@
       "isAbnormal": false,
       "priceEuro": 36,
       "inappropriate": true,
-      "wasteRationale": "Trentasei euro di sierologia non diagnosticano l'infezione. Il molecolare e' 68 euro e non e' stato fatto."
+      "wasteRationale": "Trentasei euro di sierologia non diagnosticano l'infezione. Il molecolare e' 35 euro e non e' stato fatto."
     }
   ],
   "nodes": [

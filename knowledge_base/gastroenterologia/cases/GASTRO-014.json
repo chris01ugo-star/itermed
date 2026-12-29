@@ -177,7 +177,7 @@
           "finding": "PET-TC non diagnostica una colecistite acuta: l'ecografia resta il primo esame.",
           "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
-          "price": 900
+          "price": 1071.7
         },
         "colonscopia": {
           "finding": "Colonscopia non pertinente al dolore in ipocondrio destro: colon indenne.",
@@ -400,7 +400,7 @@
       "name": "PET-TC",
       "finding": "PET-TC non diagnostica una colecistite acuta: l'ecografia resta il primo esame.",
       "isAbnormal": false,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: Tokyo_Guidelines_TG18_Cholecystitis.pdf."
     },

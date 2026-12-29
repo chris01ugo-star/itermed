@@ -56,7 +56,7 @@
           "finding": "PET-TC non è il primo esame prima dell'istologia: la colonscopia ha già la lesione.",
           "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
-          "price": 900
+          "price": 1071.7
         },
         "moc": {
           "finding": "MOC non pertinente al sospetto di neoplasia colica: T-score -1,1.",
@@ -293,7 +293,7 @@
       "name": "PET-TC",
       "finding": "PET-TC non è il primo esame prima dell'istologia: la colonscopia ha già la lesione.",
       "isAbnormal": false,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESMO_Colorectal_Cancer_Guidelines.pdf."
     },

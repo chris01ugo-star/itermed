@@ -191,6 +191,9 @@
               "label": "Vancomicina",
               "aliases": [
                 "vancomicina"
+              ],
+              "dosageForms": [
+                "fiale"
               ]
             },
             {
@@ -198,6 +201,20 @@
               "label": "Ceftriaxone",
               "aliases": [
                 "ceftriaxone"
+              ]
+            },
+            {
+              "id": "oxacillina",
+              "label": "Oxacillina",
+              "aliases": [
+                "oxacillina"
+              ]
+            },
+            {
+              "id": "cefazolina",
+              "label": "Cefazolina",
+              "aliases": [
+                "cefazolina"
               ]
             }
           ]
@@ -284,6 +301,13 @@
           "aliases": [
             "metotrexato"
           ]
+        },
+        {
+          "id": "idrocortisone",
+          "label": "Idrocortisone",
+          "aliases": [
+            "idrocortisone"
+          ]
         }
       ]
     },
@@ -309,7 +333,11 @@
           "ciprofloxacina",
           "gentamicina",
           "amikacina",
-          "aztreonam"
+          "aztreonam",
+          "oxacillina",
+          "cefazolina",
+          "ampicillina",
+          "benzilpenicillina"
         ]
       ]
     },

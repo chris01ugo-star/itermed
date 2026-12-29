@@ -129,7 +129,7 @@
       "name": "PET total body",
       "finding": "Fasdac DI MN 000003624, 780 euro. Non sostituisce RAS e MSI.",
       "isAbnormal": true,
-      "priceEuro": 780,
+      "priceEuro": 1071.7,
       "wasteRationale": "Tariffa al posto del test richiesto prima del trattamento."
     },
     {
@@ -142,12 +142,44 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 100,
+    "examBudgetEuro": 160,
     "allergies": [
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Fluoropirimidina",
+          "anyOf": [
+            {
+              "id": "fluorouracile",
+              "label": "Fluorouracile",
+              "aliases": [
+                "fluorouracile"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Oxaliplatino o irinotecan",
+          "anyOf": [
+            {
+              "id": "oxaliplatino",
+              "label": "Oxaliplatino",
+              "aliases": [
+                "oxaliplatino"
+              ]
+            },
+            {
+              "id": "irinotecan",
+              "label": "Irinotecan",
+              "aliases": [
+                "irinotecan"
+              ]
+            }
+          ]
+        }
+      ],
       "optional": [
         {
           "id": "paracetamolo",
@@ -199,7 +231,30 @@
           ]
         }
       ],
-      "contraindicated": []
+      "contraindicated": [],
+      "inappropriate": [
+        {
+          "id": "cetuximab",
+          "label": "Cetuximab",
+          "aliases": [
+            "cetuximab"
+          ]
+        },
+        {
+          "id": "panitumumab",
+          "label": "Panitumumab",
+          "aliases": [
+            "panitumumab"
+          ]
+        },
+        {
+          "id": "pembrolizumab",
+          "label": "Pembrolizumab",
+          "aliases": [
+            "pembrolizumab"
+          ]
+        }
+      ]
     },
     "vitals": {
       "heartRate": 88,

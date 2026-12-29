@@ -137,16 +137,16 @@
     {
       "examId": "pt-ptt-inr",
       "name": "Coagulazione (PT, PTT)",
-      "finding": "PT 4,80 euro e PTT 4,80 euro nel nomenclatore FASDAC 2026. Serve dove il testo chiede la coagulazione, non per dosare un DOAC.",
+      "finding": "PT 2,30 euro e PTT 2,50 euro, tariffe SSN. Serve dove il testo chiede la coagulazione, non per dosare un DOAC.",
       "isAbnormal": false,
       "priceEuro": 4.8
     },
     {
       "examId": "ddimero",
       "name": "D-dimero",
-      "finding": "DL LB N000003215 D-dimero 14,40 euro. Entra nello score ISTH della CID, non nella stadiazione di un linfoma.",
+      "finding": "D-dimero, tariffa SSN 4,40 euro. Entra nello score ISTH della CID, non nella stadiazione di un linfoma.",
       "isAbnormal": true,
-      "priceEuro": 14.4
+      "priceEuro": 4.4
     },
     {
       "examId": "fibrinogeno",
@@ -165,11 +165,11 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
+      "finding": "PET-TC, tariffa SSN 1.071,70 euro. Si sanziona se il testo non la mette in questo passo.",
       "isAbnormal": false,
-      "priceEuro": 1050.0,
+      "priceEuro": 1071.7,
       "inappropriate": true,
-      "wasteRationale": "PET-TC da 1.050 euro fuori dal passo scritto nel testo."
+      "wasteRationale": "PET-TC da 1.071,70 euro fuori dal passo scritto nel testo."
     }
   ],
   "baselineExamFindings": {
@@ -195,7 +195,11 @@
           "ciprofloxacina",
           "gentamicina",
           "amikacina",
-          "aztreonam"
+          "aztreonam",
+          "oxacillina",
+          "cefazolina",
+          "ampicillina",
+          "benzilpenicillina"
         ]
       ]
     },
@@ -237,6 +241,9 @@
           "label": "Vancomicina",
           "aliases": [
             "vancomicina"
+          ],
+          "dosageForms": [
+            "fiale"
           ]
         },
         {
@@ -331,6 +338,21 @@
           "aliases": [
             "edoxaban"
           ]
+        },
+        {
+          "id": "warfarin",
+          "label": "Warfarin",
+          "aliases": [
+            "warfarin"
+          ]
+        },
+        {
+          "id": "complesso-protrombinico-umano",
+          "label": "Complesso protrombinico umano",
+          "aliases": [
+            "complesso protrombinico umano",
+            "complesso protrombinico"
+          ]
         }
       ]
     },
@@ -352,19 +374,19 @@
           "price": 4.8
         },
         "pt-ptt-inr": {
-          "finding": "PT 4,80 euro e PTT 4,80 euro nel nomenclatore FASDAC 2026. Serve dove il testo chiede la coagulazione, non per dosare un DOAC.",
+          "finding": "PT 2,30 euro e PTT 2,50 euro, tariffe SSN. Serve dove il testo chiede la coagulazione, non per dosare un DOAC.",
           "isAbnormal": false,
           "price": 4.8
         },
         "ddimero": {
-          "finding": "DL LB N000003215 D-dimero 14,40 euro. Entra nello score ISTH della CID, non nella stadiazione di un linfoma.",
+          "finding": "D-dimero, tariffa SSN 4,40 euro. Entra nello score ISTH della CID, non nella stadiazione di un linfoma.",
           "isAbnormal": true,
-          "price": 14.4
+          "price": 4.4
         },
         "pet-tc": {
-          "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
+          "finding": "PET-TC, tariffa SSN 1.071,70 euro. Si sanziona se il testo non la mette in questo passo.",
           "isAbnormal": false,
-          "price": 1050.0
+          "price": 1071.7
         },
         "fibrinogeno": {
           "finding": "Fibrinogeno 85 mg/dL. Ridotto: entra nello score ISTH.",
@@ -376,7 +398,7 @@
           "finding": "Due emocolture prelevate prima dell'antibiotico, incubazione in corso.",
           "normalFinding": "Nessuna crescita.",
           "isAbnormal": false,
-          "price": 45
+          "price": 25.95
         },
         "lattati": {
           "finding": "Lattati 2,4 mmol/L.",
@@ -388,7 +410,7 @@
           "finding": "Prelevata prima dell'antibiotico, in corso.",
           "normalFinding": "Urinocoltura sterile o sotto 10.000 UFC/ml.",
           "isAbnormal": false,
-          "price": 20
+          "price": 16.4
         }
       }
     },
@@ -542,7 +564,7 @@
       "type": "decision",
       "phase": "diagnostica",
       "title": "D-dimero",
-      "prompt": "Entra nello score. Da solo non e' una trasfusione. Tariffa 14,40 euro.",
+      "prompt": "Entra nello score. Da solo non e' una trasfusione. Tariffa 4,40 euro.",
       "cost": 0,
       "score": 12,
       "choices": [
@@ -626,8 +648,8 @@
       "id": "res-7",
       "type": "resolution",
       "phase": "diagnostica",
-      "title": "PET da 1.050 euro",
-      "prompt": "1.050 euro non sono lo score ISTH.",
+      "title": "PET da 1.071,70 euro",
+      "prompt": "1.071,70 euro non sono lo score ISTH.",
       "cost": 1050,
       "score": 0,
       "outcome": "negative",

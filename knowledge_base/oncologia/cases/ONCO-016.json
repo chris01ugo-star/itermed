@@ -110,9 +110,9 @@
     {
       "examId": "pet-total",
       "name": "PET total body",
-      "finding": "Fasdac 780 euro. Non sostituisce la toracoscopia.",
+      "finding": "Tariffa SSN 1.071,70 euro. Non sostituisce la toracoscopia.",
       "isAbnormal": true,
-      "priceEuro": 780,
+      "priceEuro": 1071.7,
       "wasteRationale": "PET prima della diagnosi tessutale."
     }
   ],
@@ -172,6 +172,13 @@
           "aliases": [
             "tramadolo"
           ]
+        },
+        {
+          "id": "talco-sterile",
+          "label": "Talco sterile",
+          "aliases": [
+            "talco sterile"
+          ]
         }
       ],
       "contraindicated": []
@@ -200,7 +207,7 @@
           "isAbnormal": true
         },
         "pet-total": {
-          "finding": "Fasdac 780 euro. Non sostituisce la toracoscopia.",
+          "finding": "Tariffa SSN 1.071,70 euro. Non sostituisce la toracoscopia.",
           "isAbnormal": true
         }
       }

@@ -112,13 +112,32 @@
     "therapyMatrix": {
       "indicated": [
         {
-          "label": "Ceftriaxone",
+          "label": "Beta-lattamico endovena",
           "anyOf": [
             {
               "id": "ceftriaxone",
               "label": "Ceftriaxone",
               "aliases": [
                 "ceftriaxone"
+              ]
+            },
+            {
+              "id": "ampicillina-sulbactam",
+              "label": "Ampicillina/Sulbactam",
+              "aliases": [
+                "ampicillina/sulbactam"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Doxiciclina",
+          "anyOf": [
+            {
+              "id": "doxiciclina",
+              "label": "Doxiciclina",
+              "aliases": [
+                "doxiciclina"
               ]
             }
           ]
@@ -146,6 +165,13 @@
           "label": "Azitromicina",
           "aliases": [
             "azitromicina"
+          ]
+        },
+        {
+          "id": "claritromicina",
+          "label": "Claritromicina",
+          "aliases": [
+            "claritromicina"
           ]
         }
       ],
@@ -207,7 +233,7 @@
           "finding": "Addensamento lobare inferiore destro, nessun versamento. Conferma la radiografia già vista.",
           "normalFinding": "Campi polmonari senza addensamenti, seni liberi.",
           "isAbnormal": true,
-          "price": 25
+          "price": 18.6
         }
       }
     },

@@ -139,7 +139,20 @@
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Immunoglobuline endovena",
+          "anyOf": [
+            {
+              "id": "immunoglobuline-umane-endovena",
+              "label": "Immunoglobuline umane endovena",
+              "aliases": [
+                "immunoglobuline umane endovena"
+              ]
+            }
+          ]
+        }
+      ],
       "inappropriate": [
         {
           "id": "prednisone",
@@ -160,6 +173,13 @@
           "label": "Desametasone",
           "aliases": [
             "desametasone"
+          ]
+        },
+        {
+          "id": "idrocortisone",
+          "label": "Idrocortisone",
+          "aliases": [
+            "idrocortisone"
           ]
         }
       ],

@@ -6,13 +6,13 @@ export const CONSENT_ACTION_IDS = ["informed_consent", "consenso-informato"] as 
 
 /** Procedure che richiedono consenso prima dell'esecuzione. */
 const INVASIVE_EXAMS = new Set([
-  "coronarografia", "fna", "biopsia", "broncoscopia", "cistoscopia", "colonscopia", "egds",
+  "coronarografia", "cateterismo-destro", "fna", "biopsia", "broncoscopia", "cistoscopia", "colonscopia", "egds",
   "laringoscopia", "artrocentesi", "liquidi", "paracentesi", "cardioversione", "pacing", "pericardiocentesi", "sbrigliamento",
   "studio-elettrofisiologico", "biopsia-renale", "biopsia-epatica",
 ]);
 
 /** Legge 135/1990: il test HIV richiede un consenso proprio. */
-const HIV_TESTS = new Set(["hiv-ag-ab", "hiv-hcv-hbv", "hiv"]);
+const HIV_TESTS = new Set(["hiv-ag-ab", "hiv-hcv-hbv", "hiv-rna", "hiv"]);
 
 export type ConsentStatus =
   /** Modulo firmato, e prima della procedura quando c'è una procedura. */

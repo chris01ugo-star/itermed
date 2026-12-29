@@ -153,8 +153,8 @@
       "isAbnormal": false,
       "isFatal": false,
       "inappropriate": true,
-      "wasteRationale": "RX torace due proiezioni a 40,00 euro prima della decompressione, con ipotensione grave. Tariffa del nomenclatore citata nel nodo.",
-      "priceEuro": 40
+      "wasteRationale": "RX torace due proiezioni a 18,60 euro prima della decompressione, con ipotensione grave. Tariffa del nomenclatore citata nel nodo.",
+      "priceEuro": 18.6
     }
   ],
   "baselineExamFindings": {
@@ -257,7 +257,7 @@
         },
         {
           "id": "d1-bad",
-          "label": "RX torace due proiezioni a 40,00 euro prima della decompressione, con ipotensione grave",
+          "label": "RX torace due proiezioni a 18,60 euro prima della decompressione, con ipotensione grave",
           "next": "res-d1"
         }
       ]
@@ -267,7 +267,7 @@
       "type": "resolution",
       "phase": "diagnostica",
       "title": "Tariffa del nomenclatore",
-      "prompt": "Nomenclatore tariffario FASDAC, aggiornamento 01-01-2025: DI RX 000000701 RX torace (due proiezioni) 40,00. RX torace due proiezioni a 40,00 euro prima della decompressione, con ipotensione grave. La prestazione costa la tariffa scritta e, fatta prima della stabilizzazione o fuori indicazione, ritarda la cura.",
+      "prompt": "Nomenclatore tariffario FASDAC, aggiornamento 01-01-2025: DI RX 000000701 RX torace (due proiezioni) 40,00. RX torace due proiezioni a 18,60 euro prima della decompressione, con ipotensione grave. La prestazione costa la tariffa scritta e, fatta prima della stabilizzazione o fuori indicazione, ritarda la cura.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",

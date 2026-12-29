@@ -124,7 +124,7 @@
       "name": "TC Encefalo senza m.d.c.",
       "finding": "Non indicata: niente caduta, niente sospetto ictus o infezione centrale, niente segno focale.",
       "isAbnormal": false,
-      "priceEuro": 70,
+      "priceEuro": 86.1,
       "wasteRationale": "La TC non sospende l'anticolinergico.",
       "inappropriate": true
     },
@@ -185,6 +185,27 @@
           "label": "Risperidone",
           "aliases": [
             "risperidone"
+          ]
+        },
+        {
+          "id": "aripiprazolo",
+          "label": "Aripiprazolo",
+          "aliases": [
+            "aripiprazolo"
+          ]
+        },
+        {
+          "id": "paliperidone",
+          "label": "Paliperidone",
+          "aliases": [
+            "paliperidone"
+          ]
+        },
+        {
+          "id": "clozapina",
+          "label": "Clozapina",
+          "aliases": [
+            "clozapina"
           ]
         }
       ],
@@ -288,7 +309,7 @@
           "finding": "Non indicata: niente caduta, niente sospetto ictus o infezione centrale, niente segno focale.",
           "normalFinding": "TC encefalo senza emorragia, ischemia acuta o effetto massa.",
           "isAbnormal": false,
-          "price": 70
+          "price": 86.1
         },
         "densitometria-ossea": {
           "finding": "Non indicata in guardia.",
@@ -497,7 +518,7 @@
       "id": "res-tc",
       "type": "resolution",
       "title": "TC non indicata",
-      "prompt": "Bellelli riserva il neuroimaging a caduta recente, sospetto ictus o infezione centrale, o coscienza ridotta con segni focali. Qui non ricorre. Costa 70 euro.",
+      "prompt": "Bellelli riserva il neuroimaging a caduta recente, sospetto ictus o infezione centrale, o coscienza ridotta con segni focali. Qui non ricorre. Costa 86,10 euro.",
       "cost": 70,
       "score": 0,
       "outcome": "negative",

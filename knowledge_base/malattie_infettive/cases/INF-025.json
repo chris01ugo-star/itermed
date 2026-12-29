@@ -119,7 +119,27 @@
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Antimalarico con artemisinina",
+          "anyOf": [
+            {
+              "id": "artemetere-lumefantrina",
+              "label": "Artemetere/Lumefantrina",
+              "aliases": [
+                "artemetere/lumefantrina"
+              ]
+            },
+            {
+              "id": "artesunato",
+              "label": "Artesunato",
+              "aliases": [
+                "artesunato"
+              ]
+            }
+          ]
+        }
+      ],
       "optional": [
         {
           "id": "paracetamolo",

@@ -101,7 +101,34 @@
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Terapia mirata senza carbapenemico",
+          "anyOf": [
+            {
+              "id": "sulfametoxazolo-trimetoprim",
+              "label": "Sulfametoxazolo/Trimetoprim",
+              "aliases": [
+                "sulfametoxazolo/trimetoprim"
+              ]
+            },
+            {
+              "id": "amikacina",
+              "label": "Amikacina",
+              "aliases": [
+                "amikacina"
+              ]
+            },
+            {
+              "id": "gentamicina",
+              "label": "Gentamicina",
+              "aliases": [
+                "gentamicina"
+              ]
+            }
+          ]
+        }
+      ],
       "inappropriate": [
         {
           "id": "meropenem",
@@ -160,7 +187,7 @@
         "urinocoltura": {
           "finding": "Klebsiella resistente ai carbapenemici, sensibile a cotrimossazolo e gentamicina. Funzione renale conservata.",
           "isAbnormal": true,
-          "price": 20
+          "price": 16.4
         }
       }
     },

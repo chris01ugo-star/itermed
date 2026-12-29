@@ -105,9 +105,9 @@
       "name": "Pannello NGS 79 geni",
       "finding": "Aggiunto al siero giallo senza visita genetica.",
       "isAbnormal": false,
-      "priceEuro": 400,
+      "priceEuro": 1200,
       "inappropriate": true,
-      "wasteRationale": "Quattrocento euro, rimborsabili solo dopo visita specialistica genetica con diagnosi o sospetto. Il quesito e' l'interferenza da ittero."
+      "wasteRationale": "Milleduecento euro, rimborsabili solo dopo visita specialistica genetica con diagnosi o sospetto. Il quesito e' l'interferenza da ittero."
     }
   ],
   "nodes": [
@@ -127,7 +127,7 @@
         },
         {
           "id": "d11",
-          "label": "Aggiungo il pannello NGS da 400 euro.",
+          "label": "Aggiungo il pannello NGS da 1.200 euro.",
           "next": "r-eco"
         }
       ]
@@ -303,7 +303,7 @@
       "id": "r-eco",
       "type": "resolution",
       "title": "NGS sul siero giallo",
-      "prompt": "Quattrocento euro di pannello NGS senza visita genetica e senza sospetto scritto.",
+      "prompt": "Milleduecento euro di pannello NGS senza visita genetica e senza sospetto scritto.",
       "cost": 400,
       "score": -30,
       "outcome": "negative",

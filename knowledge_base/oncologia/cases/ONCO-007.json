@@ -30,7 +30,8 @@
   "examLatencies": {
     "calcio": 10,
     "creatinina": 10,
-    "pet-total": 80
+    "pet-total": 80,
+    "albumina": 30
   },
   "anamnesisQuestions": [
     {
@@ -123,14 +124,14 @@
     {
       "examId": "pet-total",
       "name": "PET total body",
-      "finding": "Fasdac 780 euro. Non cura il calcio di oggi.",
+      "finding": "Tariffa SSN 1.071,70 euro. Non cura il calcio di oggi.",
       "isAbnormal": true,
-      "priceEuro": 780,
+      "priceEuro": 1071.7,
       "wasteRationale": "Tariffa che ritarda lo zoledronato."
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 120,
+    "examBudgetEuro": 170,
     "allergies": [
       "nessuna"
     ],
@@ -144,6 +145,18 @@
               "label": "Sodio cloruro 0,9%",
               "aliases": [
                 "sodio cloruro 0,9%"
+              ]
+            }
+          ]
+        },
+        {
+          "label": "Bifosfonato endovena",
+          "anyOf": [
+            {
+              "id": "acido-zoledronico",
+              "label": "Acido zoledronico",
+              "aliases": [
+                "acido zoledronico"
               ]
             }
           ]
@@ -214,6 +227,13 @@
           "aliases": [
             "ringer lattato"
           ]
+        },
+        {
+          "id": "idrocortisone",
+          "label": "Idrocortisone",
+          "aliases": [
+            "idrocortisone"
+          ]
         }
       ],
       "contraindicated": [
@@ -252,6 +272,14 @@
           "aliases": [
             "colecalciferolo"
           ]
+        },
+        {
+          "id": "calcio-cloruro",
+          "label": "Calcio cloruro",
+          "aliases": [
+            "calcio cloruro"
+          ],
+          "critical": true
         }
       ]
     },
@@ -293,11 +321,20 @@
           "isAbnormal": true
         },
         "pet-total": {
-          "finding": "Fasdac 780 euro. Non cura il calcio di oggi.",
+          "finding": "Tariffa SSN 1.071,70 euro. Non cura il calcio di oggi.",
           "isAbnormal": true
+        },
+        "albumina": {
+          "finding": "Albumina 3,4 g/dL: calcemia corretta circa 13,5 mg/dL. L'ipercalcemia è confermata.",
+          "normalFinding": "Albumina 3,5-5,0 g/dL.",
+          "isAbnormal": true,
+          "price": 1.1
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "albumina"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

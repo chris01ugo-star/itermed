@@ -214,6 +214,27 @@
           "aliases": [
             "risperidone"
           ]
+        },
+        {
+          "id": "aripiprazolo",
+          "label": "Aripiprazolo",
+          "aliases": [
+            "aripiprazolo"
+          ]
+        },
+        {
+          "id": "paliperidone",
+          "label": "Paliperidone",
+          "aliases": [
+            "paliperidone"
+          ]
+        },
+        {
+          "id": "clozapina",
+          "label": "Clozapina",
+          "aliases": [
+            "clozapina"
+          ]
         }
       ],
       "contraindicated": [
@@ -280,7 +301,7 @@
           "finding": "Escherichia coli oltre 100.000 UFC/ml, sensibile a ceftriaxone.",
           "normalFinding": "Sterile o sotto 10.000 UFC/ml.",
           "isAbnormal": true,
-          "price": 20
+          "price": 16.4
         }
       }
     },

@@ -165,6 +165,20 @@
               "aliases": [
                 "salmeterolo/fluticasone"
               ]
+            },
+            {
+              "id": "budesonide-formoterolo",
+              "label": "Budesonide/Formoterolo",
+              "aliases": [
+                "budesonide/formoterolo"
+              ]
+            },
+            {
+              "id": "fluticasone-umeclidinio-vilanterolo",
+              "label": "Fluticasone/Umeclidinio/Vilanterolo",
+              "aliases": [
+                "fluticasone/umeclidinio/vilanterolo"
+              ]
             }
           ]
         },
@@ -176,6 +190,13 @@
               "label": "Tiotropio",
               "aliases": [
                 "tiotropio"
+              ]
+            },
+            {
+              "id": "fluticasone-umeclidinio-vilanterolo",
+              "label": "Fluticasone/Umeclidinio/Vilanterolo",
+              "aliases": [
+                "fluticasone/umeclidinio/vilanterolo"
               ]
             }
           ]
@@ -199,7 +220,7 @@
       "temperature": 36.6,
       "respiratoryRate": 20
     },
-    "examBudgetEuro": 130,
+    "examBudgetEuro": 200,
     "demographics": {
       "age": 72,
       "sex": "M",

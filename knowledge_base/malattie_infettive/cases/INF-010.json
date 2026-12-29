@@ -101,7 +101,27 @@
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
+      "indicated": [
+        {
+          "label": "Terapia mirata per via orale",
+          "anyOf": [
+            {
+              "id": "nitrofurantoina",
+              "label": "Nitrofurantoina",
+              "aliases": [
+                "nitrofurantoina"
+              ]
+            },
+            {
+              "id": "fosfomicina",
+              "label": "Fosfomicina",
+              "aliases": [
+                "fosfomicina"
+              ]
+            }
+          ]
+        }
+      ],
       "inappropriate": [
         {
           "id": "meropenem",
@@ -160,7 +180,7 @@
         "urinocoltura": {
           "finding": "E. coli resistente alle cefalosporine di terza generazione, sensibile a nitrofurantoina e fosfomicina.",
           "isAbnormal": true,
-          "price": 20
+          "price": 16.4
         }
       }
     },

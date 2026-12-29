@@ -152,6 +152,28 @@
           "aliases": [
             "azitromicina"
           ]
+        },
+        {
+          "id": "claritromicina",
+          "label": "Claritromicina",
+          "aliases": [
+            "claritromicina"
+          ]
+        },
+        {
+          "id": "amoxicillina",
+          "label": "Amoxicillina",
+          "aliases": [
+            "amoxicillina"
+          ],
+          "exact": true
+        },
+        {
+          "id": "doxiciclina",
+          "label": "Doxiciclina",
+          "aliases": [
+            "doxiciclina"
+          ]
         }
       ],
       "contraindicated": []
@@ -189,7 +211,7 @@
         "urinocoltura": {
           "finding": "Urinocoltura: E. coli oltre 100.000 UFC/ml, senza sintomi. Batteriuria asintomatica.",
           "isAbnormal": true,
-          "price": 20
+          "price": 16.4
         }
       }
     }
@@ -327,7 +349,7 @@
         },
         {
           "id": "d6-w",
-          "label": "Urinocoltura da 12,91 euro per la piuria",
+          "label": "Urinocoltura da 16,40 euro per la piuria",
           "next": "res-eco-6"
         }
       ]

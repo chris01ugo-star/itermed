@@ -151,6 +151,22 @@
           "aliases": [
             "diclofenac"
           ]
+        },
+        {
+          "id": "warfarin",
+          "label": "Warfarin",
+          "aliases": [
+            "warfarin"
+          ],
+          "critical": true
+        },
+        {
+          "id": "tenecteplase",
+          "label": "Tenecteplase",
+          "aliases": [
+            "tenecteplase"
+          ],
+          "critical": true
         }
       ]
     },
@@ -185,7 +201,7 @@
           "finding": "INR 1,1, PT 86%, PTT 32 secondi. Coagulazione sufficiente per l'emostasi endoscopica.",
           "normalFinding": "INR 0,8-1,2, PT 70-120%, PTT 25-35 secondi.",
           "isAbnormal": false,
-          "price": 8
+          "price": 4.8
         },
         "gruppo-rh": {
           "finding": "Gruppo 0 Rh positivo. Ricerca anticorpi irregolari assente. Due unità da riservare.",
@@ -203,7 +219,7 @@
           "finding": "PET-TC non eseguita come percorso: se richiesta, non mostra una lesione che spieghi l'ematemesi in atto.",
           "normalFinding": "PET-TC senza accumuli patologici di FDG.",
           "isAbnormal": false,
-          "price": 900
+          "price": 1071.7
         },
         "colonscopia": {
           "finding": "Colonscopia non di prima linea nell'ematemesi: mucosa colica senza fonte di sanguinamento alto.",
@@ -416,7 +432,7 @@
       "name": "Coagulazione (PT, PTT, INR)",
       "finding": "INR 1,1, PT 86%, PTT 32 secondi. Coagulazione sufficiente per l'emostasi endoscopica.",
       "isAbnormal": false,
-      "priceEuro": 8
+      "priceEuro": 4.8
     },
     {
       "examId": "gruppo-rh",
@@ -439,7 +455,7 @@
       "name": "PET-TC",
       "finding": "PET-TC non eseguita come percorso: se richiesta, non mostra una lesione che spieghi l'ematemesi in atto.",
       "isAbnormal": false,
-      "priceEuro": 900,
+      "priceEuro": 1071.7,
       "inappropriate": true,
       "wasteRationale": "Esame non di prima intenzione per questo quadro clinico (spreco SSN / possibile ritardo terapeutico). Riferimento: ESGE_2022_Upper_GI_Bleeding.pdf."
     },

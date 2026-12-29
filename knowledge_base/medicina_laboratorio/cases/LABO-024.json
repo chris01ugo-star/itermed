@@ -89,9 +89,9 @@
     {
       "examId": "hiv",
       "name": "Screening HIV",
-      "finding": "0,6 s/co, negativo. Si referta e ci si ferma. Tariffa 14 euro.",
+      "finding": "0,6 s/co, negativo. Si referta e ci si ferma. Tariffa 12,05 euro.",
       "isAbnormal": false,
-      "priceEuro": 14
+      "priceEuro": 12.05
     },
     {
       "examId": "hiv",
@@ -243,7 +243,7 @@
       "type": "decision",
       "phase": "diagnostica",
       "title": "Costo",
-      "prompt": "14 euro di screening si. 67,20 di blot no.",
+      "prompt": "12,05 euro di screening si. 67,20 di blot no.",
       "cost": 0,
       "score": 0,
       "choices": [

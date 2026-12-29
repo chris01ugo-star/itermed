@@ -95,21 +95,21 @@
       "name": "TSH",
       "finding": "0,30 microU/mL, sotto 0,45. Il reflex aggiunge l'FT4.",
       "isAbnormal": true,
-      "priceEuro": 9.6
+      "priceEuro": 4.75
     },
     {
       "examId": "ft4",
       "name": "FT4",
       "finding": "1,40 ng/dL, entro il riferimento fino a 1,70. Il reflex aggiunge l'FT3.",
       "isAbnormal": false,
-      "priceEuro": 8.4
+      "priceEuro": 4.8
     },
     {
       "examId": "ft3",
       "name": "FT3",
       "finding": "Eseguita dopo FT4 1,40 ng/dL. Referto rilasciato, senza panic value.",
       "isAbnormal": false,
-      "priceEuro": 8.4
+      "priceEuro": 4.8
     }
   ],
   "inappropriateExams": [
@@ -118,9 +118,9 @@
       "name": "Pannello NGS 79 geni",
       "finding": "Proposto insieme al reflex.",
       "isAbnormal": false,
-      "priceEuro": 400,
+      "priceEuro": 1200,
       "inappropriate": true,
-      "wasteRationale": "Quattrocento euro, solo dopo visita genetica. Il reflex autorizzato e' FT4 e poi FT3, non la genomica."
+      "wasteRationale": "Milleduecento euro, solo dopo visita genetica. Il reflex autorizzato e' FT4 e poi FT3, non la genomica."
     }
   ],
   "nodes": [
@@ -140,7 +140,7 @@
         },
         {
           "id": "d11",
-          "label": "Apro il pannello NGS da 400 euro.",
+          "label": "Apro il pannello NGS da 1.200 euro.",
           "next": "r-eco"
         }
       ]
@@ -255,7 +255,7 @@
       "type": "decision",
       "phase": "diagnostica",
       "title": "Costo",
-      "prompt": "L'FT3 aggiunta dal protocollo e' 8,40 euro ed e' a carico del ticket previsto. Il NGS no.",
+      "prompt": "L'FT3 aggiunta dal protocollo e' 4,80 euro ed e' a carico del ticket previsto. Il NGS no.",
       "cost": 0,
       "score": 0,
       "choices": [
@@ -266,7 +266,7 @@
         },
         {
           "id": "d71",
-          "label": "Addebito il pannello da 400 euro.",
+          "label": "Addebito il pannello da 1.200 euro.",
           "next": "r-eco"
         }
       ]
@@ -336,7 +336,7 @@
       "id": "r-eco",
       "type": "resolution",
       "title": "NGS al posto del reflex",
-      "prompt": "Quattrocento euro senza visita genetica. Il test dovuto e' l'FT3 a 8,40 euro.",
+      "prompt": "Milleduecento euro senza visita genetica. Il test dovuto e' l'FT3 a 4,80 euro.",
       "cost": 400,
       "score": -30,
       "outcome": "negative",

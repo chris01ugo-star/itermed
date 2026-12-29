@@ -118,11 +118,11 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
+      "finding": "PET-TC, tariffa SSN 1.071,70 euro. Si sanziona se il testo non la mette in questo passo.",
       "isAbnormal": false,
-      "priceEuro": 1050.0,
+      "priceEuro": 1071.7,
       "inappropriate": true,
-      "wasteRationale": "PET-TC da 1.050 euro fuori dal passo scritto nel testo."
+      "wasteRationale": "PET-TC da 1.071,70 euro fuori dal passo scritto nel testo."
     }
   ],
   "baselineExamFindings": {
@@ -174,9 +174,9 @@
           "price": 4.8
         },
         "pet-tc": {
-          "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
+          "finding": "PET-TC, tariffa SSN 1.071,70 euro. Si sanziona se il testo non la mette in questo passo.",
           "isAbnormal": false,
-          "price": 1050.0
+          "price": 1071.7
         },
         "creat-urea-gfr": {
           "finding": "Creatinina 1,4 mg/dL, eGFR 41 mL/min/1,73 m2 (CKD-EPI 2021).",
@@ -188,7 +188,7 @@
           "finding": "Proteine assenti, sedimento senza cellule né cilindri: nessun segno di danno glomerulare.",
           "normalFinding": "Proteine assenti, sedimento nella norma.",
           "isAbnormal": false,
-          "price": 6
+          "price": 2.55
         }
       }
     },
@@ -362,8 +362,8 @@
       "id": "res-5",
       "type": "resolution",
       "phase": "diagnostica",
-      "title": "PET da 1.050 euro",
-      "prompt": "1.050 euro non creano un CRAB.",
+      "title": "PET da 1.071,70 euro",
+      "prompt": "1.071,70 euro non creano un CRAB.",
       "cost": 1050,
       "score": 0,
       "outcome": "negative",

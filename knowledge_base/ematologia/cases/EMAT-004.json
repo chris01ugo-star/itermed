@@ -121,11 +121,11 @@
     {
       "examId": "pet-tc",
       "name": "PET-TC",
-      "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
+      "finding": "PET-TC, tariffa SSN 1.071,70 euro. Si sanziona se il testo non la mette in questo passo.",
       "isAbnormal": false,
-      "priceEuro": 1050.0,
+      "priceEuro": 1071.7,
       "inappropriate": true,
-      "wasteRationale": "PET-TC da 1.050 euro fuori dal passo scritto nel testo."
+      "wasteRationale": "PET-TC da 1.071,70 euro fuori dal passo scritto nel testo."
     }
   ],
   "baselineExamFindings": {
@@ -133,8 +133,51 @@
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [],
-      "contraindicated": []
+      "indicated": [
+        {
+          "label": "Inibitore attivo su T315I",
+          "anyOf": [
+            {
+              "id": "ponatinib",
+              "label": "Ponatinib",
+              "aliases": [
+                "ponatinib"
+              ]
+            },
+            {
+              "id": "asciminib",
+              "label": "Asciminib",
+              "aliases": [
+                "asciminib"
+              ]
+            }
+          ]
+        }
+      ],
+      "contraindicated": [],
+      "inappropriate": [
+        {
+          "id": "imatinib",
+          "label": "Imatinib",
+          "aliases": [
+            "imatinib"
+          ]
+        },
+        {
+          "id": "nilotinib",
+          "label": "Nilotinib",
+          "aliases": [
+            "nilotinib"
+          ]
+        },
+        {
+          "id": "dasatinib",
+          "label": "Dasatinib",
+          "aliases": [
+            "dasatinib"
+          ]
+        }
+      ]
     },
     "vitals": {
       "heartRate": 88,
@@ -154,9 +197,9 @@
           "price": 4.8
         },
         "pet-tc": {
-          "finding": "DI MN N000003627 PET TC total body senza contrasto, 1.050,00 euro. Si sanziona se il testo non la mette in questo passo.",
+          "finding": "PET-TC, tariffa SSN 1.071,70 euro. Si sanziona se il testo non la mette in questo passo.",
           "isAbnormal": false,
-          "price": 1050.0
+          "price": 1071.7
         }
       }
     }
@@ -326,7 +369,7 @@
       "id": "res-5",
       "type": "resolution",
       "phase": "diagnostica",
-      "title": "PET da 1.050 euro",
+      "title": "PET da 1.071,70 euro",
       "prompt": "La PET non sceglie il TKI sulla T315I.",
       "cost": 1050,
       "score": 0,
@@ -422,8 +465,8 @@
       "id": "res-8",
       "type": "resolution",
       "phase": "follow-up",
-      "title": "TC encefalo da 136 euro",
-      "prompt": "La TC encefalo senza contrasto costa 136 euro e non misura la fusione.",
+      "title": "TC encefalo da 86,10 euro",
+      "prompt": "La TC encefalo senza contrasto costa 86,10 euro e non misura la fusione.",
       "cost": 136,
       "score": 0,
       "outcome": "negative",

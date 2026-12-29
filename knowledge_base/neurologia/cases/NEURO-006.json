@@ -212,6 +212,14 @@
           "aliases": [
             "enoxaparina sodica"
           ]
+        },
+        {
+          "id": "warfarin",
+          "label": "Warfarin",
+          "aliases": [
+            "warfarin"
+          ],
+          "critical": true
         }
       ]
     },

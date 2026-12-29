@@ -119,16 +119,16 @@
     {
       "examId": "assetto-lipidico",
       "name": "Assetto lipidico",
-      "finding": "Colesterolo totale 228 mg/dL, HDL 38 mg/dL, trigliceridi 186 mg/dL.",
+      "finding": "Colesterolo totale 228 mg/dL, HDL 38 mg/dL, LDL 153 mg/dL, trigliceridi 186 mg/dL.",
       "isAbnormal": true,
-      "priceEuro": 2.0
+      "priceEuro": 5.85
     },
     {
       "examId": "ecg",
       "name": "Elettrocardiogramma",
       "finding": "QTc 414 ms. Nessun allungamento.",
       "isAbnormal": false,
-      "priceEuro": 12.5
+      "priceEuro": 11.6
     }
   ],
   "inappropriateExams": [
@@ -143,7 +143,7 @@
     }
   ],
   "baselineExamFindings": {
-    "examBudgetEuro": 130,
+    "examBudgetEuro": 120,
     "allergies": [
       "nessuna"
     ],
@@ -178,16 +178,16 @@
           "price": 2.0
         },
         "assetto-lipidico": {
-          "finding": "Colesterolo totale 228 mg/dL, HDL 38 mg/dL, trigliceridi 186 mg/dL.",
-          "normalFinding": "Colesterolo totale sotto 200 mg/dL, HDL sopra 40 mg/dL, trigliceridi sotto 150 mg/dL.",
+          "finding": "Colesterolo totale 228 mg/dL, HDL 38 mg/dL, LDL 153 mg/dL, trigliceridi 186 mg/dL.",
+          "normalFinding": "Colesterolo totale sotto 200 mg/dL, HDL sopra 40 mg/dL, LDL sotto 130 mg/dL, trigliceridi sotto 150 mg/dL.",
           "isAbnormal": true,
-          "price": 2.0
+          "price": 5.85
         },
         "ecg": {
           "finding": "QTc 414 ms. Nessun allungamento.",
           "normalFinding": "ECG con QTc sotto 440 ms e senza segni di sovraccarico destro.",
           "isAbnormal": false,
-          "price": 12.5
+          "price": 11.6
         },
         "pet-tc": {
           "finding": "PET-TC non sostituisce peso, glicemia e lipidi.",

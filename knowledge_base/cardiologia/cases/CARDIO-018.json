@@ -61,6 +61,14 @@
           "aliases": [
             "amiodarone"
           ]
+        },
+        {
+          "id": "labetalolo",
+          "label": "Labetalolo",
+          "aliases": [
+            "labetalolo"
+          ],
+          "critical": true
         }
       ]
     },
@@ -90,7 +98,7 @@
           "finding": "Troponina hs 10 ng/L (URL <14): nessun danno miocardico acuto.",
           "normalFinding": "< 14 ng/L",
           "isAbnormal": false,
-          "price": 8
+          "price": 8.15
         },
         "ecocardio": {
           "finding": "Eco TT: FE 56%, camere non dilatate, valvole senza stenosi critica, nessun versamento.",
@@ -316,7 +324,7 @@
       "name": "Troponina (alta sensibilità)",
       "finding": "Troponina hs 10 ng/L (URL <14): nessun danno miocardico acuto.",
       "isAbnormal": false,
-      "priceEuro": 8
+      "priceEuro": 8.15
     },
     {
       "examId": "ecocardio",
