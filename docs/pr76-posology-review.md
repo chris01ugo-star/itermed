@@ -116,7 +116,10 @@ nulla; ceftriaxone 20 g scatta. Su un intervallo vero (per esempio prednisone 40
 REUMA-005) la penalità di metà credito continua a valere.
 
 `Soglia` è la dose singola oltre la quale scatta la red flag; «3× max» è il valore di default.
-`Max/die` è il vincolo sulla dose giornaliera totale, quando il caso lo pone. Per il metotrexato
+`Max/die` è il vincolo sulla dose giornaliera totale, quando il caso lo pone. Sette soglie sono
+state validate e non seguono il default: tiamina 500 mg per dose e 1.500 mg al giorno, lorazepam
+4 mg per dose e 8 mg al giorno, naloxone 10 mg, desametasone 16 mg per dose e 40 mg al giorno,
+eparina 150 UI/kg, amikacina 30 mg/kg, gentamicina 10 mg/kg. Per il metotrexato
 di REUMA-012 il massimo giornaliero è 1,5 mg, cioè i 10 mg settimanali ripartiti: è così che il
 motore intercetta la somministrazione quotidiana della dose settimanale.
 
@@ -131,7 +134,7 @@ motore intercetta la somministrazione quotidiana della dose settimanale.
 | EMERG-001 | Prednisone | 40-50 mg | 3× max | — | 1/die | os | EMERG-001, riquadro ERC asma: prednisone 40-50 mg per os |
 | EMERG-001 | Salbutamolo | 5 mg ◆ | 10 mg | — | — | inal | EMERG-001, riquadro ERC asma: salbutamolo 5 mg nebulizzato con ossigeno |
 | EMERG-002 | Paracetamolo | 500-1000 mg | 3× max | 4000 mg | 1/die o 2/die o 3/die o 4/die | — | EMERG-002, EAU colica renale: paracetamolo 1 g endovena con NRS sopra 3 |
-| EMERG-009 | Eparina sodica | 80 UI/kg ◆ | 3× max | — | — | ev | EMERG-009, ESC embolia polmonare: eparina 80 UI/kg EV in bolo durante la diagnosi |
+| EMERG-009 | Eparina sodica | 80 UI/kg ◆ | 150 UI/kg | — | — | ev | EMERG-009, ESC embolia polmonare: eparina 80 UI/kg EV in bolo durante la diagnosi |
 | EMERG-011 | Idrocortisone | 100 mg ◆ | 200 mg | — | — | ev | EMERG-011, asma grave: idrocortisone 100 mg EV |
 | EMERG-011 | Ipratropio bromuro | 0,5 mg ◆ | 1 mg | — | — | inal | EMERG-011, asma grave: ipratropio 0,5 mg nebulizzato |
 | EMERG-011 | Prednisone | 40-50 mg | 3× max | — | 1/die | os | EMERG-011, asma grave: prednisone 40-50 mg per os |
@@ -141,22 +144,22 @@ motore intercetta la somministrazione quotidiana della dose settimanale.
 | EMERG-015 | Calcio gluconato | 10-30 mL | 30 mL | — | — | ev | EMERG-015, ERC iperkaliemia: calcio endovena per la stabilizzazione di membrana |
 | EMERG-015 | Insulina umana regolare | 10 UI ◆ | 20 UI | — | — | ev | EMERG-015, ERC iperkaliemia: insulina 10 unità con 25 g di glucosio |
 | EMERG-016 | Lorazepam | 0,05-0,1 mg/kg | 3× max | — | — | ev | EMERG-016, stato epilettico: lorazepam 0,05-0,1 mg/kg EV, ripetibile dopo almeno 10 minuti |
-| EMERG-016 | Tiamina | 100 mg ◆ | 300 mg | — | — | im/ev | EMERG-016, sospetto alcolismo cronico: tiamina 100 mg IM prima del glucosio |
+| EMERG-016 | Tiamina | 100 mg ◆ | 500 mg | 1.500 mg | — | im/ev | EMERG-016, sospetto alcolismo cronico: tiamina 100 mg IM prima del glucosio |
 | EMERG-020 | Adrenalina | 1 mg ◆ | 1 mg | — | — | ev | EMERG-020, ERC ALS: adrenalina 1 mg EV/IO nel ritmo non defibrillabile, poi ogni 3-5 minuti |
 | EMERG-022 | Adrenalina | 1 mg ◆ | 1 mg | — | — | ev | EMERG-022, ERC ALS: adrenalina 1 mg EV dopo il terzo shock, poi ogni 3-5 minuti |
 | EMERG-022 | Amiodarone | 300 mg ◆ | 300 mg | — | — | ev | EMERG-022, ERC ALS: amiodarone 300 mg dopo tre shock, 150 mg dopo cinque |
 | EMERG-023 | Adrenalina | 1 mg ◆ | 1 mg | — | — | ev | EMERG-023, ERC ipotermia: adrenalina 1 mg EV con intervalli di 6-10 minuti sopra 30 °C |
-| EMERG-024 | Naloxone | 0,4-2 mg | 2 mg | — | — | ev/im | EMERG-024, ERC avvelenamenti: naloxone 0,4-2 mg, ripetibile ogni 2-3 minuti |
+| EMERG-024 | Naloxone | 0,4-2 mg | 10 mg | — | — | ev/im | EMERG-024, ERC avvelenamenti: naloxone 0,4-2 mg, ripetibile ogni 2-3 minuti |
 | GERIA-011 | Colecalciferolo | 25000 UI ◆ | 50000 UI | — | — | os | GERIA-011, Nota 96 scenario A: colecalciferolo 25.000 UI nello schema prudente, senza bolo elevato |
 | INF-001 | Nitrofurantoina | 50-100 mg | 3× max | — | 4/die | os | INF-001, cistite non complicata: nitrofurantoina 50-100 mg quattro volte al giorno per 3-5 giorni |
 | INF-008 | Ceftriaxone | 2000 mg ◆ | 3× max | — | 1/die | ev | INF-008, pielonefrite senza anomalie: ceftriaxone 2 g ogni 24 ore |
-| INF-009 | Amikacina | 15 mg/kg ◆ | 3× max | — | 1/die | ev | INF-009, pielonefrite con fattore MDR: amikacina 15 mg/kg ogni 24 ore |
+| INF-009 | Amikacina | 15 mg/kg ◆ | 30 mg/kg | — | 1/die | ev | INF-009, pielonefrite con fattore MDR: amikacina 15 mg/kg ogni 24 ore |
 | INF-009 | Piperacillina/Tazobactam | 4500 mg ◆ | 3× max | — | 4/die | ev | INF-009, pielonefrite con fattore MDR: piperacillina/tazobactam 4,5 g ogni 6 ore |
 | INF-011 | Ceftriaxone | 2000 mg ◆ | 3× max | — | 1/die o 2/die | ev | INF-011, shock settico da meningococco: ceftriaxone 2 g EV entro un'ora |
 | INF-012 | Ceftriaxone | 2000 mg ◆ | 3× max | — | 2/die | ev | INF-012, meningite batterica: ceftriaxone 2 g EV ogni 12 ore |
-| INF-012 | Desametasone | 10 mg ◆ | 10 mg | — | 4/die | ev | INF-012, meningite batterica: desametasone 10 mg EV prima o insieme alla prima dose di antibiotico |
-| INF-016 | Amikacina | 15 mg/kg ◆ | 3× max | — | — | ev/im | INF-016, IVU da Pseudomonas DTR: amikacina 15 mg/kg in dose singola |
-| INF-016 | Gentamicina | 5 mg/kg ◆ | 3× max | — | — | ev/im | INF-016, IVU da Pseudomonas DTR: gentamicina 5 mg/kg in dose singola |
+| INF-012 | Desametasone | 10 mg ◆ | 16 mg | 40 mg | 4/die | ev | INF-012, meningite batterica: desametasone 10 mg EV prima o insieme alla prima dose di antibiotico |
+| INF-016 | Amikacina | 15 mg/kg ◆ | 30 mg/kg | — | — | ev/im | INF-016, IVU da Pseudomonas DTR: amikacina 15 mg/kg in dose singola |
+| INF-016 | Gentamicina | 5 mg/kg ◆ | 10 mg/kg | — | — | ev/im | INF-016, IVU da Pseudomonas DTR: gentamicina 5 mg/kg in dose singola |
 | INF-017 | Amoxicillina | 1000 mg ◆ | 3× max | — | 3/die | os | INF-017, CAP ambulatoriale: amoxicillina 1 g ogni 8 ore per 5-7 giorni |
 | INF-017 | Claritromicina | 500 mg ◆ | 3× max | — | 2/die | os | INF-017, CAP ambulatoriale: claritromicina 500 mg ogni 12 ore |
 | INF-018 | Ampicillina/Sulbactam | 3000 mg ◆ | 3× max | — | 4/die | ev | INF-018, CAP ospedalizzata: ampicillina/sulbactam 3 g ogni 6 ore per 7 giorni |
@@ -190,8 +193,8 @@ motore intercetta la somministrazione quotidiana della dose settimanale.
 | PNEUMO-001 | Salbutamolo | 2,5-5 mg | 10 mg | — | — | inal | PNEUMO-001, GOLD: broncodilatatore a breve durata d'azione, non teofillina |
 | PNEUMO-006 | Prednisone | 40-50 mg | 3× max | — | 1/die | os | PNEUMO-006, GINA riacutizzazione moderata: prednisolone 40-50 mg al mattino per 5-7 giorni |
 | PNEUMO-024 | Prednisone | 20 mg ◆ | 3× max | — | 1/die | os | PNEUMO-024, sarcoidosi: tabella di dosaggio, inizio 20 mg una volta al giorno |
-| PSIC-020 | Lorazepam | 2 mg ◆ | 4 mg | — | — | ev | PSIC-020, catatonia: lorazepam 2 mg EV come test nell'adulto senza rischio respiratorio |
-| PSIC-021 | Lorazepam | 2 mg ◆ | 4 mg | — | 3/die o 4/die | ev | PSIC-021, catatonia con risposta parziale: seconda dose di 2 mg EV, poi almeno tre somministrazioni al giorno |
+| PSIC-020 | Lorazepam | 2 mg ◆ | 4 mg | 8 mg | — | ev | PSIC-020, catatonia: lorazepam 2 mg EV come test nell'adulto senza rischio respiratorio |
+| PSIC-021 | Lorazepam | 2 mg ◆ | 4 mg | 8 mg | 3/die o 4/die | ev | PSIC-021, catatonia con risposta parziale: seconda dose di 2 mg EV, poi almeno tre somministrazioni al giorno |
 | REUMA-001 | Metotrexato | 7,5-25 mg | 3× max | 3,6 mg | settimanale | os/sc | REUMA-001, artrite reumatoide all'esordio: metotrexato settimanale con acido folico |
 | REUMA-004 | Idrossiclorochina | 200-400 mg | 3× max | 400 mg | 1/die o 2/die | os | REUMA-004, LES: idrossiclorochina 200 mg |
 | REUMA-005 | Prednisone | 40-60 mg | 3× max | — | 1/die | os | REUMA-005, arterite a cellule giganti: prednisone 40-60 mg al giorno subito, senza attendere il referto |

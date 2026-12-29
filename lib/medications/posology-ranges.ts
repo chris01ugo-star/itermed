@@ -94,7 +94,9 @@ const CASE_RANGES: Readonly<Record<string, DrugRanges>> = {
       unit: "mg",
       min: 0.4,
       max: 2,
-      maxSafe: 2,
+      // Soglia validata: nell'overdose da oppioidi la dose cumulativa arriva a 10 mg prima di
+      // mettere in dubbio la diagnosi, quindi la red flag scatta solo oltre quel valore.
+      maxSafe: 10,
       routes: ["ev", "im"],
       source: "EMERG-024, ERC avvelenamenti: naloxone 0,4-2 mg, ripetibile ogni 2-3 minuti",
       rationale:
@@ -149,7 +151,10 @@ const CASE_RANGES: Readonly<Record<string, DrugRanges>> = {
       unit: "mg",
       min: 100,
       max: 100,
-      maxSafe: 300,
+      // Soglia validata: i protocolli per l'encefalopatia di Wernicke arrivano a 500 mg per dose,
+      // tre volte al giorno, quindi sotto questi valori la red flag sarebbe un falso positivo.
+      maxSafe: 500,
+      dailyMaxSafe: 1500,
       routes: ["im", "ev"],
       source: "EMERG-016, sospetto alcolismo cronico: tiamina 100 mg IM prima del glucosio",
     },
@@ -243,6 +248,9 @@ const CASE_RANGES: Readonly<Record<string, DrugRanges>> = {
       unit: "ui",
       min: 80,
       max: 80,
+      // Soglia validata: oltre 150 UI/kg il bolo espone a emorragia maggiore, molto prima
+      // del triplo della dose indicata.
+      maxSafe: 150,
       perKg: true,
       routes: ["ev"],
       modes: ["single"],
@@ -359,6 +367,8 @@ const CASE_RANGES: Readonly<Record<string, DrugRanges>> = {
       unit: "mg",
       min: 15,
       max: 15,
+      // Soglia validata: oltre 30 mg/kg la nefro e l'ototossicità diventano attese.
+      maxSafe: 30,
       perKg: true,
       perDay: [1],
       routes: ["ev"],
@@ -372,6 +382,8 @@ const CASE_RANGES: Readonly<Record<string, DrugRanges>> = {
       unit: "mg",
       min: 15,
       max: 15,
+      // Soglia validata: oltre 30 mg/kg la nefro e l'ototossicità diventano attese.
+      maxSafe: 30,
       perKg: true,
       routes: ["ev", "im"],
       modes: ["single"],
@@ -381,6 +393,8 @@ const CASE_RANGES: Readonly<Record<string, DrugRanges>> = {
       unit: "mg",
       min: 5,
       max: 5,
+      // Soglia validata: oltre 10 mg/kg la nefro e l'ototossicità diventano attese.
+      maxSafe: 10,
       perKg: true,
       routes: ["ev", "im"],
       modes: ["single"],
@@ -405,7 +419,10 @@ const CASE_RANGES: Readonly<Record<string, DrugRanges>> = {
       unit: "mg",
       min: 10,
       max: 10,
-      maxSafe: 10,
+      // Soglia validata: 0,15 mg/kg supera i 10 mg oltre i 67 kg, quindi la red flag
+      // scatta solo sopra i 16 mg per dose e i 40 mg al giorno.
+      maxSafe: 16,
+      dailyMaxSafe: 40,
       perDay: [4],
       routes: ["ev"],
       source: "INF-012, meningite batterica: desametasone 10 mg EV prima o insieme alla prima dose di antibiotico",
@@ -615,7 +632,9 @@ const CASE_RANGES: Readonly<Record<string, DrugRanges>> = {
       unit: "mg",
       min: 2,
       max: 2,
+      // Soglia validata: il lorazepam test della catatonia sale a 4 mg per dose e 8 mg al giorno.
       maxSafe: 4,
+      dailyMaxSafe: 8,
       routes: ["ev"],
       source: "PSIC-020, catatonia: lorazepam 2 mg EV come test nell'adulto senza rischio respiratorio",
       rationale: "1 mg è la dose del bambino, dell'anziano o del paziente a rischio respiratorio: in questo adulto sottostima il test e lascia la catatonia non trattata.",
@@ -627,7 +646,9 @@ const CASE_RANGES: Readonly<Record<string, DrugRanges>> = {
       unit: "mg",
       min: 2,
       max: 2,
+      // Soglia validata: fino a 4 mg per dose e 8 mg al giorno nel mantenimento.
       maxSafe: 4,
+      dailyMaxSafe: 8,
       routes: ["ev"],
       perDay: [3, 4],
       source: "PSIC-021, catatonia con risposta parziale: seconda dose di 2 mg EV, poi almeno tre somministrazioni al giorno",
