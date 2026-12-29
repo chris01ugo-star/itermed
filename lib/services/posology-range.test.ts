@@ -252,6 +252,125 @@ describe("valutazione sull'intervallo clinico", () => {
     assert.equal(real.credit, 0.5);
   });
 
+  it("segnala come pericolose le modalità di somministrazione vietate", () => {
+    // Potassio: la dose non è fissata, ma il bolo è letale a qualunque dose.
+    const kcl: PosologyRangeSpec = {
+      unit: "meq",
+      routes: ["ev"],
+      modes: ["continuous"],
+      dangerousBolus: true,
+      dangerousUndiluted: true,
+      source: "INTMED-017, regola di sicurezza",
+    };
+    const bolus = evaluatePosologyRange("20 mEq EV in bolo", kcl);
+    assert.equal(bolus.status, "dangerous");
+    assert.equal(bolus.credit, 0);
+    assert.equal(bolus.redFlag, true);
+    assert.match(bolus.feedback, /bolo/i);
+    // In infusione diluita la stessa dose non è un errore, e la dose non viene giudicata.
+    const infusion = evaluatePosologyRange("20 mEq EV in infusione continua", kcl);
+    assert.equal(infusion.status, "accepted");
+    assert.equal(infusion.credit, 1);
+    assert.equal(infusion.redFlag, false);
+    // Non diluito: pericoloso anche senza la parola bolo.
+    assert.equal(evaluatePosologyRange("20 mEq EV non diluito", kcl).redFlag, true);
+    // Vasopressore: la dose singola al posto dell'infusione continua è il bolo.
+    const nora: PosologyRangeSpec = {
+      unit: "mg",
+      routes: ["ev"],
+      modes: ["continuous"],
+      dangerousBolus: true,
+      dangerousUndiluted: true,
+      source: "INF-019, regola di sicurezza",
+    };
+    assert.equal(evaluatePosologyRange("1 mg EV in dose singola", nora).redFlag, true);
+    assert.equal(evaluatePosologyRange("0,1 mcg/kg/min EV in infusione continua", nora).redFlag, false);
+  });
+
+  it("segnala la via letale e la frequenza che trasforma uno schema settimanale", () => {
+    const vincristina: PosologyRangeSpec = {
+      unit: "mg",
+      routes: ["ev"],
+      dangerousRoutes: ["intratecale"],
+      source: "EMAT-013, regola di sicurezza",
+    };
+    const intrathecal = evaluatePosologyRange("2 mg per via intratecale", vincristina);
+    assert.equal(intrathecal.status, "dangerous");
+    assert.equal(intrathecal.redFlag, true);
+    assert.match(intrathecal.feedback, /intratecale/i);
+    assert.equal(evaluatePosologyRange("2 mg EV", vincristina).redFlag, false);
+
+    // Vancomicina nel Clostridioides difficile: la via endovenosa non raggiunge il colon.
+    const vancoOs: PosologyRangeSpec = {
+      unit: "mg",
+      routes: ["os"],
+      dangerousRoutes: ["ev"],
+      source: "INF-022, regola di sicurezza",
+    };
+    assert.equal(evaluatePosologyRange("125 mg EV ogni 6 ore", vancoOs).redFlag, true);
+    assert.equal(evaluatePosologyRange("125 mg per os ogni 6 ore", vancoOs).redFlag, false);
+
+    // Metotrexato: lo schema giornaliero al posto di quello settimanale.
+    const mtx: PosologyRangeSpec = {
+      unit: "mg",
+      routes: ["os", "sc"],
+      dangerousPerDayFrom: 1,
+      source: "REUMA-008, regola di sicurezza",
+    };
+    const daily = evaluatePosologyRange("10 mg per os al giorno", mtx);
+    assert.equal(daily.redFlag, true);
+    assert.match(daily.feedback, /settimanale/i);
+    assert.equal(evaluatePosologyRange("10 mg per os a settimana", mtx).redFlag, false);
+  });
+
+  it("legge le dosi per superficie corporea sulla banda dell'adulto", () => {
+    const spec = range({ unit: "mg", min: 100, max: 100, perBsa: true, routes: ["ev"] });
+    // Dose scritta nella stessa base: confronto diretto.
+    assert.equal(evaluatePosologyRange("100 mg/m2 EV", spec).status, "accepted");
+    // Dose assoluta: accettata su una superficie di 1,6-2 m².
+    assert.equal(evaluatePosologyRange("180 mg EV", spec).status, "accepted");
+    // Fuori banda, ma sotto la soglia: scostamento senza red flag.
+    assert.equal(evaluatePosologyRange("400 mg EV", spec).redFlag, false);
+    // Errore di dieci volte: red flag.
+    assert.equal(evaluatePosologyRange("2000 mg EV", spec).redFlag, true);
+    // Peso e superficie corporea non si convertono l'uno nell'altra.
+    assert.equal(evaluatePosologyRange("3 mg/kg EV", spec).status, "unreadable");
+  });
+
+  it("accetta lo schema di carico e quello di mantenimento senza penalizzarne la scelta", () => {
+    const amiodarone: PosologyRangeSpec = {
+      unit: "mg",
+      min: 300,
+      max: 300,
+      routes: ["ev"],
+      modes: ["single"],
+      source: "CARDIO-008, carico",
+      alternatives: [
+        {
+          unit: "mg",
+          min: 200,
+          max: 200,
+          perDay: [1],
+          routes: ["os"],
+          source: "CARDIO-008, mantenimento",
+        },
+      ],
+    };
+    assert.equal(evaluatePosologyRange("300 mg EV in bolo", amiodarone).credit, 1);
+    assert.equal(evaluatePosologyRange("200 mg per os al giorno", amiodarone).credit, 1);
+    // L'intervallo atteso mostra entrambi gli schemi.
+    assert.match(evaluatePosologyRange("200 mg per os al giorno", amiodarone).expected, /oppure/);
+    // Una dose fuori da entrambi resta un errore, e il fattore dieci resta una red flag.
+    assert.equal(evaluatePosologyRange("3 g EV", amiodarone).redFlag, true);
+    // Una regola di sicurezza non si aggira scegliendo l'altro schema.
+    const withSafety: PosologyRangeSpec = {
+      ...amiodarone,
+      dangerousRoutes: ["intratecale"],
+      alternatives: [{ ...amiodarone.alternatives![0]!, dangerousRoutes: ["intratecale"] }],
+    };
+    assert.equal(evaluatePosologyRange("200 mg per via intratecale", withSafety).redFlag, true);
+  });
+
   it("riporta il nome del farmaco e la nota del caso nel riscontro", () => {
     const verdict = evaluatePosologyRange("10 mg", range({ min: 1, max: 2, rationale: "La dose è per chilo." }), {
       drugLabel: "Prednisone",

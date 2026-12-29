@@ -89,8 +89,8 @@ function indicatedDrugs(item: ClinicalCase, formulary: readonly FormularyDrug[])
  * che resta non giudicata.
  */
 function optimalPosology(options: readonly TherapyDrugSpec[]): string {
-  const range = options.map((option) => option.doseRange).find((item) => item != null);
-  if (range) {
+  const range = options.map((option) => option.doseRange).find((item) => item?.min != null && item.max != null);
+  if (range?.min != null && range.max != null) {
     const dose = (range.min + range.max) / 2;
     const value = Number.isInteger(dose) ? String(dose) : dose.toFixed(3).replace(/0+$/, "").replace(/\.$/, "");
     const unit = unitLabel(range.unit);

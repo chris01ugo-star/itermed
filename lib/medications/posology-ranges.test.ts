@@ -25,6 +25,21 @@ describe("catalogo degli intervalli posologici", () => {
   it("dichiara intervalli coerenti: minimo positivo, massimo non inferiore, soglia di sicurezza sopra il massimo", () => {
     for (const { caseId, drug, range } of posologyRangeRows()) {
       const where = `${caseId}/${drug}`;
+      // Una riga di sola sicurezza non fissa la dose: detta via, bolo o frequenza vietati.
+      if (range.min == null || range.max == null) {
+        assert.equal(range.min, undefined, `${where}: riga di sola sicurezza senza minimo`);
+        assert.equal(range.max, undefined, `${where}: riga di sola sicurezza senza massimo`);
+        assert.ok(
+          range.dangerousRoutes?.length ||
+            range.dangerousBolus ||
+            range.dangerousUndiluted ||
+            range.dangerousPerDayFrom != null,
+          `${where}: una riga senza dose deve dichiarare almeno una regola di sicurezza`,
+        );
+        assert.ok(range.source.trim().length > 10, `${where}: fonte`);
+        assert.ok(range.source.includes(caseId), `${where}: la fonte cita il caso`);
+        continue;
+      }
       assert.ok(range.min > 0, `${where}: minimo`);
       assert.ok(range.max >= range.min, `${where}: massimo`);
       if (range.maxSafe != null) assert.ok(range.maxSafe >= range.max, `${where}: soglia di sicurezza`);
@@ -36,16 +51,18 @@ describe("catalogo degli intervalli posologici", () => {
     }
   });
 
-  it("aggancia ogni riga a un farmaco indicato del caso", () => {
+  it("aggancia ogni riga a un farmaco atteso o facoltativo del caso", () => {
     for (const { caseId, drug } of posologyRangeRows()) {
       const item = byId(caseId);
       assert.ok(item, `${caseId}: caso assente dal registro`);
       const matrix = resolveTherapyMatrix(item.baselineExamFindings);
       assert.ok(matrix, `${caseId}: matrice terapeutica assente`);
-      const option = matrix.indicated
-        .flatMap((slot) => slot.options)
-        .find((item) => item.label.toLowerCase() === drug.toLowerCase());
-      assert.ok(option, `${caseId}: ${drug} non è una voce indicata del caso`);
+      // Le righe di sola sicurezza valgono anche sui farmaci facoltativi: il potassio in
+      // bolo resta pericoloso anche dove il caso non lo attende.
+      const option = [...matrix.indicated.flatMap((slot) => slot.options), ...matrix.optional].find(
+        (entry) => entry.label.toLowerCase() === drug.toLowerCase(),
+      );
+      assert.ok(option, `${caseId}: ${drug} non è una voce attesa né facoltativa del caso`);
       assert.ok(option.doseRange, `${caseId}: ${drug} senza intervallo applicato`);
     }
   });
@@ -87,6 +104,7 @@ describe("catalogo degli intervalli posologici", () => {
 
   it("riconosce il sovradosaggio di dieci volte su ogni intervallo del catalogo", () => {
     for (const { caseId, drug, range } of posologyRangeRows()) {
+      if (range.max == null) continue;
       const tenfold = `${range.max * 10} ${range.unit === "ui" ? "UI" : range.unit}${range.perKg ? "/kg" : ""}`;
       const verdict = evaluatePosologyRange(tenfold, range, { route: range.routes?.[0] ?? null });
       assert.equal(verdict.redFlag, true, `${caseId}/${drug}: ${tenfold} dovrebbe essere una red flag`);
