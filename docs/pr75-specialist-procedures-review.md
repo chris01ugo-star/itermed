@@ -51,7 +51,7 @@ CPAP / NIV, cardioversione, pacing, decompressione toracica, pericardiocentesi, 
 |---|---|---|
 | Numero | 26 | **25**, non 10 |
 | Difficoltà | 26 difficili | 5 facili, 10 medi, 10 difficili |
-| Formato | Chat, esami, albero decisionale | Banco LIS: ispezione, disposizione per analita, reflex, telefonata con read-back; immagini in 7 casi |
+| Formato | Chat, esami, albero decisionale | Banco LIS: ispezione, disposizione per analita, reflex, telefonata con read-back; immagini in 8 casi |
 | Fonti | Citazioni da documenti della knowledge base | Una sola citazione generica SIBioC, uguale in tutti |
 | Revisione PR 73 e 74 | Sì | No |
 | Audit su 327 casi | Compresi | Esclusi: hanno solo i test del banco |
