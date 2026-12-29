@@ -44,6 +44,18 @@
               ]
             }
           ]
+        },
+        {
+          "label": "Antidiabetico di prima linea",
+          "anyOf": [
+            {
+              "id": "metformina",
+              "label": "Metformina",
+              "aliases": [
+                "metformina"
+              ]
+            }
+          ]
         }
       ],
       "contraindicated": []
@@ -93,6 +105,12 @@
           "normalFinding": "Albero coronarico indenne",
           "isAbnormal": false,
           "price": 1800
+        },
+        "creat-urea-gfr": {
+          "finding": "Creatinina 0,9 mg/dL, GFR 98 ml/min: nessun limite renale alla metformina.",
+          "normalFinding": "Creatinina 0,6-1,2 mg/dL, GFR oltre 90 ml/min.",
+          "isAbnormal": false,
+          "price": 4.5
         }
       }
     },
@@ -129,9 +147,12 @@
     "coronarografia": {
       "finding": "Coronarografia: non indicata per sola claudicatio senza angina o SCA.",
       "isAbnormal": false
-    }
+    },
+    "acceptableExams": [
+      "creat-urea-gfr"
+    ]
   },
-  "correctSolution": "Claudicatio: ecocolordoppler arterioso, lipidi, glicemia, glicata, esercizio. Non angiografia come primo esame. Rivascolarizzazione solo dopo informazione, se indicata.",
+  "correctSolution": "Claudicatio: ecocolordoppler arterioso, lipidi, glicemia, glicata, esercizio. Non angiografia come primo esame. Rivascolarizzazione solo dopo informazione, se indicata. Diabete di nuovo riscontro (HbA1c 58 mmol/mol): stile di vita e metformina, dopo aver controllato la funzione renale. Antiaggregante e statina.",
   "patientPrompt": "Da qualche mese avverto un dolore ai polpacci quando cammino, che mi costringe a fermarmi. Questo dolore si allevia dopo pochi minuti di riposo. Ho notato che la distanza che riesco a percorrere prima che il dolore si manifesti è diminuita. Sono preoccupato per la mia condizione e vorrei sapere cosa posso fare per migliorare.",
   "id": "CARDIO-025",
   "code": "CARDIO-025",
@@ -158,7 +179,8 @@
     "coronarografia": 25,
     "assetto-lipidico": 60,
     "glicemia": 15,
-    "hba1c": 90
+    "hba1c": 90,
+    "creat-urea-gfr": 30
   },
   "anamnesisQuestions": [
     {

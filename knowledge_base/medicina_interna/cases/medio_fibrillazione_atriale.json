@@ -246,6 +246,13 @@
           "aliases": [
             "warfarin"
           ]
+        },
+        {
+          "id": "metformina",
+          "label": "Metformina",
+          "aliases": [
+            "metformina"
+          ]
         }
       ],
       "inappropriate": [

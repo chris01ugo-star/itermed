@@ -429,3 +429,56 @@ it("LABO-026: i parametri vitali sono coerenti con l'anemia grave e con l'ECG", 
   assert.match(baseline.advancedExams.values.ecg!.finding, new RegExp(`${baseline.vitals.heartRate}/min`));
   assert.match(item.pastMedicalHistory ?? "", new RegExp(`${baseline.vitals.heartRate} battiti`));
 });
+
+it("EMERG-005: le immunoglobuline antitetaniche non sono attese e darle contro il rifiuto costa punti", async () => {
+  const wound = cases.find((item) => item.id === "EMERG-005");
+  assert.ok(wound);
+  const best = optimalConduct(wound, formulary);
+  assert.deepEqual(best.drugs, []);
+  const respected = await simulateProfile(best);
+  assert.ok(respected.finalTotal >= 28);
+  const forced = await simulateProfile({
+    ...best,
+    drugs: [{ name: drugNamed("Immunoglobuline antitetaniche").commercialName, posology: "250 UI" }],
+  });
+  assert.ok(forced.finalTotal < respected.finalTotal - 1, `${forced.finalTotal} contro ${respected.finalTotal}`);
+});
+
+it("EMAT-001 ed EMAT-003: senza l'esito molecolare il nuovo inibitore è facoltativo, non atteso", () => {
+  for (const [caseId, names] of [["EMAT-001", ["Imatinib"]], ["EMAT-003", ["Dasatinib", "Nilotinib"]]] as const) {
+    const item = cases.find((entry) => entry.id === caseId);
+    assert.ok(item);
+    const verdict = (prescriptions: FormularyDrug[]) =>
+      evaluateTherapyAppropriateness({ baselineExamFindings: item.baselineExamFindings, prescriptions });
+    assert.equal(verdict([]).omitted.length, 0, caseId);
+    for (const name of names) {
+      const result = verdict([drugNamed(name)]);
+      assert.equal(result.inappropriate.length + result.contraindicated.length, 0, `${caseId}: ${name}`);
+    }
+  }
+});
+
+it("NEURO-020: in una donna di 22 anni è atteso il levetiracetam, non la carbamazepina né il valproato", () => {
+  const epilepsy = cases.find((item) => item.id === "NEURO-020");
+  assert.ok(epilepsy);
+  const verdict = (name: string) =>
+    evaluateTherapyAppropriateness({ baselineExamFindings: epilepsy.baselineExamFindings, prescriptions: [formularyRow({ label: name, dosageForms: ["compresse"] })] });
+  assert.equal(verdict("Levetiracetam").omitted.length, 0);
+  assert.equal(verdict("Carbamazepina").omitted.length, 1);
+  assert.equal(verdict("Valproato di sodio").contraindicated.length, 1);
+});
+
+it("INF-002 ed EMERG-014: divieti confermati ma non letali, alternative lecite", () => {
+  const item = (id: string) => {
+    const found = cases.find((entry) => entry.id === id);
+    assert.ok(found);
+    return authored(found).therapyMatrix!;
+  };
+  const avoided = (id: string, name: string) => item(id).contraindicated?.find((drug) => drug.label === name);
+  for (const [id, name] of [["INF-002", "Sulfametoxazolo/Trimetoprim"], ["EMERG-014", "Labetalolo"]] as const) {
+    assert.ok(avoided(id, name), id);
+    assert.ok(!avoided(id, name)?.critical, id);
+  }
+  const lawful = item("EMERG-014").indicated.flatMap((slot) => slot.anyOf.map((drug) => drug.label));
+  for (const name of ["Urapidil", "Nicardipina", "Nitroglicerina"]) assert.ok(lawful.includes(name), name);
+});

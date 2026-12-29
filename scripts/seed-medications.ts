@@ -2252,6 +2252,47 @@ const MEDICATIONS: SeedMedication[] = [
     category: "Neurologia",
     source: "Tariffa didattica di reparto, indicativa. Classe A. Antiepilettico orale.",
   },
+  // Aggiunti dopo la revisione
+  {
+    commercialName: "Metformina",
+    activeIngredient: "Metformina",
+    searchAliases: ["Glucophage"],
+    dosageForm: "compresse 1000mg",
+    price: 4,
+    billingUnit: "confezione",
+    category: "Geriatria",
+    source: "Tariffa didattica di reparto, indicativa. Classe A. Antidiabetico orale di prima linea.",
+  },
+  {
+    commercialName: "Fitomenadione",
+    activeIngredient: "Fitomenadione",
+    searchAliases: ["Vitamina K", "Vitamina K1", "Konakion"],
+    dosageForm: "fiale 10mg",
+    price: 2,
+    billingUnit: "singola_dose",
+    category: "Urgenza",
+    source: "Tariffa didattica di reparto, indicativa. Classe A. Vitamina K1, antidoto degli antagonisti della vitamina K.",
+  },
+  {
+    commercialName: "Complesso protrombinico umano",
+    activeIngredient: "Complesso protrombinico umano",
+    searchAliases: ["PCC", "Confidex", "Pronativ", "Complesso protrombinico"],
+    dosageForm: "flaconcino 500 UI",
+    price: 230,
+    billingUnit: "singola_dose",
+    category: "Urgenza",
+    source: "Tariffa didattica di reparto, indicativa. Classe H. Fattori II, VII, IX e X, antidoto in emergenza.",
+  },
+  {
+    commercialName: "Immunoglobuline antitetaniche",
+    activeIngredient: "Immunoglobuline antitetaniche",
+    searchAliases: ["Tetanus Gamma", "Tetagam", "Ig antitetaniche"],
+    dosageForm: "siringa preriempita 250 UI",
+    price: 15,
+    billingUnit: "singola_dose",
+    category: "Urgenza",
+    source: "Tariffa didattica di reparto, indicativa. Classe A. Profilassi passiva del tetano.",
+  },
 ];
 
 async function main() {

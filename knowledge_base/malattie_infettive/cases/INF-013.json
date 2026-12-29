@@ -356,7 +356,15 @@
           ]
         }
       ],
-      "contraindicated": []
+      "contraindicated": [
+        {
+          "id": "metformina",
+          "label": "Metformina",
+          "aliases": [
+            "metformina"
+          ]
+        }
+      ]
     },
     "killerRules": {
       "fatalIfOmitted": [

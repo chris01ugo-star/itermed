@@ -155,7 +155,11 @@ VALUES
   (gen_random_uuid()::text, 'Magnesio solfato', 'Magnesio solfato', ARRAY['Magnesio EV']::TEXT[], 'fiale 1g', 2, 'Urgenza', 'H', 'singola_dose', CURRENT_TIMESTAMP),
   (gen_random_uuid()::text, 'Idrocortisone', 'Idrocortisone', ARRAY['Solu-Cortef', 'Flebocortid']::TEXT[], 'flaconcino 100mg', 3, 'Urgenza', 'A', 'singola_dose', CURRENT_TIMESTAMP),
   (gen_random_uuid()::text, 'Levetiracetam', 'Levetiracetam', ARRAY['Keppra EV']::TEXT[], 'fiale 500mg', 8, 'Neurologia', 'H', 'singola_dose', CURRENT_TIMESTAMP),
-  (gen_random_uuid()::text, 'Levetiracetam', 'Levetiracetam', ARRAY['Keppra']::TEXT[], 'compresse 500mg', 20, 'Neurologia', 'A', 'confezione', CURRENT_TIMESTAMP)
+  (gen_random_uuid()::text, 'Levetiracetam', 'Levetiracetam', ARRAY['Keppra']::TEXT[], 'compresse 500mg', 20, 'Neurologia', 'A', 'confezione', CURRENT_TIMESTAMP),
+  (gen_random_uuid()::text, 'Metformina', 'Metformina', ARRAY['Glucophage']::TEXT[], 'compresse 1000mg', 4, 'Geriatria', 'A', 'confezione', CURRENT_TIMESTAMP),
+  (gen_random_uuid()::text, 'Fitomenadione', 'Fitomenadione', ARRAY['Vitamina K', 'Vitamina K1', 'Konakion']::TEXT[], 'fiale 10mg', 2, 'Urgenza', 'A', 'singola_dose', CURRENT_TIMESTAMP),
+  (gen_random_uuid()::text, 'Complesso protrombinico umano', 'Complesso protrombinico umano', ARRAY['PCC', 'Confidex', 'Pronativ', 'Complesso protrombinico']::TEXT[], 'flaconcino 500 UI', 230, 'Urgenza', 'H', 'singola_dose', CURRENT_TIMESTAMP),
+  (gen_random_uuid()::text, 'Immunoglobuline antitetaniche', 'Immunoglobuline antitetaniche', ARRAY['Tetanus Gamma', 'Tetagam', 'Ig antitetaniche']::TEXT[], 'siringa preriempita 250 UI', 15, 'Urgenza', 'A', 'singola_dose', CURRENT_TIMESTAMP)
 ON CONFLICT ("commercialName", "dosageForm") DO NOTHING;
 
 -- 3 e 4. "ExamMetadata" non nasce da una migrazione: può mancare. In quel caso l'app usa già il catalogo nel codice.
@@ -187,7 +191,7 @@ FROM (VALUES
   ('anti-tg', 'Anticorpi anti-tireoglobulina (anti-Tg)', 'Laboratorio', 'UI/mL', NULL, 115, 7.8, 7200, 'n.p.', '5-7 gg', '< 115 UI/mL'),
   ('hiv-rna', 'HIV-RNA quantitativo (carica virale)', 'Laboratorio', 'copie/mL', NULL, 20, 72, 5760, 'n.p.', '3-5 gg', '< 20 copie/mL'),
   ('breath-test-hp', 'Breath test all''urea per Helicobacter pylori', 'Laboratorio', '', NULL, NULL, 20.1, 1440, 'n.p.', '24h', 'Delta 13C < 4 per mille (negativo)'),
-  ('covid-molecolare', 'Test molecolare SARS-CoV-2', 'Laboratorio', '', NULL, NULL, 68, 1440, '4h', '24h', 'SARS-CoV-2 non rilevato'),
+  ('covid-molecolare', 'Test molecolare SARS-CoV-2', 'Laboratorio', '', NULL, NULL, 35, 1440, '4h', '24h', 'SARS-CoV-2 non rilevato'),
   ('bcr-abl', 'Trascritto BCR::ABL1 (RT-PCR quantitativa)', 'Laboratorio', '', NULL, NULL, 151.3, 10080, 'n.p.', '7 gg', 'Trascritto BCR::ABL1 non rilevato'),
   ('ras', 'RAS, BRAF e instabilità dei microsatelliti (MSI)', 'Laboratorio', '', NULL, NULL, 407.3, 14400, 'n.p.', '10 gg', 'KRAS, NRAS e BRAF non mutati; microsatelliti stabili'),
   ('braf', 'Mutazione BRAF V600', 'Laboratorio', '', NULL, NULL, 151.3, 14400, 'n.p.', '10 gg', 'BRAF V600 non mutato'),

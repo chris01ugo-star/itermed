@@ -6,52 +6,69 @@ Scheda di revisione. Contenuti clinici e prezzi proposti da un'AI, **da conferma
 
 | Voce | Prima | Dopo |
 |---|---|---|
-| Voci del prontuario | 114 | 219 (100 della lista A, più 5 per le 4 molecole citate nella richiesta) |
+| Voci del prontuario | 114 | 223 (100 della lista A, 5 per le 4 molecole citate nella richiesta, 4 aggiunte dopo la revisione) |
 | Esami nel catalogo | 141 | 165 (17 comandi singoli e 7 esami nuovi) |
-| Casi con terapia attesa e prescrivibile, su 327 | 153 | 190 |
-| Casi che passano da nessun farmaco atteso a terapia valutabile | – | **37** |
+| Casi con terapia attesa e prescrivibile, su 327 | 153 | 188 |
+| Casi che passano da nessun farmaco atteso a terapia valutabile | – | **35** |
 | Casi già valutabili con voci o alternative aggiunte | – | 39 |
 | Voto massimo raggiungibile, minimo su 327 | 28,9 | 28,9 |
 
-I 37 casi sbloccati: CARDIO-007; EMAT-001, 002, 003, 004, 006, 010, 011, 013; INF-001, 002, 006, 010, 015, 016, 022, 024, 025; NEURO-012, 013, 020, 021; ONCO-001, 002, 003, 004, 005, 006, 015, 018, 021; PNEUMO-002, 020, 022; PSIC-004, 010; REUMA-013.
+I 35 casi sbloccati: CARDIO-007; EMAT-002, 004, 006, 010, 011, 013; INF-001, 002, 006, 010, 015, 016, 022, 024, 025; NEURO-012, 013, 020, 021; ONCO-001, 002, 003, 004, 005, 006, 015, 018, 021; PNEUMO-002, 020, 022; PSIC-004, 010; REUMA-013.
 
 I 39 completati: CARDIO-015, 025, 029; EMERG-001, 011, 014, 015, 016; GASTRO-005, 015, 027; INF-004, 009, 012, 013, 014, 017, 018, 019; INTMED-001, 005, 023; NEURO-001, 003, 007, 009; ONCO-007, 014, 019; PNEUMO-003, 005, 007, 017, 023, 025; PSIC-001, 020, 021; REUMA-002.
 
-Restano 137 casi senza un farmaco atteso: diagnostica, rifiuto informato, procedure (PR 75) o alternative non aggiunte.
+Restano 139 casi senza un farmaco atteso: diagnostica, rifiuto informato, procedure (PR 75) o alternative non aggiunte.
 
 ## Da confermare prima del merge
 
-- **Prezzi dei farmaci.** Solo 3 su 105 vengono da una lista AIFA: amoxicillina 3,27 €, alendronato 11,94 €, aripiprazolo 19,50 € ([equivalenti](https://www.aifa.gov.it/documents/20142/2693710/Lista_farmaci_equivalenti_Nome_Commerciale_15.01.2025.pdf), [classe A](https://www.aifa.gov.it/sites/default/files/Allegato_1_Classe_A_per_pubblicazione.pdf)). Gli altri sono stime didattiche. Per i farmaci da 200 € in su la stima non cambia il voto economico: sono «Fuori bilancio».
+- **Prezzi dei farmaci.** Confermati come provvisori. Solo 3 su 109 vengono da una lista AIFA: amoxicillina 3,27 €, alendronato 11,94 €, aripiprazolo 19,50 € ([equivalenti](https://www.aifa.gov.it/documents/20142/2693710/Lista_farmaci_equivalenti_Nome_Commerciale_15.01.2025.pdf), [classe A](https://www.aifa.gov.it/sites/default/files/Allegato_1_Classe_A_per_pubblicazione.pdf)). Il complesso protrombinico (230 €) è il prezzo ex factory di una [lista AIFA del 2016](https://www.aifa.gov.it/sites/default/files/Classe_H_per_Principio_Attivo_15.09.2016.pdf). Gli altri sono stime didattiche. Per i farmaci da 200 € in su la stima non cambia il voto economico: sono «Fuori bilancio».
 - **Flaconi e dose intera.** «Singola dose» vuol dire un flacone o una fiala. Per rituximab, pembrolizumab, rasburicase, artesunato e simili la dose vera richiede più flaconi: il costo mostrato è più basso di quello reale.
 - **Tariffe SSN al posto del listino Fasdac.** Alcuni casi citavano prezzi Fasdac, più alti. Ho allineato campi e testi alle tariffe SSN. Le citazioni delle fonti e le frasi che dicono «voce Fasdac» restano com'erano.
-- **Tariffe più incerte:** test molecolare COVID 68 € (valore del caso), BCR::ABL1 151,30 € per analogia con BRAF, BRCA 800 €, cateterismo destro 600 €, striscio 3,15 €. HBV-DNA 41,85 €: il codice trovato è quello qualitativo.
+- **Tariffe provvisorie, confermate:** BCR::ABL1 151,30 € per analogia con BRAF, BRCA 800 €, cateterismo destro 600 €. **Test COVID molecolare**: da 68 a 35 €; la citazione della fonte in LABO-014 riporta ancora 68 €, perché è testuale. Restano stime lo striscio (3,15 €) e l'HBV-DNA (41,85 €, il codice trovato è quello qualitativo).
 - **`ras` costa 407,30 €**, quindi è «Fuori bilancio» (soglia 400 €). La tariffa non comprende l'MSI, che il comando invece referta.
-- **EMAT-001**: imatinib atteso anche se il titolo parla di fusione non ancora dimostrata, perché la biopsia obbligatoria la dimostra.
-- **INF-002**: cotrimossazolo controindicato, per l'interazione con il warfarin della paziente.
 - **INF-017, INTMED-001**: amoxicillina da sola attesa; amoxicillina/clavulanico passa a facoltativa. **GASTRO-015, 027**: amoxicillina/clavulanico tolta, non eradica l'Helicobacter.
-- **NEURO-020**: attesi carbamazepina o levetiracetam. La scelta dipende dal tipo di crisi.
 - **GERIA-005, 008, 020**: antiriassorbitivi segnati non appropriati oggi, prima vanno corretti vitamina D e calcio.
-- **PNEUMO-019**: osimertinib non appropriato finché il risultato di EGFR non c'è. **EMAT-003**: dasatinib o nilotinib attesi anche con la ricerca di mutazioni in corso.
-- **EMERG-014**: labetalolo da evitare nell'emergenza da cocaina; aggiunti urapidil e nicardipina come alternative.
+- **PNEUMO-019**: osimertinib non appropriato finché il risultato di EGFR non c'è.
 - **Statine**: ho aggiunto una sola molecola, atorvastatina 40 mg, attesa dove il caso chiede una statina.
 - **INF-025**: artesunato accettato come alternativa all'artemetere/lumefantrina.
 - **INF-006**: HIV-RNA ora obbligatorio, perché la soluzione lo chiede come conferma. Come gli altri test HIV richiede il consenso.
 - **Bismuto**: in Italia si trova solo dentro Pylera. Qui è una voce a sé, facoltativa.
 
-## Alternative indispensabili, non aggiunte
+## Aggiustamenti dopo la revisione del 29 dicembre 2026
 
-Delle 43 alternative ho aggiunto solo quelle nominate nella richiesta: **warfarin, magnesio solfato, idrocortisone, levetiracetam** (fiale e compresse). Queste altre sono citate dai copioni come prima scelta o equivalente; propongo di valutarle, a partire dalle prime tre:
+| Punto | Ora |
+|---|---|
+| EMAT-001 | Imatinib non più atteso: facoltativo. La fusione si dimostra con la biopsia, che resta obbligatoria |
+| EMAT-003 | Dasatinib e nilotinib non più attesi: facoltativi finché la ricerca di mutazioni è in corso. Imatinib resta «non appropriato», come chiede il copione |
+| NEURO-020 | Atteso solo levetiracetam. Carbamazepina tolta, valproato controindicato. Lamotrigina non è in prontuario, quindi non c’è. Soluzione aggiornata ([NICE NG217](https://www.nice.org.uk/guidance/NG217/chapter/5-Treating-epileptic-seizures-in-children): lamotrigina o levetiracetam in età fertile) |
+| INF-002 | Confermato: cotrimossazolo controindicato con warfarin, non critico |
+| EMERG-014 | Confermato: labetalolo da evitare, non critico. Urapidil, nicardipina e nitroglicerina valide |
+| EMERG-005 | Immunoglobuline antitetaniche controindicate, non critiche: il paziente capace rifiuta. Darle costa punti, non darle è la condotta corretta |
 
-| Molecola | Caso | Perché conta |
+### Dove entrano le quattro molecole
+
+| Molecola | Attesa | Facoltativa | Non appropriata | Controindicata |
+|---|---|---|---|---|
+| Metformina | CARDIO-025 | INTMED-002, 009 | – | INF-013; INTMED-017 |
+| Fitomenadione | – | GASTRO-028 | GERIA-014, 015; INTMED-016; NEURO-022 | CARDIO-028 |
+| Complesso protrombinico umano | – | INTMED-016 | GASTRO-028; GERIA-014; NEURO-022 | CARDIO-028; EMAT-024; GERIA-015 |
+| Immunoglobuline antitetaniche | – | – | – | EMERG-005 |
+
+- **Metformina:** attesa in CARDIO-025 per il diabete di nuovo riscontro (HbA1c 7,5%). Ho aggiunto la creatinina facoltativa, normale, e il passaggio nella soluzione. Facoltativa dove è già in corso; controindicata nella chetoacidosi e nella fascite con instabilità.
+- **Complesso protrombinico:** facoltativo nell'emorragia digestiva da anticoagulante diretto (INTMED-016), dove la vitamina K non serve. Negli altri casi non c'è un'emorragia da correggere, oppure c'è un rischio di trombosi: protesi meccanica, ictus ischemico, coagulazione intravascolare.
+- **Vitamina K:** facoltativa nel danno epatico con INR 1,6 (GASTRO-028). In nessun caso c'è un'emorragia in corso di warfarin, quindi vitamina K e complesso protrombinico non sono mai attesi.
+- Queste collocazioni sono scelte mie, da confermare.
+
+## Alternative citate, non aggiunte
+
+| Molecola | Caso | Perché può aspettare |
 |---|---|---|
-| Immunoglobuline antitetaniche (e vaccino) | EMERG-005 | È l’unica terapia attesa: senza, il caso non è valutabile |
-| Metformina | INTMED-002 | Prima scelta nel diabete tipo 2 |
-| Vitamina K e complesso protrombinico | NEURO-022 | Antidoti dell’emorragia da antagonisti della vitamina K |
-| Cefepime, ceftazidima | INTMED-024, INF-023 | Beta-lattamici equivalenti; oggi c’è già piperacillina/tazobactam o meropenem |
+| Cefepime, ceftazidima | INTMED-024, INF-023 | Equivalenti di piperacillina/tazobactam e meropenem, già presenti |
 | Linezolid | PNEUMO-009, 010; INF-019 | Alternativa alla vancomicina, già presente |
 | Imipenem | ONCO-020 | Citato con meropenem, già presente |
 | Carvedilolo | GASTRO-017 | Equivalente del propranololo, già presente |
 | Tenofovir disoproxil | INTMED-018 | Equivalente di entecavir e TAF, già presenti |
+| Lamotrigina | NEURO-020 | Alternativa al levetiracetam in età fertile |
 
 ## Farmaci nuovi
 
@@ -93,9 +110,9 @@ Delle 43 alternative ho aggiunto solo quelle nominate nella richiesta: **warfari
 
 | Farmaco | Formulazione, via | Classe | Prezzo | Unità di costo | Fascia | Sbloccati | Altri ruoli |
 |---|---|---|---|---|---|---|---|
-| Imatinib | compresse 400mg, orale | Inibitore di BCR::ABL1 | 250 € FB | confezione | H | EMAT-001, 002, 006 | E 3 |
-| Dasatinib | compresse 100mg, orale | Inibitore di BCR::ABL1 di seconda generazione | 1.500 € FB | confezione | H | EMAT-003 | E 2 |
-| Nilotinib | capsule 200mg, orale | Inibitore di BCR::ABL1 di seconda generazione | 2.500 € FB | confezione | H | EMAT-003 | E 2 |
+| Imatinib | compresse 400mg, orale | Inibitore di BCR::ABL1 | 250 € FB | confezione | H | EMAT-002, 006 | F 1, E 3 |
+| Dasatinib | compresse 100mg, orale | Inibitore di BCR::ABL1 di seconda generazione | 1.500 € FB | confezione | H | – | F 1, E 2 |
+| Nilotinib | capsule 200mg, orale | Inibitore di BCR::ABL1 di seconda generazione | 2.500 € FB | confezione | H | – | F 1, E 2 |
 | Ponatinib | compresse 45mg, orale | Inibitore di BCR::ABL1 attivo su T315I | 5.000 € FB | confezione | H | EMAT-004 | E 1 |
 | Asciminib | compresse 40mg, orale | Inibitore allosterico di BCR::ABL1 | 5.000 € FB | confezione | H | EMAT-004 | E 1 |
 | Daunorubicina | flacone 20mg, endovena | Antraciclina | 40 € | singola dose | H | EMAT-010 | F 1, E 2 |
@@ -157,7 +174,7 @@ Delle 43 alternative ho aggiunto solo quelle nominate nella richiesta: **warfari
 | Rivastigmina | cerotti transdermici 4,6mg/24h, transdermica | Inibitore dell'acetilcolinesterasi | 50 € | confezione | A | – | F 1 |
 | Sumatriptan | compresse 50mg, orale | Triptano | 10 € | confezione | A | NEURO-013 | – |
 | Immunoglobuline umane endovena | flacone 10g, endovena | Immunoglobuline aspecifiche | 500 € FB | singola dose | H | NEURO-021 | – |
-| Carbamazepina | compresse 200mg, orale | Antiepilettico | 5 € | confezione | A | NEURO-020 | – |
+| Carbamazepina | compresse 200mg, orale | Antiepilettico | 5 € | confezione | A | – | – |
 
 ### Altri
 
@@ -192,11 +209,20 @@ Delle 43 alternative ho aggiunto solo quelle nominate nella richiesta: **warfari
 | Levetiracetam | fiale 500mg, endovena | Antiepilettico endovena | 8 € | singola dose | H | – | F 1 |
 | Levetiracetam | compresse 500mg, orale | Antiepilettico orale | 20 € | confezione | A | NEURO-020 | – |
 
+### Aggiunti dopo la revisione
+
+| Farmaco | Formulazione, via | Classe | Prezzo | Unità di costo | Fascia | Sbloccati | Altri ruoli |
+|---|---|---|---|---|---|---|---|
+| Metformina | compresse 1000mg, orale | Antidiabetico orale di prima linea | 4 € | confezione | A | CARDIO-025 | F 2, E 2 |
+| Fitomenadione | fiale 10mg, endovena | Vitamina K1, antidoto degli antagonisti della vitamina K | 2 € | singola dose | A | – | F 1, E 5 |
+| Complesso protrombinico umano | flaconcino 500 UI, endovena | Fattori II, VII, IX e X, antidoto in emergenza | 230 € FB | singola dose | H | – | F 1, E 6 |
+| Immunoglobuline antitetaniche | siringa preriempita 250 UI, intramuscolo | Profilassi passiva del tetano | 15 € | singola dose | A | – | E 1 |
+
 ✓ prezzo da lista AIFA. FB: «Fuori bilancio», da 200 € in su.
 
 ### Unità di costo
 
-Il campo `billingUnit` dice cosa copre il prezzo: `singola_dose` (88 voci), `confezione` (124), `ciclo` (7, un intero trattamento). È compilato anche per le 114 voci già presenti, compresi i 18 farmaci della PR 69, e compare nel ricettario, nella prescrizione e nella traccia per la valutazione. Le sessioni vecchie restano leggibili: senza il campo, nulla cambia.
+Il campo `billingUnit` dice cosa copre il prezzo: `singola_dose` (91 voci), `confezione` (125), `ciclo` (7, un intero trattamento). È compilato anche per le 114 voci già presenti, compresi i 18 farmaci della PR 69, e compare nel ricettario, nella prescrizione e nella traccia per la valutazione. Le sessioni vecchie restano leggibili: senza il campo, nulla cambia.
 
 ### Formulazioni e associazioni
 
@@ -240,7 +266,7 @@ Il campo `billingUnit` dice cosa copre il prezzo: `singola_dose` (88 voci), `con
 | 8 | `ngs-panel` | RAS, BRAF e instabilità dei microsatelliti (MSI) (`ras`) | 407,30 € | ONCO-002 | – | – |
 | 8 | `ngs-panel` | Mutazione BRAF V600 (`braf`) | 151,30 € | ONCO-003 | – | – |
 | 8 | `ngs-panel` | BRCA1 e BRCA2 (germinale o somatico) (`brca`) | 800 € | ONCO-005 | – | – |
-| 9 | `tamponi` | Test molecolare SARS-CoV-2 (`covid-molecolare`) | 68 € | LABO-014 | – | – |
+| 9 | `tamponi` | Test molecolare SARS-CoV-2 (`covid-molecolare`) | 35 € | LABO-014 | – | – |
 | 10 | `assetto-lipidico` | Colesterolo LDL (`ldl`) | 1,75 € | LABO-020 | – | – |
 | 10 | `assetto-lipidico` | Trigliceridi (`trigliceridi`) | 1,10 € | LABO-011 | – | – |
 
@@ -332,7 +358,6 @@ Stessa regola delle PR precedenti, con i prezzi nuovi. Negli altri casi il budge
 | INF-022 | 80 € | 100 € |
 | INTMED-005 | 120 € | 140 € |
 | INTMED-011 | 240 € | 230 € |
-| LABO-014 | 40 € | 70 € |
 | NEURO-001 | 180 € | 190 € |
 | NEURO-003 | 520 € | 540 € |
 | NEURO-008 | 170 € | 180 € |
@@ -370,11 +395,11 @@ Stessa regola delle PR precedenti, con i prezzi nuovi. Negli altri casi il budge
 
 `prisma/migrations/20261228180000_formulary_exams_expansion/migration.sql`
 
-- Aggiunge la colonna `billingUnit` solo se manca, poi inserisce 105 farmaci e 24 esami con `ON CONFLICT DO NOTHING`.
+- Aggiunge la colonna `billingUnit` solo se manca, poi inserisce 109 farmaci e 24 esami con `ON CONFLICT DO NOTHING`.
 - Aggiorna una tariffa solo se ha ancora il vecchio valore: un prezzo cambiato in amministrazione resta.
 - Non tocca sessioni, prescrizioni salvate o report. Nessuna cancellazione.
 - `ExamMetadata` non è creata da nessuna migrazione del progetto: se in produzione manca, la parte sugli esami si salta e l'app usa il catalogo nel codice.
-- Provata su PostgreSQL locale con i dati di prima: 114 farmaci diventano 219 e 141 esami 165. Le righe esistenti sono identiche, a parte l'unità di costo. La seconda esecuzione non cambia nulla.
+- Provata su PostgreSQL locale con i dati di prima: 114 farmaci diventano 223 e 141 esami 165. Le righe esistenti sono identiche, a parte l'unità di costo. La seconda esecuzione non cambia nulla.
 - Le anteprime Vercel non eseguono migrazioni (`scripts/deploy-migrations.mjs`). Finché non si migra, l'anteprima mostra i farmaci vecchi e funziona senza la nuova colonna.
 
 ## Fuori da questa PR

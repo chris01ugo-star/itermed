@@ -138,27 +138,7 @@
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [
-        {
-          "label": "Inibitore di seconda generazione",
-          "anyOf": [
-            {
-              "id": "dasatinib",
-              "label": "Dasatinib",
-              "aliases": [
-                "dasatinib"
-              ]
-            },
-            {
-              "id": "nilotinib",
-              "label": "Nilotinib",
-              "aliases": [
-                "nilotinib"
-              ]
-            }
-          ]
-        }
-      ],
+      "indicated": [],
       "contraindicated": [],
       "inappropriate": [
         {
@@ -166,6 +146,22 @@
           "label": "Imatinib",
           "aliases": [
             "imatinib"
+          ]
+        }
+      ],
+      "optional": [
+        {
+          "id": "dasatinib",
+          "label": "Dasatinib",
+          "aliases": [
+            "dasatinib"
+          ]
+        },
+        {
+          "id": "nilotinib",
+          "label": "Nilotinib",
+          "aliases": [
+            "nilotinib"
           ]
         }
       ]

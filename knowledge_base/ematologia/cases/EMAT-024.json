@@ -345,6 +345,14 @@
           "aliases": [
             "warfarin"
           ]
+        },
+        {
+          "id": "complesso-protrombinico-umano",
+          "label": "Complesso protrombinico umano",
+          "aliases": [
+            "complesso protrombinico umano",
+            "complesso protrombinico"
+          ]
         }
       ]
     },

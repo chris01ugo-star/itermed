@@ -198,7 +198,16 @@
           ]
         }
       ],
-      "contraindicated": []
+      "contraindicated": [],
+      "optional": [
+        {
+          "id": "metformina",
+          "label": "Metformina",
+          "aliases": [
+            "metformina"
+          ]
+        }
+      ]
     },
     "outcomeRules": {
       "win": [

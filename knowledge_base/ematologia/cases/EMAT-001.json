@@ -150,21 +150,17 @@
       "nessuna"
     ],
     "therapyMatrix": {
-      "indicated": [
+      "indicated": [],
+      "contraindicated": [],
+      "optional": [
         {
+          "id": "imatinib",
           "label": "Imatinib",
-          "anyOf": [
-            {
-              "id": "imatinib",
-              "label": "Imatinib",
-              "aliases": [
-                "imatinib"
-              ]
-            }
+          "aliases": [
+            "imatinib"
           ]
         }
-      ],
-      "contraindicated": []
+      ]
     },
     "vitals": {
       "heartRate": 88,

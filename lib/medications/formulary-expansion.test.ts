@@ -35,8 +35,8 @@ describe("espansione del prontuario", () => {
     assert.equal(resolveBillingUnit({}), "confezione");
   });
 
-  it("la migrazione inserisce 105 righe, uguali a quelle del seed", () => {
-    assert.equal(insertedRows.length, 105);
+  it("la migrazione inserisce 109 righe, uguali a quelle del seed", () => {
+    assert.equal(insertedRows.length, 109);
     for (const row of insertedRows) {
       assert.deepEqual(seedRows.find((other) => other.name === row.name && other.form === row.form), row, row.name);
     }

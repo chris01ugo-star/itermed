@@ -188,7 +188,15 @@
     },
     "therapyMatrix": {
       "indicated": [],
-      "contraindicated": []
+      "contraindicated": [
+        {
+          "id": "immunoglobuline-antitetaniche",
+          "label": "Immunoglobuline antitetaniche",
+          "aliases": [
+            "immunoglobuline antitetaniche"
+          ]
+        }
+      ]
     },
     "outcomeRules": {
       "win": [

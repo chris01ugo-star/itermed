@@ -246,6 +246,24 @@
           ],
           "critical": true
         }
+      ],
+      "inappropriate": [
+        {
+          "id": "fitomenadione",
+          "label": "Fitomenadione",
+          "aliases": [
+            "fitomenadione",
+            "vitamina k"
+          ]
+        },
+        {
+          "id": "complesso-protrombinico-umano",
+          "label": "Complesso protrombinico umano",
+          "aliases": [
+            "complesso protrombinico umano",
+            "complesso protrombinico"
+          ]
+        }
       ]
     },
     "vitals": {

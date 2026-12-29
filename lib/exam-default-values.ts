@@ -109,7 +109,7 @@ export const EXAM_DEFAULT_VALUES: Record<string, ExamClinicalMeta> = {
   "tox-screen": { price: 40, urgencyTiming: "2h", routineTiming: "12h", routineMinutes: 720, normalFinding: "Negativo" },
   tossicologico: { price: 40, urgencyTiming: "2h", routineTiming: "12h", routineMinutes: 720, normalFinding: "Negativo per cannabinoidi, cocaina, amfetamine, oppiacei, benzodiazepine" },
   tamponi: { price: 18, urgencyTiming: "n.p.", routineTiming: "48-72h", routineMinutes: 2880, normalFinding: "Flora saprofita normale" },
-  "covid-molecolare": { price: 68, urgencyTiming: "4h", routineTiming: "24h", routineMinutes: 1440, normalFinding: "SARS-CoV-2 non rilevato" },
+  "covid-molecolare": { price: 35, urgencyTiming: "4h", routineTiming: "24h", routineMinutes: 1440, normalFinding: "SARS-CoV-2 non rilevato" },
   urinocoltura: { price: 16.4, urgencyTiming: "n.p.", routineTiming: "48h", routineMinutes: 2880, normalFinding: "< 10^5 CFU/mL" },
   afp: { price: 15, urgencyTiming: "n.p.", routineTiming: "24h", routineMinutes: 1440, normalFinding: "< 10 ng/mL" },
   "beta-hcg-onco": { price: 15, urgencyTiming: "n.p.", routineTiming: "24h", routineMinutes: 1440, normalFinding: "< 5 mUI/mL" },
