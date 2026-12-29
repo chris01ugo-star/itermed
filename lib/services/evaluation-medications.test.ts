@@ -427,6 +427,61 @@ describe("evaluateTherapyAppropriateness", () => {
     assert.equal(unsafeForWeight.dangerousDosage.length, 1);
   });
 
+  it("segnala la modalità pericolosa anche su un farmaco facoltativo", () => {
+    // Il potassio è facoltativo nella chetoacidosi: la dose non si giudica, ma il bolo sì.
+    const matrix = {
+      therapyMatrix: {
+        indicated: [
+          { id: "insulina", label: "Insulina umana regolare", aliases: ["insulina umana regolare"] },
+        ],
+        optional: [
+          {
+            id: "kcl",
+            label: "Potassio cloruro",
+            aliases: ["potassio cloruro"],
+            doseRange: {
+              unit: "meq",
+              routes: ["ev"],
+              modes: ["continuous"],
+              dangerousBolus: true,
+              source: "INTMED-017, regola di sicurezza",
+            },
+          },
+        ],
+      },
+    };
+    const prescriptions = [
+      rx({
+        id: "i",
+        commercialName: "Actrapid",
+        activeIngredient: "Insulina umana regolare",
+        posology: "6 UI/h EV in infusione continua",
+      }),
+      rx({ id: "k", commercialName: "KCl", activeIngredient: "Potassio cloruro", posology: "20 mEq EV in bolo" }),
+    ];
+    const dangerous = evaluateTherapyAppropriateness({ baselineExamFindings: matrix, prescriptions });
+    assert.equal(dangerous.dangerousDosage.length, 1);
+    assert.equal(dangerous.dangerousDosage[0]?.label, "Potassio cloruro");
+    assert.match(dangerous.dangerousDosage[0]?.posologyFeedback ?? "", /bolo/i);
+    assert.match(dangerous.summary, /posologia pericolosa/i);
+
+    // In infusione diluita il farmaco facoltativo non toglie nulla.
+    const safe = evaluateTherapyAppropriateness({
+      baselineExamFindings: matrix,
+      prescriptions: [
+        prescriptions[0]!,
+        rx({
+          id: "k",
+          commercialName: "KCl",
+          activeIngredient: "Potassio cloruro",
+          posology: "20 mEq EV in infusione continua",
+        }),
+      ],
+    });
+    assert.equal(safe.dangerousDosage.length, 0);
+    assert.equal(safe.score, 100);
+  });
+
   it("feeds the therapeutic score into computeClinicalAccuracyScore", () => {
     const scored = computeClinicalAccuracyScore([], {
       baselineExamFindings: {

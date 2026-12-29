@@ -1,7 +1,45 @@
 # PR #76b: intervalli posologici dei farmaci ad alto rischio, da compilare
 
 Righe da compilare: **85**, su 34 farmaci. Tutte le celle di dose e di frequenza sono vuote.
-Questo documento non cambia il motore: `lib/medications/posology-ranges.ts` resta com'è.
+
+## Stato: il motore è pronto, i valori mancano
+
+Le celle di dose, frequenza e `doseMaxSafe` restano vuote: non le riempie nessuno al posto tuo,
+perché sono valori clinici da validare. Nel frattempo il motore è stato preparato per riceverli,
+e le regole di sicurezza che non dipendono da una dose sono già attive.
+
+**Già attive nel motore, senza alcuna dose:**
+
+| Regola | Dove | Esito |
+| --- | --- | --- |
+| Potassio cloruro in bolo o non diluito | INTMED-017, anche come farmaco facoltativo | Red flag |
+| Vancomicina endovena in bolo o in spinta rapida | CARDIO-029, INF-012, INF-013, INF-014, INF-019, INF-020, ONCO-020, EMAT-024, PNEUMO-009, REUMA-002 | Red flag |
+| Vancomicina endovena nel Clostridioides difficile | INF-022 | Red flag |
+| Noradrenalina in bolo o non diluita | INF-011, INF-013, INF-014, INF-019, INTMED-014, INTMED-015, GASTRO-018, ONCO-020, EMAT-024, PNEUMO-021 | Red flag |
+| Vincristina per via intratecale | EMAT-013 | Red flag |
+| Metotrexato con frequenza giornaliera | REUMA-008 | Red flag |
+
+Sono **righe di sola sicurezza**: dichiarano la via, il bolo o la frequenza vietati e non
+giudicano la dose, perché il copione non la fissa. Quando arriveranno i valori, basta aggiungere
+`min`, `max` e `doseMaxSafe` alla stessa riga.
+
+**Nuove capacità del motore, da usare nella compilazione:**
+
+- **Dosi in mg/m²** (`perBsa: true`): una dose scritta in valore assoluto è accettata sulla banda
+  dell'adulto 1,6-2 m², come accade per il peso con la banda 60-80 kg.
+- **Schemi multipli** (`alternatives`): carico e mantenimento, o bolo e infusione, convivono nella
+  stessa riga. Si tiene lo schema che premia di più la posologia scritta, così chi sceglie il
+  mantenimento non viene punito per non aver scritto il carico. Una red flag di sicurezza, però,
+  non si aggira scegliendo l'altro schema.
+- **Modalità pericolose**: `dangerousBolus`, `dangerousUndiluted`, `dangerousPerDayFrom` e
+  `dangerousRoutes` (ora anche `intratecale`) fanno scattare la red flag a qualunque dose.
+- **Farmaci facoltativi**: la dose non si giudica, ma una via o una modalità pericolosa sì.
+
+Il parser riconosce il bolo («in bolo», «push», «spinta rapida»), il farmaco non diluito
+(«non diluito», «puro», «concentrato») e la via intratecale o intrarachidea.
+
+Resta fuori **CAR-M03** (adrenalina in infusione): dichiara la terapia nella forma legacy
+`goldTherapy`, senza una voce di farmaco a cui agganciare la riga.
 
 ## Come compilare
 

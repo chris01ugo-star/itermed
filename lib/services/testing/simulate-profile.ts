@@ -4,6 +4,7 @@
  * indulgente, severo o assente sullo stesso comportamento.
  */
 import type { ClinicalCase } from "@/lib/data/cases/types";
+import { readRoute } from "@/lib/services/posology-parse";
 import { getCaseById } from "@/lib/data/cases/registry";
 import { dialogueActionIds } from "@/lib/exam-aliases";
 import { isEmergencyProcedure } from "@/lib/simulator/emergency-commands";
@@ -16,19 +17,35 @@ import {
 } from "@/lib/reports/d-rime-engine";
 import { resolveCommunicationProfile } from "@/lib/services/case-communication-profile";
 import { resolveExpectedDiagnosis } from "@/lib/services/diagnosis-check-service";
-import { resolveExamBudgetEuro, writtenReportForEvaluation } from "@/lib/services/evaluation-scoring";
+import {
+  resolveExamBudgetEuro,
+  writtenReportForEvaluation,
+} from "@/lib/services/evaluation-scoring";
 import {
   buildDeterministicEvaluation,
   type AnalyticalEvaluation,
   type ChatMessage,
 } from "@/lib/services/evaluation-service";
-import { CONSENT_ACTION_IDS, assessInformedConsent } from "@/lib/services/informed-consent-policy";
-import { classifyDiagnosisDeterministic, type DiagnosisLevel } from "@/lib/services/semantic-diagnosis-aligner";
-import { doctorText, gradeSimulation, type GradingResult } from "@/lib/services/simulation-grading";
+import {
+  CONSENT_ACTION_IDS,
+  assessInformedConsent,
+} from "@/lib/services/informed-consent-policy";
+import {
+  classifyDiagnosisDeterministic,
+  type DiagnosisLevel,
+} from "@/lib/services/semantic-diagnosis-aligner";
+import {
+  doctorText,
+  gradeSimulation,
+  type GradingResult,
+} from "@/lib/services/simulation-grading";
 import { narratedProcedureIds } from "@/lib/services/procedure-evidence";
 import { assessProcedures } from "@/lib/services/procedure-role";
 import { applyTherapyConditions } from "@/lib/services/therapy-conditions";
-import { detectMilestonesFromTurn, type SessionMilestoneSnapshot } from "@/lib/simulator/milestone-tracker";
+import {
+  detectMilestonesFromTurn,
+  type SessionMilestoneSnapshot,
+} from "@/lib/simulator/milestone-tracker";
 import { resolveCaseStressProfile } from "@/lib/simulator/patient-stress-engine";
 import type { SessionPrescription } from "@/lib/simulator/prescription-trace";
 
@@ -59,7 +76,9 @@ export type SimulatedProfile = {
 const START = Date.parse("2026-12-01T08:00:00.000Z");
 const CATALOG = new Map(flattenCatalogExams().map((exam) => [exam.id, exam]));
 
-export function emptyAnalytical(patch: Partial<AnalyticalEvaluation> = {}): AnalyticalEvaluation {
+export function emptyAnalytical(
+  patch: Partial<AnalyticalEvaluation> = {},
+): AnalyticalEvaluation {
   return {
     criticalActions: [],
     inappropriateActions: [],
@@ -75,22 +94,68 @@ export function emptyAnalytical(patch: Partial<AnalyticalEvaluation> = {}): Anal
     },
     evidence: { legalSources: [], protocolSources: [] },
     clinicalDeltaTable: [],
-    economicAnalysis: { targetBudget: 0, actualSpent: 0, unnecessaryExpenses: [], missedRequiredExams: [] },
-    coachingFeedback: { accuratezza: "", economicita: "", tutelaLegale: "", empatia: "" },
+    economicAnalysis: {
+      targetBudget: 0,
+      actualSpent: 0,
+      unnecessaryExpenses: [],
+      missedRequiredExams: [],
+    },
+    coachingFeedback: {
+      accuratezza: "",
+      economicita: "",
+      tutelaLegale: "",
+      empatia: "",
+    },
     neurologicalRedFlagDetected: false,
     fatalErrors: [],
     ...patch,
   } as AnalyticalEvaluation;
 }
 
-function prescription(drug: SimulatedProfile["drugs"][number], index: number): SessionPrescription {
+/**
+ * Via della prescrizione simulata: quella scritta nella posologia, altrimenti quella
+ * implicita nella forma farmaceutica. Senza questo, una capsula risulterebbe endovenosa
+ * e il motore la segnalerebbe come via pericolosa dove il caso attende la via orale.
+ */
+function simulatedRoute(
+  drug: SimulatedProfile["drugs"][number],
+): SessionPrescription["route"] {
+  const written = readRoute(drug.posology ?? "");
+  const byRoute: Partial<
+    Record<NonNullable<typeof written>, SessionPrescription["route"]>
+  > = {
+    ev: "endovenosa",
+    im: "intramuscolare",
+    sc: "sottocutanea",
+    os: "orale",
+    inal: "inalatoria",
+    sl: "sublinguale",
+    transdermica: "transdermica",
+    rettale: "rettale",
+    topica: "topica",
+  };
+  if (written && byRoute[written]) return byRoute[written]!;
+  const form = (drug.dosageForm ?? "").toLowerCase();
+  if (/capsul|compress|sciroppo|bustina|gocce orali|soluzione orale/.test(form))
+    return "orale";
+  if (/supposta/.test(form)) return "rettale";
+  if (/cerotto|transderm/.test(form)) return "transdermica";
+  if (/spray|aerosol|inalator|nebul/.test(form)) return "inalatoria";
+  if (/crema|pomata|unguento|collirio/.test(form)) return "topica";
+  return "endovenosa";
+}
+
+function prescription(
+  drug: SimulatedProfile["drugs"][number],
+  index: number,
+): SessionPrescription {
   return {
     id: `rx-${index}`,
     commercialName: drug.name,
     activeIngredient: drug.name,
     dosageForm: drug.dosageForm ?? "",
     price: 5,
-    route: "endovenosa",
+    route: simulatedRoute(drug),
     category: "",
     posology: drug.posology,
     trace: "",
@@ -98,9 +163,14 @@ function prescription(drug: SimulatedProfile["drugs"][number], index: number): S
   };
 }
 
-function sessionMilestones(profile: SimulatedProfile): SessionMilestoneSnapshot[] {
+function sessionMilestones(
+  profile: SimulatedProfile,
+): SessionMilestoneSnapshot[] {
   const found = new Map<string, SessionMilestoneSnapshot>();
-  const add = (items: ReturnType<typeof detectMilestonesFromTurn>, minute: number) => {
+  const add = (
+    items: ReturnType<typeof detectMilestonesFromTurn>,
+    minute: number,
+  ) => {
     for (const item of items) {
       if (found.has(item.milestoneKey)) continue;
       found.set(item.milestoneKey, {
@@ -110,38 +180,60 @@ function sessionMilestones(profile: SimulatedProfile): SessionMilestoneSnapshot[
       } as SessionMilestoneSnapshot);
     }
   };
-  for (const [doctor] of profile.chat) add(detectMilestonesFromTurn({ userMessage: doctor }), 1);
+  for (const [doctor] of profile.chat)
+    add(detectMilestonesFromTurn({ userMessage: doctor }), 1);
   add(
     detectMilestonesFromTurn({
       requestedExamIds: profile.exams,
-      prescribedExams: profile.exams.map((id) => ({ id, name: CATALOG.get(id)?.name ?? id })),
+      prescribedExams: profile.exams.map((id) => ({
+        id,
+        name: CATALOG.get(id)?.name ?? id,
+      })),
     }),
     3,
   );
   if (profile.consentForm) {
     add(
-      [{ milestoneKey: "consenso_informato", label: "Consenso", category: "legal", source: "user_action" }],
+      [
+        {
+          milestoneKey: "consenso_informato",
+          label: "Consenso",
+          category: "legal",
+          source: "user_action",
+        },
+      ],
       2,
     );
   }
   return [...found.values()];
 }
 
-export async function simulateProfile(
-  profile: SimulatedProfile,
-): Promise<GradingResult & { diagnosisLevel: DiagnosisLevel | null; clinicalCase: ClinicalCase }> {
+export async function simulateProfile(profile: SimulatedProfile): Promise<
+  GradingResult & {
+    diagnosisLevel: DiagnosisLevel | null;
+    clinicalCase: ClinicalCase;
+  }
+> {
   const clinicalCase = await getCaseById(profile.caseId);
   if (!clinicalCase) throw new Error(`Caso non trovato: ${profile.caseId}`);
 
-  const chatHistory: ChatMessage[] = profile.chat.flatMap(([doctor, patient]) => [
-    { role: "user" as const, content: doctor },
-    { role: "assistant" as const, content: patient },
-  ]);
-  const classifiedIntents: ClassifiedDoctorTurn[] = profile.chat.map(([doctor], turnIndex) => ({
-    turnIndex,
-    utteranceExcerpt: doctor,
-    intents: (profile.intents?.[turnIndex] ?? []).map((category) => ({ category, confidence: 0.95, explanation: "" })),
-  }));
+  const chatHistory: ChatMessage[] = profile.chat.flatMap(
+    ([doctor, patient]) => [
+      { role: "user" as const, content: doctor },
+      { role: "assistant" as const, content: patient },
+    ],
+  );
+  const classifiedIntents: ClassifiedDoctorTurn[] = profile.chat.map(
+    ([doctor], turnIndex) => ({
+      turnIndex,
+      utteranceExcerpt: doctor,
+      intents: (profile.intents?.[turnIndex] ?? []).map((category) => ({
+        category,
+        confidence: 0.95,
+        explanation: "",
+      })),
+    }),
+  );
   const exams = profile.exams.map((id) => ({
     id,
     name: CATALOG.get(id)?.name ?? id,
@@ -151,26 +243,46 @@ export async function simulateProfile(
   const prescriptions = profile.drugs.map(prescription);
   const milestones = sessionMilestones(profile);
   const narrativeText = [doctorText(chatHistory), profile.report].join("\n");
-  const executed = [...profile.exams, ...profile.maneuvers, ...dialogueActionIds(chatHistory)];
+  const executed = [
+    ...profile.exams,
+    ...profile.maneuvers,
+    ...dialogueActionIds(chatHistory),
+  ];
   const communication = resolveCommunicationProfile(clinicalCase);
-  const consent = assessInformedConsent({ milestones, executedExamIds: executed, communication });
+  const consent = assessInformedConsent({
+    milestones,
+    executedExamIds: executed,
+    communication,
+  });
   if (consent.status === "VALID") executed.push(...CONSENT_ACTION_IDS);
-  for (const id of narratedProcedureIds(clinicalCase.mandatoryExams, narrativeText)) {
+  for (const id of narratedProcedureIds(
+    clinicalCase.mandatoryExams,
+    narrativeText,
+  )) {
     if (!executed.includes(id)) executed.push(id);
   }
-  const sessionBaseline = applyTherapyConditions(clinicalCase.baselineExamFindings, {
-    executedActionIds: executed,
-    narrativeText,
-  });
+  const sessionBaseline = applyTherapyConditions(
+    clinicalCase.baselineExamFindings,
+    {
+      executedActionIds: executed,
+      narrativeText,
+    },
+  );
 
   const expected = resolveExpectedDiagnosis({
     registryDiagnosis: clinicalCase.diagnosis,
     registryCondition: clinicalCase.condition,
     correctSolution: clinicalCase.correctSolution,
   });
-  const deterministic = classifyDiagnosisDeterministic(profile.diagnosis, expected.expected);
+  const deterministic = classifyDiagnosisDeterministic(
+    profile.diagnosis,
+    expected.expected,
+  );
   const diagnosisLevel = deterministic?.level ?? profile.semanticLevel ?? null;
-  if (diagnosisLevel === null) throw new Error("Serve semanticLevel: la regola deterministica non decide.");
+  if (diagnosisLevel === null)
+    throw new Error(
+      "Serve semanticLevel: la regola deterministica non decide.",
+    );
 
   const stress = profile.stress ?? 30;
   const analytical = emptyAnalytical(profile.analytical);
@@ -178,7 +290,10 @@ export async function simulateProfile(
     ...analytical,
     ...buildDeterministicEvaluation(analytical, {
       exams,
-      examBudgetEuro: resolveExamBudgetEuro(undefined, clinicalCase.baselineExamFindings),
+      examBudgetEuro: resolveExamBudgetEuro(
+        undefined,
+        clinicalCase.baselineExamFindings,
+      ),
       examCatalog: EXAM_DEFAULT_VALUES,
       sessionMilestones: milestones,
       goldStandardPath: clinicalCase.goldStandardPath,
@@ -198,15 +313,23 @@ export async function simulateProfile(
   };
   const relational =
     chatHistory.length > 0
-      ? evaluateInteractionTrajectory(chatHistory, clinicalCase.patientProfile ?? null, null, {
-          classifiedIntents: profile.intents ? classifiedIntents : null,
-          goldStandardPath: clinicalCase.goldStandardPath,
-          prescribedMedicationCount: prescriptions.length,
-        })
+      ? evaluateInteractionTrajectory(
+          chatHistory,
+          clinicalCase.patientProfile ?? null,
+          null,
+          {
+            classifiedIntents: profile.intents ? classifiedIntents : null,
+            goldStandardPath: clinicalCase.goldStandardPath,
+            prescribedMedicationCount: prescriptions.length,
+          },
+        )
       : null;
   const stressProfile = resolveCaseStressProfile({
     description: clinicalCase.description,
-    baselineExamFindings: clinicalCase.baselineExamFindings as Record<string, unknown>,
+    baselineExamFindings: clinicalCase.baselineExamFindings as Record<
+      string,
+      unknown
+    >,
     goldStandardPath: clinicalCase.goldStandardPath,
   });
 
@@ -227,8 +350,13 @@ export async function simulateProfile(
     diagnosisLevel,
     communication,
     consent,
-    physicalExamCount: profile.maneuvers.filter((id) => !isEmergencyProcedure(id)).length,
-    procedures: assessProcedures({ ...clinicalCase, caseId: clinicalCase.id }, executed),
+    physicalExamCount: profile.maneuvers.filter(
+      (id) => !isEmergencyProcedure(id),
+    ).length,
+    procedures: assessProcedures(
+      { ...clinicalCase, caseId: clinicalCase.id },
+      executed,
+    ),
     failedDiagnosisAttempts: profile.failedAttempts ?? 0,
     finalStress: stress,
     clinicalAuditScore: profile.clinicalAudit,

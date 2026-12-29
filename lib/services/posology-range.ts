@@ -25,15 +25,26 @@ import {
 export const ADULT_WEIGHT_RANGE_KG = { min: 60, max: 80 } as const;
 
 /**
+ * Superficie corporea di riferimento dell'adulto, per le dosi antiblastiche in mg/m².
+ * Nessun caso dichiara altezza e peso insieme, quindi una dose scritta in valore assoluto
+ * è accettata su tutta la banda, come avviene per il peso.
+ */
+export const ADULT_BSA_RANGE_M2 = { min: 1.6, max: 2 } as const;
+
+/**
  * Intervallo posologico di una voce della matrice terapeutica.
  * Si scrive nel caso, in `baselineExamFindings.therapyMatrix`, accanto al farmaco.
  */
 export type PosologyRangeSpec = {
   /** Unità della dose singola attesa. */
   unit: PosologyUnit;
-  /** Dose singola accettata, estremi compresi. */
-  min: number;
-  max: number;
+  /**
+   * Dose singola accettata, estremi compresi.
+   * Assenti in una riga di sola sicurezza: il caso non fissa la dose, ma vieta
+   * una via, un bolo o una frequenza che renderebbero pericoloso qualunque valore.
+   */
+  min?: number;
+  max?: number;
   /**
    * Dose singola oltre la quale la somministrazione è pericolosa.
    * Se assente vale `max × 3`: un errore di fattore 10 resta sempre un sovradosaggio.
@@ -41,6 +52,8 @@ export type PosologyRangeSpec = {
   maxSafe?: number;
   /** Il range è riferito al kg di peso corporeo (`mg/kg`, `UI/kg`). */
   perKg?: boolean;
+  /** Il range è riferito alla superficie corporea (`mg/m²`). */
+  perBsa?: boolean;
   /** Il range è una velocità di infusione (`mcg/kg/min`, `mg/h`). */
   perTime?: "h" | "min";
   /** Dose giornaliera totale accettata, quando il copione la vincola. */
@@ -52,6 +65,18 @@ export type PosologyRangeSpec = {
   routes?: PosologyRoute[];
   /** Vie che rendono pericolosa una dose altrimenti corretta. */
   dangerousRoutes?: PosologyRoute[];
+  /**
+   * Il bolo o la spinta rapida sono pericolosi di per sé, a qualunque dose:
+   * il potassio in bolo, la vancomicina spinta in vena, il vasopressore non diluito.
+   */
+  dangerousBolus?: boolean;
+  /** La somministrazione non diluita è pericolosa, a qualunque dose. */
+  dangerousUndiluted?: boolean;
+  /**
+   * Frequenza, in somministrazioni al giorno, da cui lo schema diventa pericoloso:
+   * per il metotrexato antinfiammatorio, settimanale, basta una dose al giorno.
+   */
+  dangerousPerDayFrom?: number;
   /** Somministrazioni al giorno accettate. */
   perDay?: number[];
   /** Modalità accettate: bolo, infusione continua, al bisogno. */
@@ -60,6 +85,12 @@ export type PosologyRangeSpec = {
   source: string;
   /** Nota del copione: compare nel feedback quando la dose non è accettata. */
   rationale?: string;
+  /**
+   * Schemi alternativi dello stesso farmaco nello stesso caso: carico e mantenimento,
+   * bolo e infusione. Si valuta quello che premia di più la posologia scritta, così
+   * una prescrizione corretta non viene punita per aver scelto l'altro schema.
+   */
+  alternatives?: PosologyRangeSpec[];
 };
 
 export type PosologyStatus =
@@ -108,22 +139,35 @@ function clampCredit(value: number): number {
 function isRangeSpec(value: unknown): value is PosologyRangeSpec {
   if (!value || typeof value !== "object" || Array.isArray(value)) return false;
   const row = value as Record<string, unknown>;
+  const hasDose = typeof row.min === "number" && typeof row.max === "number";
+  const safetyOnly = row.min == null && row.max == null;
   return (
     typeof row.unit === "string" &&
-    typeof row.min === "number" &&
-    typeof row.max === "number" &&
-    typeof row.source === "string"
+    typeof row.source === "string" &&
+    (hasDose || safetyOnly)
   );
 }
 
 /** Legge un `doseRange` scritto nel caso, scartando le forme non valide. */
 export function readPosologyRange(value: unknown): PosologyRangeSpec | null {
   if (!isRangeSpec(value)) return null;
-  if (!(value.min > 0) || !(value.max >= value.min)) return null;
+  if (
+    value.min != null &&
+    value.max != null &&
+    (!(value.min > 0) || !(value.max >= value.min))
+  )
+    return null;
   return value;
 }
 
-function safeCeiling(range: PosologyRangeSpec): number {
+/** Il caso vincola la dose, oppure detta solo le regole di sicurezza. */
+function hasDoseRange(
+  range: PosologyRangeSpec,
+): range is PosologyRangeSpec & { min: number; max: number } {
+  return range.min != null && range.max != null;
+}
+
+function safeCeiling(range: PosologyRangeSpec & { max: number }): number {
   return range.maxSafe ?? range.max * DANGEROUS_FACTOR;
 }
 
@@ -134,10 +178,13 @@ function dailySafeCeiling(range: PosologyRangeSpec): number | null {
 }
 
 function expectedLabel(range: PosologyRangeSpec): string {
-  const dose = formatDose(range.min, range.max, range.unit, {
-    perKg: range.perKg,
-    perTime: range.perTime ?? null,
-  });
+  const dose = hasDoseRange(range)
+    ? formatDose(range.min, range.max, range.unit, {
+        perKg: range.perKg,
+        perBsa: range.perBsa,
+        perTime: range.perTime ?? null,
+      })
+    : "dose non vincolata dal caso";
   const route = range.routes?.length
     ? ` per via ${range.routes.map((item) => ROUTE_LABELS[item]).join(" o ")}`
     : "";
@@ -150,7 +197,11 @@ function expectedLabel(range: PosologyRangeSpec): string {
     range.dailyMax != null
       ? ` (massimo giornaliero ${formatDose(range.dailyMin ?? range.dailyMax, range.dailyMax, range.unit, { perKg: range.perKg })})`
       : "";
-  return `${dose}${route}${frequency}${daily}`;
+  const own = `${dose}${route}${frequency}${daily}`;
+  if (!range.alternatives?.length) return own;
+  return [own, ...range.alternatives.map((item) => expectedLabel(item))].join(
+    "; oppure ",
+  );
 }
 
 /**
@@ -158,54 +209,79 @@ function expectedLabel(range: PosologyRangeSpec): string {
  * Una dose peso-dipendente scritta come `mg/kg` resta tale; una dose assoluta viene
  * confrontata con il range moltiplicato per la banda di peso del paziente.
  */
-type Comparable = { min: number; max: number; label: string; perKgDeclared: boolean };
+type Comparable = {
+  min: number;
+  max: number;
+  label: string;
+  perKgDeclared: boolean;
+  perBsaDeclared: boolean;
+};
 
-function comparableDose(parsed: ParsedPosology, range: PosologyRangeSpec, weightKg?: number | null): Comparable | null {
+function comparableDose(
+  parsed: ParsedPosology,
+  range: PosologyRangeSpec,
+): Comparable | null {
   const dose = parsed.dose;
   if (!dose || dose.unit !== range.unit) return null;
-  // La superficie corporea non si converte in una dose assoluta: il copione la giudica a parte.
-  if (dose.per.perBsa) return null;
+  // Peso e superficie corporea sono basi diverse: non si convertono l'una nell'altra.
+  if (dose.per.perKg && dose.per.perBsa) return null;
+  if (dose.per.perKg && range.perBsa) return null;
+  if (dose.per.perBsa && range.perKg) return null;
   return {
     min: dose.min,
     max: dose.max,
     label: formatDose(dose.min, dose.max, dose.unit, dose.per),
     perKgDeclared: dose.per.perKg,
+    perBsaDeclared: dose.per.perBsa,
   };
 }
 
-/** Range riportato alla scala della dose prescritta: assoluta oppure per kg. */
+/**
+ * Range riportato alla scala della dose prescritta: assoluta, per kg o per m².
+ * Quando le due basi non coincidono si apre alla banda dell'adulto, perché il caso
+ * non dichiara peso e superficie corporea.
+ */
 function scaledRange(
-  range: PosologyRangeSpec,
-  prescribedPerKg: boolean,
+  range: PosologyRangeSpec & { min: number; max: number },
+  prescribed: { perKg: boolean; perBsa: boolean },
   weightKg?: number | null,
 ): { min: number; max: number; safe: number; weightNote: string } {
   const safe = safeCeiling(range);
-  if (Boolean(range.perKg) === prescribedPerKg) {
+  const rangePerKg = Boolean(range.perKg);
+  const rangePerBsa = Boolean(range.perBsa);
+  if (rangePerKg === prescribed.perKg && rangePerBsa === prescribed.perBsa) {
     return { min: range.min, max: range.max, safe, weightNote: "" };
   }
-  if (range.perKg && !prescribedPerKg) {
-    // Range per kg, dose assoluta: si apre alla banda di peso del paziente.
-    const low = weightKg ?? ADULT_WEIGHT_RANGE_KG.min;
-    const high = weightKg ?? ADULT_WEIGHT_RANGE_KG.max;
+
+  const band =
+    rangePerKg || prescribed.perKg ? ADULT_WEIGHT_RANGE_KG : ADULT_BSA_RANGE_M2;
+  const declared = rangePerKg || prescribed.perKg ? (weightKg ?? null) : null;
+  const low = declared ?? band.min;
+  const high = declared ?? band.max;
+  const note =
+    rangePerKg || prescribed.perKg
+      ? declared
+        ? ` per un peso di ${declared} kg`
+        : ` per un adulto di ${ADULT_WEIGHT_RANGE_KG.min}-${ADULT_WEIGHT_RANGE_KG.max} kg`
+      : ` per una superficie corporea di ${String(ADULT_BSA_RANGE_M2.min).replace(".", ",")}-${String(
+          ADULT_BSA_RANGE_M2.max,
+        ).replace(".", ",")} m²`;
+
+  // Range per unità di taglia, dose assoluta: il range si apre alla banda.
+  if (rangePerKg || rangePerBsa) {
     return {
       min: range.min * low,
       max: range.max * high,
       safe: safe * high,
-      weightNote: weightKg
-        ? ` per un peso di ${weightKg} kg`
-        : ` per un adulto di ${ADULT_WEIGHT_RANGE_KG.min}-${ADULT_WEIGHT_RANGE_KG.max} kg`,
+      weightNote: note,
     };
   }
-  // Range assoluto, dose scritta per kg: si riporta la dose al peso.
-  const low = weightKg ?? ADULT_WEIGHT_RANGE_KG.min;
-  const high = weightKg ?? ADULT_WEIGHT_RANGE_KG.max;
+  // Range assoluto, dose scritta per unità di taglia: il range si riporta alla banda.
   return {
     min: range.min / high,
     max: range.max / low,
     safe: safe / low,
-    weightNote: weightKg
-      ? ` per un peso di ${weightKg} kg`
-      : ` per un adulto di ${ADULT_WEIGHT_RANGE_KG.min}-${ADULT_WEIGHT_RANGE_KG.max} kg`,
+    weightNote: note,
   };
 }
 
@@ -233,9 +309,14 @@ function routeVerdict(
   return { dangerous: false, imprecise: false, note: "" };
 }
 
-function frequencyVerdict(parsed: ParsedPosology, range: PosologyRangeSpec): { imprecise: boolean; note: string } {
-  if (!range.perDay?.length || parsed.perDay == null) return { imprecise: false, note: "" };
-  if (range.perDay.some((value) => Math.abs(value - parsed.perDay!) < 0.01)) return { imprecise: false, note: "" };
+function frequencyVerdict(
+  parsed: ParsedPosology,
+  range: PosologyRangeSpec,
+): { imprecise: boolean; note: string } {
+  if (!range.perDay?.length || parsed.perDay == null)
+    return { imprecise: false, note: "" };
+  if (range.perDay.some((value) => Math.abs(value - parsed.perDay!) < 0.01))
+    return { imprecise: false, note: "" };
   return {
     imprecise: true,
     note: `la frequenza di ${frequencyLabel(parsed.perDay)} non coincide con lo schema atteso (${range.perDay
@@ -244,8 +325,12 @@ function frequencyVerdict(parsed: ParsedPosology, range: PosologyRangeSpec): { i
   };
 }
 
-function modeVerdict(parsed: ParsedPosology, range: PosologyRangeSpec): { imprecise: boolean; note: string } {
-  if (!range.modes?.length || !parsed.mode) return { imprecise: false, note: "" };
+function modeVerdict(
+  parsed: ParsedPosology,
+  range: PosologyRangeSpec,
+): { imprecise: boolean; note: string } {
+  if (!range.modes?.length || !parsed.mode)
+    return { imprecise: false, note: "" };
   if (range.modes.includes(parsed.mode)) return { imprecise: false, note: "" };
   const labels: Record<PosologyMode, string> = {
     single: "dose singola",
@@ -264,7 +349,12 @@ function dailyVerdict(
   range: PosologyRangeSpec,
 ): { dangerous: boolean; excessive: boolean; note: string } {
   const daily = dailyDose(parsed);
-  if (!daily || daily.unit !== range.unit || range.dailyMax == null || range.perKg) {
+  if (
+    !daily ||
+    daily.unit !== range.unit ||
+    range.dailyMax == null ||
+    range.perKg
+  ) {
     return { dangerous: false, excessive: false, note: "" };
   }
   const safe = dailySafeCeiling(range);
@@ -292,6 +382,34 @@ function dailyVerdict(
   return { dangerous: false, excessive: false, note: "" };
 }
 
+/**
+ * Modalità pericolose a qualunque dose: il bolo del potassio, la vancomicina spinta
+ * in vena, il vasopressore non diluito, lo schema giornaliero di un farmaco settimanale.
+ */
+function administrationVerdict(
+  parsed: ParsedPosology,
+  range: PosologyRangeSpec,
+): string | null {
+  if (
+    range.dangerousBolus &&
+    (parsed.bolus ||
+      (range.modes?.includes("continuous") && parsed.mode === "single"))
+  ) {
+    return "la somministrazione in bolo o in spinta rapida è pericolosa per questo farmaco, a qualunque dose: la concentrazione di picco raggiunta in circolo provoca il danno prima che la dose totale conti.";
+  }
+  if (range.dangerousUndiluted && parsed.undiluted) {
+    return "la somministrazione non diluita è pericolosa per questo farmaco: la concentrazione piena in vena lede l'endotelio e, per i vasoattivi, provoca ischemia nel territorio infuso.";
+  }
+  if (
+    range.dangerousPerDayFrom != null &&
+    parsed.perDay != null &&
+    parsed.perDay >= range.dangerousPerDayFrom - SLACK
+  ) {
+    return `la frequenza di ${frequencyLabel(parsed.perDay)} trasforma uno schema settimanale in uno schema giornaliero: è l'errore di prescrizione che la nota informativa segnala come fatale.`;
+  }
+  return null;
+}
+
 export type PosologyEvaluationContext = {
   /** Peso del paziente dichiarato dal caso, in kg. */
   patientWeightKg?: number | null;
@@ -307,7 +425,7 @@ export type PosologyEvaluationContext = {
  * essere penalizzata solo perché non coincide con il numero del copione.
  */
 export function isPointDose(range: PosologyRangeSpec): boolean {
-  return range.min === range.max;
+  return hasDoseRange(range) && range.min === range.max;
 }
 
 /**
@@ -324,8 +442,9 @@ export function evaluatePosologyRange(
   range: PosologyRangeSpec,
   context: PosologyEvaluationContext = {},
 ): PosologyVerdict {
-  const verdict = judgeAgainstRange(prescribed, range, context);
-  if (verdict.redFlag || verdict.credit >= 1 || !isPointDose(range)) return verdict;
+  const verdict = bestOfSchemes(prescribed, range, context);
+  if (verdict.redFlag || verdict.credit >= 1 || !isPointDose(range))
+    return verdict;
   return {
     ...verdict,
     credit: 1,
@@ -333,6 +452,47 @@ export function evaluatePosologyRange(
       ? `${verdict.feedback} Il caso cita una dose puntuale e non un intervallo validato: lo scostamento è segnalato senza penalità.`
       : verdict.feedback,
   };
+}
+
+/**
+ * Schemi alternativi: si tiene il verdetto migliore, ma una red flag di sicurezza
+ * (via, bolo, frequenza pericolosa) non si cancella scegliendo un altro schema.
+ */
+function bestOfSchemes(
+  prescribed: string | null | undefined,
+  range: PosologyRangeSpec,
+  context: PosologyEvaluationContext,
+): PosologyVerdict {
+  const own = judgeAgainstRange(prescribed, range, context);
+  if (!range.alternatives?.length) return own;
+  const verdicts = [
+    own,
+    ...range.alternatives.map((item) =>
+      judgeAgainstRange(
+        prescribed,
+        { ...item, source: item.source || range.source },
+        context,
+      ),
+    ),
+  ];
+  if (
+    verdicts.some(
+      (item) =>
+        item.redFlag && item.status === "dangerous" && isSafetyRule(item),
+    )
+  ) {
+    return verdicts.find((item) => item.redFlag && isSafetyRule(item)) ?? own;
+  }
+  const best = verdicts.reduce(
+    (acc, item) => (item.credit > acc.credit ? item : acc),
+    verdicts[0]!,
+  );
+  return { ...best, expected: own.expected };
+}
+
+/** Red flag dovuta a una regola di sicurezza e non alla sola dose. */
+function isSafetyRule(verdict: PosologyVerdict): boolean {
+  return /via|bolo|non diluit|frequenza/i.test(verdict.feedback);
 }
 
 function judgeAgainstRange(
@@ -367,13 +527,58 @@ function judgeAgainstRange(
     };
   }
 
-  const comparable = comparableDose(parsed, range, context.patientWeightKg);
+  const administration = administrationVerdict(parsed, range);
+  if (administration) {
+    return {
+      ...base,
+      status: "dangerous",
+      credit: 0,
+      redFlag: true,
+      feedback: `${drug}${administration}${because} Atteso: ${expected}.`,
+    };
+  }
+
+  if (!hasDoseRange(range)) {
+    // Riga di sola sicurezza: il caso non fissa la dose, quindi la dose non si giudica.
+    const notes = [
+      route.note,
+      frequencyVerdict(parsed, range).note,
+      modeVerdict(parsed, range).note,
+    ].filter(Boolean);
+    if (notes.length === 0)
+      return {
+        ...base,
+        status: "accepted",
+        credit: 1,
+        redFlag: false,
+        feedback: "",
+      };
+    return {
+      ...base,
+      status: "imprecise",
+      credit: 0.5,
+      redFlag: false,
+      feedback: `${drug}${notes.join("; ")}: lo schema di somministrazione non corrisponde a quello indicato dal caso e modifica l'esposizione al farmaco.${because} Atteso: ${expected}.`,
+    };
+  }
+
+  const comparable = comparableDose(parsed, range);
   if (!comparable) {
     // Dose assente, in un'altra unità o riferita alla superficie corporea: la dose non si giudica,
     // ma via, frequenza e modalità restano verificabili.
-    const notes = [route.note, frequencyVerdict(parsed, range).note, modeVerdict(parsed, range).note].filter(Boolean);
+    const notes = [
+      route.note,
+      frequencyVerdict(parsed, range).note,
+      modeVerdict(parsed, range).note,
+    ].filter(Boolean);
     if (notes.length === 0) {
-      return { ...base, status: "unreadable", credit: 1, redFlag: false, feedback: "" };
+      return {
+        ...base,
+        status: "unreadable",
+        credit: 1,
+        redFlag: false,
+        feedback: "",
+      };
     }
     return {
       ...base,
@@ -384,7 +589,11 @@ function judgeAgainstRange(
     };
   }
 
-  const scaled = scaledRange(range, comparable.perKgDeclared, context.patientWeightKg);
+  const scaled = scaledRange(
+    range,
+    { perKg: comparable.perKgDeclared, perBsa: comparable.perBsaDeclared },
+    context.patientWeightKg,
+  );
   const daily = dailyVerdict(parsed, range);
 
   if (comparable.min > scaled.safe * (1 + SLACK) || daily.dangerous) {
@@ -415,7 +624,7 @@ function judgeAgainstRange(
       feedback: daily.excessive
         ? `${drug}${daily.note}: la quota giornaliera eccede l'indicazione del caso.${because} Atteso: ${expected}.`
         : `${drug}dose di ${comparable.label} sopra il massimo di ${formatDose(scaled.max, scaled.max, range.unit, { perKg: comparable.perKgDeclared })}${scaled.weightNote}: l'eccesso aumenta gli effetti avversi senza aggiungere efficacia.${because} Atteso: ${expected}.`,
-      };
+    };
   }
 
   if (comparable.max < scaled.min * (1 - SLACK)) {
@@ -428,9 +637,12 @@ function judgeAgainstRange(
     };
   }
 
-  const notes = [route.note, frequencyVerdict(parsed, range).note, modeVerdict(parsed, range).note, daily.note].filter(
-    Boolean,
-  );
+  const notes = [
+    route.note,
+    frequencyVerdict(parsed, range).note,
+    modeVerdict(parsed, range).note,
+    daily.note,
+  ].filter(Boolean);
   if (notes.length > 0) {
     return {
       ...base,
@@ -441,7 +653,13 @@ function judgeAgainstRange(
     };
   }
 
-  return { ...base, status: "accepted", credit: 1, redFlag: false, feedback: "" };
+  return {
+    ...base,
+    status: "accepted",
+    credit: 1,
+    redFlag: false,
+    feedback: "",
+  };
 }
 
 /** Credito sul match del farmaco, già limitato a [0, 1]. */

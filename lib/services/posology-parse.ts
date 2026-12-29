@@ -10,9 +10,30 @@
  */
 
 /** Unità canoniche: ogni dose viene riportata a una di queste. */
-export type PosologyUnit = "mg" | "ui" | "meq" | "mmol" | "ml" | "gtt" | "puff" | "cpr" | "fiala" | "percent";
+export type PosologyUnit =
+  | "mg"
+  | "ui"
+  | "meq"
+  | "mmol"
+  | "ml"
+  | "gtt"
+  | "puff"
+  | "cpr"
+  | "fiala"
+  | "percent";
 
-export type PosologyRoute = "ev" | "im" | "sc" | "os" | "inal" | "sl" | "topica" | "rettale" | "transdermica";
+export type PosologyRoute =
+  | "ev"
+  | "im"
+  | "sc"
+  | "os"
+  | "inal"
+  | "sl"
+  | "topica"
+  | "rettale"
+  | "transdermica"
+  /** Intratecale o intrarachidea: per alcuni farmaci è una via letale. */
+  | "intratecale";
 
 export type PosologyMode = "single" | "continuous" | "as_needed";
 
@@ -40,22 +61,28 @@ export type ParsedPosology = {
   perDay: number | null;
   mode: PosologyMode | null;
   route: PosologyRoute | null;
+  /** La posologia descrive un bolo o una spinta rapida in vena. */
+  bolus: boolean;
+  /** La posologia dichiara il farmaco non diluito, puro o diretto in vena. */
+  undiluted: boolean;
   /** Testo normalizzato, utile nei messaggi del report. */
   normalized: string;
 };
 
 /** Minuscolo, senza accenti, con la virgola decimale portata a punto. */
 export function normalizePosology(value: string | null | undefined): string {
-  return (value ?? "")
-    .toLowerCase()
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/(\d),(\d)/g, "$1.$2")
-    // Separatore delle migliaia all'italiana: "1.000.000 UI" è un milione, non uno.
-    .replace(/(\d)\.(?=\d{3}(?:\D|$))/g, "$1")
-    .replace(/[()[\];]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
+  return (
+    (value ?? "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "")
+      .replace(/(\d),(\d)/g, "$1.$2")
+      // Separatore delle migliaia all'italiana: "1.000.000 UI" è un milione, non uno.
+      .replace(/(\d)\.(?=\d{3}(?:\D|$))/g, "$1")
+      .replace(/[()[\];]/g, " ")
+      .replace(/\s+/g, " ")
+      .trim()
+  );
 }
 
 /** Da unità scritta a unità canonica, con il fattore di conversione. */
@@ -71,8 +98,16 @@ const UNIT_ALIASES: ReadonlyArray<readonly [RegExp, PosologyUnit, number]> = [
   [/^(?:l|litr[oi])$/, "ml", 1000],
   [/^(?:gtt|gocc[ei]a?|gocce)$/, "gtt", 1],
   [/^(?:puff|spruzz[oi]|erogazion[ei]|inalazion[ei])$/, "puff", 1],
-  [/^(?:cpr|cp|cps|compress[ae]|capsul[ae]|bustin[ae]|supposta|supposte)$/, "cpr", 1],
-  [/^(?:fial[ae]|f|flacon[ei]|flaconcin[oi]|sacca|sacche|siring[ahe])$/, "fiala", 1],
+  [
+    /^(?:cpr|cp|cps|compress[ae]|capsul[ae]|bustin[ae]|supposta|supposte)$/,
+    "cpr",
+    1,
+  ],
+  [
+    /^(?:fial[ae]|f|flacon[ei]|flaconcin[oi]|sacca|sacche|siring[ahe])$/,
+    "fiala",
+    1,
+  ],
   [/^%$/, "percent", 1],
 ];
 
@@ -102,9 +137,9 @@ function unitOf(raw: string): readonly [PosologyUnit, number] | null {
 }
 
 function readPer(suffix: string): PosologyPer {
-  const parts = (suffix.match(/\/\s*(kg|m2|mq|h|ora|ore|min|minuto|die|giorno)/g) ?? []).map((part) =>
-    part.replace(/[\s/]/g, ""),
-  );
+  const parts = (
+    suffix.match(/\/\s*(kg|m2|mq|h|ora|ore|min|minuto|die|giorno)/g) ?? []
+  ).map((part) => part.replace(/[\s/]/g, ""));
   return {
     perKg: parts.includes("kg"),
     perBsa: parts.includes("m2") || parts.includes("mq"),
@@ -135,17 +170,22 @@ function readDose(text: string): ParsedDose | null {
 
 /** Somministrazioni al giorno. `ogni 8 ore` = 3, `BID` = 2, `x2` = 2, `die` = 1. */
 export function readPerDay(text: string): number | null {
-  const everyHours = /(?:ogni|\bq)\s*(\d+(?:\.\d+)?)\s*(?:h\b|ore|ora)/.exec(text);
+  const everyHours = /(?:ogni|\bq)\s*(\d+(?:\.\d+)?)\s*(?:h\b|ore|ora)/.exec(
+    text,
+  );
   if (everyHours) {
     const hours = Number(everyHours[1]);
     if (hours > 0) return round(24 / hours);
   }
   const everyDays = /ogni\s*(\d+)\s*(?:giorni|die)/.exec(text);
-  if (everyDays && Number(everyDays[1]) > 0) return round(1 / Number(everyDays[1]));
-  const times = /(\d+)\s*(?:volte|volta|x)\s*(?:\/\s*)?(?:al|a|nelle|in|per)?\s*(?:die|giorno|giornalier[ae]|24\s*(?:h|ore))?/.exec(
-    text,
-  );
-  if (times && /volte|volta|die|giorno|giornalier|24/.test(times[0])) return Number(times[1]);
+  if (everyDays && Number(everyDays[1]) > 0)
+    return round(1 / Number(everyDays[1]));
+  const times =
+    /(\d+)\s*(?:volte|volta|x)\s*(?:\/\s*)?(?:al|a|nelle|in|per)?\s*(?:die|giorno|giornalier[ae]|24\s*(?:h|ore))?/.exec(
+      text,
+    );
+  if (times && /volte|volta|die|giorno|giornalier|24/.test(times[0]))
+    return Number(times[1]);
   // "x2", "x 3": moltiplicatore delle somministrazioni, non una dose.
   const compact = /(?:^|\s)x\s*(\d)(?!\d)/.exec(text);
   if (compact) return Number(compact[1]);
@@ -162,45 +202,86 @@ function round(value: number): number {
 }
 
 function readMode(text: string): PosologyMode | null {
-  if (/al bisogno|\bprn\b|se necessario|se serve|\bal\s*bis\b/.test(text)) return "as_needed";
-  if (/infusione|in continuo|continua|\bev\s*continua|pompa|\/\s*(?:h|ora|min)\b|mg\/kg\/min/.test(text)) {
+  if (/al bisogno|\bprn\b|se necessario|se serve|\bal\s*bis\b/.test(text))
+    return "as_needed";
+  if (
+    /infusione|in continuo|continua|\bev\s*continua|pompa|\/\s*(?:h|ora|min)\b|mg\/kg\/min/.test(
+      text,
+    )
+  ) {
     return "continuous";
   }
-  if (/dose singola|dose unica|singola dose|una tantum|\bbolo\b|\bstat\b|in acuto|dose di carico|carico/.test(text)) {
+  if (
+    /dose singola|dose unica|singola dose|una tantum|\bbolo\b|\bstat\b|in acuto|dose di carico|carico/.test(
+      text,
+    )
+  ) {
     return "single";
   }
   return null;
 }
 
 export function readRoute(text: string): PosologyRoute | null {
-  if (/\b(?:ev|iv|e\.v\.|i\.v\.)\b|endoven|intraven|in vena/.test(text)) return "ev";
+  // L'intratecale va letta prima delle altre: compare accanto alla via endovenosa dello schema.
+  if (/intrateca|intrarachid|\bit\s*\(intrateca/.test(text))
+    return "intratecale";
+  if (/\b(?:ev|iv|e\.v\.|i\.v\.)\b|endoven|intraven|in vena/.test(text))
+    return "ev";
   if (/\b(?:im|i\.m\.)\b|intramuscol/.test(text)) return "im";
   if (/\b(?:sc|s\.c\.)\b|sottocut|sotto\s*cute/.test(text)) return "sc";
-  if (/\b(?:sl|s\.l\.)\b|subling|sotto\s*la\s*lingua|orodispers|orosolubil/.test(text)) return "sl";
-  if (/inalator|aerosol|nebulizz|\bspray\b|per inalazione/.test(text)) return "inal";
-  if (/\b(?:os|po|p\.o\.)\b|per os|per bocca|orale|\bbocca\b/.test(text)) return "os";
+  if (
+    /\b(?:sl|s\.l\.)\b|subling|sotto\s*la\s*lingua|orodispers|orosolubil/.test(
+      text,
+    )
+  )
+    return "sl";
+  if (/inalator|aerosol|nebulizz|\bspray\b|per inalazione/.test(text))
+    return "inal";
+  if (/\b(?:os|po|p\.o\.)\b|per os|per bocca|orale|\bbocca\b/.test(text))
+    return "os";
   if (/transderm|cerott/.test(text)) return "transdermica";
   if (/rettal|supposta|supposte|clisma|microclism/.test(text)) return "rettale";
   if (/topic|cutane|crema|pomata|unguento|collirio/.test(text)) return "topica";
   return null;
 }
 
-/** Numeri scritti a parole davanti a una forma farmaceutica: "una fiala" vale 1. */
-const SPELLED_ONE = /\b(?:una|un|uno)\b(?=\s+(?:fiala|fiale|compressa|capsula|bustina|supposta|puff|goccia))/g;
+/** Bolo o spinta rapida: per alcuni farmaci è la modalità che uccide, non la dose. */
+export function readBolus(text: string): boolean {
+  return /\bbolo\b|in bolo|\bpush\b|spinta rapida|\bdiretto in vena\b|\bflash\b|\brapido\b|\brapida\b/.test(
+    text,
+  );
+}
 
-export function parsePosology(value: string | null | undefined): ParsedPosology {
+/** Farmaco non diluito: concentrazione piena in vena periferica. */
+export function readUndiluted(text: string): boolean {
+  return /non diluit|senza diluizione|\bpuro\b|\bpura\b|\bconcentrat/.test(
+    text,
+  );
+}
+
+/** Numeri scritti a parole davanti a una forma farmaceutica: "una fiala" vale 1. */
+const SPELLED_ONE =
+  /\b(?:una|un|uno)\b(?=\s+(?:fiala|fiale|compressa|capsula|bustina|supposta|puff|goccia))/g;
+
+export function parsePosology(
+  value: string | null | undefined,
+): ParsedPosology {
   const normalized = normalizePosology(value).replace(SPELLED_ONE, "1");
   return {
     dose: readDose(normalized),
     perDay: readPerDay(normalized),
     mode: readMode(normalized),
     route: readRoute(normalized),
+    bolus: readBolus(normalized),
+    undiluted: readUndiluted(normalized),
     normalized,
   };
 }
 
 /** Dose giornaliera totale, quando dose singola e frequenza sono entrambe leggibili. */
-export function dailyDose(parsed: ParsedPosology): { min: number; max: number; unit: PosologyUnit } | null {
+export function dailyDose(
+  parsed: ParsedPosology,
+): { min: number; max: number; unit: PosologyUnit } | null {
   if (!parsed.dose || parsed.perDay == null) return null;
   // Una velocità di infusione non si moltiplica per le somministrazioni.
   if (parsed.dose.per.perTime) return null;
@@ -238,9 +319,17 @@ export function unitLabel(unit: PosologyUnit): string {
 }
 
 /** Dose scritta in modo compatto: `500 mg`, `40-80 mg`, `0.5 mg/kg`. */
-export function formatDose(min: number, max: number, unit: PosologyUnit, per?: Partial<PosologyPer>): string {
+export function formatDose(
+  min: number,
+  max: number,
+  unit: PosologyUnit,
+  per?: Partial<PosologyPer>,
+): string {
   const number = (value: number) =>
-    (Number.isInteger(value) ? String(value) : value.toFixed(3).replace(/0+$/, "").replace(/\.$/, "")).replace(".", ",");
+    (Number.isInteger(value)
+      ? String(value)
+      : value.toFixed(3).replace(/0+$/, "").replace(/\.$/, "")
+    ).replace(".", ",");
   const value = min === max ? number(min) : `${number(min)}-${number(max)}`;
   const suffix = `${per?.perKg ? "/kg" : ""}${per?.perBsa ? "/m²" : ""}${per?.perTime ? `/${per.perTime}` : ""}`;
   return `${value} ${unitLabel(unit)}${suffix}`;
@@ -256,6 +345,7 @@ export const ROUTE_LABELS: Readonly<Record<PosologyRoute, string>> = {
   topica: "topica",
   rettale: "rettale",
   transdermica: "transdermica",
+  intratecale: "intratecale",
 };
 
 /** Frequenza in parole, per il feedback: 2 → "2 volte al giorno". */

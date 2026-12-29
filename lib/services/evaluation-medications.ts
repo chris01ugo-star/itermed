@@ -1,5 +1,9 @@
 import type { TherapyDrugSpec, TherapyMatrix } from "@/lib/data/cases/types";
-import { dciForBrand, expandMedicationSearchText, visibleMedicationName } from "@/lib/medications/dci";
+import {
+  dciForBrand,
+  expandMedicationSearchText,
+  visibleMedicationName,
+} from "@/lib/medications/dci";
 import { posologyIsAccepted } from "@/lib/services/posology-match";
 import {
   evaluatePosologyRange,
@@ -42,9 +46,19 @@ export const CONTRAINDICATED_CLINICAL_PENALTY = 40;
  */
 export const DANGEROUS_DOSAGE_PENALTY = 40;
 
-export { normalizePosology, posologyIsAccepted } from "@/lib/services/posology-match";
-export { evaluatePosologyRange, statusLabel as posologyStatusLabel } from "@/lib/services/posology-range";
-export type { PosologyRangeSpec, PosologyStatus, PosologyVerdict } from "@/lib/services/posology-range";
+export {
+  normalizePosology,
+  posologyIsAccepted,
+} from "@/lib/services/posology-match";
+export {
+  evaluatePosologyRange,
+  statusLabel as posologyStatusLabel,
+} from "@/lib/services/posology-range";
+export type {
+  PosologyRangeSpec,
+  PosologyStatus,
+  PosologyVerdict,
+} from "@/lib/services/posology-range";
 
 const SOURCE_REF = "Rif. Gold therapy / prontuario del caso";
 
@@ -267,7 +281,12 @@ const CLASS_ALIASES: Record<string, string[]> = {
   fans: ["ibuprofene", "ketoprofene", "naprossene", "diclofenac", "nimesulide"],
   diuretici: ["furosemide", "torasemide"],
   nitrati: ["nitroglicerina", "isosorbide"],
-  antibiotici: ["amoxicillina", "ceftriaxone", "azitromicina", "ciprofloxacina"],
+  antibiotici: [
+    "amoxicillina",
+    "ceftriaxone",
+    "azitromicina",
+    "ciprofloxacina",
+  ],
   fisiologica: ["sodio cloruro", "ringer"],
   ipp: ["pantoprazolo", "omeprazolo", "lansoprazolo", "esomeprazolo"],
 };
@@ -295,7 +314,9 @@ export function normalizeTherapyText(value: string): string {
 }
 
 function isShortToken(token: string): boolean {
-  return token === "asa" || token === "doac" || token === "fans" || token === "ipp";
+  return (
+    token === "asa" || token === "doac" || token === "fans" || token === "ipp"
+  );
 }
 
 function meaningfulTokens(raw: string): string[] {
@@ -316,7 +337,11 @@ function classAliasesFor(text: string): string[] {
   for (const [key, aliases] of Object.entries(CLASS_ALIASES)) {
     if (norm === key || norm.includes(key)) extra.push(...aliases);
   }
-  if (/(^|\s)asa(\s|$)/.test(norm) || norm.includes("acetilsalicilico") || norm.includes("aspirina")) {
+  if (
+    /(^|\s)asa(\s|$)/.test(norm) ||
+    norm.includes("acetilsalicilico") ||
+    norm.includes("aspirina")
+  ) {
     extra.push(...ASA_ALIASES);
   }
   if (norm.includes("protezione gastrica")) extra.push(...CLASS_ALIASES.ipp);
@@ -327,7 +352,11 @@ function looksLikeDrug(raw: string): boolean {
   const norm = normalizeTherapyText(raw);
   if (!norm) return false;
   if (classAliasesFor(norm).length > 0) return true;
-  if (meaningfulTokens(norm).some((token) => KNOWN_STEM_SET.has(token) || isShortToken(token))) {
+  if (
+    meaningfulTokens(norm).some(
+      (token) => KNOWN_STEM_SET.has(token) || isShortToken(token),
+    )
+  ) {
     return true;
   }
   if (NON_DRUG.test(norm)) return false;
@@ -338,10 +367,18 @@ function specFromText(raw: string, idHint?: string): DrugTarget | null {
   const label = raw.trim();
   if (!label || !looksLikeDrug(label)) return null;
   const stems = [
-    ...new Set([...meaningfulTokens(label).filter((t) => KNOWN_STEM_SET.has(t) || isShortToken(t)), ...classAliasesFor(label)]),
+    ...new Set([
+      ...meaningfulTokens(label).filter(
+        (t) => KNOWN_STEM_SET.has(t) || isShortToken(t),
+      ),
+      ...classAliasesFor(label),
+    ]),
   ];
   if (stems.length === 0) return null;
-  const id = idHint?.trim() || stems[0] || normalizeTherapyText(label).replace(/\s+/g, "_");
+  const id =
+    idHint?.trim() ||
+    stems[0] ||
+    normalizeTherapyText(label).replace(/\s+/g, "_");
   return { id, label, aliases: stems };
 }
 
@@ -350,14 +387,22 @@ function slotFromString(raw: string, index: number): IndicatedSlot | null {
   if (!text || STOP_ACTION.test(text)) return null;
   const anyOf = /\s+o\s+|_o_/i.test(text);
   if (anyOf) {
-    const parts = text.split(/\s+o\s+|_o_/i).map((part) => part.trim()).filter(Boolean);
+    const parts = text
+      .split(/\s+o\s+|_o_/i)
+      .map((part) => part.trim())
+      .filter(Boolean);
     const options = parts
       .map((part, partIndex) => specFromText(part, `opt_${index}_${partIndex}`))
       .filter((spec): spec is DrugTarget => spec != null);
     if (options.length === 0) {
       const whole = specFromText(text, `ind_${index}`);
       if (!whole) return null;
-      return { id: whole.id, label: whole.label, mode: "required", options: [whole] };
+      return {
+        id: whole.id,
+        label: whole.label,
+        mode: "required",
+        options: [whole],
+      };
     }
     return {
       id: `any_${index}`,
@@ -382,17 +427,27 @@ function asDrugSpec(value: unknown): DrugTarget | null {
   if (!value || typeof value !== "object") return null;
   const row = value as Record<string, unknown>;
   const id = typeof row.id === "string" ? row.id.trim() : "";
-  const label = typeof row.label === "string" && row.label.trim() ? row.label.trim() : id;
+  const label =
+    typeof row.label === "string" && row.label.trim() ? row.label.trim() : id;
   const aliases = Array.isArray(row.aliases)
-    ? row.aliases.filter((alias): alias is string => typeof alias === "string" && alias.trim().length > 0)
+    ? row.aliases.filter(
+        (alias): alias is string =>
+          typeof alias === "string" && alias.trim().length > 0,
+      )
     : [];
   if (!id && !label) return null;
-  const spec = specFromText(aliases.length > 0 ? `${label} ${aliases.join(" ")}` : label, id || undefined);
+  const spec = specFromText(
+    aliases.length > 0 ? `${label} ${aliases.join(" ")}` : label,
+    id || undefined,
+  );
   const validDosages = readValidDosages(row);
   const doseRange = readPosologyRange(row.doseRange);
   const priceEuro = readPriceEuro(row);
   const dosageForms = Array.isArray(row.dosageForms)
-    ? row.dosageForms.filter((form): form is string => typeof form === "string" && form.trim().length > 0)
+    ? row.dosageForms.filter(
+        (form): form is string =>
+          typeof form === "string" && form.trim().length > 0,
+      )
     : [];
   const priced = {
     ...(doseRange ? { doseRange } : {}),
@@ -400,13 +455,22 @@ function asDrugSpec(value: unknown): DrugTarget | null {
     ...(row.critical === true ? { critical: true } : {}),
     ...(row.exact === true ? { exact: true } : {}),
     ...(dosageForms.length > 0 ? { dosageForms } : {}),
-    ...(typeof row.rationale === "string" && row.rationale.trim() ? { rationale: row.rationale.trim() } : {}),
+    ...(typeof row.rationale === "string" && row.rationale.trim()
+      ? { rationale: row.rationale.trim() }
+      : {}),
   };
   if (spec) {
     return {
       id: id || spec.id,
       label: label || spec.label,
-      aliases: [...new Set([...spec.aliases, ...aliases.map((alias) => normalizeTherapyText(alias)).filter(Boolean)])],
+      aliases: [
+        ...new Set([
+          ...spec.aliases,
+          ...aliases
+            .map((alias) => normalizeTherapyText(alias))
+            .filter(Boolean),
+        ]),
+      ],
       ...(validDosages ? { validDosages } : {}),
       ...priced,
     };
@@ -422,7 +486,8 @@ function asDrugSpec(value: unknown): DrugTarget | null {
 }
 
 function readPriceEuro(row: Record<string, unknown>): number | undefined {
-  const n = typeof row.priceEuro === "number" ? row.priceEuro : Number(row.priceEuro);
+  const n =
+    typeof row.priceEuro === "number" ? row.priceEuro : Number(row.priceEuro);
   if (!Number.isFinite(n) || n < 0) return undefined;
   return n;
 }
@@ -430,7 +495,10 @@ function readPriceEuro(row: Record<string, unknown>): number | undefined {
 function readValidDosages(row: Record<string, unknown>): string[] | undefined {
   if (!Array.isArray(row.validDosages)) return undefined;
   const list = row.validDosages
-    .filter((item): item is string => typeof item === "string" && item.trim().length > 0)
+    .filter(
+      (item): item is string =>
+        typeof item === "string" && item.trim().length > 0,
+    )
     .map((item) => item.trim());
   return list.length > 0 ? list : undefined;
 }
@@ -439,11 +507,15 @@ function parseCanonical(matrix: TherapyMatrix): ParsedTherapy {
   const indicated: IndicatedSlot[] = [];
   matrix.indicated.forEach((slot, index) => {
     if ("anyOf" in slot) {
-      const options = slot.anyOf.map(asDrugSpec).filter((spec): spec is DrugTarget => spec != null);
+      const options = slot.anyOf
+        .map(asDrugSpec)
+        .filter((spec): spec is DrugTarget => spec != null);
       if (options.length === 0) return;
       indicated.push({
         id: `any_${index}`,
-        label: slot.label?.trim() || options.map((option) => option.label).join(" o "),
+        label:
+          slot.label?.trim() ||
+          options.map((option) => option.label).join(" o "),
         mode: "anyOf",
         options,
       });
@@ -451,21 +523,33 @@ function parseCanonical(matrix: TherapyMatrix): ParsedTherapy {
     }
     const spec = asDrugSpec(slot);
     if (!spec) return;
-    indicated.push({ id: spec.id, label: spec.label, mode: "required", options: [spec] });
+    indicated.push({
+      id: spec.id,
+      label: spec.label,
+      mode: "required",
+      options: [spec],
+    });
   });
   return {
     indicated,
-    optional: (matrix.optional ?? []).map(asDrugSpec).filter((spec): spec is DrugTarget => spec != null),
-    inappropriate: (matrix.inappropriate ?? []).map(asDrugSpec).filter((spec): spec is DrugTarget => spec != null),
-    contraindicated: (matrix.contraindicated ?? []).map(asDrugSpec).filter((spec): spec is DrugTarget => spec != null),
+    optional: (matrix.optional ?? [])
+      .map(asDrugSpec)
+      .filter((spec): spec is DrugTarget => spec != null),
+    inappropriate: (matrix.inappropriate ?? [])
+      .map(asDrugSpec)
+      .filter((spec): spec is DrugTarget => spec != null),
+    contraindicated: (matrix.contraindicated ?? [])
+      .map(asDrugSpec)
+      .filter((spec): spec is DrugTarget => spec != null),
   };
 }
 
-function pushLegacyList(
-  target: DrugTarget[],
-  value: unknown,
-) {
-  const rows = Array.isArray(value) ? value : typeof value === "string" ? [value] : [];
+function pushLegacyList(target: DrugTarget[], value: unknown) {
+  const rows = Array.isArray(value)
+    ? value
+    : typeof value === "string"
+      ? [value]
+      : [];
   for (const row of rows) {
     if (typeof row !== "string") {
       const spec = asDrugSpec(row);
@@ -487,10 +571,19 @@ function parseLegacyGoldTherapy(raw: Record<string, unknown>): ParsedTherapy {
   const inappropriate: DrugTarget[] = [];
   const contraindicated: DrugTarget[] = [];
 
-  const indicatedKeys = ["immediate", "ifUnstable", "ifMoreStable", "anticoagulation"] as const;
+  const indicatedKeys = [
+    "immediate",
+    "ifUnstable",
+    "ifMoreStable",
+    "anticoagulation",
+  ] as const;
   for (const key of indicatedKeys) {
     const value = raw[key];
-    const rows = Array.isArray(value) ? value : typeof value === "string" ? [value] : [];
+    const rows = Array.isArray(value)
+      ? value
+      : typeof value === "string"
+        ? [value]
+        : [];
     rows.forEach((row) => {
       if (typeof row !== "string") return;
       const stopped = contraindicatedFromStopAction(row);
@@ -532,7 +625,8 @@ function isCanonicalMatrix(value: unknown): value is TherapyMatrix {
 }
 
 export function resolveTherapyMatrix(baseline: unknown): ParsedTherapy | null {
-  if (!baseline || typeof baseline !== "object" || Array.isArray(baseline)) return null;
+  if (!baseline || typeof baseline !== "object" || Array.isArray(baseline))
+    return null;
   const record = baseline as Record<string, unknown>;
   const canonical = record.therapyMatrix;
   const legacy = record.goldTherapy;
@@ -588,29 +682,51 @@ function includesTerm(haystack: string, needle: string): boolean {
   // Inizio di parola: "adrenalina" non deve riconoscere la noradrenalina.
   if (needle.length >= 5) {
     // Il metilprednisolone vale come prednisolone nelle terapie steroidee sistemiche.
-    if (needle === "prednisolone" && haystack.includes("metilprednisolone")) return true;
+    if (needle === "prednisolone" && haystack.includes("metilprednisolone"))
+      return true;
     return ` ${haystack}`.includes(` ${needle}`);
   }
   return new RegExp(`(?:^|\\s)${needle}(?:\\s|$)`).test(haystack);
 }
 
 /** Le condizioni che il nome da solo non esprime: formulazione, molecola singola, associazione completa. */
-function presentationMatches(rx: PrescriptionLike, target: DrugTarget): boolean {
+function presentationMatches(
+  rx: PrescriptionLike,
+  target: DrugTarget,
+): boolean {
   if (target.dosageForms?.length && rx.dosageForm) {
     const form = normalizeTherapyText(rx.dosageForm);
-    if (!target.dosageForms.some((wanted) => form.startsWith(normalizeTherapyText(wanted)))) return false;
+    if (
+      !target.dosageForms.some((wanted) =>
+        form.startsWith(normalizeTherapyText(wanted)),
+      )
+    )
+      return false;
   }
-  const ingredient = normalizeTherapyText(visibleMedicationName(rx.commercialName, rx.activeIngredient));
-  if (target.exact && ingredient !== normalizeTherapyText(target.label)) return false;
+  const ingredient = normalizeTherapyText(
+    visibleMedicationName(rx.commercialName, rx.activeIngredient),
+  );
+  if (target.exact && ingredient !== normalizeTherapyText(target.label))
+    return false;
   // "Amoxicillina/Acido clavulanico" chiede l'associazione: l'amoxicillina da sola non basta.
   const label = normalizeTherapyText(target.label);
   const isCombination =
-    target.label.includes("/") && target.aliases.some((alias) => normalizeTherapyText(alias) === label);
-  if (isCombination && target.label.split("/").some((part) => normalizeTherapyText(part) === ingredient)) return false;
+    target.label.includes("/") &&
+    target.aliases.some((alias) => normalizeTherapyText(alias) === label);
+  if (
+    isCombination &&
+    target.label
+      .split("/")
+      .some((part) => normalizeTherapyText(part) === ingredient)
+  )
+    return false;
   return true;
 }
 
-function prescriptionMatches(rx: PrescriptionLike, target: DrugTarget): boolean {
+function prescriptionMatches(
+  rx: PrescriptionLike,
+  target: DrugTarget,
+): boolean {
   if (!presentationMatches(rx, target)) return false;
   const hay = prescriptionHaystack(rx);
   const needles = needlesFor(target);
@@ -621,7 +737,8 @@ function prescriptionMatches(rx: PrescriptionLike, target: DrugTarget): boolean 
   return needles.some((needle) => includesTerm(hay, needle));
 }
 
-export type MedicationEconomyRole = "indicated" | "inappropriate" | "contraindicated" | "neutral";
+export type MedicationEconomyRole =
+  "indicated" | "inappropriate" | "contraindicated" | "neutral";
 
 export type MedicationEconomyLine = {
   id: string;
@@ -668,7 +785,9 @@ export function summarizeMedicationEconomics(params: {
   lines: MedicationEconomyLine[];
   omittedIndicated: MedicationEconomyLine[];
 } {
-  const prescriptions = Array.isArray(params.prescriptions) ? params.prescriptions : [];
+  const prescriptions = Array.isArray(params.prescriptions)
+    ? params.prescriptions
+    : [];
   const matrix = resolveTherapyMatrix(params.baselineExamFindings);
 
   const roleOf = (rx: PricedPrescription): MedicationEconomyRole => {
@@ -676,10 +795,16 @@ export function summarizeMedicationEconomics(params: {
     const indicated = matrix.indicated.some((slot) =>
       slot.options.some((option) => prescriptionMatches(rx, option)),
     );
-    if (matrix.contraindicated.some((target) => (target.critical || !indicated) && prescriptionMatches(rx, target))) {
+    if (
+      matrix.contraindicated.some(
+        (target) =>
+          (target.critical || !indicated) && prescriptionMatches(rx, target),
+      )
+    ) {
       return "contraindicated";
     }
-    if (matrix.inappropriate.some((target) => prescriptionMatches(rx, target))) return "inappropriate";
+    if (matrix.inappropriate.some((target) => prescriptionMatches(rx, target)))
+      return "inappropriate";
     return indicated ? "indicated" : "neutral";
   };
 
@@ -690,8 +815,10 @@ export function summarizeMedicationEconomics(params: {
     role: roleOf(rx),
   }));
   const isExcluded = (line: MedicationEconomyLine) =>
-    isHighCost(line.costEuro) && (line.role === "indicated" || line.role === "neutral");
-  const total = (rows: MedicationEconomyLine[]) => rows.reduce((sum, line) => sum + line.costEuro, 0);
+    isHighCost(line.costEuro) &&
+    (line.role === "indicated" || line.role === "neutral");
+  const total = (rows: MedicationEconomyLine[]) =>
+    rows.reduce((sum, line) => sum + line.costEuro, 0);
   const lines = allLines.filter((line) => !isExcluded(line));
   const medicationSpendEuro = total(lines);
   const excludedMedicationEuro = total(allLines.filter(isExcluded));
@@ -749,7 +876,14 @@ export function summarizeMedicationEconomics(params: {
     });
   });
 
-  return { hasTherapyMatrix: true, medicationSpendEuro, excludedMedicationEuro, idealMedicationEuro, lines, omittedIndicated };
+  return {
+    hasTherapyMatrix: true,
+    medicationSpendEuro,
+    excludedMedicationEuro,
+    idealMedicationEuro,
+    lines,
+    omittedIndicated,
+  };
 }
 
 function firstMatch(
@@ -778,15 +912,22 @@ export function readTherapyContext(baseline: unknown): TherapyContext {
 }
 
 function readPatientWeightKg(baseline: unknown): number | null {
-  if (!baseline || typeof baseline !== "object" || Array.isArray(baseline)) return null;
+  if (!baseline || typeof baseline !== "object" || Array.isArray(baseline))
+    return null;
   const root = baseline as Record<string, unknown>;
   const nested = [root, root.patient, root.vitals, root.demographics].filter(
-    (value): value is Record<string, unknown> => Boolean(value) && typeof value === "object" && !Array.isArray(value),
+    (value): value is Record<string, unknown> =>
+      Boolean(value) && typeof value === "object" && !Array.isArray(value),
   );
   for (const row of nested) {
     for (const key of ["weightKg", "pesoKg", "weight", "peso"]) {
       const raw = row[key];
-      const value = typeof raw === "number" ? raw : typeof raw === "string" ? Number(raw.replace(",", ".")) : NaN;
+      const value =
+        typeof raw === "number"
+          ? raw
+          : typeof raw === "string"
+            ? Number(raw.replace(",", "."))
+            : NaN;
       if (Number.isFinite(value) && value >= 20 && value <= 300) return value;
     }
   }
@@ -817,11 +958,18 @@ function judgePosology(
       patientWeightKg: context.patientWeightKg,
       // La via registrata dal ricettario ("endovenosa", "orale") vale quando la posologia non la ripete.
       route: rx.route ? readRoute(normalizeTherapyText(rx.route)) : null,
-      drugLabel: visibleMedicationName(rx.commercialName, rx.activeIngredient) || option.label,
+      drugLabel:
+        visibleMedicationName(rx.commercialName, rx.activeIngredient) ||
+        option.label,
     });
     return { credit: verdict.credit, verdict };
   }
-  return { credit: posologyIsAccepted(rx.posology, option.validDosages) ? 1 : WRONG_DOSAGE_SLOT_CREDIT, verdict: null };
+  return {
+    credit: posologyIsAccepted(rx.posology, option.validDosages)
+      ? 1
+      : WRONG_DOSAGE_SLOT_CREDIT,
+    verdict: null,
+  };
 }
 
 /** Tra più prescrizioni che soddisfano lo stesso slot vince quella con il credito più alto. */
@@ -835,7 +983,12 @@ function matchIndicatedSlot(
     for (const option of slot.options) {
       if (!prescriptionMatches(rx, option)) continue;
       const judged = judgePosology(rx, option, context);
-      const hit: SlotHit = { rx, option, credit: judged.credit, verdict: judged.verdict };
+      const hit: SlotHit = {
+        rx,
+        option,
+        credit: judged.credit,
+        verdict: judged.verdict,
+      };
       if (judged.credit >= 1) return hit;
       if (!best || judged.credit > best.credit) best = hit;
     }
@@ -857,8 +1010,10 @@ function emptyEvaluation(): TherapyEvaluation {
     inappropriate: [],
     contraindicated: [],
     criticalContraindicated: [],
-    formula: "Nessuna matrice terapeutica: il pilastro clinico resta la sola matrice delle raccomandazioni.",
-    summary: "Terapia non valutata: il caso non definisce farmaci indicati o controindicati.",
+    formula:
+      "Nessuna matrice terapeutica: il pilastro clinico resta la sola matrice delle raccomandazioni.",
+    summary:
+      "Terapia non valutata: il caso non definisce farmaci indicati o controindicati.",
   };
 }
 
@@ -876,7 +1031,9 @@ export function evaluateTherapyAppropriateness(params: {
   if (!matrix) return emptyEvaluation();
 
   const context = readTherapyContext(params.baselineExamFindings);
-  const prescriptions = Array.isArray(params.prescriptions) ? params.prescriptions : [];
+  const prescriptions = Array.isArray(params.prescriptions)
+    ? params.prescriptions
+    : [];
   const correct: TherapyMatch[] = [];
   const wrongDosage: TherapyMatch[] = [];
   const dangerousDosage: TherapyMatch[] = [];
@@ -894,7 +1051,9 @@ export function evaluateTherapyAppropriateness(params: {
       label: slot.label,
       matchedPrescription: prescriptionLabel(hit.rx),
       prescribedPosology: hit.rx.posology?.trim() || undefined,
-      ...(hit.option.validDosages?.length ? { validDosages: hit.option.validDosages } : {}),
+      ...(hit.option.validDosages?.length
+        ? { validDosages: hit.option.validDosages }
+        : {}),
       ...(verdict
         ? {
             posologyStatus: verdict.status,
@@ -908,6 +1067,33 @@ export function evaluateTherapyAppropriateness(params: {
     if (verdict?.redFlag) dangerousDosage.push(row);
     else if (hit.credit >= 1) correct.push(row);
     else wrongDosage.push(row);
+  }
+
+  // Farmaci facoltativi: la dose non si giudica, ma una via o una modalità pericolosa sì.
+  // Il potassio in bolo e la vancomicina spinta in vena restano errori gravi anche quando
+  // il caso non li attende.
+  for (const target of matrix.optional) {
+    const range = target.doseRange;
+    if (!range) continue;
+    const hit = firstMatch(prescriptions, [target]);
+    if (!hit) continue;
+    const verdict = evaluatePosologyRange(hit.posology, range, {
+      patientWeightKg: context.patientWeightKg,
+      route: readRoute(hit.route ?? ""),
+      drugLabel: target.label,
+    });
+    if (!verdict.redFlag) continue;
+    dangerousDosage.push({
+      id: target.id,
+      label: target.label,
+      matchedPrescription: prescriptionLabel(hit),
+      prescribedPosology: hit.posology?.trim() || undefined,
+      posologyStatus: verdict.status,
+      posologyStatusLabel: statusLabel(verdict.status),
+      expectedPosology: verdict.expected,
+      posologySource: verdict.source,
+      ...(verdict.feedback ? { posologyFeedback: verdict.feedback } : {}),
+    });
   }
 
   const inappropriate: TherapyMatch[] = [];
@@ -930,7 +1116,9 @@ export function evaluateTherapyAppropriateness(params: {
   const contraindicated: TherapyMatch[] = [];
   const criticalContraindicated: TherapyMatch[] = [];
   for (const target of matrix.contraindicated) {
-    const hit = firstMatch(target.critical ? prescriptions : judgeable, [target]);
+    const hit = firstMatch(target.critical ? prescriptions : judgeable, [
+      target,
+    ]);
     if (!hit) continue;
     const row = {
       id: target.id,
@@ -944,8 +1132,10 @@ export function evaluateTherapyAppropriateness(params: {
 
   const indicatedExpected = matrix.indicated.length;
   const indicatedMet = correct.length;
-  const coverageCredit = indicatedMet + wrongDosage.length * WRONG_DOSAGE_SLOT_CREDIT;
-  const coverage = indicatedExpected === 0 ? 100 : (coverageCredit / indicatedExpected) * 100;
+  const coverageCredit =
+    indicatedMet + wrongDosage.length * WRONG_DOSAGE_SLOT_CREDIT;
+  const coverage =
+    indicatedExpected === 0 ? 100 : (coverageCredit / indicatedExpected) * 100;
   const penalty =
     inappropriate.length * INAPPROPRIATE_MEDICATION_PENALTY +
     contraindicated.length * CONTRAINDICATED_MEDICATION_PENALTY +
@@ -969,13 +1159,21 @@ export function evaluateTherapyAppropriateness(params: {
     `indicati ${indicatedMet}/${indicatedExpected}` +
     (wrongDosage.length > 0
       ? ` · posologia fuori schema: ${wrongDosage
-          .map((item) => `${item.matchedPrescription || item.label}${item.posologyStatusLabel ? ` (${item.posologyStatusLabel.toLowerCase()})` : ""}`)
+          .map(
+            (item) =>
+              `${item.matchedPrescription || item.label}${item.posologyStatusLabel ? ` (${item.posologyStatusLabel.toLowerCase()})` : ""}`,
+          )
           .join("; ")}`
       : "") +
     (dangerousDosage.length > 0
       ? ` · posologia pericolosa: ${dangerousDosage.map((item) => item.matchedPrescription || item.label).join("; ")}`
       : "") +
-    (omitted.length > 0 ? ` · omessi: ${omitted.map((item) => item.label).slice(0, 4).join("; ")}` : "") +
+    (omitted.length > 0
+      ? ` · omessi: ${omitted
+          .map((item) => item.label)
+          .slice(0, 4)
+          .join("; ")}`
+      : "") +
     (inappropriate.length > 0
       ? ` · non indicati: ${inappropriate.map((item) => item.matchedPrescription).join("; ")}`
       : "") +
@@ -1011,7 +1209,9 @@ export function blendClinicalScoreWithTherapy(
     return clampScore(examScore);
   }
   const examWeight = 1 - THERAPY_SHARE_OF_CLINICAL;
-  return clampScore(examScore * examWeight + therapyScore * THERAPY_SHARE_OF_CLINICAL);
+  return clampScore(
+    examScore * examWeight + therapyScore * THERAPY_SHARE_OF_CLINICAL,
+  );
 }
 
 export function applyTherapyToClinicalScore(params: {
@@ -1038,13 +1238,24 @@ export function applyTherapyToClinicalScore(params: {
   });
   if (!therapy.applicable) {
     const examOnly = clampScore(params.examScore);
-    return { score: examOnly, baseScore: examOnly, therapy: null, motivation: null };
+    return {
+      score: examOnly,
+      baseScore: examOnly,
+      therapy: null,
+      motivation: null,
+    };
   }
-  const blended = blendClinicalScoreWithTherapy(params.examScore, therapy.score, {
-    applicable: true,
-    iatrogenicCritical: params.iatrogenicCritical,
-  });
-  const score = clampScore(blended - therapy.contraindicated.length * CONTRAINDICATED_CLINICAL_PENALTY);
+  const blended = blendClinicalScoreWithTherapy(
+    params.examScore,
+    therapy.score,
+    {
+      applicable: true,
+      iatrogenicCritical: params.iatrogenicCritical,
+    },
+  );
+  const score = clampScore(
+    blended - therapy.contraindicated.length * CONTRAINDICATED_CLINICAL_PENALTY,
+  );
   const published: TherapyEvaluation = params.iatrogenicCritical
     ? {
         ...therapy,
