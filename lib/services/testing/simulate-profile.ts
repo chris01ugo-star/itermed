@@ -26,6 +26,7 @@ import { CONSENT_ACTION_IDS, assessInformedConsent } from "@/lib/services/inform
 import { classifyDiagnosisDeterministic, type DiagnosisLevel } from "@/lib/services/semantic-diagnosis-aligner";
 import { doctorText, gradeSimulation, type GradingResult } from "@/lib/services/simulation-grading";
 import { narratedProcedureIds } from "@/lib/services/procedure-evidence";
+import { assessProcedures } from "@/lib/services/procedure-role";
 import { applyTherapyConditions } from "@/lib/services/therapy-conditions";
 import { detectMilestonesFromTurn, type SessionMilestoneSnapshot } from "@/lib/simulator/milestone-tracker";
 import { resolveCaseStressProfile } from "@/lib/simulator/patient-stress-engine";
@@ -227,6 +228,7 @@ export async function simulateProfile(
     communication,
     consent,
     physicalExamCount: profile.maneuvers.filter((id) => !isEmergencyProcedure(id)).length,
+    procedures: assessProcedures({ ...clinicalCase, caseId: clinicalCase.id }, executed),
     failedDiagnosisAttempts: profile.failedAttempts ?? 0,
     finalStress: stress,
     clinicalAuditScore: profile.clinicalAudit,

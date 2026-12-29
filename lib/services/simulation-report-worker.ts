@@ -28,6 +28,7 @@ import {
 } from "@/lib/exam-aliases";
 import { examRoleRules } from "@/lib/services/exam-role";
 import { narratedProcedureIds } from "@/lib/services/procedure-evidence";
+import { assessProcedures } from "@/lib/services/procedure-role";
 import { emergencyActionsFromMilestones, mergeEmergencyActions } from "@/lib/simulator/emergency-commands";
 import { resolveCommunicationProfile } from "@/lib/services/case-communication-profile";
 import {
@@ -1051,6 +1052,16 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       inappropriateExams: registeredCase?.inappropriateExams,
       baselineExamFindings: sessionBaseline,
     });
+    const procedures = assessProcedures(
+      {
+        caseId: registeredCase?.id ?? input.caseId,
+        mandatoryExams: registeredCase?.mandatoryExams,
+        inappropriateExams: registeredCase?.inappropriateExams,
+        goldStandardPath,
+        baselineExamFindings: sessionBaseline,
+      },
+      executedActionIds,
+    );
     const unifiedTrace = buildUnifiedSimulationTrace({
       chatHistory: chatHistoryForAudit,
       physicalExams,
@@ -1058,6 +1069,7 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       exams: Array.isArray(input.exams) ? input.exams : [],
       examOverrides: sessionExamOverrides,
       examRules,
+      procedures,
       prescriptions: sessionPrescriptions,
       informedConsent: consentCollected,
       consentStatus: consent.status,
@@ -1353,6 +1365,7 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       communication,
       consent,
       physicalExamCount: unifiedTrace.physicalExams.length,
+      procedures,
       failedDiagnosisAttempts: liveSession?.failedDiagnosisAttempts ?? 0,
       finalStress: liveSession?.patientStress ?? unifiedTrace.stress.finalStress,
       clinicalAuditScore: clinicalAuditResult.status === "EVALUATED" ? clinicalAuditResult.clinicalAccuracyScore : null,
@@ -1430,7 +1443,7 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
     );
     const guidelineEvidence = buildGuidelineEvidence(ragPillars);
     // Esami ed Economia hanno due testi, ciascuno calcolato sui propri dati.
-    const examsNote = examsComment(clinicalMatrix.diagnosticExams) ?? "";
+    const examsNote = examsComment(clinicalMatrix.diagnosticExams, clinicalMatrix.procedures) ?? "";
     const economyNote = economyComment(evaluation.scoreBreakdown?.economy) ?? "";
     const clinicalNote =
       cleanReportText(clinicalAuditResult.executiveSummary) ||

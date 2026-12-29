@@ -153,6 +153,8 @@ export type HybridScoreInput = {
   legalSevereCap: boolean;
   appropriatenessScore: number;
   physicalExamDelta: number;
+  /** Procedure registrate né attese né facoltative (`procedurePenalty`). */
+  procedurePenalty?: { points: number; detail: string } | null;
   economyScore: number;
   economyComment?: string | null;
   empathyComposite: number;
@@ -360,6 +362,17 @@ export function composeHybridPillarScores(input: HybridScoreInput): {
       exams + input.physicalExamDelta,
       input.physicalExamDelta > 0 ? "bonus" : "penalty",
       "Aggiustamento mirato sulla completezza delle manovre pertinenti.",
+    );
+  }
+
+  if (input.procedurePenalty) {
+    exams = pushStep(
+      examSteps,
+      "Procedure non appropriate",
+      exams,
+      exams - input.procedurePenalty.points,
+      "penalty",
+      input.procedurePenalty.detail,
     );
   }
 

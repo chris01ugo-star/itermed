@@ -30,6 +30,7 @@ import {
 } from "@/lib/services/hybrid-pillar-scoring";
 import type { ConsentAssessment } from "@/lib/services/informed-consent-policy";
 import { computeLegalBase, type LegalBase } from "@/lib/services/legal-deterministic-base";
+import { procedurePenalty, type AssessedProcedure } from "@/lib/services/procedure-role";
 import type { DiagnosisLevel } from "@/lib/services/semantic-diagnosis-aligner";
 import { DISCHARGE_MIN_CHARS } from "@/lib/services/unified-simulation-trace";
 
@@ -49,6 +50,8 @@ export type GradingInput = {
   communication: CaseCommunicationProfile;
   consent: ConsentAssessment;
   physicalExamCount: number;
+  /** Comandi registrati, già classificati con `assessProcedures`. */
+  procedures: readonly AssessedProcedure[];
   failedDiagnosisAttempts: number;
   finalStress: number | null;
   /** Punteggi degli audit LLM. `null`: non valutato. */
@@ -220,6 +223,7 @@ export function gradeSimulation(input: GradingInput): GradingResult {
     legalSevereCap,
     appropriatenessScore: input.evaluation.scores.exams,
     physicalExamDelta: physicalExamAdjustment(input.physicalExamCount),
+    procedurePenalty: procedurePenalty(input.procedures),
     economyScore: input.evaluation.scores.economy,
     economyComment: input.economyComment,
     empathyComposite:
