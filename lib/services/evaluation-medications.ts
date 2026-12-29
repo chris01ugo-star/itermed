@@ -1,6 +1,15 @@
 import type { TherapyDrugSpec, TherapyMatrix } from "@/lib/data/cases/types";
 import { dciForBrand, expandMedicationSearchText, visibleMedicationName } from "@/lib/medications/dci";
 import { posologyIsAccepted } from "@/lib/services/posology-match";
+import {
+  evaluatePosologyRange,
+  readPosologyRange,
+  statusLabel,
+  type PosologyRangeSpec,
+  type PosologyStatus,
+  type PosologyVerdict,
+} from "@/lib/services/posology-range";
+import { readRoute } from "@/lib/services/posology-parse";
 import type { SessionPrescription } from "@/lib/simulator/prescription-trace";
 
 /**
@@ -24,7 +33,18 @@ export const WRONG_DOSAGE_SLOT_CREDIT = 0.5;
 /** Ogni farmaco controindicato pesa sull'intero pilastro clinico, non solo sulla quota terapia. */
 export const CONTRAINDICATED_CLINICAL_PENALTY = 40;
 
+/**
+ * Sovradosaggio pericoloso o via pericolosa su un farmaco per il resto indicato
+ * (`doseRange.maxSafe` superato, errore di fattore 10, via vietata dal caso).
+ * Il match non vale nulla e la terapia perde questi punti: è un errore di prescrizione,
+ * non un'omissione. Non attiva da solo il killer switch, riservato ai controindicati
+ * marcati `critical` nel caso.
+ */
+export const DANGEROUS_DOSAGE_PENALTY = 40;
+
 export { normalizePosology, posologyIsAccepted } from "@/lib/services/posology-match";
+export { evaluatePosologyRange, statusLabel as posologyStatusLabel } from "@/lib/services/posology-range";
+export type { PosologyRangeSpec, PosologyStatus, PosologyVerdict } from "@/lib/services/posology-range";
 
 const SOURCE_REF = "Rif. Gold therapy / prontuario del caso";
 
@@ -38,6 +58,16 @@ export type TherapyMatch = {
   prescribedPosology?: string;
   /** Posologie accettate dal caso. Presenti quando il dosaggio è stato giudicato. */
   validDosages?: string[];
+  /** Esito del confronto con l'intervallo clinico, quando il caso lo dichiara. */
+  posologyStatus?: PosologyStatus;
+  /** Etichetta dell'esito: «Sottodosaggio», «Sovradosaggio pericoloso», … */
+  posologyStatusLabel?: string;
+  /** Riscontro didattico con il nesso dose-effetto. */
+  posologyFeedback?: string;
+  /** Intervallo atteso, in forma leggibile. */
+  expectedPosology?: string;
+  /** Fonte documentale dell'intervallo. */
+  posologySource?: string;
 };
 
 export type TherapyEvaluation = {
@@ -50,8 +80,17 @@ export type TherapyEvaluation = {
   indicatedMet: number;
   indicatedExpected: number;
   correct: TherapyMatch[];
-  /** Farmaco giusto, dose assente da `validDosages`. Credito 0,5 sul match. */
+  /**
+   * Farmaco giusto con posologia non accettata: fuori da `validDosages`, oppure
+   * sottodosata, eccedente o con schema impreciso rispetto a `doseRange`.
+   * Credito 0,5 sul match.
+   */
   wrongDosage: TherapyMatch[];
+  /**
+   * Farmaco giusto con sovradosaggio pericoloso o via pericolosa.
+   * Credito 0 sul match e penalità dedicata: è la red flag della posologia.
+   */
+  dangerousDosage: TherapyMatch[];
   omitted: TherapyMatch[];
   inappropriate: TherapyMatch[];
   contraindicated: TherapyMatch[];
@@ -60,8 +99,9 @@ export type TherapyEvaluation = {
   /**
    * Copertura = (pieni + 0,5 × posologie errate) / indicati attesi × 100.
    * Senza indicati la copertura parte da 100.
-   * Terapia = copertura − 25 × inappropriati − 40 × controindicati, clamp [0, 100].
-   * Senza `validDosages` la posologia non riduce il match.
+   * Terapia = copertura − 25 × inappropriati − 40 × controindicati
+   * − 40 × posologie pericolose, clamp [0, 100].
+   * Senza `doseRange` né `validDosages` la posologia non riduce il match.
    */
   formula: string;
   summary: string;
@@ -90,6 +130,8 @@ type PrescriptionLike = Pick<
   posology?: string;
   dosageForm?: string;
   category?: string;
+  /** Via registrata dal ricettario, quando la posologia non la ripete. */
+  route?: string;
 };
 
 const STOPWORDS = new Set([
@@ -347,11 +389,13 @@ function asDrugSpec(value: unknown): DrugTarget | null {
   if (!id && !label) return null;
   const spec = specFromText(aliases.length > 0 ? `${label} ${aliases.join(" ")}` : label, id || undefined);
   const validDosages = readValidDosages(row);
+  const doseRange = readPosologyRange(row.doseRange);
   const priceEuro = readPriceEuro(row);
   const dosageForms = Array.isArray(row.dosageForms)
     ? row.dosageForms.filter((form): form is string => typeof form === "string" && form.trim().length > 0)
     : [];
   const priced = {
+    ...(doseRange ? { doseRange } : {}),
     ...(priceEuro != null ? { priceEuro } : {}),
     ...(row.critical === true ? { critical: true } : {}),
     ...(row.exact === true ? { exact: true } : {}),
@@ -718,20 +762,85 @@ function firstMatch(
   return null;
 }
 
+/** Dati del caso che servono a giudicare la posologia, oltre alla matrice. */
+type TherapyContext = {
+  /** Peso del paziente dichiarato dal copione, in kg. Assente in quasi tutti i casi. */
+  patientWeightKg: number | null;
+};
+
+/**
+ * Peso del paziente, se il copione lo dichiara (`weightKg`, anche dentro `patient` o `vitals`).
+ * Quando manca, le dosi peso-dipendenti sono accettate sulla banda dell'adulto medio
+ * (`ADULT_WEIGHT_RANGE_KG`): un caso che non dà il peso non può diventare una trappola.
+ */
+export function readTherapyContext(baseline: unknown): TherapyContext {
+  return { patientWeightKg: readPatientWeightKg(baseline) };
+}
+
+function readPatientWeightKg(baseline: unknown): number | null {
+  if (!baseline || typeof baseline !== "object" || Array.isArray(baseline)) return null;
+  const root = baseline as Record<string, unknown>;
+  const nested = [root, root.patient, root.vitals, root.demographics].filter(
+    (value): value is Record<string, unknown> => Boolean(value) && typeof value === "object" && !Array.isArray(value),
+  );
+  for (const row of nested) {
+    for (const key of ["weightKg", "pesoKg", "weight", "peso"]) {
+      const raw = row[key];
+      const value = typeof raw === "number" ? raw : typeof raw === "string" ? Number(raw.replace(",", ".")) : NaN;
+      if (Number.isFinite(value) && value >= 20 && value <= 300) return value;
+    }
+  }
+  return null;
+}
+
+type SlotHit = {
+  rx: PrescriptionLike;
+  option: DrugTarget;
+  /** 1 posologia accettata, 0,5 fuori schema, 0 pericolosa. */
+  credit: number;
+  verdict: PosologyVerdict | null;
+};
+
+/**
+ * Posologia del farmaco prescritto rispetto a quanto il caso dichiara.
+ * Con `doseRange` il giudizio è numerico sull'intervallo clinico; senza, resta il
+ * confronto con `validDosages`; senza entrambi la dose non viene giudicata.
+ */
+function judgePosology(
+  rx: PrescriptionLike,
+  option: DrugTarget,
+  context: TherapyContext,
+): { credit: number; verdict: PosologyVerdict | null } {
+  const range: PosologyRangeSpec | undefined = option.doseRange;
+  if (range) {
+    const verdict = evaluatePosologyRange(rx.posology, range, {
+      patientWeightKg: context.patientWeightKg,
+      // La via registrata dal ricettario ("endovenosa", "orale") vale quando la posologia non la ripete.
+      route: rx.route ? readRoute(normalizeTherapyText(rx.route)) : null,
+      drugLabel: visibleMedicationName(rx.commercialName, rx.activeIngredient) || option.label,
+    });
+    return { credit: verdict.credit, verdict };
+  }
+  return { credit: posologyIsAccepted(rx.posology, option.validDosages) ? 1 : WRONG_DOSAGE_SLOT_CREDIT, verdict: null };
+}
+
+/** Tra più prescrizioni che soddisfano lo stesso slot vince quella con il credito più alto. */
 function matchIndicatedSlot(
   prescriptions: readonly PrescriptionLike[],
   slot: IndicatedSlot,
-): { rx: PrescriptionLike; option: DrugTarget; dosageOk: boolean } | null {
-  let partial: { rx: PrescriptionLike; option: DrugTarget; dosageOk: boolean } | null = null;
+  context: TherapyContext,
+): SlotHit | null {
+  let best: SlotHit | null = null;
   for (const rx of prescriptions) {
     for (const option of slot.options) {
       if (!prescriptionMatches(rx, option)) continue;
-      const dosageOk = posologyIsAccepted(rx.posology, option.validDosages);
-      if (dosageOk) return { rx, option, dosageOk: true };
-      if (!partial) partial = { rx, option, dosageOk: false };
+      const judged = judgePosology(rx, option, context);
+      const hit: SlotHit = { rx, option, credit: judged.credit, verdict: judged.verdict };
+      if (judged.credit >= 1) return hit;
+      if (!best || judged.credit > best.credit) best = hit;
     }
   }
-  return partial;
+  return best;
 }
 
 function emptyEvaluation(): TherapyEvaluation {
@@ -743,6 +852,7 @@ function emptyEvaluation(): TherapyEvaluation {
     indicatedExpected: 0,
     correct: [],
     wrongDosage: [],
+    dangerousDosage: [],
     omitted: [],
     inappropriate: [],
     contraindicated: [],
@@ -754,8 +864,9 @@ function emptyEvaluation(): TherapyEvaluation {
 
 /**
  * Appropriatezza terapeutica 0–100.
- * Copertura = (match pieni + 0,5 × posologie errate) / indicati attesi.
- * Poi −25 per ogni farmaco inappropriato e −40 per ogni controindicato non letale.
+ * Copertura = (match pieni + 0,5 × posologie fuori schema) / indicati attesi.
+ * Poi −25 per ogni farmaco inappropriato, −40 per ogni controindicato non letale
+ * e −40 per ogni posologia pericolosa su un farmaco indicato.
  */
 export function evaluateTherapyAppropriateness(params: {
   baselineExamFindings?: unknown;
@@ -764,25 +875,38 @@ export function evaluateTherapyAppropriateness(params: {
   const matrix = resolveTherapyMatrix(params.baselineExamFindings);
   if (!matrix) return emptyEvaluation();
 
+  const context = readTherapyContext(params.baselineExamFindings);
   const prescriptions = Array.isArray(params.prescriptions) ? params.prescriptions : [];
   const correct: TherapyMatch[] = [];
   const wrongDosage: TherapyMatch[] = [];
+  const dangerousDosage: TherapyMatch[] = [];
   const omitted: TherapyMatch[] = [];
 
   for (const slot of matrix.indicated) {
-    const hit = matchIndicatedSlot(prescriptions, slot);
+    const hit = matchIndicatedSlot(prescriptions, slot, context);
     if (!hit) {
       omitted.push({ id: slot.id, label: slot.label });
       continue;
     }
+    const verdict = hit.verdict;
     const row: TherapyMatch = {
       id: slot.id,
       label: slot.label,
       matchedPrescription: prescriptionLabel(hit.rx),
       prescribedPosology: hit.rx.posology?.trim() || undefined,
       ...(hit.option.validDosages?.length ? { validDosages: hit.option.validDosages } : {}),
+      ...(verdict
+        ? {
+            posologyStatus: verdict.status,
+            posologyStatusLabel: statusLabel(verdict.status),
+            expectedPosology: verdict.expected,
+            posologySource: verdict.source,
+            ...(verdict.feedback ? { posologyFeedback: verdict.feedback } : {}),
+          }
+        : {}),
     };
-    if (hit.dosageOk) correct.push(row);
+    if (verdict?.redFlag) dangerousDosage.push(row);
+    else if (hit.credit >= 1) correct.push(row);
     else wrongDosage.push(row);
   }
 
@@ -824,25 +948,32 @@ export function evaluateTherapyAppropriateness(params: {
   const coverage = indicatedExpected === 0 ? 100 : (coverageCredit / indicatedExpected) * 100;
   const penalty =
     inappropriate.length * INAPPROPRIATE_MEDICATION_PENALTY +
-    contraindicated.length * CONTRAINDICATED_MEDICATION_PENALTY;
+    contraindicated.length * CONTRAINDICATED_MEDICATION_PENALTY +
+    dangerousDosage.length * DANGEROUS_DOSAGE_PENALTY;
   const score = clampScore(coverage - penalty);
 
   const formula =
     `Terapia = copertura (pieni ${indicatedMet} + ${WRONG_DOSAGE_SLOT_CREDIT}×${wrongDosage.length} posologie errate` +
     ` su ${indicatedExpected || 0}) ${Math.round(coverage)}/100` +
     ` − ${INAPPROPRIATE_MEDICATION_PENALTY}×${inappropriate.length} inappropriati` +
-    ` − ${CONTRAINDICATED_MEDICATION_PENALTY}×${contraindicated.length} controindicati = ${score}/100. ` +
+    ` − ${CONTRAINDICATED_MEDICATION_PENALTY}×${contraindicated.length} controindicati` +
+    ` − ${DANGEROUS_DOSAGE_PENALTY}×${dangerousDosage.length} posologie pericolose = ${score}/100. ` +
     (contraindicated.length > 0
       ? `In più −${CONTRAINDICATED_CLINICAL_PENALTY} sull'intera clinica per ogni farmaco controindicato. `
       : "") +
-    `Senza validDosages la posologia non è giudicata. ` +
+    `Con doseRange la dose è giudicata sull'intervallo clinico; senza doseRange né validDosages non è giudicata. ` +
     `Clinica = matrice × ${((1 - THERAPY_SHARE_OF_CLINICAL) * 100).toFixed(0)}% + terapia × ${(THERAPY_SHARE_OF_CLINICAL * 100).toFixed(0)}%.`;
 
   const summary =
     `Terapia ${score}/100 (peso ${(THERAPY_SHARE_OF_CLINICAL * 100).toFixed(0)}% della clinica): ` +
     `indicati ${indicatedMet}/${indicatedExpected}` +
     (wrongDosage.length > 0
-      ? ` · posologia errata: ${wrongDosage.map((item) => item.matchedPrescription || item.label).join("; ")}`
+      ? ` · posologia fuori schema: ${wrongDosage
+          .map((item) => `${item.matchedPrescription || item.label}${item.posologyStatusLabel ? ` (${item.posologyStatusLabel.toLowerCase()})` : ""}`)
+          .join("; ")}`
+      : "") +
+    (dangerousDosage.length > 0
+      ? ` · posologia pericolosa: ${dangerousDosage.map((item) => item.matchedPrescription || item.label).join("; ")}`
       : "") +
     (omitted.length > 0 ? ` · omessi: ${omitted.map((item) => item.label).slice(0, 4).join("; ")}` : "") +
     (inappropriate.length > 0
@@ -860,6 +991,7 @@ export function evaluateTherapyAppropriateness(params: {
     indicatedExpected,
     correct,
     wrongDosage,
+    dangerousDosage,
     omitted,
     inappropriate,
     contraindicated,

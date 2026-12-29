@@ -244,6 +244,189 @@ describe("evaluateTherapyAppropriateness", () => {
     assert.equal(result.score, 100);
   });
 
+
+  it("gives full credit when the dose falls inside the clinical range", () => {
+    const result = evaluateTherapyAppropriateness({
+      baselineExamFindings: {
+        therapyMatrix: {
+          indicated: [
+            {
+              id: "furosemide",
+              label: "Furosemide",
+              aliases: ["furosemide", "lasix"],
+              doseRange: { unit: "mg", min: 40, max: 80, routes: ["ev"], source: "CAR-M02, edema polmonare acuto" },
+            },
+          ],
+        },
+      },
+      prescriptions: [
+        rx({ id: "lasix", commercialName: "Lasix", activeIngredient: "Furosemide", posology: "60 mg EV" }),
+      ],
+    });
+
+    assert.equal(result.indicatedMet, 1);
+    assert.equal(result.wrongDosage.length, 0);
+    assert.equal(result.dangerousDosage.length, 0);
+    assert.equal(result.score, 100);
+    assert.equal(result.correct[0]?.posologyStatus, "accepted");
+    assert.equal(result.correct[0]?.posologySource, "CAR-M02, edema polmonare acuto");
+  });
+
+  it("halves the slot for an underdose and explains the physical consequence", () => {
+    const result = evaluateTherapyAppropriateness({
+      baselineExamFindings: {
+        therapyMatrix: {
+          indicated: [
+            {
+              id: "furosemide",
+              label: "Furosemide",
+              aliases: ["furosemide", "lasix"],
+              doseRange: { unit: "mg", min: 40, max: 80, routes: ["ev"], source: "CAR-M02" },
+            },
+          ],
+        },
+      },
+      prescriptions: [
+        rx({ id: "lasix", commercialName: "Lasix", activeIngredient: "Furosemide", posology: "5 mg EV" }),
+      ],
+    });
+
+    assert.equal(result.wrongDosage.length, 1);
+    assert.equal(result.wrongDosage[0]?.posologyStatus, "underdosed");
+    assert.match(result.wrongDosage[0]?.posologyFeedback ?? "", /sotto il minimo/i);
+    assert.equal(result.score, 50);
+  });
+
+  it("raises a dedicated red flag for a tenfold overdose on an indicated drug", () => {
+    const result = evaluateTherapyAppropriateness({
+      baselineExamFindings: {
+        therapyMatrix: {
+          indicated: [
+            {
+              id: "furosemide",
+              label: "Furosemide",
+              aliases: ["furosemide", "lasix"],
+              doseRange: { unit: "mg", min: 40, max: 80, routes: ["ev"], source: "CAR-M02" },
+            },
+          ],
+        },
+      },
+      prescriptions: [
+        rx({ id: "lasix", commercialName: "Lasix", activeIngredient: "Furosemide", posology: "800 mg EV" }),
+      ],
+    });
+
+    assert.equal(result.correct.length, 0);
+    assert.equal(result.wrongDosage.length, 0);
+    assert.equal(result.dangerousDosage.length, 1);
+    assert.equal(result.dangerousDosage[0]?.posologyStatus, "dangerous");
+    assert.equal(result.score, 0);
+    assert.match(result.summary, /posologia pericolosa/);
+    // La red flag della posologia non è un danno iatrogeno: lo sbarramento resta ai farmaci critici.
+    assert.deepEqual(result.criticalContraindicated, []);
+  });
+
+  it("flags a dangerous route on an otherwise indicated drug", () => {
+    const result = evaluateTherapyAppropriateness({
+      baselineExamFindings: {
+        therapyMatrix: {
+          indicated: [
+            {
+              id: "adrenalina",
+              label: "Adrenalina",
+              aliases: ["adrenalina"],
+              doseRange: {
+                unit: "mg",
+                min: 0.3,
+                max: 0.5,
+                routes: ["im"],
+                dangerousRoutes: ["ev"],
+                source: "EMERG-013, ERC anafilassi",
+              },
+            },
+          ],
+        },
+      },
+      prescriptions: [
+        rx({ id: "adre", commercialName: "Adrenalina", activeIngredient: "Adrenalina", posology: "0,5 mg EV" }),
+      ],
+    });
+
+    assert.equal(result.dangerousDosage.length, 1);
+    assert.match(result.dangerousDosage[0]?.posologyFeedback ?? "", /endovenosa/);
+  });
+
+  it("keeps the previous behaviour for a drug without a structured range", () => {
+    const withPresets = evaluateTherapyAppropriateness({
+      baselineExamFindings: {
+        therapyMatrix: {
+          indicated: [
+            { id: "furosemide", label: "Furosemide", aliases: ["furosemide"], validDosages: ["1 fiala EV"] },
+          ],
+        },
+      },
+      prescriptions: [
+        rx({ id: "lasix", commercialName: "Lasix", activeIngredient: "Furosemide", posology: "1 cpr / die" }),
+      ],
+    });
+    assert.equal(withPresets.wrongDosage.length, 1);
+    assert.equal(withPresets.wrongDosage[0]?.posologyStatus, undefined);
+    assert.equal(withPresets.dangerousDosage.length, 0);
+
+    const unjudged = evaluateTherapyAppropriateness({
+      baselineExamFindings: {
+        therapyMatrix: { indicated: [{ id: "furosemide", label: "Furosemide", aliases: ["furosemide"] }] },
+      },
+      prescriptions: [
+        rx({ id: "lasix", commercialName: "Lasix", activeIngredient: "Furosemide", posology: "900 mg EV" }),
+      ],
+    });
+    assert.equal(unjudged.score, 100);
+    assert.equal(unjudged.dangerousDosage.length, 0);
+  });
+
+  it("accepts a weight-based dose on the adult band when the case declares no weight", () => {
+    const matrix = {
+      therapyMatrix: {
+        indicated: [
+          {
+            id: "alteplase",
+            label: "Alteplase",
+            aliases: ["alteplase"],
+            doseRange: { unit: "mg", min: 0.9, max: 0.9, maxSafe: 1, perKg: true, routes: ["ev"], source: "NEURO-001" },
+          },
+        ],
+      },
+    };
+    const perKg = evaluateTherapyAppropriateness({
+      baselineExamFindings: matrix,
+      prescriptions: [rx({ id: "a", commercialName: "Alteplase", activeIngredient: "Alteplase", posology: "0,9 mg/kg EV" })],
+    });
+    assert.equal(perKg.score, 100);
+
+    const absolute = evaluateTherapyAppropriateness({
+      baselineExamFindings: matrix,
+      prescriptions: [rx({ id: "a", commercialName: "Alteplase", activeIngredient: "Alteplase", posology: "63 mg EV" })],
+    });
+    assert.equal(absolute.score, 100);
+
+    // 54 mg è la dose di un paziente di 60 kg: 60 mg eccede, 80 mg supera anche 1 mg/kg.
+    const declaredWeight = evaluateTherapyAppropriateness({
+      baselineExamFindings: { ...matrix, patient: { weightKg: 60 } },
+      prescriptions: [rx({ id: "a", commercialName: "Alteplase", activeIngredient: "Alteplase", posology: "60 mg EV" })],
+    });
+    // 0,9 mg/kg è una dose puntuale e non un intervallo validato: l'eccesso contenuto resta
+    // segnalato nel referto, ma non toglie credito finché il range non è validato.
+    assert.equal(declaredWeight.wrongDosage.length, 0);
+    assert.equal(declaredWeight.correct[0]?.posologyStatus, "overdosed");
+    assert.match(declaredWeight.correct[0]?.posologyFeedback ?? "", /dose puntuale/i);
+    const unsafeForWeight = evaluateTherapyAppropriateness({
+      baselineExamFindings: { ...matrix, patient: { weightKg: 60 } },
+      prescriptions: [rx({ id: "a", commercialName: "Alteplase", activeIngredient: "Alteplase", posology: "80 mg EV" })],
+    });
+    assert.equal(unsafeForWeight.dangerousDosage.length, 1);
+  });
+
   it("feeds the therapeutic score into computeClinicalAccuracyScore", () => {
     const scored = computeClinicalAccuracyScore([], {
       baselineExamFindings: {

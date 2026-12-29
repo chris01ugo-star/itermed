@@ -19,6 +19,7 @@ import type {
 } from "@/lib/data/cases/types";
 import { derivePhysicalExamFromSummary } from "@/lib/clinical/physical-exam-from-summary";
 import { usablePatientPrompt } from "@/lib/cases/case-payload";
+import { withPosologyRanges } from "@/lib/medications/posology-ranges";
 import { readSecondarySpecialties } from "@/lib/services/specialty-scope";
 
 const DIFFICULTY_LABEL: Record<ClinicalCase["difficulty"], PrassiDifficultyLabel> = {
@@ -215,7 +216,8 @@ export function knowledgeBaseCaseToClinicalCase(kb: KnowledgeBaseCase): Clinical
         relevance: citation.quote,
       })),
     },
-    baselineExamFindings: {
+    // Intervalli posologici del caso, iniettati qui: unico punto di passaggio dei casi KB.
+    baselineExamFindings: withPosologyRanges(kb.id, {
       ...kb.baselineExamFindings,
       advancedExams: { ...(kb.baselineExamFindings.advancedExams ?? {}), values: authoredExamValues(kb) },
       examBudgetEuro: budget,
@@ -237,7 +239,7 @@ export function knowledgeBaseCaseToClinicalCase(kb: KnowledgeBaseCase): Clinical
       },
       mandatoryExams,
       inappropriateExams,
-    },
+    }),
   } satisfies ClinicalCase;
 
   return mapped;

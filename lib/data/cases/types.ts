@@ -4,6 +4,10 @@
  * Maps to Prisma `ClinicalCase` + `baselineExamFindings` at seed/import time.
  */
 
+import type { PosologyRangeSpec } from "@/lib/services/posology-range";
+
+export type { PosologyRangeSpec };
+
 export type ClinicalCaseDifficulty = "EASY" | "MEDIUM" | "HARD";
 
 /** Prassi Clinica UI difficulty label (Italian). */
@@ -100,6 +104,14 @@ export type TherapyDrugSpec = {
    * Vale solo per i farmaci `indicated`.
    */
   validDosages?: string[];
+  /**
+   * Intervallo posologico clinico (`PosologyRangeSpec` in `lib/services/posology-range.ts`):
+   * dose singola minima e massima, via, frequenza e soglia di sovradosaggio.
+   * Quando è presente vince su `validDosages`, perché giudica la dose nel merito e non
+   * come stringa. Se assente, la posologia resta valutata da `validDosages`.
+   * Vale solo per i farmaci `indicated`.
+   */
+  doseRange?: PosologyRangeSpec;
   /**
    * Tariffa SSN di riferimento (€) per il bilancio ideale.
    * Se assente, l'ideale usa il prezzo del pack effettivamente prescritto.
