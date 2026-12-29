@@ -108,14 +108,14 @@
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
-      "finding": "DL LB N000002513, 4,80 euro. Emocromo con formula: e' il primo conteggio scritto per leucemie, linfomi, mieloma e prima di una soglia trasfusionale.",
+      "finding": "Hb 13,9 g/dL, MCV 90 fL, leucociti 28.400/mmc (neutrofili 15%, linfociti 81%, monociti 3%, eosinofili 1%), piastrine 205.000/mmc. Linfocitosi di piccoli linfociti maturi con ombre di Gumprecht, senza anemia né piastrinopenia.",
       "isAbnormal": true,
       "priceEuro": 4.8
     },
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
-      "finding": "DL LB N000002513, 4,80 euro. Emocromo con formula: e' il primo conteggio scritto per leucemie, linfomi, mieloma e prima di una soglia trasfusionale.",
+      "finding": "Hb 13,9 g/dL, MCV 90 fL, leucociti 28.400/mmc (neutrofili 15%, linfociti 81%, monociti 3%, eosinofili 1%), piastrine 205.000/mmc. Linfocitosi di piccoli linfociti maturi con ombre di Gumprecht, senza anemia né piastrinopenia.",
       "isAbnormal": true,
       "priceEuro": 4.8
     }
@@ -152,8 +152,9 @@
     "advancedExams": {
       "values": {
         "emocromo": {
-          "finding": "DL LB N000002513, 4,80 euro. Emocromo con formula: e' il primo conteggio scritto per leucemie, linfomi, mieloma e prima di una soglia trasfusionale.",
+          "finding": "Hb 13,9 g/dL, MCV 90 fL, leucociti 28.400/mmc (neutrofili 15%, linfociti 81%, monociti 3%, eosinofili 1%), piastrine 205.000/mmc. Linfocitosi di piccoli linfociti maturi con ombre di Gumprecht, senza anemia né piastrinopenia.",
           "isAbnormal": true,
+          "normalFinding": "Hb 13,0-17,0 g/dL, MCV 80-98 fL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
           "price": 4.8
         },
         "pet-tc": {

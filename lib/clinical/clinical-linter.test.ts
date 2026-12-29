@@ -76,6 +76,13 @@ describe("linter di coerenza clinica", () => {
     );
   });
 
+  it("referto con la tariffa al posto dei valori", () => {
+    assert.deepEqual(
+      rulesAfter("EMAT-013", (item) => void (item.mandatoryExams[0].finding = "DL LB N000002513, 4,80 euro. Emocromo con formula.")),
+      ["referto_senza_risultato"],
+    );
+  });
+
   it("budget sotto la condotta attesa", () => {
     assert.ok(rulesAfter("PNEUMO-023", (item) => void (item.baselineExamFindings.examBudgetEuro = 5)).includes("budget_insufficiente"));
   });

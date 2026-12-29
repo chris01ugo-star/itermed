@@ -110,8 +110,8 @@
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
-      "finding": "DL LB N000002513, 4,80 euro. Emocromo con formula: e' il primo conteggio scritto per leucemie, linfomi, mieloma e prima di una soglia trasfusionale.",
-      "isAbnormal": true,
+      "finding": "Hb 12,1 g/dL, MCV 90 fL, leucociti 7.400/mmc (neutrofili 66%, linfociti 25%, monociti 7%, eosinofili 1%, basofili 1%), piastrine 236.000/mmc. Risposta ematologica completa conservata.",
+      "isAbnormal": false,
       "priceEuro": 4.8
     }
   ],
@@ -147,8 +147,9 @@
     "advancedExams": {
       "values": {
         "emocromo": {
-          "finding": "DL LB N000002513, 4,80 euro. Emocromo con formula: e' il primo conteggio scritto per leucemie, linfomi, mieloma e prima di una soglia trasfusionale.",
-          "isAbnormal": true,
+          "finding": "Hb 12,1 g/dL, MCV 90 fL, leucociti 7.400/mmc (neutrofili 66%, linfociti 25%, monociti 7%, eosinofili 1%, basofili 1%), piastrine 236.000/mmc. Risposta ematologica completa conservata.",
+          "isAbnormal": false,
+          "normalFinding": "Hb 12,0-16,0 g/dL, MCV 80-98 fL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
           "price": 4.8
         },
         "pet-tc": {

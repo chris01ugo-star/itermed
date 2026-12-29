@@ -31,6 +31,7 @@ export const LINT_RULES = {
   vitali_segni: "Segno clinico descritto e parametro vitale incompatibili",
   referto_obiettivita: "Referto ed esame obiettivo incompatibili",
   esame_gia_refertato: "Esame obbligatorio con il risultato già nel testo iniziale",
+  referto_senza_risultato: "Esame obbligatorio con la tariffa al posto del risultato",
   budget_insufficiente: "Budget inferiore al costo di esami obbligatori e terapia attesa",
   regola_non_soddisfacibile: "Killer rule senza un comando o un farmaco che la soddisfi",
   regola_contro_terapia: "Killer rule che punisce un farmaco atteso",
@@ -69,6 +70,9 @@ export const REVIEWED_REPEAT_EXAMS: Readonly<Record<string, string>> = {
   "EMAT-016:emocromo": "Il testo dà solo una soglia di emoglobina.",
   "EMAT-019:emocromo": "Il testo dà solo l'emoglobina.",
   "EMAT-020:emocromo": "Il testo dà solo l'emoglobina.",
+  "EMAT-021:emocromo": "Il testo dà solo l'emoglobina: MCV e altre linee sono nel referto.",
+  "EMAT-022:emocromo": "Il testo dà solo l'emoglobina: MCV e altre linee sono nel referto.",
+  "EMAT-023:emocromo": "Il testo dà solo le piastrine: il conteggio decide la soglia trasfusionale.",
   "EMAT-024:emocromo": "Il testo dà solo le piastrine: nella CID vanno ripetute.",
   // Il risultato c'è, ma togliere l'obbligo lascerebbe il caso senza esami: scelta clinica dell'autore.
   "INTMED-007:tsh": "Unici esami del caso: valore non numerico nel testo.",
@@ -386,6 +390,14 @@ function lintRepeatedExams(item: ClinicalCase, usedExceptions: Set<string>, add:
   }
 }
 
+/** Il referto è la voce di listino: lo studente ordina l'esame e legge un prezzo. */
+const TARIFF_ONLY = /^DL LB\b|tariff[ae] SSN/i;
+
+function lintTariffReports(item: ClinicalCase, add: (rule: LintRule, detail: string) => void) {
+  const ids = (item.mandatoryExams ?? []).filter((exam) => TARIFF_ONLY.test(exam.finding ?? "")).map((exam) => exam.examId);
+  for (const id of new Set(ids)) add("referto_senza_risultato", `${id}: nessun valore nel referto`);
+}
+
 /* --------------------------------------------------------------------- budget */
 
 type PricedDrug = FormularyDrug & { price: number };
@@ -550,6 +562,7 @@ export function lintClinicalCatalog(cases: readonly ClinicalCase[], formulary: r
     lintSigns(item, vitals, add);
     lintJaundice(item, add);
     lintRepeatedExams(item, usedExceptions, add);
+    lintTariffReports(item, add);
     lintBudget(item, formulary, add);
     lintKillerRules(item, formulary, add);
     lintRefusals(item, add);
