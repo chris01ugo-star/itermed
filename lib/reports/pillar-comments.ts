@@ -2,6 +2,8 @@
 
 type ReportedExam = { id: string; name: string; classification?: string };
 
+type ReportedProcedure = { name: string; role?: string };
+
 function list(names: string[], max = 5): string {
   const shown = names.slice(0, max).join(", ");
   return names.length > max ? `${shown} e ${names.length - max === 1 ? "un altro" : `altri ${names.length - max}`}` : shown;
@@ -9,6 +11,30 @@ function list(names: string[], max = 5): string {
 
 /** Scelta degli esami: indicati, mancanti e fuori indicazione. Nessun riferimento ai costi. */
 export function examsComment(
+  exams: { requested?: ReportedExam[]; omittedIndicated?: string[] } | null | undefined,
+  procedures?: ReportedProcedure[] | null,
+): string | null {
+  const incongruous = proceduresComment(procedures);
+  const base = requestedExamsComment(exams);
+  return [base, incongruous].filter(Boolean).join(" ") || null;
+}
+
+/** Procedure eseguite fuori indicazione. `null` se non ce ne sono. */
+export function proceduresComment(procedures: ReportedProcedure[] | null | undefined): string | null {
+  const named = (role: string) => (procedures ?? []).filter((item) => item.role === role).map((item) => item.name);
+  const extra = named("non indicata");
+  const harmful = named("controindicata");
+  return (
+    [
+      harmful.length > 0 ? `Procedure controindicate: ${list(harmful)}.` : "",
+      extra.length > 0 ? `Procedure non indicate: ${list(extra)}.` : "",
+    ]
+      .filter(Boolean)
+      .join(" ") || null
+  );
+}
+
+function requestedExamsComment(
   exams: { requested?: ReportedExam[]; omittedIndicated?: string[] } | null | undefined,
 ): string | null {
   if (!exams) return null;

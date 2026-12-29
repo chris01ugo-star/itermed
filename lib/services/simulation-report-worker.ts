@@ -27,6 +27,8 @@ import {
   isPerformableAction,
 } from "@/lib/exam-aliases";
 import { examRoleRules } from "@/lib/services/exam-role";
+import { narratedProcedureIds } from "@/lib/services/procedure-evidence";
+import { assessProcedures } from "@/lib/services/procedure-role";
 import { emergencyActionsFromMilestones, mergeEmergencyActions } from "@/lib/simulator/emergency-commands";
 import { resolveCommunicationProfile } from "@/lib/services/case-communication-profile";
 import {
@@ -865,6 +867,7 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
     // Il registro del server completa quello del browser: un refresh non cancella RCP o shock.
     const emergencyIds = emergencyActionsFromMilestones(sessionMilestones);
     const physicalExams = mergeEmergencyActions(input.physicalExams ?? [], sessionMilestones);
+    const doctorNarrative = [doctorText(trustedChatHistory), input.normalizedReportText].join("\n");
     const executedActionIds = [
       ...new Set([...clientActionIds, ...emergencyIds, ...dialogueActionIds(trustedChatHistory)]),
     ].filter(
@@ -885,9 +888,13 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
     // Conta solo il modulo registrato sul server, e solo se firmato prima della procedura.
     const consentCollected = consent.status === "VALID";
     if (consentCollected) executedActionIds.push(...CONSENT_ACTION_IDS);
+    // Dopo il consenso: una procedura solo proposta a parole non richiede ancora il modulo.
+    for (const id of narratedProcedureIds(registeredCase?.mandatoryExams, doctorNarrative)) {
+      if (!executedActionIds.includes(id)) executedActionIds.push(id);
+    }
     const sessionBaseline = applyTherapyConditions(baselineExamFindings, {
       executedActionIds,
-      narrativeText: [doctorText(trustedChatHistory), input.normalizedReportText].join("\n"),
+      narrativeText: doctorNarrative,
     });
 
     const milestoneHelp = parseHelpTelemetryFromMilestones(sessionMilestones);
@@ -1045,6 +1052,16 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       inappropriateExams: registeredCase?.inappropriateExams,
       baselineExamFindings: sessionBaseline,
     });
+    const procedures = assessProcedures(
+      {
+        caseId: registeredCase?.id ?? input.caseId,
+        mandatoryExams: registeredCase?.mandatoryExams,
+        inappropriateExams: registeredCase?.inappropriateExams,
+        goldStandardPath,
+        baselineExamFindings: sessionBaseline,
+      },
+      executedActionIds,
+    );
     const unifiedTrace = buildUnifiedSimulationTrace({
       chatHistory: chatHistoryForAudit,
       physicalExams,
@@ -1052,6 +1069,7 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       exams: Array.isArray(input.exams) ? input.exams : [],
       examOverrides: sessionExamOverrides,
       examRules,
+      procedures,
       prescriptions: sessionPrescriptions,
       informedConsent: consentCollected,
       consentStatus: consent.status,
@@ -1347,6 +1365,7 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       communication,
       consent,
       physicalExamCount: unifiedTrace.physicalExams.length,
+      procedures,
       failedDiagnosisAttempts: liveSession?.failedDiagnosisAttempts ?? 0,
       finalStress: liveSession?.patientStress ?? unifiedTrace.stress.finalStress,
       clinicalAuditScore: clinicalAuditResult.status === "EVALUATED" ? clinicalAuditResult.clinicalAccuracyScore : null,
@@ -1424,7 +1443,7 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
     );
     const guidelineEvidence = buildGuidelineEvidence(ragPillars);
     // Esami ed Economia hanno due testi, ciascuno calcolato sui propri dati.
-    const examsNote = examsComment(clinicalMatrix.diagnosticExams) ?? "";
+    const examsNote = examsComment(clinicalMatrix.diagnosticExams, clinicalMatrix.procedures) ?? "";
     const economyNote = economyComment(evaluation.scoreBreakdown?.economy) ?? "";
     const clinicalNote =
       cleanReportText(clinicalAuditResult.executiveSummary) ||

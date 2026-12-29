@@ -9,6 +9,8 @@ const INVASIVE_EXAMS = new Set([
   "coronarografia", "cateterismo-destro", "fna", "biopsia", "broncoscopia", "cistoscopia", "colonscopia", "egds",
   "laringoscopia", "artrocentesi", "liquidi", "paracentesi", "cardioversione", "pacing", "pericardiocentesi", "sbrigliamento",
   "studio-elettrofisiologico", "biopsia-renale", "biopsia-epatica",
+  // Le attivazioni di una squadra (emodinamica, chirurgia) non aspettano il modulo: non sono ancora l'atto.
+  "drenaggio-pleurico", "toracoscopia", "impianto-pacemaker", "stent-cava", "endoarteriectomia", "elettroconvulsivante", "ercp",
 ]);
 
 /** Legge 135/1990: il test HIV richiede un consenso proprio. */

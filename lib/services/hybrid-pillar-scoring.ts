@@ -13,6 +13,7 @@ import {
 } from "@/lib/services/evaluation-scoring";
 import { CONTRAINDICATED_CLINICAL_PENALTY } from "@/lib/services/evaluation-medications";
 import { boundedLegalAdjustment, type LegalBase } from "@/lib/services/legal-deterministic-base";
+import type { ProcedurePenalty } from "@/lib/services/procedure-role";
 import type { DiagnosisLevel } from "@/lib/services/semantic-diagnosis-aligner";
 
 export type WaterfallKind = "base" | "blend" | "bonus" | "penalty" | "rag_adj" | "cap" | "final";
@@ -153,6 +154,8 @@ export type HybridScoreInput = {
   legalSevereCap: boolean;
   appropriatenessScore: number;
   physicalExamDelta: number;
+  /** Procedure registrate né attese né facoltative (`procedurePenalty`). */
+  procedurePenalty?: ProcedurePenalty | null;
   economyScore: number;
   economyComment?: string | null;
   empathyComposite: number;
@@ -261,6 +264,18 @@ export function composeHybridPillarScores(input: HybridScoreInput): {
       `Inquadramento sindromico corretto, diagnosi specifica assente: −${PARTIAL_DIAGNOSIS_PENALTY}.`,
     );
   }
+  if (input.procedurePenalty && input.procedurePenalty.clinical > 0 && !input.clinicalKiller) {
+    // Da sola non porta la clinica sotto la soglia: lo sbarramento resta agli errori fatali.
+    const floor = Math.min(clinical, PILLAR_INSUFFICIENCY_THRESHOLD);
+    clinical = pushStep(
+      clinicalSteps,
+      "Procedure non appropriate",
+      clinical,
+      Math.max(floor, clinical - input.procedurePenalty.clinical),
+      "penalty",
+      input.procedurePenalty.detail,
+    );
+  }
   if (input.anamnesisCap != null && clinical > input.anamnesisCap) {
     clinical = pushStep(
       clinicalSteps,
@@ -360,6 +375,17 @@ export function composeHybridPillarScores(input: HybridScoreInput): {
       exams + input.physicalExamDelta,
       input.physicalExamDelta > 0 ? "bonus" : "penalty",
       "Aggiustamento mirato sulla completezza delle manovre pertinenti.",
+    );
+  }
+
+  if (input.procedurePenalty) {
+    exams = pushStep(
+      examSteps,
+      "Procedure non appropriate",
+      exams,
+      exams - input.procedurePenalty.exams,
+      "penalty",
+      input.procedurePenalty.detail,
     );
   }
 

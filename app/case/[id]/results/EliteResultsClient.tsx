@@ -597,6 +597,7 @@ export function EliteResultsClient({
     : buildCoachingDebrief({
         clinicalAudit: partial?.failedPillars.includes("clinical") ? null : clinicalAudit,
         exams: clinicalMatrix?.diagnosticExams,
+        procedures: clinicalMatrix?.procedures,
         economicAnalysis,
         economy: scoreBreakdown?.economy,
         empathy: empathyCoaching,
@@ -979,7 +980,7 @@ export function EliteResultsClient({
                     empathyNote,
                     {
                       clinical: clinicalNarrative,
-                      exams: examsComment(clinicalMatrix?.diagnosticExams),
+                      exams: examsComment(clinicalMatrix?.diagnosticExams, clinicalMatrix?.procedures),
                       economic: economyComment(scoreBreakdown?.economy) ?? economicNarrative,
                       legal: legalDto?.executiveSummary,
                     },

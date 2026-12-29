@@ -1,6 +1,6 @@
 /** Debrief didattico: cosa è successo, perché conta, cosa fare la prossima volta. */
 
-import { economyComment } from "@/lib/reports/pillar-comments";
+import { economyComment, proceduresComment } from "@/lib/reports/pillar-comments";
 import type { EconomicAnalysis, EmpathyCoachingNotes } from "@/lib/services/evaluation-report-types";
 import type { ClinicalAuditResult } from "@/lib/services/clinical-audit-service";
 import { decodeHtmlEntities, stripMissingPrice, stripRetrievalMeta, stripScoringJargon } from "@/lib/text/report-text";
@@ -38,6 +38,7 @@ function euro(value: number): string {
 export function buildCoachingDebrief(input: {
   clinicalAudit?: ClinicalAuditResult | null;
   exams?: { requested?: MatrixExam[]; omittedIndicated?: string[] } | null;
+  procedures?: Array<{ name: string; role?: string }> | null;
   economicAnalysis?: EconomicAnalysis | null;
   economy?: { totalCostEuro: number; budgetEuro: number; overPrescriptionWasteEuro?: number } | null;
   empathy?: EmpathyCoachingNotes | null;
@@ -79,20 +80,23 @@ export function buildCoachingDebrief(input: {
   const indicated = names(byKind("indicato"));
   const extra = names(byKind("ridondante", "inappropriato", "controindicato"));
   const missing = names(omitted);
-  if (requested.length > 0 || omitted.length > 0) {
+  const incongruous = proceduresComment(input.procedures);
+  if (requested.length > 0 || omitted.length > 0 || incongruous) {
     items.push({
       key: "exams",
       label: "Esami",
       whatHappened: points([
         indicated && `Richiesti in modo appropriato: ${indicated}.`,
         missing && `Indicati ma non richiesti: ${missing}.`,
+        incongruous,
         extra && `Richiesti senza una domanda clinica in questo quadro: ${extra}.`,
       ]),
       whyItMatters: points((input.economicAnalysis?.missedRequiredExams ?? []).map((item) => stripMissingPrice(item.reason))),
       nextTime: points([
         missing && `Richiedi ${missing} appena il sospetto clinico è formulato.`,
         extra && "Per ogni esame chiediti quale decisione cambia: se nessuna, non richiederlo.",
-        !missing && !extra && "Hai scelto gli esami utili: conserva questo metodo.",
+        incongruous && "Prima di attivare una procedura verifica che ci sia un'indicazione: ogni atto invasivo espone il paziente a un rischio.",
+        !missing && !extra && !incongruous && "Hai scelto gli esami utili: conserva questo metodo.",
       ]),
     });
   }

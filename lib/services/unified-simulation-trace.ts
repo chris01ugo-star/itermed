@@ -4,6 +4,7 @@
  * The gold diagnosis is used only to set a boolean and is never copied out.
  */
 
+import type { AssessedProcedure, ProcedureRole } from "@/lib/services/procedure-role";
 import { clipText } from "@/lib/text/report-text";
 import { visibleMedicationName } from "@/lib/medications/dci";
 
@@ -34,6 +35,9 @@ export type TraceDiagnosticExam = {
   classification: ExamRole;
 };
 
+/** Procedura registrata, con il giudizio del server sul suo ruolo nel caso. */
+export type TraceProcedure = TracePhysicalExam & { role?: ProcedureRole; reason?: string };
+
 export type TracePrescription = {
   commercialName: string;
   activeIngredient: string;
@@ -54,8 +58,8 @@ export type TraceStressEvent = {
 export type UnifiedSimulationTrace = {
   transcript: string;
   physicalExams: TracePhysicalExam[];
-  /** Procedure del pannello "Emergenza" (RCP, shock, vie aeree). */
-  emergencyActions: TracePhysicalExam[];
+  /** Procedure dei pannelli "Emergenza" e "Procedure e attivazioni". */
+  emergencyActions: TraceProcedure[];
   diagnosticExams: TraceDiagnosticExam[];
   omittedIndicatedExams: string[];
   prescriptions: TracePrescription[];
@@ -84,6 +88,7 @@ export type ClinicalMatrix = {
     performed: TracePhysicalExam[];
     omittedKey: string[];
   };
+  procedures: TraceProcedure[];
   diagnosticExams: {
     requested: TraceDiagnosticExam[];
     omittedIndicated: string[];
@@ -173,6 +178,8 @@ export function buildUnifiedSimulationTrace(input: {
   examOverrides?: unknown;
   /** Le stesse regole usate da appropriatezza ed economia. */
   examRules?: ExamRoleRules | null;
+  /** Ruolo di ogni procedura registrata (`assessProcedures`). */
+  procedures?: readonly AssessedProcedure[] | null;
   prescriptions?: Array<{
     commercialName?: string;
     activeIngredient?: string;
@@ -233,7 +240,12 @@ export function buildUnifiedSimulationTrace(input: {
     }))
     .filter((exam) => exam.id);
   const physicalExams = bedside.filter((exam) => !isEmergencyProcedure(exam.id));
-  const emergencyActions = bedside.filter((exam) => isEmergencyProcedure(exam.id));
+  const emergencyActions: TraceProcedure[] = bedside
+    .filter((exam) => isEmergencyProcedure(exam.id))
+    .map((exam) => {
+      const judged = input.procedures?.find((item) => item.id === norm(exam.id));
+      return judged ? { ...exam, role: judged.role, reason: judged.reason } : exam;
+    });
 
   const prescriptions: TracePrescription[] = (input.prescriptions ?? [])
     .map((rx) => {
@@ -320,6 +332,18 @@ function fitTranscript(transcript: string, room: number): string {
   return `${transcript.slice(0, half)}\n[… parte centrale del dialogo omessa …]\n${transcript.slice(-half)}`;
 }
 
+const PROCEDURE_ROLES: readonly ProcedureRole[] = ["controindicata", "non indicata", "facoltativa", "indicata"];
+
+/** Una riga per ruolo: ogni procedura eseguita, con il motivo se è controindicata. */
+function procedureSummary(items: readonly TraceProcedure[]): string[] {
+  return PROCEDURE_ROLES.flatMap((role) => {
+    const names = items
+      .filter((item) => item.role === role)
+      .map((item) => (role === "controindicata" && item.reason ? `${item.name} (${item.reason})` : item.name));
+    return names.length > 0 ? [`PROCEDURE ESEGUITE, GIUDIZIO DEL SERVER "${role.toUpperCase()}": ${names.join("; ")}`] : [];
+  });
+}
+
 export function formatUnifiedTraceForPrompt(
   trace: UnifiedSimulationTrace,
   options: { includeTranscript?: boolean; maxChars?: number } = {},
@@ -334,7 +358,9 @@ export function formatUnifiedTraceForPrompt(
   const maneuvers = trace.physicalExams
     .map((exam) => `- ${exam.name}: ${exam.finding || "reperto non descritto"}`)
     .join("\n");
-  const procedures = trace.emergencyActions.map((item) => `- ${item.name}: ${item.finding}`).join("\n");
+  const procedures = trace.emergencyActions
+    .map((item) => `- ${item.name}${item.role ? ` [${item.role.toUpperCase()}]` : ""}: ${item.finding}`)
+    .join("\n");
   const drugs = trace.prescriptions
     .map((rx) => `- ${rx.commercialName} via ${rx.route}, ${rx.posology}, SSN ${rx.price.toFixed(2)}€`)
     .join("\n");
@@ -343,6 +369,8 @@ export function formatUnifiedTraceForPrompt(
     : "non disponibile";
   const facts = [
     `PAZIENTE: ${trace.patientCondition || "cosciente e in grado di comunicare"}`,
+    // In testa e in righe brevi: se lo spazio finisce, gli audit accorciano la parte centrale dei fatti.
+    ...procedureSummary(trace.emergencyActions),
     `DIAGNOSI FINALE INSERITA: ${trace.diagnosis.entered || "(assente)"}`,
     `VERDETTO SULLA DIAGNOSI (server): ${verdict}`,
     `TENTATIVI DI DIAGNOSI ERRATI: ${trace.diagnosis.failedAttempts}`,
@@ -356,7 +384,7 @@ export function formatUnifiedTraceForPrompt(
     `ESAMI INDICATI NON RICHIESTI: ${trace.omittedIndicatedExams.join(", ") || "nessuno"}`,
     "ESAME OBIETTIVO",
     maneuvers || "Nessuna manovra registrata.",
-    "PROCEDURE DI EMERGENZA (registro del server)",
+    "PROCEDURE DI EMERGENZA E ATTIVAZIONI (registro del server)",
     procedures || "Nessuna procedura registrata.",
     "DIARIO DI DIMISSIONE",
     trace.dischargeNote.valid ? trace.dischargeNote.text : "Diario assente o più corto di 15 caratteri.",
@@ -372,9 +400,10 @@ export function buildClinicalMatrix(
 ): ClinicalMatrix {
   return {
     physicalExams: {
-      performed: [...trace.physicalExams, ...trace.emergencyActions],
+      performed: trace.physicalExams,
       omittedKey: options?.omittedManeuvers ?? [],
     },
+    procedures: trace.emergencyActions,
     diagnosticExams: {
       requested: trace.diagnosticExams,
       omittedIndicated: trace.omittedIndicatedExams,

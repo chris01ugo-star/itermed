@@ -1,8 +1,18 @@
 /**
- * Upsert idempotente dei casi gold v2 e disattivazione dei LABO-001..026.
- * Non cancella righe, sessioni o referti.
+ * ARCHIVIATO (PR 75). NON ESEGUIRE, in particolare sul database di produzione.
  *
- *   npx tsx scripts/sync-lab-gold-cases.ts
+ * Nasconderebbe i 26 casi LABO-001…026, che restano quelli in uso, e attiverebbe 25 casi
+ * LABO-V2 che oggi non si aprono: mancano i loro file in `knowledge_base`. Si ferma subito,
+ * prima di leggere le credenziali e di aprire il database.
+ *
+ * Da recuperare, in una PR dedicata con file, fonti e revisione clinica. I contenuti sono in
+ * `lib/simulator/data/laboratory-gold-cases.ts`:
+ *  - il banco LIS interattivo: ispezione, disposizione per analita, reflex, telefonata con read-back;
+ *  - gli 8 casi con immagini;
+ *  - i temi assenti nei 26 attuali: reazione trasfusionale, liquor, tossicologia.
+ *
+ * Funzione originale: upsert idempotente dei casi gold v2 e disattivazione dei LABO-001…026,
+ * senza cancellare righe, sessioni o referti.
  */
 import { resolve } from "node:path";
 import { config as loadEnv } from "dotenv";
@@ -14,6 +24,12 @@ import {
   LEGACY_LAB_CASE_IDS,
   toLabKnowledgePayload,
 } from "@/lib/simulator/data/laboratory-gold-cases";
+
+/** Nessuna variabile o opzione lo riattiva: per usarlo di nuovo va modificato in una PR. */
+function refuseToRun(): void {
+  throw new Error("Script archiviato (PR 75): nessuna credenziale letta, nessuna connessione al database.");
+}
+refuseToRun();
 
 loadEnv({ path: resolve(process.cwd(), ".env.local") });
 loadEnv({ path: resolve(process.cwd(), ".env") });

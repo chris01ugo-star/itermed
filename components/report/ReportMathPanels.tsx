@@ -17,6 +17,8 @@ export type WaterfallStepView = {
 
 export type ClinicalMatrixView = {
   physicalExams?: { performed?: Array<{ id: string; name: string; finding: string }>; omittedKey?: string[] };
+  /** Assente nei referti precedenti: lì le procedure sono tra le manovre. */
+  procedures?: Array<{ id: string; name: string; finding: string; role?: string; reason?: string }>;
   diagnosticExams?: {
     requested?: Array<{
       id: string;
@@ -83,6 +85,7 @@ export function WaterfallSteps({ steps }: { steps: WaterfallStepView[] }) {
 
 const TABS = [
   { id: "exam", label: "Esame obiettivo" },
+  { id: "procedures", label: "Procedure e attivazioni" },
   { id: "diag", label: "Diagnostica e referti" },
   { id: "therapy", label: "Terapia e posologia" },
   { id: "stress", label: "Stress e relazione" },
@@ -90,10 +93,11 @@ const TABS = [
 
 export function ClinicalMatrixPanel({ matrix }: { matrix: ClinicalMatrixView }) {
   const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("exam");
+  const procedures = matrix.procedures ?? [];
   return (
     <div>
       <div className="flex flex-wrap gap-2">
-        {TABS.map((item) => (
+        {TABS.filter((item) => item.id !== "procedures" || matrix.procedures).map((item) => (
           <button
             key={item.id}
             type="button"
@@ -118,6 +122,19 @@ export function ClinicalMatrixPanel({ matrix }: { matrix: ClinicalMatrixView }) 
             missing={matrix.physicalExams?.omittedKey ?? []}
             doneLabel="Manovre eseguite"
             missingLabel="Manovre chiave omesse"
+          />
+        ) : null}
+        {tab === "procedures" ? (
+          <MatrixList
+            done={procedures
+              .filter((item) => !isIncongruous(item.role))
+              .map((item) => `${item.name}${item.role ? ` · ${item.role}` : ""} · ${item.finding}`)}
+            missing={procedures
+              .filter((item) => isIncongruous(item.role))
+              .map((item) => `${item.name} · ${item.role}${item.reason ? ` · ${item.reason}` : ""}`)}
+            doneLabel="Procedure eseguite"
+            missingLabel="Procedure non appropriate"
+            missingEmpty="Nessuna procedura non appropriata."
           />
         ) : null}
         {tab === "diag" ? (
@@ -167,16 +184,22 @@ export function ClinicalMatrixPanel({ matrix }: { matrix: ClinicalMatrixView }) 
   );
 }
 
+function isIncongruous(role: string | undefined): boolean {
+  return role === "non indicata" || role === "controindicata";
+}
+
 function MatrixList({
   done,
   missing,
   doneLabel,
   missingLabel,
+  missingEmpty = "Nessuna omissione segnalata.",
 }: {
   done: string[];
   missing: string[];
   doneLabel: string;
   missingLabel: string;
+  missingEmpty?: string;
 }) {
   return (
     <div className="grid gap-4 sm:grid-cols-2">
@@ -193,7 +216,7 @@ function MatrixList({
           {missingLabel}
         </p>
         <ul className="mt-2 space-y-1">
-          {missing.length > 0 ? missing.map((item) => <li key={item}>{decodeHtmlEntities(item)}</li>) : <li>Nessuna omissione segnalata.</li>}
+          {missing.length > 0 ? missing.map((item) => <li key={item}>{decodeHtmlEntities(item)}</li>) : <li>{missingEmpty}</li>}
         </ul>
       </div>
     </div>
