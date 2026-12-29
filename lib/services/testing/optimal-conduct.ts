@@ -13,19 +13,20 @@ import { requiresInformedConsent } from "@/lib/services/informed-consent-policy"
 import { frequencyLabel, ROUTE_LABELS, unitLabel } from "@/lib/services/posology-parse";
 import type { SimulatedProfile } from "@/lib/services/testing/simulate-profile";
 
-export type FormularyDrug = { id: string; commercialName: string; activeIngredient: string; dosageForm: string; posology: string };
+export type FormularyDrug = { id: string; commercialName: string; activeIngredient: string; dosageForm: string; posology: string; price: number };
 
 /** Farmaci del ricettario, letti dal seed: il database non serve. */
 export function readFormulary(): FormularyDrug[] {
   const source = readFileSync("scripts/seed-medications.ts", "utf8");
-  const row = /commercialName: "([^"]+)",\s*activeIngredient: "([^"]+)",\s*searchAliases: \[[^\]]*\],\s*dosageForm: "([^"]+)"/g;
+  const row = /commercialName: "([^"]+)",\s*activeIngredient: "([^"]+)",\s*searchAliases: \[[^\]]*\],\s*dosageForm: "([^"]+)",\s*price: ([\d.]+)/g;
   return [...source.matchAll(row)].map(
-    ([, commercialName, activeIngredient, dosageForm], index) => ({
+    ([, commercialName, activeIngredient, dosageForm, price], index) => ({
       id: `formulary-${index}`,
       commercialName: commercialName!,
       activeIngredient: activeIngredient!,
       dosageForm: dosageForm!,
       posology: "",
+      price: Number(price),
     }),
   );
 }

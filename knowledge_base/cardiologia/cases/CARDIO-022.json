@@ -75,7 +75,7 @@
       ]
     },
     "vitals": {
-      "heartRate": 120,
+      "heartRate": 168,
       "bloodPressure": "90/60",
       "spo2": 85,
       "temperature": 37.5,
@@ -134,7 +134,7 @@
       "context": "Pronto Soccorso"
     },
     "physicalExam": {
-      "finding": "All'esame fisico, G. mostra segni di distress respiratorio, con frequenza respiratoria aumentata e cianosi labiale. La palpazione del torace non rivela segni di dolore acuto, ma il battito cardiaco è irregolare e accelerato. La pressione arteriosa è bassa, indicando una possibile compromissione emodinamica.",
+      "finding": "All'esame fisico, G. mostra segni di distress respiratorio, con frequenza respiratoria aumentata e cianosi labiale. La palpazione del torace non rivela segni di dolore acuto, ma il battito cardiaco è regolare e molto accelerato. La pressione arteriosa è bassa, indicando una possibile compromissione emodinamica.",
       "killipClass": "III"
     },
     "ecg": {
@@ -276,7 +276,7 @@
   ],
   "physicalExam": {
     "killipClass": "III",
-    "summary": "All'esame fisico, G. mostra segni di distress respiratorio, con frequenza respiratoria aumentata e cianosi labiale. La palpazione del torace non rivela segni di dolore acuto, ma il battito cardiaco è irregolare e accelerato. La pressione arteriosa è bassa, indicando una possibile compromissione emodinamica."
+    "summary": "All'esame fisico, G. mostra segni di distress respiratorio, con frequenza respiratoria aumentata e cianosi labiale. La palpazione del torace non rivela segni di dolore acuto, ma il battito cardiaco è regolare e molto accelerato. La pressione arteriosa è bassa, indicando una possibile compromissione emodinamica."
   },
   "goldPathNarrative": "1) Instabilità. 2) ECG. 3) Cardioversione. 4) Emergenza senza familiari. 5) Poi elettroliti, emogas, troponina. 6) Eco dopo. 7) Non RM prima dello shock.",
   "escCitations": [

@@ -105,14 +105,14 @@
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
-      "finding": "DL LB N000002513, 4,80 euro. Emocromo con formula: e' il primo conteggio scritto per leucemie, linfomi, mieloma e prima di una soglia trasfusionale.",
+      "finding": "Hb 12,1 g/dL, MCV 93 fL, leucociti 18.600/mmc (neutrofili 68%, mielociti e metamielociti 8%, linfociti 12%, monociti 4%, eosinofili 3%, basofili 5%), piastrine 468.000/mmc. Leucocitosi con basofilia, nessun blasto circolante.",
       "isAbnormal": true,
       "priceEuro": 4.8
     },
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
-      "finding": "DL LB N000002513, 4,80 euro. Emocromo con formula: e' il primo conteggio scritto per leucemie, linfomi, mieloma e prima di una soglia trasfusionale.",
+      "finding": "Hb 12,1 g/dL, MCV 93 fL, leucociti 18.600/mmc (neutrofili 68%, mielociti e metamielociti 8%, linfociti 12%, monociti 4%, eosinofili 3%, basofili 5%), piastrine 468.000/mmc. Leucocitosi con basofilia, nessun blasto circolante.",
       "isAbnormal": true,
       "priceEuro": 4.8
     }
@@ -192,8 +192,9 @@
     "advancedExams": {
       "values": {
         "emocromo": {
-          "finding": "DL LB N000002513, 4,80 euro. Emocromo con formula: e' il primo conteggio scritto per leucemie, linfomi, mieloma e prima di una soglia trasfusionale.",
+          "finding": "Hb 12,1 g/dL, MCV 93 fL, leucociti 18.600/mmc (neutrofili 68%, mielociti e metamielociti 8%, linfociti 12%, monociti 4%, eosinofili 3%, basofili 5%), piastrine 468.000/mmc. Leucocitosi con basofilia, nessun blasto circolante.",
           "isAbnormal": true,
+          "normalFinding": "Hb 13,0-17,0 g/dL, MCV 80-98 fL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
           "price": 4.8
         },
         "pet-tc": {

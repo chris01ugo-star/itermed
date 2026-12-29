@@ -25,8 +25,7 @@
   "correctSolution": "VMD e MMSE, conferma dell'autonomia, niente Donepezil 5 mg e niente Memantina 10 mg, follow-up, niente TC seriale se il primo imaging strutturale utile è già stato valutato nel percorso e il quadro è MCI clinico senza segno focale nuovo.",
   "goldStandardPath": [
     "anamnesi-mci",
-    "valutazione-geriatrica",
-    "mmse"
+    "valutazione-geriatrica"
   ],
   "goldPathNarrative": "L'autonomia è conservata. VMD e MMSE sostengono il MCI, non la demenza. La raccomandazione 84 vieta donepezil e memantina. Si programma un controllo. Non si aggiunge una benzodiazepina. Non si ripete la TC senza un quesito nuovo.",
   "examLatencies": {
@@ -108,13 +107,6 @@
       "finding": "ADL 6/6, IADL 8/8, MNA 26. Nessuna dipendenza.",
       "isAbnormal": true,
       "priceEuro": 25
-    },
-    {
-      "examId": "mmse",
-      "name": "Mini-Mental State Examination (MMSE)",
-      "finding": "27/30, perso un punto al richiamo. Non è la fascia che da sola autorizza un antidemenza.",
-      "isAbnormal": true,
-      "priceEuro": 15
     }
   ],
   "inappropriateExams": [
@@ -303,7 +295,10 @@
           "price": 35
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "mmse"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "HIGH",

@@ -23,13 +23,12 @@
   "patientPrompt": "Sono C. Il braccio e debole da ieri sera. Non voglio un anticoagulante se il testo parla di acido acetilsalicilico e clopidogrel. Non voglio una risonanza della schiena.",
   "correctSolution": "Clopidogrel piu acido acetilsalicilico per 21 giorni, poi un solo antiaggregante. Non anticoagulare un evento aterotrombotico. Non dare il farmaco endovena a 20 ore. Non fare la RM lombare.",
   "goldStandardPath": [
-    "ecg",
-    "doppler-carotide"
+    "nihss"
   ],
   "goldPathNarrative": "Minore, non cardioembolico, fuori dalla trombolisi. La doppia antiaggregazione di 21 giorni e il passaggio scritto.",
   "examLatencies": {
     "ecg": 10,
-    "doppler-carotide": 30,
+    "ecocolordoppler": 30,
     "rm-lombare": 70
   },
   "anamnesisQuestions": [
@@ -107,16 +106,9 @@
   },
   "mandatoryExams": [
     {
-      "examId": "ecg",
-      "name": "ECG",
-      "finding": "Ritmo sinusale, niente fibrillazione.",
-      "isAbnormal": false,
-      "isFatal": false
-    },
-    {
-      "examId": "doppler-carotide",
-      "name": "Doppler carotideo",
-      "finding": "Stenosi extracranica del 70% coerente con il lato del deficit.",
+      "examId": "nihss",
+      "name": "NIHSS",
+      "finding": "NIHSS 5: deficit lieve.",
       "isAbnormal": true,
       "isFatal": false
     }
@@ -256,16 +248,24 @@
           "finding": "Ritmo sinusale, niente fibrillazione.",
           "isAbnormal": false
         },
-        "doppler-carotide": {
-          "finding": "Stenosi extracranica del 70% coerente con il lato del deficit.",
-          "isAbnormal": true
-        },
         "rm-lombare": {
           "finding": "Lombalgia recente senza red flag, non spiega l'ictus.",
           "isAbnormal": false
+        },
+        "nihss": {
+          "finding": "NIHSS 5: deficit lieve.",
+          "isAbnormal": true
+        },
+        "ecocolordoppler": {
+          "finding": "Stenosi extracranica del 70% coerente con il lato del deficit.",
+          "isAbnormal": true
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "ecg",
+      "ecocolordoppler"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

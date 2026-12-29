@@ -1,4 +1,7 @@
 import { createOpenAI } from "@ai-sdk/openai";
+import { createLogger } from "@/lib/logger";
+
+const log = createLogger("ai-models");
 
 /**
  * GPT-6 ignores a Chat Completions `system` role. The AI SDK still emits one
@@ -54,6 +57,7 @@ const gpt6 = createOpenAI({
         if (/temperature/i.test(detail)) {
           const withoutTemperature = { ...rewritten };
           delete withoutTemperature.temperature;
+          log.warn("Temperature rejected, retrying with the model default", { model: rewritten.model });
           return fetch(input, { ...init, body: JSON.stringify(withoutTemperature) });
         }
       }
@@ -105,10 +109,17 @@ export function openAIChatModel(modelId: string) {
   });
 }
 
+/**
+ * Evaluations must be repeatable. `gpt-6.1-sol` accepts only its default temperature,
+ * so `rewriteGpt6ChatBody` removes the field there: low reasoning effort is its minimum.
+ */
+export const OBJECT_CALL_TEMPERATURE = 0;
+
 /** Call-level provider option. Takes precedence over the model setting above. */
 export function openAIObjectCall(modelId: string) {
   return {
     model: openAIObjectModel(modelId),
+    temperature: OBJECT_CALL_TEMPERATURE,
     providerOptions: {
       openai: {
         reasoningEffort: reasoningEffortForModel(modelId),

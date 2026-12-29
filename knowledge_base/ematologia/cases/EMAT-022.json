@@ -108,14 +108,14 @@
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
-      "finding": "DL LB N000002513, 4,80 euro. Emocromo con formula: e' il primo conteggio scritto per leucemie, linfomi, mieloma e prima di una soglia trasfusionale.",
+      "finding": "Hb 5,4 g/dL, MCV 84 fL, leucociti 7.200/mmc (neutrofili 68%, linfociti 23%, monociti 6%, eosinofili 2%, basofili 1%), piastrine 310.000/mmc. Anemia grave normocitica isolata.",
       "isAbnormal": true,
       "priceEuro": 4.8
     },
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
-      "finding": "DL LB N000002513, 4,80 euro. Emocromo con formula: e' il primo conteggio scritto per leucemie, linfomi, mieloma e prima di una soglia trasfusionale.",
+      "finding": "Hb 5,4 g/dL, MCV 84 fL, leucociti 7.200/mmc (neutrofili 68%, linfociti 23%, monociti 6%, eosinofili 2%, basofili 1%), piastrine 310.000/mmc. Anemia grave normocitica isolata.",
       "isAbnormal": true,
       "priceEuro": 4.8
     }
@@ -175,8 +175,9 @@
     "advancedExams": {
       "values": {
         "emocromo": {
-          "finding": "DL LB N000002513, 4,80 euro. Emocromo con formula: e' il primo conteggio scritto per leucemie, linfomi, mieloma e prima di una soglia trasfusionale.",
+          "finding": "Hb 5,4 g/dL, MCV 84 fL, leucociti 7.200/mmc (neutrofili 68%, linfociti 23%, monociti 6%, eosinofili 2%, basofili 1%), piastrine 310.000/mmc. Anemia grave normocitica isolata.",
           "isAbnormal": true,
+          "normalFinding": "Hb 12,0-16,0 g/dL, MCV 80-98 fL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
           "price": 4.8
         },
         "pet-tc": {

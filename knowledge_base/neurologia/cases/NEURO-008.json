@@ -23,7 +23,6 @@
   "patientPrompt": "Sono A. Adesso sto bene ma un'ora fa il braccio non c'era. Resto in osservazione se il punteggio lo chiede. Non voglio la risonanza della schiena e non voglio un anticoagulante.",
   "correctSolution": "Osservazione: ABCD2 6 vale la pena. Esami entro 48 ore, inizio entro 12. Antiaggregante di lunga durata, non anticoagulante. Niente RM lombare. Non dimettere stanotte senza quel percorso.",
   "goldStandardPath": [
-    "ecg",
     "tc-encefalo"
   ],
   "goldPathNarrative": "Il punteggio e gia 6. Si osserva e si chiude il pacchetto di esami entro 48 ore, senza trasformare il TIA aterotrombotico in un'anticoagulazione.",
@@ -111,13 +110,6 @@
     }
   },
   "mandatoryExams": [
-    {
-      "examId": "ecg",
-      "name": "ECG",
-      "finding": "Niente fibrillazione. Da fare entro 48 ore secondo il foglio.",
-      "isAbnormal": false,
-      "isFatal": false
-    },
     {
       "examId": "tc-encefalo",
       "name": "TC encefalo",
@@ -262,7 +254,10 @@
           "isAbnormal": false
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "ecg"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

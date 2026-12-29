@@ -110,14 +110,14 @@
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
-      "finding": "DL LB N000002513, 4,80 euro. Emocromo con formula: e' il primo conteggio scritto per leucemie, linfomi, mieloma e prima di una soglia trasfusionale.",
+      "finding": "Hb 8,2 g/dL, MCV 101 fL, leucociti 3.200/mmc (neutrofili 24%, linfociti 46%, monociti 12%, blasti 18%), piastrine 36.000/mmc. Pancitopenia con blasti circolanti.",
       "isAbnormal": true,
       "priceEuro": 4.8
     },
     {
       "examId": "pt-ptt-inr",
       "name": "Coagulazione (PT, PTT)",
-      "finding": "PT 2,30 euro e PTT 2,50 euro, tariffe SSN. Serve dove il testo chiede la coagulazione, non per dosare un DOAC.",
+      "finding": "PT 12,7 s, INR 1,1, aPTT 33 s.",
       "isAbnormal": false,
       "priceEuro": 4.8
     }
@@ -202,13 +202,15 @@
     "advancedExams": {
       "values": {
         "emocromo": {
-          "finding": "DL LB N000002513, 4,80 euro. Emocromo con formula: e' il primo conteggio scritto per leucemie, linfomi, mieloma e prima di una soglia trasfusionale.",
+          "finding": "Hb 8,2 g/dL, MCV 101 fL, leucociti 3.200/mmc (neutrofili 24%, linfociti 46%, monociti 12%, blasti 18%), piastrine 36.000/mmc. Pancitopenia con blasti circolanti.",
           "isAbnormal": true,
+          "normalFinding": "Hb 12,0-16,0 g/dL, MCV 80-98 fL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
           "price": 4.8
         },
         "pt-ptt-inr": {
-          "finding": "PT 2,30 euro e PTT 2,50 euro, tariffe SSN. Serve dove il testo chiede la coagulazione, non per dosare un DOAC.",
+          "finding": "PT 12,7 s, INR 1,1, aPTT 33 s.",
           "isAbnormal": false,
+          "normalFinding": "PT 10-13 s, INR 0,8-1,2, aPTT 25-35 s.",
           "price": 4.8
         },
         "pet-tc": {

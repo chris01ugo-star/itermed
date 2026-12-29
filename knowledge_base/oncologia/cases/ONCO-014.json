@@ -429,7 +429,7 @@
       "choices": [
         {
           "id": "d5-ok",
-          "label": "Verifichi le interazioni: aprepitant induce CYP3A4 e CYP2C9",
+          "label": "Verifichi le interazioni: aprepitant inibisce CYP3A4 e induce CYP2C9",
           "next": "d6"
         },
         {
@@ -444,7 +444,7 @@
       "type": "resolution",
       "phase": "follow-up",
       "title": "Interazione non cercata",
-      "prompt": "Aprepitant e un induttore di CYP3A4 e CYP2C9 e le altre interazioni andrebbero sempre verificate.",
+      "prompt": "Aprepitant inibisce CYP3A4 durante la cura e induce CYP2C9: le altre interazioni andrebbero sempre verificate.",
       "cost": 0,
       "score": 0,
       "outcome": "negative",

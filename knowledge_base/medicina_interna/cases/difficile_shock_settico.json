@@ -23,7 +23,6 @@
   "correctSolution": "SSC: sepsi e shock sono emergenze e il trattamento va iniziato subito. Nello shock, antimicrobici immediati, idealmente entro 1 ora. Colture, emocoltura compresa, prima se il ritardo non supera i 45 minuti. Si suggerisce di misurare il lattato. Per l'ipoperfusione, almeno 30 mL/kg di cristalloide entro le prime 3 ore: il peso non è nel brief, quindi non si calcola un volume in millilitri. Noradrenalina come vasopressore di prima linea. Il controllo della fonte, inclusa la rimozione di un dispositivo potenzialmente infetto, va fatto non appena possibile dopo la rianimazione iniziale. De-escalation quotidiana. Non usare la procalcitonina per decidere l'inizio. PNCAR: l'ampio spettro ha maggiore impatto sulla resistenza. Legge 38 art. 7 sul dolore in cartella.",
   "goldStandardPath": [
     "emocolture",
-    "lattati",
     "urinocoltura"
   ],
   "goldPathNarrative": "Riconoscere lo shock. Colture senza ritardo sostanziale, antimicrobico entro un'ora, lattato, almeno 30 mL/kg di cristalloide in 3 ore, noradrenalina come prima linea, controllo della fonte, de-escalation. Nessuna molecola antibiotica è nel PDF.",
@@ -125,13 +124,6 @@
       "examId": "emocolture",
       "name": "Emocolture",
       "finding": "Prelievo da più siti prima dell'antibiotico. Nessun isolato è ancora refertato.",
-      "isAbnormal": true,
-      "isFatal": false
-    },
-    {
-      "examId": "lattati",
-      "name": "Lattati",
-      "finding": "Lattati elevati, in linea con il quadro di shock. Nessun valore in mmol/L è fissato.",
       "isAbnormal": true,
       "isFatal": false
     },
@@ -444,7 +436,10 @@
         "Il peso non è dichiarato: niente millilitri calcolati.",
         "SSC non contiene una tabella che scelga piperacillina, meropenem o ceftriaxone."
       ]
-    }
+    },
+    "acceptableExams": [
+      "lattati"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "LOW",

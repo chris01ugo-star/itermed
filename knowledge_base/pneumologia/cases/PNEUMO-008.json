@@ -23,7 +23,6 @@
   "patientPrompt": "Sono P. Ho febbre, tosse e un dolore al fianco. Non voglio la PET. Non aspettate il nome del germe se la guida dice di partire. Scrivete il dolore.",
   "correctSolution": "Confermare infiltrato nuovo e almeno due sintomi. Iniziare l'antibiotico empirico senza attendere l'eziologia, che manca in piu' della meta' dei casi. Ricordare che in una casistica il 17% non aveva infezione. Non fare la PET al posto della radiografia. Non usare un anticoagulante dell'IPF. Consenso. Dolore pleuritico in cartella.",
   "goldStandardPath": [
-    "rx-torace",
     "emocromo"
   ],
   "goldPathNarrative": "Il supplemento definisce la sindrome e giustifica l'empirismo. Non contiene, nel testo estratto, la lista dei farmaci della raccomandazione 2019: il caso non ne inventa uno.",
@@ -113,13 +112,6 @@
     }
   },
   "mandatoryExams": [
-    {
-      "examId": "rx-torace",
-      "name": "RX del torace",
-      "finding": "Infiltrato nuovo nel lobo inferiore destro, seno costofrenico destro velato.",
-      "isAbnormal": true,
-      "priceEuro": 18.6
-    },
     {
       "examId": "emocromo",
       "name": "Emocromo",
@@ -271,7 +263,8 @@
       }
     },
     "acceptableExams": [
-      "ecografia"
+      "ecografia",
+      "rx-torace"
     ]
   },
   "patientProfile": {

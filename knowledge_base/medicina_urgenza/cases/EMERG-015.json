@@ -25,13 +25,12 @@
   "patientPrompt": "Il figlio dice: mio padre ha 72 anni, e in dialisi, l'emogas segna potassio 7. Non aspettate me per curarlo. Io non sono ancora in ospedale.",
   "correctSolution": "10 ml di cloruro di calcio al 10% in 2-5 minuti, poi 10 unita di insulina e 25 g di glucosio, e glucosio al 10% per 5 ore perche la glicemia di base e sotto 120 mg/dl. Salbutamolo 10-20 mg nebulizzato solo insieme, non da solo e non a 5 mg. Non aspettare il figlio.",
   "goldStandardPath": [
-    "ecg",
-    "emogas"
+    "ecg"
   ],
   "goldPathNarrative": "Calcio, poi insulina e glucosio, poi il glucosio continuo. Il salbutamolo non e da solo.",
   "examLatencies": {
     "ecg": 5,
-    "emogas": 5,
+    "ega": 5,
     "potassio-lab": 50
   },
   "anamnesisQuestions": [
@@ -136,13 +135,6 @@
       "finding": "Onde T alte, QRS slargato.",
       "isAbnormal": true,
       "isFatal": false
-    },
-    {
-      "examId": "emogas",
-      "name": "Emogas",
-      "finding": "Potassio 7,1 mmol/L. Glicemia 90 mg/dl.",
-      "isAbnormal": true,
-      "isFatal": false
     }
   ],
   "inappropriateExams": [
@@ -189,13 +181,13 @@
           "finding": "Onde T alte, QRS slargato.",
           "isAbnormal": true
         },
-        "emogas": {
-          "finding": "Potassio 7,1 mmol/L. Glicemia 90 mg/dl.",
-          "isAbnormal": true
-        },
         "potassio-lab": {
           "finding": "L'emogas e l'ECG bastano per iniziare. Il laboratorio e lento e ritarda il calcio.",
           "isAbnormal": false
+        },
+        "ega": {
+          "finding": "Potassio 7,1 mmol/L. Glicemia 90 mg/dl.",
+          "isAbnormal": true
         }
       }
     },
@@ -329,7 +321,10 @@
       "citationLimits": [
         "Il salbutamolo dell'iperkaliemia e 10-20 mg, non 5 mg."
       ]
-    }
+    },
+    "acceptableExams": [
+      "ega"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "LOW",

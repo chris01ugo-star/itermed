@@ -25,7 +25,6 @@
   "correctSolution": "Spondilite anchilosante. RX del bacino già diagnostica, quindi la sacroileite radiografica è già un criterio obiettivo. Almeno due FANS alla dose massima usata nella axSpA, per 4 settimane complessive. Adalimumab non ora. Un TNFi o un IL-17i si considera solo se dopo quel fallimento l'ASDAS resta ≥2.1. Prima della siringa: Quantiferon o Mantoux, RX torace, HBV, HCV e HIV.",
   "goldStandardPath": [
     "anamnesi-schiena-infiammatoria",
-    "rx-ossa",
     "ves"
   ],
   "goldPathNarrative": "1) Anamnesi: dolore notturno, migliora col movimento, uveite, FANS mai a dose piena. 2) RX del bacino 30 euro: sacroileite già visibile. La RM da 220 euro non è il primo passo. 3) Almeno due FANS a dose massima per 4 settimane complessive. 4) Il bDMARD non si apre ora: serve ancora un ASDAS ≥2.1 dopo quel fallimento. 5) Se più avanti si scala, prima della siringa servono IGRA o Mantoux, RX torace, HBV, HCV e HIV. L'adalimumab da 450 euro oggi è l'errore.",
@@ -104,13 +103,6 @@
     }
   },
   "mandatoryExams": [
-    {
-      "examId": "rx-ossa",
-      "name": "RX bacino",
-      "finding": "Sacroileite bilaterale di grado 2-3. Costo 30 euro. La diagnosi radiografica c'è: la RM non è il passo successivo.",
-      "isAbnormal": true,
-      "priceEuro": 30
-    },
     {
       "examId": "ves",
       "name": "VES",
@@ -299,7 +291,10 @@
           "price": 12
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "rx-ossa"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

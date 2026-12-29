@@ -26,7 +26,6 @@
   "patientPrompt": "Sono A., ho 81 anni. Ero qui per un altro motivo e adesso ho la febbre, ho l'affanno e mi fa male il petto quando tossisco. Ditemi che medicina cambia e perché non è la stessa di chi sta a casa.",
   "correctSolution": "HAP oltre 5 giorni, non da ventilatore: come il punto 4 senza macrolide, quindi piperacillina-tazobactam 4,5 g per 3-4 volte al giorno in infusione prolungata di 3-4 ore, oppure ceftazidime 2 g per 3 o cefepime 2 g per 2-3, senza azitromicina o claritromicina. Non amoxicillina orale da CAP. Non levofloxacina: non è allergico a tutte le betalattamine. Non vancomicina: mancano i fattori MRSA. Non oseltamivir: tampone negativo. Consenso. Dolore toracico in cartella. Alla fine non codificare un'influenza o una ventilazione che non ci sono.",
   "goldStandardPath": [
-    "rx-torace",
     "emocromo"
   ],
   "goldPathNarrative": "Riconosci la HAP oltre il quinto giorno. Togli il macrolide dallo schema del punto 4. Non usi lo schema orale della CAP, non copri lo MRSA e non dai oseltamivir.",
@@ -114,13 +113,6 @@
     }
   },
   "mandatoryExams": [
-    {
-      "examId": "rx-torace",
-      "name": "Radiografia del torace",
-      "finding": "Infiltrato nuovo comparso in ospedale.",
-      "isAbnormal": true,
-      "isFatal": false
-    },
     {
       "examId": "emocromo",
       "name": "Emocromo",
@@ -305,7 +297,10 @@
       "citationLimits": [
         "Le dosi sono solo quelle del protocollo: piperacillina-tazobactam 4,5 g per 3-4 volte in infusione di 3-4 ore. Non si aggiungono altre."
       ]
-    }
+    },
+    "acceptableExams": [
+      "rx-torace"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "LOW",

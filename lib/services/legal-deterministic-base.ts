@@ -14,7 +14,6 @@ export const LEGAL_PENALTY = {
 } as const;
 
 /** L'audit LLM sposta la base al massimo di tanto. */
-export const LEGAL_LLM_MARGIN = 15;
 /** Senza alcun atto documentato non c'è tutela da graduare. */
 const NO_ACTIVITY_CEILING = 15;
 
@@ -128,19 +127,4 @@ export function computeLegalBase(params: {
     score = NO_ACTIVITY_CEILING;
   }
   return { score, findings };
-}
-
-/**
- * Avvicina la base al giudizio LLM, entro ±`margin`.
- * Un giudizio LLM da solo non attraversa la soglia di sbarramento, né in giù né in su:
- * insufficienza e sufficienza dipendono dai fatti verificati.
- */
-export function boundedLegalAdjustment(base: number, llmScore: number | null, margin = LEGAL_LLM_MARGIN): number {
-  if (llmScore == null || !Number.isFinite(llmScore)) return 0;
-  const target = base + Math.max(-margin, Math.min(margin, llmScore - base));
-  const bounded =
-    base >= PILLAR_INSUFFICIENCY_THRESHOLD
-      ? Math.max(PILLAR_INSUFFICIENCY_THRESHOLD, target)
-      : Math.min(PILLAR_INSUFFICIENCY_THRESHOLD - 1, target);
-  return Math.round(Math.max(0, Math.min(100, bounded)) - base);
 }

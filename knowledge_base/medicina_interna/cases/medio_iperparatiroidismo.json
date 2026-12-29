@@ -26,14 +26,13 @@
   "correctSolution": "Paratiroidectomia perché eGFR < 60. Il cinacalcet normalizza la calcemia in molti ma il PTH solo in una minoranza, e non ha dimostrato effetti sulle sequele, sulla densità ossea e sulla funzione renale. In Italia è RRL, per l'ipercalcemia quando la chirurgia sarebbe indicata ma non è appropriata o è controindicata. La dose iniziale scritta, 30 mg due volte al giorno, vale in quella condizione, non in un operabile. Le localizzazioni servono perché è candidato all'intervento; non si fanno al posto dell'intervento. Consenso.",
   "goldStandardPath": [
     "calcemia",
-    "pth",
-    "creatinina"
+    "pth"
   ],
   "goldPathNarrative": "Confermi calcio, PTH e filtrato sotto 60. Proponi la paratiroidectomia. Non usi il cinacalcet come alternativa in un operabile. Le indagini di localizzazione preparano la chirurgia, non la evitano.",
   "examLatencies": {
     "calcemia": 30,
     "pth": 120,
-    "creatinina": 30,
+    "creat-urea-gfr": 30,
     "scintigrafia": 180
   },
   "anamnesisQuestions": [
@@ -128,13 +127,6 @@
       "finding": "Elevato, non soppresso.",
       "isAbnormal": true,
       "isFatal": false
-    },
-    {
-      "examId": "creatinina",
-      "name": "Creatinina e filtrato",
-      "finding": "eGFR sotto 60 mL/min.",
-      "isAbnormal": true,
-      "isFatal": false
     }
   ],
   "inappropriateExams": [
@@ -175,13 +167,13 @@
           "finding": "Elevato, non soppresso.",
           "isAbnormal": true
         },
-        "creatinina": {
-          "finding": "eGFR sotto 60 mL/min.",
-          "isAbnormal": true
-        },
         "scintigrafia": {
           "finding": "La localizzazione prepara la chirurgia. Non è una terapia e non serve a chi rifiuta l'intervento in modo definitivo.",
           "isAbnormal": false
+        },
+        "creat-urea-gfr": {
+          "finding": "eGFR sotto 60 mL/min.",
+          "isAbnormal": true
         }
       }
     },
@@ -220,7 +212,10 @@
       "citationLimits": [
         "I 30 mg due volte al giorno sono la dose iniziale scritta, lecita solo se l'intervento non è appropriato o è controindicato."
       ]
-    }
+    },
+    "acceptableExams": [
+      "creat-urea-gfr"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

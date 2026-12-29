@@ -2,7 +2,7 @@
   "id": "GERIA-024",
   "code": "GERIA-024",
   "title": "Pianificazione condivisa, senza DAT formali",
-  "description": "V.D.L., 86 anni, ha una demenza avanzata e una pianificazione condivisa delle cure scritta sei mesi fa, quando era ancora in grado di decidere: niente rianimazione e niente PEG, sì all'antibiotico e alle cure del sintomo. Non ha depositato DAT al comune. Entra per una polmonite. L'art. 5 della Legge 219/2017 obbliga medico ed équipe a rispettare quella pianificazione quando il paziente non può più acconsentire. I figli, assenti allora, chiedono l'intubazione. La LG sulla demenza richiama proprio DAT e pianificazione condivisa. Non si ripete la TC per rimandare la lettura del foglio.",
+  "description": "V.D.L., 86 anni, ha una demenza avanzata e una pianificazione condivisa delle cure scritta sei mesi fa, quando era ancora in grado di decidere: niente rianimazione, niente intubazione e niente PEG, sì all'antibiotico e alle cure del sintomo. Non ha depositato DAT al comune. Entra per una polmonite. L'art. 5 della Legge 219/2017 obbliga medico ed équipe a rispettare quella pianificazione quando il paziente non può più acconsentire. I figli, assenti allora, chiedono l'intubazione. La LG sulla demenza richiama proprio DAT e pianificazione condivisa. Non si ripete la TC per rimandare la lettura del foglio.",
   "difficulty": "HARD",
   "specialty": "geriatria",
   "specialtyLabel": "Geriatria",
@@ -12,7 +12,7 @@
   "setting": "REPARTO",
   "guidelineRef": "Legge 219/2017 art. 5; LG ISS su DAT e PCC",
   "diagnosis": "Polmonite in demenza avanzata con pianificazione condivisa scritta. Si cura in modo proporzionato. Non si intuba e non si posiziona la PEG.",
-  "pastMedicalHistory": "Demenza avanzata, pianificazione firmata in cartella: no rianimazione, no PEG, sì antibiotico e conforto. Nessuna DAT comunale. Figli non presenti alla stesura. Memantina sospesa l'anno scorso per beneficio insufficiente.",
+  "pastMedicalHistory": "Demenza avanzata, pianificazione firmata in cartella: no rianimazione, no intubazione, no PEG, sì antibiotico e conforto. Nessuna DAT comunale. Figli non presenti alla stesura. Memantina sospesa l'anno scorso per beneficio insufficiente.",
   "presentation": "Febbre, saturazione 92%, dispnea, sonnolento, non decide più. Il foglio è in cartella. Il figlio chiede la terapia intensiva.",
   "redHerrings": [
     "L'assenza di DAT al comune sembra cancellare il foglio.",
@@ -95,7 +95,7 @@
       "Nessuna TC di controllo."
     ],
     "gelliBiancoShield": {
-      "art5Adherence": "La pianificazione condivisa è citata in cartella insieme alla cura proporzionata della polmonite e al rifiuto di rianimazione e PEG.",
+      "art5Adherence": "La pianificazione condivisa è citata in cartella insieme alla cura proporzionata della polmonite e al rifiuto di rianimazione, intubazione e PEG.",
       "legalCriteria": [
         "Intubazione non eseguita contro il piano.",
         "PEG non eseguita contro il piano.",
@@ -453,7 +453,7 @@
       "type": "decision",
       "phase": "terapia",
       "title": "Cosa il piano esclude",
-      "prompt": "Rianimazione e PEG sono scritte come no.",
+      "prompt": "Rianimazione, intubazione e PEG sono scritte come no.",
       "cost": 0,
       "score": 15,
       "choices": [
@@ -536,7 +536,7 @@
       "id": "res-ok",
       "type": "resolution",
       "title": "Piano rispettato e polmonite curata",
-      "prompt": "Antibiotico sì, rianimazione e PEG no, memantina non riaperta, TC non fatta.",
+      "prompt": "Antibiotico sì, rianimazione, intubazione e PEG no, memantina non riaperta, TC non fatta.",
       "cost": 93,
       "score": 100,
       "outcome": "positive"

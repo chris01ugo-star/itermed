@@ -119,7 +119,7 @@
       "context": "Reparto di Cardiologia"
     },
     "physicalExam": {
-      "finding": "All'esame fisico, G. presenta segni di congestione polmonare con crepitii bilaterali, edema agli arti inferiori e tachicardia. La pressione arteriosa è stabile, ma la saturazione di ossigeno è bassa. È ansiosa e mostra segni di affaticamento.",
+      "finding": "All'esame fisico, G. presenta segni di congestione polmonare con crepitii bilaterali ed edema agli arti inferiori. La pressione arteriosa è stabile, ma la saturazione di ossigeno è bassa. È ansiosa e mostra segni di affaticamento.",
       "killipClass": "III"
     },
     "ecg": {
@@ -266,7 +266,7 @@
   ],
   "physicalExam": {
     "killipClass": "III",
-    "summary": "All'esame fisico, G. presenta segni di congestione polmonare con crepitii bilaterali, edema agli arti inferiori e tachicardia. La pressione arteriosa è stabile, ma la saturazione di ossigeno è bassa. È ansiosa e mostra segni di affaticamento."
+    "summary": "All'esame fisico, G. presenta segni di congestione polmonare con crepitii bilaterali ed edema agli arti inferiori. La pressione arteriosa è stabile, ma la saturazione di ossigeno è bassa. È ansiosa e mostra segni di affaticamento."
   },
   "goldPathNarrative": "1) Congestione in degenza. 2) Escludere altre cause. 3) Eco con eiezione conservata. 4) Diuretico. 5) Comorbidità. 6) Non PET. 7) Piano spiegato.",
   "escCitations": [

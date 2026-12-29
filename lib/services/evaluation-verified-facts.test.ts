@@ -9,10 +9,9 @@ import { resolveCommunicationProfile } from "@/lib/services/case-communication-p
 import { assessFatalErrors } from "@/lib/services/evaluation-killer-switch";
 import { evaluateTherapyAppropriateness } from "@/lib/services/evaluation-medications";
 import { classifyIncongruentExamPenalty } from "@/lib/services/exam-incongruence-penalty";
-import { writtenReportForEvaluation } from "@/lib/services/evaluation-scoring";
+import { boundedLlmShift, writtenReportForEvaluation } from "@/lib/services/evaluation-scoring";
 import { computeEscAhaClinicalAccuracy } from "@/lib/services/evaluation-clinical-esc";
 import { assessInformedConsent } from "@/lib/services/informed-consent-policy";
-import { boundedLegalAdjustment } from "@/lib/services/legal-deterministic-base";
 import { posologyIsAccepted } from "@/lib/services/posology-match";
 import { buildActionTimings } from "@/lib/services/simulation-grading";
 import { emptyAnalytical } from "@/lib/services/testing/simulate-profile";
@@ -153,10 +152,10 @@ describe("patient able to speak", () => {
 
 describe("legal audit margin", () => {
   it("moves the verified base by at most 15 and never across the pass line", () => {
-    assert.equal(boundedLegalAdjustment(100, 0), -15);
-    assert.equal(boundedLegalAdjustment(45, 0), -5);
-    assert.equal(boundedLegalAdjustment(30, 100), 9);
-    assert.equal(boundedLegalAdjustment(80, null), 0);
+    assert.equal(boundedLlmShift(100, 0), -15);
+    assert.equal(boundedLlmShift(45, 0), -5);
+    assert.equal(boundedLlmShift(30, 100), 9);
+    assert.equal(boundedLlmShift(80, null), 0);
   });
 });
 

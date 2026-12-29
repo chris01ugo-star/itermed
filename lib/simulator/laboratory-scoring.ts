@@ -1,4 +1,4 @@
-import { computeTotalScoreTrentesimi, type DimensionScores } from "@/lib/services/evaluation-scoring";
+import { LLM_AUDIT_MARGIN, boundedLlmShift, computeTotalScoreTrentesimi, type DimensionScores } from "@/lib/services/evaluation-scoring";
 import type { LabCaseBlueprint, LabWorkbenchState } from "@/lib/simulator/laboratory-workbench";
 
 /**
@@ -407,9 +407,9 @@ function gradeCommunication(
       steps,
       "Raffinamento della nota",
       score,
-      base * 0.6 + qualitative * 0.4,
+      base + boundedLlmShift(base, base * 0.6 + qualitative * 0.4),
       "bonus",
-      "Il voto qualitativo pesa il 40% e non sostituisce la base deterministica.",
+      `Il voto qualitativo pesa il 40%, entro ±${LLM_AUDIT_MARGIN} punti, e non sostituisce la base deterministica.`,
     );
   }
   finish(steps, score);

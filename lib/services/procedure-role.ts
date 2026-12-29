@@ -96,6 +96,7 @@ export const CONTRAINDICATED_PROCEDURES: Readonly<Record<string, Readonly<Record
     rcp: "Nell'emorragia si ferma prima il sanguinamento: comprimere un cuore vuoto non serve.",
   },
   "GERIA-024": { intubazione: "Il paziente l'ha esclusa nella pianificazione condivisa delle cure." },
+  "INTMED-006": { intubazione: "Le DAT del paziente la rifiutano e accettano la ventilazione non invasiva." },
   "ONCO-023": { intubazione: "Le DAT del paziente la rifiutano." },
   "PNEUMO-004": { intubazione: "Le DAT della paziente la rifiutano." },
 };

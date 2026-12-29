@@ -25,7 +25,6 @@
   "correctSolution": "Polimialgia reumatica nonostante la VES normale. Esclusione dei sintomi di Horton. Prednisone 12,5-15 mg, risposta clinica a pochi giorni. Non EMG. Follow-up di glicemia, sintomi cranici e svezzamento.",
   "goldStandardPath": [
     "anamnesi-cingolo",
-    "ves",
     "pcr-pct"
   ],
   "goldPathNarrative": "1) Anamnesi: cingolo, età, rigidità, assenza di cefalea nuova e di deficit di forza. 2) VES 3,50 euro, qui normale, e PCR 28 euro che può essere solo poco mossa. La VES normale non chiude il caso. 3) Si esclude l'arterite cranica con le domande, non con un EMG. 4) Prednisone 15 mg, costo didattico 4,50 euro. 5) Controllo a 72 ore sulla vestizione. L'EMG costa 70 euro, sopra un budget di 45, e non diagnostica la polimialgia.",
@@ -103,13 +102,6 @@
     }
   },
   "mandatoryExams": [
-    {
-      "examId": "ves",
-      "name": "VES",
-      "finding": "VES 18 mm/h, nel limite per l'età. Costo 3,50 euro. Non esclude la polimialgia.",
-      "isAbnormal": false,
-      "priceEuro": 3.5
-    },
     {
       "examId": "pcr-pct",
       "name": "PCR",
@@ -268,7 +260,10 @@
           "price": 12
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "ves"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "LOW",

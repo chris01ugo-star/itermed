@@ -25,7 +25,6 @@
   "correctSolution": "CPPD del ginocchio. RX di quel ginocchio con condrocalcinosi. Artrocentesi se serve a vedere i cristalli romboidali. Colchicina o FANS. Non allopurinolo. Non RX seriali di tutte le articolazioni. Follow-up e, se ricorrente, ricerca mirata di causa associata, non un pacchetto di lastre.",
   "goldStandardPath": [
     "anamnesi-ginocchio",
-    "rx-ossa",
     "artrocentesi"
   ],
   "goldPathNarrative": "1) Anamnesi: ginocchio, alluce risparmiato, uricemia storica normale, niente tiazidico, niente febbre settica. 2) RX del ginocchio 30 euro: condrocalcinosi. Artrocentesi 55 euro se si vogliono i cristalli. Totale 85, dentro un budget di 120. 3) Non si screena un percorso di gotta. 4) Colchicina 3,50 euro. Allopurinolo 5 euro vietato: non è urato. 5) Follow-up. Sei radiografie invece di una costano circa 180 euro e non cambiano la colchicina.",
@@ -103,13 +102,6 @@
     }
   },
   "mandatoryExams": [
-    {
-      "examId": "rx-ossa",
-      "name": "RX del ginocchio",
-      "finding": "Condrocalcinosi dei menischi, rima artrosica. Costo 30 euro. È la lastra che serve, una sola.",
-      "isAbnormal": true,
-      "priceEuro": 30
-    },
     {
       "examId": "artrocentesi",
       "name": "Artrocentesi",
@@ -313,7 +305,10 @@
           "price": 20
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "rx-ossa"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "LOW",

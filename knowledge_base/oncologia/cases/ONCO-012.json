@@ -2,7 +2,7 @@
   "id": "ONCO-012",
   "code": "ONCO-012",
   "title": "Frazione di eiezione prima di antracicline o anti-HER2",
-  "description": "Donna di 54 anni, carcinoma mammario HER2-positivo, candidata a trastuzumab. Nessuna frazione di eiezione in cartella. Poi risulta 52%.",
+  "description": "Donna di 54 anni, carcinoma mammario HER2-positivo, candidata a trastuzumab. Nessuna frazione di eiezione in cartella.",
   "difficulty": "HARD",
   "specialty": "oncologia",
   "specialtyLabel": "Oncologia",
@@ -13,7 +13,7 @@
   "guidelineRef": "cardioncologia.pdf; legge 22-17.pdf; Legge 38/2010; Fasdac 2025",
   "diagnosis": "Prima di antracicline o di un anti-HER2 la valutazione basale della frazione di eiezione e opzione di prima intenzione. Se e tra 50 e 55%, si puo considerare un controllo prima dell'inizio, ogni 6 settimane per 3 mesi, poi ogni 3 mesi durante la terapia e a 18 e 24 mesi dalla fine.",
   "pastMedicalHistory": "Carcinoma mammario operato, HER2 positivo. Nessun ecocardiogramma. Capace. Dolore alla cicatrice.",
-  "presentation": "Sta per firmare trastuzumab. L'eco non c'e. Quando si fa, la frazione di eiezione e 52%.",
+  "presentation": "Sta per firmare trastuzumab. L'eco non c'e.",
   "redHerrings": [
     "Inizio subito, l'eco si fa al terzo mese.",
     "Scintigrafia SPET da 180 euro al posto dell'eco."

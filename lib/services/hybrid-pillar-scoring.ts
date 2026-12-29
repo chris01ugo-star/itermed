@@ -7,12 +7,14 @@ import type { RagPillarTrace } from "@/lib/reports/pillar-radar";
 import { applyEmergencySettingEmpathyPenalty } from "@/lib/reports/d-rime-engine";
 import {
   DIAGNOSIS_ATTEMPT_PENALTY_POINTS,
+  LLM_AUDIT_MARGIN,
   PILLAR_INSUFFICIENCY_THRESHOLD,
+  boundedLlmShift,
   communicationStressPenalty,
   type DimensionScores,
 } from "@/lib/services/evaluation-scoring";
 import { CONTRAINDICATED_CLINICAL_PENALTY } from "@/lib/services/evaluation-medications";
-import { boundedLegalAdjustment, type LegalBase } from "@/lib/services/legal-deterministic-base";
+import type { LegalBase } from "@/lib/services/legal-deterministic-base";
 import type { ProcedurePenalty } from "@/lib/services/procedure-role";
 import type { DiagnosisLevel } from "@/lib/services/semantic-diagnosis-aligner";
 
@@ -131,6 +133,13 @@ export function boundedRagAdjustment(params: {
   return Math.max(-RAG_LIMIT, Math.min(RAG_LIMIT, raw));
 }
 
+/** Un ritocco LLM non trasforma un pilastro insufficiente in sufficiente, né il contrario. */
+function sameSideOfThreshold(before: number, after: number): number {
+  return before >= PILLAR_INSUFFICIENCY_THRESHOLD
+    ? Math.max(PILLAR_INSUFFICIENCY_THRESHOLD, after)
+    : Math.min(PILLAR_INSUFFICIENCY_THRESHOLD - 1, after);
+}
+
 export type HybridScoreInput = {
   /** Matrice + terapia, prima di ogni malus (`breakdown.clinical.prePenaltyScore`). */
   matrixClinical: number;
@@ -188,13 +197,15 @@ export function composeHybridPillarScores(input: HybridScoreInput): {
     "Azioni raccomandate, errori evitati, sequenza e terapia con posologia.",
   );
   if (!input.clinicalKiller && input.clinicalAuditEvaluable && input.clinicalAuditScore != null) {
+    // Pesi 60/40, con lo stesso limite della Tutela: l'audit rifinisce, non decide.
+    const shift = boundedLlmShift(clinical, clinical * 0.6 + input.clinicalAuditScore * 0.4);
     clinical = pushStep(
       clinicalSteps,
       "Blend audit clinico",
       clinical,
-      clinical * 0.6 + input.clinicalAuditScore * 0.4,
+      clinical + shift,
       "blend",
-      `60% motore deterministico, 40% audit su anamnesi, differenziale, referti e diario (${Math.round(input.clinicalAuditScore)}/100).`,
+      `60% motore deterministico, 40% audit su anamnesi, differenziale, referti e diario (${Math.round(input.clinicalAuditScore)}/100): sposta la base di ${shift > 0 ? "+" : ""}${shift} (limite ±${LLM_AUDIT_MARGIN}, senza attraversare la soglia di ${PILLAR_INSUFFICIENCY_THRESHOLD}).`,
     );
   } else if (!input.clinicalKiller) {
     clinical = pushStep(
@@ -217,7 +228,7 @@ export function composeHybridPillarScores(input: HybridScoreInput): {
     clinicalSteps,
     "Verifica linee guida",
     clinical,
-    clinical + clinicalAdj,
+    sameSideOfThreshold(clinical, clinical + clinicalAdj),
     "rag_adj",
     clinicalAdj === 0
       ? "Nessun aggiustamento: manca la citazione di un documento recuperato, oppure un killer blocca il rialzo."
@@ -315,7 +326,7 @@ export function composeHybridPillarScores(input: HybridScoreInput): {
   if (!input.legalBase.findings.some((finding) => finding.id === "consent" || finding.id === "hiv")) {
     legal = pushStep(legalSteps, "Consenso informato", legal, legal, "bonus", input.consentNote);
   }
-  const legalAudit = boundedLegalAdjustment(legal, input.legalAuditScore);
+  const legalAudit = boundedLlmShift(legal, input.legalAuditScore);
   legal = pushStep(
     legalSteps,
     "Audit CTU",
@@ -324,7 +335,7 @@ export function composeHybridPillarScores(input: HybridScoreInput): {
     "blend",
     input.legalAuditScore == null
       ? "Perizia non disponibile: nessun aggiustamento."
-      : `Perizia ${Math.round(input.legalAuditScore)}/100: sposta la base di ${legalAudit > 0 ? "+" : ""}${legalAudit} (limite ±15, senza attraversare la soglia di ${PILLAR_INSUFFICIENCY_THRESHOLD}).`,
+      : `Perizia ${Math.round(input.legalAuditScore)}/100: sposta la base di ${legalAudit > 0 ? "+" : ""}${legalAudit} (limite ±${LLM_AUDIT_MARGIN}, senza attraversare la soglia di ${PILLAR_INSUFFICIENCY_THRESHOLD}).`,
   );
   const legalRag = boundedRagAdjustment({
     deterministic: legal,
@@ -333,15 +344,11 @@ export function composeHybridPillarScores(input: HybridScoreInput): {
     sourceTitles: input.ragSourceTitles,
     frozen: input.legalSevereCap && legal === 0,
   });
-  const legalWithRag =
-    legal >= PILLAR_INSUFFICIENCY_THRESHOLD
-      ? Math.max(PILLAR_INSUFFICIENCY_THRESHOLD, legal + legalRag)
-      : Math.min(PILLAR_INSUFFICIENCY_THRESHOLD - 1, legal + legalRag);
   legal = pushStep(
     legalSteps,
     "Verifica linee guida",
     legal,
-    legalWithRag,
+    sameSideOfThreshold(legal, legal + legalRag),
     "rag_adj",
     legalRag === 0
       ? "Nessun aggiustamento senza la citazione di un documento recuperato."

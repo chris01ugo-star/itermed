@@ -130,21 +130,21 @@
     {
       "examId": "emocromo",
       "name": "Emocromo completo con formula",
-      "finding": "DL LB N000002513, 4,80 euro. Emocromo con formula: e' il primo conteggio scritto per leucemie, linfomi, mieloma e prima di una soglia trasfusionale.",
+      "finding": "Hb 11,2 g/dL, MCV 88 fL, leucociti 18.400/mmc (neutrofili 88%, linfociti 7%, monociti 5%), piastrine 35.000/mmc. Leucocitosi neutrofila e piastrinopenia, rari schistociti.",
       "isAbnormal": true,
       "priceEuro": 4.8
     },
     {
       "examId": "pt-ptt-inr",
       "name": "Coagulazione (PT, PTT)",
-      "finding": "PT 2,30 euro e PTT 2,50 euro, tariffe SSN. Serve dove il testo chiede la coagulazione, non per dosare un DOAC.",
-      "isAbnormal": false,
+      "finding": "PT 19,6 s, INR 1,6, aPTT 48 s. PT e aPTT allungati.",
+      "isAbnormal": true,
       "priceEuro": 4.8
     },
     {
       "examId": "ddimero",
       "name": "D-dimero",
-      "finding": "D-dimero, tariffa SSN 4,40 euro. Entra nello score ISTH della CID, non nella stadiazione di un linfoma.",
+      "finding": "D-dimero 8.600 ng/mL FEU, oltre 17 volte il limite superiore. Entra nello score ISTH della CID.",
       "isAbnormal": true,
       "priceEuro": 4.4
     },
@@ -369,18 +369,21 @@
     "advancedExams": {
       "values": {
         "emocromo": {
-          "finding": "DL LB N000002513, 4,80 euro. Emocromo con formula: e' il primo conteggio scritto per leucemie, linfomi, mieloma e prima di una soglia trasfusionale.",
+          "finding": "Hb 11,2 g/dL, MCV 88 fL, leucociti 18.400/mmc (neutrofili 88%, linfociti 7%, monociti 5%), piastrine 35.000/mmc. Leucocitosi neutrofila e piastrinopenia, rari schistociti.",
           "isAbnormal": true,
+          "normalFinding": "Hb 12,0-16,0 g/dL, MCV 80-98 fL, leucociti 4.000-10.000/mmc, piastrine 150.000-400.000/mmc.",
           "price": 4.8
         },
         "pt-ptt-inr": {
-          "finding": "PT 2,30 euro e PTT 2,50 euro, tariffe SSN. Serve dove il testo chiede la coagulazione, non per dosare un DOAC.",
-          "isAbnormal": false,
+          "finding": "PT 19,6 s, INR 1,6, aPTT 48 s. PT e aPTT allungati.",
+          "isAbnormal": true,
+          "normalFinding": "PT 10-13 s, INR 0,8-1,2, aPTT 25-35 s.",
           "price": 4.8
         },
         "ddimero": {
-          "finding": "D-dimero, tariffa SSN 4,40 euro. Entra nello score ISTH della CID, non nella stadiazione di un linfoma.",
+          "finding": "D-dimero 8.600 ng/mL FEU, oltre 17 volte il limite superiore. Entra nello score ISTH della CID.",
           "isAbnormal": true,
+          "normalFinding": "D-dimero sotto 500 ng/mL FEU.",
           "price": 4.4
         },
         "pet-tc": {

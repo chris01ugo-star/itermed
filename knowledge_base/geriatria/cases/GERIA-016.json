@@ -26,7 +26,6 @@
   "goldStandardPath": [
     "anamnesi-piano",
     "valutazione-geriatrica",
-    "mmse",
     "ecg"
   ],
   "goldPathNarrative": "Il piano c'è e il farmaco è tollerato. VMD e MMSE collocano la fascia moderata. Non si sospende il donepezil solo per il punteggio. Si considera la memantina aggiornando il piano. Non si dà la quetiapina. Non si ripete la TC.",
@@ -110,13 +109,6 @@
       "finding": "ADL 4/6, IADL 2/8, MNA 21, nessuna agitazione.",
       "isAbnormal": true,
       "priceEuro": 25
-    },
-    {
-      "examId": "mmse",
-      "name": "Mini-Mental State Examination (MMSE)",
-      "finding": "16/30, fascia moderata.",
-      "isAbnormal": true,
-      "priceEuro": 15
     },
     {
       "examId": "ecg",
@@ -326,7 +318,10 @@
           "price": 35
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "mmse"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

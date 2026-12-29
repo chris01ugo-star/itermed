@@ -23,12 +23,11 @@
   "patientPrompt": "Sono R. Ieri ho perso la parola per venti minuti. Accetto l'intervento della carotide se e quello scritto. Non accetto il bypass e non voglio la risonanza del ginocchio.",
   "correctSolution": "Endoarterectomia della stenosi 80%, di preferenza entro 2 settimane. Non operi il 40% controlaterale. Non il bypass. Antiaggregante. Niente RM del ginocchio.",
   "goldStandardPath": [
-    "doppler-carotide",
     "ecg"
   ],
   "goldPathNarrative": "La stenosi sintomatica e nell'intervallo 70-99%. Il tempo scritto e di preferenza due settimane. Il bypass no.",
   "examLatencies": {
-    "doppler-carotide": 20,
+    "ecocolordoppler": 20,
     "ecg": 10,
     "rm-ginocchio": 60
   },
@@ -106,13 +105,6 @@
     }
   },
   "mandatoryExams": [
-    {
-      "examId": "doppler-carotide",
-      "name": "Doppler carotideo",
-      "finding": "Stenosi 80% della carotide interna sintomatica. Controlaterale 40%.",
-      "isAbnormal": true,
-      "isFatal": false
-    },
     {
       "examId": "ecg",
       "name": "ECG",
@@ -254,10 +246,6 @@
     },
     "advancedExams": {
       "values": {
-        "doppler-carotide": {
-          "finding": "Stenosi 80% della carotide interna sintomatica. Controlaterale 40%.",
-          "isAbnormal": true
-        },
         "ecg": {
           "finding": "Niente fibrillazione. Il TIA resta aterotrombotico su questa stenosi.",
           "isAbnormal": false
@@ -265,9 +253,16 @@
         "rm-ginocchio": {
           "finding": "Dolore cronico senza allarme, non decide l'endoarterectomia.",
           "isAbnormal": false
+        },
+        "ecocolordoppler": {
+          "finding": "Stenosi 80% della carotide interna sintomatica. Controlaterale 40%.",
+          "isAbnormal": true
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "ecocolordoppler"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

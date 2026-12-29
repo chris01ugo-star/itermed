@@ -26,7 +26,7 @@
     "advancedExams": {
       "values": {
         "ecg": {
-          "finding": "Ipertrofia VS marcata (Sokolow 48 mm), onde T invertite profonde in V3-V6, Q strette inferiori. FC 68 bpm.",
+          "finding": "Ipertrofia VS marcata (Sokolow 48 mm), onde T invertite profonde in V3-V6, Q strette inferiori. FC 85 bpm.",
           "normalFinding": "Ritmo sinusale, no aritmie",
           "isAbnormal": true,
           "price": 11.6
@@ -68,7 +68,7 @@
       "killipClass": "I"
     },
     "ecg": {
-      "finding": "Ipertrofia VS marcata (Sokolow 48 mm), onde T invertite profonde in V3-V6, Q strette inferiori. FC 68 bpm.",
+      "finding": "Ipertrofia VS marcata (Sokolow 48 mm), onde T invertite profonde in V3-V6, Q strette inferiori. FC 85 bpm.",
       "isAbnormal": true
     },
     "ecocardio": {
@@ -241,7 +241,7 @@
     {
       "examId": "ecg",
       "name": "ECG (riposo/sforzo/Holter)",
-      "finding": "Ipertrofia VS marcata (Sokolow 48 mm), onde T invertite profonde in V3-V6, Q strette inferiori. FC 68 bpm.",
+      "finding": "Ipertrofia VS marcata (Sokolow 48 mm), onde T invertite profonde in V3-V6, Q strette inferiori. FC 85 bpm.",
       "isAbnormal": true,
       "priceEuro": 11.6
     },
