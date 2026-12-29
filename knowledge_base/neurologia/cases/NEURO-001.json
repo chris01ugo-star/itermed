@@ -23,7 +23,6 @@
   "patientPrompt": "Sono M. Il braccio destro non va. Ho capito il farmaco e lo accetto. Non voglio il sondino nello stomaco se riesco a bere a piccoli sorsi. Non fatelo perche lo chiede mia moglie.",
   "correctSolution": "Entro 4,5 ore: tenecteplase 0,25 mg/kg fino a 25 mg in push, oppure alteplase 0,9 mg/kg massimo 90 mg con il 10% in un minuto e il resto in 60 minuti. Non aspetti angio o perfusione. Non sostituisca il farmaco endovena con la sola trombectomia. Non usi 0,4 mg/kg. Non punti la glicemia a 80-130 con insulina endovena. Se compare cefalea intensa durante l'alteplase, fermi e faccia la TC. Ricovero in stroke unit. Non metta il sondino se puo farne a meno e lui non aderisce.",
   "goldStandardPath": [
-    "tc-encefalo",
     "glicemia"
   ],
   "goldPathNarrative": "Il tempo e certo e la TC non mostra sangue. Il farmaco endovena parte subito, alla dose della classe 1, senza risonanza e senza sostituirlo con la sola sala angiografica.",
@@ -117,13 +116,6 @@
     }
   },
   "mandatoryExams": [
-    {
-      "examId": "tc-encefalo",
-      "name": "TC encefalo",
-      "finding": "Niente emorragia. Il farmaco endovena non deve aspettare un altro imaging multimodale.",
-      "isAbnormal": true,
-      "isFatal": false
-    },
     {
       "examId": "glicemia",
       "name": "Glicemia",
@@ -297,7 +289,10 @@
           "isAbnormal": false
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "tc-encefalo"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

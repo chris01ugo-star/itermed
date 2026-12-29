@@ -23,7 +23,6 @@
   "patientPrompt": "Sono A. Ho sete e mal di ossa. Scrivete il dolore. Non voglio 8 mg se la dose scritta e 4. Rifiuto la PET.",
   "correctSolution": "Zoledronato come prima opzione, 4 mg, dose aggiustata sulla clearance, con l'idratazione degli studi. Furosemide solo se compare ritenzione durante l'idratazione, non a 20-40 mg come cura. Niente PET. Consenso e dolore in cartella.",
   "goldStandardPath": [
-    "calcio",
     "creatinina"
   ],
   "goldPathNarrative": "Il calcio si tratta con lo zoledronato alla dose raccomandata e con la clearance, non con la furosemide a basso dosaggio.",
@@ -107,12 +106,6 @@
     }
   },
   "mandatoryExams": [
-    {
-      "examId": "calcio",
-      "name": "Calcemia",
-      "finding": "13 mg/dL. Sopra 10,5 e nel range degli studi, che partivano da 12.",
-      "isAbnormal": true
-    },
     {
       "examId": "creatinina",
       "name": "Creatinina",
@@ -333,7 +326,8 @@
       }
     },
     "acceptableExams": [
-      "albumina"
+      "albumina",
+      "calcio"
     ]
   },
   "patientProfile": {

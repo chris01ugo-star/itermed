@@ -25,8 +25,7 @@
   "correctSolution": "VMD e MMSE con i limiti motori. Cercare cause (infezione, farmaci, ambiente). Non iniziare Aloperidolo 2 mg/ml gocce. Non iniziare Quetiapina 25 mg. Non prescrivere Donepezil 5 mg con la Nota 85. Invio al centro che conosce la raccomandazione 90. Nessuna TC senza segno focale.",
   "goldStandardPath": [
     "anamnesi-park",
-    "valutazione-geriatrica",
-    "mmse"
+    "valutazione-geriatrica"
   ],
   "goldPathNarrative": "Si riconoscono allucinazioni nel Parkinson, non un Alzheimer da Nota 85. VMD e MMSE descrivono funzione e cognizione senza ignorare il rallentamento motorio. Non si prescrivono aloperidolo né quetiapina. Si invia al percorso specialistico. Nessuna TC.",
   "examLatencies": {
@@ -108,13 +107,6 @@
       "finding": "ADL 3/6 per il motorio, IADL dipendenti, MNA 19, rischio cadute alto.",
       "isAbnormal": true,
       "priceEuro": 25
-    },
-    {
-      "examId": "mmse",
-      "name": "Mini-Mental State Examination (MMSE)",
-      "finding": "22/30 con lentezza motoria che pesa sul disegno. Non è un piano di Nota 85.",
-      "isAbnormal": true,
-      "priceEuro": 15
     }
   ],
   "inappropriateExams": [
@@ -320,7 +312,10 @@
           "price": 35
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "mmse"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

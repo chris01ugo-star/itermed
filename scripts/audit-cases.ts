@@ -389,7 +389,8 @@ function auditReports(clinical: AuditableCase, issues: AuditIssue[]): void {
   }
 
   for (const anchor of byExam.values()) {
-    const finding = anchor.finding || anchor.normalFinding;
+    // «Gram-negativi» descrive un germe, non un referto normale.
+    const finding = (anchor.finding || anchor.normalFinding)?.replace(/gram[- ]negativ\w*/gi, "gram");
     if (anchor.finding && anchor.normalFinding && normalizeText(anchor.finding) === normalizeText(anchor.normalFinding)) {
       issues.push({
         category: "reports",

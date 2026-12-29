@@ -373,7 +373,7 @@
       "type": "decision",
       "phase": "terapia",
       "title": "Se la mutazione e classica",
-      "prompt": "Il referto arriva: delezione dell'esone 19. Niente inserzione dell'esone 20.",
+      "prompt": "Il referto arriva: mutazione L858R dell'esone 21. Niente inserzione dell'esone 20.",
       "cost": 0,
       "score": 12,
       "choices": [

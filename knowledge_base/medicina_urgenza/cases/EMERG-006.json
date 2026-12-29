@@ -25,7 +25,6 @@
   "patientPrompt": "Il paziente non parla. Il soccorritore dice: ha ripreso il circolo, il tracciato mostra un infarto anteriore. I parenti non ci sono. La sala e a quaranta minuti.",
   "correctSolution": "Attivare l'emodinamica e trasferire per PCI immediata, perche il tempo e sotto i 120 minuti. Non fare la trombolisi al posto della PCI disponibile in tempo. Non aspettare i familiari: non ci sono criteri per non iniziare il percorso, e le informazioni si completano dopo. Non inventare la morfina: questo brano non la dosa.",
   "goldStandardPath": [
-    "ecg",
     "rosc",
     "coronarografia"
   ],
@@ -127,13 +126,6 @@
     }
   },
   "mandatoryExams": [
-    {
-      "examId": "ecg",
-      "name": "ECG a 12 derivazioni",
-      "finding": "Sopraslivellamento anteriore dopo il ROSC.",
-      "isAbnormal": true,
-      "isFatal": false
-    },
     {
       "examId": "rosc",
       "name": "Circolo spontaneo",
@@ -242,7 +234,10 @@
       "citationLimits": [
         "Questo brano non indica i milligrammi della morfina ne dell'agente trombolitico."
       ]
-    }
+    },
+    "acceptableExams": [
+      "ecg"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "LOW",

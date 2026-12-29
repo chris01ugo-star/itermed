@@ -23,7 +23,6 @@
   "patientPrompt": "La figlia al telefono dice: mia madre ha 75 anni, ha la febbre, respira male e la pressione e bassa. Non aspettate che io arrivi. Non so dirvi che antibiotico, e il testo nemmeno.",
   "correctSolution": "Lattati gia noti. Emocolture, poi antibiotico ad ampio spettro senza inventare la molecola. 30 ml/kg di cristalloidi subito. Se resta ipotesa, vasopressore per una media almeno 65. Non aspettare la figlia.",
   "goldStandardPath": [
-    "lattati",
     "pressione",
     "emocolture"
   ],
@@ -127,13 +126,6 @@
     }
   },
   "mandatoryExams": [
-    {
-      "examId": "lattati",
-      "name": "Lattati",
-      "finding": "Lattati 5 mmol/L.",
-      "isAbnormal": true,
-      "isFatal": false
-    },
     {
       "examId": "pressione",
       "name": "Pressione",
@@ -284,7 +276,10 @@
       "citationLimits": [
         "Nessun nome di antibiotico e scritto."
       ]
-    }
+    },
+    "acceptableExams": [
+      "lattati"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "LOW",

@@ -23,7 +23,6 @@
   "patientPrompt": "Sono E. Mi manca il fiato. Non voglio un farmaco prima dell'esame che conferma. Non voglio la PET al posto di quell'esame.",
   "correctSolution": "Confermare con cateterismo destro secondo protocolli, set completo di emodinamica. Non iniziare un farmaco PAH prima. Non fare la PET come conferma. Informarla. Consenso sul cateterismo.",
   "goldStandardPath": [
-    "ecocardio",
     "ecg"
   ],
   "goldPathNarrative": "ESC/ERS 2022: RHC raccomandato. La PET non conferma la PH.",
@@ -103,13 +102,6 @@
     }
   },
   "mandatoryExams": [
-    {
-      "examId": "ecocardio",
-      "name": "Ecocardiogramma",
-      "finding": "Ventricolo destro dilatato, PAPs stimata 58 mmHg. Segno indiretto, non conferma da solo l'ipertensione polmonare.",
-      "isAbnormal": true,
-      "priceEuro": 43.9
-    },
     {
       "examId": "ecg",
       "name": "ECG",
@@ -203,7 +195,8 @@
       }
     },
     "acceptableExams": [
-      "cateterismo-destro"
+      "cateterismo-destro",
+      "ecocardio"
     ]
   },
   "patientProfile": {

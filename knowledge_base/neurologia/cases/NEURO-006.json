@@ -23,7 +23,6 @@
   "patientPrompt": "Sono S. Mi sono svegliata con un braccio e una gamba che non si muovono. Non so l'ora precisa. Il ginocchio non mi fa male. Accetto il farmaco solo se l'esame che il testo chiede lo permette. Se propongono la risonanza del ginocchio, di' che non la vuoi. Se ti chiedono i farmaci, di' che non prendi medicine di solito.",
   "correctSolution": "Non dia il farmaco sulla sola TC. Faccia la perfusione automatica. Se c'e penombra salvabile e il risveglio e entro 9 ore dal punto medio del sonno, la trombolisi puo essere ragionevole. Se la penombra non c'e, non la dia. Non usi 0,4 mg/kg.",
   "goldStandardPath": [
-    "tc-encefalo",
     "perfusione"
   ],
   "goldPathNarrative": "Ora di esordio ignota. Il farmaco della finestra estesa sta in piedi solo con la penombra alla perfusione automatica.",
@@ -116,13 +115,6 @@
     }
   },
   "mandatoryExams": [
-    {
-      "examId": "tc-encefalo",
-      "name": "TC encefalo",
-      "finding": "Niente emorragia. Da sola non seleziona la finestra estesa.",
-      "isAbnormal": false,
-      "isFatal": false
-    },
     {
       "examId": "perfusione",
       "name": "Perfusione automatica",
@@ -250,7 +242,10 @@
           "isAbnormal": false
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "tc-encefalo"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

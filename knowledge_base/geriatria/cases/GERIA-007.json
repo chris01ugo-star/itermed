@@ -28,7 +28,6 @@
     "anamnesi-umore",
     "anamnesi-rischio-suicidario",
     "valutazione-geriatrica",
-    "mmse",
     "tsh"
   ],
   "goldPathNarrative": "Si data l'esordio e si trova l'amitriptilina. Si valuta il rischio di suicidio con domande dirette e si mette in sicurezza il paziente. VMD e MMSE descrivono il momento, non autorizzano il donepezil. Si toglie il triciclico e la benzodiazepina. Si cura l'umore e si ricontrolla la cognizione. Nessuna TC encefalo senza segno focale.",
@@ -125,13 +124,6 @@
       "finding": "ADL scese da 6/6 a 4/6 in sei settimane, IADL in calo, MNA 20, umore depresso.",
       "isAbnormal": true,
       "priceEuro": 25
-    },
-    {
-      "examId": "mmse",
-      "name": "Mini-Mental State Examination (MMSE)",
-      "finding": "19/30 oggi, con lentezza. Non va letto come fascia della Nota 85 finché la causa reversibile è in corso.",
-      "isAbnormal": true,
-      "priceEuro": 15
     },
     {
       "examId": "tsh",
@@ -353,7 +345,10 @@
           "price": 35
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "mmse"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

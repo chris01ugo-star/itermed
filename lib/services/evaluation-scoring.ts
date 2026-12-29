@@ -2008,6 +2008,24 @@ export function computeTotalScoreTrentesimi(scores: DimensionScores): number {
 /** Pillar score below this (0–100) is a licensing-exam fail. It does not average away. */
 export const PILLAR_INSUFFICIENCY_THRESHOLD = 40;
 
+/** Quanto un giudizio LLM può spostare un pilastro rispetto alla base deterministica. */
+export const LLM_AUDIT_MARGIN = 15;
+
+/**
+ * Spostamento da `base` verso `target`, entro ±`margin`.
+ * Un giudizio LLM da solo non attraversa la soglia di sbarramento, né in giù né in su:
+ * insufficienza e sufficienza dipendono dai fatti verificati.
+ */
+export function boundedLlmShift(base: number, target: number | null, margin = LLM_AUDIT_MARGIN): number {
+  if (target == null || !Number.isFinite(target)) return 0;
+  const moved = base + Math.max(-margin, Math.min(margin, target - base));
+  const bounded =
+    base >= PILLAR_INSUFFICIENCY_THRESHOLD
+      ? Math.max(PILLAR_INSUFFICIENCY_THRESHOLD, moved)
+      : Math.min(PILLAR_INSUFFICIENCY_THRESHOLD - 1, moved);
+  return Math.round(Math.max(0, Math.min(100, bounded)) - base);
+}
+
 /** Same ceiling as the killer switch: a failed pillar cannot be compensated above a fail. */
 export const NON_COMPENSATORY_CAP = 17.9;
 

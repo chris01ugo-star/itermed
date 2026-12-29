@@ -168,7 +168,7 @@
           "price": 12
         },
         "emocolture": {
-          "finding": "Emocolture in incubazione. Gram del liquido ascitico: bacilli Gram.",
+          "finding": "Emocolture in incubazione. Gram del liquido ascitico: bacilli Gram-negativi.",
           "normalFinding": "Emocolture senza crescita dopo incubazione.",
           "isAbnormal": true,
           "price": 25.95
@@ -206,7 +206,7 @@
       "normalFinding": "PCR sotto 5 mg/L e procalcitonina sotto 0,1 ng/mL."
     },
     "emocolture": {
-      "finding": "Emocolture in incubazione. Gram del liquido ascitico: bacilli Gram.",
+      "finding": "Emocolture in incubazione. Gram del liquido ascitico: bacilli Gram-negativi.",
       "isAbnormal": true,
       "normalFinding": "Emocolture senza crescita dopo incubazione."
     },
@@ -388,7 +388,7 @@
     {
       "examId": "emocolture",
       "name": "Emocoltura (da due o più siti)",
-      "finding": "Emocolture in incubazione. Gram del liquido ascitico: bacilli Gram.",
+      "finding": "Emocolture in incubazione. Gram del liquido ascitico: bacilli Gram-negativi.",
       "isAbnormal": true,
       "priceEuro": 25.95
     }

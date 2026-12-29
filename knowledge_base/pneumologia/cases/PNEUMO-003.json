@@ -23,7 +23,6 @@
   "patientPrompt": "Sono S. Ho ancora il fiato corto. Sono gia' in due broncodilatatori e sono stato ricoverato due volte. Gli eosinofili sono alti. Non toglietemi i broncodilatatori per lasciare solo il cortisone. Il dolore alla spalla va scritto se resto in reparto.",
   "correctSolution": "Con tecnica gia' verificata e due ricoveri, passare a LABA+LAMA+ICS perche' gli eosinofili sono almeno 300 e c'e' il gruppo E. La triplice in unico device e' su proposta dello specialista, e lui e' gia' in carico. Non tornare a LABA+ICS da solo. Roflumilast solo se la triplice non basta, con FEV1 sotto il 50% e bronchite cronica. Consenso. Dolore in cartella se ricoverato.",
   "goldStandardPath": [
-    "spirometria",
     "emocromo"
   ],
   "goldPathNarrative": "GOLD 2024 ha sostituito ABCD con ABE e non incoraggia LABA+ICS. La triplice di follow-up si considera sulle riacutizzazioni nonostante LABA+LAMA. La Nota 99 mette la triplice su proposta specialistica.",
@@ -123,13 +122,6 @@
       "finding": "Hb 14,9 g/dL, leucociti 8.200/mmc, eosinofili 340/mmc. Sopra la soglia di 300.",
       "isAbnormal": true,
       "priceEuro": 4.5
-    },
-    {
-      "examId": "spirometria",
-      "name": "Spirometria di controllo",
-      "finding": "FEV1/FVC 0,58, FEV1 48% del predetto. Ostruzione grave, broncodilatatore da non sospendere per l'esame.",
-      "isAbnormal": true,
-      "priceEuro": 37.15
     }
   ],
   "inappropriateExams": [
@@ -271,7 +263,10 @@
           "price": 1071.7
         }
       }
-    }
+    },
+    "acceptableExams": [
+      "spirometria"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "MEDIUM",

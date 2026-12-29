@@ -127,6 +127,20 @@ describe("hybrid pillar scoring", () => {
     assert.ok(composeHybridPillarScores({ ...generous, diagnosisLevel: "PARTIAL_SYNDROMIC" }).scores.clinical >= 80);
   });
 
+  it("keeps the clinical audit within 15 points and never across the threshold", () => {
+    const clinical = (matrixClinical: number, clinicalAuditScore: number) =>
+      composeHybridPillarScores({ ...baseInput, ragClinical: null, timeMalusFraction: 0, failedDiagnosisAttempts: 0, matrixClinical, clinicalAuditScore }).scores.clinical;
+    assert.equal(clinical(80, 60), 72);
+    assert.equal(clinical(100, 0), 85);
+    assert.equal(clinical(45, 0), 40);
+    assert.equal(clinical(30, 100), 39);
+    const nudged = composeHybridPillarScores({
+      ...baseInput, timeMalusFraction: 0, failedDiagnosisAttempts: 0, matrixClinical: 38, clinicalAuditScore: 38,
+      ragClinical: { score: 100, feedback: "Condotta coerente con ESC STEMI 2023." },
+    });
+    assert.equal(nudged.scores.clinical, 39);
+  });
+
   it("charges a contraindicated drug on the whole clinical pillar", () => {
     const clean = { ...baseInput, timeMalusFraction: 0, failedDiagnosisAttempts: 0 };
     const before = composeHybridPillarScores(clean).scores.clinical;

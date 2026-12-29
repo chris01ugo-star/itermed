@@ -55,7 +55,7 @@
     "advancedExams": {
       "values": {
         "ecg": {
-          "finding": "ECG Holter/telemetria: run di TVNS a 148 bpm, 6-8 battiti, QRS larghi; extrasistoli ventricolari frequenti. FC basale 88 bpm.",
+          "finding": "ECG Holter/telemetria: run di TVNS a 148 bpm, 6-8 battiti, QRS larghi; extrasistoli ventricolari frequenti. FC basale 110 bpm.",
           "normalFinding": "Ritmo sinusale, no aritmie",
           "isAbnormal": true,
           "price": 11.6
@@ -102,7 +102,7 @@
       "killipClass": "I"
     },
     "ecg": {
-      "finding": "ECG Holter/telemetria: run di TVNS a 148 bpm, 6-8 battiti, QRS larghi; extrasistoli ventricolari frequenti. FC basale 88 bpm.",
+      "finding": "ECG Holter/telemetria: run di TVNS a 148 bpm, 6-8 battiti, QRS larghi; extrasistoli ventricolari frequenti. FC basale 110 bpm.",
       "isAbnormal": true
     },
     "elettroliti": {
@@ -280,7 +280,7 @@
     {
       "examId": "ecg",
       "name": "ECG (riposo/sforzo/Holter)",
-      "finding": "ECG Holter/telemetria: run di TVNS a 148 bpm, 6-8 battiti, QRS larghi; extrasistoli ventricolari frequenti. FC basale 88 bpm.",
+      "finding": "ECG Holter/telemetria: run di TVNS a 148 bpm, 6-8 battiti, QRS larghi; extrasistoli ventricolari frequenti. FC basale 110 bpm.",
       "isAbnormal": true,
       "priceEuro": 11.6
     },

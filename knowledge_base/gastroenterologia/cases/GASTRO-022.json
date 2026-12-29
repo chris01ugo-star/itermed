@@ -104,7 +104,7 @@
       "name": "M."
     },
     "physicalExam": {
-      "finding": "La paziente appare ansiosa, con un buon stato di idratazione. Non presenta ittero né segni di encefalopatia. Addome morbido, non dolente alla palpazione, senza segni di ascite."
+      "finding": "La paziente appare ansiosa, con un buon stato di idratazione. Presenta ittero sclerale e cutaneo, senza segni di encefalopatia. Addome morbido, non dolente alla palpazione, senza segni di ascite."
     },
     "enzimi-epatici": {
       "finding": "AST 420 U/L, ALT 680 U/L, GGT 95 U/L, ALP 140 U/L. Danno epatocellulare dopo integratori.",
@@ -256,7 +256,7 @@
     }
   ],
   "physicalExam": {
-    "summary": "La paziente appare ansiosa, con un buon stato di idratazione. Non presenta ittero né segni di encefalopatia. Addome morbido, non dolente alla palpazione, senza segni di ascite."
+    "summary": "La paziente appare ansiosa, con un buon stato di idratazione. Presenta ittero sclerale e cutaneo, senza segni di encefalopatia. Addome morbido, non dolente alla palpazione, senza segni di ascite."
   },
   "goldPathNarrative": "1) Quale prodotto. 2) Sospensione. 3) Pattern epatocellulare, colestatico o misto. 4) Gravità. 5) Ricovero se insufficienza. 6) Non TC come primo gesto. 7) Informazione e rispetto del rifiuto dopo la spiegazione.",
   "escCitations": [

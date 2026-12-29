@@ -25,7 +25,6 @@
   "patientPrompt": "Sono E., ho 75 anni. Non respiro, ho il fiato grosso. Non ho un dolore da infarto. Non mandatemi a fare una TAC prima di aiutarmi a respirare.",
   "correctSolution": "CPAP o NIV bilevel. Non intubare come prima mossa se non sta precipitando in arresto. Non applicare questa raccomandazione se ci fossero SCA o shock: qui non ci sono. Non ritardare la ventilazione per una TC non necessaria. Il testo non fissa i centimetri d'acqua: non si inventano.",
   "goldStandardPath": [
-    "ecg",
     "saturazione",
     "ventilazione-non-invasiva"
   ],
@@ -128,13 +127,6 @@
   },
   "mandatoryExams": [
     {
-      "examId": "ecg",
-      "name": "Elettrocardiogramma",
-      "finding": "Nessun sopraslivellamento. Serve a non applicare la NIV a una SCA.",
-      "isAbnormal": false,
-      "isFatal": false
-    },
-    {
       "examId": "saturazione",
       "name": "Saturazione",
       "finding": "86% in aria. Insufficienza respiratoria acuta.",
@@ -229,7 +221,10 @@
       "citationLimits": [
         "Il testo non indica i cmH2O."
       ]
-    }
+    },
+    "acceptableExams": [
+      "ecg"
+    ]
   },
   "patientProfile": {
     "healthLiteracy": "LOW",
