@@ -218,6 +218,40 @@ describe("valutazione sull'intervallo clinico", () => {
     assert.match(verdict.feedback, /Atteso: 500-1000 mg/);
   });
 
+  it("non penalizza lo scostamento su una dose puntuale, ma ne tiene la red flag", () => {
+    // INF-008: il copione cita «ceftriaxone 2 g ogni 24 ore», una dose puntuale e non un
+    // intervallo validato. Finché resta tale, 1 g non toglie punti: l'alternativa è
+    // clinicamente plausibile e il referto la segnala soltanto.
+    const spec = range({ unit: "mg", min: 2000, max: 2000, perDay: [1], routes: ["ev"] });
+    const half = evaluatePosologyRange("1 g EV ogni 24 ore", spec);
+    assert.equal(half.status, "underdosed");
+    assert.equal(half.credit, 1);
+    assert.equal(half.redFlag, false);
+    assert.match(half.feedback, /dose puntuale/i);
+    // Lo stesso vale per la frequenza imprecisa e per un eccesso contenuto.
+    assert.equal(evaluatePosologyRange("2 g EV ogni 12 ore", spec).credit, 1);
+    assert.equal(evaluatePosologyRange("3 g EV ogni 24 ore", spec).credit, 1);
+    // L'errore macroscopico di dose resta una red flag: 20 g superano la soglia di sicurezza.
+    const tenfold = evaluatePosologyRange("20 g EV ogni 24 ore", spec);
+    assert.equal(tenfold.status, "dangerous");
+    assert.equal(tenfold.credit, 0);
+    assert.equal(tenfold.redFlag, true);
+    // E così la via pericolosa, indipendentemente dalla dose.
+    const byRoute = evaluatePosologyRange("2 g per os", range({
+      unit: "mg",
+      min: 2000,
+      max: 2000,
+      routes: ["ev"],
+      dangerousRoutes: ["os"],
+    }));
+    assert.equal(byRoute.status, "dangerous");
+    assert.equal(byRoute.redFlag, true);
+    // Su un intervallo vero la penalità di metà credito resta attiva.
+    const real = evaluatePosologyRange("100 mg", range({ unit: "mg", min: 500, max: 1000 }));
+    assert.equal(real.status, "underdosed");
+    assert.equal(real.credit, 0.5);
+  });
+
   it("riporta il nome del farmaco e la nota del caso nel riscontro", () => {
     const verdict = evaluatePosologyRange("10 mg", range({ min: 1, max: 2, rationale: "La dose è per chilo." }), {
       drugLabel: "Prednisone",

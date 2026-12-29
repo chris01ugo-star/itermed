@@ -302,11 +302,40 @@ export type PosologyEvaluationContext = {
 };
 
 /**
+ * Dose puntuale: il caso cita un solo valore e non un intervallo clinico.
+ * Finché l'intervallo non è validato, una dose adulta ancora plausibile non deve
+ * essere penalizzata solo perché non coincide con il numero del copione.
+ */
+export function isPointDose(range: PosologyRangeSpec): boolean {
+  return range.min === range.max;
+}
+
+/**
  * Esito della posologia rispetto al range clinico del caso.
  * Credito pieno dentro il range, metà per sottodosaggio o imprecisione,
  * nullo con red flag per il sovradosaggio pericoloso e per la via pericolosa.
+ *
+ * Sulle righe a dose puntuale la penalità di metà credito è sospesa: resta il
+ * riscontro didattico nel referto, mentre la red flag per sovradosaggio oltre la
+ * soglia di sicurezza e per via pericolosa continua a scattare.
  */
 export function evaluatePosologyRange(
+  prescribed: string | null | undefined,
+  range: PosologyRangeSpec,
+  context: PosologyEvaluationContext = {},
+): PosologyVerdict {
+  const verdict = judgeAgainstRange(prescribed, range, context);
+  if (verdict.redFlag || verdict.credit >= 1 || !isPointDose(range)) return verdict;
+  return {
+    ...verdict,
+    credit: 1,
+    feedback: verdict.feedback
+      ? `${verdict.feedback} Il caso cita una dose puntuale e non un intervallo validato: lo scostamento è segnalato senza penalità.`
+      : verdict.feedback,
+  };
+}
+
+function judgeAgainstRange(
   prescribed: string | null | undefined,
   range: PosologyRangeSpec,
   context: PosologyEvaluationContext = {},

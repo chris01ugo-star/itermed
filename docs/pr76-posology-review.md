@@ -18,7 +18,8 @@ Ora il confronto è numerico:
 | Esito | Credito sullo slot | Effetto |
 | --- | --- | --- |
 | Dose nel range, via e frequenza coerenti | 1 | Nessuna penalità |
-| Sottodosaggio, dose eccedente, via o frequenza imprecise | 0,5 | Riscontro didattico nel referto |
+| Sottodosaggio, dose eccedente, via o frequenza imprecise su un intervallo validato | 0,5 | Riscontro didattico nel referto |
+| Le stesse imprecisioni su una riga ◆ a dose puntuale | 1 | Solo riscontro nel referto, nessuna penalità |
 | Sovradosaggio oltre `maxSafe` (di default 3× il massimo, quindi sempre l'errore di 10×), dose giornaliera oltre la soglia, via pericolosa | 0 | **Red flag** dedicata: −40 sul punteggio terapia |
 | Posologia non registrata (dati legacy) o dose non leggibile | 1 | Riga nel referto, nessuna penalità |
 | Farmaco senza intervallo strutturato | come prima | `validDosages`, oppure dose non giudicata |
@@ -107,10 +108,12 @@ nell'arresto, desametasone 10 mg nella meningite) mentre altre sono una dose ese
 più schemi validi (ceftriaxone 2 g contro 1 g, prednisone 40 mg contro 50 mg). Dove segnali che
 l'alternativa è altrettanto corretta, allargo il minimo e il massimo di quella riga.
 
-Nel frattempo l'alternativa valida non viene trattata come un errore grave: una dose fuori da un
-intervallo puntuale ma sotto la soglia di sicurezza vale mezzo credito sullo slot, non la red
-flag, che resta riservata al moltiplicatore di tre o più. Ceftriaxone 1 g dove il copione scrive
-2 g perde metà slot; ceftriaxone 20 g scatta.
+Finché queste righe non sono validate, **la penalità di metà credito è sospesa**: una dose
+adulta ancora plausibile non toglie punti, lo scostamento compare solo come riscontro nel
+referto. La red flag resta attiva: oltre la soglia di sicurezza, oltre il massimo giornaliero o
+su una via pericolosa vale zero e scatta. Ceftriaxone 1 g dove il copione scrive 2 g non toglie
+nulla; ceftriaxone 20 g scatta. Su un intervallo vero (per esempio prednisone 40-60 mg di
+REUMA-005) la penalità di metà credito continua a valere.
 
 `Soglia` è la dose singola oltre la quale scatta la red flag; «3× max» è il valore di default.
 `Max/die` è il vincolo sulla dose giornaliera totale, quando il caso lo pone. Per il metotrexato

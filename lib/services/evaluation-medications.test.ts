@@ -415,8 +415,11 @@ describe("evaluateTherapyAppropriateness", () => {
       baselineExamFindings: { ...matrix, patient: { weightKg: 60 } },
       prescriptions: [rx({ id: "a", commercialName: "Alteplase", activeIngredient: "Alteplase", posology: "60 mg EV" })],
     });
-    assert.equal(declaredWeight.wrongDosage.length, 1);
-    assert.equal(declaredWeight.wrongDosage[0]?.posologyStatus, "overdosed");
+    // 0,9 mg/kg è una dose puntuale e non un intervallo validato: l'eccesso contenuto resta
+    // segnalato nel referto, ma non toglie credito finché il range non è validato.
+    assert.equal(declaredWeight.wrongDosage.length, 0);
+    assert.equal(declaredWeight.correct[0]?.posologyStatus, "overdosed");
+    assert.match(declaredWeight.correct[0]?.posologyFeedback ?? "", /dose puntuale/i);
     const unsafeForWeight = evaluateTherapyAppropriateness({
       baselineExamFindings: { ...matrix, patient: { weightKg: 60 } },
       prescriptions: [rx({ id: "a", commercialName: "Alteplase", activeIngredient: "Alteplase", posology: "80 mg EV" })],
