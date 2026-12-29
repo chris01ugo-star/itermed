@@ -3,13 +3,14 @@
  * ha davvero nel simulatore. Serve a misurare il voto massimo raggiungibile.
  */
 import { readFileSync } from "node:fs";
-import type { ClinicalCase } from "@/lib/data/cases/types";
+import type { ClinicalCase, TherapyDrugSpec } from "@/lib/data/cases/types";
 import { equivalentExamIds, isOrderableExam, isPerformableAction, isPerformedCommand } from "@/lib/exam-aliases";
 import { resolveCommunicationProfile } from "@/lib/services/case-communication-profile";
 import { resolveExpectedDiagnosis } from "@/lib/services/diagnosis-check-service";
 import { resolveClassIActions } from "@/lib/services/evaluation-clinical-esc";
 import { evaluateTherapyAppropriateness, resolveTherapyMatrix } from "@/lib/services/evaluation-medications";
 import { requiresInformedConsent } from "@/lib/services/informed-consent-policy";
+import { frequencyLabel, ROUTE_LABELS, unitLabel } from "@/lib/services/posology-parse";
 import type { SimulatedProfile } from "@/lib/services/testing/simulate-profile";
 
 export type FormularyDrug = { id: string; commercialName: string; activeIngredient: string; dosageForm: string; posology: string };
@@ -64,12 +65,41 @@ function indicatedDrugs(item: ClinicalCase, formulary: readonly FormularyDrug[])
       return whole.contraindicated.length === 0 && whole.inappropriate.length === 0;
     });
     if (!usable) continue;
-    const posology = slot.options.flatMap((option) => option.validDosages ?? [])[0] ?? "dose da protocollo";
+    // La posologia è quella dell'alternativa scelta: in uno slot `anyOf` l'amikacina
+    // e la gentamicina hanno intervalli diversi.
+    const picked = slot.options.filter((option) =>
+      evaluateTherapyAppropriateness({
+        baselineExamFindings: { therapyMatrix: { indicated: [option] } },
+        prescriptions: [usable],
+      }).omitted.length === 0,
+    );
+    const posology = optimalPosology(picked.length > 0 ? picked : slot.options);
     if (!chosen.some((drug) => drug.name === usable.commercialName && drug.dosageForm === usable.dosageForm)) {
       chosen.push({ name: usable.commercialName, posology, dosageForm: usable.dosageForm });
     }
   }
   return chosen;
+}
+
+/**
+ * Posologia che la condotta ottimale scrive sul ricettario.
+ * Con un intervallo clinico si prende una dose interna al range, con la via e la frequenza
+ * attese; altrimenti la prima posologia accettata dal caso; altrimenti una dicitura neutra,
+ * che resta non giudicata.
+ */
+function optimalPosology(options: readonly TherapyDrugSpec[]): string {
+  const range = options.map((option) => option.doseRange).find((item) => item != null);
+  if (range) {
+    const dose = (range.min + range.max) / 2;
+    const value = Number.isInteger(dose) ? String(dose) : dose.toFixed(3).replace(/0+$/, "").replace(/\.$/, "");
+    const unit = unitLabel(range.unit);
+    const per = `${range.perKg ? "/kg" : ""}${range.perTime ? `/${range.perTime}` : ""}`;
+    const route = range.routes?.[0] ? ` ${ROUTE_LABELS[range.routes[0]]}` : "";
+    const frequency = range.perDay?.[0] != null ? ` ${frequencyLabel(range.perDay[0])}` : "";
+    const mode = !frequency && range.modes?.includes("continuous") ? " in infusione continua" : "";
+    return `${value} ${unit}${per}${route}${frequency}${mode}`.replace(/\s+/g, " ").trim();
+  }
+  return options.flatMap((option) => option.validDosages ?? [])[0] ?? "dose da protocollo";
 }
 
 /** Comandi che soddisfano le azioni obbligatorie. Un pannello si esegue tramite i suoi componenti. */

@@ -391,6 +391,10 @@ function TherapyRow({
     matchedPrescription?: string;
     prescribedPosology?: string;
     validDosages?: string[];
+    posologyStatusLabel?: string;
+    posologyFeedback?: string;
+    expectedPosology?: string;
+    posologySource?: string;
   }>;
   empty: string;
 }) {
@@ -410,9 +414,18 @@ function TherapyRow({
               {item.prescribedPosology ? (
                 <span className="block text-[12px] text-[var(--aequan-text-secondary)]">
                   Prescritto: {item.prescribedPosology}
-                  {item.validDosages && item.validDosages.length > 0
-                    ? ` · Atteso: ${item.validDosages.join(" · ")}`
-                    : ""}
+                  {item.expectedPosology
+                    ? ` · Atteso: ${item.expectedPosology}`
+                    : item.validDosages && item.validDosages.length > 0
+                      ? ` · Atteso: ${item.validDosages.join(" · ")}`
+                      : ""}
+                  {item.posologyStatusLabel ? ` · ${item.posologyStatusLabel}` : ""}
+                </span>
+              ) : null}
+              {item.posologyFeedback ? (
+                <span className="mt-1 block text-[12px] leading-snug text-[var(--aequan-text-secondary)]">
+                  {item.posologyFeedback}
+                  {item.posologySource ? ` (${item.posologySource})` : ""}
                 </span>
               ) : null}
             </li>
@@ -425,9 +438,11 @@ function TherapyRow({
 
 function TherapyFeedback({ therapy }: { therapy: TherapyEvaluation }) {
   const wrongDosage = therapy.wrongDosage ?? [];
+  const dangerousDosage = therapy.dangerousDosage ?? [];
   const issues =
     therapy.omitted.length +
     wrongDosage.length +
+    dangerousDosage.length +
     therapy.inappropriate.length +
     therapy.contraindicated.length;
   return (
@@ -451,6 +466,12 @@ function TherapyFeedback({ therapy }: { therapy: TherapyEvaluation }) {
           tone="text-[#D97706]"
           items={wrongDosage}
           empty="Nessuna posologia fuori schema."
+        />
+        <TherapyRow
+          title="Sovradosaggio o via pericolosa"
+          tone="text-[#E11D48]"
+          items={dangerousDosage}
+          empty="Nessuna posologia pericolosa."
         />
         <TherapyRow
           title="Terapia essenziale omessa"

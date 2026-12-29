@@ -6,6 +6,7 @@
 import { z } from "zod";
 import type { ClinicalCaseRow } from "@/components/dashboard/ClinicalCaseCard";
 import { extractCanonicalVitalsJson } from "@/lib/clinical/case-vitals";
+import { withPosologyRanges } from "@/lib/medications/posology-ranges";
 import type { ClinicalCase, CaseCategory, PrassiDifficultyLabel } from "@/lib/data/cases/types";
 import { CAR_F01 } from "@/lib/data/cases/cardiologia/car-f01";
 import { CAR_F02 } from "@/lib/data/cases/cardiologia/car-f02";
@@ -41,8 +42,13 @@ export type RegistryFallbackCase = {
   condition?: string;
 };
 
-/** Authored TypeScript cases (not JSON). KB cases are loaded from disk JSON. */
-export const AUTHORED_CASE_REGISTRY: readonly ClinicalCase[] = Object.freeze([
+/**
+ * Authored TypeScript cases (not JSON). KB cases are loaded from disk JSON.
+ * `withPosologyRanges` applica gli intervalli posologici del caso, come per i casi KB
+ * in `kb-mapper.ts`: la matrice terapeutica autorale resta la fonte, l'intervallo si aggiunge.
+ */
+export const AUTHORED_CASE_REGISTRY: readonly ClinicalCase[] = Object.freeze(
+  [
   CAR_F01,
   CAR_F02,
   CAR_M01,
@@ -53,7 +59,11 @@ export const AUTHORED_CASE_REGISTRY: readonly ClinicalCase[] = Object.freeze([
   CAR_D02,
   CAR_D03,
   CAR_D04,
-]);
+  ].map((item) => ({
+    ...item,
+    baselineExamFindings: withPosologyRanges(item.id, item.baselineExamFindings),
+  })),
+);
 
 /**
  * @deprecated Sync authored-only subset. Use `getCaseRegistry()` for the full catalog
