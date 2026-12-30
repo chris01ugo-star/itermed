@@ -17,7 +17,7 @@ const RESUSCITATION = EMERGENCY_COMMANDS.filter((command) => command.group === "
 
 /** Comandi di emergenza. Presente in tutti i casi: la sua comparsa non suggerisce la diagnosi. */
 export function EmergencyPanel({ performed, ...props }: BedsidePanelProps) {
-  const { busyId, counts, error, run } = useBedsideCommands(props);
+  const { busyId, error, run } = useBedsideCommands(props);
   return (
     <section aria-label="Emergenza" className="rounded-xl border border-slate-200 bg-slate-50/60 p-3">
       <div className="mb-2.5 flex items-center gap-2">
@@ -33,7 +33,7 @@ export function EmergencyPanel({ performed, ...props }: BedsidePanelProps) {
             icon={ICONS[command.id] ?? Bandage}
             tone="rose"
             finding={performed[command.id]?.finding}
-            count={counts[command.id] ?? 0}
+            count={performed[command.id]?.count ?? 0}
             busy={busyId === command.id}
             disabled={Boolean(props.disabled) || busyId !== null}
             onRun={() => void run(command)}

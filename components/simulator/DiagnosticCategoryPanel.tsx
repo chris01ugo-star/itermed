@@ -205,7 +205,7 @@ export function DiagnosticCategoryPanel({
         <h3 className="text-sm font-semibold text-slate-900">{heading}</h3>
       ) : null}
       <p className="text-xs leading-relaxed text-slate-500">
-        Apri una categoria, cerca e richiedi. I referti compaiono nel recap in alto.
+        Apri una categoria, cerca e richiedi. I referti compaiono in Recap esami e referti.
       </p>
       <div className="grid auto-rows-fr grid-cols-1 gap-2 sm:grid-cols-2">
         {buttons.map((btn) => {

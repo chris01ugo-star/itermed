@@ -21,6 +21,7 @@ import {
   HeartPulse,
   MessageCircle,
   FileText,
+  Maximize2,
   Microscope,
   Pill,
   TestTube2,
@@ -77,6 +78,12 @@ import {
   readStoredRecap,
   type RecapMilestoneRow,
 } from "@/lib/simulator/session-recap";
+import { ChartResult, ChartSplit, ClinicalChartDialog } from "./ClinicalChartDialog";
+import type { ChartTab, ChartTabId } from "./clinical-chart";
+import { CountBadge } from "./CountBadge";
+import { MobileSimulationBar, type MobileDestination } from "./MobileSimulationBar";
+import { PrescribedMedicationsCard, PrescribedMedicationsDialog } from "./PrescribedMedications";
+import { isEmergencyProcedure } from "@/lib/simulator/emergency-commands";
 import { DiagnosticCategoryPanel } from "./DiagnosticCategoryPanel";
 import {
   StructuredExamReport,
@@ -424,6 +431,8 @@ function examCategoryHint(examId: string, catalog: ExamMacroCategory[]): string 
   return undefined;
 }
 
+const EXPANDED_PROCEDURES_ID = "aequan-chart-procedures";
+
 export function SimulatorClient({
   initialCaseData,
   isVariant,
@@ -444,9 +453,11 @@ export function SimulatorClient({
   const [tutorialOpen, setTutorialOpen] = useState(false);
   const [tutorialHydrated, setTutorialHydrated] = useState(false);
   const lastActivityAtRef = useRef<number>(Date.now());
-  const [activeTab, setActiveTab] = useState<
-    "history" | "exam" | "labs" | "imaging" | "instrumental" | "notes"
-  >("history");
+  const [activeTab, setActiveTab] = useState<ChartTabId>("history");
+  const [isChartExpanded, setIsChartExpanded] = useState(false);
+  /** Aperta dalla voce "Procedure" della barra: la finestra parte da quel riquadro. */
+  const [chartScrollTarget, setChartScrollTarget] = useState<string | null>(null);
+  const [isTherapyListOpen, setIsTherapyListOpen] = useState(false);
   const caseData = initialCaseData;
   const isLab =
     caseData?.specialty?.toLowerCase() === "medicina_laboratorio" ||
@@ -493,7 +504,7 @@ export function SimulatorClient({
   const [patientChartTab, setPatientChartTab] = useState<"base" | "referto">("base");
 
   const [examFindings, setExamFindings] = useState<
-    Record<string, { id: string; label: string; finding: string; numericValue: number | null }>
+    Record<string, { id: string; label: string; finding: string; numericValue: number | null; count?: number }>
   >({});
 
   type GameStatus =
@@ -1970,7 +1981,7 @@ export function SimulatorClient({
   const handleExamFinding = (payload: {
     id: string;
     label: string;
-    result: { finding: string; numericValue: number | null };
+    result: { finding: string; numericValue: number | null; count?: number };
   }) => {
     if (isPaused) return;
     if (payload.id === "blood-pressure") setBpMeasured(true);
@@ -2001,6 +2012,7 @@ export function SimulatorClient({
         label: payload.label,
         finding: payload.result.finding,
         numericValue: payload.result.numericValue,
+        count: payload.result.count ?? (prev[payload.id]?.count ?? 0) + 1,
       },
     }));
     const lastUserTurn = [...messages].reverse().find((m) => m.role === "user");
@@ -2497,6 +2509,225 @@ export function SimulatorClient({
     );
   }
 
+  const labSectionLabel = isLaboratoryCase ? "Gestione Campione e Refertazione" : "Esami";
+  const procedureCount = Object.keys(examFindings).filter(isEmergencyProcedure).length;
+  const chartTabs: ChartTab[] = [
+    {
+      id: "history",
+      label: isLaboratoryCase ? "Richiesta Elettronica / Quesito Clinico" : "Anamnesi",
+      count: 0,
+      countLabel: "",
+    },
+    ...(isLaboratoryCase
+      ? []
+      : [
+          {
+            id: "exam" as const,
+            label: "Esame obiettivo",
+            count: objectiveFindingsRecentFirst.length,
+            countLabel: "reperti",
+            tour: "chart",
+          },
+        ]),
+    {
+      id: "labs",
+      label: labSectionLabel,
+      count: selectedExamsBySection.lab.length,
+      countLabel: "richiesti",
+      tour: "exams",
+    },
+    { id: "imaging", label: "Imaging", count: selectedExamsBySection.imaging.length, countLabel: "richiesti" },
+    {
+      id: "instrumental",
+      label: "Strumentale",
+      count: selectedExamsBySection.instrumental.length,
+      countLabel: "richiesti",
+    },
+    { id: "notes", label: "Note", count: savedNotes.length, countLabel: "salvate" },
+  ];
+  const activeChartTab = chartTabs.find((tab) => tab.id === activeTab) ?? chartTabs[0]!;
+
+  const openExpandedChart = (tab: ChartTabId, scrollTarget: string | null = null) => {
+    setActiveTab(tab);
+    setChartScrollTarget(scrollTarget);
+    setIsChartExpanded(true);
+  };
+
+  const openMobileDestination = (destination: MobileDestination) => {
+    if (destination === "chat") {
+      document.getElementById("aequan-sim-chat")?.scrollIntoView({ behavior: "smooth", block: "end" });
+    } else if (destination === "chart") openExpandedChart("history");
+    else if (destination === "exams") openExpandedChart("labs");
+    else if (destination === "procedures") openExpandedChart("exam", EXPANDED_PROCEDURES_ID);
+    else if (destination === "therapy") setIsTherapyListOpen(true);
+    else setIsDischargeOpen(true);
+  };
+
+  /** Contenuto della scheda attiva: compatto nel pannello, con i risultati accanto nella finestra ampia. */
+  const renderChartSection = (expanded: boolean) => {
+    const textSize = expanded ? "text-[15px]" : "text-sm";
+
+    if (activeTab === "history") {
+      return (
+        <div className={cn("flex flex-col gap-3", expanded && "mx-auto max-w-4xl")}>
+          <section className="overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-b from-[#F7F9FC] to-white">
+            <div className="flex items-center gap-2.5 border-b border-slate-100 px-3.5 py-2.5">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#345884]/10 text-[#345884]">
+                {isLaboratoryCase ? (
+                  <TestTube2 className="h-4 w-4" strokeWidth={1.75} />
+                ) : (
+                  <ClipboardList className="h-4 w-4" strokeWidth={1.75} />
+                )}
+              </span>
+              <div className="min-w-0">
+                <p className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
+                  {isLaboratoryCase ? "Richiesta elettronica" : "Ingresso"}
+                </p>
+                <p className="text-sm font-semibold text-slate-900">
+                  {isLaboratoryCase
+                    ? "Richiesta Elettronica / Quesito Clinico"
+                    : "Anamnesi iniziale"}
+                </p>
+              </div>
+            </div>
+            <p className={cn("px-3.5 py-3 leading-relaxed text-slate-700", textSize)}>
+              {toPlayerAnamnesisText(reportSections.anamnesisObjective) ||
+                toPlayerAnamnesisText(patient.mainComplaint) ||
+                (isLaboratoryCase
+                  ? "Quesito clinico della richiesta elettronica."
+                  : "Usa il dialogo per raccogliere l'anamnesi.")}
+            </p>
+          </section>
+
+          <div className={cn("grid gap-2.5", expanded ? "grid-cols-1 sm:grid-cols-2" : "grid-cols-2")}>
+            <section className="rounded-2xl border border-slate-200/90 bg-white px-3.5 py-3 shadow-[0_1px_0_rgba(15,23,42,0.03)]">
+              <div className="flex items-center gap-2">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-slate-100 text-slate-600">
+                  {isLaboratoryCase ? (
+                    <FlaskConical className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  ) : (
+                    <HeartPulse className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  )}
+                </span>
+                <p className="text-xs font-semibold text-slate-800">
+                  {isLaboratoryCase ? "Quesito clinico" : "Storia clinica"}
+                </p>
+              </div>
+              <p className={cn("mt-2 leading-relaxed text-slate-600", textSize)}>
+                {patient.clinicalHistory}
+              </p>
+            </section>
+
+            <section className="rounded-2xl border border-slate-200/90 bg-white px-3.5 py-3 shadow-[0_1px_0_rgba(15,23,42,0.03)]">
+              <div className="flex items-center gap-2">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-slate-100 text-slate-600">
+                  <AlertTriangle className="h-3.5 w-3.5" strokeWidth={1.75} />
+                </span>
+                <p className="text-xs font-semibold text-slate-800">Allergie</p>
+              </div>
+              <p className={cn("mt-2 leading-relaxed text-slate-600", textSize)}>
+                {patient.allergiesSummary}
+              </p>
+            </section>
+          </div>
+        </div>
+      );
+    }
+
+    if (activeTab === "notes") {
+      return (
+        <div className={expanded ? "mx-auto max-w-4xl" : undefined}>
+          <SessionNotesPanel
+            value={sessionNotes}
+            onChange={updateSessionNotes}
+            onSave={saveSessionNote}
+            notes={savedNotes}
+            disabled={isPaused}
+            rows={expanded ? 9 : 5}
+          />
+        </div>
+      );
+    }
+
+    if (activeTab === "exam") {
+      const bedside = {
+        sessionId: effectiveSessionId,
+        resolveSessionId: ensureSessionId,
+        patientPrompt: initialCaseData.patientPrompt,
+        caseId: initialCaseData.id,
+        performed: examFindings,
+        disabled: isPaused,
+      };
+      const actions = (
+        <div className="space-y-4">
+          <EmergencyPanel {...bedside} onResult={handleExamFinding} />
+          <ProceduresPanel
+            {...bedside}
+            onResult={handleExamFinding}
+            id={expanded ? EXPANDED_PROCEDURES_ID : undefined}
+            defaultOpen={expanded}
+          />
+          <PhysicalExamTab
+            {...bedside}
+            onExamResult={handleExamFinding}
+            clinicalSigns={clinicalSignsForExam}
+          />
+        </div>
+      );
+      if (!expanded) return actions;
+      return (
+        <ChartSplit
+          actions={actions}
+          resultsTitle="Reperti rilevati"
+          count={objectiveFindingsRecentFirst.length}
+          countLabel="in totale"
+          empty="Esegui una manovra o una procedura: il reperto compare qui."
+        >
+          {objectiveFindingsRecentFirst.map((item) => (
+            <ChartResult key={item.id} title={item.label}>
+              <p className="whitespace-pre-wrap text-sm leading-relaxed text-slate-700">
+                {sanitizeExamFinding(item.id, item.finding) || "Nessun reperto registrato."}
+              </p>
+            </ChartResult>
+          ))}
+        </ChartSplit>
+      );
+    }
+
+    const requested = selectedExamsBySection[activeTab === "labs" ? "lab" : activeTab];
+    const catalogue = (
+      <DiagnosticCategoryPanel
+        key={activeTab}
+        selectedExamIds={selectedExamIds}
+        onToggleExam={toggleExam}
+        caseExamValues={caseAdvancedExamValues}
+        examReports={examReports}
+        examCatalog={examCatalog}
+        examMacroCatalog={examMacroCatalog}
+        disabled={isPaused}
+        {...(activeTab === "labs"
+          ? { macroFilter: ["lab"], heading: isLaboratoryCase ? labSectionLabel : undefined }
+          : { chartSection: activeTab })}
+      />
+    );
+    if (!expanded) return catalogue;
+    return (
+      <ChartSplit
+        actions={catalogue}
+        resultsTitle="Referti"
+        count={requested.length}
+        countLabel="richiesti"
+        empty="Nessun esame richiesto in questa sezione. I referti compaiono qui."
+      >
+        {requested.map((exam) => (
+          <ChartResult key={exam.id} title={exam.name}>
+            <StructuredExamReport state={examReports[exam.id]} />
+          </ChartResult>
+        ))}
+      </ChartSplit>
+    );
+  };
+
   return (
     <div
       className={cn(
@@ -2540,7 +2771,7 @@ export function SimulatorClient({
         <div
           role="status"
           aria-live="polite"
-          className="pointer-events-none fixed bottom-6 left-1/2 z-[110] -translate-x-1/2 rounded-xl border border-red-500/40 bg-[#1E324E] px-4 py-2.5 text-sm font-semibold text-white shadow-lg"
+          className="pointer-events-none fixed bottom-6 max-lg:bottom-20 left-1/2 z-[110] -translate-x-1/2 rounded-xl border border-red-500/40 bg-[#1E324E] px-4 py-2.5 text-sm font-semibold text-white shadow-lg"
         >
           {timePenaltyToast}
         </div>
@@ -2560,12 +2791,12 @@ export function SimulatorClient({
       <div
         className={
           embedded
-            ? "flex min-h-full w-full min-w-0 flex-col gap-2.5 font-[family-name:var(--font-inter)]"
+            ? "flex min-h-full w-full min-w-0 flex-col gap-2.5 max-lg:pb-[calc(4rem+env(safe-area-inset-bottom))] font-[family-name:var(--font-inter)]"
             : "flex w-full min-w-0 flex-col gap-3 overflow-x-hidden font-[family-name:var(--font-inter)]"
         }
       >
           {embedded ? (
-          <header className="sticky top-0 z-30 grid w-full min-w-0 shrink-0 grid-cols-1 gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 shadow-sm lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-center lg:gap-3 lg:px-5">
+          <header className="sticky top-0 z-30 grid w-full min-w-0 shrink-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 shadow-sm lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-3 lg:px-5">
             <div className="min-w-0">
               <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
                 <p className="truncate text-sm font-semibold text-slate-800">
@@ -2581,7 +2812,7 @@ export function SimulatorClient({
               </span>
             </div>
 
-            <div className="flex shrink-0 flex-col items-center justify-center justify-self-center rounded-2xl border border-slate-200/80 bg-white px-5 py-2 shadow-[0_1px_0_rgba(15,23,42,0.04)]">
+            <div className="flex shrink-0 flex-col items-center justify-center justify-self-center rounded-2xl border border-slate-200/80 bg-white px-3 py-1 lg:px-5 lg:py-2 shadow-[0_1px_0_rgba(15,23,42,0.04)]">
               <p className="text-[11px] font-medium text-slate-500">
                 Tempo simulazione
               </p>
@@ -2590,7 +2821,7 @@ export function SimulatorClient({
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1 lg:justify-self-end">
+            <div className="col-span-2 flex flex-wrap items-center gap-1 max-lg:-mx-2 max-sm:gap-0 max-sm:[&>*]:px-1.5! max-sm:[&>*]:text-xs! lg:col-span-1 lg:justify-self-end">
               {isLab ? null : (
                 <button
                   type="button"
@@ -2796,7 +3027,7 @@ export function SimulatorClient({
         <div
           className={
             embedded
-              ? `grid w-full min-w-0 flex-1 grid-cols-1 gap-2.5 min-h-[36rem] lg:min-h-[28rem] lg:grid-cols-[minmax(0,1.45fr)_minmax(13rem,0.7fr)_minmax(17rem,1fr)] lg:grid-rows-[auto_minmax(16rem,1fr)] lg:items-stretch${isPaused ? " pointer-events-none select-none opacity-60" : ""}`
+              ? `grid w-full min-w-0 grid-cols-1 gap-2.5 lg:flex-1 lg:min-h-[28rem] lg:grid-cols-[minmax(0,1.45fr)_minmax(13rem,0.7fr)_minmax(17rem,1fr)] lg:grid-rows-[auto_minmax(16rem,1fr)] lg:items-stretch${isPaused ? " pointer-events-none select-none opacity-60" : ""}`
               : `grid w-full min-w-0 grid-cols-1 gap-6 overflow-x-hidden lg:grid-cols-12 lg:items-start${isPaused ? " pointer-events-none select-none opacity-60" : ""}`
           }
         >
@@ -2867,12 +3098,12 @@ export function SimulatorClient({
             <div
               id="aequan-sim-chat"
               className={cn(
-                "relative z-0 flex min-h-[24rem] min-w-0 flex-col overflow-hidden lg:col-start-1 lg:row-start-2 lg:min-h-0",
+                "relative z-0 flex h-[max(24rem,68dvh)] scroll-mb-20 min-w-0 flex-col overflow-hidden lg:col-start-1 lg:row-start-2 lg:h-auto lg:min-h-0",
                 isCriticalDeterioration && "sim-deterioration-vignette rounded-xl",
               )}
             >
               <div className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm">
-                <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/90 px-4 py-2.5">
+                <div className="flex shrink-0 items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/90 px-4 py-2.5 max-sm:flex-col max-sm:items-start">
                   <div className="flex min-w-0 items-center gap-2.5">
                     <span className="flex h-7 w-7 items-center justify-center rounded-md bg-[#345884]/10 text-[#345884]">
                       {isLaboratoryCase ? (
@@ -2951,7 +3182,7 @@ export function SimulatorClient({
           {embedded ? (
             <aside
               id="aequan-sim-recap"
-              className="relative z-0 flex min-h-[16rem] min-w-0 flex-col overflow-hidden lg:col-start-2 lg:row-start-2 lg:min-h-0"
+              className="relative z-0 flex min-h-[16rem] min-w-0 flex-col gap-2.5 overflow-hidden lg:col-start-2 lg:row-start-2 lg:min-h-0"
             >
               <ExamReportRecap
                 exams={selectedExamsRecentFirst}
@@ -2959,7 +3190,13 @@ export function SimulatorClient({
                 examReports={examReports}
                 examMacroCatalog={examMacroCatalog}
                 hideObjective={isLaboratoryCase}
-                className="h-full min-h-0 flex-1"
+                className="min-h-0 flex-1"
+              />
+              <PrescribedMedicationsCard
+                prescriptions={prescribedMedications}
+                onPrescribe={() => setIsPrescriptionPadOpen(true)}
+                disabled={isPaused || isPrescribeBusy}
+                className="max-h-[45%] shrink-0 max-lg:max-h-none"
               />
             </aside>
           ) : null}
@@ -3163,13 +3400,13 @@ export function SimulatorClient({
             id="aequan-sim-exams"
             className={
               embedded
-                ? "relative z-0 flex min-h-0 min-w-0 max-w-full flex-col gap-2.5 overflow-x-hidden lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:overflow-y-auto"
+                ? "relative z-0 flex min-w-0 max-w-full flex-col gap-2.5 max-lg:overflow-x-clip lg:min-h-0 lg:overflow-x-hidden lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:overflow-y-auto"
                 : "flex min-w-0 flex-col gap-4 overflow-x-hidden pb-8 lg:col-span-4"
             }
           >
             {embedded ? (
               <>
-                <div className="grid shrink-0 grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
+                <div className="grid shrink-0 grid-cols-1 gap-2.5">
                   <SessionSideMetrics
                     totalCost={totalCost}
                     budget={examBudgetEuro}
@@ -3184,214 +3421,45 @@ export function SimulatorClient({
 
                 <Card className="flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border-slate-200/80 shadow-sm">
                   <CardHeader className="shrink-0 border-b border-slate-100 py-3 pb-2.5">
-                    <CardTitle className="text-sm font-semibold text-slate-800">
-                      Cartella clinica
-                    </CardTitle>
+                    <div className="flex items-center justify-between gap-2">
+                      <CardTitle className="text-sm font-semibold text-slate-800">
+                        Cartella clinica
+                      </CardTitle>
+                      <button
+                        type="button"
+                        onClick={() => openExpandedChart(activeTab)}
+                        aria-haspopup="dialog"
+                        aria-label={`Espandi ${activeChartTab.label}`}
+                        title={`Apri ${activeChartTab.label} in una finestra ampia`}
+                        className="inline-flex items-center gap-1.5 rounded-md border border-[#345884]/30 bg-[#EEF2F9] px-2.5 py-1.5 text-[11px] font-medium text-[#345884] transition hover:bg-[#345884] hover:text-white"
+                      >
+                        <Maximize2 className="h-3.5 w-3.5" strokeWidth={1.75} />
+                        Espandi
+                      </button>
+                    </div>
                   </CardHeader>
                   <CardContent className="flex min-h-0 flex-1 flex-col overflow-hidden pt-2.5">
                     <TabsList wrap className="mb-2.5 w-full shrink-0">
-                      <TabsTrigger
-                        value="history"
-                        currentValue={activeTab}
-                        onSelect={(value) => setActiveTab(value as typeof activeTab)}
-                        className="shrink-0 whitespace-nowrap"
-                      >
-                        {isLaboratoryCase ? "Richiesta Elettronica / Quesito Clinico" : "Anamnesi"}
-                      </TabsTrigger>
-                      {isLaboratoryCase ? null : (
+                      {chartTabs.map((tab) => (
                         <TabsTrigger
-                          value="exam"
+                          key={tab.id}
+                          value={tab.id}
                           currentValue={activeTab}
-                          onSelect={(value) => setActiveTab(value as typeof activeTab)}
-                          data-tour="chart"
-                          className="shrink-0 whitespace-nowrap"
+                          onSelect={(value) => setActiveTab(value as ChartTabId)}
+                          data-tour={tab.tour}
+                          className="inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap"
                         >
-                          Esame obiettivo
+                          {tab.label}
+                          <CountBadge
+                            count={tab.count}
+                            label={tab.countLabel}
+                            inverted={activeTab === tab.id}
+                          />
                         </TabsTrigger>
-                      )}
-                      <TabsTrigger
-                        value="labs"
-                        currentValue={activeTab}
-                        onSelect={(value) => setActiveTab(value as typeof activeTab)}
-                        data-tour="exams"
-                        className="shrink-0 whitespace-nowrap"
-                      >
-                        {isLaboratoryCase ? "Gestione Campione e Refertazione" : "Esami"}
-                      </TabsTrigger>
-                      <TabsTrigger
-                        value="imaging"
-                        currentValue={activeTab}
-                        onSelect={(value) => setActiveTab(value as typeof activeTab)}
-                        className="shrink-0 whitespace-nowrap"
-                      >
-                        Imaging
-                      </TabsTrigger>
-                      <TabsTrigger
-                        value="instrumental"
-                        currentValue={activeTab}
-                        onSelect={(value) => setActiveTab(value as typeof activeTab)}
-                        className="shrink-0 whitespace-nowrap"
-                      >
-                        Strumentale
-                      </TabsTrigger>
-                      <TabsTrigger
-                        value="notes"
-                        currentValue={activeTab}
-                        onSelect={(value) => setActiveTab(value as typeof activeTab)}
-                        className="shrink-0 whitespace-nowrap"
-                      >
-                        Note
-                      </TabsTrigger>
+                      ))}
                     </TabsList>
                     <div className="scrollbar-aequan min-h-0 flex-1 overflow-y-auto overflow-x-hidden pr-0.5">
-                      <Tabs
-                        value={activeTab}
-                        onValueChange={(value) => setActiveTab(value as typeof activeTab)}
-                      >
-                        <TabsContent value="history" currentValue={activeTab} className="mt-0">
-                          <div className="flex flex-col gap-3">
-                            <section className="overflow-hidden rounded-2xl border border-slate-200/90 bg-gradient-to-b from-[#F7F9FC] to-white">
-                              <div className="flex items-center gap-2.5 border-b border-slate-100 px-3.5 py-2.5">
-                                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#345884]/10 text-[#345884]">
-                                  {isLaboratoryCase ? (
-                                    <TestTube2 className="h-4 w-4" strokeWidth={1.75} />
-                                  ) : (
-                                    <ClipboardList className="h-4 w-4" strokeWidth={1.75} />
-                                  )}
-                                </span>
-                                <div className="min-w-0">
-                                  <p className="text-[10px] font-mono uppercase tracking-wider text-slate-500">
-                                    {isLaboratoryCase ? "Richiesta elettronica" : "Ingresso"}
-                                  </p>
-                                  <p className="text-sm font-semibold text-slate-900">
-                                    {isLaboratoryCase
-                                      ? "Richiesta Elettronica / Quesito Clinico"
-                                      : "Anamnesi iniziale"}
-                                  </p>
-                                </div>
-                              </div>
-                              <p className="px-3.5 py-3 text-sm leading-relaxed text-slate-700">
-                                {toPlayerAnamnesisText(reportSections.anamnesisObjective) ||
-                                  toPlayerAnamnesisText(patient.mainComplaint) ||
-                                  (isLaboratoryCase
-                                    ? "Quesito clinico della richiesta elettronica."
-                                    : "Usa il dialogo a sinistra per raccogliere l'anamnesi.")}
-                              </p>
-                            </section>
-
-                            <div className="grid grid-cols-2 gap-2.5">
-                              <section className="rounded-2xl border border-slate-200/90 bg-white px-3.5 py-3 shadow-[0_1px_0_rgba(15,23,42,0.03)]">
-                                <div className="flex items-center gap-2">
-                                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-slate-100 text-slate-600">
-                                    {isLaboratoryCase ? (
-                                      <FlaskConical className="h-3.5 w-3.5" strokeWidth={1.75} />
-                                    ) : (
-                                      <HeartPulse className="h-3.5 w-3.5" strokeWidth={1.75} />
-                                    )}
-                                  </span>
-                                  <p className="text-xs font-semibold text-slate-800">
-                                    {isLaboratoryCase ? "Quesito clinico" : "Storia clinica"}
-                                  </p>
-                                </div>
-                                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                                  {patient.clinicalHistory}
-                                </p>
-                              </section>
-
-                              <section className="rounded-2xl border border-slate-200/90 bg-white px-3.5 py-3 shadow-[0_1px_0_rgba(15,23,42,0.03)]">
-                                <div className="flex items-center gap-2">
-                                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-slate-100 text-slate-600">
-                                    <AlertTriangle className="h-3.5 w-3.5" strokeWidth={1.75} />
-                                  </span>
-                                  <p className="text-xs font-semibold text-slate-800">Allergie</p>
-                                </div>
-                                <p className="mt-2 text-sm leading-relaxed text-slate-600">
-                                  {patient.allergiesSummary}
-                                </p>
-                              </section>
-                            </div>
-                          </div>
-                        </TabsContent>
-                        {isLaboratoryCase ? null : (
-                          <TabsContent value="exam" currentValue={activeTab} className="mt-0">
-                            <div className="space-y-4">
-                              <EmergencyPanel
-                                sessionId={effectiveSessionId}
-                                resolveSessionId={ensureSessionId}
-                                patientPrompt={initialCaseData.patientPrompt}
-                                caseId={initialCaseData.id}
-                                performed={examFindings}
-                                onResult={handleExamFinding}
-                                disabled={isPaused}
-                              />
-                              <ProceduresPanel
-                                sessionId={effectiveSessionId}
-                                resolveSessionId={ensureSessionId}
-                                patientPrompt={initialCaseData.patientPrompt}
-                                caseId={initialCaseData.id}
-                                performed={examFindings}
-                                onResult={handleExamFinding}
-                                disabled={isPaused}
-                              />
-                              <PhysicalExamTab
-                                sessionId={effectiveSessionId}
-                                resolveSessionId={ensureSessionId}
-                                patientPrompt={initialCaseData.patientPrompt}
-                                caseId={initialCaseData.id}
-                                onExamResult={handleExamFinding}
-                                disabled={isPaused}
-                                clinicalSigns={clinicalSignsForExam}
-                              />
-                            </div>
-                          </TabsContent>
-                        )}
-                        <TabsContent value="labs" currentValue={activeTab} className="mt-0">
-                          <DiagnosticCategoryPanel
-                            selectedExamIds={selectedExamIds}
-                            onToggleExam={toggleExam}
-                            caseExamValues={caseAdvancedExamValues}
-                            examReports={examReports}
-                            examCatalog={examCatalog}
-                            examMacroCatalog={examMacroCatalog}
-                            macroFilter={["lab"]}
-                            disabled={isPaused}
-                            heading={isLaboratoryCase ? "Gestione Campione e Refertazione" : undefined}
-                          />
-                        </TabsContent>
-                        <TabsContent value="imaging" currentValue={activeTab} className="mt-0">
-                          <DiagnosticCategoryPanel
-                            selectedExamIds={selectedExamIds}
-                            onToggleExam={toggleExam}
-                            caseExamValues={caseAdvancedExamValues}
-                            examReports={examReports}
-                            examCatalog={examCatalog}
-                            examMacroCatalog={examMacroCatalog}
-                            chartSection="imaging"
-                            disabled={isPaused}
-                          />
-                        </TabsContent>
-                        <TabsContent value="instrumental" currentValue={activeTab} className="mt-0">
-                          <DiagnosticCategoryPanel
-                            selectedExamIds={selectedExamIds}
-                            onToggleExam={toggleExam}
-                            caseExamValues={caseAdvancedExamValues}
-                            examReports={examReports}
-                            examCatalog={examCatalog}
-                            examMacroCatalog={examMacroCatalog}
-                            chartSection="instrumental"
-                            disabled={isPaused}
-                          />
-                        </TabsContent>
-                        <TabsContent value="notes" currentValue={activeTab} className="mt-0">
-                          <SessionNotesPanel
-                            value={sessionNotes}
-                            onChange={updateSessionNotes}
-                            onSave={saveSessionNote}
-                            notes={savedNotes}
-                            disabled={isPaused}
-                          />
-                        </TabsContent>
-                      </Tabs>
+                      {renderChartSection(false)}
                     </div>
                   </CardContent>
                 </Card>
@@ -3814,6 +3882,38 @@ export function SimulatorClient({
           </footer>
         ) : null}
       </div>
+
+      {embedded && !isLab ? (
+        <>
+          <MobileSimulationBar
+            counts={{
+              exams: selectedExams.length,
+              therapy: prescribedMedications.length,
+              procedures: procedureCount,
+            }}
+            onSelect={openMobileDestination}
+            disabled={isPaused}
+          />
+          <ClinicalChartDialog
+            open={isChartExpanded}
+            onClose={() => setIsChartExpanded(false)}
+            patientLabel={anonymousPatientHeader({ initials: patient.name, sex: patient.sex, age: patient.age })}
+            tabs={chartTabs}
+            activeTab={activeChartTab.id}
+            onSelectTab={setActiveTab}
+            scrollToId={chartScrollTarget}
+          >
+            {renderChartSection(true)}
+          </ClinicalChartDialog>
+          <PrescribedMedicationsDialog
+            open={isTherapyListOpen}
+            onClose={() => setIsTherapyListOpen(false)}
+            prescriptions={prescribedMedications}
+            onPrescribe={() => setIsPrescriptionPadOpen(true)}
+            disabled={isPaused || isPrescribeBusy}
+          />
+        </>
+      ) : null}
 
       <Dialog open={isDischargeOpen}>
         <DialogContent className="flex max-h-[min(90dvh,720px)] max-w-2xl flex-col overflow-hidden rounded-xl border border-slate-200 bg-white p-0 shadow-2xl">

@@ -48,6 +48,8 @@ type PhysicalExamTabProps = {
   disabled?: boolean;
   /** Semeiotics from `baselineExamFindings.clinicalSigns`. */
   clinicalSigns?: ClinicalSign[];
+  /** Reperti già registrati nella sessione: restano visibili cambiando scheda o finestra. */
+  performed?: Record<string, ExamResult | undefined>;
 };
 
 type ExamItem = { id: string; label: string };
@@ -121,10 +123,13 @@ export function PhysicalExamTab({
   onExamResult,
   disabled = false,
   clinicalSigns = [],
+  performed = {},
 }: PhysicalExamTabProps) {
   const [exams, setExams] = useState<Record<string, ExamState>>({});
   const [activeSection, setActiveSection] = useState<ExamSection | null>(null);
   const [query, setQuery] = useState("");
+
+  const resultFor = (id: string) => performed[id] ?? exams[id]?.result;
 
   const runExam = async (id: string, label: string) => {
     if (disabled || exams[id]?.loading) return;
@@ -167,8 +172,13 @@ export function PhysicalExamTab({
     return activeSection.exams.filter((item) => item.label.toLowerCase().includes(q));
   }, [activeSection, query]);
 
+  const closeSection = () => {
+    setActiveSection(null);
+    setQuery("");
+  };
+
   const doneCount = (section: ExamSection) =>
-    section.exams.filter((item) => exams[item.id]?.result).length;
+    section.exams.filter((item) => resultFor(item.id)).length;
 
   return (
     <div className="space-y-2.5">
@@ -233,7 +243,7 @@ export function PhysicalExamTab({
               const id = clinicalSignExamId(sign);
               const state = exams[id];
               const loading = Boolean(state?.loading);
-              const result = state?.result;
+              const result = resultFor(id);
               const error = state?.error;
               const findingText = result
                 ? sanitizeExamFinding(id, result.finding)
@@ -287,7 +297,7 @@ export function PhysicalExamTab({
         </div>
       ) : null}
 
-      <Dialog open={Boolean(activeSection)}>
+      <Dialog open={Boolean(activeSection)} onClose={closeSection}>
         <DialogContent className="relative z-[60] flex max-h-[min(88dvh,640px)] max-w-xl flex-col overflow-hidden p-0">
           <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-5 py-4">
             <DialogHeader className="mb-0 min-w-0">
@@ -298,10 +308,7 @@ export function PhysicalExamTab({
             </DialogHeader>
             <button
               type="button"
-              onClick={() => {
-                setActiveSection(null);
-                setQuery("");
-              }}
+              onClick={closeSection}
               className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition hover:bg-slate-50"
               aria-label="Chiudi"
             >
@@ -329,7 +336,7 @@ export function PhysicalExamTab({
               filteredItems.map((item) => {
                 const state = exams[item.id];
                 const loading = Boolean(state?.loading);
-                const result = state?.result;
+                const result = resultFor(item.id);
                 const error = state?.error;
                 return (
                   <div

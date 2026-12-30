@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useSyncExternalStore, type ReactNode } from "react";
+import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "../utils/cn";
 
@@ -17,22 +17,33 @@ function declaresUtility(className: string | undefined, utility: RegExp): boolea
 
 const emptySubscribe = () => () => {};
 
+/** Finestre aperte, dalla più vecchia. Esc riguarda solo quella in cima. */
+const openDialogs: symbol[] = [];
+
 export function Dialog({ open, onClose, children }: DialogProps) {
   const isClient = useSyncExternalStore(emptySubscribe, () => true, () => false);
 
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
   useEffect(() => {
     if (!open) return;
+    const token = Symbol("dialog");
+    openDialogs.push(token);
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape") onClose?.();
+      if (event.key === "Escape" && openDialogs.at(-1) === token) onCloseRef.current?.();
     };
     window.addEventListener("keydown", onKey);
     return () => {
+      openDialogs.splice(openDialogs.indexOf(token), 1);
       document.body.style.overflow = previous;
       window.removeEventListener("keydown", onKey);
     };
-  }, [open, onClose]);
+  }, [open]);
 
   if (!open || !isClient) return null;
 

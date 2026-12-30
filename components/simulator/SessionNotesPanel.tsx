@@ -1,5 +1,6 @@
 "use client";
 
+import { useId } from "react";
 import { Textarea } from "@/app/ui/textarea";
 
 export type SavedSessionNote = { id: string; text: string };
@@ -11,21 +12,25 @@ export function SessionNotesPanel({
   onSave,
   notes,
   disabled,
+  rows = 5,
 }: {
   value: string;
   onChange: (value: string) => void;
   onSave: () => void;
   notes: SavedSessionNote[];
   disabled?: boolean;
+  rows?: number;
 }) {
+  // Pannello e finestra ampia possono convivere: ognuno ha il proprio campo.
+  const fieldId = useId();
   return (
     <div className="space-y-3">
-      <label htmlFor="aequan-session-note" className="block text-sm font-semibold text-slate-800">
+      <label htmlFor={fieldId} className="block text-sm font-semibold text-slate-800">
         Nuova nota
       </label>
       <Textarea
-        id="aequan-session-note"
-        rows={5}
+        id={fieldId}
+        rows={rows}
         value={value}
         maxLength={2000}
         disabled={disabled}
