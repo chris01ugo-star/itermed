@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { cn } from "@/app/utils/cn";
 import { SafeLlmText } from "@/components/ui/safe-llm-content";
 import { decodeHtmlEntities, stripRetrievalMeta } from "@/lib/text/report-text";
@@ -96,7 +96,7 @@ export function ClinicalMatrixPanel({ matrix }: { matrix: ClinicalMatrixView }) 
   const procedures = matrix.procedures ?? [];
   return (
     <div>
-      <div className="flex flex-wrap gap-2">
+      <div className="no-print flex flex-wrap gap-2">
         {TABS.filter((item) => item.id !== "procedures" || matrix.procedures).map((item) => (
           <button
             key={item.id}
@@ -114,7 +114,7 @@ export function ClinicalMatrixPanel({ matrix }: { matrix: ClinicalMatrixView }) 
         ))}
       </div>
       <div className="mt-4 text-sm leading-relaxed text-[var(--aequan-text-primary)]">
-        {tab === "exam" ? (
+        <MatrixTab id="exam" active={tab === "exam"}>
           <MatrixList
             done={(matrix.physicalExams?.performed ?? []).map(
               (exam) => `${exam.name}: ${exam.finding || "reperto non descritto"}`,
@@ -123,8 +123,8 @@ export function ClinicalMatrixPanel({ matrix }: { matrix: ClinicalMatrixView }) 
             doneLabel="Manovre eseguite"
             missingLabel="Manovre chiave omesse"
           />
-        ) : null}
-        {tab === "procedures" ? (
+        </MatrixTab>
+        <MatrixTab id="procedures" active={tab === "procedures"} available={Boolean(matrix.procedures)}>
           <MatrixList
             done={procedures
               .filter((item) => !isIncongruous(item.role))
@@ -136,8 +136,8 @@ export function ClinicalMatrixPanel({ matrix }: { matrix: ClinicalMatrixView }) 
             missingLabel="Procedure non appropriate"
             missingEmpty="Nessuna procedura non appropriata."
           />
-        ) : null}
-        {tab === "diag" ? (
+        </MatrixTab>
+        <MatrixTab id="diag" active={tab === "diag"}>
           <MatrixList
             done={(matrix.diagnosticExams?.requested ?? []).map((exam) => {
               const report = exam.summary || exam.formattedText || "Referto non disponibile";
@@ -147,8 +147,8 @@ export function ClinicalMatrixPanel({ matrix }: { matrix: ClinicalMatrixView }) 
             doneLabel="Esami richiesti"
             missingLabel="Esami indicati non richiesti"
           />
-        ) : null}
-        {tab === "therapy" ? (
+        </MatrixTab>
+        <MatrixTab id="therapy" active={tab === "therapy"}>
           <MatrixList
             done={(matrix.therapies?.prescribed ?? []).map(
               (rx) =>
@@ -158,8 +158,8 @@ export function ClinicalMatrixPanel({ matrix }: { matrix: ClinicalMatrixView }) 
             doneLabel="Farmaci prescritti"
             missingLabel="Farmaci indicati omessi"
           />
-        ) : null}
-        {tab === "stress" ? (
+        </MatrixTab>
+        <MatrixTab id="stress" active={tab === "stress"}>
           <div className="space-y-2">
             <p>
               Iniziale {matrix.stressSummary?.initialStress ?? "n.d."} · finale{" "}
@@ -169,8 +169,11 @@ export function ClinicalMatrixPanel({ matrix }: { matrix: ClinicalMatrixView }) 
               {matrix.stressSummary?.empathyImpact || "Impatto sul voto di empatia non disponibile."}
             </p>
             <ul className="space-y-1">
-              {(matrix.stressSummary?.timeline ?? []).slice(-8).map((event, index) => (
-                <li key={`${event.atMinute ?? index}-${index}`}>
+              {(matrix.stressSummary?.timeline ?? []).map((event, index, all) => (
+                <li
+                  key={`${event.atMinute ?? index}-${index}`}
+                  className={cn(index < all.length - 8 && "hidden print:list-item")}
+                >
                   min {event.atMinute ?? "—"} · stress {event.stress}
                   {event.delta ? ` (${event.delta > 0 ? "+" : ""}${event.delta})` : ""}
                   {event.reason ? ` · ${event.reason}` : ""}
@@ -178,8 +181,31 @@ export function ClinicalMatrixPanel({ matrix }: { matrix: ClinicalMatrixView }) 
               ))}
             </ul>
           </div>
-        ) : null}
+        </MatrixTab>
       </div>
+    </div>
+  );
+}
+
+/** Ogni scheda resta nel DOM: a schermo si vede quella scelta, in stampa si vedono tutte. */
+function MatrixTab({
+  id,
+  active,
+  available = true,
+  children,
+}: {
+  id: (typeof TABS)[number]["id"];
+  active: boolean;
+  available?: boolean;
+  children: ReactNode;
+}) {
+  if (!available) return null;
+  return (
+    <div data-matrix-tab={id} className={cn("print:mb-5", !active && "hidden print:block")}>
+      <h4 className="print-heading mb-2 hidden text-[13px] font-semibold text-[var(--aequan-brand-primary)] print:block">
+        {TABS.find((item) => item.id === id)?.label}
+      </h4>
+      {children}
     </div>
   );
 }

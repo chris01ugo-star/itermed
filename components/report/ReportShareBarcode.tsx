@@ -63,7 +63,7 @@ export function ReportShareBarcode({ accession, shareUrl }: ReportShareBarcodePr
       <p className="font-mono text-[10px] font-semibold tracking-[0.18em] text-[var(--aequan-brand-primary)]">
         {accession}
       </p>
-      <div className="flex items-center gap-1.5">
+      <div className="no-print flex items-center gap-1.5">
         <a
           href={whatsappHref}
           target="_blank"

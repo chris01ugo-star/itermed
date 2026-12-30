@@ -337,7 +337,10 @@ describe("CAR-F01 live session", () => {
       assert.match(economyNote, new RegExp(`${Math.round(waste)} € per esami non necessari`));
       assert.match(economyNote, /€/);
     }
-    assert.doesNotMatch(runs.complete.text, /compatibile con una possibile sindrome coronarica acuta/);
+    // Il calcolo passo per passo è nel DOM per la stampa: qui contano i commenti sempre visibili.
+    const visible = runs.complete.html.replace(/<tr data-waterfall=[\s\S]*?<\/tr>/g, " ");
+    assert.notEqual(visible, runs.complete.html);
+    assert.doesNotMatch(visible, /compatibile con una possibile sindrome coronarica acuta/);
   });
 
   it("never cuts a sentence in the middle", () => {

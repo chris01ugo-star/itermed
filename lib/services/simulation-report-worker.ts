@@ -92,6 +92,9 @@ import {
   fetchSessionMilestones,
   parseHelpTelemetryFromMilestones,
 } from "@/lib/simulator/milestone-tracker";
+import { loadSessionRecap } from "@/lib/services/session-recap-service";
+import { generatedReportsFrom } from "@/lib/simulator/session-exam-overrides";
+import type { SessionRecap } from "@/lib/simulator/session-recap";
 import { asStringArray } from "@/lib/simulator/session-id";
 import { parseChatHistory } from "@/lib/simulator/persist-chat-turn";
 import { parseGoldStandardPath } from "@/lib/cases/simulation-time";
@@ -955,6 +958,30 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
       log.error("Diagnosis verification failed after retries", failure);
     }
 
+    // Solo racconto della sessione: gli audit e il voto non lo ricevono.
+    let recap: SessionRecap | null = null;
+    if (input.liveSessionId) {
+      try {
+        const source = await loadSessionRecap(input.liveSessionId, {
+          closedAt: completedAt,
+          exams: (Array.isArray(input.exams) ? input.exams : []).map((exam) => ({
+            id: exam.id,
+            name: exam.name,
+            costEuro: exam.cost,
+          })),
+          physicalExams,
+          finalDiagnosis: diagnosisVerdict
+            ? { text: diagnosisVerdict.diagnosisText, level: diagnosisVerdict.level }
+            : null,
+        });
+        recap = source?.recap ?? null;
+      } catch (error) {
+        log.warn("Recap unavailable: report continues without the timeline", {
+          error: error instanceof Error ? error.message : String(error),
+        });
+      }
+    }
+
     const writtenReport = writtenReportForEvaluation(input.normalizedReportText);
     if (writtenReport.invalid) {
       log.info("Report validity gate", {
@@ -1562,6 +1589,8 @@ export async function processSimulationReportJob(input: SimulationReportJobInput
         diagnosisVerdict,
         consent,
         unverifiedClaims: graded.unverifiedClaims,
+        recap,
+        examReports: generatedReportsFrom(sessionExamOverrides),
         legalAudit: legalForPersist,
         economicAudit: economicForPersist,
         clinicalAudit: clinicalForPersist,

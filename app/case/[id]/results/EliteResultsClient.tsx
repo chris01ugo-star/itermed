@@ -1,6 +1,6 @@
 "use client";
 
-import { Fragment, useEffect, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useState } from "react";
 import {
   Activity,
   AlertTriangle,
@@ -40,6 +40,9 @@ import {
 import type { KillerSwitchTrace } from "@/lib/services/simulation-report-data";
 import type { TherapyEvaluation } from "@/lib/services/evaluation-medications";
 import { ReportShareBarcode } from "@/components/report/ReportShareBarcode";
+import { PrintDisclosure } from "@/components/report/PrintDisclosure";
+import { ReportAnnexSections, SessionTimesStrip } from "@/components/report/ReportAnnexSections";
+import type { ReportAnnexes } from "@/lib/reports/report-annexes";
 import { LegalAuditSection } from "@/components/report/LegalAuditSection";
 import {
   ClinicalMatrixPanel,
@@ -122,6 +125,8 @@ type EliteResultsClientProps = {
   /** Versione del motore che ha prodotto il report. */
   engineVersion?: string | null;
   diagnosisVerdict?: { level: DiagnosisLevel | null; entered?: string; rationale?: string } | null;
+  /** Documenti della sessione. Solo per il proprietario: il link pubblico non li riceve. */
+  annexes?: ReportAnnexes | null;
 };
 
 const DIAGNOSIS_LABEL: Record<DiagnosisLevel, string> = {
@@ -446,7 +451,7 @@ function TherapyFeedback({ therapy }: { therapy: TherapyEvaluation }) {
     therapy.inappropriate.length +
     therapy.contraindicated.length;
   return (
-    <Accordion title="Appropriatezza terapeutica" count={issues} defaultOpen>
+    <PrintDisclosure title="Appropriatezza terapeutica" count={issues} defaultOpen>
       <p className="text-sm leading-relaxed text-[var(--aequan-text-secondary)]">{therapy.summary}</p>
       <p className="mt-2 text-[11px] leading-relaxed text-[var(--aequan-text-secondary)]">{therapy.formula}</p>
       {wrongDosage.length > 0 ? (
@@ -492,42 +497,7 @@ function TherapyFeedback({ therapy }: { therapy: TherapyEvaluation }) {
           empty="Nessuna controindicazione violata."
         />
       </div>
-    </Accordion>
-  );
-}
-
-function Accordion({
-  title,
-  count,
-  children,
-  defaultOpen = true,
-}: {
-  title: string;
-  count?: number;
-  children: ReactNode;
-  defaultOpen?: boolean;
-}) {
-  const [isOpen, setIsOpen] = useState(defaultOpen);
-
-  return (
-    <details
-      open={isOpen}
-      onToggle={(event) => setIsOpen(event.currentTarget.open)}
-      className="group bg-[var(--aequan-panel-bg)]"
-    >
-      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 px-5 py-3.5 marker:content-none [&::-webkit-details-marker]:hidden sm:px-7">
-        <span className="flex items-center gap-2.5">
-          <span className="text-[13px] font-semibold text-[var(--aequan-brand-primary)]">{title}</span>
-          {typeof count === "number" ? (
-            <span className="border border-[var(--aequan-border)] bg-[var(--aequan-ui-bg)] px-1.5 py-0.5 text-[10px] font-bold tabular-nums text-[var(--aequan-brand-primary)]">
-              {count}
-            </span>
-          ) : null}
-        </span>
-        <ChevronDown className="h-4 w-4 shrink-0 text-[var(--aequan-text-secondary)] transition duration-200 group-open:rotate-180" />
-      </summary>
-      <div className="border-t border-[var(--aequan-border)] px-5 py-4 sm:px-7">{children}</div>
-    </details>
+    </PrintDisclosure>
   );
 }
 
@@ -601,6 +571,7 @@ export function EliteResultsClient({
   diagnosisVerdict = null,
   empathyCoaching = null,
   engineVersion = null,
+  annexes = null,
 }: EliteResultsClientProps) {
   const [openPillar, setOpenPillar] = useState<string | null>(null);
   const legalDto = coerceLegalReportDto(legalReport);
@@ -704,9 +675,13 @@ export function EliteResultsClient({
           html, body { background: #fff !important; color: #1e293b !important; }
           .no-print { display: none !important; }
           #aequan-results-print { max-width: none !important; }
-          #aequan-results-print article,
-          #aequan-results-print section,
-          #aequan-results-print li { break-inside: avoid; page-break-inside: avoid; }
+          * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+          #aequan-results-print article { overflow: visible !important; box-shadow: none !important; }
+          #aequan-results-print li,
+          #aequan-results-print tr { break-inside: avoid; page-break-inside: avoid; }
+          #aequan-results-print h2,
+          #aequan-results-print h3,
+          #aequan-results-print .print-heading { break-after: avoid; page-break-after: avoid; }
           #aequan-results-print .print-header { display: block !important; }
         }
         .print-header { display: none; }
@@ -770,6 +745,8 @@ export function EliteResultsClient({
             </div>
           </dl>
         </header>
+
+        {annexes ? <SessionTimesStrip annexes={annexes} /> : null}
 
         <section className="border-b border-[var(--aequan-border)] px-5 py-6 sm:px-7">
           <p className="text-center text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--aequan-text-secondary)]">
@@ -1095,8 +1072,11 @@ export function EliteResultsClient({
                         </span>
                       </td>
                     </tr>
-                    {opened ? (
-                      <tr className="bg-[var(--aequan-panel-bg)]">
+                    {steps.length > 0 ? (
+                      <tr
+                        data-waterfall={pillar.key}
+                        className={cn("bg-[var(--aequan-panel-bg)]", !opened && "hidden print:table-row")}
+                      >
                         <td colSpan={5} className="border-t border-[var(--aequan-border)] px-4 py-3">
                           <WaterfallSteps steps={steps} />
                         </td>
@@ -1225,6 +1205,8 @@ export function EliteResultsClient({
           )}
         </section>
 
+        {annexes ? <ReportAnnexSections annexes={annexes} /> : null}
+
         <section>
           <div className="border-b border-[var(--aequan-border)] bg-[var(--aequan-ui-bg)] px-5 py-3 sm:px-7">
             <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[var(--aequan-text-secondary)]">
@@ -1259,7 +1241,7 @@ export function EliteResultsClient({
               <TherapyFeedback therapy={scoreBreakdown.clinical.therapy} />
             ) : null}
             {clinicalDeltaTable.length > 0 ? (
-              <Accordion title="Confronto Gold Standard" count={clinicalDeltaTable.length} defaultOpen>
+              <PrintDisclosure title="Confronto Gold Standard" count={clinicalDeltaTable.length} defaultOpen>
                 <ul className="space-y-2.5">
                   {clinicalDeltaTable.map((row, idx) => {
                     const meta = statusMeta(row.status);
@@ -1286,13 +1268,13 @@ export function EliteResultsClient({
                     );
                   })}
                 </ul>
-              </Accordion>
+              </PrintDisclosure>
             ) : null}
 
             {economicAnalysis &&
             (economicAnalysis.unnecessaryExpenses.length > 0 ||
               economicAnalysis.missedRequiredExams.length > 0) ? (
-              <Accordion
+              <PrintDisclosure
                 title="Spese e omissioni"
                 count={
                   economicAnalysis.unnecessaryExpenses.length +
@@ -1350,11 +1332,11 @@ export function EliteResultsClient({
                     )}
                   </div>
                 </div>
-              </Accordion>
+              </PrintDisclosure>
             ) : null}
 
             {debrief.length > 0 || coachingFeedback || clinicalNarrative || economicNarrative ? (
-              <Accordion title="Coaching clinico" defaultOpen>
+              <PrintDisclosure title="Coaching clinico" defaultOpen>
                 {debrief.length > 0 ? (
                   <div className="space-y-3">
                     {debrief.map((item) => (
@@ -1402,11 +1384,11 @@ export function EliteResultsClient({
                   })}
                 </dl>
                 )}
-              </Accordion>
+              </PrintDisclosure>
             ) : null}
 
             {strengths.length > 0 || weaknesses.length > 0 ? (
-              <Accordion
+              <PrintDisclosure
                 title="Forze e miglioramenti"
                 count={strengths.length + weaknesses.length}
                 defaultOpen
@@ -1445,11 +1427,11 @@ export function EliteResultsClient({
                     )}
                   </div>
                 </div>
-              </Accordion>
+              </PrintDisclosure>
             ) : null}
 
             {caseSolution ? (
-              <Accordion title="Soluzione del Caso & Gestione Esperta di Riferimento" defaultOpen>
+              <PrintDisclosure title="Soluzione del Caso & Gestione Esperta di Riferimento" defaultOpen>
                 <div className="space-y-3 text-sm leading-relaxed text-[var(--aequan-text-primary)]">
                   <div>
                     <p className="text-[11px] font-bold uppercase tracking-wide text-[var(--aequan-brand-primary)]">
@@ -1503,22 +1485,22 @@ export function EliteResultsClient({
                     </div>
                   ) : null}
                 </div>
-              </Accordion>
+              </PrintDisclosure>
             ) : correctSolution ? (
-              <Accordion title="Gestione esperta di riferimento" defaultOpen>
+              <PrintDisclosure title="Gestione esperta di riferimento" defaultOpen>
                 <p className="text-sm leading-relaxed text-[var(--aequan-text-primary)]">
                   <SafeLlmText as="span" className="whitespace-pre-line">
                     {correctSolution}
                   </SafeLlmText>
                 </p>
-              </Accordion>
+              </PrintDisclosure>
             ) : null}
 
             <div>
               <div className="border-b border-[var(--aequan-border)] px-5 py-3.5 sm:px-7">
                 <h2 className="text-[13px] font-semibold text-[var(--aequan-brand-primary)]">Radar competenze</h2>
               </div>
-              <div className="h-72 w-full bg-[var(--aequan-border-subtle)] p-3 sm:p-4">
+              <div className="h-72 w-full break-inside-avoid bg-[var(--aequan-border-subtle)] p-3 sm:p-4">
                 <ResultsRadarClient data={resolvedRadarData} />
               </div>
             </div>

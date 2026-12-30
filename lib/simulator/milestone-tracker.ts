@@ -6,6 +6,7 @@ import {
 } from "@/lib/simulator/exam-canonical-registry";
 
 import { EMERGENCY_MILESTONE_SOURCE, emergencyMilestoneKey } from "@/lib/simulator/emergency-commands";
+import { RECAP_SOURCE } from "@/lib/simulator/session-recap";
 
 export type MilestoneCategory = "clinical" | "legal" | "economic" | "empathy" | "exam";
 
@@ -255,7 +256,12 @@ export async function fetchSessionMilestones(
   sessionId: string,
 ): Promise<SessionMilestoneSnapshot[]> {
   return prisma.simulationMilestone.findMany({
-    where: { sessionId, milestoneKey: { not: DIAGNOSIS_VERDICT_MILESTONE_KEY } },
+    where: {
+      sessionId,
+      milestoneKey: { not: DIAGNOSIS_VERDICT_MILESTONE_KEY },
+      // Il registro del Recap racconta la sessione: non è una prova per il voto.
+      source: { not: RECAP_SOURCE },
+    },
     orderBy: { detectedAt: "asc" },
     select: {
       milestoneKey: true,

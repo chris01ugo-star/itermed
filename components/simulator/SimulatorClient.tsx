@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useChat } from "ai/react";
 import {
+  ListChecks,
   Activity,
   AlertTriangle,
   ArrowLeft,
@@ -66,6 +67,16 @@ import { Spinner } from "@/components/ui/Spinner";
 import { usePendingNav } from "@/components/ui/PendingNav";
 import { VitalSignsBoard } from "./VitalSignsBoard";
 import { ExamReportRecap } from "./ExamReportRecap";
+import { SessionNotesPanel, type SavedSessionNote } from "./SessionNotesPanel";
+import { SessionRecapDialog } from "./SessionRecapDialog";
+import { RecapOutbox, type RecapClientEvent } from "@/lib/simulator/recap-outbox";
+import {
+  RECAP_SOURCE,
+  bedsideKind,
+  buildSessionRecap,
+  readStoredRecap,
+  type RecapMilestoneRow,
+} from "@/lib/simulator/session-recap";
 import { DiagnosticCategoryPanel } from "./DiagnosticCategoryPanel";
 import {
   StructuredExamReport,
@@ -449,6 +460,12 @@ export function SimulatorClient({
     if (activeTab === "exam") setActiveTab("labs");
   }, [isLaboratoryCase, activeTab]);
   const [sessionNotes, setSessionNotes] = useState("");
+  const sessionNotesRef = useRef("");
+  const [savedNotes, setSavedNotes] = useState<SavedSessionNote[]>([]);
+  const savedNotesLoadedRef = useRef(false);
+  const [isRecapOpen, setIsRecapOpen] = useState(false);
+  /** Copia locale degli eventi del Recap: serve solo se il server non risponde. */
+  const localRecapRef = useRef<RecapMilestoneRow[]>([]);
   const [selectedExamIds, setSelectedExamIds] = useState<string[]>([]);
   const selectedExamIdsRef = useRef<string[]>([]);
   const [examReports, setExamReports] = useState<
@@ -1032,6 +1049,92 @@ export function SimulatorClient({
     return startPromise;
   }, [commitLiveSessionId, initialCaseData.id]);
 
+  const recapSendRef = useRef<ConstructorParameters<typeof RecapOutbox>[0]>(async () => false);
+  useEffect(() => {
+    recapSendRef.current = async (events) => {
+      if (!persistReports) return false;
+      const sid = effectiveSessionIdRef.current ?? (await ensureSessionId());
+      if (!sid) return false;
+      const res = await fetch("/api/session/recap", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sessionId: sid, caseId: initialCaseData.id, events }),
+      });
+      return res.ok;
+    };
+  }, [ensureSessionId, initialCaseData.id, persistReports]);
+  const [recapOutbox] = useState(() => new RecapOutbox((events) => recapSendRef.current(events)));
+
+  const logRecapEvent = useCallback(
+    (event: Omit<RecapClientEvent, "id">): string => {
+      const id = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
+      localRecapRef.current.push({
+        milestoneKey: id,
+        label: event.title,
+        category: event.kind,
+        source: RECAP_SOURCE,
+        evidence: JSON.stringify({ ref: event.ref, text: event.text }),
+        detectedAt: new Date().toISOString(),
+      });
+      recapOutbox.add({ ...event, id });
+      return id;
+    },
+    [recapOutbox],
+  );
+
+  const updateSessionNotes = useCallback((value: string) => {
+    sessionNotesRef.current = value;
+    setSessionNotes(value);
+  }, []);
+
+  const saveSessionNote = useCallback(() => {
+    const text = sessionNotesRef.current.trim();
+    if (!text) return;
+    const id = logRecapEvent({ kind: "nota", title: "Nota", text });
+    setSavedNotes((prev) => [{ id, text }, ...prev]);
+    updateSessionNotes("");
+  }, [logRecapEvent, updateSessionNotes]);
+
+  /** Prima di chiudere: la nota lasciata a metà e gli eventi in coda. Al massimo 4 secondi. */
+  const settleRecap = useCallback(async () => {
+    saveSessionNote();
+    await Promise.race([
+      recapOutbox.flush(),
+      new Promise<void>((resolve) => window.setTimeout(resolve, 4000)),
+    ]);
+  }, [recapOutbox, saveSessionNote]);
+
+  const fetchRecap = useCallback(async () => {
+    const sid = effectiveSessionIdRef.current;
+    if (!persistReports || !sid) return null;
+    try {
+      const res = await fetch(
+        `/api/session/recap?sessionId=${encodeURIComponent(sid)}&caseId=${encodeURIComponent(initialCaseData.id)}`,
+      );
+      const data = (await res.json().catch(() => null)) as { recap?: unknown } | null;
+      return res.ok ? readStoredRecap(data?.recap) : null;
+    } catch {
+      return null;
+    }
+  }, [initialCaseData.id, persistReports]);
+
+  // Dopo un ricaricamento le note già salvate tornano nella scheda.
+  useEffect(() => {
+    if (activeTab !== "notes" || savedNotesLoadedRef.current) return;
+    savedNotesLoadedRef.current = true;
+    void fetchRecap().then((recap) => {
+      const stored = (recap?.events ?? [])
+        .filter((event) => event.kind === "nota")
+        .map((event) => ({ id: event.id.replace(/^recap:nota:/, ""), text: event.title }))
+        .reverse();
+      if (stored.length === 0) return;
+      setSavedNotes((prev) => {
+        const known = new Set(prev.map((note) => note.id));
+        return [...prev, ...stored.filter((note) => !known.has(note.id))];
+      });
+    });
+  }, [activeTab, fetchRecap]);
+
   const startNewSessionForCurrentCase = useCallback(async () => {
     resetLiveSessionForCase(initialCaseData.id);
     effectiveSessionIdRef.current = undefined;
@@ -1383,6 +1486,7 @@ export function SimulatorClient({
     skipShortReleaseRef.current = true;
     setDismissLoading(true);
     try {
+      await settleRecap();
       const liveId =
         sanitizeLiveSessionId(effectiveSessionIdRef.current) ??
         (await ensureSessionId()) ??
@@ -1629,6 +1733,45 @@ export function SimulatorClient({
     [initialCaseData.difficulty, initialCaseData.baselineExamFindings],
   );
 
+  const loadRecap = useCallback(async () => {
+    await Promise.race([
+      recapOutbox.flush(),
+      new Promise<void>((resolve) => window.setTimeout(resolve, 2500)),
+    ]);
+    const stored = await fetchRecap();
+    if (stored) {
+      const costs = new Map(selectedExams.map((exam) => [exam.id, exam.cost]));
+      return {
+        partial: false,
+        recap: {
+          ...stored,
+          events: stored.events.map((event) =>
+            event.kind === "esame" && event.ref && costs.has(event.ref)
+              ? { ...event, costEuro: costs.get(event.ref) }
+              : event,
+          ),
+        },
+      };
+    }
+    return {
+      partial: true,
+      recap: buildSessionRecap({
+        chat: messages.map((message) => ({ role: message.role, content: getChatMessageText(message) })),
+        milestones: localRecapRef.current,
+        requestedExamIds: selectedExams.map((exam) => exam.id),
+        exams: selectedExams.map((exam) => ({ id: exam.id, name: exam.name, costEuro: exam.cost })),
+        examReports: Object.fromEntries(
+          Object.entries(examReportsRef.current).map(([id, state]) => [
+            id,
+            state?.status === "ready" ? state.report : undefined,
+          ]),
+        ),
+        prescriptions: prescribedMedications,
+        consentSigned: consentRequested,
+      }),
+    };
+  }, [consentRequested, fetchRecap, messages, prescribedMedications, recapOutbox, selectedExams]);
+
   const reportGenerationAbortRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
@@ -1657,6 +1800,7 @@ export function SimulatorClient({
         );
       }
       commitLiveSessionId(liveSessionId);
+      await settleRecap();
       const diagnosisForEval =
         extractFinalDiagnosisFromReport(reportSections).trim() || finalDiagnosis.trim();
       const composedReport = composeClinicalReport(reportSections);
@@ -1804,6 +1948,7 @@ export function SimulatorClient({
     messages,
     reportSections,
     selectedExams,
+    settleRecap,
     begin,
   ]);
 
@@ -1829,6 +1974,12 @@ export function SimulatorClient({
   }) => {
     if (isPaused) return;
     if (payload.id === "blood-pressure") setBpMeasured(true);
+    logRecapEvent({
+      kind: bedsideKind(payload.id),
+      ref: payload.id,
+      title: clipText(payload.label, 240),
+      text: clipText(payload.result.finding, 1500),
+    });
     setExtraExecutedActionIds((prev) => {
       if (prev.includes(payload.id)) return prev;
       const next = [...prev, payload.id];
@@ -2440,6 +2591,17 @@ export function SimulatorClient({
             </div>
 
             <div className="flex flex-wrap items-center gap-1 lg:justify-self-end">
+              {isLab ? null : (
+                <button
+                  type="button"
+                  onClick={() => setIsRecapOpen(true)}
+                  aria-haspopup="dialog"
+                  className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-1.5 text-[13px] font-medium text-slate-600 transition hover:bg-slate-50 hover:text-slate-800"
+                >
+                  <ListChecks className="h-3.5 w-3.5" strokeWidth={1.75} />
+                  Recap
+                </button>
+              )}
               <button
                 type="button"
                 onClick={toggleSimulatorTutorial}
@@ -3221,13 +3383,12 @@ export function SimulatorClient({
                           />
                         </TabsContent>
                         <TabsContent value="notes" currentValue={activeTab} className="mt-0">
-                          <Textarea
-                            rows={6}
+                          <SessionNotesPanel
                             value={sessionNotes}
+                            onChange={updateSessionNotes}
+                            onSave={saveSessionNote}
+                            notes={savedNotes}
                             disabled={isPaused}
-                            onChange={(e) => setSessionNotes(e.target.value)}
-                            placeholder="Appunti personali sulla sessione (non salvati nel referto)…"
-                            className="rounded-xl border-slate-200 text-sm shadow-none focus:border-[#345884] focus:ring-2 focus:ring-[#345884]/20 disabled:cursor-not-allowed disabled:opacity-60"
                           />
                         </TabsContent>
                       </Tabs>
@@ -4116,6 +4277,8 @@ export function SimulatorClient({
             : undefined
         }
       />
+
+      <SessionRecapDialog open={isRecapOpen} onClose={() => setIsRecapOpen(false)} load={loadRecap} />
 
       <Dialog open={isHelpOpen}>
         <DialogContent className="max-w-lg overflow-hidden bg-white p-0">
