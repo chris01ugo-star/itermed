@@ -14,17 +14,20 @@ export function PrintDisclosure({
   hint,
   children,
   defaultOpen = true,
+  id,
 }: {
   title: string;
   count?: number;
   hint?: string;
   children: ReactNode;
   defaultOpen?: boolean;
+  /** Ancora per l'indice delle sezioni. */
+  id?: string;
 }) {
   const [open, setOpen] = useState(defaultOpen);
   const panelId = useId();
   return (
-    <div className="bg-[var(--aequan-panel-bg)]">
+    <div id={id} className="scroll-mt-4 bg-[var(--aequan-panel-bg)]">
       <button
         type="button"
         aria-expanded={open}

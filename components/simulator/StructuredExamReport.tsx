@@ -12,6 +12,11 @@ export type ExamReportUiState =
   | { status: "ready"; report: ClinicalExamReport }
   | { status: "fallback"; text: string };
 
+/** Referto arrivato, anche solo come testo. */
+export function isExamReported(state: ExamReportUiState | undefined): boolean {
+  return Boolean(state && state.status !== "loading");
+}
+
 const FLAG_LABEL: Record<ExamReportFlag, string> = {
   H: "H",
   L: "L",
@@ -31,13 +36,13 @@ function ParameterTable({ report }: { report: ClinicalExamReport }) {
   if (rows.length === 0) return null;
   return (
     <div className="mt-2 overflow-x-auto">
-      <table className="w-full min-w-[28rem] border-collapse text-left text-[11px]">
+      <table className="w-full min-w-[21rem] border-collapse text-left text-xs">
         <thead>
-          <tr className="border-b border-slate-200 text-[10px] uppercase tracking-wide text-slate-400">
-            <th className="py-1.5 pr-2 font-medium">Parametro</th>
-            <th className="py-1.5 pr-2 font-medium">Risultato</th>
-            <th className="py-1.5 pr-2 font-medium">Unità</th>
-            <th className="py-1.5 pr-2 font-medium">Range</th>
+          <tr className="border-b border-slate-200 text-[10px] uppercase tracking-wide text-slate-500">
+            <th className="py-1.5 pr-3 font-medium">Parametro</th>
+            <th className="py-1.5 pr-3 font-medium">Risultato</th>
+            <th className="py-1.5 pr-3 font-medium">Unità</th>
+            <th className="py-1.5 pr-3 font-medium">Range</th>
             <th className="py-1.5 font-medium">Stato</th>
           </tr>
         </thead>
@@ -52,11 +57,11 @@ function ParameterTable({ report }: { report: ClinicalExamReport }) {
                 row.flag === "L" && "bg-sky-50/50",
               )}
             >
-              <td className="py-1.5 pr-2 font-medium text-slate-800">{row.name}</td>
-              <td className="py-1.5 pr-2 tabular-nums text-slate-900">{row.value}</td>
-              <td className="py-1.5 pr-2 text-slate-500">{row.unit || "—"}</td>
-              <td className="py-1.5 pr-2 text-slate-500">{row.referenceRange || "—"}</td>
-              <td className="py-1.5">
+              <td className="py-2 pr-3 font-medium text-slate-800">{row.name}</td>
+              <td className={cn("py-2 pr-3 tabular-nums text-slate-900", row.flag !== "N" && "font-semibold")}>{row.value}</td>
+              <td className="py-2 pr-3 text-slate-500">{row.unit || "—"}</td>
+              <td className="py-2 pr-3 text-slate-500">{row.referenceRange || "—"}</td>
+              <td className="py-2">
                 <span
                   className={cn(
                     "inline-flex rounded px-1.5 py-0.5 text-[10px] font-semibold tabular-nums",
@@ -78,13 +83,13 @@ function SectionList({ report }: { report: ClinicalExamReport }) {
   const sections = report.sections ?? [];
   if (sections.length === 0) return null;
   return (
-    <div className="mt-2 space-y-2.5">
+    <div className="mt-3 space-y-3">
       {sections.map((section) => (
         <div key={section.heading}>
           <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">
             {section.heading}
           </p>
-          <p className="mt-0.5 whitespace-pre-line text-xs leading-relaxed text-slate-700">
+          <p className="mt-0.5 whitespace-pre-line text-[13px] leading-relaxed text-slate-700">
             {section.content}
           </p>
         </div>
@@ -110,19 +115,19 @@ function ReportBody({ report }: { report: ClinicalExamReport }) {
         </span>
       </div>
       {report.summary ? (
-        <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-slate-700">
+        <p className="mt-1.5 whitespace-pre-line text-[13px] leading-relaxed text-slate-700">
           {report.summary}
         </p>
       ) : null}
       {tabular && hasParameters ? <ParameterTable report={report} /> : null}
       {!tabular && hasSections ? <SectionList report={report} /> : null}
       {tabular && !hasParameters && report.formattedText ? (
-        <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-slate-700">
+        <p className="mt-1.5 whitespace-pre-line text-[13px] leading-relaxed text-slate-700">
           {report.formattedText}
         </p>
       ) : null}
       {!tabular && !hasSections && report.formattedText && report.formattedText !== report.summary ? (
-        <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-slate-700">
+        <p className="mt-1.5 whitespace-pre-line text-[13px] leading-relaxed text-slate-700">
           {report.formattedText}
         </p>
       ) : null}

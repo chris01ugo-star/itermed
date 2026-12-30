@@ -5,6 +5,7 @@ import { cn } from "@/app/utils/cn";
 import { PrintDisclosure } from "@/components/report/PrintDisclosure";
 import { RecapTimeline } from "@/components/recap/RecapTimeline";
 import { StructuredExamReport } from "@/components/simulator/StructuredExamReport";
+import type { RecapKind } from "@/lib/simulator/session-recap";
 import type { ReportAnnexes } from "@/lib/reports/report-annexes";
 import type { ConsentStatus } from "@/lib/services/informed-consent-policy";
 import type { RelationalAuditResult } from "@/lib/services/relational-audit-service";
@@ -152,17 +153,60 @@ export function SessionTimesStrip({ annexes }: { annexes: ReportAnnexes }) {
   );
 }
 
+/** Quante azioni sono state registrate. Assente nei report senza Recap. */
+function SessionCounters({ annexes }: { annexes: ReportAnnexes }) {
+  const count = (kind: RecapKind) => annexes.recap.events.filter((event) => event.kind === kind).length;
+  const counters = [
+    { label: "Esami", value: Math.max(annexes.exams.length, count("esame")) },
+    { label: "Farmaci", value: count("farmaco") },
+    { label: "Procedure", value: count("procedura") },
+    { label: "Manovre", value: count("manovra") + count("pressione") },
+  ];
+  if (annexes.recap.events.length === 0) return null;
+  return (
+    <dl className="grid grid-cols-4 gap-x-4 border-b border-[var(--aequan-border)] px-5 py-3 sm:px-7">
+      {counters.map((counter) => (
+        <Field key={counter.label} label={counter.label}>
+          {counter.value}
+        </Field>
+      ))}
+    </dl>
+  );
+}
+
 /** Documenti della sessione: ragionamento, consenso, relazione, referti, Recap e trascrizione. */
 export function ReportAnnexSections({ annexes }: { annexes: ReportAnnexes }) {
   const { writtenReport, consent, relational, exams, recap, transcript } = annexes;
+  const index = [
+    { id: "sessione-ragionamento", label: "Ragionamento", show: writtenReport.length > 0 },
+    { id: "sessione-consenso", label: "Consenso", show: Boolean(consent) },
+    { id: "sessione-relazione", label: "Relazione", show: Boolean(relational) },
+    { id: "sessione-referti", label: "Referti", show: exams.length > 0 },
+    { id: "sessione-recap", label: "Recap", show: recap.events.length > 0 },
+    { id: "sessione-chat", label: "Chat", show: transcript.length > 0 },
+  ].filter((item) => item.show);
   return (
     <section aria-label="Documenti della sessione">
       <div className="print-heading border-b border-[var(--aequan-border)] bg-[var(--aequan-ui-bg)] px-5 py-3 sm:px-7">
         <h2 className="text-sm font-semibold text-[var(--aequan-brand-primary)]">Documenti della sessione</h2>
+        {index.length > 1 ? (
+          <nav aria-label="Vai alla sezione" className="no-print mt-2 flex flex-wrap gap-1.5">
+            {index.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                className="border border-[var(--aequan-border)] bg-[var(--aequan-panel-bg)] px-2.5 py-1.5 text-xs font-medium text-[var(--aequan-brand-primary)] transition hover:border-[var(--aequan-brand-primary)]"
+              >
+                {item.label}
+              </a>
+            ))}
+          </nav>
+        ) : null}
       </div>
+      <SessionCounters annexes={annexes} />
       <div className="divide-y divide-[var(--aequan-border)] border-b border-[var(--aequan-border)]">
         {writtenReport.length > 0 ? (
-          <PrintDisclosure title="Ragionamento clinico e referto dello studente">
+          <PrintDisclosure id="sessione-ragionamento" title="Ragionamento clinico e referto dello studente">
             <div className="space-y-4">
               {writtenReport.map((section) => (
                 <div key={section.title}>
@@ -177,7 +221,7 @@ export function ReportAnnexSections({ annexes }: { annexes: ReportAnnexes }) {
         ) : null}
 
         {consent ? (
-          <PrintDisclosure title="Consenso informato">
+          <PrintDisclosure id="sessione-consenso" title="Consenso informato">
             <p className={cn("text-sm font-semibold", CONSENT_LABEL[consent.status].tone)}>
               {CONSENT_LABEL[consent.status].label}
             </p>
@@ -191,16 +235,16 @@ export function ReportAnnexSections({ annexes }: { annexes: ReportAnnexes }) {
         ) : null}
 
         {relational ? (
-          <PrintDisclosure title="Audit relazionale">
+          <PrintDisclosure id="sessione-relazione" title="Audit relazionale">
             <RelationalAudit audit={relational} />
           </PrintDisclosure>
         ) : null}
 
         {exams.length > 0 ? (
-          <PrintDisclosure title="Esami e referti completi" count={exams.length}>
-            <ul className="space-y-4">
+          <PrintDisclosure id="sessione-referti" title="Esami e referti completi" count={exams.length}>
+            <ul className="space-y-3">
               {exams.map((exam) => (
-                <li key={exam.id}>
+                <li key={exam.id} className="border border-[var(--aequan-border)] px-4 py-3">
                   <SubTitle>{exam.name}</SubTitle>
                   <div className="mt-1">
                     {exam.report || exam.fallback ? (
@@ -224,13 +268,14 @@ export function ReportAnnexSections({ annexes }: { annexes: ReportAnnexes }) {
         ) : null}
 
         {recap.events.length > 0 ? (
-          <PrintDisclosure title="Recap cronologico" count={recap.events.length}>
+          <PrintDisclosure id="sessione-recap" title="Recap cronologico" count={recap.events.length}>
             <RecapTimeline recap={recap} />
           </PrintDisclosure>
         ) : null}
 
         {transcript.length > 0 ? (
           <PrintDisclosure
+            id="sessione-chat"
             title="Trascrizione della chat"
             count={transcript.length}
             hint="Apri per leggere il dialogo"

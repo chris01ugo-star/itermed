@@ -8,15 +8,14 @@ import { requestBedsideFinding, type BedsideContext, type BedsideResult } from "
 
 export type BedsidePanelProps = BedsideContext & {
   /** Reperti già registrati nella sessione, condivisi con l'esame obiettivo. */
-  performed: Record<string, { finding: string } | undefined>;
+  performed: Record<string, { finding: string; count?: number } | undefined>;
   onResult: (payload: { id: string; label: string; result: BedsideResult }) => void;
   disabled?: boolean;
 };
 
-/** Esegue un comando al letto e ne tiene il conto. Condiviso da "Emergenza" e "Procedure e attivazioni". */
+/** Esegue un comando al letto; il conto sta nella sessione. Condiviso da "Emergenza" e "Procedure e attivazioni". */
 export function useBedsideCommands({ onResult, disabled = false, ...context }: Omit<BedsidePanelProps, "performed">) {
   const [busyId, setBusyId] = useState<string | null>(null);
-  const [counts, setCounts] = useState<Record<string, number>>({});
   const [error, setError] = useState("");
 
   const run = async (command: EmergencyCommand) => {
@@ -25,7 +24,6 @@ export function useBedsideCommands({ onResult, disabled = false, ...context }: O
     setError("");
     try {
       const result = await requestBedsideFinding(context, command.id, command.label);
-      setCounts((prev) => ({ ...prev, [command.id]: result.count ?? (prev[command.id] ?? 0) + 1 }));
       onResult({ id: command.id, label: command.label, result });
     } catch (cause) {
       const detail = cause instanceof Error ? cause.message : "";
@@ -35,7 +33,7 @@ export function useBedsideCommands({ onResult, disabled = false, ...context }: O
     }
   };
 
-  return { busyId, counts, error, run };
+  return { busyId, error, run };
 }
 
 const TONES = {

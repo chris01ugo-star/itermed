@@ -46,10 +46,15 @@ export function ExamOrderDialog({
     return exams.filter((exam) => exam.name.toLowerCase().includes(q));
   }, [exams, query]);
 
+  const close = () => {
+    setQuery("");
+    onClose();
+  };
+
   if (!open) return null;
 
   return (
-    <Dialog open={open}>
+    <Dialog open={open} onClose={close}>
       <DialogContent className="flex max-h-[min(88dvh,640px)] max-w-xl flex-col overflow-hidden p-0">
         <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-5 py-4">
           <DialogHeader className="mb-0 min-w-0">
@@ -64,10 +69,7 @@ export function ExamOrderDialog({
           </DialogHeader>
           <button
             type="button"
-            onClick={() => {
-              setQuery("");
-              onClose();
-            }}
+            onClick={close}
             className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-500 transition hover:bg-slate-50 hover:text-slate-800"
             aria-label="Chiudi"
           >

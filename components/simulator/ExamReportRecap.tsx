@@ -28,6 +28,7 @@ import {
   DIAGNOSTIC_CATEGORY_TO_MACRO_ID,
 } from "@/lib/clinical/diagnostic-exam-category";
 import {
+  isExamReported,
   StructuredExamReport,
   type ExamReportUiState,
 } from "@/components/simulator/StructuredExamReport";
@@ -258,7 +259,7 @@ export function ExamReportRecap({
   }, [examMacroCatalog, examReports, exams, hideObjective, objectiveFindings]);
 
   const openFolder = folders.find((f) => f.id === openId) ?? null;
-  const totalEntries = folders.reduce((n, f) => n + f.entries.length, 0);
+  const reportedCount = exams.filter((exam) => isExamReported(examReports[exam.id])).length;
 
   return (
     <section
@@ -280,10 +281,10 @@ export function ExamReportRecap({
             </p>
           </div>
         </div>
-        {totalEntries > 0 ? (
+        {exams.length > 0 ? (
           <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-medium tabular-nums text-slate-600">
-            {folders.length} cartell{folders.length === 1 ? "a" : "e"} · {totalEntries}{" "}
-            {totalEntries === 1 ? "esame" : "esami"}
+            {exams.length} richiest{exams.length === 1 ? "o" : "i"} · {reportedCount} refertat
+            {reportedCount === 1 ? "o" : "i"}
           </span>
         ) : null}
       </div>
@@ -311,7 +312,7 @@ export function ExamReportRecap({
         )}
       </div>
 
-      <Dialog open={Boolean(openFolder)}>
+      <Dialog open={Boolean(openFolder)} onClose={() => setOpenId(null)}>
         <DialogContent className="flex max-h-[min(88dvh,640px)] max-w-xl flex-col overflow-hidden p-0">
           {openFolder ? (
             <>
