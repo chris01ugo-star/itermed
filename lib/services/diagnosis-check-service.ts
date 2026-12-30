@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
+import { appendRecapEntries } from "@/lib/services/session-recap-service";
 import { DIAGNOSIS_VERDICT_MILESTONE_KEY } from "@/lib/simulator/milestone-tracker";
 import {
   DIAGNOSIS_LEVELS,
@@ -158,6 +159,16 @@ export async function verifyFinalDiagnosis(params: {
           ]
         : []),
     ]);
+    // Il verdetto tiene solo l'ultima diagnosi: il Recap conserva ogni tentativo.
+    if (params.countAttempt) {
+      await appendRecapEntries(sessionId, [
+        {
+          kind: "diagnosi",
+          title: "Tentativo di diagnosi",
+          payload: { text: text.slice(0, 1000), level: verdict.level },
+        },
+      ]);
+    }
   }
 
   return verdict;

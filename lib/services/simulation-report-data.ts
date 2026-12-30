@@ -28,6 +28,8 @@ import { CRITICAL_PILLAR_LABEL, type CriticalPillar } from "@/lib/services/simul
 import { LEGAL_AUDIT_TECHNICAL_MARKER } from "@/lib/reports/legal-audit-marker";
 import { readJobQueue, type JobQueuePayload } from "@/lib/services/simulation-report-job-queue";
 import type { SessionPrescription } from "@/lib/simulator/prescription-trace";
+import type { StoredExamReport } from "@/lib/simulator/exam-report";
+import type { SessionRecap } from "@/lib/simulator/session-recap";
 
 export type ClinicalCaseSnapshot = {
   difficulty: CaseDifficulty;
@@ -123,6 +125,10 @@ export function buildSessionReportData(params: {
   consent?: ConsentAssessment | null;
   /** Errori proposti dall'LLM e non confermati dal registro. */
   unverifiedClaims?: FatalError[];
+  /** Cronologia della sessione. Non entra nel voto. */
+  recap?: SessionRecap | null;
+  /** Referti completi generati durante la simulazione. */
+  examReports?: Record<string, StoredExamReport>;
   scoreProvenance?: {
     scoreWaterfall: unknown;
     clinicalMatrix: unknown;
@@ -164,6 +170,8 @@ export function buildSessionReportData(params: {
     diagnosisVerdict = null,
     consent = null,
     unverifiedClaims = [],
+    recap = null,
+    examReports = {},
   } = params;
 
   const scores = evaluation.scores ?? {
@@ -263,6 +271,8 @@ export function buildSessionReportData(params: {
         : null,
       informedConsent: consent,
       unverifiedClaims,
+      ...(recap ? { recap: JSON.parse(JSON.stringify(recap)) } : {}),
+      examReports: JSON.parse(JSON.stringify(examReports)),
 
       /** Explicit false so dashboard JSON filters never treat missing keys as dismissed. */
       dismissed: false,

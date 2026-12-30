@@ -24,6 +24,7 @@ import {
   EXAM_REPORT_SYSTEM_PROMPT,
   loadExamReportGroundTruth,
 } from "@/lib/simulator/exam-report-server";
+import { examReportStorageKey, persistGeneratedReport } from "@/lib/simulator/session-exam-overrides";
 import { getCaseById } from "@/lib/data/cases/registry";
 import {
   EXAM_CACHE_BASELINE_KEY,
@@ -53,27 +54,9 @@ const bodySchema = z.object({
   executedInterventions: z.array(z.string().trim().max(240)).max(80).optional(),
 });
 
-const RESERVED_OVERRIDE_KEYS = new Set([
-  "vitals",
-  "thorax",
-  "abdomen",
-  "neuro",
-  "physicalExam",
-  "peripheral",
-  "notes",
-  "clinicalSigns",
-  "advancedExams",
-  "allergies",
-  "patient",
-]);
-
 function asRecord(value: unknown): Record<string, unknown> | null {
   if (!value || typeof value !== "object" || Array.isArray(value)) return null;
   return value as Record<string, unknown>;
-}
-
-function reportStorageKey(examId: string): string {
-  return RESERVED_OVERRIDE_KEYS.has(examId) ? `report:${examId}` : examId;
 }
 
 function publicReport(report: ClinicalExamReport | StoredExamReport): ClinicalExamReport {
@@ -243,30 +226,6 @@ async function writeSharedBaselineReport(
   }
 }
 
-async function persistGeneratedReport(
-  sessionId: string,
-  examId: string,
-  report: StoredExamReport,
-): Promise<StoredExamReport> {
-  const key = reportStorageKey(examId);
-  return prisma.$transaction(async (tx) => {
-    const row = await tx.caseSession.findUnique({
-      where: { id: sessionId },
-      select: { examOverrides: true },
-    });
-    if (!row) return report;
-    const current = asRecord(row.examOverrides) ?? {};
-    const existing = readGeneratedExamReport(current[key]);
-    if (existing) return existing;
-    const next = { ...current, [key]: report };
-    await tx.caseSession.update({
-      where: { id: sessionId },
-      data: { examOverrides: next as Prisma.InputJsonValue },
-    });
-    return report;
-  });
-}
-
 export async function POST(req: Request) {
   const auth = await requireUserApi();
   if (isUnauthorizedResponse(auth)) return auth;
@@ -296,7 +255,7 @@ export async function POST(req: Request) {
 
   const liveSessionId = access.liveSessionId;
   const caseId = access.caseId ?? parsed.caseId;
-  const storageKey = reportStorageKey(parsed.examId);
+  const storageKey = examReportStorageKey(parsed.examId);
 
   const session = liveSessionId
     ? await loadSessionExamContext(liveSessionId)

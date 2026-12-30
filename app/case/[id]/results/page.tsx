@@ -18,6 +18,9 @@ import type { ClinicalAuditResult } from "@/lib/services/clinical-audit-service"
 import type { EconomicAuditResult } from "@/lib/services/economic-audit-service";
 import { readPartialReport, type KillerSwitchTrace } from "@/lib/services/simulation-report-data";
 import { CRITICAL_PILLAR_LABEL } from "@/lib/services/simulation-grading";
+import { buildReportAnnexes, recapInputFromTrace } from "@/lib/reports/report-annexes";
+import { loadSessionRecap } from "@/lib/services/session-recap-service";
+import { readStoredRecap, type SessionRecap } from "@/lib/simulator/session-recap";
 import type { DiagnosisLevel } from "@/lib/services/semantic-diagnosis-aligner";
 import { buildResultsRadar, readRagAuthoritative } from "@/lib/reports/pillar-radar";
 import { buildCaseSolutionPayload } from "@/lib/reports/case-solution-builder";
@@ -185,6 +188,30 @@ export default async function CaseResultsPage({ params, searchParams }: ResultsP
       economicAudit: trace.economicAudit,
     });
 
+    // Report chiusi prima del Recap: la sessione, se esiste ancora, ha gli orari di quasi tutto.
+    let rebuiltRecap: SessionRecap | null = null;
+    // La trascrizione e le note sono personali: solo il proprietario le riceve.
+    const isOwner = isDevAuthBypass() || (Boolean(userId) && session.userId === userId);
+    if (isOwner && !readStoredRecap((session.rawTrace as { recap?: unknown } | null)?.recap) && session.liveSessionId) {
+      try {
+        const { exams, physicalExams, finalDiagnosis } = recapInputFromTrace(session.rawTrace);
+        const source = await loadSessionRecap(session.liveSessionId, {
+          closedAt: session.completedAt,
+          exams,
+          physicalExams,
+          finalDiagnosis,
+        });
+        rebuiltRecap = source?.recap ?? null;
+      } catch (err) {
+        console.error("[CaseResultsPage] recap rebuild failed: using the saved trace", err);
+      }
+    }
+    const annexes = !isOwner ? null : buildReportAnnexes(session.rawTrace, {
+      openedAt: session.startedAt,
+      closedAt: session.completedAt,
+      rebuiltRecap,
+    });
+
     const economicAnalysis = trace.analytical?.economicAnalysis ?? null;
     const clinicalDeltaTable = Array.isArray(trace.analytical?.clinicalDeltaTable)
       ? trace.analytical!.clinicalDeltaTable!
@@ -252,6 +279,7 @@ export default async function CaseResultsPage({ params, searchParams }: ResultsP
                 : null
             }
             diagnosisVerdict={trace.diagnosisVerdict ?? null}
+            annexes={annexes}
           />
         </div>
       </div>

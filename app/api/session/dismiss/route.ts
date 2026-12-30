@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { prisma } from "../../../../lib/prisma";
+import { loadSessionRecap, type RecapSource } from "@/lib/services/session-recap-service";
 import { queueSessionReport } from "@/lib/services/simulation-report-session";
 import { getSessionUserId, unauthorizedJson } from "../../../../lib/api-session";
 import { caseIdsReferToSameResolvedCase, userCanPlayCase, verifyLiveSessionOwner } from "../../../../lib/access";
@@ -63,6 +64,17 @@ export async function POST(req: Request) {
     }
   }
 
+  // Il voto resta 0, ma quello che è stato fatto resta consultabile.
+  const closedAt = new Date();
+  let activity: RecapSource | null = null;
+  if (liveId) {
+    try {
+      activity = await loadSessionRecap(liveId, { closedAt });
+    } catch (error) {
+      console.error("[session/dismiss] recap unavailable", error);
+    }
+  }
+
   const feedback = {
     strengths: [] as string[],
     weaknesses: ["Simulazione interrotta dall'utente prima del completamento."],
@@ -91,14 +103,20 @@ export async function POST(req: Request) {
     status: "COMPLETED",
     progress: 100,
     progressMessage: "Report pronto!",
-    completedAt: new Date(),
+    completedAt: closedAt,
     notes:
       "Caso abbandonato dall'utente (Dismiss case): tutti i punteggi registrati a 0 per policy IterMed.",
     rawTrace: {
       dismissed: true,
       liveSessionId: liveId ?? null,
       clinicalSummary: summary || null,
-      chatHistory: [],
+      chatHistory: (activity?.chat ?? []).map(({ role, content }) => ({ role, content })),
+      ...(activity
+        ? {
+            recap: JSON.parse(JSON.stringify(activity.recap)),
+            examReports: JSON.parse(JSON.stringify(activity.examReports)),
+          }
+        : {}),
       exams: [],
       reportText: "",
       feedback,

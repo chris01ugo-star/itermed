@@ -2,6 +2,8 @@ import { z } from "zod";
 import { getSessionUserId, unauthorizedJson } from "@/lib/api-session";
 import { authorizeOwnedLiveSession, caseIdsReferToSameResolvedCase } from "@/lib/access";
 import { DIAGNOSIS_VERDICT_MILESTONE_KEY, detectMilestonesFromTurn } from "@/lib/simulator/milestone-tracker";
+import { appendRecapEntries } from "@/lib/services/session-recap-service";
+import { RECAP_SOURCE } from "@/lib/simulator/session-recap";
 import { lockCaseSessionForUpdate } from "@/lib/simulator/case-session-lock";
 import { appendStressTimeline, type StressTimelineEntry } from "@/lib/simulator/patient-stress-engine";
 import { prisma } from "@/lib/prisma";
@@ -133,7 +135,9 @@ export async function POST(req: Request) {
       );
     }
 
-    return { forbiddenCase: false as const, mergedExamIds, detectedCount: detected.length };
+    const known = new Set(session.requestedExamIds ?? []);
+    const newExamIds = [...new Set(body.requestedExamIds)].filter((id) => !known.has(id));
+    return { forbiddenCase: false as const, mergedExamIds, newExamIds, detectedCount: detected.length };
   });
 
   if (!synced) {
@@ -143,8 +147,24 @@ export async function POST(req: Request) {
     return Response.json({ error: "Forbidden", code: "FORBIDDEN_CASE" }, { status: 403 });
   }
 
+  // L'orario di ogni esame: il milestone unisce le varianti dello stesso esame, il Recap no.
+  await appendRecapEntries(
+    sessionKey,
+    synced.newExamIds.map((id) => ({
+      id,
+      kind: "esame",
+      title:
+        body.examLabels?.[id] ?? body.prescribedExams?.find((exam) => exam.id === id)?.name ?? id,
+      payload: { ref: id },
+    })),
+  );
+
   const allMilestones = await prisma.simulationMilestone.findMany({
-    where: { sessionId: sessionKey, milestoneKey: { not: DIAGNOSIS_VERDICT_MILESTONE_KEY } },
+    where: {
+      sessionId: sessionKey,
+      milestoneKey: { not: DIAGNOSIS_VERDICT_MILESTONE_KEY },
+      source: { not: RECAP_SOURCE },
+    },
     select: { milestoneKey: true },
   });
 

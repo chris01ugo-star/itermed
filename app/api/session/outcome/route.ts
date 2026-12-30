@@ -11,7 +11,7 @@ import { AI_PROMPT_INJECTION_GUARD } from "@/lib/security/ai-prompt-guards";
 import { withOpenAIRetry } from "@/lib/ai/openai-retry";
 import { MODEL_GPT_6_LUNA, openAIObjectCall } from "@/lib/ai/models";
 import { asOpenAIStrictSchema } from "@/lib/ai/strict-schema";
-import type { Prisma } from "@prisma/client";
+import { saveSessionVariant } from "@/lib/simulator/session-exam-overrides";
 
 export const runtime = "nodejs";
 export const maxDuration = 300;
@@ -125,13 +125,10 @@ ${outcome === "success" ? "Diagnosi corretta e trattamento efficace: miglioramen
     }),
   );
 
-  await prisma.caseSession.update({
-    where: { id: access.liveSessionId },
-    data: {
-      isVariant: true,
-      variantPrompt: object.updatedPatientPrompt,
-      examOverrides: object.examOverrides as Prisma.InputJsonValue,
-    },
+  await saveSessionVariant({
+    sessionId: access.liveSessionId,
+    variantPrompt: object.updatedPatientPrompt,
+    clinicalState: object.examOverrides,
   });
 
   return new Response(JSON.stringify({ status: "ok" }), {

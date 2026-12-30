@@ -64,7 +64,7 @@ export function CookieConsentBanner() {
   if (!visible) return null;
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-[80] border-t border-slate-200 bg-white px-4 py-4 shadow-[0_-8px_30px_rgba(30,50,78,0.08)] sm:px-6">
+    <div className="fixed inset-x-0 bottom-0 z-[80] print:hidden border-t border-slate-200 bg-white px-4 py-4 shadow-[0_-8px_30px_rgba(30,50,78,0.08)] sm:px-6">
       <div
         role="region"
         aria-label="Consenso cookie"
