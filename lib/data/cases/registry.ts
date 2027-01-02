@@ -178,55 +178,20 @@ async function listCatalogCases(): Promise<ClinicalCase[]> {
   }
 }
 
-/**
- * Cases exposed to Prassi Clinica (demo / offline + registry merge).
- * Always includes gold-standard registry entries for the requested section.
- */
-export async function getPrassiRegistryCaseRows(userId: string): Promise<ClinicalCaseRow[]> {
-  const goldRows = (await listCatalogCases()).map((c) =>
+/** Cases exposed to Prassi Clinica: the current catalog, nothing else. */
+export async function getPrassiRegistryCaseRows(): Promise<ClinicalCaseRow[]> {
+  return (await listCatalogCases()).map((c) =>
     toClinicalCaseRow(c, { createdById: "gold-standard", isGlobal: true }),
   );
-
-  const legacyDemo: ClinicalCaseRow[] = [
-    {
-      id: "cs_002",
-      title: "Donna 72 anni con febbre persistente",
-      specialty: "Medicina Interna",
-      difficulty: "EASY",
-      createdById: userId,
-      isGlobal: false,
-      sex: "F",
-    },
-    {
-      id: "cs_003",
-      title: "Uomo 33 anni con cefalea acuta e nausea",
-      specialty: "Neurologia",
-      difficulty: "HARD",
-      createdById: "seed",
-      isGlobal: true,
-      sex: "M",
-    },
-  ];
-
-  const byId = new Map<string, ClinicalCaseRow>();
-  for (const row of [...goldRows, ...legacyDemo]) {
-    byId.set(row.id, row);
-  }
-  return Array.from(byId.values());
 }
 
-/** Specialties derived from registry (+ legacy demos) for Prassi filters. */
+/** Specialties derived from the registry for Prassi filters. */
 export async function getPrassiRegistrySpecialties(): Promise<{ id: string; name: string }[]> {
-  const fromRegistry = (await listCatalogCases()).map((c) => ({
-    id: `sp_${c.specialty}`,
-    name: c.specialtyLabel,
-  }));
-  const legacy = [
-    { id: "sp_interna", name: "Medicina Interna" },
-    { id: "sp_neuro", name: "Neurologia" },
-  ];
   const byId = new Map<string, { id: string; name: string }>();
-  for (const s of [...fromRegistry, ...legacy]) byId.set(s.id, s);
+  for (const c of await listCatalogCases()) {
+    const id = `sp_${c.specialty}`;
+    byId.set(id, { id, name: c.specialtyLabel });
+  }
   return Array.from(byId.values());
 }
 

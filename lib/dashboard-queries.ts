@@ -1,6 +1,8 @@
 import type { Prisma } from "@prisma/client";
 import { unstable_cache } from "next/cache";
 import { visibleCasesWhere } from "@/lib/access-queries";
+import { isListableCaseRow } from "@/lib/cases/listable-cases";
+import { getCaseRegistry } from "@/lib/data/cases/registry";
 import { prisma } from "@/lib/prisma";
 import { extractCanonicalVitalsJson } from "@/lib/clinical/case-vitals";
 import {
@@ -60,23 +62,41 @@ export function filteredCasesWhere(
   };
 }
 
-/** Loads visible clinical cases with MedicalSpecialty relation for dashboard views. */
+/**
+ * Loads visible clinical cases with MedicalSpecialty relation for dashboard views.
+ * Withdrawn catalog rows can still be active in PostgreSQL: they never reach a list.
+ */
 export async function fetchFilteredClinicalCases(
   userId: string,
   filters?: CaseFilterParams,
   take = 50,
 ) {
+  const catalogIds = new Set((await getCaseRegistry()).map((item) => item.id));
   const rows = await withTimeout(
     prisma.clinicalCase.findMany({
-      where: filteredCasesWhere(userId, filters),
+      where: {
+        AND: [
+          filteredCasesWhere(userId, filters),
+          {
+            OR: [
+              { id: { in: [...catalogIds] } },
+              { createdById: userId },
+              { isGlobal: true, createdBy: { role: "ADMIN" } },
+            ],
+          },
+        ],
+      },
       orderBy: { updatedAt: "desc" },
       select: {
         id: true,
         title: true,
+        description: true,
         difficulty: true,
         specialty: true,
         isGlobal: true,
         createdById: true,
+        createdBy: { select: { role: true } },
+        nodes: { orderBy: { order: "asc" }, take: 1, select: { content: true } },
         baselineExamFindings: true,
         medicalSpecialty: {
           select: {
@@ -91,7 +111,7 @@ export async function fetchFilteredClinicalCases(
     "clinicalCase.findMany",
   );
 
-  return rows.map((row) => {
+  return rows.filter((row) => isListableCaseRow(row, userId, catalogIds)).map((row) => {
     const baseline = row.baselineExamFindings as
       | { demographics?: { sex?: string | null; age?: number | string | null } }
       | null
@@ -112,8 +132,19 @@ export async function fetchFilteredClinicalCases(
           respiratoryRate: canonical.respiratoryRate,
         }
       : null;
-    const { baselineExamFindings: _omit, ...rest } = row;
-    return { ...rest, sex, age, vitals };
+    // Campi elencati uno a uno: descrizione e copione del paziente non devono arrivare al browser.
+    return {
+      id: row.id,
+      title: row.title,
+      difficulty: row.difficulty,
+      specialty: row.specialty,
+      isGlobal: row.isGlobal,
+      createdById: row.createdById,
+      medicalSpecialty: row.medicalSpecialty,
+      sex,
+      age,
+      vitals,
+    };
   });
 }
 
