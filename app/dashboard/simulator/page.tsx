@@ -7,6 +7,7 @@ import {
   parseCaseDifficulty,
   type CaseFilterParams,
 } from "../../../lib/dashboard-queries";
+import { getPrassiRegistryCaseRows } from "@/lib/data/cases";
 import { CaseFilters } from "../../../components/dashboard/CaseFilters";
 import { ClinicalCaseGrid } from "../../../components/dashboard/ClinicalCaseGrid";
 import { type ClinicalCaseRow } from "../../../components/dashboard/ClinicalCaseCard";
@@ -21,34 +22,7 @@ type DashboardSimulatorPageProps = {
     | { specialtyId?: string; specialty?: string; difficulty?: string };
 };
 
-const DEMO_CASES = (userId: string): ClinicalCaseRow[] => [
-  {
-    id: "cs_001",
-    title: "Uomo 58 anni con dolore toracico in PS",
-    specialty: "Medicina d'Emergenza-Urgenza",
-    difficulty: "MEDIUM",
-    createdById: "seed",
-    isGlobal: true,
-  },
-  {
-    id: "cs_002",
-    title: "Donna 72 anni con febbre persistente",
-    specialty: "Medicina Interna",
-    difficulty: "EASY",
-    createdById: userId,
-    isGlobal: false,
-  },
-  {
-    id: "cs_003",
-    title: "Uomo 33 anni con idrocefalo e cefalea acuta",
-    specialty: "Neurologia",
-    difficulty: "HARD",
-    createdById: "seed",
-    isGlobal: true,
-  },
-];
-
-function filterDemoCases(cases: ClinicalCaseRow[], filters: CaseFilterParams): ClinicalCaseRow[] {
+function filterCatalogRows(cases: ClinicalCaseRow[], filters: CaseFilterParams): ClinicalCaseRow[] {
   return cases.filter((c) => {
     if (filters.difficulty && c.difficulty !== filters.difficulty) return false;
     if (filters.specialtyId || filters.specialtyName) {
@@ -91,7 +65,7 @@ export default async function DashboardSimulatorPage({ searchParams }: Dashboard
     }
   }
 
-  const source = cases ?? filterDemoCases(DEMO_CASES(user.id), filters);
+  const source = cases ?? filterCatalogRows(await getPrassiRegistryCaseRows(), filters);
   const globalCases = source.filter((c) => c.isGlobal);
   const personalCases = source.filter((c) => !c.isGlobal && c.createdById === user.id);
 

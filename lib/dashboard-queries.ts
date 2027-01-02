@@ -1,6 +1,8 @@
 import type { Prisma } from "@prisma/client";
 import { unstable_cache } from "next/cache";
 import { visibleCasesWhere } from "@/lib/access-queries";
+import { isListableCaseRow } from "@/lib/cases/listable-cases";
+import { getCaseRegistry } from "@/lib/data/cases/registry";
 import { prisma } from "@/lib/prisma";
 import { extractCanonicalVitalsJson } from "@/lib/clinical/case-vitals";
 import {
@@ -60,15 +62,24 @@ export function filteredCasesWhere(
   };
 }
 
-/** Loads visible clinical cases with MedicalSpecialty relation for dashboard views. */
+/**
+ * Loads visible clinical cases with MedicalSpecialty relation for dashboard views.
+ * Withdrawn catalog rows can still be active in PostgreSQL: they never reach a list.
+ */
 export async function fetchFilteredClinicalCases(
   userId: string,
   filters?: CaseFilterParams,
   take = 50,
 ) {
+  const catalogIds = new Set((await getCaseRegistry()).map((item) => item.id));
   const rows = await withTimeout(
     prisma.clinicalCase.findMany({
-      where: filteredCasesWhere(userId, filters),
+      where: {
+        AND: [
+          filteredCasesWhere(userId, filters),
+          { OR: [{ id: { in: [...catalogIds] } }, { createdById: userId }] },
+        ],
+      },
       orderBy: { updatedAt: "desc" },
       select: {
         id: true,
@@ -91,7 +102,7 @@ export async function fetchFilteredClinicalCases(
     "clinicalCase.findMany",
   );
 
-  return rows.map((row) => {
+  return rows.filter((row) => isListableCaseRow(row, userId, catalogIds)).map((row) => {
     const baseline = row.baselineExamFindings as
       | { demographics?: { sex?: string | null; age?: number | string | null } }
       | null
