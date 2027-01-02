@@ -77,17 +77,26 @@ export async function fetchFilteredClinicalCases(
       where: {
         AND: [
           filteredCasesWhere(userId, filters),
-          { OR: [{ id: { in: [...catalogIds] } }, { createdById: userId }] },
+          {
+            OR: [
+              { id: { in: [...catalogIds] } },
+              { createdById: userId },
+              { isGlobal: true, createdBy: { role: "ADMIN" } },
+            ],
+          },
         ],
       },
       orderBy: { updatedAt: "desc" },
       select: {
         id: true,
         title: true,
+        description: true,
         difficulty: true,
         specialty: true,
         isGlobal: true,
         createdById: true,
+        createdBy: { select: { role: true } },
+        nodes: { orderBy: { order: "asc" }, take: 1, select: { content: true } },
         baselineExamFindings: true,
         medicalSpecialty: {
           select: {
@@ -123,8 +132,19 @@ export async function fetchFilteredClinicalCases(
           respiratoryRate: canonical.respiratoryRate,
         }
       : null;
-    const { baselineExamFindings: _omit, ...rest } = row;
-    return { ...rest, sex, age, vitals };
+    // Campi elencati uno a uno: descrizione e copione del paziente non devono arrivare al browser.
+    return {
+      id: row.id,
+      title: row.title,
+      difficulty: row.difficulty,
+      specialty: row.specialty,
+      isGlobal: row.isGlobal,
+      createdById: row.createdById,
+      medicalSpecialty: row.medicalSpecialty,
+      sex,
+      age,
+      vitals,
+    };
   });
 }
 

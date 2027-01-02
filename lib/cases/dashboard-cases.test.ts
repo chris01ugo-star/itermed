@@ -16,7 +16,11 @@ const RETIRED = [
 ];
 const LEGACY_DEMOS = ["cs_001", "cs_002", "cs_003"];
 
-function dbRow(id: string, createdById: string, isGlobal = true) {
+const ADMIN = "admin-1";
+const ADMIN_GLOBAL = "cm5adminglobale01";
+
+/** Gli autori "admin-1" e del seed sono ADMIN, gli altri no. */
+function dbRow(id: string, createdById: string, isGlobal = true, prompt = "Ho mal di testa da ieri, dottore.") {
   return {
     id,
     title: `Riga ${id}`,
@@ -27,17 +31,24 @@ function dbRow(id: string, createdById: string, isGlobal = true) {
     createdById,
     baselineExamFindings: null,
     medicalSpecialty: null,
+    description: "Cefalea acuta in ambulatorio.",
+    createdBy: { role: createdById === ADMIN || createdById === "mock-dev-user-id" ? "ADMIN" : "STUDENT" },
+    nodes: [{ content: { casePrompt: prompt } }],
   };
 }
 
 // Le righe ritirate possono appartenere proprio all'utente: il primo che apre un caso ne diventa autore.
 const rows = [
-  ...RETIRED.map((id, index) => dbRow(id, index % 2 ? USER : "altro-utente")),
-  ...LEGACY_DEMOS.map((id) => dbRow(id, USER)),
+  ...RETIRED.map((id, index) => dbRow(id, [USER, ADMIN, "altro-utente"][index % 3])),
+  ...LEGACY_DEMOS.map((id, index) => dbRow(id, index ? ADMIN : USER)),
   dbRow("CARDIO-001", "altro-utente"),
   dbRow("CAR-F01", USER),
   dbRow("cm5personale0001", USER, false),
   dbRow("cm5globale000001", "altro-utente"),
+  dbRow(ADMIN_GLOBAL, ADMIN),
+  dbRow("cm5adminprivato01", ADMIN, false),
+  dbRow("cm5adminvuoto0001", ADMIN, true, ""),
+  dbRow("cm5seeddemo000001", "mock-dev-user-id"),
 ];
 
 type IdWhere = { id?: string | { in: string[] } };
@@ -69,12 +80,33 @@ describe("casi elencati in dashboard", () => {
     listed = await fetchDashboardCaseRows(USER);
   });
 
-  it("mostra tutto il catalogo, una volta sola, più i casi personali", () => {
+  it("mostra tutto il catalogo, una volta sola, più i casi personali e i globali degli admin", () => {
     assert.ok(catalogIds.size >= 327, `catalogo: ${catalogIds.size}`);
     const ids = listed.map((row) => row.id);
     assert.equal(new Set(ids).size, ids.length);
-    assert.deepEqual(ids.filter((id) => !catalogIds.has(id)), ["cm5personale0001"]);
+    assert.deepEqual(ids.filter((id) => !catalogIds.has(id)), ["cm5personale0001", ADMIN_GLOBAL]);
     assert.deepEqual([...catalogIds].filter((id) => !ids.includes(id)), []);
+  });
+
+  it("un caso globale pubblicato da un admin è visibile agli altri utenti e si apre", async () => {
+    const row = listed.find((item) => item.id === ADMIN_GLOBAL);
+    assert.ok(row);
+    assert.equal(row.isGlobal, true);
+    for (const secret of ["description", "nodes", "createdBy", "baselineExamFindings"]) {
+      assert.equal(secret in row, false, `${secret} non deve arrivare al browser`);
+    }
+    const { assertUserCanPlayCase, userCanPlayCase } = await import("@/lib/access");
+    const { findClinicalCaseForSimulation } = await import("@/lib/cases/ensure-registered-case");
+    assert.equal(await userCanPlayCase(USER, ADMIN_GLOBAL), true);
+    assert.equal(await assertUserCanPlayCase(USER, ADMIN_GLOBAL), null);
+    assert.equal((await findClinicalCaseForSimulation(ADMIN_GLOBAL))?.id, ADMIN_GLOBAL);
+  });
+
+  it("non mostra casi admin privati, senza copione del paziente o creati dal seed", () => {
+    const ids = new Set(listed.map((row) => row.id));
+    for (const id of ["cm5adminprivato01", "cm5adminvuoto0001", "cm5seeddemo000001", "cm5globale000001"]) {
+      assert.equal(ids.has(id), false, id);
+    }
   });
 
   it("esclude i casi ritirati e le vecchie demo anche se attivi nel database", async () => {
